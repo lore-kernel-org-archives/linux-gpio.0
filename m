@@ -1,54 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.19
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795868205;
-	b=l51+Bfa6+QsSME17X19BCo8p8/eZqp7YasnwhIfXoxtQrix4abxsqmw+Ok8y2IIpEk6p
-	 ileITOsW9JOJkx1e7HIOpTkuYX2SfTH0eOIgJQ9kP4PAvFUr0g5Po4xjlefWpKG/4pqEj
-	 Mn7qeKbko/weae/GdoNPIz/1pucQ0mM8CfeHAo7XskDmJBoO6bE5Ppg6JoE0GyK1/iRrd
-	 6KUhowJs5l9OdtlsigBE1JnUL3XVLadw1FcsVwNmwVy8btrC0ucm+MXR4a8YLO8adksrW
-	 1d6SDfds1Q9NkEgaMj4g+iW3LRUhVnohVTU1r+9/RyemfGHzXX/73OPlRBGc/5XmOOA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795868205;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=/mLkm55c+F2jZS3KIKnFI5x7PvC0NJzUuMc7YJFVuok=;
-	b=ovlig4aa7jPGcl4r6SPW9cyVM8h+MdB2FAV0620MQ1Xbft9TOo85tmK94g4wzDAiR6oW
-	 W5Q7sY85uoM3bW+zF6uB7Zws/ZJfDjJq1i7vjVt9S9nme+Vn8+vLmVfS1n3kuA40AIW3E
-	 pK5xX+71pzGqxahsEMl4M6c5NTAnNb/8prC6g1yER9Q1bURP/wJd6quMw2s3kfipB/j+J
-	 0dRYnyqlf2KPm4fvaC3313iaFQCh8R/RbtNF0yScm0xfFUxJo/iRqP+33ubEJbxeQrqxJ
-	 gfyTMIFcHh/76F7nWX+RfBMDsqYjnK/881FK+lLQqt5GhQ5rZBjytSGWu8gTA5pvPxw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redaril.me;
-	spf=pass smtp.mailfrom=redaril.me;
-	dkim=pass header.d=redaril.me header.i=@redaril.me header.a=rsa-sha256 header.s=zmail header.b=bZKdBbOJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.19
-Received: from sender-op-o19.zoho.eu (sender-op-o19.zoho.eu [136.143.169.19])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.87
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795936457;
+	b=WmvOmEVUyrs8rkRIiHlmfpr9XFfDhHf2DwBP2nw5X0pJ4SfUVPeuhxadsw9cXCep1rpq
+	 utzqRpmXyA1Rv7CekPr+J5MpF/frD73I56YBZsGMGfZhJYLLIgSR44weB+nMLqa440u4X
+	 sKWLl8r3lPNTssDEhUTlm6ewB9mja06eWQf86zFpFfd+Wcds36VsrBWpXU13yDsJVBb7W
+	 qkIIYnoLL/l3iF3Hj/TZ7W9ui4BGS/ZvD8Lfs/giNjLkSleAq2H8MCjVHIF3L90ThSIrF
+	 1jgJyXsX6iOS1fYkl3LbpPc8Px3iZGzn0sgr68YHeY/8wlKbLX5w3oDTYvS9kPJ2LMw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795936457;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=SKvAbz1X5mvZjSZa27nZ3lW0mPSCoa4mvUXsAhTv0YA=;
+	b=4vcoXry6Lz2MuZh2ui79Z7CPidTnuLz7tu/v+tL3R5BlOH+bC76nPvC9KdDoJf9km42e
+	 6FEXYJR2mopGQPl/f8UYbpZZMt9W9GevjQJRzGSfexO/jiCjdePSZPPPxrbAIzj5H00z7
+	 NDjwrMNpDGhiaIX3QhX6n2o5qLNmNzzYXbNNhysbB5rV+QPeMIc03v5vGzSP28GbhmYkI
+	 QLZvVUc8TzmdwkZPutLiZlWuMnWdDy48vhttLm0NRgU6AWaNBn1RuC4E/9wnVR9KN4v8K
+	 HpDYFhkXIjwKLbFH9MmafzTFTDLqi6WR0uoRFdpWWyPz19BgNMsC26x520p9f3KhyAA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=bT5HzrOc;
+	arc=none smtp.remote-ip=162.62.57.87
+Received: from out162-62-57-87.mail.qq.com (out162-62-57-87.mail.qq.com [162.62.57.87])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ACF7606A31C;
-	Sat, 28 Nov 2026 12:16:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9ACF7606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redaril.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redaril.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8616606A31C;
+	Sun, 29 Nov 2026 07:14:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8616606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redaril.me header.i=@redaril.me header.a=rsa-sha256 header.s=zmail header.b=bZKdBbOJ
-ARC-Seal: i=1; a=rsa-sha256; t=1795868178; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=h5rkDHCZKtQBfT2yHe1Nspy2It8P71IvwfSgWFDwQRIobnkVk0kr7uN3MrplL58SD5jQ2+irTVCOhRc5P4JqAMrRcrm/F7bgAW8NHL+1/p7xUezGvHtLCGq4vKtC84tTvKMnYhbYK5KtXiWEb0YG4vaac2cINej9k2kNEJObw+0=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1795868178; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=/mLkm55c+F2jZS3KIKnFI5x7PvC0NJzUuMc7YJFVuok=; 
-	b=ONzT4Sp9+Wrkbe66Nsy6w6gvNwUX7fyWgX+bqmwPMqpQyvqkVJn4QP6YcXadaX/iLI5c/ZuHQsdm6WX5JK3Pfn7TkMRu7W19MGzsEqxdpWu4oUx0AZ/v5cJOAacN40keNo8hoOtC3Ox1oH6RkHv5OFcpHCS6AoBWtWITcVZcZus=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=redaril.me;
-	spf=pass  smtp.mailfrom=development@redaril.me;
-	dmarc=pass header.from=<development@redaril.me>
-DKIM-Signature: a=rsa-sha256; b=bZKdBbOJwdqeAQstnEepfIeHjF5U/tk2goR6LnjOXBYdsfrWEGKEp/N9AlYB/8/GIYm4G3dOJylxbum0DCykuTY0+dAlEpiCMia0158nJvhoqlsXzzqLoshlI5oo/I7X1/3jm5JTbnpZIPNsxoDXgOrmeLdMUNV8DCfc4bAuztQ=; c=relaxed/relaxed; s=zmail; d=redaril.me; v=1; bh=/mLkm55c+F2jZS3KIKnFI5x7PvC0NJzUuMc7YJFVuok=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1795868177761206.675192708008;
-	Sat, 28 Nov 2026 13:16:17 +0100 (CET)
-Message-ID: <6cdc0341-81d3-48aa-b972-4b04da793aec@redaril.me>
-Date: Sat, 28 Nov 2026 13:16:16 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=bT5HzrOc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1795936450; bh=SKvAbz1X5mvZjSZa27nZ3lW0mPSCoa4mvUXsAhTv0YA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=bT5HzrOcFM8/cNeOOVEta2qAWJlKSCEefP6rYMLpUpiVLTs9YUQUDhdR2wLhm0yvV
+	 ZU8wbrptPIhvbLBRx9w0cXVpILZ/vYT3RnFTkAs+I/0NRwo0j/luz1giNJq1NiDaiJ
+	 8vOz4pR6UfKz3+nJLqqvc6myCne7I4pN9oCCtJBM=
+Received: from radxa-dragon-q8b.lan ([2409:8a7c:822e:e151:387e:72f8:fd6d:7686])
+	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
+	id 3839D4C8; Sun, 29 Nov 2026 15:14:03 +0800
+X-QQ-mid: xmsmtpt1795936446tkliv9z0j
+Message-ID: <tencent_9AD984A6BE60BE89025645C689A413032507@qq.com>
+X-QQ-XMAILINFO: N/WmRbclY25Gegfm+Twr6j+vCv4LUrhTIbnO9eHPAQB6zR2bf3dVidQnGv9uqF
+	 pAHhK0ioUFvQnn9V9yfvm9sxeaIoNUvkj6YAjlmr1bVaTYQ3BNAmPTHkwZUrmL5B0yb1qUhOoIvg
+	 hbEg3CJz1zpqQGKUitlf3BN0Bar9uWC49Gs8E68xgUvEEQsFDLhZyYhxh6oDb+YtZ9OEaTtEVcxd
+	 vVuGcxYjw8DyQZM3cpPsP2FwEJosCMPWPVroqMdB1f53u+Q2+n2QFepaMyY6FyHfIXVyAIt/5Sm1
+	 wlXb0Su535tgqwY6WndhSlFqaBEwBgYLJpCzarNrz6UbEACSfGt43Pyn+KwqlFeaBRJSvYbkSBj/
+	 lCZKnqXu0sMeDhTVCzvcrSOZroRX2iYA1YDYBsv1F+MOXlzdoPPafhRP3tI87KouOEsrb+HVBEQ+
+	 c2L0n7uMj+JF2LkDFNl4qxMSzkcmXjTYfEeqWX1zHEuybAeydcg4OtX+7v2icoiasRNCCPRGay/O
+	 6CAWS7jiLWhL6MSiOG2YKAWYmO82WaY+/jqfxbZsLeszpeVAUAbtJ4IZHCX0Kx2VpBOWAbs9fZS5
+	 lLGazWbN/dVTn+ldFDqucP0hB3tVfO/xft9536Gp+gSiDUqWFH4wTlcmA+a02ldg+siQl3r2AVMs
+	 Q9PCS/NBFiaa8ywZpvA4ToWubTsi7RWKKF9dlFMT3rirTxO6obznzu7k7Jux0QwE+aNCQ2W6XS/N
+	 W4JuH3cR61t9rb66EqNUn6r8T3qpLJr4ozqYwILop23rbyJAeY4ouuDMLym1i/BW+AuPx0yzYqQq
+	 rfN/JQH88IQT++1tx5gn358gsADmTKGDWeQ1xt9HERAOcfg7X1i+tzmgplkvMNLmTxoDyeIpbpe7
+	 LEWF56uxePXuSNmpFsnCIS/NRpIX2kvNH4sWGXUur9M7uoDMLOaXzDDH9o5moDQCE45wmJYZOyKl
+	 tCz9+1QhNcbr8tmAkP7S7jvknh4qeZeWJngFiMDFKCa5Nyj5yXeHxBhnq2SWyHQONVUKuVbeDhNO
+	 SjwksUVa700GT1jCRtFPuQ1eHbAEOIThzmS0q/x+rg2P9rfYJYjbIakA8Hn8pCwTYErCULqL45HT
+	 dW172w
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+From: Abduwaris Nurmemet <daabu@qq.com>
+To: linux-rockchip@lists.infradead.org
+Cc: Heiko Stuebner <heiko@sntech.de>,
+	Linus Walleij <linusw@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	devicetree@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 1/3] dt-bindings: pinctrl: rockchip: document io-1v8-domains
+Date: Sun, 29 Nov 2026 15:14:01 +0800
+X-OQ-MSGID: <20261129071403.4890-2-daabu@qq.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261129071403.4890-1-daabu@qq.com>
+References: <20261129071403.4890-1-daabu@qq.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -58,21 +87,36 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 0/3] Migrate the multiplexer subsystem to fwnode
-To: development@redaril.me, Peter Rosin <peda@lysator.liu.se>,
- Linus Walleij <linusw@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Jonathan Cameron <jic23@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
- xu.yang_2@nxp.com, =?UTF-8?Q?Alvin_=C5=A0ipraga?= <alvin.sipraga@analog.com>
-References: <20261128-mux_fwnode-v5-0-6689b52f3800@redaril.me>
-Content-Language: en-US
-From: Fabio Forni <development@redaril.me>
-In-Reply-To: <20261128-mux_fwnode-v5-0-6689b52f3800@redaril.me>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Self-review: eh, I forgot to use the imperative mood in all commit messages.
-I'm sorry, it's hard to keep up with all the rules. I'm not filing a revision
-just for that now, but I need to fix the commit messages eventually.
+Add the io-1v8-domains bitmask property.  It tells the pinctrl driver
+which I/O domains are supplied with 1.8V instead of 3.3V.
+
+Signed-off-by: Abduwaris Nurmemet <daabu@qq.com>
+---
+ .../devicetree/bindings/pinctrl/rockchip,pinctrl.yaml    | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/pinctrl/rockchip,pinctrl.yaml b/Documentation/devicetree/bindings/pinctrl/rockchip,pinctrl.yaml
+index 81747bb..0aaea2c 100644
+--- a/Documentation/devicetree/bindings/pinctrl/rockchip,pinctrl.yaml
++++ b/Documentation/devicetree/bindings/pinctrl/rockchip,pinctrl.yaml
+@@ -76,6 +76,15 @@ properties:
+ 
+   ranges: true
+ 
++  io-1v8-domains:
++    $ref: /schemas/types.yaml#/definitions/uint32
++    description: |
++      Bitmask of I/O domains supplied with 1.8V instead of 3.3V.  Each set
++      bit selects the corresponding I/O domain (bit 0 is domain 0).  If
++      omitted, all domains are assumed to run at 3.3V.  Currently only
++      implemented for the RK3308, where the mask is programmed into
++      GRF_SOC_CON0 before the SDIO controller probes.
++
+ allOf:
+   - $ref: pinctrl.yaml#
+ 
+-- 
+2.47.3
+
