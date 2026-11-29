@@ -1,57 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795937156;
-	b=rQXLNlaowro0aa87CifM6FIwlkvlVXJfwZsMqKQ+gqAxtp2jMznhD0KMUfylbt2WgJSf
-	 iTR71Qnri4J2nD9O2ayEh9cYcsUE8glO32QLQb1m8v8cdvpooe/im+zn/M6XGZhLA7RCZ
-	 qtDVZrJkVJ5Mi86yM04+HHiH3+EK0L7FPhrgGx5vdNm3pPIyiA+psvTLm5i8sO2L7LqT/
-	 dGQ5CUZ46/HRw8g49A0io0rRcaQ4UXtLcaCvHtigoPwQZ5N6cNS8230Weo1/tMbw5O642
-	 A0nZeEhrWx2pkOt31Qon7nJpUsZAh71Xro/5L9jEaxi8xRVW6ztVjP7yPChwc0R2BrA==
+	t=1795939304;
+	b=vi6CfaPsmdZVDRqHBsBJZtWU1uXH1JM/OTc+Odf0aUnPl1ERcsi3Ylfu2zuUbuSLPjwF
+	 XKzn8acctUQJ48GZLt4ROQz2ALYVoXBrNnB5biMeE/Q1e49QxmuPpZ9sg6s56BTy76cA5
+	 FYKFpYqIgPE8/l5YyETaA+lBD0GQQNIadnxn9r8rR+Ci/MW7FyE4FxrjCATRE7ZvpV22x
+	 6TBKTFoEutqFJP5VcLKnBYdx4I0QOpiUXOX13OrC6BoFBSn7sUXHcvlW3Kt32eeh1KD8F
+	 9aliEAGrwmz30rdrk8lixwMpgAnHjOFSGShMojwL7w56ExXLJDvR9QVpFpyjBbeMIGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795937156;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=+mtlXEvlT4e+U7ebzLirQYBVZxldKuvqOotdP7X5CaY=;
-	b=fzuMpEVgffrxscHIwoUekQFlVc6MC19hFeRnBiReRO3b2qhJLDF3NZIrzVYRJj3oq+go
-	 yGYSrie7aI7iQ8XPJIPLIie2JIk218rZ4CODj09PztgbaNyUob4lSSltodpthIYAJsagI
-	 vf840ufjASmGU0aOScpWYjZHoIM4vH7KlBKm7SBC9Z9OptIjY11kGI+Xl0tSnuFWhtYYD
-	 EYxBYxiAVkm6GKeXnO8GZqPAFV6KkOmDO033A1xlky1ydh2pgXngXtkBpqWbp+oHBscg1
-	 97+Ysq4Gt+WAvPp4v07/zMWAL569zoQSPhbjeWDZURNo97jz+LkZMwnp1xM3RYZS4Ig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795939304;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer;
+	bh=OCL2T3vW37ERH1KgwXp70I0Mwn9X4RVZVmhjWiMwW2M=;
+	b=PeUtcNMkU+rzGatVK5cJU7Kn7AcYOA9CsQaxtfno+8yuQvmsFD6W99mS2fs+swFpI8Co
+	 bIT++eNCUtn/UvWtjLTgoF+HaRj/OoOBnHRqlsIvjbFWZH/BuBKijek3ITYZfD2kBAxnz
+	 L4IQ8XkdqRBLujQWpGigfiDSlpcrMxD3qhE/0oj74SvjFET+NaOdM43exZtUxusNVRVv4
+	 GzPtCJJUufZDf7bDU2dQKLeUFuap21RR+gHn5QTjOlcvjnV7rgxEvWbLtCHlBLwhkH/Py
+	 0tIQLxLI5M4L03tLKsxXzzYqAZSlZF4F45Vu7w7E1LaY5HiI3T1pXlgqMM4vAc/mItA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jmKP/lrT";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D6ah0Igo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80F49606A31C;
-	Sun, 29 Nov 2026 07:25:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC109606A31C;
+	Sun, 29 Nov 2026 08:01:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jmKP/lrT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CADFC1F000C1;
-	Sun, 29 Nov 2026 07:25:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D6ah0Igo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 486FB1F00896;
+	Sun, 29 Nov 2026 08:01:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795937156;
-	bh=+mtlXEvlT4e+U7ebzLirQYBVZxldKuvqOotdP7X5CaY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jmKP/lrTRDQZ74lmXy2BeOYQS3nXCt0SMra8K835ERj7eB+6pSIX1YNIM6Gf923go
-	 BO5usNr4FRyNNMV/KQ0VjVpixJpNkpGqUdRTbHAiwYaW6MjJxlV/hrv0GSXVhm7J9z
-	 LHeWM8vRLfhqY7if2aAU8OUkNifZAvGsrGpUfqxJQLZniueQfvmto36idxeXwssJR0
-	 z3mwT+ygzLIxfS972s8tXuQMt+P7bklM57J0Cy4ufGb63eEDVDJUaPGZS6xGM6p5NT
-	 uU9c5owkTT6B6b/YQ49tT/b1i9dfM8j5QbSunYiOqv6jZP/deFBd3A57EvlEd+/0C7
-	 IhW1DxoqePidw==
-Message-ID: <sashiko-outbox-239360@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] arm64: dts: rockchip: fix SDIO WiFi on the Sakura
- Pi RK3308B
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Abduwaris Nurmemet" <daabu@qq.com>
-Cc: devicetree@vger.kernel.org, linux-gpio@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <tencent_6C8F4D1FC13C132AAC5E8C52495606EEB208@qq.com>
-References: <20261129071403.4890-1-daabu@qq.com>
- <tencent_6C8F4D1FC13C132AAC5E8C52495606EEB208@qq.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 07:25:55 +0000
+	s=k20260515; t=1795939303;
+	bh=OCL2T3vW37ERH1KgwXp70I0Mwn9X4RVZVmhjWiMwW2M=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=D6ah0IgoqWSuR8VA+EM60a71P3E37MZAc+62FWvDvTfAzLFWepWA1/ZWGyU6kwzUo
+	 0FV9GkE+DZL4j6De3z7hAPn1PbJ898N0KCrlRKOgvuVyDw2Cv9ljoWEPwP9+h3rFh9
+	 oMeSmMwuuoY9of6Rww9ajAHOlGr3pQtSGL28q6Sg46uU3u/w+i+HzDdXS3DvF2eJbR
+	 6HxJXD3HgJX9lQz3dTdDyLg4mcFL0kJk98xwP14MDkB2qyvCMSLiE81X6O7cb7Vcp+
+	 BEmV/d09Q+uyM/U8vGwn46oEwojbIbtSi5gUoD6FUhPit5IFR0s6Yh5Gsc0juud5sW
+	 kcAQNQjVodmuQ==
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -60,124 +48,72 @@ List-Subscribe: <mailto:linux-gpio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH] pinctrl: samsung: keep bus clock enabled
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>, 
+ Sylwester Nawrocki <s.nawrocki@samsung.com>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, Linus Walleij <linusw@kernel.org>, 
+ Tudor Ambarus <tudor.ambarus@linaro.org>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
+ linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
+ linux-gpio@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
+ stable@vger.kernel.org
+In-Reply-To: <20261123-samsung-pinctrl-busclk-v1-1-6732c10a7f48@linaro.org>
+References: <20261123-samsung-pinctrl-busclk-v1-1-6732c10a7f48@linaro.org>
+Date: Sun, 29 Nov 2026 09:01:39 +0100
+Message-Id: <179593929932.20644.11152172716314554034.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] arm64: dts: rockchip: io-1v8-domains duplicates
-  rockchip-io-domain binding
-- [Medium] pinctrl: rockchip: rk3308_io_voltage_domains() omits
-  RK3308_SOC_CON0_VCCIO3
-- [Low] pinctrl: rockchip: rk3308_io_voltage_domains() skipped on
-  RK3308B re-probe
-- [Low] arm64: dts: rockchip: missing Fixes trailer for commit
-  79f2a1702441
---
+On 2026-11-23 15:59 +0000, André Draszik wrote:
+> With CONFIG_PROVE_RAW_LOCK_NESTING=y, lockdep reports:
+> 
+>     [ BUG: Invalid wait context ]
+>     irq/130-1-0025/196 is trying to lock:
+>     (enable_lock){....}-{3:3}, at: clk_enable_lock+0x68/0x110
+>     other info that might help us debug this:
+>     context-{5:5}
+>     locks held by irq/130-1-0025/196: 1, on CPU#0:
+>      #0: (&irq_desc_lock_class){-.-.}-{2:2}, at: irq_finalize_oneshot
+>     Call trace:
+>      _raw_spin_lock_irqsave+0x60/0x98
+>      clk_enable_lock+0x68/0x110
+>      clk_disable+0x34/0x68
+>      exynos_irq_unmask+0xd8/0x1c0
+>      unmask_threaded_irq+0x58/0x80
+>      irq_finalize_oneshot.part.0+0x98/0x108
+>      irq_thread_fn+0x68/0xc0
+>      irq_thread+0xd0/0x1e0
+>      kthread+0x118/0x138
+>      ret_from_fork+0x10/0x20
+> 
+> The driver enables the optional bus clock ("pclk") around each register
+> access using clk_enable() and clk_disable(). Both acquire the clock
+> framework's enable_lock, which is a spinlock_t. On PREEMPT_RT,
+> spinlock_t turns into a sleeping lock and must not be acquired in hard
+> interrupt context or while holding a raw_spinlock_t. Most register
+> accesses happen in such contexts:
 
-commit f8e62c4d74aa8aebe6ba5cff7d03a7e2c8622004
-Author: Abduwaris Nurmemet <daabu@qq.com>
+This does not apply on my pinctrl-next, probably because concurrent
+work through treewide change for devm. Please rebase and resend.
 
-> arm64: dts: rockchip: fix SDIO WiFi on the Sakura Pi RK3308B
->
-> The AP6255 (BCM43455) SDIO WiFi module is connected to I/O domain 4,
-> which is supplied with 1.8V on this board.  Without describing that,
-> the bus is left at 3.3V and either fails to enumerate (mmc2: error
-> -84) or only works at a very low clock.
->
-> Describe the 1.8V domain in the pinctrl node so the Rockchip pinctrl
-> driver programs it before the SDIO controller probes, and allow the
-> bus to run at 50 MHz.
->
-> Signed-off-by: Abduwaris Nurmemet <daabu@qq.com>
+> 
+> * The IRQ core invokes the irq_chip callbacks .irq_mask(),
+>   .irq_unmask(), .irq_ack() and .irq_set_type() with the raw_spinlock_t
+>   irq_desc::lock held.
+> * exynos_irq_demux_eint16_31() is a chained interrupt handler and runs
+>   in hard interrupt context.
+> * The gpio_chip callbacks don't sleep, so GPIO consumers may call them
+>   in hard interrupt context or with a raw_spinlock_t held.
 
-[Severity: Low]
-This fixes broken SDIO WiFi enumeration on the Sakura Pi RK3308B board
-introduced in 79f2a1702441 ("arm64: dts: rockchip: add DTs for Sakura Pi
-RK3308B").  Should the commit message include:
+Best regards,
+Krzysztof
 
-  Fixes: 79f2a1702441 ("arm64: dts: rockchip: add DTs for Sakura Pi RK3308B=
-")
-
-> diff --git a/arch/arm64/boot/dts/rockchip/rk3308-sakurapi-rk3308b.dts b/a=
-rch/arm64/boot/dts/rockchip/rk3308-sakurapi-rk3308b.dts
-> index 3473db08b9b26..e0c1c8ee6527a 100644
-> --- a/arch/arm64/boot/dts/rockchip/rk3308-sakurapi-rk3308b.dts
-> +++ b/arch/arm64/boot/dts/rockchip/rk3308-sakurapi-rk3308b.dts
-> @@ -135,6 +135,8 @@ &i2c1 {
->  &pinctrl {
->  	pinctrl-names =3D "default";
->  	pinctrl-0 =3D <&rtc_32k>;
-> +	/* I/O domain 4 (SDIO) is supplied with 1.8V on this board */
-> +	io-1v8-domains =3D <0x10>;
-> =20
->  	bluetooth {
->  		bt_reg_on: bt-reg-on {
-
-[Severity: Medium]
-Why add a custom io-1v8-domains bitmask property on &pinctrl instead of
-enabling the existing &io_domains node from rk3308.dtsi?
-
-RK3308 I/O voltage domains are already described by
-rockchip,rk3308-io-voltage-domain and managed by
-drivers/soc/rockchip/io-domain.c, which programs RK3308_SOC_CON0 from
-vccio0-supply through vccio5-supply and tracks regulator voltage changes.
-Duplicating RK3308_SOC_CON0 programming in rk3308_io_voltage_domains() in
-commit "pinctrl: rockchip: program RK3308 I/O domains before SDIO probes"
-creates two drivers writing the same GRF register and forces every unset bit
-in RK3308_SOC_CON0_DOMAINS to 3.3V, overwriting any earlier configuration f=
-or
-unspecified domains.
-
-Other mainline RK3308 boards with 1.8V SDIO WiFi enable &io_domains with
-vccio4-supply =3D <&vcc_1v8> (and vccio0/1/2/3/5-supply =3D <&vcc_io>) and =
-wire
-vmmc-supply =3D <&vcc_io> and vqmmc-supply =3D <&vcc_1v8> on &sdio, using t=
-he
-vcc_1v8 and vcc_io regulators already defined in this board's DT.
-
-[Severity: Medium]
-In commit "pinctrl: rockchip: program RK3308 I/O domains before SDIO probes=
-",
-does rk3308_io_voltage_domains() leave domain 3 (VCCIO3) under external GPIO
-control when bit 3 is set in io-1v8-domains?
-
-drivers/pinctrl/pinctrl-rockchip.c:rk3308_io_voltage_domains() {
-	...
-	ret =3D regmap_write(info->regmap_base, RK3308_SOC_CON0,
-			   io_volt_select | (RK3308_SOC_CON0_DOMAINS << 16));
-	...
-}
-
-As seen in rk3308_iodomain_init() in drivers/soc/rockchip/io-domain.c,
-RK3308_SOC_CON0_VCCIO3 (BIT(8) with write-enable BIT(24)) must also be set =
-in
-RK3308_SOC_CON0 before VCCIO3 obeys the GRF voltage selection bit rather th=
-an
-a dedicated GPIO pin.
-
-[Severity: Low]
-In commit "pinctrl: rockchip: program RK3308 I/O domains before SDIO probes=
-",
-can rk3308_io_voltage_domains() be skipped if rockchip_pinctrl_probe() is
-re-run after a deferred probe or rebind on an RK3308B?
-
-drivers/pinctrl/pinctrl-rockchip.c:rockchip_pinctrl_probe() {
-	...
-	if (ctrl->type =3D=3D RK3308)
-		rk3308_io_voltage_domains(info);
-
-	if (ctrl->type =3D=3D RK3308) {
-		ret =3D rk3308_soc_data_init(info);
-	...
-}
-
-rk3308_soc_data_init() mutates the static rk3308_pin_ctrl.type from RK3308 =
-to
-RK3308B on RK3308B SoCs.  If rockchip_pinctrl_probe() later fails or defers
-(for example during rockchip_pinctrl_register() or of_platform_populate()),=
- a
-subsequent probe sees ctrl->type =3D=3D RK3308B and skips
-rk3308_io_voltage_domains().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_9AD984A6BE6=
-0BE89025645C689A413032507@qq.com?part=3D3
+-- 
+Krzysztof Kozlowski <krzk@kernel.org>
