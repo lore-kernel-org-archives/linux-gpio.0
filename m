@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795992932;
-	b=5IPss9n9Q1fNGMwJCLKAsb+CZ2xUmYWAnQKZks/H3TymFEthKoZNLepDLRT/YibKVY+s
-	 LNjBs4tJ+DYXDGetuF4NVOhYwxmkEJbcNdZw/6bECq5KqEb/lZykqkXJeCP0SHovpjRgy
-	 Qvmoeu5KxnS+a6gzT/puFnOe/9rHMUy2xRwNIi1Tm/5kxLQeINFcll3I4aQF8AqJgrLYu
-	 7PLq44IyHJRVOLdOrOw/lhLXlhA6MC/R4iHHWXhiTrGnD4rIFPeSY7XeoyVKCSldj15UJ
-	 /OjRrh/mQaTichuuHT4f7Zylo+GIDQ/QMlgFVo1bGP2J1bX3kE5zrr4Ubahvo8kJiXw==
+	t=1795994150;
+	b=rtg6qNVBtFT88s82+bvMrm2xXKgoHQLFFMHprAlf70SUVmLt+BwZLdNjGVwavEtHwhDn
+	 v8iA+bttZutXOE3O+Jx3WnRyTqA+nto50o+SL9F2lzuS75HV6UoRynaEYp6h1yxH0ZOdi
+	 Eni6bJtNxl+gP/8+T6P9A2KwI6dq3B+DbiSkwwBSvvDddIIBcC2cNTZmqkJh0X7AdMxFB
+	 JGTcYbaA/GyRcmcNfyWfQCUdEjiXgr0NGgvJ0Ds80v2uCinQjzjWqU/Go2jfT+W/98arc
+	 KUZ9u2wJ7uQlT8FFqnzPZdbVsQ/D7NvXImnCe1gI0Xe3xKD0RdUXH50LsJ190ywV7Ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795992932;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795994150;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=nTz6Ozr8JXYKE+Z2GA7bArePdGzZAKGHS8hdHSXq/l0=;
-	b=Vgb98rNaa4kQzBzzR4nr2rpfPWKCd9DrhUxWKfgs4diWTfqko19QKlBsIgvE1KByJ9IC
-	 LN7cZ5GlfnLFHYA8ixhoGtQmPA+zNbsOR0sbKXT/ZqomAIvCw/1AogHlmGe5Bwwey3YSb
-	 F0Tnxm4tMwNMgdyLUFmLku11879lSZI+Ub7jLPLGtE/6NCkK9QyLO2px8+wH8q+gPgG0E
-	 prthn//nQ5XAC4T7mt0h20WuPcbPQca/Q8wrQI13OuwgpXj9lJFqxPYGXv5nbxGVymU8D
-	 AzVb9PeqPWfvSrWRb+iqZ7H8FqEa6t+gJ+Hq0gItVC9k8scv9CsMFlbkeifzoHfJP8Q==
+	bh=Y8/XTgh+lR0kn/RLWPQ5l2CA+poR8+Q7dSrj6BS8u+A=;
+	b=bWe2bO8gdBrMRcM2ucdpo9xLeceEAC4Csl1/yZinb59KubMju/vKoG4FjiZrSJJTXShW
+	 7TLGwi0UK8nlm9dvYBls+VAyConCWbkMf7BBQ6KVR8O/+LvjU6oFP5L8DMrn31Lcsk0Ba
+	 GJ6Ev/yRu/W4o7Bd6y00WXGozvxR8sAyWd22dmKJebOYeqBJxyy+eIYbKwcZuAInzMfif
+	 kxgq/w5xcvTXY7pyDn/Sl6xcO9ZaB86SBjv7BAZC+Fa7SyZqDA2mm3tTZxwrnjC9JSqKb
+	 bn18eQ0SMlysTOfkzdBKCS+GK4UOwjlzP7/yY+8kXNeli2yH0GJALvSf5ZdTa5oNOzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZIhhukMJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UagluI6q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54540606A31C
-	for <linux-gpio@vger.kernel.org>; Sun, 29 Nov 2026 22:55:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E4F7606A329
+	for <linux-gpio@vger.kernel.org>; Sun, 29 Nov 2026 23:15:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZIhhukMJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF9841F00897
-	for <linux-gpio@vger.kernel.org>; Sun, 29 Nov 2026 22:55:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UagluI6q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07EBC1F0089A
+	for <linux-gpio@vger.kernel.org>; Sun, 29 Nov 2026 23:15:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795992931;
-	bh=nTz6Ozr8JXYKE+Z2GA7bArePdGzZAKGHS8hdHSXq/l0=;
+	s=k20260515; t=1795994150;
+	bh=Y8/XTgh+lR0kn/RLWPQ5l2CA+poR8+Q7dSrj6BS8u+A=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=ZIhhukMJP/SAvyHGF5uASy6ao/hIYNKlHitvXwGkRszKi1KYb5sxpGgUlYKPF9Wn6
-	 mZHYIEAGTMVX2YGhSaOFIJR23aOBGEezicc6REQPayACzablesdGMWO6zT/2NqCCnY
-	 XL7mWSBWsUMMmCe644lHSK6jFh/ek3ZYfmQilNCxVH82e9aJ3F/7ljLYRiQ3rmyV0i
-	 3W0/NWjmh+bdsMCD1GBBpnusNxAg75Hj8G2yHszhpexoYWBMBG8drpah8e8B/dLxQU
-	 4ssQ2+yOakpr3wmQivZlwoE8zO+fAk2wNEyqaPPeJ8uZKdzNHKddojAnhOJSXE8Gm1
-	 fZxj8e6EbUuQA==
-Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c15ccd7fb5so6185228e87.2
-        for <linux-gpio@vger.kernel.org>; Sun, 29 Nov 2026 14:55:31 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG9fwx+3at2bvjmjwU5m871lHs2XgrMYf+0YBJDUX4WFh39BqJxezitHguXvHyc6woqaHet7J70f2lW@vger.kernel.org
-X-Gm-Message-State: APuU4Z9EXuCc6PoKLJS10Dh+824UkvFyObXq5P97bnhCunGIDy00s2qu
-	OzrHfDOE43/uOQFm5CdOMsQF/pIwakCOYALJapHkzff8xvWxjNKY26NtJ547RLT0f9fGgv1aB/V
-	IHRghq3PppnmhAt136o4VeGllPh9UwkI=
-X-Received: by 2002:a05:6512:ba6:b0:5c1:57d3:1770 with SMTP id
- 2adb3069b0e04-5c1bc663cadmr10557248e87.7.1795992930648; Sun, 29 Nov 2026
- 14:55:30 -0800 (PST)
+	b=UagluI6qzId3wL3E1As8a7nh1IcjV8Bo75I77BsVbs0EcS7D7AP415cJ0U4rXkgZw
+	 FWkxTdZ1FYAJltS1rLmIvAQu0t5bh+odU/KzetqNwT+LrgArdghjusb1qArc2jnaMM
+	 9FcxOKVo8trc/nkLCmKvyCI/LRH2PidCQWKPbVoG9rZl3mfqXKmq8IqQ5ypEvrMZ7g
+	 1Q0BYcy/PI7cmY4Buzm0OsAosDHxKx3YKiVUrpCMLOyTDcqGNyWAoZEPaT18np+Q5M
+	 2BO2Lae1Gdd5Px5WnKIjUjTGi2uWYrM976gvLboZmcE/jul5VJAVOPT3JcaaKb/hFC
+	 Q9h6Vvm+KTX6A==
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c148d4dbfbso8114298e87.3
+        for <linux-gpio@vger.kernel.org>; Sun, 29 Nov 2026 15:15:49 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHDXRtfS6wcnx1Yvz4AUyRpILxPUceoKnkzVmvEaAi/ftzCHyWtNTWniuj230uenvfxC3zKFs1zMcGD@vger.kernel.org
+X-Gm-Message-State: APuU4Z8SEbLDeZNLQDSbksExQqYErhHx897v0bWtyYQDqEQ9m8mXnUAd
+	6T51DgOpZYHkwaBa4MTBISaYn3nnRZjaidEAt5q8gcvQL7Wmc/jro3WppXsPASc+9C61zfZkMgL
+	dXWsH3H0YxMnFjv+4c8bT0rWrOu0Q1hg=
+X-Received: by 2002:a05:6512:1599:b0:5c3:3b1a:1c9 with SMTP id
+ 2adb3069b0e04-5c33b1a0266mr3336361e87.50.1795994148771; Sun, 29 Nov 2026
+ 15:15:48 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,54 +59,172 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261116-gpiolib-chip-removal-v6-0-aambrozewicz@nvidia.com> <20261116-gpiolib-chip-removal-v6-2-aambrozewicz@nvidia.com>
-In-Reply-To: <20261116-gpiolib-chip-removal-v6-2-aambrozewicz@nvidia.com>
+References: <20261117200423.19561-1-michael.zaidman@gmail.com> <20261117200423.19561-4-michael.zaidman@gmail.com>
+In-Reply-To: <20261117200423.19561-4-michael.zaidman@gmail.com>
 From: Linus Walleij <linusw@kernel.org>
-Date: Sun, 29 Nov 2026 23:55:17 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=j_Bb0daaK+igeWBNRcGCgbaTUr-RJJdbehWFvb9etvw@mail.gmail.com>
-X-Gm-Features: Aa3M54rkEcXRGLr1Ubt_FocAdo7VlrVvB1aPNrDOUWXzmwG6CdmtilIH3svHEH8
-Message-ID: <CAD++jL=j_Bb0daaK+igeWBNRcGCgbaTUr-RJJdbehWFvb9etvw@mail.gmail.com>
-Subject: Re: [PATCH v6 2/8] gpiolib: free the label of lines released after
- their chip was removed
-To: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
-Cc: Bartosz Golaszewski <brgl@kernel.org>, 
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, Kent Gibson <warthog618@gmail.com>, 
-	"Paul E. McKenney" <paulmck@kernel.org>, Herve Codina <herve.codina@bootlin.com>, 
-	Jia Jia <physicalmtea@gmail.com>, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, linux-gpio@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Mon, 30 Nov 2026 00:15:36 +0100
+X-Gmail-Original-Message-ID: <CAD++jLm3C1VZU5OSQ8OV03B-L=f=MjMnH5Sr9DF00cZ-jXKuGQ@mail.gmail.com>
+X-Gm-Features: Aa3M54rziRjS6U0BwPczBGgvFPpF8huzNxrtGmfYB6vrk6Lbc_8YUKYY1IO1KN8
+Message-ID: <CAD++jLm3C1VZU5OSQ8OV03B-L=f=MjMnH5Sr9DF00cZ-jXKuGQ@mail.gmail.com>
+Subject: Re: [PATCH v4 03/16] HID: ft260: add GPIO support
+To: Michael Zaidman <michael.zaidman@gmail.com>
+Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
+	Bartosz Golaszewski <brgl@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Jiri Slaby <jirislaby@kernel.org>, 
+	Raman Varabets <kernel-linux-20260610-80b7ab08@raman.v1.sg>, 
+	Germain Hebert <germain.hebert@ca.abb.com>, Christina Quast <contact@christina-quast.de>, 
+	Rio Liu <rio@r26.me>, Bruno Giacomazzi <brunoceg1@gmail.com>, linux-input@vger.kernel.org, 
+	linux-serial@vger.kernel.org, linux-gpio@vger.kernel.org, 
+	linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 16, 2026 at 2:47=E2=80=AFPM Adrian Ambrozewicz
-<aambrozewicz@nvidia.com> wrote:
+On Tue, Nov 17, 2026 at 9:05=E2=80=AFPM Michael Zaidman
+<michael.zaidman@gmail.com> wrote:
 
-> gpiod_free_commit() drops the consumer label only while the chip is
-> still there. A line that user space keeps requested across
-> gpiochip_remove() is released when gdev->chip is already NULL, and its
-> label leaks:
->
->   unreferenced object (size 32):
->     comm "gpio-hold"
->     backtrace (crc 7ff222d9):
->       desc_set_label
->       gpiod_request_commit
->       gpiod_request
->       linereq_create
->       gpio_ioctl
->
-> Clear the label before the chip check. The ->free() callback, the flags
-> update and the line state notification need the chip and stay under it.
->
-> Reproduced with gpio-sim: request a line, set the chip's "live"
-> attribute to 0, then close the request. kmemleak reports up to 30 such
-> objects after 30 cycles; with this change, none after 100.
->
-> Fixes: 35b545332b80 ("gpio: remove gpio_lock")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
+> Add gpiochip support for the FT260 multifunctional pins, including
+> GPIO2/GPIOA/GPIOG function selection via sysfs, and enable the
+> available GPIOs according to the active UART mode.
+(...)
+> +/* Multi-function pin functions */
+> +enum {
+> +       FT260_MFPIN_GPIO                =3D 0x00,
+> +       FT260_MFPIN_SUSPOUT             =3D 0x01,
+> +       FT260_MFPIN_PWREN               =3D 0x02,
+> +       FT260_MFPIN_TX_ACTIVE           =3D 0x03,
+> +       FT260_MFPIN_TX_LED              =3D 0x04,
+> +       FT260_MFPIN_RX_LED              =3D 0x05,
+> +       FT260_MFPIN_BCD_DET             =3D 0x06,
+> +};
 
-Reviewed-by: Linus Walleij <linusw@kernel.org>
+This is clearly pin multiplexing, by the textbook.
+
+> +/* GPIO groups */
+> +#define FT260_GPIO_WAKEUP              FT260_GPIO_3
+> +#define FT260_GPIO_I2C_DEFAULT         (FT260_GPIO_0 | FT260_GPIO_1)
+> +#define FT260_GPIO_UART_RX_TX          (FT260_GPIO_C | FT260_GPIO_D)
+> +#define FT260_GPIO_UART_DCD_RI         (FT260_GPIO_4 | FT260_GPIO_5)
+> +#define FT260_GPIO_UART_RTS_CTS                (FT260_GPIO_B | FT260_GPI=
+O_E)
+> +#define FT260_GPIO_UART_DTR_DSR                (FT260_GPIO_F | FT260_GPI=
+O_H)
+> +#define FT260_GPIO_UART_MODE_0_SET     (FT260_GPIO_UART_RX_TX | \
+> +                                        FT260_GPIO_UART_DCD_RI | \
+> +                                        FT260_GPIO_UART_RTS_CTS | \
+> +                                        FT260_GPIO_UART_DTR_DSR)
+> +#define FT260_GPIO_UART_MODE_1_SET     FT260_GPIO_UART_DTR_DSR
+> +#define FT260_GPIO_UART_MODE_2_SET     FT260_GPIO_UART_RTS_CTS
+> +#define FT260_GPIO_UART_MODE_3_SET     (FT260_GPIO_UART_RTS_CTS | \
+> +                                        FT260_GPIO_UART_DTR_DSR)
+> +#define FT260_GPIO_UART_MODE_4_SET     FT260_GPIO_UART_MODE_3_SET
+> +#define FT260_GPIO_UART_DEFAULT                FT260_GPIO_UART_MODE_0_SE=
+T
+> +#define FT260_GPIO_UART_MODE_1_CLR     (FT260_GPIO_UART_RX_TX | \
+> +                                        FT260_GPIO_UART_RTS_CTS)
+> +#define FT260_GPIO_UART_MODE_2_CLR     (FT260_GPIO_UART_RX_TX | \
+> +                                        FT260_GPIO_UART_DTR_DSR)
+> +#define FT260_GPIO_UART_MODE_3_CLR     FT260_GPIO_UART_RX_TX
+> +#define FT260_GPIO_UART_MODES          5
+
+Pretty elaborate as well.
+
+> -#define FT260_BYTE_ATTR_STORE(name, reptype, req)                       =
+      \
+> +#define FT260_BYTE_ATTR_STORE(name, reptype, req, func)                 =
+              \
+>                 FT260_ATTR_STORE(name, reptype, FT260_SYSTEM_SETTINGS, re=
+q,    \
+> -                                u8, u8, kstrtou8)
+> +                                u8, u8, kstrtou8, func)
+>
+> -#define FT260_WORD_ATTR_STORE(name, reptype, req)                       =
+      \
+> +#define FT260_WORD_ATTR_STORE(name, reptype, req, func)                 =
+              \
+>                 FT260_ATTR_STORE(name, reptype, FT260_SYSTEM_SETTINGS, re=
+q,    \
+> -                                __le16, u16, kstrtou16)
+> +                                __le16, u16, kstrtou16, func)
+>
+>  FT260_SSTAT_ATTR_SHOW(chip_mode);
+>  static DEVICE_ATTR_RO(chip_mode);
+> @@ -1067,27 +1533,46 @@ static DEVICE_ATTR_RO(suspend_status);
+>  FT260_SSTAT_ATTR_SHOW(hid_over_i2c_en);
+>  static DEVICE_ATTR_RO(hid_over_i2c_en);
+>
+> +FT260_SSTAT_ATTR_SHOW(gpio2_func);
+> +FT260_BYTE_ATTR_STORE(gpio2_func, ft260_set_gpio2_func_report,
+> +                     FT260_SELECT_GPIO2_FUNC, ft260_gpio_en_update);
+> +static DEVICE_ATTR_RW(gpio2_func);
+> +
+> +FT260_SSTAT_ATTR_SHOW(gpioa_func);
+> +FT260_BYTE_ATTR_STORE(gpioa_func, ft260_set_gpioa_func_report,
+> +                     FT260_SELECT_GPIOA_FUNC, ft260_gpio_en_update);
+> +static DEVICE_ATTR_RW(gpioa_func);
+> +
+> +FT260_SSTAT_ATTR_SHOW(gpiog_func);
+> +FT260_BYTE_ATTR_STORE(gpiog_func, ft260_set_gpiog_func_report,
+> +                     FT260_SELECT_GPIOG_FUNC, ft260_gpio_en_update);
+> +static DEVICE_ATTR_RW(gpiog_func);
+> +
+>  FT260_SSTAT_ATTR_SHOW(power_saving_en);
+>  static DEVICE_ATTR_RO(power_saving_en);
+>
+>  FT260_SSTAT_ATTR_SHOW(i2c_enable);
+>  FT260_BYTE_ATTR_STORE(i2c_enable, ft260_set_i2c_mode_report,
+> -                     FT260_SET_I2C_MODE);
+> +                     FT260_SET_I2C_MODE, ft260_gpio_en_update);
+>  static DEVICE_ATTR_RW(i2c_enable);
+>
+>  FT260_SSTAT_ATTR_SHOW(uart_mode);
+>  FT260_BYTE_ATTR_STORE(uart_mode, ft260_set_uart_mode_report,
+> -                     FT260_SET_UART_MODE);
+> +                     FT260_SET_UART_MODE, ft260_gpio_en_update);
+>  static DEVICE_ATTR_RW(uart_mode);
+>
+> +FT260_BYTE_ATTR_STORE(uart_dcd_ri, ft260_set_uart_dcd_ri_report,
+> +                     FT260_ENABLE_UART_DCD_RI, ft260_gpio_en_update);
+> +static DEVICE_ATTR_WO(uart_dcd_ri);
+> +
+>  FT260_SSTAT_ATTR_SHOW(clock_ctl);
+>  FT260_BYTE_ATTR_STORE(clock_ctl, ft260_set_system_clock_report,
+> -                     FT260_SET_CLOCK);
+> +                     FT260_SET_CLOCK, ft260_attr_dummy_func);
+>  static DEVICE_ATTR_RW(clock_ctl);
+>
+>  FT260_I2CST_ATTR_SHOW(clock);
+>  FT260_WORD_ATTR_STORE(clock, ft260_set_i2c_speed_report,
+> -                     FT260_SET_I2C_CLOCK_SPEED);
+> +                     FT260_SET_I2C_CLOCK_SPEED, ft260_attr_dummy_func);
+>  static DEVICE_ATTR_RW(clock);
+
+Is this a custom sysfs to expose and set pin multiplexing?
+
+I think this hacking needs to stop.
+
+This driver needs to be using proper pin control.
+
+If I was doing this I would spawn a new platform device,
+figure out some transport mechanism and create a new
+combined pin control and GPIO driver in drivers/pinctrl/* for this.
+
+Since (IIUC) this cannot be re-muxed from a device tree
+or similar since it's just some USB dongle, there are two
+ways to go about that:
+
+1. Do what I did in
+  commit 200e6c6e94fa786e36e4fe33eebf16b822181b99
+  "HID: mcp2221: Add module parameter to enfoce GPIO mode"
+  and control the mode with a module parameters instead
+  of custom sysfs files.
+
+2. Bite the bullet and implement some standardized
+  sysfs ABI for pin control for selected groups and functions
+  of a pin controller from userspace. No custom stuff.
+  This to be done after moving the driver over to
+  drivers/pinctrl.
+
+Keeping doing custom sysfs is not going to work.
 
 Yours,
 Linus Walleij
