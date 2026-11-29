@@ -1,53 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795945670;
-	b=cPsWB2DvjT0dKEoB6DlAf7ZGLqn0iZ1OgNRP7LCzybD13ePQykGaZD3qBiDwCCBSop6A
-	 5NR4BdkAbZIgzV6PsyL9aJEAI32mdyTOhSwhDPSxCPy01EL9BKQZ3+7kpLy65hUZeXKtm
-	 NgAnnxrQqrx98P4e9D21AA8FuQ2hXRJL0VxcOKVWaIj6KOMVI39FF1Y0WuYBbZquRuhIx
-	 PEN8dSIi+VJi0TIw1BOxp2J1h0Gmz5vZug+A068ppE2O78a9PF8XpbGOym1TWctqLXTe1
-	 JdQsL6ED5pW1gl5/8AncgQoh2qJMQWkqYw7aciL8/JjlP4NKoHICWl+imX3fBgc4MVw==
+	t=1795946489;
+	b=gfpcukUroPQog/XRSkdV9BGHcDOobGLebJULspBuymgHMUQc6Ow0A6vKJaC2rPFZtgvd
+	 Q58fFCPCNB4V70SkFgRT166RA0FHOGocIop8xG6O10jIFDBo6MqyRktxYldLjvPAwyHcj
+	 Ql7POjrsn1QKFBMhPv879AcosIeSqBtSptoHCmkFuLUdJRM05iQ+BwDm8uIESWW4HuSm4
+	 7vISKqfBEwlHs0EvL5tvSyCn/Oz0PwuuVCk7W9jRp14m35YY2zZD/KRgL4kXh6HZRjCJf
+	 kka3+d+BcJbZ0LsqDBLhuEwP9mbbD8SK3a39eny7lVA7Qd61zreAE6W2+my7+taP2Ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795945670;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=cu8pdr35kDHfaMboU1631Az+j3KTFAHUF7Dr4IulVZg=;
-	b=Ck3fistFERSMjsgIjEvw3XqjTFDPmIPJ1zCzegenPSdHE4oZg08oYqzbbmPPg0FMWaHp
-	 eH6vHa17Xe9B+6N6lP9IJ5WvtFpS7s3zqk+fJC8eEsOAcL1PByB7ExcgCLNeuPucdmkYF
-	 cZFPPNzRnzek3K39bzKTSL50B04z0+Y+s3J5/h2QIbYe0ruJQDLVs4IMALSYnp4u8d2nn
-	 ErZBfVPZ2a8DTRR8LdUxjg1/qUkOonxmgttheeSw7B+EjiFWTYcEewLUlCBMTAL9g9U4X
-	 no/I5/cR/wjyAJD5ORXaM5xhdoTHqPj6k1E2+PUBvZPWCq1RBoEAb49/nzEvgWPCNjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795946489;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=8F/jhgw1XVXrag1Fu+Qr8CWadB+PDhSC/ZydN0OgYfI=;
+	b=qDkURliyZHELEw2tHdOMa26PO1Po4jTcDN8ELvXFvpHnQ4IpmclB1evidEo2GMBqC3K1
+	 xA3LsT+TDyFn4GmxFYh3sw6+POf+W3sg7q8bO1kosZNHnbtRU2qCLr0lZEp+7p1VoXE3U
+	 NaeCE8FmCDQzQ4+FN1oY+khOXJ9IQ1TZicWLISp6J7g9wb3VE5LDTGL1XVTOX55uNWJMe
+	 HHguVBgyo7feolxLAYAOHvv3eNBxZDpKhrVlHN0jvpv6WOCkWYGlYjRGlI6dUKmnN7xO2
+	 mkXbrLltHVIAs1ODfNx+RjbH1u1nejIcgF4Srnp+gKaP3rA4WPStBCbYxm/GRsoOXug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=Zuk8drQj;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LoohfmhZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69EAD606A329
-	for <linux-gpio@vger.kernel.org>; Sun, 29 Nov 2026 09:47:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69EAD606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7595606A323
+	for <linux-gpio@vger.kernel.org>; Sun, 29 Nov 2026 10:01:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=Zuk8drQj
-Received: from user.localdomain (unknown [223.80.110.101])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 566121f94;
-	Sun, 29 Nov 2026 17:47:38 +0800 (GMT+08:00)
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-To: patrice.chotard@foss.st.com,
-	linusw@kernel.org,
-	srini@kernel.org,
-	broonie@linaro.org
-Cc: linux-arm-kernel@lists.infradead.org,
-	linux-gpio@vger.kernel.org,
-	liguangshuo@mail.sdu.edu.cn
-Subject: [PATCH] pinctrl: st: Remove the GPIO banks on teardown
-Date: Sun, 29 Nov 2026 17:47:38 +0800
-Message-Id: <20261129094738.1691730-1-202300460064@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LoohfmhZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21C3B1F00897;
+	Sun, 29 Nov 2026 10:01:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795946489;
+	bh=8F/jhgw1XVXrag1Fu+Qr8CWadB+PDhSC/ZydN0OgYfI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LoohfmhZWp19REOmzmXLuuLH+MutYcE5WPVt13jzsrNmtzQskj3aepnRzDOW2yid9
+	 AnpLYPFu7STyCE1o9dGmiolPLh4R5EMVZaZ7YPmEqPxqCxHgGq9wG8YduoMYDW7Sga
+	 Y+njns/ww6OrNjBF8iq4djxMP+VadaJLNNJYeCUoL5eHrIv3INbuXa7gIE5jqXgM57
+	 yLyQ9L44ujq5ndPfI9lXgr8xiPo0kp2rXb/eaKmPleRa0ls0bNZheU7+yF7qOohTH3
+	 5UDe9/smROHLD0jYhxcXxha56HAY+900wWzqBKUCN4ugtynKa/s58Hrak9QifuWC2A
+	 1s0lIaPegYX+Q==
+Message-ID: <sashiko-outbox-239483@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] gpio: pxa: Publish the legacy IRQ domain after GPIO
+ setup succeeds
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Tian Xuechen" <202300460064@mail.sdu.edu.cn>
+Cc: linux-gpio@vger.kernel.org
+In-Reply-To: <20261129094739.1691742-1-202300460064@mail.sdu.edu.cn>
+References: <20261129094739.1691742-1-202300460064@mail.sdu.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 29 Nov 2026 10:01:28 +0000
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -56,48 +59,58 @@ List-Subscribe: <mailto:linux-gpio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa226b3fa2e03a2kunm7a8e056f3ff263
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTUhIVkIeGhpMShpMTxkfSFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlLVUtVS1VLWQ
-	Y+
-DKIM-Signature: a=rsa-sha256;
-	b=Zuk8drQj1sM/a5FXw8juNxemLZYT2Vw4xJhoBwAy5Uyg+QnjIMgOyPb10aX96vl5+P7M0+A5FchJv6HOxdBN58MA4F6kmy9kKzA5zB9j3oe7cN4BRZhKiOI7kqbc+/5L4TsicrZrbhXk26FQ1WdQHSFQxSBTbGYsDxDXt5GDA70=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=cu8pdr35kDHfaMboU1631Az+j3KTFAHUF7Dr4IulVZg=;
-	h=date:mime-version:subject:message-id:from;
 
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+Thank you for your contribution! Sashiko AI review found no new issues
+in this patch, but noticed 1 related pre-existing issue it does not
+introduce:
+- [High] gpio: pxa: NULL pointer dereference in pxa_gpio_probe_dt() [1]
+--
 
-Each bank publishes a GPIO chip backed by managed storage. A later
-probe failure or driver removal frees that storage with the chip
-still registered. Manage each GPIO registration with the device.
+commit b66797fa4e010f68c27fe464b77da0fdb10324ea
+Author: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 
-This issue was found by our static analysis tool under development.
+gpio: pxa: Publish the legacy IRQ domain after GPIO setup succeeds
 
-Fixes: 701016c0cba5 ("pinctrl: st: Add pinctrl and pinconf support.")
-Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
----
- drivers/pinctrl/pinctrl-st.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This commit creates the legacy IRQ domain after GPIO chip registration
+succeeds, uses devm_gpiochip_add_data(), and disables manual driver unbind.
 
-diff --git a/drivers/pinctrl/pinctrl-st.c b/drivers/pinctrl/pinctrl-st.c
-index dc23599764e2..6886fcb37977 100644
---- a/drivers/pinctrl/pinctrl-st.c
-+++ b/drivers/pinctrl/pinctrl-st.c
-@@ -1565,7 +1565,7 @@ static int st_gpiolib_register_bank(struct st_pinctrl *info,
- 	}
- 
- skip_irq:
--	err  = gpiochip_add_data(&bank->gpio_chip, bank);
-+	err = devm_gpiochip_add_data(dev, &bank->gpio_chip, bank);
- 	if (err)
- 		return dev_err_probe(dev, err, "Failed to add gpiochip(%d)!\n", bank_num);
- 	dev_info(dev, "%s bank added.\n", range->name);
+> diff --git a/drivers/gpio/gpio-pxa.c b/drivers/gpio/gpio-pxa.c
+> index 17e95ee4fef64..1689a05da6c95 100644
+> --- a/drivers/gpio/gpio-pxa.c
+> +++ b/drivers/gpio/gpio-pxa.c
 
-base-commit: 4dce97c6c265544342e716e62fd24bbb232590c5
--- 
-2.43.0
+[ ... ]
 
+> @@ -637,11 +645,6 @@ static int pxa_gpio_probe(struct platform_device *pd=
+ev)
+>  	if (!pxa_last_gpio)
+>  		return -EINVAL;
+> =20
+> -	pchip->irqdomain =3D irq_domain_create_legacy(dev_fwnode(&pdev->dev), p=
+xa_last_gpio + 1,
+> -						    irq_base, 0, &pxa_irq_domain_ops, pchip);
+> -	if (!pchip->irqdomain)
+> -		return -ENOMEM;
+> -
+
+[Severity: High]
+This problem wasn't introduced by this patch, but can pxa_gpio_probe() ->
+pxa_gpio_probe_dt() cause a NULL pointer dereference [1] on a non-DT
+platform device without platform data?
+
+When dev_get_platdata() returns NULL, pxa_gpio_probe() falls back to
+pxa_gpio_probe_dt(), which dereferences the result of
+of_device_get_match_data() without checking for NULL:
+
+drivers/gpio/gpio-pxa.c:pxa_gpio_probe_dt() {
+	...
+	gpio_id =3D of_device_get_match_data(&pdev->dev);
+	gpio_type =3D gpio_id->type;
+	...
+}
+
+[1] https://sashiko.dev/#/bug/linux-ddf1292a-99b3-45e7-9575-418a500c6bcf
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129094739.1691=
+742-1-202300460064@mail.sdu.edu.cn?part=3D1
