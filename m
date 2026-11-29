@@ -1,82 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795936468;
-	b=fV28MMYRQUqqnKuB8/IQ2g16N777gHFnyVFNFTpQ4ZOcnwTM6O9D2ynM2vjSzcVK9ydd
-	 Tb6BTaTJeO9mrv1puD3XSi+jkwpsyhyc3nSwFG/1cuo/mLO+8edvO9ORX01tbobq+fMgC
-	 X1r06pGCih9Y24rWHWCQz+VmspVmiQp8qW9qbl7vCTIKiWQYj/NMP09IR0PDCr4FrcDFo
-	 8tJ7tPU1R0jB9wSLSmYUwIQ+3NqQa/9lHEQG78WBAXiHYhv/bsKDIVqndpB3cHNhKKf+6
-	 ut4PxMs9WSLHaUR2l4dInjZi5fNhADfZieUo83YFC0zYZLIrHq/UbIG3XYLY7vxMuOg==
+	t=1795936899;
+	b=0E5pkyTv2Uu4mSCEiYI5cFTtb7VJnUy4fbbDlJMxxMxmn+vcsB94l4etOe12HbrMjwGP
+	 AzfOB2mKoCZHKELdO77dM+nHrBKBJZJi9XnyiE6SltP+iLzlv2Jzk1FOzbJBF13WGlIpO
+	 051rHhuMiJAbDB+1JS88mjk+T//VNCABmNHw0PZi/TXZ6ocmZbDJoWsNxKoLPposUkGE/
+	 do5FM08m7Jk37el3qK/cGfcKvxpe3wZfpin6pVIl4mgAD6pXptJaXKGdfTVlqQ17AkqVF
+	 nrT7SsJj2iOVLPjFy5DLQSc6awejwS6SMBHrkvBgkwsaQ9NZw5POBl6+o/eCALH5Ttw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795936468;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=gXml6NWKtz+O5KupH39/0iTiN7o2XelyyosnFgNWACQ=;
-	b=kuCW4aOEOi/VHo+xlw4VwKJ4M0XePW7dmgLSjyIiLuBpaN2AsVrqABfL1DBbConupXpK
-	 Wj4xzDSF5bHtWVHnt7OKA3OA9sej7NKLISUf0QPZJwMqq4bLsToUTIBZaqJ3hS18EHByF
-	 969yI6Ww+2fE47gXASfU7yf0p2uT3IuikSw6qdMwT7TuYuHQxxWPBmnl/bFjcKae+f+EA
-	 6bejc5xIwLn5wPZyGzuxBuENGZQarPTdgO5a3b5rJZQP7Q58tdCabyBQpGKsBdMdmpioO
-	 sw+/mV28YugrP9Li6JABzR/J3qEoXYa+4erIATKIFfEW1AMZc69SCOcQABe3yeONUAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795936899;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=5OHhMW/z4WDVAhsuSSr6ilOkR0jLtOOkAKPO/LD2ma8=;
+	b=MHoWJO10qVbK9R/SzAMrRAaHFQWKKURo0niSsLPDyiGtk3dVYkXkxOtZQQrj/Q2Z2azS
+	 qouXoqM3uXcqgkV6EkDyJKu6WcpkXZOvO/oODFa8rXsa5M8XaBxk9YY0bFG83eFMXc0h9
+	 NvCJgYEW5Z6YOuoZw4Om4FR4EtWhz2lawhrL8WkiKSgiTk9lBjBTqJsqJcVOqIEF5gr33
+	 9GB6TZn8m863g94xqAHOWNpzW/yi3Pys1dVefCvIDV/Falbcl/10Gs6Eer8gZlFOW9AZj
+	 ib2Oflc6DdHsFIfuDQ3sLG4y4QvV1i9YF4KEq3usrwRljfPCyXQ/W1QxIHfUtzQe76w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=WJQOilou;
-	arc=none smtp.remote-ip=162.62.57.137
-Received: from out162-62-57-137.mail.qq.com (out162-62-57-137.mail.qq.com [162.62.57.137])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hxwnaYne;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7C89606A31C;
-	Sun, 29 Nov 2026 07:14:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7C89606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41BDF606A31C;
+	Sun, 29 Nov 2026 07:21:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=WJQOilou
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1795936456; bh=gXml6NWKtz+O5KupH39/0iTiN7o2XelyyosnFgNWACQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WJQOilouR7+1j4LAA/JjQHBXciiU9obi8W7Sh7Lgy+GaM6KOrlBbw/fAThDAlAtZ5
-	 //4eRqCnmXFFOEaFtjJ6LZLxXmunGPhMwVX2lRZ+XcPKiIzBg8pKGIFHGNkGh+JcDm
-	 AjwFXM9s3i9JZAWPRrhJaAagc8a2rbin2ZrHlrNw=
-Received: from radxa-dragon-q8b.lan ([2409:8a7c:822e:e151:387e:72f8:fd6d:7686])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id 3839D4C8; Sun, 29 Nov 2026 15:14:03 +0800
-X-QQ-mid: xmsmtpt1795936452t3q75q042
-Message-ID: <tencent_6C8F4D1FC13C132AAC5E8C52495606EEB208@qq.com>
-X-QQ-XMAILINFO: MDbayGdXPuoel/+IxxE5kHVn9mQzvPlJZdcFN2UVLb7ptpTP+b0WUS9sv+C3Df
-	 3YAEApEaED8VeCnz9d+P+LZjQeKo+h+nl/M0uekomL4Cp2BoSIH/4UJ1BftiSqbo7DznyuhJIHA/
-	 cSLKlvwLx4NLnn55QFls5xye6AkF5J/aBfI2TBRuvoTs9QOgzE+sSuyRDvqsHFLn8LIsFzvAXz6A
-	 xPh+gDLhpaLHSduX+vFotwxFpd02a9FdU+bLFcKWGXAm1oNFbKAHiznF589bT/bkRJc/MZjjiuVQ
-	 NmmO2J+14qvEr27dr/5G1tapbsMrhovGl+J8j+iZGMtRbpKQe1qqeuBp1W7omO37Av9rNlbnTKu7
-	 MGfRtoTDSZR0L8OC9U4w9Szsm942PL4Dfl68ix2nMhl/TPvS1FwG1VJOJVw84FPzd80jdu51MkBQ
-	 +ESDxOyHmLAb8WybRTqiXVJa7AQ7H40sCV65RTV4Udi5hL4VE7JhvZ02kSIbT1OyANl05JMeX9YR
-	 IivlOMAtI+Dx8jER4v6fR/GLoZH6W5WFs2SO6nW7IibgdCkae6qRdarPEvbxU37+d2tb/oV9vSKd
-	 kWMGXjm5bu/kcTHMBBs9SSHWVtHqA2Npl9VCBgZfgzKX4C+biyS9pkkHVtRnZw5rmUwTemwtAyaW
-	 RwxkrlHzwqzJUJJQ1XEqHHEwXstJ44uDOTvHe+Ikut9FMRH9gICkkOu803dVDtJ9ptiBagX54aja
-	 uTc/rwMDIBhcOnIwUdS7LTiH4GlX4Qau9Mlv3FIjmGYXs7qj6gEIiGoz8ohTQx06JvMwq491xSQm
-	 9MQdlWUcbB02OCyrh4XrLMXYkjNDH4SLe6gR68gTpibVs304JpF1rTgUItRn1b9doHMzzJnoWHEO
-	 rF/ldegDn/316RxcF0XtrDqnjQHdnqXXBW8TA6Fao/IYGRKDj+sCqKiCUIS8EH8pnyP8O9Gc2cV9
-	 I0qRrKUMPdlzd2aSuDoAQJ573uHs2MLRNr+nIUAHfCMp4qNfnMWGCpVcvWzxm1pfY7HoIiN204lj
-	 F8C8AfNAmTq3e9iWd4UYKFGLO9RTpT9ldBvLJ9lFuCenvbz+6+uEQWGLc+r48R9Mfit6Vi5g==
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-From: Abduwaris Nurmemet <daabu@qq.com>
-To: linux-rockchip@lists.infradead.org
-Cc: Heiko Stuebner <heiko@sntech.de>,
-	Linus Walleij <linusw@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 3/3] arm64: dts: rockchip: fix SDIO WiFi on the Sakura Pi RK3308B
-Date: Sun, 29 Nov 2026 15:14:03 +0800
-X-OQ-MSGID: <20261129071403.4890-4-daabu@qq.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261129071403.4890-1-daabu@qq.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hxwnaYne
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 710A11F00896;
+	Sun, 29 Nov 2026 07:21:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795936898;
+	bh=5OHhMW/z4WDVAhsuSSr6ilOkR0jLtOOkAKPO/LD2ma8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=hxwnaYnerHpm9lsDIG5wEYQRrL2Y/7PSTlWyz1pAExIsp2/MJ1JX3TDoggrJihD29
+	 Dtsfds51MEFBZscZUxxHMkrr0eCjFfMu0a+G6vSf9xttuxX3B+HkjqkjmK6VAnAna7
+	 YA1o5Np12oPa4uAo43Zn/lEe8P086Khtskk1r7Ongc0IWmpTeElP4hIcr3YOZtnIjq
+	 jVbrRwSeftUCfREJZH281/DRd0B6s6aTGDLG83JtatywaTXH7fuh16DHxzMm0Qnleg
+	 4WZ/ceIY2ffx3wrknTrUUsbivr9YbBAjN9FeT9it/F+fMfFTvbWliXuv915IaCzVnq
+	 3OM/R87QbksKg==
+Message-ID: <sashiko-outbox-239358@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/3] dt-bindings: pinctrl: rockchip: document
+ io-1v8-domains
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Abduwaris Nurmemet" <daabu@qq.com>
+Cc: devicetree@vger.kernel.org, linux-gpio@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <tencent_9AD984A6BE60BE89025645C689A413032507@qq.com>
 References: <20261129071403.4890-1-daabu@qq.com>
+ <tencent_9AD984A6BE60BE89025645C689A413032507@qq.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 29 Nov 2026 07:21:38 +0000
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -85,44 +60,59 @@ List-Subscribe: <mailto:linux-gpio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-The AP6255 (BCM43455) SDIO WiFi module is connected to I/O domain 4,
-which is supplied with 1.8V on this board.  Without describing that,
-the bus is left at 3.3V and either fails to enumerate (mmc2: error
--84) or only works at a very low clock.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] dt-bindings: pinctrl: rockchip: duplicate io-1v8-domains
+  binding for RK3308
+--
 
-Describe the 1.8V domain in the pinctrl node so the Rockchip pinctrl
-driver programs it before the SDIO controller probes, and allow the
-bus to run at 50 MHz.
+commit 5e5c56b78be8b62a4f14b20538db4c1baafe14fe
+Author: Abduwaris Nurmemet <daabu@qq.com>
 
-Signed-off-by: Abduwaris Nurmemet <daabu@qq.com>
----
- arch/arm64/boot/dts/rockchip/rk3308-sakurapi-rk3308b.dts | 3 +++
- 1 file changed, 3 insertions(+)
+dt-bindings: pinctrl: rockchip: document io-1v8-domains
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3308-sakurapi-rk3308b.dts b/arch/arm64/boot/dts/rockchip/rk3308-sakurapi-rk3308b.dts
-index 3473db0..e0c1c8e 100644
---- a/arch/arm64/boot/dts/rockchip/rk3308-sakurapi-rk3308b.dts
-+++ b/arch/arm64/boot/dts/rockchip/rk3308-sakurapi-rk3308b.dts
-@@ -135,6 +135,8 @@
- &pinctrl {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&rtc_32k>;
-+	/* I/O domain 4 (SDIO) is supplied with 1.8V on this board */
-+	io-1v8-domains = <0x10>;
- 
- 	bluetooth {
- 		bt_reg_on: bt-reg-on {
-@@ -193,6 +195,7 @@
- 	non-removable;
- 	no-mmc;
- 	no-sd;
-+	max-frequency = <50000000>;
- 	status = "okay";
- 
- 	brcmf: wifi@1 {
--- 
-2.47.3
+This commit documents an io-1v8-domains bitmask property in the Rockchip
+pinctrl binding to select 1.8V I/O domains on RK3308.
 
+> diff --git a/Documentation/devicetree/bindings/pinctrl/rockchip,pinctrl.y=
+aml b/Documentation/devicetree/bindings/pinctrl/rockchip,pinctrl.yaml
+> index 81747bb530569..0aaea2c690c7c 100644
+> --- a/Documentation/devicetree/bindings/pinctrl/rockchip,pinctrl.yaml
+> +++ b/Documentation/devicetree/bindings/pinctrl/rockchip,pinctrl.yaml
+> @@ -76,6 +76,15 @@ properties:
+> =20
+>    ranges: true
+> =20
+> +  io-1v8-domains:
+> +    $ref: /schemas/types.yaml#/definitions/uint32
+> +    description: |
+> +      Bitmask of I/O domains supplied with 1.8V instead of 3.3V.  Each s=
+et
+> +      bit selects the corresponding I/O domain (bit 0 is domain 0).  If
+> +      omitted, all domains are assumed to run at 3.3V.  Currently only
+> +      implemented for the RK3308, where the mask is programmed into
+> +      GRF_SOC_CON0 before the SDIO controller probes.
+
+[Severity: Medium]
+Does io-1v8-domains duplicate the existing
+rockchip,rk3308-io-voltage-domain binding in
+Documentation/devicetree/bindings/power/rockchip-io-domain.yaml?
+
+RK3308 I/O domains (vccio0-supply through vccio5-supply) and GRF_SOC_CON0
+(offset 0x300) are already modeled in arch/arm64/boot/dts/rockchip/rk3308.d=
+tsi
+and managed by drivers/soc/rockchip/io-domain.c (soc_data_rk3308 and
+rk3308_iodomain_init()), which queries the supplying regulators, registers
+voltage-change notifiers, and sets RK3308_SOC_CON0_VCCIO3.  Adding a raw
+register bitmask property on the pinctrl node creates conflicting ownership
+of GRF_SOC_CON0 between pinctrl-rockchip and rockchip-iodomain and encodes a
+driver probe-ordering workaround into the binding.
+
+In addition, the property lacks a rockchip, vendor prefix and is exposed at
+the top level across all Rockchip pinctrl compatibles rather than being
+restricted to rockchip,rk3308-pinctrl.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_9AD984A6BE6=
+0BE89025645C689A413032507@qq.com?part=3D1
