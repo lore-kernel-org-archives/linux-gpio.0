@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795945667;
-	b=bu+WuJJswzrUAYs6BBYoutZSc3Mvz5RBdektuhykP2YlR4p/+MFkqwW9N15nyh1tYCmw
-	 M3bPocbn0rATMQcYK7I5fUZqxvq0MjCIrAdU2wxSUIV4u47k4autJXq8HMh2KjNCYZtLm
-	 pMOQxFyO319G8HAdm7HWg8FVwFoGDM415n87ihNcbtpCSA0wFsupWxvbnjTdfCZ5fun6p
-	 xJhwrc5uRxxSedm26TGb/qmwLjN93iEcr9rcNCg21oDvpMJTDod0h/EVFI1Un6yTfmrDl
-	 y+tCR40Os06scc2DW8eROETrtQxCVab27Wmk4MKtn0XRVWGUVuKdZR7rilyEuT6IxLg==
+	t=1795945670;
+	b=qhMN6oSo541kdZapLgXHV5Q9oz5N54TiUCQ85y0Vpi87Lo8dLY317olNWWN2mzxeOrCp
+	 doP49Vh4YJMTPL8+/L11ZGbdDWwWCMHiXrDdzRrUsayQxZeZ+JwaAYJTXZi1s0ROyZ14z
+	 KVM6T/6PHvEiNsKcIlAss7kDTqs17M9zRoi28bwLdg67fsREeCiNQyjpwleLd8EOE6v3m
+	 mFMtEfMjiVePhNNZNhjaKZCO20dCAFbrYp1bPFtnk7SKYBpT9ZeeyvsHbyWps9ILTTlUM
+	 uxtyEuILVmNOHCjHL2Lf0jiq7vMm1tAyKay9Y14UGHT+ALab3ZoVO9D6zQpShEEKIdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795945667;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795945670;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=ioRIzOjQ6yeKou8qGmWnrYdkAqUH9GSicG+bO/SIoZg=;
-	b=pPdLsItgL2i/0zim0YQSpC1efvHm8GdiyK8hxw+u7UFdiEXcPMyrMBBljYV8MfZ/oe0L
-	 woJUwaZmYKwVVP0GkIsP0yuhFShBKPwG2VyKSPf60b39Ft3pWbfunUM/rcqHLLZFC/fuI
-	 5rFB5eh5GnB2EcoAagSIwKe8GyjimCUm2eRxKDROIHNVy+ZxnhJOB2M9DdtzQkQ7M5EvZ
-	 25ttTgiiClbJ/FA7WI9YvdOyQ3ZgUepsk2oiQWwenrF9NrVx9l5w6A2ywWnBC8zQdjxwz
-	 czREWtU/O8+3XZmdOCAy9DlGmiyxVuqAlzbh/yLceWY8tNkSq8kqKaTd7/9q4lq8wwA==
+	bh=3aADoBbWscmd4GDv0myH6/ANxSFnbcpkUxDujNKC5fc=;
+	b=xMvGU2Q+KdKAPutXzjhGVbcqRPeFBit2Bs78FPdyK+Jr9tqagcnVjBG1oLyqy93gLygr
+	 Zha5FF+zC1ORrMeZkAOV6RTB5z2DF1hT4U8RgenWEKHyKwkFPK+kD4js6nYUa8ZLH7QE8
+	 vxSm0pP5Tmyg4aaUDhNoTYyxc8W6LhlsqUZ6vaTaDnOmbt8ZnQI+4xnuqC97mUSacaapO
+	 Hg2mZN/kDufsvoAFg5L1RHLRI/dKgjVm+n0DexUfi+yXat8Vfs/LfMF5oyw4nr38e2EGo
+	 pSTIV7ZGlbwMDglPUDMepi/cAxehWRrmao4NmKEKZJHhGQ8ikH0EfdM+AfLSgHFw+hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.sdu.edu.cn;
 	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=LAOJp3TZ;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=STqcuYLr;
 	arc=none smtp.remote-ip=45.254.49.198
 Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA4C3606A323
-	for <linux-gpio@vger.kernel.org>; Sun, 29 Nov 2026 09:47:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA4C3606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 370DB606A325
+	for <linux-gpio@vger.kernel.org>; Sun, 29 Nov 2026 09:47:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 370DB606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=LAOJp3TZ
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=STqcuYLr
 Received: from user.localdomain (unknown [223.80.110.101])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 566121f93;
-	Sun, 29 Nov 2026 17:47:37 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 566121f95;
+	Sun, 29 Nov 2026 17:47:40 +0800 (GMT+08:00)
 From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-To: linusw@kernel.org,
-	afaerber@suse.de,
-	mani@kernel.org,
-	andy.shevchenko@gmail.com
+To: robert.jarzmik@free.fr,
+	linusw@kernel.org,
+	brgl@kernel.org,
+	haojian.zhuang@gmail.com,
+	arnd@arndb.de
 Cc: linux-gpio@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-actions@lists.infradead.org,
 	liguangshuo@mail.sdu.edu.cn
-Subject: [PATCH] pinctrl: actions: Unregister the GPIO chip on unbind
-Date: Sun, 29 Nov 2026 17:47:36 +0800
-Message-Id: <20261129094736.1691718-1-202300460064@mail.sdu.edu.cn>
+Subject: [PATCH] gpio: pxa: Publish the legacy IRQ domain after GPIO setup succeeds
+Date: Sun, 29 Nov 2026 17:47:39 +0800
+Message-Id: <20261129094739.1691742-1-202300460064@mail.sdu.edu.cn>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
@@ -59,44 +58,106 @@ List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa226b3f41f03a2kunm29d95a773ff262
+X-HM-Tid: 0aa226b4007703a2kunmbbe76da13ff269
 X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCTE5CVk0eGUJDSE5KHRpITFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
-	NDTFVKS0tVS1kG
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCTB9JVkxLHktLTEJMGk5KHlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlLVUtVS1VLWQ
+	Y+
 DKIM-Signature: a=rsa-sha256;
-	b=LAOJp3TZwOo2fevjLY1htIxr3JpByczshzUOmsc8aacqxJG52BT2yW29nI4Z3lZku6bxEVNhiWx5AOxxTHnhU9qo9vGTm+nIeWmhIIYyt9P/+7UZ2QlekyVlSLOqoHn1gzi9GCJ9Ghqf9+aQ006CoGDEEbvNhUFGwG0ZmxWKxSs=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=ioRIzOjQ6yeKou8qGmWnrYdkAqUH9GSicG+bO/SIoZg=;
+	b=STqcuYLrqZOuEhAXvQX1r9f8fN2KiV+AgUz6LkS9LkVx+BzS7CSkGjRJnOTskeXYK8Xk+RL8V3HO/CMV0eZynkX0BsOtF4PjcCA2D/aTuIXJhBQqPYhCtiT6GPde8RpiL19YKDgRw56KoUYvIcaIE8xMUzmGYhI/+bikyDFhZxU=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=3aADoBbWscmd4GDv0myH6/ANxSFnbcpkUxDujNKC5fc=;
 	h=date:mime-version:subject:message-id:from;
 
 From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 
-The Owl GPIO chip is embedded in the device-managed pinctrl data.
-Register it with devres so gpiolib drops the chip before that data
-is released on unbind.
+Probe errors and manual unbind can leave the legacy IRQ domain pointing
+to the old GPIO controller.
+Avoid leaving the IRQ domain behind on probe errors by creating it after
+the last fallible GPIO setup step. Defer GPIO-to-IRQ lookups until then
+and keep the built-in system GPIO controller bound once its IRQ and
+syscore users are active.
 
 This issue was found by our static analysis tool under development.
 
-Fixes: 33257f860a13 ("pinctrl: actions: Add gpio support for Actions S900 SoC")
+Fixes: 7a4d5079baf2 ("gpio: pxa: parse gpio from DTS file")
 Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 ---
- drivers/pinctrl/actions/pinctrl-owl.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpio/gpio-pxa.c | 25 ++++++++++++++++++-------
+ 1 file changed, 18 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/pinctrl/actions/pinctrl-owl.c b/drivers/pinctrl/actions/pinctrl-owl.c
-index c6d99af6b8ee..e3cef137506c 100644
---- a/drivers/pinctrl/actions/pinctrl-owl.c
-+++ b/drivers/pinctrl/actions/pinctrl-owl.c
-@@ -917,7 +917,7 @@ static int owl_gpio_init(struct owl_pinctrl *pctrl)
- 		offset += port->pins;
+diff --git a/drivers/gpio/gpio-pxa.c b/drivers/gpio/gpio-pxa.c
+index 17e95ee4fef6..1689a05da6c9 100644
+--- a/drivers/gpio/gpio-pxa.c
++++ b/drivers/gpio/gpio-pxa.c
+@@ -248,8 +248,15 @@ static bool pxa_gpio_has_pinctrl(void)
+ static int pxa_gpio_to_irq(struct gpio_chip *chip, unsigned offset)
+ {
+ 	struct pxa_gpio_chip *pchip = chip_to_pxachip(chip);
++	struct irq_domain *domain;
+ 
+-	return irq_find_mapping(pchip->irqdomain, offset);
++	/* The GPIO chip is visible before the legacy domain is initialized. */
++	domain = smp_load_acquire(&pchip->irqdomain);
++
++	if (!domain)
++		return -EPROBE_DEFER;
++
++	return irq_find_mapping(domain, offset);
+ }
+ 
+ static int pxa_gpio_direction_input(struct gpio_chip *chip, unsigned offset)
+@@ -370,7 +377,7 @@ static int pxa_init_gpio_chip(struct pxa_gpio_chip *pchip, int ngpio, void __iom
+ 		bank->regbase = regbase + BANK_OFF(i);
  	}
  
--	ret = gpiochip_add_data(&pctrl->chip, pctrl);
-+	ret = devm_gpiochip_add_data(pctrl->dev, &pctrl->chip, pctrl);
- 	if (ret) {
- 		dev_err(pctrl->dev, "failed to register gpiochip\n");
+-	return gpiochip_add_data(&pchip->chip, pchip);
++	return devm_gpiochip_add_data(pchip->dev, &pchip->chip, pchip);
+ }
+ 
+ /* Update only those GRERx and GFERx edge detection register bits if those
+@@ -612,6 +619,7 @@ static int pxa_gpio_probe(struct platform_device *pdev)
+ 	struct pxa_gpio_bank *c;
+ 	struct clk *clk;
+ 	struct pxa_gpio_platform_data *info;
++	struct irq_domain *domain;
+ 	void __iomem *gpio_reg_base;
+ 	int gpio, ret;
+ 	int irq0 = 0, irq1 = 0, irq_mux;
+@@ -637,11 +645,6 @@ static int pxa_gpio_probe(struct platform_device *pdev)
+ 	if (!pxa_last_gpio)
+ 		return -EINVAL;
+ 
+-	pchip->irqdomain = irq_domain_create_legacy(dev_fwnode(&pdev->dev), pxa_last_gpio + 1,
+-						    irq_base, 0, &pxa_irq_domain_ops, pchip);
+-	if (!pchip->irqdomain)
+-		return -ENOMEM;
+-
+ 	irq0 = platform_get_irq_byname_optional(pdev, "gpio0");
+ 	irq1 = platform_get_irq_byname_optional(pdev, "gpio1");
+ 	irq_mux = platform_get_irq_byname(pdev, "gpio_mux");
+@@ -668,6 +671,13 @@ static int pxa_gpio_probe(struct platform_device *pdev)
+ 	if (ret)
  		return ret;
+ 
++	domain = irq_domain_create_legacy(dev_fwnode(&pdev->dev), pxa_last_gpio + 1,
++					  irq_base, 0, &pxa_irq_domain_ops, pchip);
++	if (!domain)
++		return -ENOMEM;
++	/* Publish the fully initialized domain to concurrent GPIO-to-IRQ lookups. */
++	smp_store_release(&pchip->irqdomain, domain);
++
+ 	/* clear all GPIO edge detects */
+ 	for_each_gpio_bank(gpio, c, pchip) {
+ 		writel_relaxed(0, c->regbase + GFER_OFFSET);
+@@ -722,6 +732,7 @@ static struct platform_driver pxa_gpio_driver = {
+ 	.probe		= pxa_gpio_probe,
+ 	.driver		= {
+ 		.name	= "pxa-gpio",
++		.suppress_bind_attrs = true,
+ 		.of_match_table = of_match_ptr(pxa_gpio_dt_ids),
+ 	},
+ 	.id_table	= gpio_id_table,
 
 base-commit: 4dce97c6c265544342e716e62fd24bbb232590c5
 -- 
