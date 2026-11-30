@@ -1,54 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796072979;
-	b=O2i0rTIEui9jJBEc14HzroipJt+zV8GG4MHYKevzsvx1bid+djGyqbeo4zhleo6yUZIM
-	 VkgXnaS9KIofTCl3idnJPeUM3tTrtIrDKLEIOrHr6h8gRpMpE4oN8ExqGlSzzh5WD7Mav
-	 JOoGtkcaojAUURMeGQZ6QY8rvAXL6LZ5mNasSfumuxeMKpO5k8rQ0lTLVaFOF9TzzWXRg
-	 qaebPxvWUN49+yjnW0ecgiEKENgvulyQRjSN1lf0YosHgneR9XVwf0Ec+Rmhv+9Qj7MnC
-	 7Fx4n08hbFamDhQuG174Xnyq6T3fYyN3pzdV+sQpwfQZjm3WCCcUV2t7l7gwCiDWCyw==
+	t=1796073097;
+	b=BAVS+I/y0m5QCF9k99bWCW0o70EMnnXUfz+/8/1K81sDyZbHDdZLrDbMrRuL+rvC+Fyk
+	 +Zx1C8viZkSwpTF52wbQx1g+SCpgTm4aMHSO2N+A6tOe3ur72zr4j6/0wy3wMI/CJyP0e
+	 BlevTbsPMQmfzWEUUzCV4WAmmItHg0Ie0kdT7bBslOkz/ZT/SBKj0/G8EsyHKZhC6qqzY
+	 BHFQ3LQz8Cm1acxNG6FLS8D60e/9v/mIiryXaawLCFYtw5ePOjpinrblQaUS5PVR+G06G
+	 9qrxogLuOg8W8uNdvFsiRzh1NKaxqoD6v56p8VBHZXKjK0dKbMYXx34ybWAC3SyRNOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796072979;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796073097;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=0XDo/y4IHKlvsfR2+bQ4x0fd21eO1wYvx60UxzLCdYM=;
-	b=lK0lBbQIICCiGB1ReGOYfYQC5zQ0++s5rckef5rhNRKsEWITyDFDPUe9MMH0YF2uoJnJ
-	 Q8+i/gG8U7dqGqLWLmOljcMS0SoN50Pdnh4Ly8BMa58J+hcPuy3g6ucTYevpoDerplGvq
-	 +wQvtWT1Tl8w9MeOHfj4w8YYGsLZm/ZWcFqTZEO6/qVmxw2Kju5y14QpM6/372ZkYgOTo
-	 t30iV0D7aUMah9ZkAgHQlwJwAeYjAnSI/WVJdHz52FhomfWdYYGya1rusZRejwBZx28D2
-	 jl8Kgg/Z6iGr7UJ60aOBy91nVAGajQsO13y1ltf65uP33UCHz0JuA2NKc3Xu0dDhC1A==
+	bh=6226+1RnrhcZwuvPX1roRqIFh85gyfBDZ+rU1PgEbzs=;
+	b=D0fObFOr2PMTeSKAW0vxJV7A1D4KTovcRS73kIcYrNZwJ4h78YioklaBHI6ePGrvRIF/
+	 rCZ2runlv+GRWGJpyYhTuMDozVI6g3sKoIaFyQ8Sq8tfZip+tf7nSIUn4iRfU2Ygo2VWX
+	 KoJFaZEK5TCLF6XhzLVDfzL0T3v0a/Y942DQn0WrBEgksj+IuwC/7IH3O76EpIJtHxRnH
+	 Uu00KzTWuO93hqOQjZxkdCdZqohWgByiJvd69a6a3JCEfAzz3r/Z12w0y/7ox9JMCy8IH
+	 kkrFAFBx3mqHRV62YNYQ+vMFXMWUQ5PZFBrNqGnT69uHsCrgz5eh7JHAVvCYTkAtChw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WaCU3MYT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sb+Gpvzd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 475F2606A325
-	for <linux-gpio@vger.kernel.org>; Mon, 30 Nov 2026 21:09:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFEF9606A31A
+	for <linux-gpio@vger.kernel.org>; Mon, 30 Nov 2026 21:11:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WaCU3MYT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB6F71F0089C
-	for <linux-gpio@vger.kernel.org>; Mon, 30 Nov 2026 21:09:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sb+Gpvzd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBC4D1F00896;
+	Mon, 30 Nov 2026 21:11:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796072978;
-	bh=0XDo/y4IHKlvsfR2+bQ4x0fd21eO1wYvx60UxzLCdYM=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=WaCU3MYToyAY6S59jJE0uRwNVprN7Vwx9uFd5OYgPYdNYsmbKkKbXW214mbF5ngZi
-	 /d/B0xdOjie5bem4b/fZNfr5E266rNtM2Xhi3iyt+2FjcDyoHx8tHAjr0mQWTBKw/M
-	 6Xa3uy8WLbBayrZ5CXrgptH/Pg1aNAbxrRaYLlxHNXB2zbSSydyJb4A7GKBr1F75Oq
-	 YbTv+276HdoHcCldX0/lVdl0jtEwf8t1p8mmUWIUCO0Y17VkiN0RfcI5pyVF/EsU+l
-	 tsB9Kb2CQ4kuiDx/5mjWOYssQ7/JObyvP97t6RJZGFd7sdqBYvzYTqaG4b0FpjEU6t
-	 0ApJpaMDPiFUw==
-Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3ae25c846edso74796561fa.2
-        for <linux-gpio@vger.kernel.org>; Mon, 30 Nov 2026 13:09:38 -0800 (PST)
-X-Gm-Message-State: APuU4Z9FCJwsbX4gpoRtHbZFUYCY+3/uO/4ayIGCkjCT/EgLhSTUjc/L
-	WFIgLyljp3Bmu5EElydIM0iGPvxZajmoUvE01LxvEN2fMgnkGJPghjCQP8Jw7ArVaRU2Kwxfdqc
-	5HctF3xEfikWdwUquv9FoLvXfl7Szf/Q=
-X-Received: by 2002:a05:6512:304a:b0:5be:4d35:c4c1 with SMTP id
- 2adb3069b0e04-5c1bc844ba8mr10186884e87.12.1796072977680; Mon, 30 Nov 2026
- 13:09:37 -0800 (PST)
+	s=k20260515; t=1796073097;
+	bh=6226+1RnrhcZwuvPX1roRqIFh85gyfBDZ+rU1PgEbzs=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Sb+Gpvzd0NcdHey5yduND+tYGoCv3df0kJ4bmxnfU4LIQaUU3vDaF1d8e53VsaI1G
+	 XZh2jULICw7TUERmxmsN1fJKyys+cu3JQ9I87Y3oxtRLvJ6ZWoi2wPuCpoqoYjxTKW
+	 vdgQ1EnlyjBQiTGT5X6guWag2fCbJskrF8bDsIZZr7hDIOLgnKaL3iLvErSfwiVsyU
+	 63P9FSnkWz2pJVyKDUN0BiiVesRWq1MWzPzs4L2l2OYbnO+diq7DQb/6DbshazIUxW
+	 gQWQt65lAFfbNp0Fd2jcyKXT+Bcz24pbq0X0BDZZMqOvD+LbCepC/R3OaK4hjUY5Sx
+	 7zr8JBtEPbwLg==
+Message-ID: <e8828439-9c3e-4612-a518-25b677405ee3@kernel.org>
+Date: Mon, 30 Nov 2026 15:11:34 -0600
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -58,34 +51,47 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261126154529.1599568-1-alexander.sverdlin@siemens.com>
-In-Reply-To: <20261126154529.1599568-1-alexander.sverdlin@siemens.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Mon, 30 Nov 2026 22:09:24 +0100
-X-Gmail-Original-Message-ID: <CAD++jLnq9=9Ft0y0ZQzMdv5-pJ6vHtagz+TjKita5NBYKmGp-A@mail.gmail.com>
-X-Gm-Features: Aa3M54rEkcmqaGCcA9mglWkG2Ftt_CoI1zqwJRXLdrksiROHyiZqbjn4P822dr4
-Message-ID: <CAD++jLnq9=9Ft0y0ZQzMdv5-pJ6vHtagz+TjKita5NBYKmGp-A@mail.gmail.com>
-Subject: Re: [PATCH v2 0/4] pinctrl: single: follow-up fixes from review
-To: "A. Sverdlin" <alexander.sverdlin@siemens.com>
-Cc: linux-gpio@vger.kernel.org, Tony Lindgren <tony@atomide.com>, 
-	Haojian Zhuang <haojian.zhuang@linaro.org>, linux-arm-kernel@lists.infradead.org, 
-	linux-omap@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Lee Jones <lee@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] pinctrl: amd: Correct irq-enable readback poll timeout
+Content-Language: en-US
+To: Linus Walleij <linusw@kernel.org>, Takashi Iwai <tiwai@suse.de>
+Cc: Basavaraj Natikar <Basavaraj.Natikar@amd.com>,
+ Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
+ Linkai Gong <gonglinkai@kylinos.cn>, linux-gpio@vger.kernel.org
+References: <20261119202909.7363-1-tiwai@suse.de>
+ <CAD++jLn+QkdT6Gi5Uv_fHJfssrZAeM=wb+FytR5sSGLQbnjkuw@mail.gmail.com>
+From: Mario Limonciello <superm1@kernel.org>
+In-Reply-To: <CAD++jLn+QkdT6Gi5Uv_fHJfssrZAeM=wb+FytR5sSGLQbnjkuw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Thu, Nov 26, 2026 at 4:45=E2=80=AFPM A. Sverdlin
-<alexander.sverdlin@siemens.com> wrote:
+On 11/30/26 15:00, Linus Walleij wrote:
+> Hi Takashi,
+> 
+> On Thu, Nov 19, 2026 at 9:29 PM Takashi Iwai <tiwai@suse.de> wrote:
+>>
+>> On Thinkpad T14s Gen6, I can't wake up from suspend via the power
+>> button any longer, and the git bisect pointed to the commit
+>> 44c232e80adc ("pinctrl: amd: add timeout to irq-enable readback").
+>> At a short glance this commit looked harmless, but the problem was its
+>> timeout value 1000: supposedly it's meant for 1 second, but
+>> read_poll_timeout_atomic() takes the argument as usecs, so it's 1 msec
+>> -- which is way too short.
+>>
+>> Correct the poll timeout to 1 second to fix the regression.
+>>
+>> Fixes: 44c232e80adc ("pinctrl: amd: add timeout to irq-enable readback")
+>> Signed-off-by: Takashi Iwai <tiwai@suse.de>
+> 
+> Patch applied for fixes because it seems correct to me.
+> 
+> Mario is a new reviewer of AMD pinctrl patches so looping him
+> in as well.
+> 
+> Yours,
+> Linus Walleij
 
-> From: Alexander Sverdlin <alexander.sverdlin@siemens.com>
->
-> These are follow-ups to commit ad2093840ca3 ("pinctrl: single: don't leak
-> group/function tables on consumer re-probe") in pinctrl/for-next, which
-> this series is based on. All three issues were found in code review
-> (partly while reviewing Lee's recent pinctrl-single series [1]). None of
-> them was reproduced, so the series is compile-tested only (W=3D1, ARM).
+Thanks for looping me in.  Interestingly enough Sashiko flagged it too.
 
-Patches applied because they look good.
+https://sashiko.dev/#/patchset/20260825030428.1685182-1-gonglinkai%40kylinos.cn
 
-Yours,
-Linus Walleij
