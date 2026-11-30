@@ -1,79 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796075768;
-	b=oj2WtbSV8GBag1qGYswLQqV8JdJWWhpHQaNC9sGgLgwE8iK0NaclMH0QfRy4pTI3Ve8T
-	 3OJfcb2/paipA+N2vmMUwNkMZMpvMfsk42RpRx9kRIAY5Jdj2ZR/DhN7+SKSb7SLYQ1gt
-	 tVzU9z5vJpkfCQcFIja7v38OPn7qUNAuj39Uwqsm3dPG8H9DM4WXAGa1DMJHyICOPt6uc
-	 /CqcNB/ixLfya0+qtnv/FrFT81VNZkYn380Rfysgr5UhwYpe4kjz2FYKLPf9gTHnEhdr4
-	 YHdWv8deY+A7WdhlCTxqWgYkFkrDStwDsOfcHV2sTTzydEAalYpRiEnBM95OfnPN8jw==
+	t=1796076145;
+	b=L4KYWtQKrl4Mu/+NbJlwXPcVszAUZgzLJZPveszJANzlEyRNV+70UPCy2HJ1nat1k0te
+	 uhQXY5vsrlsB4bBGYFsj96RdJeJ0TUZsf/gKLhBwXiiOBhVbSZATokAF3BgGjAo0P+XjX
+	 cYqPruJE9Cs4P8jDhDqBkT2dbqBBZ5KZlYHbf7ICEGfG6BZhIEa61YTYLHDGjxN1g4Vai
+	 hJBC8qmuls4KiO344FVdjYhMQwmzfxrOru+xWJM/qz/PK6e3dS4KjaZUuxJAOQMJOb/0L
+	 2OPPuy4CIhsJbvj1/r19PWzi2KkAlg1xHB6IZuFLvImhuD1wHqp4g0m0ZyDyTYGM/zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796075768;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=6T5L2LYXAh7ZX+jIYcvy2w80tm1VklZ2oMAlOzE5JKE=;
-	b=aBfjMMRj4w2zv2czDBbywgqACqu64lMaNdlg4xU2kTiUWQbGxL1GRRSohecx8AQFzs2m
-	 bhN8cFKK6kePj1119kC3Z0SbzS/mqCnAnPLbs6KZREHyj1VIeJKTv3yE2c/XEcYuUBFGc
-	 Hbyg2crbkEbIMARim7+SKvxVbu8tw2q78i01uzLjMcjNKTbBI2IuQVHuJ/iPFM16NPg01
-	 5WR/zFthPLHgqZ5Mw+On8xZnqSQHgdknkl9/dlvBrz1n+DMajvYKHKQum4TAYfKkAQFad
-	 HQ2Wt24MrCxMHWKYMd66BHPE8M9pCUqc3HbZNmfQMj9Y+8X4wRZcDCcTx/ZXf0NsqIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796076145;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=9tDjbMb/bfdjcwJjMZFbNsBNxygkSMe4hLF66c5leBI=;
+	b=TzVpBvk1wtr/vXJiLfYmFbRyGuyZsJoYt2DY5ufqEgwIetZyMKWfd9R5MUbpWa6fjgHo
+	 OwaOYkiAFZ3UHa8OkbQN7dOgpurmyFrLt8aNrM3JPDZRlPY9G8Sxu0XfDg+wON74hbxyw
+	 4Yf64Zr4DmtVpzlcMh6T6ukVA6u3DcAGGPbhUKPO5MXkdOlQVDRWYPlCxCfwYVlMUW3rU
+	 ZoP4CkvrQ4qXDhFayUN6b9DLv10Mhh9zj5djGIELhgPqUfNw9HbjYhRbU8PlslqkWiUjf
+	 0A2Lk0JrzjMT0TyeZsNaAa5BRS+HBYvCHmVB6/qtz29UH67xy1//6neRQpoBk2IIsHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UgGZIy9P;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gs2QH8Xq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E785606A320;
-	Mon, 30 Nov 2026 21:56:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E785606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B04C5606A327
+	for <linux-gpio@vger.kernel.org>; Mon, 30 Nov 2026 22:02:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UgGZIy9P
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796075767; x=1827611767;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=6T5L2LYXAh7ZX+jIYcvy2w80tm1VklZ2oMAlOzE5JKE=;
-  b=UgGZIy9P7i1obFQjyOUoU4LaVp0fXmaxL39NqOqfndDvpNH5I0vfV5Wo
-   50jwEEtEWMILBTZ/F2fSoBypYfOnb9UfvgqLSPvtYQhrBoj5JM/wYNArV
-   zP6Tra56u6TCYD4FjKPWjIM3P7oIMeTFikfdqpz5IwYtNoqJ3XEQFBk/R
-   nO8pCfUZp0StYgPOauYkxAXditDmvfZ5JIK7/s2mNjkOCf3WuHEIpFYbG
-   zxj9D/r1cv4mKu4ygT2y83eia8tCS7l1C1XW6FuWPGPz2mYTvuWKS/78G
-   4E7FsGGt8BrBqHHSa9AzvePfUtbaI/oq/bc21vtkOe9vinuY9HLhm0MvG
-   Q==;
-X-CSE-ConnectionGUID: aubptvE4TKaPstkY6hA2Ww==
-X-CSE-MsgGUID: mG9WMA2/RGiE5IYRbp/cvw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4992641"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4992641"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 13:56:07 -0800
-X-CSE-ConnectionGUID: 8Jlv/kd0S4esclVcQLDTnw==
-X-CSE-MsgGUID: VDyKwu9/S9eN+AxuHVbi2Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="13053429"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa006.jf.intel.com with ESMTP; 30 Nov 2026 13:56:06 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xY9Lv-00000001bc9-0bUt;
-	Mon, 30 Nov 2026 21:56:03 +0000
-Date: Tue, 1 Dec 2026 05:55:13 +0800
-From: kernel test robot <lkp@intel.com>
-To: Pengpeng Hou <hppiscas@163.com>, linusw@kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, andrea.porta@suse.com,
-	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	hppiscas@163.com
-Subject: Re: [PATCH] pinctrl: rp1: select GPIO IRQ and MMIO regmap support
-Message-ID: <20261201055259.DmcqG333-lkp@intel.com>
-References: <20261130125741.77341-1-hppiscas@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gs2QH8Xq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 567191F0092F
+	for <linux-gpio@vger.kernel.org>; Mon, 30 Nov 2026 22:02:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796076145;
+	bh=9tDjbMb/bfdjcwJjMZFbNsBNxygkSMe4hLF66c5leBI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=gs2QH8XqTD0TZwm1IHqj4un6OyZ0bSsMbsBsvvaisNtl9akntJiUFyHYyAzXvCtGZ
+	 PhZR0CMf2FRVHDLrYxLGnI52UfPSdrxTWJ1z2zXaDWm3abKPZlwjKKbbCQ/SB71RlO
+	 RvuO3MMkE/Jemi9TbJ083RCK2RAgbOSEo1fKLtJbVxdt8IWqE1mqmArfkeczJkBZFd
+	 DWIeqFVYQtUl7Gn9hI1uvZDoNij6R8QRIQwKPRX7sVPiufoC8CthioqcEEgGl2cyiN
+	 YpQFNErkg95gYdxLpZpxtip6dESd3ENGS/bQjrAH/5xTJ4WDoMMMH+Kcc66xB22+RE
+	 XzYzvDSXAbJ4Q==
+Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5bfbc67991cso7769408e87.0
+        for <linux-gpio@vger.kernel.org>; Mon, 30 Nov 2026 14:02:25 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErF+AfgUvf9Lr4VJt6dolX5BN4SLVmFQ7SdkC+vqJJyV9wZMyZ99Z56Jxir43+P4mH219K17emoRU0jN@vger.kernel.org
+X-Gm-Message-State: APuU4Z8yn8UucEZF3R7k9jJo/pMK0Rfah5qT5TrNZ3P1wjSAvX0NRr+t
+	JwnS6rdwuERCkHyi0uS+CIf+je4F4da3DNwbSqhyK3sZqLH1pyrFHJOrlZZupOPIyEtev3Gqj81
+	i5NR9Rek7E0EEB3Rfs0qxP18pAFWG/WM=
+X-Received: by 2002:a05:6512:23a4:b0:5c1:ac31:b0fb with SMTP id
+ 2adb3069b0e04-5c1bc686702mr10210834e87.2.1796076144108; Mon, 30 Nov 2026
+ 14:02:24 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -83,42 +59,61 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130125741.77341-1-hppiscas@163.com>
+References: <20261123-clegoffic-pinctrl-scmi-gpio-v3-0-d61f039be008@baylibre.com>
+ <CAD++jL=GRrzWy9p43FqK4WXDiTVpP_0n8sxj698csiCaA6mJ+g@mail.gmail.com> <20261126-maroon-bettong-of-energy-455a9b@sudeepholla>
+In-Reply-To: <20261126-maroon-bettong-of-energy-455a9b@sudeepholla>
+From: Linus Walleij <linusw@kernel.org>
+Date: Mon, 30 Nov 2026 23:02:12 +0100
+X-Gmail-Original-Message-ID: <CAD++jLmprmY66-AcAXHEn5_6i4ah_LCqRQ16NiznE5pfFhrFng@mail.gmail.com>
+X-Gm-Features: Aa3M54q2MrUWK7oMlkGfpUBBo04gro8ddGDx1DXvyC8mH-NPEthnLSsvcbwK8XI
+Message-ID: <CAD++jLmprmY66-AcAXHEn5_6i4ah_LCqRQ16NiznE5pfFhrFng@mail.gmail.com>
+Subject: Re: [PATCH v3 00/10] pinctrl: scmi: fixes and GPIO function support
+To: Sudeep Holla <sudeep.holla@kernel.org>
+Cc: =?UTF-8?Q?Cl=C3=A9ment_Le_Goffic?= <clegoffic@baylibre.com>, 
+	Cristian Marussi <cristian.marussi@arm.com>, Peng Fan <peng.fan@nxp.com>, 
+	Oleksii Moisieiev <oleksii_moisieiev@epam.com>, Andy Shevchenko <andy@kernel.org>, 
+	Dhruva Gole <d-gole@ti.com>, Bartosz Golaszewski <brgl@kernel.org>, arm-scmi@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Geert Uytterhoeven <geert@linux-m68k.org>, 
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Pengpeng,
+On Thu, Nov 26, 2026 at 3:03=E2=80=AFPM Sudeep Holla <sudeep.holla@kernel.o=
+rg> wrote:
+> On Wed, Nov 25, 2026 at 07:52:31PM +0100, Linus Walleij wrote:
+> > Hi Cl=C3=A9ment,
+> >
+> > On Mon, Nov 23, 2026 at 4:21=E2=80=AFPM Cl=C3=A9ment Le Goffic
+> > <clegoffic@baylibre.com> wrote:
+> >
+> >
+> > > Cl=C3=A9ment Le Goffic (10):
+> > >       pinctrl: scmi: report an off setting as not set
+> > >       pinctrl: scmi: refuse an inexact drive strength in milliamperes
+> >
+> > I applied these two as fixes, waiting for someone else to pick
+> > the firmware patches (or ACK them).
+> >
+>
+> I have moved the all Arm generic firmware drivers under drivers/firmware/=
+arm
+> (as you can see in -next). I can pick up 3,4 and 9. If 10 is the only
+> dependent change:
+>
+> 1. Can it wait for v7.6 ?
+>    or
+> 2. Would be prefer to have a branch with the code moved shared as baselin=
+e ?
+>    (so that you can take all the changes together for v7.5)
 
-kernel test robot noticed the following build errors:
+(2) is easiest, we usually call it an immutable branch.
+If you make a branch based on v7.4-rc1 and apply these patches
+on it, then merge it into your firmware branch for-next/soc and offer that
+immutable branch to me so I can pull it in too, that'd be great.
 
-[auto build test ERROR on fe6ff8d5d675c01793b9f051d16055dd4aa75244]
+This way both our trees have all the prerequisite patches with
+exactly the same commit IDs.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Pengpeng-Hou/pinctrl-rp1-select-GPIO-IRQ-and-MMIO-regmap-support/20261130-205741
-base:   fe6ff8d5d675c01793b9f051d16055dd4aa75244
-patch link:    https://lore.kernel.org/r/20261130125741.77341-1-hppiscas%40163.com
-patch subject: [PATCH] pinctrl: rp1: select GPIO IRQ and MMIO regmap support
-config: x86_64-rhel-9.4 (attached as .config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261201/20261201055259.DmcqG333-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261201055259.DmcqG333-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
->> error: recursive dependency detected!
-   symbol GPIOLIB is selected by PINCTRL_RP1
-   symbol PINCTRL_RP1 depends on MISC_RP1
-   symbol MISC_RP1 depends on OF_IRQ
-   symbol OF_IRQ depends on IRQ_DOMAIN
-   symbol IRQ_DOMAIN is selected by GENERIC_IRQ_CHIP
-   symbol GENERIC_IRQ_CHIP is selected by GPIO_MVEBU
-   symbol GPIO_MVEBU depends on GPIOLIB
-   For a resolution refer to Documentation/kbuild/kconfig-language.rst
-   subsection "Kconfig recursive dependency limitations"
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Yours,
+Linus Walleij
