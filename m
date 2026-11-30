@@ -1,44 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796049441;
-	b=AUeLSUtQGKJhU8hPaATouLMGMFK8fay6nqAwHWDSQZewIisd0TNmuW7wAbvsjnvuqu0H
-	 hPlvvnesI8OtPnO6ndYdvIA6iZITjP9OpshURrYmreQpjRSS/cgg9e5e1vukdwNGuywLv
-	 unJfKYBCiqlrzlGhuglZWoZhfjOwIoihQACqluWxf5sCZgC7B0mIEeJrso9Qn1GAPcLhJ
-	 sWYXmj4Pgv3MYj60xgy5OeWYviCkSGgCdSqYYsYi9GHff9Qkx91zgYY59fcP73yLQ/m+W
-	 oP9vLEHHxcWowm/wA3I+PKAX4F/RpYK9FchtqDb3YwlcIzI5CExayk8wfDHUrW0qq1Q==
+	t=1796050082;
+	b=ESDjq+m5opIfvvhZBavn24Lpa743d3Mq6F6Vmc0IIG42YmPm72NjY2EVScBVuY4gsknS
+	 851ONRZwVRq7cXMuXGSH7UvYS7ZlKbGkZR52vMiUTX8pRQR0rbZ5SVnla93YakuzEJbT4
+	 G/VUxj1luBoe7eFBVRg6klo/ZkeAip2qtnCd23zWg2q2ueu75j8FA+EnGfTtoncS0o7KL
+	 0Zs5BTZQOT9opYtn+Un+KXkGdhWmB1QNnJhsqWoCeNLJS4uRwSZyZQOu8a+6ERa12YB5S
+	 YulOToV7RJLpWodw6nJNe3WXBYfIgm+5lXEhBW6oy4WitkybsmkAAfhVvcUrgbPqm/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796049441;
-	h=Received:DKIM-Signature:Mime-Version:Content-Type:Date:Message-Id:To:
-	 Subject:Cc:From:X-Mailer:References:In-Reply-To;
-	bh=+IkUXVOTlOTK8P3WWCyrN5S8JwWLMnTFxn9BXBFXsto=;
-	b=B0rzAOSCQ42iFVzYm7DZ4Ziw8p2kNrSTI7OOjnmyMBjsQTwKG06QUbClDqCVm4vZGZvb
-	 6Th+FKC05C+A1tSgsV8MpGMESsjgwZSL4xeYSt5J0nZhSnlrIvxonYw0COR4W5Nirguix
-	 tWO+fuhPXEf+m+fuku0wlphL3F2Cg4dIJ8P2W/eO06/8C8ObE+I5HX7iUiojv4tnfQ3jK
-	 y30FF5Q7X+2tnU273+AZdDZCZCKY/65r7vIw6vGTB7scM8Qb7K3x9brToMQAw/GxEA6Ja
-	 BwbRwlW5M+7BpiviehVWQd+gGxt8W+YruC2pFwGCYAU1LeQOaPpzkK6w4Ly5YELs5Pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796050082;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=pSijwnVmUzmTayveq3sX41oR/hrbc9y9iPwQvNbCDmM=;
+	b=zkXrvgLTeKfv3n22mL1kDjKIpvM40glqB+7rs1EUiycK1niAjLFoFaQ+BHdOG/P6lStf
+	 bdKWS3KeXEBvpSIu9CAml363pKgH5zEy83rnw9+C2LbpyZDqicNvqy7ix08qCbWgoipqv
+	 jD9ehNJva3e1B3coqU9URCEwBuyxaNfgmMDI8cHsYCVT04rXq1cQEqByPV4jSQ86qJrv6
+	 OAQPnBHAdmLgCNykp25buGxjguw94cm+zKGHH3iffp7jffwPVqIwvrEhOuSqAKR32Meg+
+	 tcnNJtkHKHEfwvhyK47wK7u2mcDCiPl/9ltVRt9cIC13TrDIWJtjfbLyuzXy81mQLvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OyL6f7nB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=T5Dw2Ihq;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IeZZhogv;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 82047606A330
-	for <linux-gpio@vger.kernel.org>; Mon, 30 Nov 2026 14:37:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB81E606A336
+	for <linux-gpio@vger.kernel.org>; Mon, 30 Nov 2026 14:48:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB81E606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OyL6f7nB
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A89D21F008A0;
-	Mon, 30 Nov 2026 14:37:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796049441;
-	bh=+IkUXVOTlOTK8P3WWCyrN5S8JwWLMnTFxn9BXBFXsto=;
-	h=Date:To:Subject:Cc:From:References:In-Reply-To;
-	b=OyL6f7nB5Bmslvrr9Iwcd26/AL7kPv4r8mDlES6NMhmAbxpDdlUhE3GSPt+cSwMp6
-	 pt2oU6bUssEbGeqkwMLoOVOXGM6FafGcI6fcX5YXbURwmPAMRw9Y1Dag7g+O0a6dKW
-	 r30IYTUq8VnCSpUXE0LEg4BZUn9iLeEzWRt9zMDbXb8zr8bzxpCSFfk2RB5Q2ZFZz+
-	 dro97pc5O6XzWGpRPilwmwNpGzT0lPT/T8Qd1YsFbbRGadKI8gL65xyJD2GoyckGcZ
-	 Yqf8AKQERmUqxYB+DA3xHY7Y5wN2+KYXh/tmV488ClGcxfQIAzKD/ndIaBMeD5djhU
-	 bQ1W7XkIPqu9A==
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=T5Dw2Ihq;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IeZZhogv
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUD85ii1841585
+	for <linux-gpio@vger.kernel.org>; Mon, 30 Nov 2026 14:48:00 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=pSijwnVmUzmTayveq3sX41
+	oR/hrbc9y9iPwQvNbCDmM=; b=T5Dw2Ihq49t7tftD2ppmE+IlkoGnVPOkzc+37k
+	cTDmEktz3jgEJm/Z0+L5t+JYxVXmYRvHEGASVmqYd2lVL/S3nw7F0DgZ585ymw2q
+	5jVHSy3ab61ICT/pSm9Wa1j1leHH6I0y1jLjTJSoTCmnEEKzTWXyDUqpx3LF+BAK
+	RUrw1l5PO4wslF1s/B0c3aQRxwuB8Esc8SowTyQFDNqMRWuDaK2SN156X4r5WLpT
+	fsv7akjua8ruGmHJ5rG+p8b+rz7k21u9Aiw/ikFe3rqYXfuR3TshUekgqGwGA8fz
+	W58+r8z+zyB3HKO3sAW496GyInBSDnROBtM6rOJxl20rU/2w==
+Received: from mail-yw1-f200.google.com (mail-yw1-f200.google.com [209.85.128.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j972ds3pf-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-gpio@vger.kernel.org>; Mon, 30 Nov 2026 14:48:00 +0000 (GMT)
+Received: by mail-yw1-f200.google.com with SMTP id 00721157ae682-8b3030bd581so142652517b3.3
+        for <linux-gpio@vger.kernel.org>; Mon, 30 Nov 2026 06:48:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796050079; x=1796654879; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=pSijwnVmUzmTayveq3sX41oR/hrbc9y9iPwQvNbCDmM=;
+        b=IeZZhogvGFmY8PD2i1hEB7gg9Q9c33llvILzIb8EvEONbtEN4Kl2rKzyNjFGGtKXIP
+         BjseoOy2CWHYNPo1MInsZyUWM/Cse+bR+w4VOWpiJ/SSFuw37UUqZnNzKIAlsS7E3ns2
+         6akUvgj0ia/Pjv5coxQ7Abp2YqQtP5WrnUgPh70yipaKI/mX5+JIsbvnQtdE5xdhN424
+         n3kcwIuKE8SgM1dd4qDyIV1ERXX5rB0tkuLPxwzt5zSq//oLPw8+B9vH3HCwuzSH2fsM
+         DFnZnWCmJK4FXYw6UJLR1Ctp4dfUlE9W3Z55x3uYV1oog9mHZGK2BoAFzOHWYfuwX+rv
+         2cFg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796050079; x=1796654879;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=pSijwnVmUzmTayveq3sX41oR/hrbc9y9iPwQvNbCDmM=;
+        b=CZ3O7pX0gpyJo32+RMWdqVDUFw+ZU6mVMx7AHU/8w+8ETJ9g+lOs04jsT2TeKfUB6A
+         NgEsg7PUKo2zUSLcYEOHF+QWXhhIq+X371+mH5PLmdbIjI6JGyTxqxwg2I1z6+olzHLM
+         JM6Br2EMPUigcCiiBifgLEp+SQZ2Kwpb/oxMF43dvKyfiPiSxBhItZSiKMWecEj44RrI
+         JSWwig7Oev0KEOBlZENZ4xJhg7gh0a/E8UKqj9qhK3e3l7ykpiWPL2VSmAdMKUQrL4Dm
+         HRLR9ptnM09sZXbuMNK2E6o6bzAOTq5YtjEKhXO34bPObwU5gcWND9pKXayd2edH+HBo
+         eh0w==
+X-Forwarded-Encrypted: i=1; AL+hErH8/3ulhDoDWU6WTN3TUb02AfFjN+avGVtIjbMH+psCh9KewMZ8YQeiHflK82mWkY7ojqdRGIwYPifL@vger.kernel.org
+X-Gm-Message-State: APuU4Z/dvve00C/C6PHGEMBznmHHvsXSurxZG//i3YVFyrtfeWgCTQBf
+	LNHvZwaL5GGUZCX5iXZeHvjgs92BSrLLR+fFU2Pzl+5Iwdnsr4R3CpMhJnRgTx9d98iVwQO7sqA
+	0DMiX+VrdjnXJcH9rC6cVM6rUPldi/kYzTgAOt4vGBKkYRsBU7ZIbw2UUDGLyX3Bj
+X-Gm-Gg: AZFdTZeih8kxtKvM7RaYsHWLjSbgIvT9pcMc341O3wy8EgqwK6ItBkahd/bG2RHoO1X
+	J3s6Kktk+RL4sJx9xbk1fNhTDymAxDqPOQz8B3gSAOni2jOB4twJu4Z0MEwy+uSmY0jo8Ah8H8z
+	8gTRlkbMuR9s6uiTVC/Wwu9CxLbvCA7ff1K/kkDgsOdpVOoR0n/3ryaugdLVeJ5d+YjkQNSdwH6
+	OuD3b4ldxnPppraa3KWa9LRhMdOWVS+4l6NtExsASEH/X4z4xgLIsDR1ItSF8mWD8TDCIwPG8ar
+	pr9cj92M4Dp2bh85Uq2UD8xfBRID1r4r2TJdDIO4IroHtBlduO5BW/hZGtyxxDd2X/TgL7WVHRB
+	HCJ7BJC4L0nnSKg+MTpKZXzCWn6vAiA1ZOVg/I2NU0MiNJtbmpC39wW0tz5d8Bwu1RxSkij6HLe
+	uoQqVeImW1kIculyw1X2Wr5OYLAws9qmzkrqnZlUkivwMnE7EP4lhiVwMDCsmU+pY=
+X-Received: by 2002:a05:690c:a08e:10b0:8b3:90db:a83c with SMTP id 00721157ae682-8b52043c59bmr93607547b3.35.1796050079224;
+        Mon, 30 Nov 2026 06:47:59 -0800 (PST)
+X-Received: by 2002:a05:690c:a08e:10b0:8b3:90db:a83c with SMTP id 00721157ae682-8b52043c59bmr93607147b3.35.1796050078527;
+        Mon, 30 Nov 2026 06:47:58 -0800 (PST)
+Received: from brgl-qcom.local (2a01cb1d00dc7e0089167b9b97a26c96.ipv6.abo.wanadoo.fr. [2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa397asm65816214f8f.48.2026.11.30.06.47.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 06:47:57 -0800 (PST)
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: [PATCH v5 00/10] gpio: make gpiolib-shared more fwnode-centric
+Date: Mon, 30 Nov 2026 15:47:49 +0100
+Message-Id: <20261130-fwnode-for-each-prop-v5-0-2eac6c4937f9@oss.qualcomm.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -47,124 +114,177 @@ List-Subscribe: <mailto:linux-gpio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=aa8b0377918ea9b8b1966762bfc063f1d2e4ac536766a5e13b0e48b69d7d;
- micalg=pgp-sha384; protocol="application/pgp-signature"
-Date: Mon, 30 Nov 2026 15:37:17 +0100
-Message-Id: <DN8ME0YWUW7K.OMN0VMKO6B8M@kernel.org>
-To: "Andy Shevchenko" <andriy.shevchenko@linux.intel.com>
-Subject: Re: [RFT PATCH v2 04/14] gpio: rtd1625: create the IRQ domain from
- the gpio-regmap callback
-Cc: "William Breathitt Gray" <wbg@kernel.org>, "Linus Walleij"
- <linusw@kernel.org>, "Bartosz Golaszewski" <brgl@kernel.org>, "Petar
- Stepanovic" <pstepanovic@axiado.com>, "SriNavmani A"
- <srinavmani@axiado.com>, "Prasad Bolisetty" <pbolisetty@axiado.com>,
- "Tzu-Hao Wei" <twei@axiado.com>, "Karthikeyan Mitran" <kmitran@axiado.com>,
- "Mathieu Dubois-Briand" <mathieu.dubois-briand@bootlin.com>, "Lee Jones"
- <lee@kernel.org>, "Long Zhao" <longzhao@ambarella.com>, "Joseph Telaak"
- <joseph@telaak.dev>, <linux-gpio@vger.kernel.org>,
- <linux-arm-kernel@lists.infradead.org>
-From: "Michael Walle" <mwalle@kernel.org>
-X-Mailer: aerc 0.20.0
-References: <20261127145232.814492-1-mwalle@kernel.org>
- <20261127145232.814492-5-mwalle@kernel.org>
- <awnMYpXTtH7scMet@ashevche-desk.local>
-In-Reply-To: <awnMYpXTtH7scMet@ashevche-desk.local>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAJaMDWsC/3XRTW7DIBAF4KtYrIvFr7Gtqso9qi4IDAmqbRJwa
+ Koody92usgi3iA9BN9Ib24oQfSQUF/dUITskw9TCfKtQuaopwNgb0tGjLCGdLTB7mcKFrALEYM
+ 2R3yK4YSt0o3rCCjOW1S+niI4f13Zz6+Sjz7NIf6uUzJdbleQUiJeg5lightgrQNqFDNiF1Kqz
+ xc9mDCOdTnQ4mb2ZFG+YbFiCbCGcSuNk2TD4k8WIxsWL1ZLWuBEWKM4bFji2dooLYtiWbHnioB
+ xVrIX1v1RZoTzpaxmfjSK9joBXh75ua8muM74f5Jayh8hJb0urq/eTcgQa6o62XSSSlof/Fzr4
+ br7hjjBUId4+Chj7n+Wj9A6CQIAAA==
+X-Change-ID: 20260916-fwnode-for-each-prop-d7a6f90e7338
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+        Daniel Scally <djrscally@gmail.com>,
+        Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+        Sakari Ailus <sakari.ailus@linux.intel.com>,
+        Bartosz Golaszewski <brgl@kernel.org>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        "Rafael J. Wysocki" <rafael@kernel.org>,
+        Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+        Hans Verkuil <hverkuil@kernel.org>,
+        Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+        Kees Cook <kees@kernel.org>, Andy Shevchenko <andy@kernel.org>,
+        Len Brown <lenb@kernel.org>, Rob Herring <robh@kernel.org>,
+        Saravana Kannan <saravanak@kernel.org>,
+        Linus Walleij <linusw@kernel.org>,
+        Andrew Morton <akpm@linux-foundation.org>,
+        "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: linux-acpi@vger.kernel.org, driver-core@lists.linux.dev,
+        linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-gpio@vger.kernel.org,
+        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4714;
+ i=bartosz.golaszewski@oss.qualcomm.com; h=from:subject:message-id;
+ bh=r5H4GZsdygFa8TBs/fw7hSdX9vofIg5/sx0u5NT5HY8=;
+ b=owEBbQKS/ZANAwAKAQWdLsv/NoTDAcsmYgBrDYyaYel+22ukmQaXGQnl0ygx9vjUNamCziGq4
+ bi4BuI2AkOJAjMEAAEKAB0WIQSR5RMt5bVGHXuiZfwFnS7L/zaEwwUCaw2MmgAKCRAFnS7L/zaE
+ w/B/D/9AI/AYeA6w5VLG7y3rM40gOc6c7kAS00dMzSULllPBcf49Y2pjZsVt8+GA0F2zmg+diu2
+ Nw98xy+4eSy3YVPDHN5QhGdllpFGyjN5GDp0eXUaiuI+ElQxuNoU9z7HJ7/SjdqqLcuPykmgzRs
+ qurwf8pLPDC0XeswcPQZ3O89H4Av8S1m+nq31yOC9xlNbHQh7X5xL0vjzGSHn2U3manxtRPSoQY
+ k5H2aq2u/P+r15R7qeFAWU1SAriJf748t/IcjNMBY4ZDxUvUPsuaQtgCYzaqv8p33R9TeWBjXVh
+ jfzr3OfDANChPiLzcAUQbav/MprxqRGXLPyDWC+NoNAbAxq51XOM/xcJKHLPozWy10P8gZSXATI
+ Mg1nkE59V3VjFPfhEuCW/LDb4q6+vDbVH8R+x/YBRxqrBtxERiNlZYzeLblzf63NcSej/GoNNCY
+ ce/QJdFJ0rRnBfSZ8IvJVikeDKS32+PUU1mhPInXL+Ml+E3G3PB58mELkw6zO6GykAQ+83wjD+g
+ FY+VxhR/HStOdyxA75fPnYr7PTa8PWoSMUWYnOsCzFuiNa1UIxG17iExRKotAGMRKkxnmwjILfd
+ sHyV06C458PSNvU6c9i6LwJfuQ9HTB+WmI7l8X1b/lzU6QKBlrfUG2aGDgPpu4RkgjCLke9otgx
+ GWyhEOEsh5wKd0Q==
+X-Developer-Key: i=bartosz.golaszewski@oss.qualcomm.com; a=openpgp;
+ fpr=169DEB6C0BC3C46013D2C79F11A72EA01471D772
+X-Proofpoint-ORIG-GUID: wcrG441cXFUE7_QTWFY1jE6hwZP3hw1C
+X-Proofpoint-GUID: wcrG441cXFUE7_QTWFY1jE6hwZP3hw1C
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA1OCBTYWx0ZWRfX/JoDPwCif/v/
+ aj4sViNU9Ysnz8HudAtfM5LISjMGB1UBDlpbRZ02BY6oaw3eLf0aEtK5MQgPnt402ezzF0NsFzA
+ QHjxBLf6YVY3hen943cMPvVT3qpbVESe28+4AkrtxItqZKyeDlSZBkp4Rtfe7rcenGL4LRvDsGp
+ HXvFAXlZRPvR+a4bMY0wPN5FxHffN5llTM3T1yTlfkGs0T4EkAuoY7I9kcAkbnCDJKjG70Z9dfu
+ oTWV86J36stleQiqJi/ha6arK3RzOISNf6mdufs2EwJiGDtAPC4F386xYqv6APB3r67Z2sNDRRx
+ fxdUUh8Rl01zC2Yb+l6a/2CY/0nB+vMPSBfp5TFue1XYDBHG+MK9hsB74WsHzOWBp77PurV8cdC
+ wfkDm6CMSnjJbuYGtqRSJf+f+BH6ulfIEQYgnzxkmlzXv0ENK5mEQ5CMb3S7SRmqRw0UMm6Put9
+ WWfBaZSvRm+s9VBZbOw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA1OCBTYWx0ZWRfX8N/n7uX0HyPb
+ h3aoKKb/U8U1EwRFYFoly6A9wVcu2JxB1A7a7bHjylygDYUxjaQOFPF6bhzPOJW91WWkDX7xoBb
+ AxP/wELyijQKCsYiVTQ1j9nfNLIXI78=
+X-Authority-Analysis: v=2.4 cv=V5joQuni c=1 sm=1 tr=0 ts=6b0d8ca0 cx=c_pps
+ a=NMvoxGxYzVyQPkMeJjVPKg==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=bC-a23v3AAAA:8
+ a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=268TmXAmZi7PCZOmIe4A:9 a=QEXdDO2ut3YA:10
+ a=kLokIza1BN8a-hAJ3hfR:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_04,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 clxscore=1015
+ malwarescore=0 bulkscore=0 suspectscore=0 priorityscore=1501 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300058
 
---aa8b0377918ea9b8b1966762bfc063f1d2e4ac536766a5e13b0e48b69d7d
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+Currently the code in gpiolib-shared.c only supports OF nodes and uses a
+lot of OF-specific APIs. This series attempts to make the code more
+generic, ahead of extending support for sharing GPIOs to other types of
+firmware nodes, by defining two new fwnode operations, implementing them
+for OF nodes and using them in GPIOLIB in order to limit the OF-specific
+API usage to only a few places guarded by ifdefs.
 
-Hi,
+The new fwnode APIs are:
+a) property_get_names() - this closes the gap between OF nodes and
+   fwnodes: OF nodes allow users to iterate over all properties while
+   fwnodes don't advertise all properties in any way at the moment
+b) count_references() - there's currently no way of counting references
+   in an fwnode reliably: using fwnode_property_get_reference_args()
+   does not work for empty references (e.g.: phandle = <0>, <&foo 1 2>;)
 
->> +static struct irq_domain *rtd1625_gpio_create_irq_domain(struct gpio_re=
-gmap *gpio_reg)
->> +{
->> +	struct rtd1625_gpio *data =3D gpio_regmap_get_drvdata(gpio_reg);
->> +	struct device *dev =3D regmap_get_device(data->regmap);
->> +	struct irq_domain_info d_info =3D {};
->> +
->> +	d_info.fwnode =3D dev_fwnode(dev);
->> +	d_info.size =3D data->info->num_gpios;
->> +	d_info.hwirq_max =3D data->info->num_gpios;
->> +	d_info.ops =3D &rtd1625_gpio_irq_domain_ops;
->> +	d_info.host_data =3D gpio_reg;
->> +
->> +	data->domain =3D irq_domain_instantiate(&d_info);
->> +	if (IS_ERR(data->domain))
->> +		return data->domain;
->
-> This is open coded irq_domain_create_linear(). The only difference is tha=
-t we
-> propagate the underneath error code instead of decoding NULL as ENOMEM or
-> EINVAL or something like that. If this is the case, add a comment explain=
-ing
-> why, otherwise somebody will change that in the future w/o much thinking.
+The first patch adds a CLASS() for string arrays. The following 6 define
+and implement new fwnode operations. The final patch generalizes the code
+in gpiolib-shared.c.
 
-Yes! I'm going to use irq_domain_create_linear().
+Merging strategy: patches 1-8 should go through the driver core tree and
+be provided on an immutable branch to me so that I can pull it and queue
+the final 2 patches via the GPIO tree.
 
->
-> Note, it was open coded since there is no devm_*() helper for that.
->
->> +	for (unsigned int i =3D 0; i < RTD1625_MAX_IRQS; i++) {
->> +		if (data->irqs[i])
->> +			irq_set_chained_handler_and_data(data->irqs[i],
->> +							 rtd1625_gpio_irq_handle,
->> +							 data);
->> +	}
->> +
->> +	return data->domain;
->> +}
->
-> ...
->
->> +static void rtd1625_gpio_remove_irq_domain(struct gpio_regmap *gpio_reg=
-)
->> +{
->> +	struct rtd1625_gpio *data =3D gpio_regmap_get_drvdata(gpio_reg);
->> +
->> +	for (unsigned int i =3D 0; i < RTD1625_MAX_IRQS; i++) {
->
->> +		if (data->irqs[i])
->
-> Do you need this? It seems to me that irq_to_desc() returns NULL
-> and scoped_irqdesc_get_and_buslock() does nothing. Yes, I know
-> it's a tricky code.
+This series depends on the series from Alejandro Colomar adding
+strprefix() as indicated in the b4 tracking.
 
-Maybe, but I couldn't find any code already relying on that. So do
-we really want to do that here?
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+---
+Changes in v5:
+- Take the of_mutx in of_fwnode_property_get_names() to serialize
+  against concurrent modifications of the property list
+- Rebase on top of v8 of Alejandro's series
+- Link to v4: https://patch.msgid.link/20261126-fwnode-for-each-prop-v4-0-d4b370ecfd52@oss.qualcomm.com
 
-Alternatively, we could add num_irqs to struct rtd1625_gpio and just
-end the for loop at that boundary. But I'm not sure that's worth it.
+Changes in v4:
+- Rebase on a smaller bugfix subset of Alejandro's series and go back to
+  using strends() instead of the proposed strsuffix() which doesn't
+  cause problems ATM
+- Pick up more R-b tags
+- Link to v3: https://patch.msgid.link/20261120-fwnode-for-each-prop-v3-0-808e304dc73e@oss.qualcomm.com
 
-I don't care too much. I'm fine either way, but I haven't looked too
-closely if passing 0 as irq is fine.
+Changes in v3:
+- Rebase on top of v6 of the strprefix() series
+- Initialize variables managed with __free() at declaration (Sashiko)
+- Unuglyfy the usage of IS_ENABLED(CONFIG_OF) (Andy)
+- Pick up tags
+- Link to v2: https://patch.msgid.link/20261113-fwnode-for-each-prop-v2-0-4edc23d5cf50@oss.qualcomm.com
 
--michael
+Changes in v2:
+- Integrate the series from from Alejandro Colomar adding strprefix() into
+  this series as a b4 dependency
+- Reuse the existing struct strarray in the new CLASS() for string
+  arrays
+- Make sure that props != NULL in fwnode_property_get_names()
+- Replace string.h with string_helpers.h instead of including both
+- Tweak the kerneldocs (Andy)
+- Use size_add() from overflow.h
+- Mark gpio_shared_fwnode_traverse() as __maybe_unused for !CONFIG_OF
+- Return early in the OF variant of fwnode_property_get_names() if no
+  properties are defined
+- Add commit removing unused leftover code
+- Remove useless alias variables
+- Link to v1: https://patch.msgid.link/20261104-fwnode-for-each-prop-v1-0-6e28fe1c72c4@oss.qualcomm.com
 
->
->> +			irq_set_chained_handler_and_data(data->irqs[i], NULL, NULL);
->> +	}
->> +
->> +	for (irq_hw_number_t hwirq =3D 0; hwirq < data->info->num_gpios; hwirq=
-++)
->> +		irq_dispose_mapping(irq_find_mapping(data->domain, hwirq));
->> +
->> +	irq_domain_remove(data->domain);
->> +}
+---
+Bartosz Golaszewski (10):
+      lib: string_helpers: export and rename struct strarray
+      lib: string_helpers: implement a CLASS() for string arrays
+      fwnode: define the property_get_names() operation
+      device property: provide fwnode_property_get_names()
+      of: property: implement the .property_get_names() fwnode operation
+      fwnode: define the count_references() fwnode operation
+      device property: provide fwnode_property_count_references()
+      of: property: implement the count_references() fwnode operation
+      gpio: shared: remove unused field from struct gpio_shared_entry
+      gpio: shared: generalize most code to firmware nodes
 
+ drivers/base/property.c        | 115 +++++++++++++++++++-
+ drivers/gpio/gpiolib-shared.c  | 239 +++++++++++++++++++++--------------------
+ drivers/of/property.c          |  44 +++++++-
+ include/linux/fwnode.h         |  15 +++
+ include/linux/property.h       |   4 +
+ include/linux/string_helpers.h |  12 +++
+ lib/string_helpers.c           |   9 +-
+ 7 files changed, 315 insertions(+), 123 deletions(-)
+---
+base-commit: 7922eb284658942bd2414df2536cadb2a1d7831d
+change-id: 20260916-fwnode-for-each-prop-d7a6f90e7338
+prerequisite-message-id: <cover.1795695151.git.alx@kernel.org>
+prerequisite-patch-id: 82777ef50a2bc99b1e6f163a2dfcb795093d391f
+prerequisite-patch-id: f2667cbc4cf347427b2dccb23e19aefff373b3de
+prerequisite-patch-id: 62b224f17ce0f2e68e8963de1180d9764dd24fe1
+prerequisite-patch-id: 49110713d1b10ae2972ae738da383215d9be001b
 
---aa8b0377918ea9b8b1966762bfc063f1d2e4ac536766a5e13b0e48b69d7d
-Content-Type: application/pgp-signature; name="signature.asc"
+Best regards,
+-- 
+Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
------BEGIN PGP SIGNATURE-----
-
-iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCaw2KHRIcbXdhbGxlQGtl
-cm5lbC5vcmcACgkQEic87j4CH/g8FgF/QzLPRw1QNsHPvZAN/fnnf6ijRoGKKvrk
-D9KrNn+5B8qI/Q7JDDrNd/UsCsT54LiqAX0cOjVN3MHMpHInVcSDqaZcFMj5eU1j
-dEhXT0wdynTwNIqS5a6x9R8jdgtxvdgKcJ8=
-=qZL/
------END PGP SIGNATURE-----
-
---aa8b0377918ea9b8b1966762bfc063f1d2e4ac536766a5e13b0e48b69d7d--
