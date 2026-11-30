@@ -1,81 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796059739;
-	b=ncA1/A2njpta+nOTJkMLnTWIR4lepQHrKu62AM67Uh0SuiSgH47rBhGI6p0gVkxvuVPw
-	 y96kWiqbtuP0iOcnX3tc9+MV06RDztnNewOFe54OOTagfjN+iXhWEUx3UM8x3iq7xFftJ
-	 m4BYRkmAUGJBAqKH30IbtmrET90pFk1lHHoGU4omOiRPWbbhTKoLAtDo8igbx89WObsRi
-	 +0jBztPU/6zwPda2vblog9Z+PT9cYB91MHXfOFR6etqG9uQj/aDQo3oH50/Vu8pKWWbvM
-	 g+zFqzOCGe0U//evW28ArFFGDydk8I3ZTN9Cf8ZnSBu14gVP8RdB0u2WnKfrLClqZdg==
+	t=1796061120;
+	b=U7Xsy/PtqzKFdFJy/gQJi8F1KRo6YsaSwrg8Tj/6rHpjpsnNFOd49H2uRVg26YsuCflX
+	 bkPSyrmGjCTK9UB/XUU9idjAH8bxnVuJFfcuRLaPNSOrPly/UDmABxCPn5C9nZsx02V0j
+	 MA+gQUaP3c++ehtkywyj5sHUQQfqgdHOxk6gfr9oaSzA/33fDxsBBiQ4ukKRcm7w7GMdy
+	 zfAP3WlvlhrS2TBMLIl4AZRlhftIA4V5Q7vKmdcjWsksw/1xOXxzLvMztevebjnjlNDvl
+	 uA/ak1IjOy7pujlOtITTQuO8k72QfDKMHMDIlzY8f2gHBw9Y+pYcxsmNQvtUxnCcfTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796059739;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=B0EJqA2F7qkIcsL4r8AbcQvX61B3dGDkW5EfLulnVXM=;
-	b=UhTOx6lcAaYjgPEbANyRq8WwqYmkyeIzuz3eybs5Qwlni0EXn+N3XaGeblN2Wl0uKjQO
-	 LVUATnJUZX+SvMwaFTGlpBxZXpQ5Y2fJlZYBmz9uQtcuGVtd4HHOgT9933V7NyXZCnFOu
-	 3rHD7NO7HFjd8Y+7JWBk/n7svECmNGErohmm/RFDCjQ0dYPV6p7IuXcHgOBEZot4L4tle
-	 JConPiWJs/P/buX8Ozxc6XpZEpZUR3/Lo+gi66aytOIk1oFQU9qOIJu9DwcOVvhx0oSQT
-	 iOL+dlANEnGIWoZ2UHFeZ7d+vU5mGP9udvk7/+P5ZZCJwik/ME13oAWTAufdK4fLmag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796061120;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
+	 References:Date:Message-Id:X-Mailer:X-Last-TLS-Session-Version;
+	bh=Ph/vQNIyUX0KHlO3BV5AWBaKlsu5hT4dTipC6XGnsKo=;
+	b=XmQs+HIK2rPHwKKr3cIUyvCDlvLbnAhaUBMZmHkBAjGHC1P5yFd9RTcnQ3rybVb6VAP/
+	 8v6ZgBZaY6WFPlI2e1e5tcMeSDsDBtPxZ6obJ2NHH5qg53qgVBAyv0mu8UZP9xe8snmXj
+	 NjFib9VBHhUdzWRsIrXF76E822ZvnZLwFvihBB1XEUZISSZ+TJYJd8AclxgIxv/c/8oR3
+	 uQaqr+KQmM4ggISRlkFNk5CAeT6mvjdjeVnRZEZHOvhHpXlF8iK4QSrJa0E3KPHMVx1NH
+	 v7lBJ9bhioYq3P7EMVfMM6NOkKY2eresXZN24/oO4mbDaoQTpaVRpQsSaQ4HAJnMKUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h4gO6WU1;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OL0bm+QV;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DCE5606A339;
-	Mon, 30 Nov 2026 17:28:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DCE5606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48A6F606A31C
+	for <linux-gpio@vger.kernel.org>; Mon, 30 Nov 2026 17:52:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48A6F606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h4gO6WU1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796059740; x=1827595740;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=B0EJqA2F7qkIcsL4r8AbcQvX61B3dGDkW5EfLulnVXM=;
-  b=h4gO6WU1uUbh2zt0TTgNTjDhIp3KA1IHfrjGsJG+pQsaOsn3Mv66R/Qi
-   JmUeufta15TFYVusojEE/8xG6JBczKjV64aomqAXjpsxocSOChhOxY5gi
-   RIqZ1V1Acv/tIwlSV2ummlvlAgN8FA/1DvnIiZk91zCOxG2A4ulETqf6m
-   igU6L6XD+T5lNdyA3CFz2NFf3ZRXwnNL2IkDwmbBaxsX3hzP1I8Ie7GFt
-   3LCL9SxvB5lqQ2Xyk4bWgb464MgHFelwSosbd5MPTT+NhA41IJGW3/4c/
-   14ar1W21QFhzEiI+AS233Ovo6fgfC1WD+EGm4LpmC6envbuF1dV4L95uZ
-   w==;
-X-CSE-ConnectionGUID: IF91FpVlQimD7FtgVJlTHg==
-X-CSE-MsgGUID: jdffH+fBQCSwmUH3YAGTqg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4752768"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4752768"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 09:28:59 -0800
-X-CSE-ConnectionGUID: YAqOdNs6QImiL/si05tohQ==
-X-CSE-MsgGUID: ZmAaawWAShGQb2qe5T8Idw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="13375364"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.117])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 09:28:56 -0800
-Date: Mon, 30 Nov 2026 19:28:53 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Gary Wang <is0124@gmail.com>
-Cc: Andy Shevchenko <andy@kernel.org>, Linus Walleij <linusw@kernel.org>,
-	Thomas Richard <thomas.richard@bootlin.com>,
-	Daniele Cleri <danielecleri@aaeon.eu>,
-	JunYingLai <junyinglai@aaeon.com.tw>,
-	Louis Chen <louischen@aaeon.com.tw>,
-	BillyChou <BillyChou@aaeon.com.tw>, linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5 5/5] pinctrl: upboard: add device id INTC1055 &
- INTC1057 & INTC105E based UP boards support
-Message-ID: <aw2yVYfofrb6ABcw@ashevche-desk.local>
-References: <20261130-upboard-pinctrl-add-intc1057-intc105e-support-v5-0-2ca1440b4e5c@gmail.com>
- <20261130-upboard-pinctrl-add-intc1057-intc105e-support-v5-5-2ca1440b4e5c@gmail.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OL0bm+QV
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 63A0D4E41826;
+	Mon, 30 Nov 2026 17:51:58 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 1C8186007C;
+	Mon, 30 Nov 2026 17:51:58 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9441511EA0560;
+	Mon, 30 Nov 2026 18:51:49 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796061113; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=Ph/vQNIyUX0KHlO3BV5AWBaKlsu5hT4dTipC6XGnsKo=;
+	b=OL0bm+QV79RjrjCfYVO83S36gBTCfc8L4+nqwUQ3wQUn1m/gvVlC4OEyynKcuWR1g6bV9v
+	tRpzE8S+roVyN9FdPMlJmAm3lTbqRpQSXGnLLIi1Qs1KrwxPtD2XVis/2ChuKy7bRUOXCc
+	Pw6KdTXTPPejSiJwUlxTEqIUN7FZUufbESkVkQEMUKseS4KcER6bDvcgNY12I4S5Z3a1Ut
+	SRIDfhb2wi0z50jB9ReVc068pVElFQhA/fAkyvhteCAtLPvPQAmHaDDFgpWUQ+CzjCGg5x
+	WGQUdGbdZdc166kWo9R7A6jhj07KRDEXcShJ1utKSqitst4O5oWDEaX4BBY+gA==
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -85,21 +59,40 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130-upboard-pinctrl-add-intc1057-intc105e-support-v5-5-2ca1440b4e5c@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v5 4/5] pinctrl: upboard: fix I2C pinmux-select set
+ CPLD GPIO OUT not function mode
+From: Thomas Richard <thomas.richard@bootlin.com>
+To: Gary Wang <is0124@gmail.com>
+Cc: Andy Shevchenko <andy@kernel.org>, Linus Walleij <linusw@kernel.org>, 
+ Thomas Richard <thomas.richard@bootlin.com>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ Daniele Cleri <danielecleri@aaeon.eu>, JunYingLai <junyinglai@aaeon.com.tw>, 
+ Louis Chen <louischen@aaeon.com.tw>, BillyChou <BillyChou@aaeon.com.tw>, 
+ linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+In-Reply-To: <20261130-upboard-pinctrl-add-intc1057-intc105e-support-v5-4-2ca1440b4e5c@gmail.com>
+References: <20261130-upboard-pinctrl-add-intc1057-intc105e-support-v5-0-2ca1440b4e5c@gmail.com>
+ <20261130-upboard-pinctrl-add-intc1057-intc105e-support-v5-4-2ca1440b4e5c@gmail.com>
+Date: Mon, 30 Nov 2026 18:51:36 +0100
+Message-Id: <179606109674.3952238.833783133634181034.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Mon, Nov 30, 2026 at 07:25:38PM +0800, Gary Wang wrote:
-> Add support "UP Xtreme ARL","UP Xtreme i14","UP Squared Pro 7000",
-> "UP Squared i12","UP 7000" and I2C/PWM/UART/SPI pins mapping data.
+On Mon, 30 Nov 2026 19:25:37 +0800, Gary Wang <is0124@gmail.com> wrote:
+> The CPLD I2C pin mode setting through pinmux-select is not correct.
+> Should be set UPBOARD_PIN_MODE_FUNCTION on AANT0F04 devices.
+> 
+> Change UPBOARD_PIN_MODE_GPIO_OUT to UPBOARD_PIN_MODE_FUNCTION for both
+> i2c0_grp and i2c1_grp. Additionally, replace the check variable `mode`
+> with `modes` to prevent the value of `mode` from being 0.
+> 
+> [...]
 
-Split this to rename adl --> upxadlp and the rest, so you should have two
-patches out of this one.
+Reviewed-by: Thomas Richard <thomas.richard@bootlin.com>
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
+Best Regards,
+Thomas Richard
 
