@@ -1,44 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796059480;
-	b=kaWxqZHn1zN3biyHSSMx++B57NCGfR8hZzYQ1VyiD6NL6MGSZehGqAixPX5kyMH3A1RE
-	 pe0Buohrt6+9123jAUIY2NM/4B1NK/I6kV0m4zXSGCwy5O2ccHwq3H+TkNubZ1W2clf3N
-	 9oeLG1uwvpQO8nwJmXKFH1+ijsYp74EaQdPMVdTmC/BuAhLhQUl6Ltvz7pwiDbsytemmU
-	 CbXcgeyqnctbgsG3oytlUvi1WIFSJZ4wnlRFeBeytqEWCr8GpRl3Pl1lad5n5B2v5G4qC
-	 R96CUjT6ejtIroey7mgBYum3k0RwHBPI5OxKNC803+cR8Hf2IzM+esEVEj5sZn4oGTg==
+	t=1796059471;
+	b=qtfmeVbzdiLIzbJ6qP/h+MrvGsA7jIKiHEijtLFzWo1ubajM/bJTQntZ3CK6VpT+j+rp
+	 UKTFcJizvf2HSJKJrstmYx9RKVaogn7Ao6tfQcDoLF87jyHHzXiSpmSV0SRV56lG+YDby
+	 I2mP3cjJBM1FpENsf40gC5TErEr56KPFM5EQriuhxTfp+BCXyg8A1pZts1mIrjTlLMIIN
+	 0/hNbNqs6L1/p9hW/3T/SC+csogjpBEZUAiFIiqnf+aZDoF1oknfA2vbV3MV0dGlds0om
+	 IlPuhfqJFpZjX56PEFk/4falEFWkoq965XXuS8ZRiy6QUc/2sWr1HcgTeAn38wr0DnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796059480;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796059471;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=8ZHhU8+oNW4tHHdAUCZ8aGx0qsWCk2nU2LbAg412HLw=;
-	b=dEHlRqrU+x0+q5d9wTCep4fOts185srFnTRyY9hm4PyItFb8cGFwvxlBpMLTMiJdcmNd
-	 6ftHB23Jc0OCnJgqqNTcoPz/JCzE+OlnKalWb3AU/F4m/ySS3RbQexWu/dEbB7KrLOzUa
-	 HXLo598P6Z6PdYDg7ogoyFPHH4Mhx2mIObMlq7pDFGxXw0jR2XaatHP60GxJ9ySiDjr2f
-	 cxjR6wan6vpZM5Y0XFXe/bVRz6xPUic5e7S+RFv2dkvMVo8ObvHH4pwdeGAViV1K2LDXF
-	 j07ZHGTX8Own0VCSA+llYltttaE/LyNJGfscbyEB5v8b9tD3KK7gTnXQsp4Q8VCgRhA==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=L0db1mC53w0NR3cVU62mQ2VRF1NgQ+Woy2qTSP78Le4=;
+	b=MnSquBtuVI7OBrwOOI/xz807nDot6jZcjqRt4KrNid6Lk+FU4VOnGvskGehtllH30wCe
+	 BykZ90ZbRdUXUjT/x1+ckJKVe6R8blS0emai9J0Bg0zCXLHt0otACRlUm3MD34xw/uqmp
+	 INMdjtvcPopLIYpBlQpx1PwecDp9d95VfFehHLyIIt6gukrV+0LeVvCE+ME9oOxAOhTYh
+	 1evcmGO1Wexf42HEk9fVVMdUSORF1IPcSbpjaf0t7iA26jLdWlAoc5aQEGWGr8NIpAhMX
+	 pS2ic3rANHz8yyHp/QF1DmJ9dh9iXt6TBwSgj/K4TZWTieyWvev1ESVIyo4f5TBA5Bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ibsMy2PT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lOa15PuH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36004606A330;
-	Mon, 30 Nov 2026 17:24:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EE96606A32D;
+	Mon, 30 Nov 2026 17:24:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ibsMy2PT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80AC61F00A1D;
-	Mon, 30 Nov 2026 17:24:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lOa15PuH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32AB61F00925;
+	Mon, 30 Nov 2026 17:24:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796059479;
-	bh=8ZHhU8+oNW4tHHdAUCZ8aGx0qsWCk2nU2LbAg412HLw=;
+	s=k20260515; t=1796059470;
+	bh=L0db1mC53w0NR3cVU62mQ2VRF1NgQ+Woy2qTSP78Le4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ibsMy2PTWC3USMNEJexwIcMKAkWrSKn78W7cyUJgioR7u3D95F7ND6Irh3hRn18OQ
-	 UgFxr0STS4t5oxrYZ+HesTGcR45I5uQEiOSkUJvRlhIXSQEkZO+3GnMeeYGqZR1Z6i
-	 L3Y7zo7k//RnsokfOK41YQygWiElZUjvut7TfFk4AMk3IF7HSr4PcXHsnMrgrRkqau
-	 2Kbj3obzamlXk7gNsD6sOvEj1uK1hiHMROX0Aprb1v1Cp/vD3UOH0AKifaUDQhYTPz
-	 //B4zoFN9Ya8rKn/77BQRf9q5GQueqRZoBDo9YH3m261a2xY9yS/ZDz/FD9eSneblg
-	 4Sb/DM6YO6fww==
+	b=lOa15PuHR1t9OEPi77Qls/7RTQZfxWB/mGxkciq0z6bvEP1LWDw7ZpU6nMXeS+u1f
+	 RlX0g4JxEMpc/uPoYztazMVBib+XhBc2ScWGTiGaDpzOte68Dg5CM3J/nGAnC3BwD3
+	 or24IfYRVBVaWo13I9qv+G4DKOxPnKxEYQoHu8qFd0vxk3rMf3lXEJMFr8s3dWnKWj
+	 MbVyTCWqgrmTXPfekoFuJ0R8R/rZZUUqA2FR6L+JZxtKguysF7bEg25B6QqCnON9k4
+	 fQpZq6ldQPNPG7ddkXjtFXlRnSJzrjHNrBs2G/QkTkYQArO7+SR1tQ9Hf7BrAngbRn
+	 WV8k3ytyqNcFg==
 From: Jisheng Zhang <jszhang@kernel.org>
 To: Rob Herring <robh@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
@@ -57,9 +58,9 @@ Cc: devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-clk@vger.kernel.org,
 	linux-gpio@vger.kernel.org
-Subject: [PATCH v3 06/13] soc: synaptics: add SL2610 system controller support
-Date: Tue,  1 Dec 2026 01:03:39 +0800
-Message-ID: <20261130170352.12853-7-jszhang@kernel.org>
+Subject: [PATCH v3 04/13] pinctrl: berlin: add optional pinconf support
+Date: Tue,  1 Dec 2026 01:03:37 +0800
+Message-ID: <20261130170352.12853-5-jszhang@kernel.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261130170352.12853-1-jszhang@kernel.org>
 References: <20261130170352.12853-1-jszhang@kernel.org>
@@ -72,150 +73,325 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Create the clock, reset and pin controller platform devices implemented
-by each SL2610 system control block. Select the appropriate MFD cells
-from per-block compatible data while keeping register access available
-through the shared syscon.
+Add pin configuration support for newer Synaptics SoCs.
 
 Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
 ---
- drivers/mfd/Kconfig         | 16 +++++++
- drivers/mfd/Makefile        |  1 +
- drivers/mfd/sl2610-syscon.c | 84 +++++++++++++++++++++++++++++++++++++
- 3 files changed, 101 insertions(+)
- create mode 100644 drivers/mfd/sl2610-syscon.c
+ drivers/pinctrl/berlin/Kconfig  |   1 +
+ drivers/pinctrl/berlin/berlin.c | 228 +++++++++++++++++++++++++++++++-
+ 2 files changed, 225 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
-index 87ed55c155f0..687012727bb5 100644
---- a/drivers/mfd/Kconfig
-+++ b/drivers/mfd/Kconfig
-@@ -1656,6 +1656,22 @@ config MFD_SUN6I_PRCM
- 	  in the A31, A23, and A33 SoCs. Other Allwinner SoCs contain similar
- 	  hardware, but they do not use this driver.
+diff --git a/drivers/pinctrl/berlin/Kconfig b/drivers/pinctrl/berlin/Kconfig
+index 9b1644d1d4ea..abb1c912b9ba 100644
+--- a/drivers/pinctrl/berlin/Kconfig
++++ b/drivers/pinctrl/berlin/Kconfig
+@@ -3,6 +3,7 @@ if (ARCH_BERLIN || COMPILE_TEST)
  
-+config MFD_SL2610_SYSCON
-+	tristate "Synaptics SL2610 system controller"
-+	depends on ARCH_BERLIN || COMPILE_TEST
-+	depends on OF && HAS_IOMEM
-+	select MFD_CORE
-+	select MFD_SYSCON
-+	help
-+	  Support the global and control register blocks on Synaptics SL2610
-+	  SoCs. This creates devices for the clock, reset and pin controllers
-+	  provided by each register block.
-+
-+	  Say Y here to enable access to these functions on SL2610 systems.
-+
-+	  To compile this driver as a module, choose M here: the module will be
-+	  called sl2610-syscon.
-+
- config MFD_SYSCON
- 	bool "System Controller Register R/W Based on Regmap"
+ config PINCTRL_BERLIN
+ 	bool
++	select GENERIC_PINCONF
+ 	select PINMUX
  	select REGMAP_MMIO
-diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
-index f8101d2a9ce9..7807d98c169f 100644
---- a/drivers/mfd/Makefile
-+++ b/drivers/mfd/Makefile
-@@ -239,6 +239,7 @@ sec-core-objs			:= sec-common.o sec-irq.o
- obj-$(CONFIG_MFD_SEC_CORE)	+= sec-core.o
- obj-$(CONFIG_MFD_SEC_ACPM)	+= sec-acpm.o
- obj-$(CONFIG_MFD_SEC_I2C)	+= sec-i2c.o
-+obj-$(CONFIG_MFD_SL2610_SYSCON)	+= sl2610-syscon.o
- obj-$(CONFIG_MFD_SYSCON)	+= syscon.o
- obj-$(CONFIG_MFD_LM3533)	+= lm3533-core.o lm3533-ctrlbank.o
- obj-$(CONFIG_MFD_VEXPRESS_SYSREG)	+= vexpress-sysreg.o
-diff --git a/drivers/mfd/sl2610-syscon.c b/drivers/mfd/sl2610-syscon.c
-new file mode 100644
-index 000000000000..c6fc2955ac0d
---- /dev/null
-+++ b/drivers/mfd/sl2610-syscon.c
-@@ -0,0 +1,84 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (C) 2026 Synaptics Incorporated
-+ */
+ 
+diff --git a/drivers/pinctrl/berlin/berlin.c b/drivers/pinctrl/berlin/berlin.c
+index a0ae75b1d705..d948391f4d73 100644
+--- a/drivers/pinctrl/berlin/berlin.c
++++ b/drivers/pinctrl/berlin/berlin.c
+@@ -7,12 +7,15 @@
+  * Antoine Ténart <antoine.tenart@free-electrons.com>
+  */
+ 
++#include <linux/bitfield.h>
+ #include <linux/io.h>
+ #include <linux/mfd/syscon.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/of_address.h>
+ #include <linux/of_device.h>
++#include <linux/pinctrl/pinconf-generic.h>
++#include <linux/pinctrl/pinconf.h>
+ #include <linux/pinctrl/pinctrl.h>
+ #include <linux/pinctrl/pinmux.h>
+ #include <linux/platform_device.h>
+@@ -20,9 +23,24 @@
+ #include <linux/slab.h>
+ 
+ #include "../core.h"
++#include "../pinconf.h"
+ #include "../pinctrl-utils.h"
+ #include "berlin.h"
+ 
++#define PINCFG_DS_10BIT		GENMASK(3, 0)
++#define PINCFG_IE_10BIT		BIT(4)
++#define PINCFG_PE_10BIT		BIT(5)
++#define PINCFG_PS_10BIT		BIT(6)
++#define PINCFG_SL_10BIT		BIT(7)
++#define PINCFG_SPU_10BIT	BIT(8)
++#define PINCFG_ST_10BIT		BIT(9)
++#define PINCFG_DS_8BIT		GENMASK(2, 0)
++#define PINCFG_IE_8BIT		BIT(3)
++#define PINCFG_PD_8BIT		BIT(4)
++#define PINCFG_PU_8BIT		BIT(5)
++#define PINCFG_SL_8BIT		BIT(6)
++#define PINCFG_ST_8BIT		BIT(7)
 +
-+#include <linux/mfd/core.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/platform_device.h>
+ struct berlin_pinctrl {
+ 	struct regmap *regmap;
+ 	struct device *dev;
+@@ -56,6 +74,8 @@ static int berlin_pinctrl_dt_node_to_map(struct pinctrl_dev *pctrl_dev,
+ 	struct property *prop;
+ 	const char *function_name, *group_name;
+ 	unsigned reserved_maps = 0;
++	unsigned long *configs = NULL;
++	unsigned int num_configs = 0;
+ 	int ret, ngroups;
+ 
+ 	*map = NULL;
+@@ -75,11 +95,19 @@ static int berlin_pinctrl_dt_node_to_map(struct pinctrl_dev *pctrl_dev,
+ 		return -EINVAL;
+ 	}
+ 
++	ret = pinconf_generic_parse_dt_config(node, pctrl_dev, &configs,
++					      &num_configs);
++	if (ret < 0) {
++		dev_err(pctrl->dev, "%s: could not parse node property\n",
++			node->name);
++		return ret;
++	}
 +
-+struct sl2610_syscon_data {
-+	const struct mfd_cell *cells;
-+	unsigned int num_cells;
-+};
+ 	ret = pinctrl_utils_reserve_map(pctrl_dev, map, &reserved_maps,
+-					num_maps, ngroups);
++					num_maps, ngroups * (num_configs + 1));
+ 	if (ret) {
+ 		dev_err(pctrl->dev, "can't reserve map: %d\n", ret);
+-		return ret;
++		goto exit;
+ 	}
+ 
+ 	of_property_for_each_string(node, "groups", prop, group_name) {
+@@ -88,11 +116,22 @@ static int berlin_pinctrl_dt_node_to_map(struct pinctrl_dev *pctrl_dev,
+ 						function_name);
+ 		if (ret) {
+ 			dev_err(pctrl->dev, "can't add map: %d\n", ret);
+-			return ret;
++			goto exit;
++		}
 +
-+static const struct mfd_cell sl2610_soc_cells[] = {
-+	MFD_CELL_NAME("sl2610-soc-clk"),
-+	MFD_CELL_NAME("sl2610-soc-reset"),
-+	MFD_CELL_NAME("sl2610-soc-pinctrl"),
-+};
-+
-+static const struct mfd_cell sl2610_mcu_cells[] = {
-+	MFD_CELL_NAME("sl2610-mcu-clk"),
-+	MFD_CELL_NAME("sl2610-mcu-reset"),
-+	MFD_CELL_NAME("sl2610-mcu-pinctrl"),
-+};
-+
-+static const struct mfd_cell sl2610_avio_cells[] = {
-+	MFD_CELL_NAME("sl2610-avio-clk"),
-+};
-+
-+static const struct mfd_cell sl2610_cpu_cells[] = {
-+	MFD_CELL_NAME("sl2610-cpu-clk"),
-+};
-+
-+static const struct sl2610_syscon_data sl2610_soc_data = {
-+	.cells = sl2610_soc_cells,
-+	.num_cells = ARRAY_SIZE(sl2610_soc_cells),
-+};
-+
-+static const struct sl2610_syscon_data sl2610_mcu_data = {
-+	.cells = sl2610_mcu_cells,
-+	.num_cells = ARRAY_SIZE(sl2610_mcu_cells),
-+};
-+
-+static const struct sl2610_syscon_data sl2610_avio_data = {
-+	.cells = sl2610_avio_cells,
-+	.num_cells = ARRAY_SIZE(sl2610_avio_cells),
-+};
-+
-+static const struct sl2610_syscon_data sl2610_cpu_data = {
-+	.cells = sl2610_cpu_cells,
-+	.num_cells = ARRAY_SIZE(sl2610_cpu_cells),
-+};
-+
-+static int sl2610_syscon_probe(struct platform_device *pdev)
++		if (num_configs) {
++			ret = pinctrl_utils_add_map_configs(pctrl_dev, map,
++					&reserved_maps, num_maps, group_name,
++					configs, num_configs,
++					PIN_MAP_TYPE_CONFIGS_GROUP);
++			if (ret < 0)
++				goto exit;
+ 		}
+ 	}
+ 
+-	return 0;
++exit:
++	kfree(configs);
++	return ret;
+ }
+ 
+ static const struct pinctrl_ops berlin_pinctrl_ops = {
+@@ -177,6 +216,186 @@ static const struct pinmux_ops berlin_pinmux_ops = {
+ 	.set_mux		= &berlin_pinmux_set,
+ };
+ 
++static int berlin_pinconf_group_get(struct pinctrl_dev *pctrl_dev,
++				    unsigned int group, unsigned long *configs)
 +{
-+	const struct sl2610_syscon_data *data = device_get_match_data(&pdev->dev);
++	enum pin_config_param param = pinconf_to_config_param(*configs);
++	struct berlin_pinctrl *pctrl = pinctrl_dev_get_drvdata(pctrl_dev);
++	const struct berlin_desc_group *group_desc = pctrl->desc->groups + group;
++	bool enabled;
++	u32 val;
++	int ret;
++	u8 conf_bits = group_desc->conf_bits;
 +
-+	return devm_mfd_add_devices(&pdev->dev, PLATFORM_DEVID_AUTO,
-+				    data->cells, data->num_cells, NULL, 0, NULL);
++	if (!conf_bits)
++		return -EOPNOTSUPP;
++
++	ret = regmap_read(pctrl->regmap, group_desc->conf_offset, &val);
++	if (ret)
++		return ret;
++
++	switch (param) {
++	case PIN_CONFIG_BIAS_DISABLE:
++		if (conf_bits == 10)
++			enabled = !(val & PINCFG_PE_10BIT);
++		else
++			enabled = !(val & (PINCFG_PD_8BIT | PINCFG_PU_8BIT));
++		val = 0;
++		break;
++	case PIN_CONFIG_BIAS_PULL_DOWN:
++		if (conf_bits == 10)
++			enabled = (val & (PINCFG_PE_10BIT | PINCFG_PS_10BIT)) == PINCFG_PE_10BIT;
++		else
++			enabled = val & PINCFG_PD_8BIT;
++		val = enabled ? 1 : 0;
++		break;
++	case PIN_CONFIG_BIAS_PULL_UP:
++		if (conf_bits == 10)
++			enabled = (val & (PINCFG_PE_10BIT | PINCFG_PS_10BIT)) ==
++				  (PINCFG_PE_10BIT | PINCFG_PS_10BIT);
++		else
++			enabled = val & PINCFG_PU_8BIT;
++		val = enabled ? 1 : 0;
++		break;
++	case PIN_CONFIG_DRIVE_STRENGTH:
++		enabled = true;
++		if (conf_bits == 10)
++			val = FIELD_GET(PINCFG_DS_10BIT, val);
++		else
++			val = FIELD_GET(PINCFG_DS_8BIT, val);
++		break;
++	case PIN_CONFIG_INPUT_ENABLE:
++		if (conf_bits == 10)
++			enabled = val & PINCFG_IE_10BIT;
++		else
++			enabled = val & PINCFG_IE_8BIT;
++		val = enabled ? 1 : 0;
++		break;
++	case PIN_CONFIG_INPUT_SCHMITT_ENABLE:
++		if (conf_bits == 10)
++			enabled = val & PINCFG_ST_10BIT;
++		else
++			enabled = val & PINCFG_ST_8BIT;
++		val = enabled ? 1 : 0;
++		break;
++	case PIN_CONFIG_SLEW_RATE:
++		if (conf_bits == 10)
++			enabled = val & PINCFG_SL_10BIT;
++		else
++			enabled = val & PINCFG_SL_8BIT;
++		val = enabled ? 1 : 0;
++		break;
++	default:
++		return -EOPNOTSUPP;
++	}
++
++	*configs = pinconf_to_config_packed(param, val);
++	return enabled ? 0 : -EINVAL;
 +}
 +
-+static const struct of_device_id sl2610_syscon_of_match[] = {
-+	{ .compatible = "syna,sl2610-soc-syscon", .data = &sl2610_soc_data },
-+	{ .compatible = "syna,sl2610-mcu-syscon", .data = &sl2610_mcu_data },
-+	{ .compatible = "syna,sl2610-avio-syscon", .data = &sl2610_avio_data },
-+	{ .compatible = "syna,sl2610-cpu-syscon", .data = &sl2610_cpu_data },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, sl2610_syscon_of_match);
++static int berlin_pinconf_group_set(struct pinctrl_dev *pctrl_dev,
++				    unsigned int group, unsigned long *configs,
++				    unsigned int nconfigs)
++{
++	struct berlin_pinctrl *pctrl = pinctrl_dev_get_drvdata(pctrl_dev);
++	const struct berlin_desc_group *group_desc = pctrl->desc->groups + group;
++	u8 conf_bits = group_desc->conf_bits;
++	u32 mask = 0, val = 0;
++	int i;
 +
-+static struct platform_driver sl2610_syscon_driver = {
-+	.probe = sl2610_syscon_probe,
-+	.driver = {
-+		.name = "sl2610-syscon",
-+		.of_match_table = sl2610_syscon_of_match,
-+	},
-+};
-+module_platform_driver(sl2610_syscon_driver);
++	if (!conf_bits)
++		return -EOPNOTSUPP;
 +
-+MODULE_AUTHOR("Jisheng Zhang <jszhang@kernel.org>");
-+MODULE_DESCRIPTION("Synaptics SL2610 system controller");
-+MODULE_LICENSE("GPL");
++	for (i = 0; i < nconfigs; i++) {
++		enum pin_config_param param =
++					pinconf_to_config_param(configs[i]);
++		u32 arg = pinconf_to_config_argument(configs[i]);
++
++		switch (param) {
++		case PIN_CONFIG_BIAS_DISABLE:
++		case PIN_CONFIG_BIAS_PULL_DOWN:
++		case PIN_CONFIG_BIAS_PULL_UP:
++			if (param != PIN_CONFIG_BIAS_DISABLE && arg > 1)
++				return -EINVAL;
++
++			if (conf_bits == 10) {
++				mask |= PINCFG_PE_10BIT | PINCFG_PS_10BIT |
++					PINCFG_SPU_10BIT;
++				val &= ~(PINCFG_PE_10BIT | PINCFG_PS_10BIT |
++					 PINCFG_SPU_10BIT);
++				if (param != PIN_CONFIG_BIAS_DISABLE && arg) {
++					val |= PINCFG_PE_10BIT;
++					if (param == PIN_CONFIG_BIAS_PULL_UP)
++						val |= PINCFG_PS_10BIT;
++				}
++			} else {
++				mask |= PINCFG_PU_8BIT | PINCFG_PD_8BIT;
++				val &= ~(PINCFG_PU_8BIT | PINCFG_PD_8BIT);
++				if (param != PIN_CONFIG_BIAS_DISABLE && arg)
++					val |= param == PIN_CONFIG_BIAS_PULL_UP ?
++						PINCFG_PU_8BIT : PINCFG_PD_8BIT;
++			}
++			break;
++		case PIN_CONFIG_DRIVE_STRENGTH:
++			if (conf_bits == 10) {
++				if (arg > FIELD_MAX(PINCFG_DS_10BIT))
++					return -EINVAL;
++				mask |= PINCFG_DS_10BIT;
++				val |= FIELD_PREP(PINCFG_DS_10BIT, arg);
++			} else {
++				if (arg > FIELD_MAX(PINCFG_DS_8BIT))
++					return -EINVAL;
++				mask |= PINCFG_DS_8BIT;
++				val |= FIELD_PREP(PINCFG_DS_8BIT, arg);
++			}
++			break;
++		case PIN_CONFIG_INPUT_ENABLE:
++			if (conf_bits == 10) {
++				mask |= PINCFG_IE_10BIT;
++				if (arg)
++					val |= PINCFG_IE_10BIT;
++			} else {
++				mask |= PINCFG_IE_8BIT;
++				if (arg)
++					val |= PINCFG_IE_8BIT;
++			}
++			break;
++		case PIN_CONFIG_INPUT_SCHMITT_ENABLE:
++			if (conf_bits == 10) {
++				mask |= PINCFG_ST_10BIT;
++				if (arg)
++					val |= PINCFG_ST_10BIT;
++			} else {
++				mask |= PINCFG_ST_8BIT;
++				if (arg)
++					val |= PINCFG_ST_8BIT;
++			}
++			break;
++		case PIN_CONFIG_SLEW_RATE:
++			if (conf_bits == 10) {
++				mask |= PINCFG_SL_10BIT;
++				if (arg)
++					val |= PINCFG_SL_10BIT;
++			} else {
++				mask |= PINCFG_SL_8BIT;
++				if (arg)
++					val |= PINCFG_SL_8BIT;
++			}
++			break;
++		default:
++			return -EOPNOTSUPP;
++		}
++	}
++
++	return regmap_update_bits(pctrl->regmap, group_desc->conf_offset, mask, val);
++}
++
++static const struct pinconf_ops berlin_confops = {
++	.is_generic = true,
++	.pin_config_group_get = berlin_pinconf_group_get,
++	.pin_config_group_set = berlin_pinconf_group_set,
++};
++
+ static int berlin_pinctrl_add_function(struct berlin_pinctrl *pctrl,
+ 				       const char *name)
+ {
+@@ -286,6 +505,7 @@ static const struct pinctrl_desc berlin_pctrl_desc = {
+ 	.name		= "berlin-pinctrl",
+ 	.pctlops	= &berlin_pinctrl_ops,
+ 	.pmxops		= &berlin_pinmux_ops,
++	.confops	= &berlin_confops,
+ 	.owner		= THIS_MODULE,
+ };
+ 
 -- 
 2.55.0
 
