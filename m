@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796075546;
-	b=KH51wz2jLgIuq/CzVXID/ondDguW6TO8KDDNbeZbvyrqw36HdHma9EMrZPQf/C9uJ25F
-	 NX9ZXXx1VPCpRZT2wpamExSLIz/J4oj1rpDKP9uN/Jci78RnvUF6+Zlj1RaheJXUtiL6B
-	 j2UuAXZBma2EgMnNoaaPDuNpGh+wwnhrPuGM8npeQsxr/QYrxqb2ySMJNQxjEmXRK+5XE
-	 FoRvuEBdWT2Ebs/9yEp9zpoN3QY7LFAn4Bh6JNEd80+1xqVKYthL+e8RFMRcET+xpEoZ1
-	 f/1BDD9/NqbXkCoEVuyfLL3LkFam8dUrxGsjJbONmxh9RNJkjqEAQRUEFa+Vn5i+jEA==
+	t=1796075708;
+	b=NIaciScvwOgG+Yrt7nmoHc2WmG1BNhn5UTmqmtV/nBGtcrox3ouqYpXADXioWsDvxPEV
+	 v4zj8uFiv+jxLKff66yDQOcLGvsnZiC6igFrr7WdkAv1wX+ensq3flQWMjYFbLpsd8Q3r
+	 x+QeRhzvcHU81bDdRVQq5iw4hgO8b+SkVij3ehztLcgSaVapjkqNnQlkhZ+IyRpA3MsuH
+	 Cp5lAwUjDrWKWt6ycPVTorDyWzqgFLloZiVosnKxyC1Q3Fw7YF7nNBRBDU4QalNo6CEbZ
+	 t/qu0w8QBicmr3D+yvAyHLOYOkvR9wxKGyipRtk4N9O8DtxbHRcFBrYH62GFqzzFHAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796075546;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=NZ4LTfQgTuylmziniQgbfZMUEWZtY4k+mvs+cSKnYBs=;
-	b=urk1G5ts2geac0UwL/bripAgmwJ/rLLe2BsY2tiNiYDrTLPkpM4vArd5pjqljQHDhCE7
-	 42Jqs4/eUjy/ZoEYcSg89yRiT+K6FAB1K2gu+APZ0yCnP1dyzCYFjYuRj90JKslgOu+Vd
-	 2+kItOV7tFTIZCkW8PJdlu7Y7k19LTPVHGdk8TtXZjHVDfTGskXsgx8YW5SCJ/sNmG9S2
-	 1hTiGhx/wZcCCHzpPqeznBQulJRgIPJ2xVOnT/PsfRxdIN2bqkPLOTfXV40z2gVGi4bzP
-	 rJU5aWqg0B2BDDKP0XsyveeDiCaoDxMIAi2Vc2rWttnUwOnkdNiVvFoSO6timW0BTHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796075708;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=svbHurS4obsD26p7LW8Dk1l6iidCE6vzWNXm62v/qIU=;
+	b=iWnO6FErIcEvgxpo2xPPg5YTSTn4kWaKOe8n2wgarvZ2aPTiqtMsl1SWCt47jwwwlUML
+	 NRFfyI4iEib+5RDQoFO0A6mRc7JGVqmgd30u4qPs5qB1yI3zzWFFoLGEO/IW6TzLooc31
+	 +AlnRcn8rI/gwlUpi70Ws3jYRDoOlqiVRu1BxETayraJfXiIMWNdIQwo5HmebLorvdwEU
+	 oQcxbmZLw09e7PEEQiRSZQjmniV0dhvHzeBmsqMUBkAJVKgfBcLLuup5Rhd5Dj22XVdgi
+	 k+eOVf9LQi4dNNbwfSdOLxMPqU7aTplsAdh1qsBvzZF09P919WHczLkfJMOONodWEcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KnioPUF8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cUHFFpbT;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82A23606A332
-	for <linux-gpio@vger.kernel.org>; Mon, 30 Nov 2026 21:52:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EE7F606A32D;
+	Mon, 30 Nov 2026 21:55:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EE7F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KnioPUF8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 353241F0089A
-	for <linux-gpio@vger.kernel.org>; Mon, 30 Nov 2026 21:52:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796075546;
-	bh=NZ4LTfQgTuylmziniQgbfZMUEWZtY4k+mvs+cSKnYBs=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=KnioPUF8AUtc4ZJFCV3rMlP+K8TNQvEHZpCCbpUv8aPWYCgQ5UCPqoRUmGHOj3Vaj
-	 Q61CTxZiHhM/kEjJcdJr2ZJ+43Mn30wTce0yMwkhEGui6hv7jhBVVVBHVtYVubo7Rd
-	 r9hGgFnBT8nO4U5+XU6pS0AsmZLUuOCwtUUR2rY+nN8YRcH0CLGWwvCN79uSCr7hVX
-	 4RrJ9kt6wJkzLyitWi44tdq7tyXpAK6XwuGj138JACAhpCgEPGmqEUY09wjHHHK+WC
-	 11uEisa4C1E8S19rs3PwruSUtRp9C086zmLZA+64wVI1vQ8bEYMtMimKrTgbSaWdBi
-	 V9iKH7rmpLcrw==
-Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c0a520df2eso10463431e87.0
-        for <linux-gpio@vger.kernel.org>; Mon, 30 Nov 2026 13:52:26 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGXFUmEZGJc1tZ8feTK/M6/8JDUuq5YrEt09WruKHuEvlRlytuY5bixTb2jzxIMht2N3+6GFNcmh5ul@vger.kernel.org
-X-Gm-Message-State: APuU4Z8l0F/KF0g0c7eaXCHaAmDikrI6wYPF6GkDp0a7D4gFgsxQX8jY
-	f2vBaQlZpkyyPIjaIMElZdx8FQW+o6pGNfMvZgzVNaRTGKlaSkkICGfc/32XAq131LnaR076iZI
-	toXMi6PhchNVUP+bvgrJM5thflI6Slg0=
-X-Received: by 2002:a05:6512:1247:b0:5bf:cf80:aa76 with SMTP id
- 2adb3069b0e04-5c1bc57644cmr10377502e87.0.1796075544968; Mon, 30 Nov 2026
- 13:52:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cUHFFpbT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796075708; x=1827611708;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=svbHurS4obsD26p7LW8Dk1l6iidCE6vzWNXm62v/qIU=;
+  b=cUHFFpbTWlNZFfMOCNkYnUNWxbk0OYiW3pNctLYdvIJmJRG6tAWp+14x
+   2v8+/JtdZzgL52MeoP2YfAJcOmpTrvNB8Ws8a8jMWTQ1vpH1Pg9g5ov9Q
+   2N2Ptt+JaGOsMmW1Agib0uVLzcTbBO7E+jx8fgqX7UC0MN8UzZWTtapfi
+   PsYzysBLNLDbOMeKsCuSA5gYA8BELwrOz3oiz2sPVi+6TDPHqwQV5WmYB
+   k90+AB8ThyAb1meoVn1bwuVQ6ByzPDS1r3ONqAyQ+2MVoDB8uNgas+zNG
+   tsBtGVu/oVQfTpfup6MpuA4X0dTC2CLJ0tPNpKsLlyT6SU8P/gszjQkA9
+   A==;
+X-CSE-ConnectionGUID: XB88rrKnRQCfrqFXHm5Pew==
+X-CSE-MsgGUID: mWhElo6OSkSH9sZ/i/0YAw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4833870"
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="4833870"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 13:55:07 -0800
+X-CSE-ConnectionGUID: REtcRksXRwCTqE2ZDlbEkg==
+X-CSE-MsgGUID: UkCpGL1SRb+cQBgVl1g1IQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="13416896"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa009.jf.intel.com with ESMTP; 30 Nov 2026 13:55:05 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xY9Kx-00000001bc5-0WF9;
+	Mon, 30 Nov 2026 21:55:03 +0000
+Date: Tue, 1 Dec 2026 05:54:26 +0800
+From: kernel test robot <lkp@intel.com>
+To: Pengpeng Hou <hppiscas@163.com>, linusw@kernel.org
+Cc: oe-kbuild-all@lists.linux.dev, andrea.porta@suse.com,
+	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org,
+	hppiscas@163.com
+Subject: Re: [PATCH] pinctrl: rp1: select GPIO IRQ and MMIO regmap support
+Message-ID: <20261201052231.klYZZ3QS-lkp@intel.com>
+References: <20261130125741.77341-1-hppiscas@163.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,66 +83,42 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261120165908.3204369-1-shubham.paralikar@mediatek.com>
-In-Reply-To: <20261120165908.3204369-1-shubham.paralikar@mediatek.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Mon, 30 Nov 2026 22:52:11 +0100
-X-Gmail-Original-Message-ID: <CAD++jLn2znz5gRT9DENbzrnwD9ZaB6QaKAH0Zeao7Oe_uSrrJQ@mail.gmail.com>
-X-Gm-Features: Aa3M54pYtUABpOcMfwyH8G_AH_XjjEtYC1vJWqwx9pLHE2a1oU1GtYQyQ1ARXV8
-Message-ID: <CAD++jLn2znz5gRT9DENbzrnwD9ZaB6QaKAH0Zeao7Oe_uSrrJQ@mail.gmail.com>
-Subject: Re: [PATCH v4 0/1] pinctrl: mediatek: Add MT8901/MT8971 ACPI driver
-To: Shubham Paralikar <shubham.paralikar@mediatek.com>, Andy Shevchenko <andy@kernel.org>, 
-	Mika Westerberg <mika.westerberg@linux.intel.com>, Bartosz Golaszewski <brgl@kernel.org>
-Cc: Sean Wang <sean.wang@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, linux-kernel@vger.kernel.org, 
-	linux-mediatek@lists.infradead.org, linux-gpio@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, Arnab.Layek@mediatek.com, 
-	Fred-WY.Chen@mediatek.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130125741.77341-1-hppiscas@163.com>
 
-Hi Shubham,
+Hi Pengpeng,
 
-thanks for your patch!
+kernel test robot noticed the following build errors:
 
-On Fri, Nov 20, 2026 at 5:59=E2=80=AFPM Shubham Paralikar
-<shubham.paralikar@mediatek.com> wrote:
+[auto build test ERROR on fe6ff8d5d675c01793b9f051d16055dd4aa75244]
 
-> MT8901 and MT8971 boot with ACPI firmware and both describe their
-> GPIO/pinctrl controller with the same _HID, NVDA9221. The existing
-> MediaTek Paris pinctrl drivers only probe from devicetree, so neither
-> SoC gets pin control, GPIOs or EINT interrupts.
->
-> This patch adds pinctrl-mtk-acpi, a small ACPI probe helper for Paris
-> pin controllers, and two SoC drivers on top of it, pinctrl-mt8901 and
-> pinctrl-mt8971. Each driver matches NVDA9221 and passes its own SoC
-> data to the helper, which reads the "ChipId" from the controller's
-> vendor _DSD and returns -ENODEV when the device belongs to the other
-> SoC, so the matching driver binds.
->
-> It also extends the shared Paris, common-v2 and EINT code for ACPI and
-> for these SoCs: resources mapped by index, ACPI _AEI event interrupts,
-> fixed-stride pin register layouts (MT8971), skip-listed EINTs (MT8971
-> PROCHOT), wake-event EINTs, EINT-only virtual GPIOs and bus-hold bias.
->
-> v4 reworks the driver structure following AngeloGioacchino's review of
-> v3 and fixes the problems reported by the Sashiko AI review of v3. The
-> full changelog is in the patch.
->
-> Known issue: MT8971 suspend behaviour of EINT215 (PROCHOT, owned by
-> firmware) is still under investigation.
->
-> Build tested on arm64 with both drivers as modules and built-in, with
-> W=3D1 for drivers/pinctrl/mediatek/.
->
-> Shubham Paralikar (1):
->   pinctrl: mediatek: Add MT8901/MT8971 ACPI driver
+url:    https://github.com/intel-lab-lkp/linux/commits/Pengpeng-Hou/pinctrl-rp1-select-GPIO-IRQ-and-MMIO-regmap-support/20261130-205741
+base:   fe6ff8d5d675c01793b9f051d16055dd4aa75244
+patch link:    https://lore.kernel.org/r/20261130125741.77341-1-hppiscas%40163.com
+patch subject: [PATCH] pinctrl: rp1: select GPIO IRQ and MMIO regmap support
+config: x86_64-rhel-9.4 (attached as .config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261201/20261201052231.klYZZ3QS-lkp@intel.com/reproduce)
 
-Interesting. It would be great if the ACPI experts (Andy, Mika) could
-have a quick look at it at least.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261201052231.klYZZ3QS-lkp@intel.com/
 
-I know Qualcomm have some pinctrl drivers probing from ACPI
-so looping in Bartosz as well!
+All errors (new ones prefixed by >>):
 
-Yours,
-Linus Walleij
+>> error: recursive dependency detected!
+   symbol GPIOLIB is selected by PINCTRL_RP1
+   symbol PINCTRL_RP1 depends on MISC_RP1
+   symbol MISC_RP1 depends on OF_IRQ
+   symbol OF_IRQ depends on IRQ_DOMAIN
+   symbol IRQ_DOMAIN is selected by GENERIC_IRQ_CHIP
+   symbol GENERIC_IRQ_CHIP is selected by GPIO_MVEBU
+   symbol GPIO_MVEBU depends on GPIOLIB
+   For a resolution refer to Documentation/kbuild/kconfig-language.rst
+   subsection "Kconfig recursive dependency limitations"
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
