@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796073918;
-	b=h517rfeNyuymCOoDBznHxJr8/o5Vr0bY5laAjoegRxRZLOHf7+T+BO9jGYSR9AJHkCpZ
-	 Q9EfN3x16XwpbF9je0rQHzcZryWhKHSuLhC281YHWpqTMxMFacGlmeF1PnEXUvDKGmjJO
-	 LeiK80WSCW0MVI5FsEIiGgZYTxmregA4H6tWC2M+5LfP4k+z7ozg+827NmOMbQprbhUaR
-	 e+y+Xj8T38lVpS4su5kcr6uyrG+J6v2mkhEKCAByN1t64eXsrtSvnf8SX68Cf4fBr6MXp
-	 R/xWPkTDpeaCiGfe8Aj9oennTpN5vOwek37WBFPGQLrecszRd1Z1KfZDLn/Q5+FADZw==
+	t=1796074163;
+	b=n4JunDzkGmpX2CRn0Cdw3rYsLC7XcFQDeHQA0Ayv099IXLpPYHI5iA642n79RnVZGyWk
+	 j08/KsZnQ4r2BHDPOM0ASu288kBhXeEKGMApdYKLzbY1kdjTQUK+4wrEYZys4efituwSZ
+	 zJoU+4nhXOEwUHtFOxEjmgSfh4e7Ls+R3kZ+7YN8zKUI8LbDK8y70cD2x1RdDtJEjI4ST
+	 fVMJIHmNFDIypWqjC+8oczK11P9iEUCFUQ+cw5S4UcCS/RY4wjdwC/ODzTTPz/skzEEhI
+	 x+5llg2ikDsTU/6H3yswJJWbFDvUqxgZDG0IfJsEfNw8Y2+nnZJYU1uZRV11CKFTdFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796073918;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796074163;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=mj1oX/TiOobMNlNWdLlXyOZEdC0KbSHh3rEf/ghTiXU=;
-	b=fWnVQ5Rnbna+HsEBHiXqaTnKwCD7fV02v0fzlD1O0m++uxouPF5ndSR0QinHV8MY34A4
-	 gAsviFEVYT6T9HNij1B/qCMLPQbFQ1U+PsqL5r1Wcaz614hXTK//vtKdfgqsgODd1hSvr
-	 CZ51E+MkVDnxlT2uLc9M5VMUa3VkaAnPz64jPGhC/jy7ezeM4Rof18JtPx5sw50ki7cq9
-	 fHbe1B4VZg4O+r8LGtMeXRFu3ER5i91Hs/mIe/VHPRNqOpQkWPB2lI4Wk3Vgvy9KW+7cc
-	 YO7nQuUUVdItsqUk5KIcl3AsD7DeBtZOryp/ADrdGYsGyO/uwgAUs/1vbrQHb4eHaXw==
+	bh=yui2kVdCpkRdqE6onv8lwNNaERGQvAD7mJfqIHXeN3g=;
+	b=QuR9fR0B1s/HoIlMo9PEngTPqcLXEOK+AUVPO+nTFuqYSO9qu1SoITvBHU1aqnkTsaRB
+	 P4L3bVc0uUY2LC7Eu2oXiHd/9PJknhcA5tuCTueICyQaiwDmCxZ15rMEW3LBueCMTOz30
+	 L8yuLpWVd51uH1pokBgs+PCqZVbCcF3KvVb+hcaTofw+7UeGQNq6Btiw3Rlzkrzrm+cCC
+	 rdo0apENuHYxEUBs8Uyi4wd+oQ6b5nA3HnMCtiM9SRPtsBxv4gBVLONUl0ajGqWvOyUi7
+	 aq4Z889FwN0lIzcBggkj26Lus8edzGH3w0ocqUqk/hVvkgcwfViWu6q1ynwyjCR+8GQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUO8Af+C;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BgUVrRw8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 182F0606A327
-	for <linux-gpio@vger.kernel.org>; Mon, 30 Nov 2026 21:25:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E69A5606A325
+	for <linux-gpio@vger.kernel.org>; Mon, 30 Nov 2026 21:29:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUO8Af+C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BD751F00934
-	for <linux-gpio@vger.kernel.org>; Mon, 30 Nov 2026 21:25:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BgUVrRw8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EA2B1F00925
+	for <linux-gpio@vger.kernel.org>; Mon, 30 Nov 2026 21:29:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796073917;
-	bh=mj1oX/TiOobMNlNWdLlXyOZEdC0KbSHh3rEf/ghTiXU=;
+	s=k20260515; t=1796074162;
+	bh=yui2kVdCpkRdqE6onv8lwNNaERGQvAD7mJfqIHXeN3g=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=YUO8Af+COyCa32Vf41efNg8wNIcoY9zy3yxbw10Khtzi9Zwt32ugHi62x4Ay/98Rz
-	 KrtAGy3xiGs6WBdaEXQlFvDNz6Dll1nGEUUAtBBIJd0HLwixFGTuZ9YqySTS+DJ52e
-	 txpRtu0qbSMSauLmwYUaZUaM3oGhSzQOvAxBMOihFnlVihB8+vbq8wPjNIqvtw5Ri2
-	 +koZ31a6xLrhZpALu5sKeYmjUU9sSuEDRThK4mUdgV71Wi08sv9EKJVrYN9AhYJ5ly
-	 6WlkKigmtvDa9pdBtOX7taZJmZrfLZ9NzAshsFqZKdVjv4BEwCFUE74uBScFCdpmBw
-	 YN1AzR6eTIcjg==
-Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c0a520df2eso10443713e87.0
-        for <linux-gpio@vger.kernel.org>; Mon, 30 Nov 2026 13:25:17 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHacqYTtfYM+P5DQSVOpK5Xo7d/KUOfJQiZiLtY+sRqlJwws4jcPRngTVlZQU0shQshnVipklQKLUyf@vger.kernel.org
-X-Gm-Message-State: APuU4Z88Sn2gZRgDkKKUrJ4dj2KryuEqyFpV3Ly2fckdaAKEgRg10xff
-	mC99IG7H6ztEtiXwRzCFoRWIUwXIU3O29njFxnsPjEVQGr7ZVUxcB+ZwRvoqNtUeyUxuxkqS6bJ
-	MtMOSzg0jRjfsp2EiMAdrPCoUT1Acspk=
-X-Received: by 2002:a05:6512:39cf:b0:5c0:1796:686 with SMTP id
- 2adb3069b0e04-5c1bc716f16mr11733216e87.4.1796073916049; Mon, 30 Nov 2026
- 13:25:16 -0800 (PST)
+	b=BgUVrRw8xCOQPXPqj9BVBBMfe1a3R8YibN6pc4/lgeXdUV02QUSS22lDZqeP1ViFU
+	 HFuCPlYVX3r8sJ3zQuWbL8HTd2wMiQvWphhKnSZft5+0ZaDJYIXjXglUsKeOUaie2C
+	 ftF91mIsTinbdohIB8vEeY4P8oKTX2oBmAXMg+OhkHWdSuCr3qnaEygv5ZVbhfEyIW
+	 z2X3OO1Zi/399HPYw7Nvva+AQwMjocRX15cVjXzIc3NyhiOjB857QmoMMubg+2rsFL
+	 j1FiGCa268aEiikFDIAvwPu/dTL4wpRHo6e9E9fIjBioMDkQC+tK1SMOiIaiXB3r+I
+	 etZzSSDBlys4g==
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c14a204305so7368688e87.3
+        for <linux-gpio@vger.kernel.org>; Mon, 30 Nov 2026 13:29:22 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG+gzB/k2CiFuwSlOYbJlmupzc1nnHZNmktHaPWTXMNPz1kRbGoBArfSdQzDeNaXTSScUU2PZSEQhjM@vger.kernel.org
+X-Gm-Message-State: APuU4Z/oNdj7LLz7MPimjiV3UO/WPpdQvhjvWpAivm9knPnf067jqMYe
+	jfp+8KYNNdHIoYXbSp8ediVJWtuklmm6HE2TbPbBPufWgGRx6Baw5ZF/L0YAXqncTWXYnFKuQ1s
+	6tRjxcscjMRCFnNJ9BOxoR8OkpS87LTY=
+X-Received: by 2002:a05:6512:1048:b0:5bf:6c4c:62ce with SMTP id
+ 2adb3069b0e04-5c1bc81c49bmr9244405e87.55.1796074161105; Mon, 30 Nov 2026
+ 13:29:21 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,38 +59,31 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261023175710.19181-1-vikrantyadav4802@gmail.com>
-In-Reply-To: <20261023175710.19181-1-vikrantyadav4802@gmail.com>
+References: <20261119202909.7363-1-tiwai@suse.de> <CAD++jLn+QkdT6Gi5Uv_fHJfssrZAeM=wb+FytR5sSGLQbnjkuw@mail.gmail.com>
+ <e8828439-9c3e-4612-a518-25b677405ee3@kernel.org>
+In-Reply-To: <e8828439-9c3e-4612-a518-25b677405ee3@kernel.org>
 From: Linus Walleij <linusw@kernel.org>
-Date: Mon, 30 Nov 2026 22:25:04 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkqg-Ac_Mdj4gz93he8rhVE71U_AA_6HQ_h7qxUa7jFpg@mail.gmail.com>
-X-Gm-Features: Aa3M54rb5gEvpxVZ4iT6I4Po-HIMIPK21CFT8anQR78Hc7rC-KFnMgrVLC6O7YU
-Message-ID: <CAD++jLkqg-Ac_Mdj4gz93he8rhVE71U_AA_6HQ_h7qxUa7jFpg@mail.gmail.com>
-Subject: Re: [PATCH] pinctrl: airoha: fix bias readback in airoha_pinconf_get()
-To: Vikrant Yadav <vikrantyadav4802@gmail.com>, John Crispin <john@phrozen.org>
-Cc: lorenzo@kernel.org, linux-mediatek@lists.infradead.org, 
-	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Mon, 30 Nov 2026 22:29:09 +0100
+X-Gmail-Original-Message-ID: <CAD++jLnX+VvKOHkAeuXRBQH3+xQnvWUHe+KjBQYHnsLD_Pd9CQ@mail.gmail.com>
+X-Gm-Features: Aa3M54p1yyJrZEAOAffNor7v6LniQ0u5ua-xO390MofEfx9NAtKkRT7ufZdfE8I
+Message-ID: <CAD++jLnX+VvKOHkAeuXRBQH3+xQnvWUHe+KjBQYHnsLD_Pd9CQ@mail.gmail.com>
+Subject: Re: [PATCH] pinctrl: amd: Correct irq-enable readback poll timeout
+To: Mario Limonciello <superm1@kernel.org>
+Cc: Takashi Iwai <tiwai@suse.de>, Basavaraj Natikar <Basavaraj.Natikar@amd.com>, 
+	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>, Linkai Gong <gonglinkai@kylinos.cn>, 
+	linux-gpio@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Vikrankt,
+On Mon, Nov 30, 2026 at 10:11=E2=80=AFPM Mario Limonciello <superm1@kernel.=
+org> wrote:
 
-On Fri, Oct 23, 2026 at 7:57=E2=80=AFPM Vikrant Yadav
-<vikrantyadav4802@gmail.com> wrote:
-
-> In airoha_pinconf_get(), the last branch of bias check
-> "else if (pull_up || pull_down)", has no check on the requested
-> parameter. It was meant to reject PIN_CONFIG_BIAS_DISABLE when a pull
-> is enabled, but it also runs for PIN_CONFIG_BIAS_PULL_UP and
-> PIN_CONFIG_BIAS_PULL_DOWN. When the pin really has that pull set, the
-> earlier PULL_UP/PULL_DOWN checks do not reject it, so the execution
-> reaches this branch, which returns -EINVAL. Reading back a pull-up or
-> pull-down therefore always fails.
+> Thanks for looping me in.  Interestingly enough Sashiko flagged it too.
 >
-> Signed-off-by: Vikrant Yadav <vikrantyadav4802@gmail.com>
+> https://sashiko.dev/#/patchset/20260825030428.1685182-1-gonglinkai%40kyli=
+nos.cn
 
-Patch applied, also looped in John if he has time to take a glance
-at it if something would be off.
+I added Closes: with that link to Takashi's patch.
 
 Yours,
 Linus Walleij
