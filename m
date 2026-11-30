@@ -1,76 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.242
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796057291;
-	b=LPLUzrJv66UdSHsweg/uPdlTLrOdeHjl+op5spJB06wCzIxbSKxMVGBnj1TJE/aaqxvF
-	 w4P+js5hIv/fimW7OF8hfCrxMP9pBZXBPTeCtvBhpngdMY01jQY/At5NieuJD4UFeGP/4
-	 sWLgtmD6bFk9VLIfy1rZtQT/qnoA9zog2ax5CSa700P2ERxvD4nGi9xGGlFWCsGAfacSe
-	 MXU6DlGYqIIDGu0YvuX9ZLDUjH90KezNZl7m75769oQvPPc0hGkkgTtVU+ma6Ss27wIOe
-	 iGvPjPhD1WktKZk8xt7JfTbUEuxJhjQG6KGPUs74WECofduG96AIkDF0KlC32BrwZRw==
+	t=1796059391;
+	b=gpRK68ryM8tjajkvixC4AvmpSUSQhm8fOCx8ueracpJne0hqqBqatnibDjQSHGEwDmIU
+	 EdwgM6qXg1fXfDECBNud/sOITrttqyTgG3/UGi27MsUga5THfusJQYO5eP0GnXHqSJ7ZV
+	 I9tjUG87A0Tm/qsip863fq7seWBgGpqu9LNWez5tYJzpcdgGd47F9v/s8J+ue8+JQPgSm
+	 THWTX5/lNIFIRAus04UGJl/y12RF6O84HaaqqzEaIbi8XHAup3hDRoV7UTLLR8orksNQM
+	 9p6K0NfD6LLXqN2MbaHS31TLwJsthSL0yNzsZe0o2dZ0CaTZvCCtIiUMHqis+g8oCWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057291;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=VT/yqZgQa+xqyP2Za/X+PSosvR0EKi0aDfPOyQqD/zQ=;
-	b=M7wWIT/O+nGj6SKK2YiYLdiAza+mnrt/zaEoKsa6zV/VV2pfyhSy9wHbtUzVK88sMDYB
-	 HTLUjiPbRuj1rRs0YQ4598W8kg2fmaa8Qje4IbluTU0WTTtnIl2bI3uJt7Ws/b3ItuLNo
-	 APFM59GGhGj/NFX6V/Nd9rdPIUf89X6RIapwXWW+qf684Sa8Ga13deGhUsCGQeUvXrY0H
-	 JcXpwRtuUPYByQuKHdYk4rPLhpEDj/1j/LKxMKrVXNME6b+dG0k/hBJutxYaAeExrZqBW
-	 HoyBcF74zH1sFRLUCTVtBRUW3vM5CZf05T3Vm41qK8pc3MccNwWlo4yDHoAseiss0kA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796059391;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=hKN5amsDxRBpHapOG7pJnMlvIT23UF9yLIYGBAzsaA8=;
+	b=EgcI2AmstH5yLFn8fP813+gDkBGp59uV5lRq2QlIV7vHlHBsOdVceAMhsTzPnKZI5uKW
+	 pg9MYmlOaD/mGGNcET0DlqAfxAlT6OTpDqf+ywGE7+OxpEXdH8nIIZrJBX3tu3OF4+0OW
+	 BIhUCCbGNtdymltE2L2fALR0c3wzfEmcAhcv3pib6qsTp86bNxbn8OB7WbhJzOZeCoJHX
+	 X8Rs+v32+VeRsnkgovAM/oogARprAbzOsJGX3jADil3h98ZbbTYnP6mzzAWPQ+0OqItmt
+	 M/pPjVMpGBhakQ0XLfo72gJleB7tVJsCN8TltZI2sKCuyGRg6YJ5lBSD5CBhFITHVAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=tWo5jrxl;
-	arc=none smtp.remote-ip=203.205.221.242
-Received: from out203-205-221-242.mail.qq.com (out203-205-221-242.mail.qq.com [203.205.221.242])
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jaa1IuBg;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47299606A31C;
-	Mon, 30 Nov 2026 16:48:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47299606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19A7C606A327;
+	Mon, 30 Nov 2026 17:23:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19A7C606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=tWo5jrxl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796057281; bh=VT/yqZgQa+xqyP2Za/X+PSosvR0EKi0aDfPOyQqD/zQ=;
-	h=From:To:Cc:Subject:Date;
-	b=tWo5jrxlaZ8zOdHBHYQSJwszOTf3yHVWkB3M9at2tEE46OW/39T9mVP5ZlHgAKEFE
-	 sPJqoAgj8ZqxqqboorQus7p3oOqWG+fZUcG/bHAFswXpx2aW7Xm9kDzHqF3Eiisqed
-	 ttcLyqrB278nFU6yDeIUuPxbXIPms0F3JTg8aTyo=
-Received: from AllGood.lan ([125.70.184.188])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id BFA0E07A; Tue, 01 Dec 2026 00:47:58 +0800
-X-QQ-mid: xmsmtpt1796057278ta5e98g26
-Message-ID: <tencent_7048A33B7DDBFA09F2FCD59C861F8E211305@qq.com>
-X-QQ-XMAILINFO: M1rD3f8svNznmJf3/Bo/b6xZVEx+PVadAxFRgZel11xVX2Dbqn3nVa79hudDXC
-	 8aVj+vqBiw5u8Iyq6YI4nYnCS91yHDnNm+cFXcAxUGAVTQFFzYmgQtZt04WGDhU77aBiBI2qP6GC
-	 CYwWTt1AfDXZKZS7TMGcGgt9VPLwWjIUMbXAZ8BwK8vKdjkgibGwF/6AOp23ibbumWQwhcXC9XkQ
-	 amzmATplGcHC6UCD+lmZc+VxrYy1cVPuZmb++u2CTETxUFzCCm6teGBIcuBKhI+GXVNbgHJn0ult
-	 S9h9bITN/vrlJT5eArjTd3Tj/gC3t/muJBmby/xjUXHdz5WgSJdLJlGcvPDWBtNQsXYfB7YUIw0m
-	 Bei0gt7ubUwdKJHh+XXjINpMxsz0GfHRQdoHvOWs9U/Etb3CDedJUJLQnWxJx1aQH7EvniND6FEG
-	 4YC7Gs3HBT+OavYXbT1QVbbR6n2L7qP49CY4iD4JpYYQr602XKL0H7iNnf2c0+pTjL8dWGeZ3K9i
-	 +jepm2+cadC1KY2Z7pIXGNBZMGpEA/XC5eqXPOX8MDaku6H4hV0i29FuV/FfGiPp51VqJvfzR75L
-	 MoT2/RfuUHwhi7+a5c2RIG76qNwpaAX7sp/2LJ2w6STFPgdeHLltMuUAgCoNshqRbyTJCDgi2bVb
-	 J0N4/wLkk7/zXHVUQPDgF+RELpYQMm0MQJv/hVNBAm22Td2XI2baEX/z8Wy2K9iwKlVKg3hZYVNL
-	 vbRSed+WKzWeOKT/6ByYaXNPUfua2MFVKWaG5auJkxXmvRK/jIu0p8KAebgzYgNMge7Hggtessc0
-	 nXVp0VN+6FaU7KqPvIuQ40U+vkgq5cleem7u+Vnpo0ejyGxr/1rcusthEq/8V+5jUrsjxoYJ1OVn
-	 YjlKoXJYzIWW938ncl3suKWX7NDtWiYi6GnYoLmvQksBbwSvUbD9gItqyeifwGjAy6fYHjFfIPbj
-	 tvM88YtpbILTZ/LTimOF8pvlGSY4oH1WaC4tEBXvdXbyVr4GmdtOf/5P2+OvIALoM3wld8JIPDgi
-	 FflOk1DBA2oeSRiS7vrLaz6wtB8CQWeGZ74n/fTCeVIrUbIRGsfccimf3PlUM=
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-From: Lin Huiyi <xinghui79@qq.com>
-To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Cc: linux-pwm@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	Clark Wang <xiaoning.wang@nxp.com>,
-	Lin Huiyi <xinghui79@qq.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] pwm: adp5585: Fix uninitialized variable in .get_state()
-Date: Tue,  1 Dec 2026 00:47:54 +0800
-X-OQ-MSGID: <20261130164754.703055-1-xinghui79@qq.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jaa1IuBg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796059391; x=1827595391;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=hKN5amsDxRBpHapOG7pJnMlvIT23UF9yLIYGBAzsaA8=;
+  b=Jaa1IuBgOPmoAbNJhrG6W17HysO8lSwc0nayqoalR4tp4o3eMquBIw+d
+   1wTd2yK3EVgU1Tz4UmRSlW4sAQL+pFY8V1zaLV/iuRmnvCmLZyz/jzmeg
+   AO/OxYi6ivixjy78rTHPzxvNZiCNuLEpgmuMP/SrfkIM/8quKpxT6FUzs
+   Xt00eF4YUfV9+ODlhtvkHzKIMo+sksAcAdtznbqY/rh4owfqfsd2OKsr2
+   R1a1rCHQ4uF3MHr/3gUY+qT5pG/IEvMB9FfCXi9JrDfDJ1/WaJcfJRZMP
+   61mAwl2pfGt6oCf3eGoLBMMXQW3K4CnvH5m+0KiFAZiL16jXy1rhdzNEc
+   w==;
+X-CSE-ConnectionGUID: A3GPMf/kSvWJwSGROJbiRw==
+X-CSE-MsgGUID: /XCv+Y4nQSGIWQMI3K+MOg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4807401"
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="4807401"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 09:23:10 -0800
+X-CSE-ConnectionGUID: rKhxRReFTeuOsggj7jWCrg==
+X-CSE-MsgGUID: lpSTDdCgQbmr6Y7kCSxeqQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="12860272"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.117])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 09:23:08 -0800
+Date: Mon, 30 Nov 2026 19:23:05 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Gary Wang <is0124@gmail.com>
+Cc: Andy Shevchenko <andy@kernel.org>, Linus Walleij <linusw@kernel.org>,
+	Thomas Richard <thomas.richard@bootlin.com>,
+	Daniele Cleri <danielecleri@aaeon.eu>,
+	JunYingLai <junyinglai@aaeon.com.tw>,
+	Louis Chen <louischen@aaeon.com.tw>,
+	BillyChou <BillyChou@aaeon.com.tw>, linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 2/5] pinctrl: alderlake: add some groups and functions
+ for INTC1057
+Message-ID: <aw2w-bvtadKtZfnO@ashevche-desk.local>
+References: <20261130-upboard-pinctrl-add-intc1057-intc105e-support-v5-0-2ca1440b4e5c@gmail.com>
+ <20261130-upboard-pinctrl-add-intc1057-intc105e-support-v5-2-2ca1440b4e5c@gmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -80,48 +85,24 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130-upboard-pinctrl-add-intc1057-intc105e-support-v5-2-2ca1440b4e5c@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-pwm_adp5585_get_state() reads the PWM configuration register to find out
-whether the output is enabled:
+On Mon, Nov 30, 2026 at 07:25:35PM +0800, Gary Wang wrote:
+> Add ish_i2c0,ish_i2c1,i2c0,i2c1,pwm0,uart0,ish_spi pin groups & functions
 
-	regmap_read(regmap, info->pwm_cfg, &val);
-	state->enabled = !!(val & ADP5585_PWM_EN);
+Does ISH have a single SPI interface?
 
-The return value of regmap_read() is ignored.  When the register access
-fails, regmap_read() returns early without writing to *val, so the
-uninitialized stack variable is used to derive .enabled.  As the function
-still returns 0, pwm_request() caches the bogus state in pwm->state, so a
-failed read is silently reported as a valid state instead of an error.
-The two preceding regmap_bulk_read() calls do propagate their errors,
-which makes this one an oversight.
+> in adln_soc_data for device id INTC1057. The pinctrl-upboard driver set
+> the correct pin function corresponding to these data.
 
-Return the error from regmap_read() instead.  pwm_apply_state() and
-pwm_get_state_hw() both handle a failing .get_state(), so propagating the
-error is what the PWM core expects.
+Note, I'm going to apply the rest two patches, this needs a clarification.
 
-Fixes: e9b503879fd2 ("pwm: adp5585: Add Analog Devices ADP5585 support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Lin Huiyi <xinghui79@qq.com>
----
- drivers/pwm/pwm-adp5585.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/pwm/pwm-adp5585.c b/drivers/pwm/pwm-adp5585.c
-index 9a1dbba75b..5d6187255d 100644
---- a/drivers/pwm/pwm-adp5585.c
-+++ b/drivers/pwm/pwm-adp5585.c
-@@ -143,7 +143,9 @@ static int pwm_adp5585_get_state(struct pwm_chip *chip,
- 
- 	state->polarity = PWM_POLARITY_NORMAL;
- 
--	regmap_read(regmap, info->pwm_cfg, &val);
-+	ret = regmap_read(regmap, info->pwm_cfg, &val);
-+	if (ret)
-+		return ret;
- 	state->enabled = !!(val & ADP5585_PWM_EN);
- 
- 	return 0;
 -- 
-2.56.1
+With Best Regards,
+Andy Shevchenko
+
 
