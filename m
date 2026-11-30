@@ -1,81 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796059391;
-	b=gpRK68ryM8tjajkvixC4AvmpSUSQhm8fOCx8ueracpJne0hqqBqatnibDjQSHGEwDmIU
-	 EdwgM6qXg1fXfDECBNud/sOITrttqyTgG3/UGi27MsUga5THfusJQYO5eP0GnXHqSJ7ZV
-	 I9tjUG87A0Tm/qsip863fq7seWBgGpqu9LNWez5tYJzpcdgGd47F9v/s8J+ue8+JQPgSm
-	 THWTX5/lNIFIRAus04UGJl/y12RF6O84HaaqqzEaIbi8XHAup3hDRoV7UTLLR8orksNQM
-	 9p6K0NfD6LLXqN2MbaHS31TLwJsthSL0yNzsZe0o2dZ0CaTZvCCtIiUMHqis+g8oCWA==
+	t=1796059454;
+	b=kX4WhZxqJv9Y9IoYeSWejylrcdtd8z8896Xr980NFKb7r6gPFD54CESzTYAvEm79+ClS
+	 O2S9tUIvAJ0GvIxvHktde0kDHlpFrGYs0KRNiE2yJBNRcN541pw8kPFyjwImxL4UmPvxe
+	 IS9DEg4B0vonpOL+pmMEXDXLEeVuqC6e2qKLXNqyxKXk1g1mP/8oUKRL+3yz6uip2RmuJ
+	 MRndx5yVuEU/MxMAd3CY4PQCpUm+D5aR4MclvWvW5Pwx8Hv8O+ofTvcFnD3Bq+Oq5lObu
+	 zrAcrwvYF7nhtRkKfrWddK5n7EwENKAgYRUJR3V1OqCW8ZRNo0kpY8QIvjmbo6bWHMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796059391;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=hKN5amsDxRBpHapOG7pJnMlvIT23UF9yLIYGBAzsaA8=;
-	b=EgcI2AmstH5yLFn8fP813+gDkBGp59uV5lRq2QlIV7vHlHBsOdVceAMhsTzPnKZI5uKW
-	 pg9MYmlOaD/mGGNcET0DlqAfxAlT6OTpDqf+ywGE7+OxpEXdH8nIIZrJBX3tu3OF4+0OW
-	 BIhUCCbGNtdymltE2L2fALR0c3wzfEmcAhcv3pib6qsTp86bNxbn8OB7WbhJzOZeCoJHX
-	 X8Rs+v32+VeRsnkgovAM/oogARprAbzOsJGX3jADil3h98ZbbTYnP6mzzAWPQ+0OqItmt
-	 M/pPjVMpGBhakQ0XLfo72gJleB7tVJsCN8TltZI2sKCuyGRg6YJ5lBSD5CBhFITHVAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796059454;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=FYRceoEj0V62i5YzHGt4+VrxTcQmCyLWU7ntVRxVdhA=;
+	b=G6b1sLacDP3II5AJd6dTa8aZ9cspCHgj+A3XtMis8V13lPjVeOetuFGmLH5bXSMlTZW1
+	 7clFkOGxdQWxGhREKZcEDePO0ZqCI6us+A2yFc1t+juADei5uXaUSSv3emZ9Fk/M4GzaA
+	 dspRoBZMeYWUkxxFI42VeeoS/cZ7XOOCtj9RVWRWCZnp/apHb/28qEqJafix4D01uDt8z
+	 2eM7MigNZAmUd+jyoYqE6xUEXhWh6kC2fdbXS8ltdw1vAVVC9qoV6AyDeyYLFyvst1BbF
+	 uwNcnS/pg+JSsGqX6Fv0rBVcIJKslyjlygqDZwGVjN1QBCWlz56iAW2jgsp0UeIysPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jaa1IuBg;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMR6UvSQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19A7C606A327;
-	Mon, 30 Nov 2026 17:23:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19A7C606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 818D1606A31C;
+	Mon, 30 Nov 2026 17:24:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jaa1IuBg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796059391; x=1827595391;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=hKN5amsDxRBpHapOG7pJnMlvIT23UF9yLIYGBAzsaA8=;
-  b=Jaa1IuBgOPmoAbNJhrG6W17HysO8lSwc0nayqoalR4tp4o3eMquBIw+d
-   1wTd2yK3EVgU1Tz4UmRSlW4sAQL+pFY8V1zaLV/iuRmnvCmLZyz/jzmeg
-   AO/OxYi6ivixjy78rTHPzxvNZiCNuLEpgmuMP/SrfkIM/8quKpxT6FUzs
-   Xt00eF4YUfV9+ODlhtvkHzKIMo+sksAcAdtznbqY/rh4owfqfsd2OKsr2
-   R1a1rCHQ4uF3MHr/3gUY+qT5pG/IEvMB9FfCXi9JrDfDJ1/WaJcfJRZMP
-   61mAwl2pfGt6oCf3eGoLBMMXQW3K4CnvH5m+0KiFAZiL16jXy1rhdzNEc
-   w==;
-X-CSE-ConnectionGUID: A3GPMf/kSvWJwSGROJbiRw==
-X-CSE-MsgGUID: /XCv+Y4nQSGIWQMI3K+MOg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4807401"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4807401"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 09:23:10 -0800
-X-CSE-ConnectionGUID: rKhxRReFTeuOsggj7jWCrg==
-X-CSE-MsgGUID: lpSTDdCgQbmr6Y7kCSxeqQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="12860272"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.117])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 09:23:08 -0800
-Date: Mon, 30 Nov 2026 19:23:05 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Gary Wang <is0124@gmail.com>
-Cc: Andy Shevchenko <andy@kernel.org>, Linus Walleij <linusw@kernel.org>,
-	Thomas Richard <thomas.richard@bootlin.com>,
-	Daniele Cleri <danielecleri@aaeon.eu>,
-	JunYingLai <junyinglai@aaeon.com.tw>,
-	Louis Chen <louischen@aaeon.com.tw>,
-	BillyChou <BillyChou@aaeon.com.tw>, linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5 2/5] pinctrl: alderlake: add some groups and functions
- for INTC1057
-Message-ID: <aw2w-bvtadKtZfnO@ashevche-desk.local>
-References: <20261130-upboard-pinctrl-add-intc1057-intc105e-support-v5-0-2ca1440b4e5c@gmail.com>
- <20261130-upboard-pinctrl-add-intc1057-intc105e-support-v5-2-2ca1440b4e5c@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMR6UvSQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 833E01F00898;
+	Mon, 30 Nov 2026 17:24:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796059453;
+	bh=FYRceoEj0V62i5YzHGt4+VrxTcQmCyLWU7ntVRxVdhA=;
+	h=From:To:Cc:Subject:Date;
+	b=JMR6UvSQulDeK94NI86vvh3T5CK+QNjsMn6OMDrkXLkuE0Mb8F2DQf6ieO3c2JLc1
+	 j7MJWmvWXbMThrIpntOF078hUuaEGY9LWl2VnoKl8LjUI8UDVPhCOaRAHoDh2ybXBa
+	 FnSxdFWEnQv/RBoz5INWKY3BH8+ph5JP65O5L1KQQreiQ5eRJFQ8qMa896yFXgsfgK
+	 /vH+OUqCIG/SLX0bd8nyJ4IvQmSA10qIX8vqwZ5qREGyXYguDiTdfveoQALFaGQZj0
+	 m+F6Vr4BdUNphPNNEhDqdc7OETb8Zie+LCgYr5ihCBPqx0IXZ7VIK2lpK1ZEf1f9+n
+	 CvNnJ5lfpoP4A==
+From: Jisheng Zhang <jszhang@kernel.org>
+To: Rob Herring <robh@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>
+Cc: devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-clk@vger.kernel.org,
+	linux-gpio@vger.kernel.org
+Subject: [PATCH v3 00/13] arm64: add Synaptics SL2610 SoCs and RDK boards
+Date: Tue,  1 Dec 2026 01:03:33 +0800
+Message-ID: <20261130170352.12853-1-jszhang@kernel.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -85,24 +70,140 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130-upboard-pinctrl-add-intc1057-intc105e-support-v5-2-2ca1440b4e5c@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 07:25:35PM +0800, Gary Wang wrote:
-> Add ish_i2c0,ish_i2c1,i2c0,i2c1,pwm0,uart0,ish_spi pin groups & functions
+Add initial support for the Synaptics SL261X SoCs and corresponding
+RDK boards.
 
-Does ISH have a single SPI interface?
+The SL261X SoCs include five pin-to-pin compatible SoCs: SL2611, SL2613,
+SL2615, SL2617, and SL2619.
 
-> in adln_soc_data for device id INTC1057. The pinctrl-upboard driver set
-> the correct pin function corresponding to these data.
+Only reset, pinctrl, clk/pll, uart, gpio, i2c, spi, i3c are included in
+this series. The support for Ethernet, USB, SDHCI, CAN, DMAC, XSPI will
+be submitted after this series is merged.
 
-Note, I'm going to apply the rest two patches, this needs a clarification.
+Since this series may be split once got acks from maintainers. So a
+consolidated MAINTAINERS update will follow once the subsystem series
+have merged, avoiding overlapping changes to the Synaptics entry.
+
+Hi Linus Walleij, Conor,
+
+I didn't split the series in this version, because the same syscon node
+exports reset, pinctl and clk, so I want to collect some acks before
+split.
+
+And query one question: the reset IDs, clk IDs header files are
+needed by both pinctrl/reset drivers and soc dtsi/dts, so I'm not sure
+how to split the series, any suggestion is appreciated.
+
+Thanks
+
+since v2:
+ - fix a typo in "GPIO54" offset, 0x887c instead of 0x87c
+ - adopt Philipp suggestions into reset-sl2610.c
+ - put sl2610-syscon.c into mfd/ instead of soc/synapitcs/
+ - dt coding style fixes
+ - Drop bootargs
+ - Split the binding file
+ - move i2c timing properties to board dts
+
+since v1:
+ - rebase on latest rcN
+ - drop some patches which have been merged
+ - let the "gbl" node export pinctrl/reset/clk devices with
+   MFD_CELL_NAME()
+ - use <linux/platform_device.h> instead of <linux/mod_devicetable.h>
+ - adopt some coding suggestions from Uwe
+ - Use 0 and 1 to select normal and strong pull-up on 10-bit pads 
+ - collect Acked-by tag
+
+
+Jisheng Zhang (13):
+  arm64: kconfig: let ARCH_BERLIN cover Synaptics arm64 SoCs
+  pinctrl: berlin: use u16 instead of u8 for the offset
+  pinctrl: berlin: enable module build support
+  pinctrl: berlin: add optional pinconf support
+  dt-bindings: soc: synaptics: add SL2610 system controllers
+  soc: synaptics: add SL2610 system controller support
+  reset: add Synaptics SL2610 reset controller support
+  pinctrl: berlin: add Synaptics SL2610 pin controller support
+  clk: berlin: add Synaptics clock controller helpers
+  clk: berlin: add Synaptics SL2610 clocks and PLLs
+  dt-bindings: arm: berlin: add Synaptics SL2610 SoCs and RDK boards
+  arm64: dts: synaptics: add SL2610 family SoCs
+  arm64: dts: synaptics: add SL2610 family RDK boards
+
+ .../bindings/arm/marvell,berlin.yaml          |  20 +
+ .../synaptics/syna,sl2610-avio-syscon.yaml    |  44 +
+ .../soc/synaptics/syna,sl2610-cpu-syscon.yaml |  58 ++
+ .../soc/synaptics/syna,sl2610-mcu-syscon.yaml |  97 +++
+ .../soc/synaptics/syna,sl2610-soc-syscon.yaml | 104 +++
+ arch/arm64/Kconfig.platforms                  |   4 +-
+ arch/arm64/boot/dts/synaptics/Makefile        |   5 +
+ arch/arm64/boot/dts/synaptics/sl2611-rdk.dts  |  16 +
+ arch/arm64/boot/dts/synaptics/sl2611.dtsi     | 476 +++++++++++
+ arch/arm64/boot/dts/synaptics/sl2613-rdk.dts  |  16 +
+ arch/arm64/boot/dts/synaptics/sl2613.dtsi     |  12 +
+ arch/arm64/boot/dts/synaptics/sl2615-rdk.dts  |  16 +
+ arch/arm64/boot/dts/synaptics/sl2615.dtsi     |  46 ++
+ arch/arm64/boot/dts/synaptics/sl2617-rdk.dts  |  16 +
+ arch/arm64/boot/dts/synaptics/sl2617.dtsi     |  46 ++
+ arch/arm64/boot/dts/synaptics/sl2619-rdk.dts  |  16 +
+ arch/arm64/boot/dts/synaptics/sl2619.dtsi     |  44 +
+ .../boot/dts/synaptics/sl261x-rdk-common.dtsi | 137 ++++
+ drivers/clk/Kconfig                           |   1 +
+ drivers/clk/berlin/Kconfig                    |  34 +
+ drivers/clk/berlin/Makefile                   |   4 +
+ drivers/clk/berlin/clk-sl2610.c               | 360 +++++++++
+ drivers/clk/berlin/sl-clk.c                   | 279 +++++++
+ drivers/clk/berlin/sl-clk.h                   |  31 +
+ drivers/clk/berlin/sl-sysmgr-clk.c            | 241 ++++++
+ drivers/clk/berlin/sl-sysmgr-clk.h            |  44 +
+ drivers/clk/berlin/sl2610-pll.c               | 145 ++++
+ drivers/clk/berlin/sl2610-pll.h               |  14 +
+ drivers/mfd/Kconfig                           |  16 +
+ drivers/mfd/Makefile                          |   1 +
+ drivers/mfd/sl2610-syscon.c                   |  84 ++
+ drivers/pinctrl/berlin/Kconfig                |  16 +
+ drivers/pinctrl/berlin/Makefile               |   1 +
+ drivers/pinctrl/berlin/berlin.c               | 255 +++++-
+ drivers/pinctrl/berlin/berlin.h               |  17 +-
+ drivers/pinctrl/berlin/pinctrl-sl2610.c       | 759 ++++++++++++++++++
+ drivers/reset/Kconfig                         |  13 +
+ drivers/reset/Makefile                        |   1 +
+ drivers/reset/reset-sl2610.c                  | 224 ++++++
+ include/dt-bindings/clock/syna,sl2610.h       | 131 +++
+ include/dt-bindings/reset/syna,sl2610-reset.h |  80 ++
+ 41 files changed, 3904 insertions(+), 20 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-avio-syscon.yaml
+ create mode 100644 Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-cpu-syscon.yaml
+ create mode 100644 Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-mcu-syscon.yaml
+ create mode 100644 Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-soc-syscon.yaml
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl2611-rdk.dts
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl2611.dtsi
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl2613-rdk.dts
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl2613.dtsi
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl2615-rdk.dts
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl2615.dtsi
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl2617-rdk.dts
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl2617.dtsi
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl2619-rdk.dts
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl2619.dtsi
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl261x-rdk-common.dtsi
+ create mode 100644 drivers/clk/berlin/Kconfig
+ create mode 100644 drivers/clk/berlin/clk-sl2610.c
+ create mode 100644 drivers/clk/berlin/sl-clk.c
+ create mode 100644 drivers/clk/berlin/sl-clk.h
+ create mode 100644 drivers/clk/berlin/sl-sysmgr-clk.c
+ create mode 100644 drivers/clk/berlin/sl-sysmgr-clk.h
+ create mode 100644 drivers/clk/berlin/sl2610-pll.c
+ create mode 100644 drivers/clk/berlin/sl2610-pll.h
+ create mode 100644 drivers/mfd/sl2610-syscon.c
+ create mode 100644 drivers/pinctrl/berlin/pinctrl-sl2610.c
+ create mode 100644 drivers/reset/reset-sl2610.c
+ create mode 100644 include/dt-bindings/clock/syna,sl2610.h
+ create mode 100644 include/dt-bindings/reset/syna,sl2610-reset.h
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.55.0
 
