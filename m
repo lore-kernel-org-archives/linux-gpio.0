@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796059454;
-	b=kX4WhZxqJv9Y9IoYeSWejylrcdtd8z8896Xr980NFKb7r6gPFD54CESzTYAvEm79+ClS
-	 O2S9tUIvAJ0GvIxvHktde0kDHlpFrGYs0KRNiE2yJBNRcN541pw8kPFyjwImxL4UmPvxe
-	 IS9DEg4B0vonpOL+pmMEXDXLEeVuqC6e2qKLXNqyxKXk1g1mP/8oUKRL+3yz6uip2RmuJ
-	 MRndx5yVuEU/MxMAd3CY4PQCpUm+D5aR4MclvWvW5Pwx8Hv8O+ofTvcFnD3Bq+Oq5lObu
-	 zrAcrwvYF7nhtRkKfrWddK5n7EwENKAgYRUJR3V1OqCW8ZRNo0kpY8QIvjmbo6bWHMw==
+	t=1796059458;
+	b=O1gfvNXYYytGs5wHinv3pm/uUt4BJk9GiYLyXa+VuJqv2w+mFiVlUbHKNivaTEbuBel3
+	 t/ugtCmcx4xOGpQttPReevOaCwyvwFG9DjWkUbjnwj/mWGGPisPjgejmDPckt0ji4Af8U
+	 C+dAYe+MvH7h6Hga6p0BsJoVk6rHbU8F8y6ln1/QjR4rKNX5wEM1ZdcXnz2yhC5a6qt3k
+	 5lmZ+nTG1zV002u01VEfl3EbWCxUUUBFTpNzUlxu/7trFRhKzvMQVKGgslLIYQM07Na3T
+	 zl8TFn7Y5WoTOw9iH6L2NBJXLh61ZYdCrjWR1Wz2cLtqNHNGpTSVw2tuwVQanNhs1zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796059454;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796059458;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=FYRceoEj0V62i5YzHGt4+VrxTcQmCyLWU7ntVRxVdhA=;
-	b=G6b1sLacDP3II5AJd6dTa8aZ9cspCHgj+A3XtMis8V13lPjVeOetuFGmLH5bXSMlTZW1
-	 7clFkOGxdQWxGhREKZcEDePO0ZqCI6us+A2yFc1t+juADei5uXaUSSv3emZ9Fk/M4GzaA
-	 dspRoBZMeYWUkxxFI42VeeoS/cZ7XOOCtj9RVWRWCZnp/apHb/28qEqJafix4D01uDt8z
-	 2eM7MigNZAmUd+jyoYqE6xUEXhWh6kC2fdbXS8ltdw1vAVVC9qoV6AyDeyYLFyvst1BbF
-	 uwNcnS/pg+JSsGqX6Fv0rBVcIJKslyjlygqDZwGVjN1QBCWlz56iAW2jgsp0UeIysPA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=63pVHVdLZ/AAb6QhX+KkOYKHoBRqlXz1mx2wQQLYHRU=;
+	b=dzBc2GZ01XXWBUKRXkTsQPX3rx3ev5uZI1Ry3QeGZDGByIlAJpAkL3IDA6JaDuBVpHcL
+	 s39OTl9j0voR3opsYlVaQThdyd+/P0Co2A2cwoCbzYEiLV5nRXcqvc4qw/ojttwspVqFq
+	 YLa+oEs+5pxPUYKVg7U1W1zS7CNba7BvETqO4Bsmj6ygNp/JFc/pxhBKMSlJTnnGAlcLD
+	 u1S4pedeJlRTjAxYtNQg6EmnrASAsTtQsDu/M2R3cepH6dOX9w3SiJw9U83kLz3Ht7LuL
+	 ftwqFSStvyhEvAnFhFdTj2bLj1hHqYDzf68FfC6Pq4QbvRH5jZkhNFmzOsjeKDngVGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMR6UvSQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OmFNJM5D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 818D1606A31C;
-	Mon, 30 Nov 2026 17:24:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D05FF606A68D;
+	Mon, 30 Nov 2026 17:24:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMR6UvSQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 833E01F00898;
-	Mon, 30 Nov 2026 17:24:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OmFNJM5D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F4251F000C1;
+	Mon, 30 Nov 2026 17:24:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796059453;
-	bh=FYRceoEj0V62i5YzHGt4+VrxTcQmCyLWU7ntVRxVdhA=;
-	h=From:To:Cc:Subject:Date;
-	b=JMR6UvSQulDeK94NI86vvh3T5CK+QNjsMn6OMDrkXLkuE0Mb8F2DQf6ieO3c2JLc1
-	 j7MJWmvWXbMThrIpntOF078hUuaEGY9LWl2VnoKl8LjUI8UDVPhCOaRAHoDh2ybXBa
-	 FnSxdFWEnQv/RBoz5INWKY3BH8+ph5JP65O5L1KQQreiQ5eRJFQ8qMa896yFXgsfgK
-	 /vH+OUqCIG/SLX0bd8nyJ4IvQmSA10qIX8vqwZ5qREGyXYguDiTdfveoQALFaGQZj0
-	 m+F6Vr4BdUNphPNNEhDqdc7OETb8Zie+LCgYr5ihCBPqx0IXZ7VIK2lpK1ZEf1f9+n
-	 CvNnJ5lfpoP4A==
+	s=k20260515; t=1796059458;
+	bh=63pVHVdLZ/AAb6QhX+KkOYKHoBRqlXz1mx2wQQLYHRU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=OmFNJM5DvBglkCwNsjzPjJRByc0gpEjJxJvsP7Wd8PUu7Egc61lBQdejCs1N8KHrS
+	 UmFtI97niwp3Z5L+kCEfXGY3GbTd/q090k6h0QxqJYDo5M1RxvtZb8Q9RoK3jLkzjl
+	 qGo4/3ufgrlkO5L5ZQv47+dM4w3D7/DPgrQhWYVAoBn/NHGelE1sSilcQcgEgoa74c
+	 s9eJtqy3TrBdI26GODP6z4bGgLVrbApg344me9U0anCAJcZZqaOPlQv9F1bRb71xe/
+	 IURORADfCAkhS+fhVXMwcjREtC2Xhr0RXt7fJPZuJWgAn20y/FuGh59/NeyRKWEtK1
+	 DeSRi1KI2YTcA==
 From: Jisheng Zhang <jszhang@kernel.org>
 To: Rob Herring <robh@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
@@ -57,10 +57,12 @@ Cc: devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-clk@vger.kernel.org,
 	linux-gpio@vger.kernel.org
-Subject: [PATCH v3 00/13] arm64: add Synaptics SL2610 SoCs and RDK boards
-Date: Tue,  1 Dec 2026 01:03:33 +0800
-Message-ID: <20261130170352.12853-1-jszhang@kernel.org>
+Subject: [PATCH v3 01/13] arm64: kconfig: let ARCH_BERLIN cover Synaptics arm64 SoCs
+Date: Tue,  1 Dec 2026 01:03:34 +0800
+Message-ID: <20261130170352.12853-2-jszhang@kernel.org>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261130170352.12853-1-jszhang@kernel.org>
+References: <20261130170352.12853-1-jszhang@kernel.org>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -72,138 +74,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add initial support for the Synaptics SL261X SoCs and corresponding
-RDK boards.
+Extend ARCH_BERLIN to cover Synaptics arm64 SoCs.
 
-The SL261X SoCs include five pin-to-pin compatible SoCs: SL2611, SL2613,
-SL2615, SL2617, and SL2619.
+Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
+---
+ arch/arm64/Kconfig.platforms | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Only reset, pinctrl, clk/pll, uart, gpio, i2c, spi, i3c are included in
-this series. The support for Ethernet, USB, SDHCI, CAN, DMAC, XSPI will
-be submitted after this series is merged.
-
-Since this series may be split once got acks from maintainers. So a
-consolidated MAINTAINERS update will follow once the subsystem series
-have merged, avoiding overlapping changes to the Synaptics entry.
-
-Hi Linus Walleij, Conor,
-
-I didn't split the series in this version, because the same syscon node
-exports reset, pinctl and clk, so I want to collect some acks before
-split.
-
-And query one question: the reset IDs, clk IDs header files are
-needed by both pinctrl/reset drivers and soc dtsi/dts, so I'm not sure
-how to split the series, any suggestion is appreciated.
-
-Thanks
-
-since v2:
- - fix a typo in "GPIO54" offset, 0x887c instead of 0x87c
- - adopt Philipp suggestions into reset-sl2610.c
- - put sl2610-syscon.c into mfd/ instead of soc/synapitcs/
- - dt coding style fixes
- - Drop bootargs
- - Split the binding file
- - move i2c timing properties to board dts
-
-since v1:
- - rebase on latest rcN
- - drop some patches which have been merged
- - let the "gbl" node export pinctrl/reset/clk devices with
-   MFD_CELL_NAME()
- - use <linux/platform_device.h> instead of <linux/mod_devicetable.h>
- - adopt some coding suggestions from Uwe
- - Use 0 and 1 to select normal and strong pull-up on 10-bit pads 
- - collect Acked-by tag
-
-
-Jisheng Zhang (13):
-  arm64: kconfig: let ARCH_BERLIN cover Synaptics arm64 SoCs
-  pinctrl: berlin: use u16 instead of u8 for the offset
-  pinctrl: berlin: enable module build support
-  pinctrl: berlin: add optional pinconf support
-  dt-bindings: soc: synaptics: add SL2610 system controllers
-  soc: synaptics: add SL2610 system controller support
-  reset: add Synaptics SL2610 reset controller support
-  pinctrl: berlin: add Synaptics SL2610 pin controller support
-  clk: berlin: add Synaptics clock controller helpers
-  clk: berlin: add Synaptics SL2610 clocks and PLLs
-  dt-bindings: arm: berlin: add Synaptics SL2610 SoCs and RDK boards
-  arm64: dts: synaptics: add SL2610 family SoCs
-  arm64: dts: synaptics: add SL2610 family RDK boards
-
- .../bindings/arm/marvell,berlin.yaml          |  20 +
- .../synaptics/syna,sl2610-avio-syscon.yaml    |  44 +
- .../soc/synaptics/syna,sl2610-cpu-syscon.yaml |  58 ++
- .../soc/synaptics/syna,sl2610-mcu-syscon.yaml |  97 +++
- .../soc/synaptics/syna,sl2610-soc-syscon.yaml | 104 +++
- arch/arm64/Kconfig.platforms                  |   4 +-
- arch/arm64/boot/dts/synaptics/Makefile        |   5 +
- arch/arm64/boot/dts/synaptics/sl2611-rdk.dts  |  16 +
- arch/arm64/boot/dts/synaptics/sl2611.dtsi     | 476 +++++++++++
- arch/arm64/boot/dts/synaptics/sl2613-rdk.dts  |  16 +
- arch/arm64/boot/dts/synaptics/sl2613.dtsi     |  12 +
- arch/arm64/boot/dts/synaptics/sl2615-rdk.dts  |  16 +
- arch/arm64/boot/dts/synaptics/sl2615.dtsi     |  46 ++
- arch/arm64/boot/dts/synaptics/sl2617-rdk.dts  |  16 +
- arch/arm64/boot/dts/synaptics/sl2617.dtsi     |  46 ++
- arch/arm64/boot/dts/synaptics/sl2619-rdk.dts  |  16 +
- arch/arm64/boot/dts/synaptics/sl2619.dtsi     |  44 +
- .../boot/dts/synaptics/sl261x-rdk-common.dtsi | 137 ++++
- drivers/clk/Kconfig                           |   1 +
- drivers/clk/berlin/Kconfig                    |  34 +
- drivers/clk/berlin/Makefile                   |   4 +
- drivers/clk/berlin/clk-sl2610.c               | 360 +++++++++
- drivers/clk/berlin/sl-clk.c                   | 279 +++++++
- drivers/clk/berlin/sl-clk.h                   |  31 +
- drivers/clk/berlin/sl-sysmgr-clk.c            | 241 ++++++
- drivers/clk/berlin/sl-sysmgr-clk.h            |  44 +
- drivers/clk/berlin/sl2610-pll.c               | 145 ++++
- drivers/clk/berlin/sl2610-pll.h               |  14 +
- drivers/mfd/Kconfig                           |  16 +
- drivers/mfd/Makefile                          |   1 +
- drivers/mfd/sl2610-syscon.c                   |  84 ++
- drivers/pinctrl/berlin/Kconfig                |  16 +
- drivers/pinctrl/berlin/Makefile               |   1 +
- drivers/pinctrl/berlin/berlin.c               | 255 +++++-
- drivers/pinctrl/berlin/berlin.h               |  17 +-
- drivers/pinctrl/berlin/pinctrl-sl2610.c       | 759 ++++++++++++++++++
- drivers/reset/Kconfig                         |  13 +
- drivers/reset/Makefile                        |   1 +
- drivers/reset/reset-sl2610.c                  | 224 ++++++
- include/dt-bindings/clock/syna,sl2610.h       | 131 +++
- include/dt-bindings/reset/syna,sl2610-reset.h |  80 ++
- 41 files changed, 3904 insertions(+), 20 deletions(-)
- create mode 100644 Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-avio-syscon.yaml
- create mode 100644 Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-cpu-syscon.yaml
- create mode 100644 Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-mcu-syscon.yaml
- create mode 100644 Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-soc-syscon.yaml
- create mode 100644 arch/arm64/boot/dts/synaptics/sl2611-rdk.dts
- create mode 100644 arch/arm64/boot/dts/synaptics/sl2611.dtsi
- create mode 100644 arch/arm64/boot/dts/synaptics/sl2613-rdk.dts
- create mode 100644 arch/arm64/boot/dts/synaptics/sl2613.dtsi
- create mode 100644 arch/arm64/boot/dts/synaptics/sl2615-rdk.dts
- create mode 100644 arch/arm64/boot/dts/synaptics/sl2615.dtsi
- create mode 100644 arch/arm64/boot/dts/synaptics/sl2617-rdk.dts
- create mode 100644 arch/arm64/boot/dts/synaptics/sl2617.dtsi
- create mode 100644 arch/arm64/boot/dts/synaptics/sl2619-rdk.dts
- create mode 100644 arch/arm64/boot/dts/synaptics/sl2619.dtsi
- create mode 100644 arch/arm64/boot/dts/synaptics/sl261x-rdk-common.dtsi
- create mode 100644 drivers/clk/berlin/Kconfig
- create mode 100644 drivers/clk/berlin/clk-sl2610.c
- create mode 100644 drivers/clk/berlin/sl-clk.c
- create mode 100644 drivers/clk/berlin/sl-clk.h
- create mode 100644 drivers/clk/berlin/sl-sysmgr-clk.c
- create mode 100644 drivers/clk/berlin/sl-sysmgr-clk.h
- create mode 100644 drivers/clk/berlin/sl2610-pll.c
- create mode 100644 drivers/clk/berlin/sl2610-pll.h
- create mode 100644 drivers/mfd/sl2610-syscon.c
- create mode 100644 drivers/pinctrl/berlin/pinctrl-sl2610.c
- create mode 100644 drivers/reset/reset-sl2610.c
- create mode 100644 include/dt-bindings/clock/syna,sl2610.h
- create mode 100644 include/dt-bindings/reset/syna,sl2610-reset.h
-
+diff --git a/arch/arm64/Kconfig.platforms b/arch/arm64/Kconfig.platforms
+index 49dcd7be82ce..b830161fe68b 100644
+--- a/arch/arm64/Kconfig.platforms
++++ b/arch/arm64/Kconfig.platforms
+@@ -108,13 +108,13 @@ config ARCH_BRCMSTB
+ endif
+ 
+ config ARCH_BERLIN
+-	bool "Marvell Berlin SoC Family"
++	bool "Synaptics/Marvell Berlin SoC Family"
+ 	select DW_APB_ICTL
+ 	select DW_APB_TIMER_OF
+ 	select GPIOLIB
+ 	select PINCTRL
+ 	help
+-	  This enables support for Marvell Berlin SoC Family
++	  This enables support for Synaptics SoCs or Marvell Berlin SoC Family
+ 
+ config ARCH_BITMAIN
+ 	bool "Bitmain SoC Platforms"
 -- 
 2.55.0
 
