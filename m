@@ -1,97 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796013328;
-	b=W/GwzOfHEoTaIUY6bLznP0WgkokFICdckBWRiwcBaM8sVP4qXEQT0s5hKsZ2+PoH8/Jo
-	 oJU8CeLBVecDHwMhC8yxI3occyDpCH0oC/YjNpNOfLKvWDVKrxIiL669e0VQ2n+/ieE4o
-	 KBeQHVCW7/p065Y/DwLSmoZEawPBK+xwx4Frdq7+dcMhR8jUJNDG0UIMyCdj2U4DXRHoi
-	 YWc+56YR6oY4Xm//6q/PMhmsxFpo7YQhzyuE+dUg2Ox9JwUEJEB/xapU1VxrZz7qgjZ2V
-	 PAAeDgGZWufnIo1nZUdfoqN4RLUvGSTsOlI7LaQlakCkgCe6uDCFyqZXF+5g+lyX/aQ==
+	t=1796017543;
+	b=JQvmJp2H2IFJ2PgKsdNBfwodSVjcp6XxA5i2RnOGiZzZlq2ndqfMEIHikh3qSKH7tSoJ
+	 J0XU3Gu37FP13OzaeOo/AaQWcb6frLYHUMeVIZ/WeP9fijBfs2SB+Hbnfugu79SMHZ7sR
+	 bmYRdHO9g527iK3IrOoSv3QZnyjcfo1EqD7RoG664ecHInhPg3FJBdl0uVc1o/pH0X2bB
+	 96V08MB4tNgOnX/r4LI1XjJo4WSU8EKI8HCOODKzVGh8Y1FEYC9inleBtaNjiCZ8cvRF2
+	 U0zSGwoyhGQlHRmePxJvbeJOG1wrqUDrgXDRzn3B0Gzs5V9wdNNGUUubuYx7rGwVUiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796013328;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Content-Disposition;
-	bh=ovbAOfpVFXZnRXwxFy0DqA1kU3gURuYJa+QlbNZQr58=;
-	b=SDe/WgitdWcCrRaDcOu67bZWbo9JwkuN4/XA+kff7F8RD3T6lODZjAkCJIpeMEApRMkz
-	 56saLeff5yI2ZkO2D8Otanqkz5PIc+A7eHBxDhPaZaUFaUN0+OJnDIeI0/k1rZ1wYKIo7
-	 Erf3qGn4keG+lgPnanFiw3VvVaZheQheuJDDOCTKpHI+II4zsQ/fbqJQ3/LWHN7lCTrht
-	 bi0A15Z8Ivk25NsjKEJ4vPaHUyeMJxa5zh5y/MIu2JwXoW5493ulhUuOxS5Zyv+Ef8gyM
-	 5Ki5dTxx24TPBGIwoDHxMl4vTofIUvprzWrkiLyJSkiMxaaXnFLvu6SIWo6eSEf8cdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796017543;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=iD0kLv972cnDcUZ3K7pC0z/PVosty2cgK2U7MtAf+BM=;
+	b=sfguWbScCs/STKfJintYi5qGpeow0yPZWvvQbrwztY+LL0Aql2vl58bExIghPaL0RM9P
+	 u1e/QTCpglnfXC53FH3ShYjXqx4ZqRfxz7NRh4AMCwaQ2fYJb4l2oxWJuhqKzjqJWCI4M
+	 gzG/OHEcRdJoQp5MOJkwigO6/PPKcfWiHA/8XyA4KNcTgN4ofA2vdnHqsrp6DNFw7m5Ux
+	 ArrRp+WZqgyhrhZoh7zssse+YycF+lIcfn02vP62tR7oiheXvwp0mwQPoh/zNF+tTHwCi
+	 cqjpZEKiFLeZjfmnRkJb+5Vg6o62BJ+w2SLNVboCNdrauFfPjk3jNzUkeWBeiiZcgkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=teCLTQ4G;
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LRidxMhL;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B2D5606A329
-	for <linux-gpio@vger.kernel.org>; Mon, 30 Nov 2026 04:35:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B2D5606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBB32606A31C;
+	Mon, 30 Nov 2026 05:45:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBB32606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=teCLTQ4G
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b563e32936so5526509c88.1
-        for <linux-gpio@vger.kernel.org>; Sun, 29 Nov 2026 20:35:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LRidxMhL
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796013327; x=1796618127; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ovbAOfpVFXZnRXwxFy0DqA1kU3gURuYJa+QlbNZQr58=;
-        b=teCLTQ4GwzQdSdlMOmiLnUThbWbWeYAkB/1INmoUi/MA5YXylpcvBR219hx3Uqo3zO
-         +0QKHFnagaMmITZAeIZzog0nAKQj9gyyUiMVBGOYg0Xe/5h9Aat7n3+6c4vxLa2P0TqB
-         dKJyHN5gxOzoPYhvRs4W+4VZRloLMBohoOSHU+wbzusYAH5f5YEqmuQX90PLU2iXJbiL
-         UYWuq7Or97NT7YfmswyUhif5EKJI5A3ujgbj/FqCzLcE0K4e4xpGKgKFpmsrCXUF+8m1
-         CI938ULSLZOyr+/wDP/du5G6OyhpnKmEu8Klmla6veQOVB9A4F4Q5XxkfCuzWt+FPrsI
-         bRyQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796013327; x=1796618127;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=ovbAOfpVFXZnRXwxFy0DqA1kU3gURuYJa+QlbNZQr58=;
-        b=fedeYRwYFcMtByeeWxqdPoO6gHRd7vujZgBJJCgEGpMq4Fd4hBSCks3Rp/mH9U3TIO
-         KSkK219g0ymlvgWjApVfw/2eAjmkILqePjIj7KerX9C8l6t2utgAb28O0WHmpjQS0/xi
-         oR54/2DCRcwPFoo+pqFxdGY4xrtfvEJWl/3HJOSvEs2rLlU+ZiotSy3QszjYasoY0g45
-         1aCSUK5I7+l+3sss9KhHwa26piDiQGkIWkrabVectboP9KSfR4VO00kbynchrA764+SM
-         kxwWopfAKx0WI0XoWH/Z061Ut2lsNx+rwhFLqibQPXPUyJC28hCWGN93Rvr0OTL/vvL2
-         ruww==
-X-Forwarded-Encrypted: i=1; AL+hErFBUdUS2MzFjL+iaE4F8kwP21FRjDJBlC4M3xKP37xlMxsqYEcZG+zVIsmSCJM1/hP9Bdjc+tPRZEIt@vger.kernel.org
-X-Gm-Message-State: APuU4Z+q1GfA60pEV6doU8hSbneuG7RyssinLWQB13QU6+Jiwq4XpiqT
-	VoPLCfGuDIx9HlyGV+JKaJ6vCI/nZUJ2IYIZt9CRTKfsMRNQK5RjFrk1
-X-Gm-Gg: AZFdTZc2ancpST+dzAPLBxytQ/dv1lVOxhQwoE6HA2uCmB1MA2LYs8v37o58q2hLgvc
-	0lwojpe7T5gRZJlUbOO76BVmyABOGMV1PwBDTGuZrZiM4caNmm3qt/8mADhAADD835X1+JBpx+I
-	gt9+c9M1l1BqYH4bE2S/SdXSWjrbOwVvx1Cn/niLuqn/iV8KCdKLJxzbOds5KVUK3iNl/9MpJBG
-	WuPFppuzWxKuPpraQ8ICBAtuyC3is4buWT4+B0xswVSR4grmgz8THFNH4hymW2ujQhs9UdYSJsG
-	TQFFOhEtV5KTY1ryc+cdQNA59wW1EcDfi0Zu8LYyaJ1pyHIVkGih/PZ1MIHUfpYxkr0+JXLhcFG
-	6l33NkV3fY6Mr043HtO+MY6htXLpWxnt2ukcpES0dE11b2M/dXOaTkQTysyjr+jhy3moYw01crs
-	x1EoRqMFMvBTFzuBabzZ6Q/IV8ofdVGn4mBit98SnYPQ2b+uGVV9lbtWBjERZIJOgEOtkR7u/HN
-	U+XMPJ2PITchgFTUN5RJIr617u+N7pdjxQlFRJsn1YP3gGKEV47zxwC1ARF39RliwJ8LlHQwAuu
-	hjddOCDHI/hJEYCEfklzDq084a2UJc3fUfoewtH/MjBj2t2U8DeMANoKCT+uPQQS5qeb
-X-Received: by 2002:a05:701a:cc96:20b0:1b5:8265:33a7 with SMTP id a92af1059eb24-1b5826535c1mr17564786c88.17.1796013326517;
-        Sun, 29 Nov 2026 20:35:26 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:ba7e:5b43:81b2:edf])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5567ff27bsm86612454c88.6.2026.11.29.20.35.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 20:35:26 -0800 (PST)
-Date: Sun, 29 Nov 2026 20:35:25 -0800
-Message-ID: <aad705560d3d562f7ad7703092433a88@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Linus Walleij <linusw@kernel.org>
-Cc: sashiko-reviews@lists.linux.dev,
-	Michael Zaidman <michael.zaidman@gmail.com>,
-	linux-input@vger.kernel.org,
-	linux-serial@vger.kernel.org,
-	linux-gpio@vger.kernel.org
-Subject: Re: [PATCH v4 03/16] HID: ft260: add GPIO support
-In-Reply-To: <CAD++jLkYkuCLgA27gQwzv4YW3Js5F4njJwDqCeG=5as1u_=KSQ@mail.gmail.com>
-References: <20261117200423.19561-1-michael.zaidman@gmail.com> <20261117200423.19561-4-michael.zaidman@gmail.com> <sashiko-outbox-219595@kernel.org> <CAD++jLkYkuCLgA27gQwzv4YW3Js5F4njJwDqCeG=5as1u_=KSQ@mail.gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796017543; x=1827553543;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=iD0kLv972cnDcUZ3K7pC0z/PVosty2cgK2U7MtAf+BM=;
+  b=LRidxMhLvmTsazRgIQ1NDdl64c621pwa1GmdbrgW2GVssx0CWEXUNt4g
+   QY7omJmaQJMDcmiB8mlosZOYYmvh8l9GEzRKv8oblQlfCcOxyRY9DylRH
+   raU/DFrvGix1KNGM2FhIuKFLorCRZaon4G9uhMFt5Dpgzc1bstb+dYzDV
+   VzCxmyLz0n90KR/9+tcYNwb6Quv2oh2zMIsMGAC9bONQtfm5fO+rWPKqA
+   ame8DlE208f5yeqGZRrRPi7c6Syvy7ylUwblKBhOeJyL3S8Wn9d2ZuRYm
+   wHQ7J5vdij+LjWxtdnu/Dgc2hUQ0v0O14jW65dbHUauCGWuMMhJyESSxP
+   w==;
+X-CSE-ConnectionGUID: CyVADsIaTzKYMQHBFzbRnw==
+X-CSE-MsgGUID: A0hJWfmISOqPprXT2bS3Eg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4734747"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4734747"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 21:45:42 -0800
+X-CSE-ConnectionGUID: KgfYvjJnTN+G2ywNw8E13A==
+X-CSE-MsgGUID: U7iqZfADTwWFCKng2IJ9bA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="12717949"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by orviesa004.jf.intel.com with ESMTP; 29 Nov 2026 21:45:40 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1001)
+	id AE61B98; Mon, 30 Nov 2026 06:45:38 +0100 (CET)
+Date: Mon, 30 Nov 2026 06:45:38 +0100
+From: Mika Westerberg <mika.westerberg@linux.intel.com>
+To: Maciej Strozek <mstrozek@opensource.cirrus.com>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	patches@opensource.cirrus.com, linux-gpio@vger.kernel.org,
+	linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Charles Keepax <ckeepax@opensource.cirrus.com>
+Subject: Re: [PATCH v2] pinctrl: cs42l43: Add GPIO controlled mic/spk mute
+ LEDs
+Message-ID: <20261130054538.GF953667@black.igk.intel.com>
+References: <20261127132550.1677771-1-mstrozek@opensource.cirrus.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -101,92 +85,18 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
+In-Reply-To: <20261127132550.1677771-1-mstrozek@opensource.cirrus.com>
 
-Hi Linus,
+On Fri, Nov 27, 2026 at 01:25:50PM +0000, Maciej Strozek wrote:
+> Add ability to use cs42l43's GPIOs to drive speaker and microphone mute
+> LEDs. The LEDs must be described using
+> 01fa-global-mute-led-(spk|mic)-mute-gpio ACPI property, which tells
+> which of the 3 available cs42l43's GPIOs to use for the respective
+> function.
+> 
+> Signed-off-by: Maciej Strozek <mstrozek@opensource.cirrus.com>
+> Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
 
-On Mon, Nov 30, 2026 at 12:17:47AM +0100, Linus Walleij wrote:
-> And yet your LLM inference fails to see what kind of architectural
-> violation this is. And this should be [Severity: Critical]
-
-Thank God LLMs still cannot figure out architectural direction on their
-own, otherwise we would all be out of a job...
-
-...
-> I wonder if I can add something to review-prompts to make it
-> detect things like this better?
-
-Yes, kernel/subsystem/gpio.md in review-prompts would be the place for
-it. It already triggers on gpio_chip usage anywhere in the tree, whereas
-a separate pinctrl guide would not load when a driver avoids pinctrl
-altogether.
-
-That said, this rule is not really documented in the kernel tree either,
-so neither humans nor LLMs have much to go on. If the diff below matches
-what you have in mind, I am happy to send it as a proper patch.
-
-Thanks.
-
-diff --git a/Documentation/driver-api/gpio/driver.rst b/Documentation/driver-api/gpio/driver.rst
-index 3e53374c7e9f..7cd34b3d1672 100644
---- a/Documentation/driver-api/gpio/driver.rst
-+++ b/Documentation/driver-api/gpio/driver.rst
-@@ -284,6 +284,20 @@ supports more versatile control over electrical properties and can handle
- different pull-up or pull-down resistance values.
- 
- 
-+Multiplexed GPIO pins
-+---------------------
-+
-+If pins handled by a GPIO controller can be multiplexed between GPIO and
-+other hardware functions (such as UART, I2C, SPI, clock, or LED signals),
-+do not implement ad-hoc pin-function selection in the GPIO driver or expose
-+custom sysfs attributes to change pin modes. Implement a combined pin
-+control and GPIO driver under ``drivers/pinctrl/`` instead. When the pins
-+are part of a multi-function or bridge device handled in another subsystem
-+(such as USB or HID), spawn a child device (for example, a platform device)
-+for the combined driver. See Documentation/driver-api/pin-control.rst for
-+details.
-+
-+
- GPIO drivers providing IRQs
- ===========================
- 
-diff --git a/Documentation/driver-api/pin-control.rst b/Documentation/driver-api/pin-control.rst
-index 80106e44a368..27d5e3b1fc49 100644
---- a/Documentation/driver-api/pin-control.rst
-+++ b/Documentation/driver-api/pin-control.rst
-@@ -1470,6 +1470,28 @@ will be done when the state is activated, so in effect one specific pin
- can be used by different functions at different times on a running system.
- 
- 
-+Userspace pin multiplexing
-+==========================
-+
-+Drivers must not expose custom per-driver userspace interfaces (such as
-+driver-specific sysfs attributes) for inspecting or changing pin multiplexing
-+and pin function selection. Pin multiplexing must be implemented through the
-+pin control subsystem in ``drivers/pinctrl/``.
-+
-+When a multi-function or bridge device lives in another subsystem (for example,
-+a USB or HID adapter combining I2C, serial, and multiplexed GPIO pins), spawn a
-+child device such as a platform device and implement a combined pin control and
-+GPIO driver under ``drivers/pinctrl/`` rather than adding ad-hoc mux controls
-+to the parent driver.
-+
-+If hotpluggable or otherwise non-firmware-described hardware genuinely needs
-+userspace control over pin groups and functions (because Device Tree, ACPI, or
-+board mappings cannot describe the wiring), that support must be designed as a
-+standardized interface in the pin control core rather than per-driver sysfs
-+files. The ``pinmux-select`` debugfs file described below is for debugging only
-+and is not a stable userspace ABI.
-+
-+
- Debugfs files
- =============
- 
-
--- 
-Dmitry
+Reviewed-by: Mika Westerberg <westeri@kernel.org>
