@@ -1,100 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.54
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796033701;
-	b=K9EZSLvndOetqfdmwDJkHF7KyZhNPcYbuAcsUB3TH7uIIGBm3/ZUUNqPfHJXu0REvaiI
-	 MEP/iOJbm6stmx+IK5xMOPYEdcuTIafV/pkZymmajX7BB4oYppKbBtmcMHmmYVei/K67r
-	 W7v8KpfI/wnb9bL7cU7rZf7CxX9cKIjzi1Z24JxKlmBnYFLfIMVG04bG7pATVQ09Va667
-	 35bYJDzKcBq9VCdSgAiosbQKmyRWPKt18Xe39uwTOzoAO0dOLdcZrWuHGc+/iJ/Gj4Rk2
-	 uQI63xWXaRohF1QKk6Bj5wswHcN3HCRDp82M09bTb4SLnXFhMuTimyBvok9BQMTwFBA==
+	t=1796033772;
+	b=nYTIhJYC4ZfUYnymsdQU5teWDf+eWWxhMRIzMsfhiemxNvXv5l8/0rtg9V0YAolynAsy
+	 ifqQyMiPylYcKoOpzfLkwrVRIw3KSqSHyf8pliloucN4yf1/WeNI7aXbgGrQi3z4SwXMq
+	 asgf7Rjky1YU7HBsJO0Ip4S5XDquQPTNKKOl18nJXXFPI8YUL6yrblRflZJedeKvywsP7
+	 2miTswtLo1jvGUKkMu73nCTQ94fmKiXa9xlpqSwYbMXY3wLxtthgEhq3qbB6nRQ08R31u
+	 2pxKW0G+1GSE5SRN/JuEXPShzgZ7QneN4lpXIO/6GVuYL+LTNFUb7ApzFPmY9kp0nZQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796033701;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=LQbhm1anoFL3JCwzHJNSxgS3GYArnXKWY4nJShK6vbE=;
-	b=1UpeKvkLtjMJkgo9/Ud8RMPGMsELEBep9J8sIRqTCSQcC/LPhacXWIfkofrnGzEIVGjF
-	 3IXk8ytP4Le9CODS4H7lVyKWmVctnGhk8u7K7TRjBwqBF7BInOvtUoscASzfjaSkhS3eY
-	 hB8yXh9SyCYy8+ZL6E3wIN+1IzCSfWmMkpRXBC3cO1RKB6vRgl4E+UoD7F0z46QxetO3t
-	 iKzQQITA4sM1dCBQVZGlSxHekdLRWGPIiIZFqJPe2a2AdfBLFoXfOkt5ljVoarDlqy9L0
-	 rrNwof57tKhPEWoGZ+0v6hK0smS37GZ4yblGGCKGMwKztmtQhbpX8C54qoIXip2q9QA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796033772;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=y/6vVuSWQjmsYbVXT+Vg5yVyZNLzVVI9KWXE3ONpmqI=;
+	b=PEU3nX3y0JrmzAdY3b19Z+sCr/JxDupt8iVD3L10LHwar1gJOR1yso7eUNTKxSgmZcrN
+	 lssdfGh2zCPU3+CtXZn/A2D/c/sXu5n1hgDeebHu+vhe3xcYWPyyt0qL4ILXpY4SjOLFs
+	 PP/EHRQ85Fjz3WmC8+GwPPhbdFezVIdyOmi4Fjw2YWMpzqP5E7MMqIkb1n1ElxligRkA8
+	 XYgX43nYA82DD1HsswyC4RL9RA+z32dzHr4b71HKDEnzMpSkYbTJJxreHU7o2aX+XAmmb
+	 UczxllkqTXl9VTwuufA8P4FWytC7+I3mZ5bgi/cn4UjpNzQ9N2+sbhF0v/wr6N505Rg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qoMMbugF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ENoJB9wa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.54
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010054.outbound.protection.outlook.com [52.101.201.54])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFE86606A329
-	for <linux-gpio@vger.kernel.org>; Mon, 30 Nov 2026 10:15:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFE86606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9787A606A686;
+	Mon, 30 Nov 2026 10:16:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9787A606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qoMMbugF
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-498f5fa5103so6079604f8f.2
-        for <linux-gpio@vger.kernel.org>; Mon, 30 Nov 2026 02:15:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796033699; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Tb0oLfHhNPGjI9qRvif4Nf2QdDIKVXfd79S/Kg/x7uEyEVlLmxYI66YHhUDh42kPK+
-         mkmLcPoCnRk8lBBS2M5VttLt6MZOWHpHN2buWcFKqM6nn/emDog2CpcYEkN2feJom0KJ
-         Mv1PzpyPbLxSwgMOcZSJicPCCFQYaBneowdCrX4uNoP1GYgoQPPS5jAaVHNHvYsqBXPP
-         Ah5zP5Pr0zLeW1ujuBHye0MY/6hnLPS17KuFGN6nKbMtqVaeVqWj5MyyEpl5ZnEWmlay
-         D5nxBiJkZ2RlGX3TcUhne4f8MTKzOnNwFeyryaQyBfzFD9azAreJ3aviPSsBy/MjO6T9
-         CVuw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=LQbhm1anoFL3JCwzHJNSxgS3GYArnXKWY4nJShK6vbE=;
-        fh=HpWMpXkSE00ZS/LiqMbJmXGL5Z/hvlZwv0ziEZzkkC8=;
-        b=j+RjatFtE5yS35uDULGutbF6n+zKY4kFf6Igq3eVfPfezqNFdz4l9WFziERqfYJgcn
-         bRe07hDEctx8dgbcqteLTKGPpcFaoHZUQPl9xQ48JUson71V6pC6xbyIane58CSSU76x
-         NLYbrp6VC/iGeScCkAv6/k1DZfdGww60wDbrodqP4iINyJRZBHFhIBNLFMasbI4Ghbqx
-         /0fCu3fKbqpkXWHpX6b0973MRSg490ZhqGE5KmD2PUoA4kSfjhXOpk6Ogg1fROFEHDuv
-         BrRtu9F1DvyEimx3I1cMyThuf6IAhsOUAt2kUBVDh5s8EkFJUTa8fCjH0qWVZajh3C1Z
-         oKiQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796033699; x=1796638499; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=LQbhm1anoFL3JCwzHJNSxgS3GYArnXKWY4nJShK6vbE=;
-        b=qoMMbugFwcM/Y+K5J52BXYXKkRdYtkILJ/tSJlafeB7VdVf+e7sG6nAn52rHe2RDY2
-         2Mp5zdRuRtc/xElZ+Y9nesQ8grx1ikIJV/aE5/9WxUyKhxLAWJ9CfyLRqFigy7Z9Z0np
-         FLW1pBZ5a6PfUIi1mNe2JNU7reiRc6bcGEyWhFXY81/9WchYxfR9EnUw0aVhHc9MGpV5
-         aFHXj6oOGYjjnx6GO5k+vUXzPUE7VmHKkLUKtzOzV+0LbGCICIEI2GuSGDqEmmHCdHMr
-         2DkgZIvGj2WENR9jJN/qDtS0Vb00bMGTQ5TtryF145yONz0vMWS3saWP2dbMxl7B0SS+
-         qZTg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796033699; x=1796638499;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LQbhm1anoFL3JCwzHJNSxgS3GYArnXKWY4nJShK6vbE=;
-        b=KKXWBl9UIynJe1WMY9dxjjQ9vPxOCDxFRmlLd4EFa42/5AJE27ikEQ7eWEg49+B5La
-         8houVhUlLTjE6y9wJK5gwMVJSFQ9V+9KalBxhBYtn/U+aiwo1czOQyeaBAciu1l3Us00
-         2Nt4bvrsb7/fnPQujvz1mB696UPGVCljwIutOcc6PwjokP40ZsUKE7/7oTyuvvn5z/nM
-         8TYFNHKyzfTXzeccRE6PBrpVUVL3GjGYwmSUhQdFBXz23lQro7Rcqrst1gjDACbBsFov
-         bsnAi42WdCVqU9wI+G2+X6SURxqBakDpikO5tklG5Oo1hXwMu+RWfhI+HT3TukX8M/zi
-         j9Tw==
-X-Forwarded-Encrypted: i=1; AL+hErE8IlauQ0Vl2y3w+UOjTHPymO+t0HS858FR5t20E4NKHkqz+A5WDgL3/3tU92HgSScd5rhruuA7womm@vger.kernel.org
-X-Gm-Message-State: APuU4Z+P4FO4EDMAbvp0kYc14mQbZCbHWnKrZGPQ8gK3GHjOv3gCCdIq
-	lEefYWJaNYjCEHa78Kbtbcn1b/85LVNsfvUO7ckp6R5CumYUL+TW06bcyYHnqFTcXnw4U3ZVcw2
-	7Uoq5wSCERgCceHl40DFsZ1bV8nNvSwY=
-X-Gm-Gg: AZFdTZfShg8oaOxv8Yw6Y2Fbbr53amyfPFlQ4whQWgyA3WZkscF4jirZZEXDNxfeYYu
-	DlL+I0Dw4uaKwswTwozmG5YNXvQstIQB7KDxhaK850EHj+H3vQaOaOOCHUoHnBDfDwocDCx34rP
-	AX1dwe4HgVkpnyeT8Gta+bOozpajSM6mZDcalvqAPzpCorTXd3Y5/KuK8lxwJ7dgfQ27rhsJbbA
-	/3G/vUgPKrEBnHWrcD8iIL9qO2S13HQO7R+nPJyDFHKQs+zVfJsQQ0cORVLu1dLOlZ8OhD/c6MF
-	YJ7ZPYbaJgpKBuDHv+EoYEOrzSpKbxbPv6jnOQAmdYb2Xdmu01JWpNVvvpwttoEzoAd+v/xHJ6N
-	p8EGuJLeVCdxwg7zHlEeri3RetnXMD1osb3Ha0+roxKHkCNELEnqe4WQyt5eL
-X-Received: by 2002:a05:6000:26c1:b0:48e:5e20:1371 with SMTP id
- ffacd0b85a97d-4abacfea2c9mr68086921f8f.4.1796033698970; Mon, 30 Nov 2026
- 02:14:58 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ENoJB9wa
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=l1uqlRm7yqIA1+G6nuI1bafzZTvneVXT/O4CsndZ4EE0aavMa0HsgKMSyrg1g5EmNNPzKUBh1DWiMHfmtpLG341wVygHK6poTmsAX3umx6qTgay5kWw8Q0kz1K1DfrDWcxNPWc+TyvfqKESbONfTto6T7AQdNGa/v+kTbBJu6GNfWq3MDrkzw8O9UlkjZCGL+hvo5DV2OgbdDUu3s0njuC/PxCQ55vn/yipzai0L+CwlADGMzbfWSo1V8lR6SXkD6QHqIIEoz8Chx0z2buEaKHnrM7ak3LeQ1ah+1FG7fOjeLbfMCcBgDS/QZM4sUGMc0fk+y8tN+xSWTaV3Gza7Gg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=y/6vVuSWQjmsYbVXT+Vg5yVyZNLzVVI9KWXE3ONpmqI=;
+ b=vuFa7enP+fvWnKAI2SJFFNJM2q5XwF5DQqArRqPzIz6s2XPAsVhyFCoM8MtzDni0IOdZcLNyjPLkzPtzUz41KycMYUdo2nEAkPQLCfS9P/zGR4t5acQOiRtRWYpd28BgV1jYvwdFhEhgomGUzeapGDWOsJWO+VMyZZ9853jtDXlXy4saPC1oxToTEAJMyqOlGpAVzPkrFSTRrJOXAwQr51fKjgY07r9ff6SooS21D6Mpo06TBmiuHytirTZEodTUBHQ9fOzCdhUYkapJG8EynSSy1hHzjgTuGJ4MQanSzWwHj/T2cnJUVqNk+WXju9tCIXSwg6AuDk5QKKMzykbNsw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=y/6vVuSWQjmsYbVXT+Vg5yVyZNLzVVI9KWXE3ONpmqI=;
+ b=ENoJB9waqBi8ugq2hmTRjtENKfdJr+x5jBRIci29DPSgA/KLhKJwy2WbPTLiIuKTsODjwJzMGA083ceefqq/du29W3Hg66cLWX9uF61fjd5c+V6s8WnQHV6T71TZvj0CzaF75y4mUXHu6qh+AGpxk+khPyFr7xhgFqNuVay2Q1sTOSEXmD4ypAvFZnMcm1F3R2ie6iqQDgyYCl+trQtnoimFgsUQBzMDIyBvHZtek8QGUaQZUTXN52ffPYZc1cH45geU51jlQ52aj8bLeyEwDOZ3eDXUpQ7w5NubCbZm1mXKl8w+4NhVdJEfGAckPI5FLIri/9hHUUPCL9BMK/boQw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from PH7PR12MB5974.namprd12.prod.outlook.com (2603:10b6:510:1d9::19)
+ by CH3PR12MB570539.namprd12.prod.outlook.com (2603:10b6:610:346::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
+ 2026 10:16:06 +0000
+Received: from PH7PR12MB5974.namprd12.prod.outlook.com
+ ([fe80::f5a5:bbc3:e9da:f8a0]) by PH7PR12MB5974.namprd12.prod.outlook.com
+ ([fe80::f5a5:bbc3:e9da:f8a0%3]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 10:16:05 +0000
+From: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Kent Gibson <warthog618@gmail.com>,
+	Mika Westerberg <westeri@kernel.org>,
+	Herve Codina <herve.codina@bootlin.com>,
+	linux-gpio@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/3] gpiolib: release the chip's own lines before numbing it on removal
+Date: Mon, 30 Nov 2026 12:16:00 +0200
+Message-ID: <20261130101559.1362604-2-aambrozewicz@nvidia.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <awmk-lfmMw8GG21o@ashevche-desk.local>
+References: <20261127-gpiolib-ownlines-v2-0-aambrozewicz@nvidia.com> <20261127-gpiolib-ownlines-v2-2-aambrozewicz@nvidia.com> <awltlfkwFWv8O4pG@ashevche-desk.local> <20261127124429.3423977-2-aambrozewicz@nvidia.com> <awmk-lfmMw8GG21o@ashevche-desk.local>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: TL2P290CA0028.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:3::10) To PH7PR12MB5974.namprd12.prod.outlook.com
+ (2603:10b6:510:1d9::19)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -104,80 +103,82 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261128-upboard-pinctrl-add-intc1057-intc105e-support-v4-0-029071f417d5@gmail.com>
- <20261128-upboard-pinctrl-add-intc1057-intc105e-support-v4-4-029071f417d5@gmail.com>
- <179603185159.2236070.38743708349831159.b4-review@b4>
-In-Reply-To: <179603185159.2236070.38743708349831159.b4-review@b4>
-From: GaryWang <is0124@gmail.com>
-Date: Mon, 30 Nov 2026 18:14:47 +0800
-X-Gm-Features: Aa3M54o7cX1aYJB-7EqTW-6hw4ALjnT-hm4tXgsNqwvD1b8PZ_Hs7iBlZ9w5V_U
-Message-ID: <CANYHO6r1VNVbiu-oRgr78CB5UgBkyiWOFzKeK6PzfkwsGCbC-A@mail.gmail.com>
-Subject: Re: [PATCH v4 4/5] pinctrl: upboard: fix I2C pinmux-select set CPLD
- GPIO OUT not function mode
-To: Thomas Richard <thomas.richard@bootlin.com>
-Cc: Andy Shevchenko <andy@kernel.org>, Linus Walleij <linusw@kernel.org>, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Daniele Cleri <danielecleri@aaeon.eu>, 
-	JunYingLai <junyinglai@aaeon.com.tw>, Louis Chen <louischen@aaeon.com.tw>, 
-	BillyChou <BillyChou@aaeon.com.tw>, linux-gpio@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5974:EE_|CH3PR12MB570539:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2e7675cb-4dc6-422e-a93f-08df4ecaf13a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|10067099003|56012099006|261028144727099003|261026140227099003|261026121527099003|261022105027099003|261009223027099003|22082099003|18002099003|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	xgAb0s2mLz3eOY9VnIuFj1eHlf3v7LYTDZIYNQn3k7cOUMncDBQx/rgIr9XmFimZoLpI4MbtgvDWvc/4GQdzUPZdzD1z/x9JeQGMAmKiJto9WldBewrmax5xDVN0KRgtTBC/27hv7Z+aPKidDnSdTC17FzKw2Vge+/x46DKMTstN4ZphFkf4VeMpvWaX2fM61Jzmg+pLgaSonxVEaM7lcyPJ0aPrMSngc6gBgaDd7QEu7uD2drxZYe/tVTwcUOqLDhWBmQYk0hg3ybcYwizMRz5g4aF+6tlV9E1UcP9+uO2j2YdC/eQgaElTw1ZMkYmUxu203jmFba/azwRuUyhU891V0wDWaVgxPeU0y0M/xSMJmPrNSAODixPdmyxBNbO62NFfqytIL8hQmBtrplFIOTtekMka7hklL8vXlez6g/Ix/wx0XZmA4bN46Q3LVzOJHsV0G+XXziAtFikJISiz0J+sPMDDR/KPDohvOJzPIjEWxX/kQAjWCMVBYqcqGUcKfye8uoYmg98xTUKSTT/ZrLCKq+JQzD2O0eNChkiPiAp1lC+DaEGUR+HfGnk2jWOZcb3M9+ZBTWHudaFTAvx3gPGpKUOrnE+ZSgkqG3u5NLSjHFtLN5R83QJqkAE9xrkDY63HzS4g+TnDPWl10Y19rJZw42n1Jkg0BcW2w9NDGLk=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5974.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261026121527099003)(261022105027099003)(261009223027099003)(22082099003)(18002099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?tLdZy39kldb8Ev6pOk1qTiglxJXMPqXlcYlMumB+R5ViPvnVQmxisEbPUeEu?=
+ =?us-ascii?Q?ulrcXQGaxoh0wUz97IPKOUw8B64rs1xb4cn6a7epqqM9knQDkCN6BozmjthI?=
+ =?us-ascii?Q?Pm1TqvqSywQebJMYdaz03JzeJoBSjYtdnX+s2SSLzR1bUddSSKsCZydPoIW7?=
+ =?us-ascii?Q?3djV3N7p3GJjv8AKZVyqjZipZz0+uptT/yxJKcGtqtXTOfSytIlEurlCrWLu?=
+ =?us-ascii?Q?SMRhhzsHWsxvrAXyXLM+MAkrftAz1sh0Vth98fSR0ay6F67WvMMsENHdxE1e?=
+ =?us-ascii?Q?OJ2EqYinLKjQEJZknUsl4kA+GtcqHHPAfdk3HkJPKsvD1Kphu56EZUghiXLJ?=
+ =?us-ascii?Q?0aO/vGgUcWoC46Bv58a/YKons+w8SZ3T4AKMsmTrEfiLBvJVLxWaX1XU0UQ/?=
+ =?us-ascii?Q?VtaGi+gIrHZ58gCRXrfn522pVbZP0os4jU8VEaSERwNKtgPz0s1tSkSCWhnq?=
+ =?us-ascii?Q?e4oOKzm7Z5Mken68YIK0uQbM5C490PenI8WI9hpxqEWBKmSuMMPI8yPPpkG1?=
+ =?us-ascii?Q?UF5PCRj/2ICsHBTFEr/2tUX0GGw/UmfnMTz+66IFYmEpP6qqXjrb+0zGobeF?=
+ =?us-ascii?Q?yhXFdTjh8+0X7U3jIiMwf6DCX4+l+3+nqf/amyAFwGov4st8AamsXuEmrWHk?=
+ =?us-ascii?Q?j395SMalyce7SVNHOmYx8JuDFTBGIQISOObu45CrjcBPDg+TpcIdZt6BFK32?=
+ =?us-ascii?Q?4hZyKzdaWrg2TdWnHGPnwaqTb4BzSSFNEK47lf1ljq4CgBMKGDt0Ovnk93tN?=
+ =?us-ascii?Q?8yrSldJWHQdCj29jj0dA8oIivCp8cTRVurNHGNZLyPEcfLkCf3kDt8eYe+G6?=
+ =?us-ascii?Q?LwYWuVLJnH44sOLryvVX5JVLbu7KcUSvkG5x3VRE6B0h/siYYQb4dRq42YdC?=
+ =?us-ascii?Q?r+8oyzcDEWZe270s31tCA+FYPyyTTLpfUyF9UiRlGPgqVExZGf6Cl/UbMdRU?=
+ =?us-ascii?Q?cVRYKqVeoea7K3SbZBRt8EZMjePmt+spclHGnVgSihFLQurRqjIOQ9ukq4mN?=
+ =?us-ascii?Q?aduJxayTINsmSmlIfqbjdy/Tq63flhpCsbR9YgRbErYD4OOSgTj342bxB0oC?=
+ =?us-ascii?Q?LDAFxrrZprluljM3El6BZjpLLUKmKpFl5PvmU2Bp3X8b5MlfBF2kNTogTDO2?=
+ =?us-ascii?Q?4p+HspXdpAw6TVYIJ1Rq8H5sLzd7w0Vx0hVth62m3f5DkNVT72KAkZU+KTCY?=
+ =?us-ascii?Q?taAkBM4ma2SS05Yb4fKqBWD9AEKb46nZPH8TzH2caF4kZ6A1K5XB4jFHznJT?=
+ =?us-ascii?Q?jVQ6SmUR3+WpCbJwUONY1G5WSdrBXPCNgMErXqNCAkd/GuznZo2SoBUI1Fd5?=
+ =?us-ascii?Q?pGexfeOMmTMiRLude3Dc6al89wb/UudaXTx0zhuvDbR5+Q9BNlA4xm+u9qrl?=
+ =?us-ascii?Q?Aa98Ho55fnZt7cN74fDQ3/D4mcLGPE6goUIX1Sot7QingYbzogsfbV5IJeuX?=
+ =?us-ascii?Q?k5LEpxKvAZDpPJCre4ypu6ScVyHGb8rLaBrB87dl85zscWpEO2ic9/fDIEkH?=
+ =?us-ascii?Q?SyScYxKJsmXaR5W+OD7GTUCd+gkR6is/gDIrysEad7wpnWJGfchwkjq+EO0S?=
+ =?us-ascii?Q?wlIP3eWDFRKfK8gtPiH+fCawCd+ThrFd/E1qhLeqULRmwEgr4zAEIVv9kS4e?=
+ =?us-ascii?Q?swVkvj+Z9ulR2YTuDjWZekKt7F7HYmDlw2ct64nzeX6FXx455YlzZ5BX7p9/?=
+ =?us-ascii?Q?EMWkSDKutki7bCxjWZYlvhqk53qN0rMW8p2xtvXVHyxn+bggCqdl5j2a4KSx?=
+ =?us-ascii?Q?yxkjB0MOXw=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2e7675cb-4dc6-422e-a93f-08df4ecaf13a
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5974.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 10:16:05.0794
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 0YsfVEeDCQPyUankfWfemYtnlCoOK28JWlkxpRD7v4mroWnh3Lu1I1FNM0twbdQj7WDAhP2uCX5ZbuhhwLuQSw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB570539
 
-On Mon, Nov 30, 2026 at 5:44=E2=80=AFPM Thomas Richard
-<thomas.richard@bootlin.com> wrote:
->
-> > The CPLD I2C pin mode setting through pinmux-select is not correct.
-> > Should be set UPBOARD_PIN_MODE_FUNCTION on AANT0F04 devices.
-> >
-> > Change UPBOARD_PIN_MODE_GPIO_OUT to UPBOARD_PIN_MODE_FUNCTION for both
-> > i2c0_grp and i2c1_grp. Additionally, replace the check variable `mode`
-> > with `modes` to prevent the value of `mode` from being 0.
-> >
-> > Cc: stable@vger.kernel.org
-> > Fixes: dca2f73cf19f ("pinctrl: Add pin controller driver for AAEON UP b=
-oards")
-> > Signed-off-by: Gary Wang <is0124@gmail.com>
-> >
-> > diff --git a/drivers/pinctrl/pinctrl-upboard.c b/drivers/pinctrl/pinctr=
-l-upboard.c
-> > index b9af6dd93c34..bcd2dae9969f 100644
-> > --- a/drivers/pinctrl/pinctrl-upboard.c
-> > +++ b/drivers/pinctrl/pinctrl-upboard.c
-> > @@ -289,8 +289,8 @@ static const unsigned int upboard_up_adc0_pins[] =
-=3D {
-> >
-> >  static const struct upboard_pingroup upboard_up_pin_groups[] =3D {
-> >       UPBOARD_PINGROUP("uart1_grp", upboard_up_uart1_pins, &upboard_up_=
-uart1_modes[0]),
-> > -     UPBOARD_PINGROUP("i2c0_grp", upboard_up_i2c0_pins, UPBOARD_PIN_MO=
-DE_GPIO_OUT),
-> > -     UPBOARD_PINGROUP("i2c1_grp", upboard_up_i2c1_pins, UPBOARD_PIN_MO=
-DE_GPIO_OUT),
-> > +     UPBOARD_PINGROUP("i2c0_grp", upboard_up_i2c0_pins, UPBOARD_PIN_MO=
-DE_FUNCTION),
-> > +     UPBOARD_PINGROUP("i2c1_grp", upboard_up_i2c1_pins, UPBOARD_PIN_MO=
-DE_FUNCTION),
-> >       UPBOARD_PINGROUP("spi2_grp", upboard_up_spi2_pins, &upboard_up_sp=
-i2_modes[0]),
-> >       UPBOARD_PINGROUP("i2s0_grp", upboard_up_i2s0_pins, &upboard_up_i2=
-s0_modes[0]),
-> >       UPBOARD_PINGROUP("pwm0_grp", upboard_up_pwm0_pins, UPBOARD_PIN_MO=
-DE_GPIO_OUT),
-> > @@ -710,7 +710,8 @@ static int upboard_pinctrl_set_mux(struct pinctrl_d=
-ev *pctldev, unsigned int fun
-> >               return -EINVAL;
-> >
-> >       for (i =3D 0; i < grp->grp.npins; i++) {
-> > -             mode =3D upgroups[group_selector].mode ?: upgroups[group_=
-selector].modes[i];
-> > +             mode =3D upgroups[group_selector].modes ? upgroups[group_=
-selector].modes[i] :
-> > +             upgroups[group_selector].mode;
->
-> Not readable, can you use a if statement instead please.
-Ok, use if statement for readable.
->
-> --
-> Best Regards,
-> Thomas Richard
->
+On Fri, Nov 27, 2026 at 05:42:50PM +0200, Andy Shevchenko wrote:
+> This sounds like something is wrong in the cleanup flow. Why double free
+> appears in the first place? Is the acpi_gpiochip_free_interrupts() call
+> placed at incorrect function in the tear down flow?
+
+Yes, it runs too late. The event lines are locked as IRQs, so
+gpiochip_free_remaining_irqs(), which gpiochip_remove() calls right
+before gpiochip_irqchip_remove(), frees their IRQs first. The
+acpi_gpiochip_free_interrupts() call in gpiochip_irqchip_remove() then
+frees them again. For v3 I plan to move that call out of
+gpiochip_irqchip_remove() to before the numbing, with the chip's other
+lines.
+
+> Perhaps. I can't see it clearly in my mind, maybe when v3 is out it will
+> be more obvious.
+
+None of these bugs is new in v7.4, and the series has no Cc: stable,
+so I plan to base v3 on gpio/for-next once it has v7.4-rc5, for the
+chip-removal series, and to redo patch 1 there on top of commit
+c402fd2961dd ("gpio: shared: factor out per-entry teardown helper"),
+which it conflicts with today.
+
+Bartosz, would you rather take them through gpio/for-current now? Then
+I would post v3 on it, with that conflict described in the cover letter.
