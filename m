@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796074470;
-	b=23UUKfwgKyPBJdfnaHqzEHB0PLVwRln4KJweXECiXCkrQYHjKDOGthQX2EDHrsLtirOJ
-	 YyppdFcgysASqGnIWfJaNennYMsLoszcUWDSggXzRkoX1oESALwbF/cw/eilXsiU4tO2M
-	 7qah+ic1UAenWkvI1XM0MFyS4jVyKOXxgeAUABLHB5Osgm06xoFLVajRZMS2XsEMx3WYT
-	 C5sil0R88Pq0AC4KT8C+zFYvyehnfBmJD9S7iEOP9vQqT9m18BruG3TWkdaYQOUscGibJ
-	 1uGkHPFLQM0p8MkbwU7+C7XujDfS54mbG7aHVxbgL9iO/hQAuYPpqv5/X0RX0Cx68hQ==
+	t=1796074622;
+	b=wqbLlcphoTftjDkn3BdPwPvYyAnKjiJRR6b5hXQrVu6ntf0T6xGEP5xj8StYO7ZFKjFh
+	 0p+Mdb8wYFFLFgwLqfBFnI60+ljH0wVtP1xvu9/FUH0wdhS5o/uW9DiSWaD0rB7Z+J7Ah
+	 glv1RAC0Cyn5WVgi2R6NN9jBJdR4ow1MvMYah/MROWjwLO2vIFWELgMlAaWFYd3iXr5Rz
+	 gJpemEMBoZJoIjvrR2QXtNufdrEfynN4gcb3XONH1+3YLKANH9GdpDd06fZgy9gv4kK3N
+	 nB4AVUmdtsf1UW7Dg00204xkGXUF+TELr/jksfX5S02OtXbrHpYXajZAY1eIKSH1rGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796074470;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796074622;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=rl2cslRrfvvQ6DGVSAEqYCtwDI7ogo70Q1VPLlmLr4o=;
-	b=CNa6tUZoWaGX6IpD0VLs9CkSChwY3DwvGAaqoASbeTlMIPdxBIcpqncf5GpFdK6Kkmv0
-	 BuWMbZnxvsxl88d2hw4zq4M0jYpMKSBeF2p+keRp+zapY1aqQVBVsOibbMa0z4yhSPsoE
-	 u/idmX89/sLsPYpjuSdGntJMBUUHmwNYpLWEbvo0mfhVVeSZpstYkvRSQbpiCsOm/QMXf
-	 Hsv8JcyLverSg745kIuv90VeQzrTPn8teXRdcF57wW55yY11XpaC0dQhM1pb25R6ArYlj
-	 Sf0NIi8nci6cPyGELpnvi38I2VpeIOREekIGtfkChvTx91CLbZya2bbEB9qWOV+upRw==
+	bh=AMtdlZ0wxrYUBJ/X+sNIqLwOWXULMmyayNzuHTWnKio=;
+	b=jExYPmWkltbkIzzCOwYDVCvqNM/zgw9BMLgCL6vGohM3uM5fJY6oOR0lFQ5R05c8aOuB
+	 oDR5umBvKhJRJk162TZAZWSadPZn4OYYBSRNUP4DQVEGQTbl5vRccJZsuI0NMxjJutZYT
+	 HkynCoSTc/D/akQirxX+1pIzkr8GeoR3UlmNvtrSAi1MLG2ToZrJ+K4+1GEQ+IZ6fQ+Ld
+	 g5XLXu7z/zw+um3ALRsxM4g4uAEg5yansbfLEZJUHDMeyUVoyjKf13MN7dyNNpSRyXqi/
+	 06c9ow8rR8ZdbepjmbyOZN3+n3OkWOm34mzKZ+dDUm8rAriZycJn6FO3YUYLeXmqWwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GX/325nO";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gRC8MS0Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD7DA606A339
-	for <linux-gpio@vger.kernel.org>; Mon, 30 Nov 2026 21:34:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AC21606A332
+	for <linux-gpio@vger.kernel.org>; Mon, 30 Nov 2026 21:37:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GX/325nO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EBF11F00A17
-	for <linux-gpio@vger.kernel.org>; Mon, 30 Nov 2026 21:34:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gRC8MS0Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B68AA1F0089A
+	for <linux-gpio@vger.kernel.org>; Mon, 30 Nov 2026 21:37:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796074470;
-	bh=rl2cslRrfvvQ6DGVSAEqYCtwDI7ogo70Q1VPLlmLr4o=;
+	s=k20260515; t=1796074621;
+	bh=AMtdlZ0wxrYUBJ/X+sNIqLwOWXULMmyayNzuHTWnKio=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=GX/325nONiHDxHhEjLYRuKKinZ/XtbHT7iuGlEaeyyv/DgMzSF/7pZiMrS1Hnc6bV
-	 yBWXXnZrsciqr02jndp9AYKLyzqfLHuAvdv7Y2KXT2/GLt/3cn0EAuFeqsrloHvA21
-	 3caqe78f86CWLZLtcbGAMThYDInnnKtJbgw39LPZ70+V5s/uuTglMW/FYk1rcTn4IK
-	 zb/bgr3QjK9Ur4RTg3I680FdtuXyv9kkj8AhT8AQiuCbGpVEjNOWWlv/tEbhoKGc+f
-	 whKUq4AwglrzRNYzACfGy4lfcxAFrWzXqvfhvcfM5FGxFNSZZgadsxAUdXrxd2E8/T
-	 z9hQypk7Cxq0w==
-Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c335ff461aso2123063e87.0
-        for <linux-gpio@vger.kernel.org>; Mon, 30 Nov 2026 13:34:30 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFyZe0TWu1o11DgNs8AO+eIcid+lcZ1zrDwwj2BGgYV4T1xOuBWWva/3FC5xtXPJV8vsE/jgobnjvX+@vger.kernel.org
-X-Gm-Message-State: APuU4Z9RoEo65xMqI7oyMaIzKs6B1iC8gAf5IpLN2BHVgaS0eoisu1rI
-	DmJUnq1E2QiPPGwRTSJoYtL7MtsnSY2yqB4nDbsIiBGS2eGmT75AtFUrXCRsGQrrnNPPe4d65m1
-	9QCaWQxfh8DoMBdCv0QkE3FFGxuXd/ow=
-X-Received: by 2002:a05:6512:b96:b0:5c3:1984:3a33 with SMTP id
- 2adb3069b0e04-5c341a355d5mr3762807e87.12.1796074469234; Mon, 30 Nov 2026
- 13:34:29 -0800 (PST)
+	b=gRC8MS0QQ37rnRCELyoMIXy/PSh7LEsyi8c8ZaP7l8Y50g60MlwNc0DHecms9PSXs
+	 pYXHsjN9BM87Tw9NysZlqSjBnkRyp9KH5blMxPL/JCNo6fLQEGSZEMdDt76BicgVv8
+	 84E3VDPKdTO14NtRT+5I0pnANtWP7iaxmPSHsuELj1UvjQK4hGrIwgEZyU+tdOqZJW
+	 UbF7jlFe6dtVc7OiDac1Uixa6iiSm0fjWOckA5VziaI59UXPUXKLlncSJg4nHeS8Dz
+	 kEnK3f9v1YGuBX9Ue2nqyNIjqZZ3clHHMtvwWvR7xSyIXMJeRQgfqkZVBPWUrvybYe
+	 C7nn1Bax/QCUA==
+Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c344258d79so1870200e87.0
+        for <linux-gpio@vger.kernel.org>; Mon, 30 Nov 2026 13:37:01 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHWbf1ScnI5L2c9wLdTC+ZfYp9Fz/Gow0ytFW7ue+cxDn4Ag8TkgwKNdAFArPN53uJDCdBN/8qCISeo@vger.kernel.org
+X-Gm-Message-State: APuU4Z85bBy0G4awPiTpN1hTDUzcHrfbcuB6FQ+l8sh7un0yeYDQeL3P
+	yT5bMJ1hC3DzX+sSvZ/okC7n/INCr7If1lyZZwhqmWI1FWAI/7PlaGCBWUl9YiyxgVOtebtdbcd
+	Mpoi+y9EmLPs69mAAbm7aYVdKyw3S43A=
+X-Received: by 2002:a05:6512:401d:b0:5c3:38ba:937e with SMTP id
+ 2adb3069b0e04-5c338ba9530mr4006141e87.13.1796074620489; Mon, 30 Nov 2026
+ 13:37:00 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,64 +59,63 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261120-fwnode-for-each-prop-v3-0-808e304dc73e@oss.qualcomm.com>
-In-Reply-To: <20261120-fwnode-for-each-prop-v3-0-808e304dc73e@oss.qualcomm.com>
+References: <20261120201540.672016-1-jonas@kwiboo.se>
+In-Reply-To: <20261120201540.672016-1-jonas@kwiboo.se>
 From: Linus Walleij <linusw@kernel.org>
-Date: Mon, 30 Nov 2026 22:34:16 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=__D-DUhmNOq0kotJYfG=hCdTnNCq3KsQrAAXaW6AZeg@mail.gmail.com>
-X-Gm-Features: Aa3M54qu56E-ukpX87NuGYlKfuzpN3YoIQ2i9F92qgdthqJNfyeVa2E8BZchmpU
-Message-ID: <CAD++jL=__D-DUhmNOq0kotJYfG=hCdTnNCq3KsQrAAXaW6AZeg@mail.gmail.com>
-Subject: Re: [PATCH v3 00/10] gpio: make gpiolib-shared more fwnode-centric
-To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Daniel Scally <djrscally@gmail.com>, 
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	Sakari Ailus <sakari.ailus@linux.intel.com>, Bartosz Golaszewski <brgl@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, Hans Verkuil <hverkuil@kernel.org>, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Kees Cook <kees@kernel.org>, 
-	Andy Shevchenko <andy@kernel.org>, Len Brown <lenb@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Saravana Kannan <saravanak@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>, linux-acpi@vger.kernel.org, 
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	linux-hardening@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-gpio@vger.kernel.org
+Date: Mon, 30 Nov 2026 22:36:48 +0100
+X-Gmail-Original-Message-ID: <CAD++jLn4ogAGzYumD151a7sMK=bg+_x1o=Qgaq9_=4vg_s8REA@mail.gmail.com>
+X-Gm-Features: Aa3M54rkS_GK5QFtf01kTFUrcT71d2PIplnUBMiO8Hr6CFZi31zHNqDA1VZkKL8
+Message-ID: <CAD++jLn4ogAGzYumD151a7sMK=bg+_x1o=Qgaq9_=4vg_s8REA@mail.gmail.com>
+Subject: Re: [PATCH v2] pinctrl: rockchip: Fix RK3506 pinctrl support
+To: Jonas Karlman <jonas@kwiboo.se>
+Cc: Heiko Stuebner <heiko@sntech.de>, Ye Zhang <ye.zhang@rock-chips.com>, 
+	linux-rockchip@lists.infradead.org, linux-gpio@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Nov 20, 2026 at 1:46=E2=80=AFPM Bartosz Golaszewski
-<bartosz.golaszewski@oss.qualcomm.com> wrote:
+On Fri, Nov 20, 2026 at 9:16=E2=80=AFPM Jonas Karlman <jonas@kwiboo.se> wro=
+te:
 
-> Currently the code in gpiolib-shared.c only supports OF nodes and uses a
-> lot of OF-specific APIs. This series attempts to make the code more
-> generic, ahead of extending support for sharing GPIOs to other types of
-> firmware nodes, by defining two new fwnode operations, implementing them
-> for OF nodes and using them in GPIOLIB in order to limit the OF-specific
-> API usage to only a few places guarded by ifdefs.
+> The pinctrl driver added in commit dbd2317d7b9f ("pinctrl: rockchip:
+> Add rk3506 pinctrl support") depends on a rockchip,ioc1 property not
+> documented in dt-bindings to work, i.e. it expects the pinctrl node to
+> look something like following:
 >
-> The new fwnode APIs are:
-> a) property_get_names() - this closes the gap between OF nodes and
->    fwnodes: OF nodes allow users to iterate over all properties while
->    fwnodes don't advertise all properties in any way at the moment
-> b) count_references() - there's currently no way of counting references
->    in an fwnode reliably: using fwnode_property_get_reference_args()
->    does not work for empty references (e.g.: phandle =3D <0>, <&foo 1 2>;=
-)
+>   pinctrl {
+>         rockchip,pmu =3D <&gpio0_ioc>;
+>         rockchip,ioc1 =3D <&gpio1_ioc>;
+>         rockchip,grf =3D <&gpio234_ioc>;
 >
-> The first patch adds a CLASS() for string arrays. The following 6 define
-> and implement new fwnode operations. The final patch generalizes the code
-> in gpiolib-shared.c.
+>         gpio0 { };
+>         gpio1 { };
+>         gpio2 { };
+>   };
 >
-> Merging strategy: patches 1-8 should go through the driver core tree and
-> be provided on an immutable branch to me so that I can pull it and queue
-> the final 2 patches via the GPIO tree.
+> With the commit 63113d4fce6c ("pinctrl: rockchip: Add RV1106 pinctrl
+> support") the driver gained support for using GPIO bank referenced IO
+> control register blocks using the rockchip,grf phandle of the bank node.
 >
-> This series depends on the series from Alejandro Colomar adding
-> strprefix() as indicated in the b4 tracking.
+> Change the driver to work with dt-bindings documented nodes and
+> properties, i.e. something like:
+>
+>   pinctrl {
+>         rockchip,grf =3D <&gpio234_ioc>;
+>
+>         gpio0 {
+>                 rockchip,grf =3D <&gpio0_ioc>;
+>         };
+>         gpio1 {
+>                 rockchip,grf =3D <&gpio1_ioc>;
+>         };
+>         gpio2 { };
+>   };
+>
+> Fixes: dbd2317d7b9f ("pinctrl: rockchip: Add rk3506 pinctrl support")
+> Signed-off-by: Jonas Karlman <jonas@kwiboo.se>
+> Reviewed-by: Heiko Stuebner <heiko@sntech.de>
 
-Overall I like it but don't have time to do an in-depth review because
-of the AI patch storm weather, but from a quick view all this
-looks good, so FWIW:
-Acked-by: Linus Walleij <linusw@kernel.org>
+Took out v1 and put in this v2 for fixes instead.
 
 Yours,
 Linus Walleij
