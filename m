@@ -1,55 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796121683;
-	b=UNlQtfxfNIgnFZI0LLyNmD/8EPWiuBUq2o2w1DPEmWnjq7uY62FoxFVfWra2PYvdFupH
-	 NbB0cGFMs611DFuqVFZ9+sXq9XHp4bKOAVKwdeycUBA32w73bT8c1Lv9hskAMKGabbVWe
-	 2JwI8A6kxvvJ3koMAihWEGheP9MJvNm5qKLJrBtH3VluSkWNBhcXGdiJH3ilbsw8M50pR
-	 3faOZ0FrARYRKMCTlfc9jMhXD3ObJUthxdJZV/5leK6yj5P7LNj2F7Kw8qL/tJXaBp+nx
-	 1kzegEaJ7MyOTty3fioAMsBkPfgrvMu7DOU0Un4XIgUuWFFw85VLQp3h1uThKO9Uzjg==
+	t=1796121739;
+	b=VqVQ3LulwznzYH8be9ZWYus6U2ithvkFXmpOFCX7j401MTabroT2j6cDZPznI8s6oN5l
+	 3hAQ6fZHy+f9z7VVVtlIzWOFVIgqsewZO+zl9hD+6TgTd+eYgXoqH1v10vqbwe5UhCSi3
+	 FTdtKeLKxfU1YyIu24AuCcy7QYsVejonJ3dVgogodCetNCXZG//cgNUAksTji/EOhYzpf
+	 EF5Gbs9kRR8M+Ba9Cdet7p9l/kTuex0WiUnDIwIvbfM88iEQR8+lxyV5LZOlOJ7qdbyq6
+	 vq3pXg+00E/8peuAST9qO/5dfyLRl34orId+gI2yrmJc9zJlD35Wr3v3xtHp0F8Qk0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796121683;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=8gBclBiM0huaVIia5OJqcYvLIy3LuJDP43jmxsYFmtE=;
-	b=vL/tW6jV+JyEOqJb5FSbqSNMhePDR2qbQFoZ4tvUMobjwOT3xqKaAoIap0iEEydRHbhN
-	 VYJ8tiXldCRZ9QquoO/CMgf3nfUgcBrb28ya13msz4/cu0f9N8J0NVLGahPvhyGGvD5lp
-	 dAGRMPEf+xwlxMFRf4YwDgCqNjIhrfoeeWmxzDpLJiPWJCx9uKDwN/L1w9fg+73QCotKq
-	 wcQic4vSkpHGUej15+YUlmS0fv8AXbC8fr9xG/iO7K4apttvU6t8M+UocXhju590eIV7A
-	 lMV+BzpMnYp2rb4nvPrFHIwxz5wNs71OSRT7QZXnzL/Ah87pJ97XqkiR0waAAbRtBCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796121739;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=OxJ6xvU91wTruVn7ZLmgZqRbi5KtzW6tNHpMNxSewbA=;
+	b=ZloRQAkhyPDEenU+Gvh7G/hbS8LAXPlVuDh/t2TtKcOor6U9vIaxwZWEveI6ALWxaq/L
+	 VdZoknO9xwW6+tvNf4QinMnhInfHnYxxAe0O7p4Nu0vHULL7tlLpiP87WxqRRCSlDqESC
+	 rciy0mqoEOHu6lQO725lCaj0NOqPPWuW+mLCMkGeisLYS6E/rrrckGtdLGLRGhsV6sTpH
+	 rhS99rTMtPKzbODrLk2geVFnfb7Xeg8RQswSOzGoFY1UO1vUvoUogdEn6PdYbcXaXYzJt
+	 bR6yZBZIG27i8FUH3T0myC/7s7rla/Mf+5Scc2KKOirjLYv0XvMROQItSqxdoGZWv6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jf9Qmsn9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b9g3GAjB;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99E1A606A320
-	for <linux-gpio@vger.kernel.org>; Tue,  1 Dec 2026 10:41:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46583606A31A;
+	Tue,  1 Dec 2026 10:42:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46583606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jf9Qmsn9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52C831F00934
-	for <linux-gpio@vger.kernel.org>; Tue,  1 Dec 2026 10:41:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796121683;
-	bh=8gBclBiM0huaVIia5OJqcYvLIy3LuJDP43jmxsYFmtE=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Jf9Qmsn9JKS6j1vJEXeHYp901EMJuAr4kurqdih8ngG8yXxTVhlG4UNl2c6OMImC2
-	 ETXfTlFAFdL+38qP5T2VNcfsoj8tX1N2TNgk/Uf+CzSLoooYVpHLyMgq41+2pdILz2
-	 JMPGFluZ0MkmUdl8iDgfibWsY9+s8YDbB8MZc6lAtBpzXIQ3L0fWz911NIBlT0VLUw
-	 wo84qtc3jeM5r8INeLj+3AB6fI4tpSSj+BaYCzy1mgXdEu2sfAl0FebSWb74CX/38U
-	 SrnyRM+E2D5aawmi9AUYX20sLm/Yia0U/AjzNrfT9zv2tVd1WxeJGrNnnxWP4ENq2i
-	 mR2OyCmBuziew==
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c17ef1e18cso7545750e87.0
-        for <linux-gpio@vger.kernel.org>; Tue, 01 Dec 2026 02:41:23 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFEVqDGLHyXQfo4t+BYIuRpdCOwIUnQt1FLWiY1vKBPJaz4Wy1YOPfiApvo0jIBYfUDpdLm7Q0dS94T@vger.kernel.org
-X-Gm-Message-State: APuU4Z/w4XWGhJ6GImwhHbCD55bfqOyxk1UCJy7iM83IxjzE2TtNn8Wi
-	d/zQZTe0CoDqhbr+uJm0EcOBZZFXLMBywTXFZR2WRlSTpZFf8cXrnylQr4aFsXP9m7Jc5M+IMz+
-	XolMcz0j7NrmN7Pnph7fqvGYTyTTDcfM=
-X-Received: by 2002:a05:6512:33cb:b0:5bf:d60a:5c60 with SMTP id
- 2adb3069b0e04-5c1bc872b01mr12121265e87.55.1796121682059; Tue, 01 Dec 2026
- 02:41:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b9g3GAjB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796121739; x=1827657739;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=OxJ6xvU91wTruVn7ZLmgZqRbi5KtzW6tNHpMNxSewbA=;
+  b=b9g3GAjBRlwylQ3UYsWuEHoNsvwAF5rLv18vyFDfNsdiCWIEbW43M+e5
+   s8lsN8cf23WkO3iLrTBiKfiFAg5euwOTLoVk9UHGvK20b5zvW3cgqDZU9
+   f/kIFazBKp2ABpjfzDQMwcUuhLghZp8x9H3dDvdxda9F1aEN/HYDbank5
+   6NC42PoH35blEaAQL34aEqmSFwRRHBYxuNnqBwCfuA44HVHw8kAFybdHZ
+   ejK1ordUtVvg0USRpZBWWCwPWa9H0XLCxb/QlS+kCyxazIARbUGIiu49j
+   cTMyksjC97/vswD/exjRFeHySYRsMfvejp7KxNJdQGTRmjf17rqyzoNIR
+   w==;
+X-CSE-ConnectionGUID: BnTB5wSvRqCzmbY2GtDLMw==
+X-CSE-MsgGUID: WDBU5xRPQbS61Erj9qS5UQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4876712"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="4876712"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 02:42:18 -0800
+X-CSE-ConnectionGUID: xphT8zp9So6P4TLoh0FvtQ==
+X-CSE-MsgGUID: bU1KtF4eTi+N/qq1uDka+Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="13498452"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa006.fm.intel.com with ESMTP; 01 Dec 2026 02:42:16 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1001)
+	id EC9DF98; Tue, 01 Dec 2026 11:42:14 +0100 (CET)
+Date: Tue, 1 Dec 2026 11:42:14 +0100
+From: Mika Westerberg <mika.westerberg@linux.intel.com>
+To: Linus Walleij <linusw@kernel.org>
+Cc: Shubham Paralikar <shubham.paralikar@mediatek.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Sean Wang <sean.wang@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org,
+	linux-gpio@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	Arnab.Layek@mediatek.com, Fred-WY.Chen@mediatek.com
+Subject: Re: [PATCH v4 0/1] pinctrl: mediatek: Add MT8901/MT8971 ACPI driver
+Message-ID: <20261201104214.GX953667@black.igk.intel.com>
+References: <20261120165908.3204369-1-shubham.paralikar@mediatek.com>
+ <CAD++jLn2znz5gRT9DENbzrnwD9ZaB6QaKAH0Zeao7Oe_uSrrJQ@mail.gmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,45 +88,58 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261120173530.3924083-1-liguangshuo@mail.sdu.edu.cn>
-In-Reply-To: <20261120173530.3924083-1-liguangshuo@mail.sdu.edu.cn>
-From: Linus Walleij <linusw@kernel.org>
-Date: Tue, 1 Dec 2026 11:41:09 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=u_s5pKhK1doYS_0KAnoTYRNXm7PqTgk2aEeZPC5J8yA@mail.gmail.com>
-X-Gm-Features: Aa3M54o6lrvMLoVA3TsiKgIMiz5w1M7of1lbisH9z8NMVT7m5i51oLgNs8KseIU
-Message-ID: <CAD++jL=u_s5pKhK1doYS_0KAnoTYRNXm7PqTgk2aEeZPC5J8yA@mail.gmail.com>
-Subject: Re: [PATCH] pinctrl: at91: Fix potential use-after-free on manual unbind
-To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Cc: Ludovic Desroches <ludovic.desroches@microchip.com>, 
-	Nicolas Ferre <nicolas.ferre@microchip.com>, 
-	Alexandre Belloni <alexandre.belloni@bootlin.com>, Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
-	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAD++jLn2znz5gRT9DENbzrnwD9ZaB6QaKAH0Zeao7Oe_uSrrJQ@mail.gmail.com>
 
-On Fri, Nov 20, 2026 at 6:35=E2=80=AFPM Guangshuo Li
-<liguangshuo@mail.sdu.edu.cn> wrote:
+Hi,
 
-> The built-in GPIO and pinctrl drivers share GPIO ranges and global bank
-> pointers but provide no teardown for those relationships. Manually
-> unbinding a GPIO bank frees its private data while pinctrl still holds
-> its embedded range, which is accessed during pinctrl cleanup.
->
-> Suppress the bind attributes for these non-removable SoC controllers
-> so userspace cannot trigger this unsupported teardown.
->
-> This issue was found by our static analysis tool under development.
->
-> Fixes: 6732ae5cb47c ("ARM: at91: add pinctrl support")
-> Cc: stable@vger.kernel.org
+On Mon, Nov 30, 2026 at 10:52:11PM +0100, Linus Walleij wrote:
+> Hi Shubham,
+> 
+> thanks for your patch!
+> 
+> On Fri, Nov 20, 2026 at 5:59 PM Shubham Paralikar
+> <shubham.paralikar@mediatek.com> wrote:
+> 
+> > MT8901 and MT8971 boot with ACPI firmware and both describe their
+> > GPIO/pinctrl controller with the same _HID, NVDA9221. The existing
+> > MediaTek Paris pinctrl drivers only probe from devicetree, so neither
+> > SoC gets pin control, GPIOs or EINT interrupts.
+> >
+> > This patch adds pinctrl-mtk-acpi, a small ACPI probe helper for Paris
+> > pin controllers, and two SoC drivers on top of it, pinctrl-mt8901 and
+> > pinctrl-mt8971. Each driver matches NVDA9221 and passes its own SoC
+> > data to the helper, which reads the "ChipId" from the controller's
+> > vendor _DSD and returns -ENODEV when the device belongs to the other
+> > SoC, so the matching driver binds.
+> >
+> > It also extends the shared Paris, common-v2 and EINT code for ACPI and
+> > for these SoCs: resources mapped by index, ACPI _AEI event interrupts,
+> > fixed-stride pin register layouts (MT8971), skip-listed EINTs (MT8971
+> > PROCHOT), wake-event EINTs, EINT-only virtual GPIOs and bus-hold bias.
+> >
+> > v4 reworks the driver structure following AngeloGioacchino's review of
+> > v3 and fixes the problems reported by the Sashiko AI review of v3. The
+> > full changelog is in the patch.
+> >
+> > Known issue: MT8971 suspend behaviour of EINT215 (PROCHOT, owned by
+> > firmware) is still under investigation.
+> >
+> > Build tested on arm64 with both drivers as modules and built-in, with
+> > W=1 for drivers/pinctrl/mediatek/.
+> >
+> > Shubham Paralikar (1):
+> >   pinctrl: mediatek: Add MT8901/MT8971 ACPI driver
+> 
+> Interesting. It would be great if the ACPI experts (Andy, Mika) could
+> have a quick look at it at least.
 
-No way. It's not that serious. I'm dropping this tag.
-
-> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-
-Patch applied as Nicolas confirms no sane person would
-unbind this driver and that is what is being suppressed.
-
-Yours,
-Linus Walleij
+I looked at the pinctrl-mtk-acpi.c parts and one thing that stands out is
+the custom _DSD parsing. MediaTek really should be using the device
+property UUID but if that's not possible (e.g the systems are shipped out
+there already to customers) then you should add them to
+drivers/acpi/property.c::prp_guids[] table (as a separate patch) and then
+use the regular device property functions to parse it. Then you may
+possibly get rid of the pinctrl-mtk-acpi.c completely.
