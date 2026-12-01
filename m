@@ -1,59 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796155390;
-	b=YymiE0VnDdiB5j9vU9u8nQrdGsXBemgEeBtPReMVXDV8T7xyx0YVEKegwRJR0ZVnYvQC
-	 4ku8MUDQe9+M1GDV1ZXXV6abTZAYSCLox/rR+liL2lJgtGuMdn9HJcSpbTnyph2KL4aOx
-	 znCCtzgDaNpiZLAQjpSF/u3dPUdPNZ1CAbMzMQMUjXDfThxMmCSm8bwczOl+SOEMJ9g5x
-	 Iy1fp25EmV0dk1xABoJ+MKVoosiEXoCQDiA67rSkb8oKL7giKg21doIDZfDrFjC93m739
-	 REpJLVBS1UNO5R5MV3h78WyXo7ONhrXaLWzl4HWxaUbGvA1DnTeMBBjFYD/NSMtzKHw==
+	t=1796157893;
+	b=Te3ZXbE4BNOZ9vvTQXQJv3PaJFLMQfgighfMcBTyK0qwvsoC1BIErEgkdrLoGRePXnv9
+	 Nl+iytMOOG0ATbn00qQQYP+/RDiUBzMJVh8RHKuK78Cg1Sn5m0zb55BpoRdiSNwOUnaI8
+	 Aubq+yIKgG3GZMqrG2phXvjiWML8Etn3vJyIBfUQmAWPLRLQ1epPF2/mTb5YdC+82SdGs
+	 RZISxy0dSAaUsuaA5F2keXhcVZshXhL+S06VTJnPxoICoQTOeh5ShZ7pOR3aLVVR0Eqiq
+	 tUwe9c7bAiWYt0oFWOECEXLf1hGIn37Xjk+Fw52l8DvkFHJc3X2T84El4ioiatAEPZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796155390;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=NUy2uclW8+Pm5TEMiZZxDzYaMTJFLxc1n7av8K9I8jA=;
-	b=i4F8EewRtU+rofH/lHyeEPMOs4HJBTLz9amnKvh6pZ/tI/i1llE6p4a4Q44QzhT3ICyx
-	 rPdE4d73dcwJ1H9GGtuvIluUme3ezkVCQsw24OOGpKib3q4onqjvQED87U0F6OjQrkbwR
-	 e7JaHriHD8oOr5ALrWhNNLBEDhtOuRvwwc7dD2MJhufn9wvn0saH/H6U7rIAgcZFv6+Wz
-	 DeIEkyqQonhAM3s110RtKvIW9T7jjLLGR3z5TFieruze+BX0LgUorHcn7sPB8y5qottsJ
-	 QVIdK+kQRMPQtiqK7Bxa7di83JKJhESWNr/vQ0DIp6pt4vEEas0XAwrT7VpKkm/iVyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796157893;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ZzPRz1XGoxI+pXDkcmLCBbXroW47/KJNxQA5WYvzEco=;
+	b=ymEfiem3eI7TIzRCzcYVh5QTs0HF9qhwLFGkwVr0OQCDTgqvjtJwdh3HW6aH29qR57ID
+	 SFi/I6sSq2/h9ozRicaqkNDWp1TFD85LSItEn/vaIT4FirnpRnris32jsgfuM9qo6y+PT
+	 mUuPqX8bSr93rkFITWE7nRyUWH+NC6y9YK2DN3mvYbYFQlOw6AGEKbMtFJw94m9jXmb7R
+	 tvmayikyBE4ByYltA5JFQhb/RbK4xg4R2lPyhjPaQZYAY0lprUUJd2TRjybr1Sq23hx9i
+	 vQ4xc14trHfqa2DYLAZuWt/BwKgdPuZDnYGWfds6LN1D8qnqJAm6EkINvoYxsVTmWqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mzisRhs6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ICdDDSaI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25336606A31A;
-	Tue,  1 Dec 2026 20:03:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 471BB606A322
+	for <linux-gpio@vger.kernel.org>; Tue,  1 Dec 2026 20:44:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mzisRhs6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AB731F00893;
-	Tue,  1 Dec 2026 20:03:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ICdDDSaI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAB141F000C1
+	for <linux-gpio@vger.kernel.org>; Tue,  1 Dec 2026 20:44:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796155389;
-	bh=NUy2uclW8+Pm5TEMiZZxDzYaMTJFLxc1n7av8K9I8jA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mzisRhs6V5amN5s5kL05tPoR4TW5RzOovH/OwTbAJ+2NV7Kpz0Gy51aDXbN99Dgdt
-	 DT/yqoMoCX50gImuC/HvTSNlWM8l7V0ze3pL/+W/v1au5egzHMqHWcTcDb8vH1ZolO
-	 G1jTfcDWLunjAmYWRqngP0lnVFUytofXBhZOl5R+t1NQQpjurF/3OGk12Jcarpp5XX
-	 2BauLQ/AAzdLPO9ZPFZMBoKpNL7EIgB/BJNGFJmBcxChE4eKjdtI6v92BT8rdJmqcH
-	 wwHUrwSv4t7QKOL/BWek/ug7S2JjwaDJdfCFRXarjlWQesNZm1QlPFuQk83Sjv57YP
-	 ksOdmoAEoG2WQ==
-Date: Tue, 1 Dec 2026 14:03:07 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Prateek Agarwal <praagarwal@nvidia.com>
-Cc: Jon Hunter <jonathanh@nvidia.com>, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-tegra@vger.kernel.org,
-	Prathamesh Shete <pshete@nvidia.com>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-gpio@vger.kernel.org,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>
-Subject: Re: [PATCH v3 2/3] dt-bindings: pinctrl: Document Tegra268 pin
- controllers
-Message-ID: <179615538617.3042691.16527455843099578206.robh@kernel.org>
-References: <20261119065249.2425224-1-praagarwal@nvidia.com>
- <20261119065249.2425224-3-praagarwal@nvidia.com>
+	s=k20260515; t=1796157893;
+	bh=ZzPRz1XGoxI+pXDkcmLCBbXroW47/KJNxQA5WYvzEco=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=ICdDDSaIv7fe6h/6JAzhDGJHzLgwtkg9VCSMJ2SQboU/ol/w/J+1m3gSZu+M6FP3X
+	 dyCKXN0nloHnrycevjBLl4qUzQqCFCkRcfDTh0DwvHLrtCxUxNPoHriMI9CZjSqwm1
+	 QYEbxfUgmwmKSZUVtC7UxjA8BwlXSEAHpD/AzKEGT4SRSeqllazsr09E/uB5IfI1T+
+	 Do17sIPW5KFg3XVoRDpNU5WBBdSF6g7VnxvTOtPbVU62C2U1lPkwLjjFLsclo9d7QA
+	 uyy8hdE5GmHTdUfDQPKEWvOcGRMSsuwipCIqzPYOI47CKCiEFjUc9iFeJFyWRIytjP
+	 CFzR6CJc+uA0A==
+Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c17ef1e18cso8002626e87.0
+        for <linux-gpio@vger.kernel.org>; Tue, 01 Dec 2026 12:44:52 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFu8xXGxwIMqrLJGrxpViJTL2zM5kVAzLSb+IfbuQGLRidZsbNNg3NEbN2n2Aijg77aWE0/OI72uwbv@vger.kernel.org
+X-Gm-Message-State: APuU4Z8IBw0yiHA7bFEws0KMEe/b4yxjHFChrw9x1FrOyU4OmPZVuT9w
+	RHqoMcTH06R3+5PmaczkrgCAgLzw0uqLAN2+dAqzqEa8gMOCzQMRiC8vduc6vC4eeeW3V45HvN/
+	b+9lLCEohDvYAFrkFAI+PY5zPIhzgBP8=
+X-Received: by 2002:a05:6512:33cb:b0:5bf:d60a:5c60 with SMTP id
+ 2adb3069b0e04-5c1bc872b01mr12745088e87.55.1796157891787; Tue, 01 Dec 2026
+ 12:44:51 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -63,30 +59,41 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261119065249.2425224-3-praagarwal@nvidia.com>
+References: <179599846717.10686.17869004160600605139.c258-v2@gmail.com>
+In-Reply-To: <179599846717.10686.17869004160600605139.c258-v2@gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Tue, 1 Dec 2026 21:44:39 +0100
+X-Gmail-Original-Message-ID: <CAD++jLnqDs0fbFji3Oekx8gAovFQfNZZEkX00GZkLK4BMByhvQ@mail.gmail.com>
+X-Gm-Features: Aa3M54q6ZDVtMaPtdF0QYUEBccmuGvib5eyB8mQ681JWKJS_JW3rweOeBxv5x-8
+Message-ID: <CAD++jLnqDs0fbFji3Oekx8gAovFQfNZZEkX00GZkLK4BMByhvQ@mail.gmail.com>
+Subject: Re: [PATCH v2] gpio: avoid undersized array bitmap in get fastpath
+To: "Baek Kyu, Kim" <pocj8ur4in@gmail.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>, linux-gpio@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+On Mon, Nov 30, 2026 at 1:28=E2=80=AFAM Baek Kyu, Kim <pocj8ur4in@gmail.com=
+> wrote:
 
-On Thu, 19 Nov 2026 06:52:48 +0000, Prateek Agarwal wrote:
-> From: Prathamesh Shete <pshete@nvidia.com>
-> 
-> Tegra268 contains three pin controllers. Document their compatible strings
-> and describe the list of pins and functions that they provide.
-> 
-> Signed-off-by: Prathamesh Shete <pshete@nvidia.com>
-> Signed-off-by: Prateek Agarwal <praagarwal@nvidia.com>
-> ---
->  .../pinctrl/nvidia,tegra268-pinmux-aon.yaml   |  78 ++++++++++
->  .../nvidia,tegra268-pinmux-common.yaml        |  64 +++++++++
->  .../pinctrl/nvidia,tegra268-pinmux-main.yaml  | 136 ++++++++++++++++++
->  .../pinctrl/nvidia,tegra268-pinmux-uphy.yaml  |  75 ++++++++++
->  4 files changed, 353 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/pinctrl/nvidia,tegra268-pinmux-aon.yaml
->  create mode 100644 Documentation/devicetree/bindings/pinctrl/nvidia,tegra268-pinmux-common.yaml
->  create mode 100644 Documentation/devicetree/bindings/pinctrl/nvidia,tegra268-pinmux-main.yaml
->  create mode 100644 Documentation/devicetree/bindings/pinctrl/nvidia,tegra268-pinmux-uphy.yaml
-> 
+> The array get fast path passes the caller's value bitmap directly to
+> get_multiple(). The bitmap is sized for the requested array, but
+> providers such as gpio-sim process it for the entire chip. With a
+> 128-line chip and a one-line array on a 64-bit kernel, gpio-sim's
+> bitmap_replace() reads and writes two words when the caller has
+> allocated only one. The second word is accessed even though its mask
+> is zero.
+>
+> Use the existing per-chip path when the chip needs more bitmap words
+> than the caller provides. That path uses a chip-sized temporary bitmap
+> and copies only the requested values back.
+>
+> Fixes: b17566a6b08b ("gpiolib: Implement fast processing path in get/set =
+array")
+> Signed-off-by: Baek Kyu, Kim <pocj8ur4in@gmail.com>
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+All right then!
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
+Yours,
+Linus Walleij
