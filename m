@@ -1,60 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796127238;
-	b=nnfGcY6nZuR7ysurLGdnNhzqa6b+f4r/y9OXMZ++eu3MsiZBHoDownABfmBLcZ3firtP
-	 goKzupLOhcsGqJ9x3yyhxoUWGtuSOzD+esjtNYbUHBlheG+7pStYtJywmrEBMOAfPqzpi
-	 U4iD/ZlFelxDWUf+dLIKcYVaaRSd39nVBfhRuH6NM7RwM5f93LzpCoEcYdUauDnuGpILp
-	 g/DlxIvP8Vcg5ZGg/bgDDlw9O9Vxl+TtsOyxVB5gxjIuNZdnAljlFj9+9k4D04t7A/Qqf
-	 n9o+b1ddwMtG6T146N6/YGSysOSBqofIGArhmeQc9xeaskT//QdT8SVglIWsVLUbXSA==
+	t=1796128919;
+	b=wTAwIYR37mQZaveitLkIGgWzd1+mVwNcAI0SXweRyMAuLZshPwPZm95i2O3Fdc0PzlEA
+	 hfk4vIH+Dut1FFyslCEICEfHoWSnR3WhrhU3ogjDPWSdZKU4MeIMqvHHCdMFdLzqyQfK/
+	 bt/0tbu+OnRuLEo/MebLBogex47qqqnIyPTWSG3zklQbUDBCbk+N455uty6vxNPdu67M/
+	 Dwl3f+TuAGsMLI6eHEuN7Q9s/UcSj3IYWKYOs9tNlEvVlrq0y7dNj14H3ZDLD7MMWP0nm
+	 XN6gjHJs2aRxVGl37SoHmtWCeyvtYZBa04hSrLXcRqxzX6yrg+F4AmL+HIfKcRkrPCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796127238;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=61UpztRgpoe/BGZz3x+2WtMBhKApkMaNQdAx4keqekw=;
-	b=zFTD1K1p2mlm6l8ezmlqZ8vsYjzVv+ai6pIJm8hqLdTWu/d/sQFdb4M/B+WjB5lL9hQD
-	 aOlZze3Ko69vemPu8jMo8qJcXsZgBsQdNbBZ2Il4aj9zhJmMkt7D4YD8c7fu/O2kR48lu
-	 hvhMKFc4uHKt8GXz14B2jS/i3ep+aiva43kUby+pmmoSzh+WZi17xIzWd0zLFN291Mkht
-	 TKWDGM6EpV/0fBV3yrqvY+0MqXrS3+4/xugoFC2MUriqnR5+DvYAc7ePV0kabsZY/ipXP
-	 hfg1vGuGh1ylJ+TApTg+ErA56iF8ANsr7j/uSLI+Ogo5aU8qz5EG5gn/aJ/aXeUwROA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796128919;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=gubVhr9QvwryrtjO9/reDH15h94sZr03ktteF5/I6D4=;
+	b=t8BpVxyqXQoKTTyL1w/ESTYhMaNzkRidxjcDWslQjgWJB4BAVpI5irEE23Z3Uq7P5aBv
+	 nMMfoRWUnUL7gD7ftdMOKzLEH+LrR7oO2BLVjDpnKCm9uku6MAO2aNzGA/2EA+dOQvYfM
+	 JHyW906sAPrdLnEaciJXPpA5+Qhfrr4M7JLcMEydHSVfBuOVvApzXBOOZ95XO+htCdQyM
+	 4AMP+te5ZbuVbUbOiTo669kqKc912SeS2sW5dUiU+eXFoz3KJ2LUOrhnrYtPerVSaimoV
+	 lMHDnq7gbuYap666fOa0NxGR8YWKFdQVDHDxhtBgprKQRWHTLY5oEZ2tqD5RbZFY5Ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=p0rZ0X1F;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="lU5NE4/A";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD80B606A31A;
-	Tue,  1 Dec 2026 12:13:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD80B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2500F606A32C;
+	Tue,  1 Dec 2026 12:41:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=p0rZ0X1F
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=61UpztRgpoe/BGZz3x+2WtMBhKApkMaNQdAx4keqekw=; b=p0rZ0X1FTatp8Bz20xIw7+Wk4b
-	v4jmVo5dRewPcLPmKbLT+ceWZW6nGVaD3ggklsOqo7+O8LWBvZvbZ/6f5Eh1Srd4ejllXKrFolrb9
-	tWdO8h8J5CCb+gF2J4xMxw23BYDe/m5vz0cQw7QoII7nkpXvWnVpboMDQ2HRbepgVvKJmlQrlEtd6
-	Pa/g123pj3UApaiavA5fLNnZAWqdrk0GdazAjddht6c/iPdLQ+w/Q2BICdpYDfTuJqyQfBuSEYSIh
-	Mpw8bBWL9v/ujdcTPzKUn4HAHWgvjWZPnsdUw17LmXrm9ISB5eflH1f15AQ+UJWHBd8RWPlgjl8sm
-	SPwH4A4w==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: Linus Walleij <linusw@kernel.org>, Ye Zhang <ye.zhang@rock-chips.com>,
- linux-gpio@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
- Anton Protopopov <a.s.protopopov@gmail.com>
-Cc: Anton Protopopov <a.s.protopopov@gmail.com>,
- Bjorn Helgaas <bhelgaas@google.com>
-Subject:
- Re: [PATCH] pinctrl: rockchip: Check the error of the pmu syscon lookup
-Date: Tue, 01 Dec 2026 13:13:46 +0100
-Message-ID: <wdRXf87OSnWP0lH-2JSgAw@sntech.de>
-In-Reply-To: <20261201113351.342509-1-a.s.protopopov@gmail.com>
-References: <20261201113351.342509-1-a.s.protopopov@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lU5NE4/A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 694221F00898;
+	Tue,  1 Dec 2026 12:41:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796128918;
+	bh=gubVhr9QvwryrtjO9/reDH15h94sZr03ktteF5/I6D4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lU5NE4/ATrbzHak5Eucw9QP8SSacSKN07Dja6lZzHSKvSIb/9cq8DMXBfxNhsDnl2
+	 Bamnvq35haSxVBFaaKn74YMAzHJKxYTz7ZXKsGu/Ycdh8gLrB/vbcEmgc4atqBJ6AW
+	 VCZnH4Et/x1K6in+W+RD5YC+5ThyIVyMUMIL7ngg=
+Date: Tue, 1 Dec 2026 13:41:56 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: James Clark <jjc@jclark.com>
+Cc: Thorsten Leemhuis <regressions@leemhuis.info>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Matthias Kaehlcke <mka@chromium.org>,
+	Johan Hovold <johan@kernel.org>, Bastien Nocera <hadess@hadess.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Douglas Anderson <dianders@chromium.org>,
+	Robert Nelson <robertcnelson@gmail.com>, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
+	regressions@lists.linux.dev
+Subject: Re: [PATCH v5 2/2] usb: misc: onboard_usb_dev: don't defer probing
+ after the device is configured
+Message-ID: <2026120147-snuff-praying-afca@gregkh>
+References: <cover.1794018128.git.jjc@jclark.com>
+ <e0e60a57c500ffbdb6addc268d41b7dcc4cf6c4a.1794018128.git.jjc@jclark.com>
+ <6c9a5589-914f-4330-b3cc-4ccd7d82fb59@leemhuis.info>
+ <2026120143-earplugs-cyclic-e886@gregkh>
+ <9a10ba9d-d6b1-4d85-9b38-eb1e2acba09b@leemhuis.info>
+ <20261201115842.3173386-1-jjc@jclark.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -64,38 +67,20 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201115842.3173386-1-jjc@jclark.com>
 
-Am Dienstag, 1. Dezember 2026, 12:33:49 Mitteleurop=C3=A4ische Normalzeit s=
-chrieb Anton Protopopov:
-> The syscon_regmap_lookup_by_phandle_optional() function returns NULL
-> only when the property is missing (-ENODEV). On other errors it
-> returns an error pointer. Before commit dbd2317d7b9f ("pinctrl:
-> rockchip: Add rk3506 pinctrl support") the probe returned the error
-> of the "rockchip,pmu" lookup. Now it stores the error pointer in
-> info->regmap_pmu. The pin configuration code then uses an error
-> pointer as a regmap, which leads to an oops.
->=20
-> The lookup may fail with a correct device tree too: it returns
-> -EPROBE_DEFER when the hwspinlock of the syscon or the driver which
-> registers its regmap is not probed yet. Return the error from the
-> probe, so that it is retried.
->=20
-> Fixes: dbd2317d7b9f ("pinctrl: rockchip: Add rk3506 pinctrl support")
-> Suggested-by: Bjorn Helgaas <bhelgaas@google.com>
-> Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
+On Tue, Dec 01, 2026 at 06:58:42PM +0700, James Clark wrote:
+> On Tue, Dec 01, 2026 at 12:53:09PM +0100, Thorsten Leemhuis wrote:
+> > See "On the BeagleY-AI, this results in a probe loop, which has broken
+> > booting since commit f918e3804498 [...]" quoted above, which is a
+> > 7.4-rc1 commit.
+> 
+> That's right. The bug in onboard_usb_dev is old, but the regression is
+> new: the BeagleY-AI boots with 7.3 and stops booting with 7.4-rc1
+> because of f918e3804498.
+> 
+> Maybe the best solution at this point is to revert f918e3804498.
 
-Looked up the behaviour of syscon_regmap_lookup_by_phandle_optional(),
-so for the change itself:
-
-Reviewed-by: Heiko Stuebner <heiko@sntech.de>
-
-
-(had a bit of fun, remembering that the 2nd syscon handling was removed
-by commit 9884c330dd80 ("pinctrl: rockchip: Fix RK3506 pinctrl support") )
-
-Thanks
-Heiko
-
-
+That's fine with me, it's not a USB patch :)
