@@ -1,84 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.162
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796121739;
-	b=VqVQ3LulwznzYH8be9ZWYus6U2ithvkFXmpOFCX7j401MTabroT2j6cDZPznI8s6oN5l
-	 3hAQ6fZHy+f9z7VVVtlIzWOFVIgqsewZO+zl9hD+6TgTd+eYgXoqH1v10vqbwe5UhCSi3
-	 FTdtKeLKxfU1YyIu24AuCcy7QYsVejonJ3dVgogodCetNCXZG//cgNUAksTji/EOhYzpf
-	 EF5Gbs9kRR8M+Ba9Cdet7p9l/kTuex0WiUnDIwIvbfM88iEQR8+lxyV5LZOlOJ7qdbyq6
-	 vq3pXg+00E/8peuAST9qO/5dfyLRl34orId+gI2yrmJc9zJlD35Wr3v3xtHp0F8Qk0Q==
+	t=1796121869;
+	b=p+p/D4+v5VEwEKhkkXa4aXTZc+UurFxill5Y0BVuEToccSVx7R1JfDhf4iYv3ucoiC1O
+	 +oXHR3dnH4gLe8UmIeh9U76iVYvZRbsipznPmqF9mA9H0MQJBwn60P7zErV4i+zu4GjiB
+	 IB7I8BC/zTVTnyLrcG18RfF2mg4oVlF9ajJxpKLPnuFkm1wFZLsXsuQBq11Pjk4nBIG4K
+	 I5VksX6CmpaCJOqKAlRdgKQdIuHwD5Txy0CIT67BPA6KBQT2wwVYQdw+6CsCOygsAS1jk
+	 J3AR1xcmJ8iNBcGSFrCq04TpyKbWa+ulnEtA5LiY51HeuPYYpXfdXW0sq/MCybldSnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796121739;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=OxJ6xvU91wTruVn7ZLmgZqRbi5KtzW6tNHpMNxSewbA=;
-	b=ZloRQAkhyPDEenU+Gvh7G/hbS8LAXPlVuDh/t2TtKcOor6U9vIaxwZWEveI6ALWxaq/L
-	 VdZoknO9xwW6+tvNf4QinMnhInfHnYxxAe0O7p4Nu0vHULL7tlLpiP87WxqRRCSlDqESC
-	 rciy0mqoEOHu6lQO725lCaj0NOqPPWuW+mLCMkGeisLYS6E/rrrckGtdLGLRGhsV6sTpH
-	 rhS99rTMtPKzbODrLk2geVFnfb7Xeg8RQswSOzGoFY1UO1vUvoUogdEn6PdYbcXaXYzJt
-	 bR6yZBZIG27i8FUH3T0myC/7s7rla/Mf+5Scc2KKOirjLYv0XvMROQItSqxdoGZWv6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796121869;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-NC-CID;
+	bh=j3g24WgCQaoWT2/mEnMlVl/1nd4dbV9LUWJlhMx9k/U=;
+	b=KYKoDZxHkeOMks1gPvRdV2Zb967GKbP7K4883RicEIRqlwyvl5ogqCsV69ET3VKJvNaO
+	 032iy6l8hVsSbjs9Bu6Ge0MgDzx3E4hO1HDCiTYCwdRm/HnKExUPvJLD2Xt0DUNcjfp3L
+	 cTqpXdWD9dtaWf5cehIT6Z+F9YHKkoet5P3D+eKGtFJqa7LN+cnVerySjuwkMZs6qY4MV
+	 9TBmGVAw87PvFRDNytbwb6kBKB+vLMm9dqsrVRk8LVNIlIgdFhz1ivOhYLZBu7iANwWHD
+	 Dhd5ro/hn/zLvxVe4Z9JTzrTkjr1EQbYMwOtr0hSUVt3CDJy82IVZp0h7uIUCW0pdkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b9g3GAjB;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=CgwdmcYC;
+	arc=none smtp.remote-ip=188.68.63.162
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.162])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46583606A31A;
-	Tue,  1 Dec 2026 10:42:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46583606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE8CA606A329;
+	Tue,  1 Dec 2026 10:44:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE8CA606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b9g3GAjB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796121739; x=1827657739;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=OxJ6xvU91wTruVn7ZLmgZqRbi5KtzW6tNHpMNxSewbA=;
-  b=b9g3GAjBRlwylQ3UYsWuEHoNsvwAF5rLv18vyFDfNsdiCWIEbW43M+e5
-   s8lsN8cf23WkO3iLrTBiKfiFAg5euwOTLoVk9UHGvK20b5zvW3cgqDZU9
-   f/kIFazBKp2ABpjfzDQMwcUuhLghZp8x9H3dDvdxda9F1aEN/HYDbank5
-   6NC42PoH35blEaAQL34aEqmSFwRRHBYxuNnqBwCfuA44HVHw8kAFybdHZ
-   ejK1ordUtVvg0USRpZBWWCwPWa9H0XLCxb/QlS+kCyxazIARbUGIiu49j
-   cTMyksjC97/vswD/exjRFeHySYRsMfvejp7KxNJdQGTRmjf17rqyzoNIR
-   w==;
-X-CSE-ConnectionGUID: BnTB5wSvRqCzmbY2GtDLMw==
-X-CSE-MsgGUID: WDBU5xRPQbS61Erj9qS5UQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4876712"
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4876712"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 02:42:18 -0800
-X-CSE-ConnectionGUID: xphT8zp9So6P4TLoh0FvtQ==
-X-CSE-MsgGUID: bU1KtF4eTi+N/qq1uDka+Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="13498452"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa006.fm.intel.com with ESMTP; 01 Dec 2026 02:42:16 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1001)
-	id EC9DF98; Tue, 01 Dec 2026 11:42:14 +0100 (CET)
-Date: Tue, 1 Dec 2026 11:42:14 +0100
-From: Mika Westerberg <mika.westerberg@linux.intel.com>
-To: Linus Walleij <linusw@kernel.org>
-Cc: Shubham Paralikar <shubham.paralikar@mediatek.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Sean Wang <sean.wang@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org,
-	linux-gpio@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	Arnab.Layek@mediatek.com, Fred-WY.Chen@mediatek.com
-Subject: Re: [PATCH v4 0/1] pinctrl: mediatek: Add MT8901/MT8971 ACPI driver
-Message-ID: <20261201104214.GX953667@black.igk.intel.com>
-References: <20261120165908.3204369-1-shubham.paralikar@mediatek.com>
- <CAD++jLn2znz5gRT9DENbzrnwD9ZaB6QaKAH0Zeao7Oe_uSrrJQ@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=CgwdmcYC
+Received: from mors-relay-8201.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jdyF10bLCz40JN;
+	Tue,  1 Dec 2026 11:44:21 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1796121861;
+	bh=p3ABH3Owp+tM6pwzLxkW6RBukM4hKSFAAVUY/5AP9tY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=CgwdmcYCQKkw/IpUG6AU7ILVpetaLSiX7blNk/n8fO8u6Fgjm66IzToJs82GEFw7q
+	 pJNNcAy0F06lWAN1bDFpoclR4pCM9h/nBCYY1jWnpEL/aRu9xH9sFU9jNQtJLYPF/o
+	 Ulx6r8Y+oWTfi2TppzwmDoNzXH7VnbeT6dwjujvfTjdaNzShmhiIeQGqOAcXUyWuWW
+	 UmWwiOLAb0fwu0bQNrkjHqaF1wiiKS24zKIEo4mePK8kbV1WmyZLZNYDE2wY1Fu5sG
+	 mu/ApZ541P/pEzQev3WRUpgqFLGVJ6xdXXJzOIJhIp2d08nk9gyaPeS6tO8j46S3rF
+	 +bisZEGvRdl8g==
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jdyDh1f2yz4BmC;
+	Tue,  1 Dec 2026 11:44:04 +0100 (CET)
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jdyDf5dXdz8svZ;
+	Tue,  1 Dec 2026 11:44:02 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 7E01E5FAF0;
+	Tue,  1 Dec 2026 11:43:37 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <6c9a5589-914f-4330-b3cc-4ccd7d82fb59@leemhuis.info>
+Date: Tue, 1 Dec 2026 11:43:35 +0100
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -88,58 +73,198 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAD++jLn2znz5gRT9DENbzrnwD9ZaB6QaKAH0Zeao7Oe_uSrrJQ@mail.gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 2/2] usb: misc: onboard_usb_dev: don't defer probing
+ after the device is configured
+To: James Clark <jjc@jclark.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Alan Stern <stern@rowland.harvard.edu>, Matthias Kaehlcke <mka@chromium.org>
+Cc: Johan Hovold <johan@kernel.org>, Bastien Nocera <hadess@hadess.net>,
+ Arnd Bergmann <arnd@arndb.de>,
+ Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+ Douglas Anderson <dianders@chromium.org>,
+ Robert Nelson <robertcnelson@gmail.com>, linux-usb@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
+ regressions@lists.linux.dev
+References: <cover.1794018128.git.jjc@jclark.com>
+ <e0e60a57c500ffbdb6addc268d41b7dcc4cf6c4a.1794018128.git.jjc@jclark.com>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: 
+ <e0e60a57c500ffbdb6addc268d41b7dcc4cf6c4a.1794018128.git.jjc@jclark.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-PPP-Message-ID: <179612181808.363945.12894832429781739908@mxe9fb.netcup.net>
+X-NC-CID: 6TB+u3O/1Wt0AMcYYvT4XkuCAgb5D7AXBQyl+YUn8KD0+jU5y4M=
 
-Hi,
+On 11/7/26 03:36, James Clark wrote:> onboard_usb_dev breaks the rule
+that a driver must not return
+> -EPROBE_DEFER from its probe after it has registered child devices (see
+> commit fbc35b45f9f6 ("Add documentation on meaning of -EPROBE_DEFER")).
+> Its USB device driver sets generic_subclass, so the generic probe runs
+> first and registers the device's interfaces. onboard_dev_usbdev_probe()
+> then returns -EPROBE_DEFER until the platform device for the onboard
+> device has probed. On the BeagleY-AI, this results in a probe loop,
+> which has broken booting since commit f918e3804498 ("arm64: enable
+> HAVE_SHARED_GPIOS for all ARM64 platforms").
 
-On Mon, Nov 30, 2026 at 10:52:11PM +0100, Linus Walleij wrote:
-> Hi Shubham,
-> 
-> thanks for your patch!
-> 
-> On Fri, Nov 20, 2026 at 5:59 PM Shubham Paralikar
-> <shubham.paralikar@mediatek.com> wrote:
-> 
-> > MT8901 and MT8971 boot with ACPI firmware and both describe their
-> > GPIO/pinctrl controller with the same _HID, NVDA9221. The existing
-> > MediaTek Paris pinctrl drivers only probe from devicetree, so neither
-> > SoC gets pin control, GPIOs or EINT interrupts.
-> >
-> > This patch adds pinctrl-mtk-acpi, a small ACPI probe helper for Paris
-> > pin controllers, and two SoC drivers on top of it, pinctrl-mt8901 and
-> > pinctrl-mt8971. Each driver matches NVDA9221 and passes its own SoC
-> > data to the helper, which reads the "ChipId" from the controller's
-> > vendor _DSD and returns -ENODEV when the device belongs to the other
-> > SoC, so the matching driver binds.
-> >
-> > It also extends the shared Paris, common-v2 and EINT code for ACPI and
-> > for these SoCs: resources mapped by index, ACPI _AEI event interrupts,
-> > fixed-stride pin register layouts (MT8971), skip-listed EINTs (MT8971
-> > PROCHOT), wake-event EINTs, EINT-only virtual GPIOs and bus-hold bias.
-> >
-> > v4 reworks the driver structure following AngeloGioacchino's review of
-> > v3 and fixes the problems reported by the Sashiko AI review of v3. The
-> > full changelog is in the patch.
-> >
-> > Known issue: MT8971 suspend behaviour of EINT215 (PROCHOT, owned by
-> > firmware) is still under investigation.
-> >
-> > Build tested on arm64 with both drivers as modules and built-in, with
-> > W=1 for drivers/pinctrl/mediatek/.
-> >
-> > Shubham Paralikar (1):
-> >   pinctrl: mediatek: Add MT8901/MT8971 ACPI driver
-> 
-> Interesting. It would be great if the ACPI experts (Andy, Mika) could
-> have a quick look at it at least.
+Is this patch still in somebody's to-review queue? It fixes a 7.4-rc1
+regression (the BeagleY-AI stopped booting for James since
+8bc063641cebf9, which was authored by Matthias Kaehlcke), so it would be
+good to get this fixed before -rc6, as Linus by then wants all known
+regressions to be fixed.
 
-I looked at the pinctrl-mtk-acpi.c parts and one thing that stands out is
-the custom _DSD parsing. MediaTek really should be using the device
-property UUID but if that's not possible (e.g the systems are shipped out
-there already to customers) then you should add them to
-drivers/acpi/property.c::prp_guids[] table (as a separate patch) and then
-use the regular device property functions to parse it. Then you may
-possibly get rid of the pinctrl-mtk-acpi.c completely.
+Or is a quick revert a better option? Or was this fixed already, and I
+just missed this? Or is everybody busy or afk, so we should ask Linus to
+pull this straight from the list?
+
+Ciao, Thorsten
+> Call the generic driver's operations from the driver itself instead of
+> relying on generic_subclass, so that the probe is deferred before the
+> device is configured. The device now stays unconfigured while the probe
+> is deferred, including when the platform device never probes. Before, it
+> was configured and unconfigured repeatedly until the platform device
+> probed.
+> 
+> Make onboard_dev_usbdev_match() not match a device when neither its
+> node nor its peer hub's node has a platform device, so that the generic
+> driver binds it instead. If the platform device goes away between match
+> and probe, return -ENODEV instead of -EINVAL, so that usb_probe_device()
+> falls back to the generic driver.
+> 
+> Fixes: 8bc063641ceb ("usb: misc: Add onboard_usb_hub driver")
+> Suggested-by: Johan Hovold <johan@kernel.org>
+> Signed-off-by: James Clark <jjc@jclark.com>
+> ---
+> Changes in v5:
+> - Stopped matching a device when neither its node nor its peer hub's
+>   node has a platform device, so that the generic driver binds it
+>   (Sashiko)
+> - Split the platform device lookup out of _find_onboard_dev() into
+>   onboard_dev_find_pdev(), and dropped the "failed to find device node
+>   for peer hub" error
+> - Commit message: explained the -ENODEV
+> 
+> Changes in v4:
+> - Switched to calling the generic driver's operations instead of
+>   setting generic_subclass, replacing pre_probe in the USB core
+> 
+>  drivers/usb/misc/onboard_usb_dev.c | 67 +++++++++++++++++++++---------
+>  1 file changed, 48 insertions(+), 19 deletions(-)
+> 
+> diff --git a/drivers/usb/misc/onboard_usb_dev.c b/drivers/usb/misc/onboard_usb_dev.c
+> index c60406240416..299e39b55e73 100644
+> --- a/drivers/usb/misc/onboard_usb_dev.c
+> +++ b/drivers/usb/misc/onboard_usb_dev.c
+> @@ -576,6 +576,25 @@ static struct platform_driver onboard_dev_driver = {
+>  #define VENDOR_ID_VIA		0x2109
+>  #define VENDOR_ID_XMOS		0x20B1
+>  
+> +static struct platform_device *onboard_dev_find_pdev(struct device *dev)
+> +{
+> +	struct platform_device *pdev;
+> +	struct device_node *np;
+> +
+> +	pdev = of_find_device_by_node(dev->of_node);
+> +	if (pdev)
+> +		return pdev;
+> +
+> +	np = of_parse_phandle(dev->of_node, "peer-hub", 0);
+> +	if (!np)
+> +		return NULL;
+> +
+> +	pdev = of_find_device_by_node(np);
+> +	of_node_put(np);
+> +
+> +	return pdev;
+> +}
+> +
+>  /*
+>   * Returns the onboard_dev platform device that is associated with the USB
+>   * device passed as parameter.
+> @@ -583,23 +602,11 @@ static struct platform_driver onboard_dev_driver = {
+>  static struct onboard_dev *_find_onboard_dev(struct device *dev)
+>  {
+>  	struct platform_device *pdev;
+> -	struct device_node *np;
+>  	struct onboard_dev *onboard_dev;
+>  
+> -	pdev = of_find_device_by_node(dev->of_node);
+> -	if (!pdev) {
+> -		np = of_parse_phandle(dev->of_node, "peer-hub", 0);
+> -		if (!np) {
+> -			dev_err(dev, "failed to find device node for peer hub\n");
+> -			return ERR_PTR(-EINVAL);
+> -		}
+> -
+> -		pdev = of_find_device_by_node(np);
+> -		of_node_put(np);
+> -
+> -		if (!pdev)
+> -			return ERR_PTR(-ENODEV);
+> -	}
+> +	pdev = onboard_dev_find_pdev(dev);
+> +	if (!pdev)
+> +		return ERR_PTR(-ENODEV);
+>  
+>  	onboard_dev = dev_get_drvdata(&pdev->dev);
+>  	put_device(&pdev->dev);
+> @@ -619,8 +626,22 @@ static struct onboard_dev *_find_onboard_dev(struct device *dev)
+>  
+>  static bool onboard_dev_usbdev_match(struct usb_device *udev)
+>  {
+> -	/* Onboard devices using this driver must have a device tree node */
+> -	return !!udev->dev.of_node;
+> +	struct platform_device *pdev;
+> +
+> +	/*
+> +	 * Onboard devices using this driver must have a device tree node with
+> +	 * a platform device, its own or its peer hub's. Leave any other device
+> +	 * to the generic driver.
+> +	 */
+> +	if (!udev->dev.of_node)
+> +		return false;
+> +
+> +	pdev = onboard_dev_find_pdev(&udev->dev);
+> +	if (!pdev)
+> +		return false;
+> +
+> +	put_device(&pdev->dev);
+> +	return true;
+>  }
+>  
+>  static int onboard_dev_usbdev_probe(struct usb_device *udev)
+> @@ -639,7 +660,11 @@ static int onboard_dev_usbdev_probe(struct usb_device *udev)
+>  	if (err)
+>  		return err;
+>  
+> -	return 0;
+> +	err = usb_generic_driver_probe(udev);
+> +	if (err)
+> +		onboard_dev_remove_usbdev(onboard_dev, udev);
+> +
+> +	return err;
+>  }
+>  
+>  static void onboard_dev_usbdev_disconnect(struct usb_device *udev)
+> @@ -647,6 +672,7 @@ static void onboard_dev_usbdev_disconnect(struct usb_device *udev)
+>  	struct onboard_dev *onboard_dev = dev_get_drvdata(&udev->dev);
+>  
+>  	onboard_dev_remove_usbdev(onboard_dev, udev);
+> +	usb_generic_driver_disconnect(udev);
+>  }
+>  
+>  static const struct usb_device_id onboard_dev_id_table[] = {
+> @@ -697,7 +723,10 @@ static struct usb_device_driver onboard_dev_usbdev_driver = {
+>  	.match = onboard_dev_usbdev_match,
+>  	.probe = onboard_dev_usbdev_probe,
+>  	.disconnect = onboard_dev_usbdev_disconnect,
+> -	.generic_subclass = 1,
+> +#ifdef CONFIG_PM
+> +	.suspend = usb_generic_driver_suspend,
+> +	.resume = usb_generic_driver_resume,
+> +#endif
+>  	.supports_autosuspend =	1,
+>  	.id_table = onboard_dev_id_table,
+>  };
+
