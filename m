@@ -1,38 +1,39 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.76
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796116064;
-	b=5ombiF7DTOcGee+OdckNdJWVj8hKtR1StuvTo9X127XYhVGaoQpHkvuDNaSTlkCo7nbf
-	 g9cHW4zbi2K7dtGwgewCbnMdZ3/MoRYTSyErd4jKes0NEZlyx+dCfAxkqDZLj/FA1WTw0
-	 xyELmcvKiOZbYsoFH8wqbCY/If4vO7bMGgc9MnROMGp7dg6bXmCTfZ41nukK6UGFcY9j0
-	 4ji/OYHdyzw1jK5dePbwDSGOqRht94yjaNbSJ4++TOyrCnRSW/lOzIgB+zMkR1bvgyEmJ
-	 aVapNw66HVXkRcmmE8AmSf/+TkCZnLoHouFx/u3rEdOwG9nLEBAaPPHNc0jetJFgU+w==
+	t=1796116071;
+	b=cORI/kM2JqsD3GmfF5X3TVPUM8unKclbGallmUvVkDCaecHZFceCpgISQeE6ehNgMw+Z
+	 EkyLwZtt2fyND38Zb2tLnGoDSQ/Zsbx22waYoxBxmFqxoRVftoiykj0OikSOCNmMRlG42
+	 LUbSvOF8lWDLPsQzdHBFwr5mZg6t6GRjrXoHXU1c6E/Nt46DmiYmugJF1sub8lPO+e4JC
+	 B9kZZotG83/PHElmDke+hiLxF+zsB4xlbbVGYCpDKQb4Em5RT2ZwkNk4Q/gzczNy0FTZW
+	 3aKxMPkzLXORBpDq3Q+o+O1dHDI+SucOZ3r7rNRkHouC/w1W4ZshBn2G6QajUvUqk3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796116064;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116071;
 	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=03JvWk9p8MaxvvfMABVvE2lQ2OR39LPrcW1JgTqG3WA=;
-	b=r0I6KN27SrJ7faXM32Rw00oZv6+IK8IK3EB/ALPDHDrvF7eEl+UR0SA4sroIK1aRf61T
-	 uP9gUpZHZcuSuOYHAaFgU1Oi+VEinDqH/smP7Ffgm54ohqPbi0lS8r3Sp1wV/9P7G3uO3
-	 odpNCYl1ApxdrT/CmYmpaxqd3WVPG5jcG8W65SlZ0zCrSxrrm1N40bMlKNq4w7j7m1AUm
-	 LLSQgIcA9EPp5SO2Ix6Y1jSJGinMh0ISUVRGulZ6LxamzeO9/NMCkvdNv9VOsKxGzfrp9
-	 nbWnN9dM2CGhexlKxgWoKyfLOyhPXAC/7UYGbS9dBgTr0QkOV1hnjfr9USTV/dtxv/g==
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=6Ho/EBOZe4Txulc6M5BRXfygZqp+Ybf2w4LTd0U3T6k=;
+	b=D21xItvQq8m2/ktd5YgqLCSs0MCHZnRF3crwuyjg76E7iJ7tAcCpdLtYeHUNYngmKFLP
+	 f+6E4U0FD+8PqzcrVNfntMzcU1Eb3/i2qYR9lySoGuJqLkADH2dqo3b0c5YOvhJ1jnaDN
+	 LpArYqh7hkJrxsGwD631vQFxbXEG7GPImFTVSRLN21fdr3cEYi11G4wFKMkB/CzG+o0RI
+	 Jx9j7wOegACTGx9cu7MfHQ7hMbgmDtVKth5gKvWjGsFs/TI7ngo7AXc+o/0O/RKggj6er
+	 bwDt+LeUOcSzk8BBkYW8nu3SDVr8wCExAxg0zpVrTQdaToxAYKr6OVgH6g2OpkZWgSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=kaihong.com;
 	spf=pass smtp.mailfrom=kaihong.com;
-	arc=none smtp.remote-ip=115.124.28.76
-Received: from out28-76.mail.aliyun.com (out28-76.mail.aliyun.com [115.124.28.76])
+	arc=none smtp.remote-ip=115.124.28.101
+Received: from out28-101.mail.aliyun.com (out28-101.mail.aliyun.com [115.124.28.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 452B2606A31A;
-	Tue,  1 Dec 2026 09:07:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 452B2606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3EF0606A32C;
+	Tue,  1 Dec 2026 09:07:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3EF0606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kaihong.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kaihong.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.08837032|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00189074-0.000178695-0.997931;FP=17094488526114743777|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034017;MF=wangxiaolei01@kaihong.com;NM=1;PH=DS;RN=12;RT=12;SR=0;TI=SMTPD_---.kE5VdfP_1796116056;
-Received: from nj-vm-261.pxvirt.local(mailfrom:wangxiaolei01@kaihong.com fp:SMTPD_---.kE5VdfP_1796116056 cluster:ay29)
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1293539|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.0101656-0.000535806-0.989299;FP=16590024859856888869|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033068002237;MF=wangxiaolei01@kaihong.com;NM=1;PH=DS;RN=13;RT=13;SR=0;TI=SMTPD_---.kE5VdgD_1796116057;
+Received: from nj-vm-261.pxvirt.local(mailfrom:wangxiaolei01@kaihong.com fp:SMTPD_---.kE5VdgD_1796116057 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Tue, 01 Dec 2026 17:07:37 +0800
+          Tue, 01 Dec 2026 17:07:41 +0800
 From: Xiaolei Wang <wangxiaolei01@kaihong.com>
 To: linusw@kernel.org,
 	florian.fainelli@broadcom.com,
@@ -45,11 +46,14 @@ To: linusw@kernel.org,
 Cc: linux-gpio@vger.kernel.org,
 	linux-rpi-kernel@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 0/2] pinctrl: rp1: fix RT sleep and clean up map freeing
-Date: Tue,  1 Dec 2026 09:07:15 +0000
-Message-Id: <20261201090717.2470936-1-wangxiaolei01@kaihong.com>
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/2] pinctrl: rp1: use raw spinlock for gpio regmap
+Date: Tue,  1 Dec 2026 09:07:16 +0000
+Message-Id: <20261201090717.2470936-2-wangxiaolei01@kaihong.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261201090717.2470936-1-wangxiaolei01@kaihong.com>
+References: <20261201090717.2470936-1-wangxiaolei01@kaihong.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -61,56 +65,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series contains two independent changes to the RP1 pinctrl driver:
-a fix for a real PREEMPT_RT bug, and a cleanup that removes duplicated
-code and a small leak.  They do not depend on each other.
+The rp1 gpio irq_chip callbacks run in atomic context: irq_set_type()
+is called with the irq descriptor's raw spinlock held, and the driver
+itself also disables preemption/interrupts while accessing the GPIO
+registers.  On PREEMPT_RT, however, the gpio regmap is created with the
+default spinlock_t, which becomes a sleepable rt_spin_lock.  Writing a
+register field from that atomic context therefore attempts to sleep and
+triggers a "sleeping function called from invalid context" BUG.
 
-Patch 1 makes the gpio regmap use a raw spinlock.  The gpio irq_chip
-callbacks run in atomic context -- irq_set_type() is called with the irq
-descriptor's raw spinlock held, and the driver itself disables
-preemption and interrupts while touching the registers.  On PREEMPT_RT
-the gpio regmap uses the default spinlock_t, which becomes a sleepable
-rt_spin_lock, so writing a register field from that context sleeps and
-triggers "sleeping function called from invalid context".  This is
-reachable from ordinary userspace: requesting a GPIO line with an edge
-trigger through the GPIO cdev ioctl ends up in irq_set_type(), so any
-application using edge-detected GPIO lines hits it.  Other pinctrl
-drivers have already adopted the same fix, e.g. armada-37xx.
+This is reachable from ordinary userspace: requesting a GPIO line with
+an edge trigger through the GPIO cdev ioctl ends up in irq_set_type(),
+so any application using edge-detected GPIO lines hits it on an RT
+kernel.
 
-Patch 2 replaces the open-coded dt_free_map callback with the core
-pinctrl_utils_free_map() helper.  The local copy only frees config
-arrays of CONFIGS_PIN maps, but the driver may also produce CONFIGS_GROUP
-maps through the generic pinconf DT parser; their config arrays would be
-leaked.  The core helper handles both types and removes the duplicate
-code.
+  Call trace:
+   __might_resched
+   rt_spin_lock
+   regmap_lock_spinlock
+   regmap_field_update_bits_base
+   rp1_gpio_irq_set_type
+   __irq_set_trigger
+   __setup_irq
+   request_threaded_irq
+   edge_detector_setup
+   linereq_create
+   gpio_ioctl
 
-The RT bug was reproduced on a Raspberry Pi 5 with a PREEMPT_RT kernel
-by requesting an edge-triggered GPIO line from userspace.  A full read
-of the pinctrl debugfs "pins" file (all 54 pins) produces no warnings.
+Make the gpio regmap use a raw spinlock so its lock matches the atomic
+contexts the registers are accessed from.
 
-This patch was initially drafted with AI assistance and has been
-reviewed and modified by me.
-
+Fixes: 4732f079cd19 ("pinctrl: rp1: Implement RaspberryPi RP1 gpio support")
+Cc: stable@vger.kernel.org
 Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
 ---
-Changes in v2:
-- Patch 1: unchanged since v1.
-- Patch 2: add the missing Fixes tag, which the automated Sashiko
-  review flagged as a low severity issue:
-  https://sashiko.dev/#/patchset/20261126035420.1836760-1-wangxiaolei01@kaihong.com?part=2
-  The CONFIGS_GROUP config arrays are allocated by the generic pinconf
-  DT parser, so the leak dates back to the commit that introduced this
-  driver's open-coded dt_free_map callback.  No other change.
+ drivers/pinctrl/pinctrl-rp1.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Link to v1: https://lore.kernel.org/all/20261126035420.1836760-1-wangxiaolei01@kaihong.com/
-
-Xiaolei Wang (2):
-  pinctrl: rp1: use raw spinlock for gpio regmap
-  pinctrl: rp1: use pinctrl_utils_free_map() for map cleanup
-
- drivers/pinctrl/pinctrl-rp1.c | 17 +++--------------
- 1 file changed, 3 insertions(+), 14 deletions(-)
-
+diff --git a/drivers/pinctrl/pinctrl-rp1.c b/drivers/pinctrl/pinctrl-rp1.c
+index dd0e85c2ca33..99566a25ecb4 100644
+--- a/drivers/pinctrl/pinctrl-rp1.c
++++ b/drivers/pinctrl/pinctrl-rp1.c
+@@ -1693,6 +1693,7 @@ static const struct regmap_config rp1_pinctrl_gpio_regmap_cfg = {
+ 	.rd_table = &rp1_gpio_reg_table,
+ 	.name = "rp1-gpio",
+ 	.max_register = 0xb11c,
++	.use_raw_spinlock = true,
+ };
+ 
+ static const struct regmap_config rp1_pinctrl_rio_regmap_cfg = {
 -- 
 2.34.1
 
