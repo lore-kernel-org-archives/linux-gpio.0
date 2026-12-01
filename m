@@ -1,85 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796117768;
-	b=muPrI01zIJ0nBnf2UxGEqobLeUgeJGc4CoXQMn8nM+i1kfe3v+5/MrMlga4YP13Ib8sA
-	 NRgmk/4WibQ3iugoX9HMlLVC4pOOWCOQGnaj4ya1hJDIbkKktYMaJMf+uzXQjeanrzvaA
-	 LxQ8bW17848rusrrM7Jazg77wjNvEQl17DiTD7Mb4/lBBSDeKXW7EuPScQetnSmBc9KLl
-	 HkOctnxU6s/WI1UFu+exhQOu9avOek+q61F9orxmY0Fgw91WmrdGYZLPqEw3CSUeN+H88
-	 rHihDMzJqFtLRKE9M/xwy1Z9WS0C/5lD0gHo7dmj1VJHvK2n8iHa0yjDllvWgKcwuhQ==
+	t=1796118664;
+	b=ZKaKtyNly6HFEPxc6buAecNYV/OMgd4Lm4+lgxy/zwZ3/atq7ttaSQyF+d7uGlbc59n9
+	 ku11s3kpMIFhRNeYxMNgXKSOCrVETU617TKtSfRHRmEucj/hV53T4I0hLqV+3GNdar3Yf
+	 vUGF7Wk7AdLYIIxlONGFFfVPEgOnASw/Ik8KD8XA5zptcD5Ebt2CT50KB+zJ5YKlVQee4
+	 2i37aIpQ8Xg5o+B3rr4N/IXGRH3xNblVZtRTo4M6pdxiOGcYvUryI5RgtNHTBpPzmYBGs
+	 agk2HuzJJLmuBg6rFyDIVAykwE09PkKZhPqYZ+E5YI3FkbCrwtt0aDLauFqAx29hgaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796117768;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:Date:From:To:CC:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-MTK;
-	bh=kEjpEBER09MT4nu6yfGMqVjx+/1NNEG4ojArkVjKOVk=;
-	b=qYNdSRuNzXiv8TKvRbL4sfEYV2nbqTRFh37c7QW3ZMjqcNLyEfo8NrKVstG5WzHkbQRA
-	 QIqOJIrDt0csuMpjf93BU3fYhS1dfczqIbHckB1blLzkE579R08qvx5iHPF6JCO71JQeJ
-	 0BVU4v/7L5WHH5AnE1PUcYymTpR9r9esWWj5AcjfQF0pqCoimM4m2S971qoyC2MswlvOW
-	 zSmUQqumdPc6Dw2dhj7ueVbl2/YtYra1MBRLOsgDMkhAmGcye5OlzFCFzAsY954csA72u
-	 wV8kzUKVhTPhBhSbcldN8jFLn9vAhuPuHQr4J4gr4PC2VWCAM4j90Q3s4/LXpSoz3kg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118664;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=h5kBrYMJNxR9HvTxTsm/YJWwZUI98+cwiNUcrQhqcjk=;
+	b=LC7QAs25WKKyOA/eEulWOZqZGsF4VpgJ4wM5t+iVn4raN2zCvwR7qTXRtnnPpLxVaBcX
+	 /8wR8TYJE7mSGi/g40k7I9ipnkbuttYy81nfSZ9dciaAWeSUOe21GQ1u6Oi9qTY3D3HXo
+	 a3+late3569RFTleco8lg8sXBtKkaD245x7a8W+gcSS2bvSIHjgC23KNNu1Ko2kIodXZJ
+	 2GnK9dX2gN4cuLYxvZ/2wQccnE4yGizHEYdIj4dJPjAf3u0O8wFaFNbAM78BoSsveCsyz
+	 n/PMVCyrsm8TAWsg7Mhe3+x7UNAqyHwAEuo4y9an6gnFlmOfavHHyhH0kF01ucuIeFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=airoha.com;
-	spf=pass smtp.mailfrom=airoha.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=SeTif4PP;
-	arc=none smtp.remote-ip=60.244.123.138
-Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SG4q0O9+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA748606A31A;
-	Tue,  1 Dec 2026 09:36:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA748606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=airoha.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=airoha.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id CE24A606A338;
+	Tue,  1 Dec 2026 09:51:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=SeTif4PP
-X-UUID: 9eda0504ed6a11f1b9cf3d4034dccee2-20261201
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=In-Reply-To:Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:Subject:CC:To:From:Date; bh=kEjpEBER09MT4nu6yfGMqVjx+/1NNEG4ojArkVjKOVk=;
-	b=SeTif4PPEGPHAohSW6ir6ztL92MJvaRUNFZ3YsOssVhwcLCG46suoXhQNWFaKCseesibzi2/lw6typ6Rcsgrsh+w7B8qEzxuL0JdfsmBLPRp4VPbrayOL2O21Rcu6SoG58XIR7+a+JDrS9J/K9q3pH8CjSfRAI33YWWb2Fxn9V4=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.21,REQID:2e51f95a-7ce4-4b02-b47d-f129953d25e4,IP:0,U
-	RL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:-5
-X-CID-META: VersionHash:b0318ac,CLOUDID:cc359731-f289-4656-bb36-27baf4489f11,B
-	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|836|865|888|898,TC:-5,Content:
-	0|15|50|99,EDM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0
-	,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 9eda0504ed6a11f1b9cf3d4034dccee2-20261201
-Received: from mtkmbs14n1.mediatek.inc [(172.21.101.75)] by mailgw01.mediatek.com
-	(envelope-from <zhengping.zhang@airoha.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 2066106761; Tue, 01 Dec 2026 17:36:01 +0800
-Received: from mtkmbs11n1.mediatek.inc (172.21.101.185) by
- MTKMBS09N1.mediatek.inc (172.21.101.35) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 1 Dec 2026 17:36:00 +0800
-Received: from mediatek.com (172.18.153.129) by mtkmbs11n1.mediatek.inc
- (172.21.101.73) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Tue, 1 Dec 2026 17:36:00 +0800
-Date: Tue, 1 Dec 2026 17:36:01 +0800
-From: Zhengping Zhang <zhengping.zhang@airoha.com>
-To: Linus Walleij <linusw@kernel.org>
-CC: Mikhail Kshevetskiy <mikhail.kshevetskiy@iopsys.eu>, <lorenzo@kernel.org>,
-	<robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
-	<brgl@kernel.org>, <naseefkm@gmail.com>, <benjamin.larsson@genexis.eu>,
-	<linux-gpio@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
-	<lei.dong@airoha.com>, <ansuelsmth@gmail.com>
-Subject: Re: [PATCH 00/12] pinctrl: airoha: configure GPIO muxes explicitly
- and fix pad mappings
-Message-ID: <aw6VAQ0PjrKOgsd3@mediatek.com>
-References: <20261110094339.749110-1-zhengping.zhang@airoha.com>
- <695991a0-ae67-4ce0-9b92-f191ae97a468@iopsys.eu>
- <CAD++jL=_q3SWsh6AW6PLOC=h-z-h-N8AcC8SRCPVKsbzEPktfg@mail.gmail.com>
- <av_rHJ5W-mq3UAZ3@mediatek.com>
- <CAD++jL=RtUDro-BMUfpi3pz8GqDL6_MQ3ZOUxw4_973AyHacYg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SG4q0O9+
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id AB5211F00893;
+	Tue,  1 Dec 2026 09:51:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796118664;
+	bh=h5kBrYMJNxR9HvTxTsm/YJWwZUI98+cwiNUcrQhqcjk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=SG4q0O9+k+KeHxfmBZh2wyYJHeOR4kjAWqisXm1o39uVzbvSH3uPAYbdFU8Apme/4
+	 y3Dh7iM2Alor7+JSqAiOgp6fsUIIpWEB6fLs29MUxwZGws5RkIwJrXBm1rjR7QWBjV
+	 wFp05fYIP7UjFJE6C2WMTeWG6S8qWvD+iTpp7Oe7TZzNS1GNDsZfvuCE1M+qmu9oHy
+	 VuibphU95Aj9oRapNJsJlgSDbpGJaqqMWEQ+/Wzgq0QbfuThSzOoJVYmhDmO9jXW19
+	 9T6wnfKWV7QGvXiyVa/cZUFxUEMGSomoMKP2tgB8n6ZaHNRlvWQ4p9E3KhI2KFIcAj
+	 g6K4hoz4Sw2/w==
+Date: Tue, 1 Dec 2026 10:50:56 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Viresh Kumar <viresh.kumar@linaro.org>
+Cc: Peng Fan <peng.fan@linux.dev>, Viresh Kumar <vireshk@kernel.org>, 
+	Linus Walleij <linusw@kernel.org>, linux-gpio@vger.kernel.org, virtualization@lists.linux.dev, 
+	Peng Fan <peng.fan@nxp.com>
+Subject: Re: [PATCH] gpio: virtio: simplify with cleanup API
+Message-ID: <riyteksicitaadtm2a7y6t6vttb3bn4hntybc5pnvv4p7lw2fi@6duz2m7xhjgp>
+References: <20261201-gpio-virtio-v1-1-3038754e9b26@nxp.com>
+ <aw59ALssPmsvA4Wq@vireshk-B250M-D3H>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -89,28 +58,39 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAD++jL=RtUDro-BMUfpi3pz8GqDL6_MQ3ZOUxw4_973AyHacYg@mail.gmail.com>
-X-MTK: N
+In-Reply-To: <aw59ALssPmsvA4Wq@vireshk-B250M-D3H>
 
-Thanks for the clarification. I will address the issues, and post v2 of
-the series.
+On Tue, Dec 01, 2026 at 01:23:36PM +0530, Viresh Kumar wrote:
+> On 01-12-26, 13:21, Peng Fan wrote:
+> > From: Peng Fan <peng.fan@nxp.com>
+> > 
+> > Use the scope-based cleanup API to replace the manual lock/unlock pairs
+> > and the goto-based error paths:
+> > 
+> >  - _virtio_gpio_req(): guard(mutex) holds the per-line lock over the
+> >    whole function and scoped_guard(mutex) covers the virtqueue add/kick
+> >    section, so the error paths can return directly instead of jumping
+> >    to an unlock label.
+> >  - virtio_gpio_irq_enable()/virtio_gpio_irq_disable(): scoped_guard()
+> >    around the disabled/masked/queue_pending updates.
+> >  - virtio_gpio_irq_mask()/virtio_gpio_irq_unmask() and ignore_irq():
+> >    guard(raw_spinlock) with direct returns, dropping the 'ignore'
+> >    variable and the unlock label.
+> >  - virtio_gpio_irq_bus_sync_unlock(): scoped_guard() with the
+> >    raw_spinlock_irqsave class.
+> > 
+> > No functional changes.
+> > 
+> > Signed-off-by: Peng Fan <peng.fan@nxp.com>
+> > ---
+> 
+> Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+>
+
+Hi Viresh, please try to drop unneeded context from your replies,
+there's really no need to quite the entire patch.
 
 Thanks,
-Zhengping
-
-On Mon, Nov 30, 2026 at 10:18:52PM +0100, Linus Walleij wrote:
-> On Fri, Nov 20, 2026 at 7:39 AM Zhengping Zhang
-> <zhengping.zhang@airoha.com> wrote:
-> 
-> > Thanks for the feedback. I investigated the formatting issues on my
-> > side, but have not yet been able to reproduce the problem.
-> 
-> Maybe something transient. Ignore it, fix the issues found by
-> Sashiko and others and repost the series. If b4 can work with
-> the series then so can I.
-> 
-> Yours,
-> Linus Walleij
+Bartosz
