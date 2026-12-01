@@ -1,90 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796135214;
-	b=EhYUoBETXxQLC8IkzR835M28E1AGzg+TeQfW/45MeD5teCkIqKK3m8vZ0GzWju23EgLe
-	 xrcmySm1qg2O1Fip3qLy5SES7rh+yosSBlcvD19Es5D4ZJS6+Mi8fEia9BjKz6Rl7VmVR
-	 VZ29CxlAfDbEgzaWbt0jQ2yYVwU91CiJkWph6wavqW+PcQVbmSV8kfUNxXoIRkshaE362
-	 HEemN6+xTrweqK7ArjIGZFqzSKyJ+xc/dm7V6d20RORjKkDmNtevYDoGXuCJy73F751KI
-	 VEll4nUizmgwR9hqOQPr18KzAOmlvWBX59vx+dj0CsUTREquYCOvGkY9tiiwlgI9ipg==
+	t=1796135229;
+	b=cKux0u1AWv1stVSeuuENRp9sSayhoDSwsnsfmFX+5Gx60oSIJKvID4nX8qWqtZxPVeDi
+	 pXeN4YXH/Egb2KcaBVo5aGXyjctIcmordaL6F6sqNezGn87RBZI9Rg4wOxhycqOHEshyH
+	 oBMO6BeIgmYEHAD+1ZzR/Qx8QgoOt6wbSqlBdQny59l+ivPU5s3+jDCEPkdUpkpxjn4sP
+	 sd6bnaGiQWXTzTRGG4KoiQbwRtl8N6VLFteffj8IDptWkK5Gwbf791d0bQ8FSdIAiRaRI
+	 fQ3Rm8UrTIJc8Wqzdx7AhEv1An65pfk7JJGcVnfYoEVvjsr2ZZXr9mITzusyEgX9hLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796135214;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796135229;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=kKjGoRe8783RZcxDXS0vi7Y//S1bUzPUhpR9FzO97GA=;
-	b=YjgC2apR7/U9CWDAq7oV5pS6H/G7s/eTSQ8gXMupLVoFmA/E7WXH0wJAcoW++SaOUori
-	 RHZtnpxdfDFlvQQY/nMk3PcjhcvOtwFgEjR/IVGhJHOmv0JuhjEoFYh5oi8E8eS4n45go
-	 jRdZJu0fyz8Z1qEHGA7WUYGvR0guLyXphfz78y4ssSw4DHTVYVrR4EAuayIf+iBB9bgFb
-	 mMvi09XDCHY4kHum1U90bgEJ93bcFwSfad1EYf5b9g0NaHFs9EZK0M2LXNIhLBqMfs6xG
-	 YWhrpqbBRplPDA5gTjUTUDkQLuznM2aymkMeqWdZ1ASFebWKrc6DfZ4O0HeL2Ygosvw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Y0S6D18gk+Wy3aEj7lwuE5btLqzpidwdlVGEEgqHohU=;
+	b=n9LsCB5NtfF5OY+c7KLN6VXjmuxL14KeuRhaxZtn4Rx689ALfChjc3fMEXvP67ZiNEzH
+	 Q85wY2flwOl9piFGrcMKnIow6ogyMTqeX/MYzPa4XaLFGLaUhf3k+dkJT7d30SuVKi/dJ
+	 4fZaYUVjHbiR4JamXwsrw+FxkGC91yLocUkzBKqoeWvVBBmhXikpxklhh6VfEcdf1ySnL
+	 3YUOrJBzxS17OLZfs4dIZI7dnnR2RHwJvFYTDnaqnZ0KdtZOp/SFf+7+3CXTV0+Vkqka6
+	 maeIhii8sdyaAluPabaEBy5Y93aMsDnBFtzl6YhWkIqUaJOVZ1EDUlZa1L4ofUDAqbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V1HPOfF6;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="uEseRk/c";
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ED84606A329
-	for <linux-gpio@vger.kernel.org>; Tue,  1 Dec 2026 14:26:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3ED84606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82267606A33E
+	for <linux-gpio@vger.kernel.org>; Tue,  1 Dec 2026 14:27:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82267606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V1HPOfF6
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f066274caeso59618115ad.2
-        for <linux-gpio@vger.kernel.org>; Tue, 01 Dec 2026 06:26:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uEseRk/c
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8a070755c8cso5641010b3a.0
+        for <linux-gpio@vger.kernel.org>; Tue, 01 Dec 2026 06:27:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796135213; x=1796740013; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796135228; x=1796740028; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kKjGoRe8783RZcxDXS0vi7Y//S1bUzPUhpR9FzO97GA=;
-        b=V1HPOfF6p6hNO4vFXzCdSOT1kJ+x73pFlDPupNZQOramEKTCKYqktdm2OIH0Nzj1nC
-         UtvdSXllyEA21I1EJjXIlDDaVu5yGPVq9kWj0cO3JhagqKAfmU0EN344nQix6V1ybbvA
-         SS/jgc7/7XK7Hr4YZlmaMmIVW9BcFl4kp2Wh6/VaSl03f/x9fuqNUhO4xSkRQBWuVR4o
-         ybYtVKXTPDGafzK2vo9hVt9XO1xrM8il9tO3OeXmJL7DnzpDEMDePyMyx9cxKsB8rSXx
-         J1JXoeqj1OnFESxWXUbi9v+pnQC/3ZhgXCg5rRDicwDB+D/QJc5Ov1qkGxnm3elVdsQq
-         tkWg==
+        bh=Y0S6D18gk+Wy3aEj7lwuE5btLqzpidwdlVGEEgqHohU=;
+        b=uEseRk/cQ4AqNrBOyRTobwvVOkByxsjM4PoVhRTmgPNsEWn9yROASw+BxEBno3ukCy
+         5h3D1j5dm4bo//aDjxQci1mw1E3aII+uX/txSEF/zXfbrcYMxL+UYbF+rUESyou63zB7
+         KYWPxLtCUpHG3Tk8p8vdyEBCQ7qOq7lonL4t/FD7R8bP8vDYBK5lmUhM0ZY2WlIwZNXe
+         wQ7lq4tNtL0SpD2O0XHJQVMWr9Jit0SZBv+NeWUMM9P5coToQBBUyAGxMoU+aM59+65X
+         USkmxxtqpaNYLS2BXc6LThG1V3lFFz6LgOpU4DwQNjMf5bEn63STFLxONVSmLW4N6Xl/
+         Bciw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796135213; x=1796740013;
+        d=1e100.net; s=20260707; t=1796135228; x=1796740028;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=kKjGoRe8783RZcxDXS0vi7Y//S1bUzPUhpR9FzO97GA=;
-        b=OCtWmWq+aQm3IkOCfDIKka2Wdq8MTTqI6MG2g1lI3SdesNFWb2Lr13eMVdRclp6pvc
-         rA/kVp+EH6K4fvEsEP3SeSVhvhZMQj7YMWyxMNVtpWuG5u7wzI788zPa+s/2KKlIDq48
-         v91g6LMt4HGj2NsBohSfTjoxKCsF4nuFkcYDa0/LJ7gFW7MSlTupQVM9vjDkPwv14Dpm
-         lNZaAe/LCImXNhJb6rHnTDpvVORNprVJgVNtYSKbz+5S9mxZGx0Usw7YfL7fnyRVHptR
-         nsk+kdbjKjtVIyzqASAyZDxXOlja3emYcd2t5SxviAVyN2UD09djPADmk6c2T0En6j2O
-         Qzvw==
-X-Gm-Message-State: APuU4Z/2m+BdFYQ3uYLD8YpVLl0QVpm9mBC6CeJ2F6XKXaeBtp9oy97i
-	sX8xhcOOYuihGXboijkEVrX49tuLmzw10ZtfZNDUHWuiBW0TMzlZ+PSu
-X-Gm-Gg: AZFdTZdExwOvUeM3tfSPrvC3hbgNh38ihnN6dclMUXN0jB9aEixFWdCbCq4Q1/U8oNC
-	Bst1J8PFDXN/aTj7xzxVgodrTm5W7+7Tgsjrv8lJB7xzsWfdqejhZD3VKIbPDDXV8poVTSqRO5m
-	Ajxfpr+I60XKBT2pG5fpHdoW3spSk/WSfI7InfJB4v2u6kIT9LZbswGeuYalkpmLKgOJsCcdZnO
-	2JpLtWQGt4F0jR2i5AIbJ2Vu2T+rtLfdxwrQIUaIdvBKnjoIH1qMXb4B+MI+K6uwFsTYffGVva5
-	kQXjD7X3wAP0mdWOTJzH7z+inNm/uSqDvCtAkXA+YTA6yi2PptaBhjAgYUHzccyin5od8lFBbGK
-	oSJhlG5bJ6WwAPQcuesnc6jcruSf549rFLsjVWIMqNFs0C4vhq74WgtK9bV8YEB6yjRtbgQxm/d
-	KYh9SrdAFDnyp7uIfJgnwrC0CiYZ8wxsaPumLB0e/nCNjyYpFaQVRhbGNZ7+XhGr1ZDwC7+g6I3
-	yEWQqpjbNUUK7DXqlWyzPw+4yJs9a2Q/6EglkVQ12t8QZJOYi+ZJuR4qdUeXbxnFUEEn8fccUSA
-	2RE06MtQeiQ0DoNM9TfX3sX6/PoFHGsEO7vjFX3xmdkwwmDZ8K61KVqRBVItYotyjEvmgPD9kNc
-	aUAkPvbQ=
-X-Received: by 2002:a17:903:3d06:b0:2db:733c:fd1f with SMTP id d9443c01a7336-2f03ef3d448mr374100385ad.8.1796135212954;
-        Tue, 01 Dec 2026 06:26:52 -0800 (PST)
+        bh=Y0S6D18gk+Wy3aEj7lwuE5btLqzpidwdlVGEEgqHohU=;
+        b=m2jTuoRaiPKFib54L3eLpBc7EpnbQ9ZyFH/KyNMmh+yqpxVgiI05AL9TRR756BweYf
+         hm1eZgGtID+KhwXPZjT1DluJQ5OLcOuOW/JvMqMrd3bjxIQMb97/7P81Wk6oKbQvk/8t
+         wcuihIZlXYaaDHGh2nLet6/U6/n/j/X4uFhb23FM/7k0KlA7BsNT4o83yhrf++pTwrux
+         QCnb4YMzh+pytbY4TDYjJqUwFLvwTCrfoEitafR+WgiLfdK6+dzNvRzqOI+pVgpjb9Xl
+         GqJNSDKp3xbtD2SDVBDE7ug77qX6NSiKzwwhk7kHYJzCu09PWHrpprN/cTPzsmtjXgtN
+         itsw==
+X-Forwarded-Encrypted: i=1; AL+hErEt8pIuRuMBEUAS+DmXiXxvikcEEmV9DuJguOZm1lnNGqcWGFbNdmQHfoTuorPpHt3hCMOrygskC5Bq@vger.kernel.org
+X-Gm-Message-State: APuU4Z8xQGUXbyHqYlTnf5d9mtd9yeDmPlyJU4Nj5dEC6Y0Htv+O4Sjz
+	lY5AXQZF8rGU4Ynn1oeZ8km0guruO5ENiRO3duWNM4nUBwBlW+0zDhnM
+X-Gm-Gg: AZFdTZdkNYnneOquYIIPiI4n4B86ofwhZdsO91nvRJNG2US893h90bTSRfIkVIR860l
+	xB/mV4OvHlHkRsIJGCAUz06bGOOntR92xgZkDc2vYTN2xbYuDvdlSbT3RMhQgcchguJ6/cLAfy9
+	N3xB6pGs089mx1JDKq/Q1C8VeSJTKZDQHjEYFWS12jTnMHXDt3Pq4EYG+VsmqX0b8urtBbh6AR1
+	17ZY4MWBw1NqeqD94cpc3CCFNF6g3uJlk/lqlAaSREmIvvLF5macyJ4npwJU5nh+xWkC9VU6hwR
+	6MbAGI5rw297WrjhQEJiYhja7uczmXY5k+lCKH3nr8DhgMTP+t73yADGA5lVRH6yYrhU7MAbM+3
+	FwToVzwxrLuXHkNjZwm1Oy6aeN9sbw2OniZ8BNcuxTYOCQI6PXiDXu+ACQ0OzIMFB3X/3SL1gJY
+	F8wnTISKQMgHe+O7UvElWr06kjjqTINzHf4cFu5ezkkXpzLWjKi1bXcx59iMqm4bh8NPiC0D8Po
+	6XEtHD+DOvzy/HnN8oKjuZf2SBbg4qh16BCdsJKa6UkBYTQn6z5p6E3k+2EBRloh5m2nmdE8Sl0
+	Lfy8qsUIat3L7+KycJBVzh1Fm40ow7muCTqDjd7wv3/b/ZciceaP85ec+0loWSsyKQm+5uZ5iTX
+	Ar1aSD16IIdCACDrxmf8AHkHH6Sji
+X-Received: by 2002:a05:6a21:a97:b0:3f8:87a0:9267 with SMTP id adf61e73a8af0-4014cf529f1mr40274087637.62.1796135227384;
+        Tue, 01 Dec 2026 06:27:07 -0800 (PST)
 Received: from DESKTOP-TPPBPA1 (36-226-254-86.dynamic-ip.hinet.net. [36.226.254.86])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03ee84294sm182992765ad.9.2026.12.01.06.26.51
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87077944bsm20280798b3a.2.2026.12.01.06.27.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 06:26:52 -0800 (PST)
+        Tue, 01 Dec 2026 06:27:06 -0800 (PST)
 From: Lin Tzu Yang <rongh7426@gmail.com>
 To: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>
-Cc: linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] gpio: virtuser: report the right dev_name before the device is live
-Date: Tue,  1 Dec 2026 22:26:49 +0800
-Message-ID: <20261201142649.900883-1-rongh7426@gmail.com>
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Shuah Khan <shuah@kernel.org>
+Cc: Bamvor Jian Zhang <bamv2005@gmail.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	linux-gpio@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/2] gpio: virtuser: add a selftest
+Date: Tue,  1 Dec 2026 22:27:01 +0800
+Message-ID: <20261201142703.900902-1-rongh7426@gmail.com>
 X-Mailer: git-send-email 2.51.1.windows.1
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
@@ -97,51 +103,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Until the consumer is enabled, dev_name_show() prints the name the
-platform device is going to get, but it uses the gpio-sim prefix:
-"gpio-sim.N". The device is registered as "gpio-virtuser.N", which is
-also what the lookup table built for it uses, and that is what
-dev_name shows once the consumer is live.
+gpio-virtuser has no selftest yet, while gpio-sim and gpio-aggregator
+do. Patch 2 adds one, driving the consumer against a gpio-sim chip.
+Writing it turned up a documentation mismatch, fixed in patch 1, and
+two driver bugs, fixed separately against gpio/for-current:
 
-The wrong name can also belong to a real device: with one gpio-sim
-chip and one consumer, dev_name of the disabled consumer reads
-"gpio-sim.0", the name of the simulated chip.
+- "gpio: virtuser: fix one-byte overflow in lookup entry key show"
+  (20261201024151.872725-1-rongh7426@gmail.com, sent earlier today):
+  test 2.3 reads back a 4095-byte key. Without that fix the read
+  still returns the right bytes, but KASAN reports the overflow.
+- "gpio: virtuser: report the right dev_name before the device is
+  live" (sent just before this series): without it, test 1.1 fails
+  with "dev_name changed when the consumer was enabled".
 
-Print "gpio-virtuser.N" instead.
+Testing, in a QEMU/KVM arm64 guest (KASAN, configfs-next 2e0fad9d2eae,
+gpio-sim and gpio-virtuser built in, busybox userspace):
+- with both fixes: PASS in five runs, no kernel warnings
+- without the dev_name fix: FAIL at 1.1, as expected
+- with only the dev_name fix: PASS, plus two KASAN reports from 2.3
 
-Fixes: 91581c4b3f29 ("gpio: virtuser: new virtual testing driver for the GPIO API")
-Cc: stable@vger.kernel.org
-Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
----
-Found while writing a selftest for gpio-virtuser, which I will send
-separately for gpio/for-next. In a QEMU/KVM arm64 guest with one
-gpio-sim chip, dev_name read "gpio-sim.0" before enabling and after
-disabling the consumer, and "gpio-virtuser.0" while it was live. With
-this patch it reads "gpio-virtuser.0" in all three states, and the
-platform device of that name exists once the consumer is live.
-Tested on configfs-next 2e0fad9d2eae, where this file is the same
-apart from the key show fix I sent earlier today; the patch is
-against gpio/for-current.
+The series is against gpio/for-next.
 
-This patch was written with the help of an AI coding assistant
-(Claude). I ran the tests above and reviewed the change.
+This series was written with the help of an AI coding assistant
+(Claude). I ran the tests above and reviewed the changes.
 
- drivers/gpio/gpio-virtuser.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Lin Tzu Yang (2):
+  Documentation: gpio: virtuser: list the accepted direction values
+  selftests: gpio: add a test for gpio-virtuser
 
-diff --git a/drivers/gpio/gpio-virtuser.c b/drivers/gpio/gpio-virtuser.c
-index 5bf5d891c4..5d000aff98 100644
---- a/drivers/gpio/gpio-virtuser.c
-+++ b/drivers/gpio/gpio-virtuser.c
-@@ -1375,7 +1375,7 @@ gpio_virtuser_device_config_dev_name_show(struct config_item *item,
- 	if (pdev)
- 		return sprintf(page, "%s\n", dev_name(&pdev->dev));
- 
--	return sprintf(page, "gpio-sim.%d\n", dev->id);
-+	return sprintf(page, "gpio-virtuser.%d\n", dev->id);
- }
- 
- CONFIGFS_ATTR_RO(gpio_virtuser_device_config_, dev_name);
+ .../admin-guide/gpio/gpio-virtuser.rst        |   5 +-
+ tools/testing/selftests/gpio/Makefile         |   3 +-
+ tools/testing/selftests/gpio/config           |   2 +
+ tools/testing/selftests/gpio/gpio-virtuser.sh | 420 ++++++++++++++++++
+ 4 files changed, 427 insertions(+), 3 deletions(-)
+ create mode 100755 tools/testing/selftests/gpio/gpio-virtuser.sh
+
 -- 
 2.47.3
 
