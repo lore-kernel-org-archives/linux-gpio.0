@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796130907;
-	b=w+lqO5HxaWzhfrpGEIcaVnKkGqCmyv4YXx7v21AWuefVBsPcSRE42J0EHYlOb7qZfcwd
-	 Mry6zF8VLRtf1GwepLwQYSVZu0gBhiPGA+YAmuXhZhSTtFMBp4uDmM21YF4tbObiVS+K2
-	 bTFg9BQzC512lgqQEWOh6FCsb1fCa30rX/jv6fGqK9EQzoh8Q1zEp7I/XNxW30zgjd0vv
-	 j+p8IWJVz7KPeLwI+QS7P1Jgxyc1Ea7fgYvQhG4d9tT2x8H24tu4MS1Qp771LkNYheQM7
-	 ZnBOrrKIXb/UGZN0fl+NcpEFfnjnvJT2Cttekq2iBTF/A0S3vwT5fNPYEY2zCQEjk5w==
+	t=1796131062;
+	b=Ep5bfkv6K87d8Ye9VomorTgc4lF3MNy628srY3kaefqK7nY5A6fSf0dRfEC0ehf9xsGu
+	 BLcFUwii6UIKyeyjkQAEVPrb+CcI1oH+HCgXg+lab+tau1DuAZm3PWnHkuiRvTMAvorik
+	 TKTori+Y0/f0CyxoSqyehrXYF4iNMyWAGsMrFP0B4+YLIRYJe26q1CRqHvTNiKgeR06s7
+	 7GqOBYJjYYbBdwlSYuzVV23KBeFthxTKtqmDOubstf8IER5jxoLPb2OZWFiDJS9dmsWKN
+	 bUqNl3CwgyKTkbewE4bq7ta28DxMJv09/3JQgFk+0MhTndZe/4YCURfZQMgtQDwySIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796130907;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796131062;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=La21drGD2YAoTQLjij2WrBQIdP5t7aaEOCCNHiuYNsQ=;
-	b=mmp/tIGczAut/6qqhe/OqwRGwAhOH/hp+mXJLSJFGs0RAcuyOMm22i+Ahau/B8QvEbHI
-	 t3pz6bY+r2FUtmq0S7AlttHGBGnOA3+UVekaSgm1VKgB4iwDRfU1PVvF7bG4cLxeQx+pJ
-	 xwk/PcPFYw/TSk4jPofiELyQ1LC8iBa6FX2myny+KCGIWnmFUaE8EF3ZK0s6/0GscPqxf
-	 Q4MjJ+neI8evLkxv2bk0ulAAzokfPK4IZpz6FB8CmMfwSTKohf1S8kUvKLMQcxdEOfaLF
-	 Lc2XYOJF9Y7R3oS6a3smLgeaIHtKCjivDbo5B7ob2rPnj4qiZoBCYbWYnDptYVO6w8g==
+	bh=DifmPu67TTLEQkcncHgklgvP+9J7dgwEL4lq+ZGVjdI=;
+	b=zE+4iyHeYiiQjnD0OAvgbogBIJ27YGemnDhFzh3LYlt+63IjZcuWQqvst6x3LD8RNyXz
+	 ZKcEA7K5uACeZhIk5hzDixCJqbnlfwqpclS3VP5Q9qWMfm1D8UzaLEvnf37YK+2VgBShl
+	 6tyrmvwo7AXt8rzSqblP3Qbpo9C5Of+rxppS9zti213sFzi4BX34V5XneZ/16F1dEiaKL
+	 /s9P+Mb+Z001W8nkztHU1/2FWNnP4p84PCzJFw9z6R5EIFxmwRngMwLGtMzF7KvsDf3HJ
+	 82Mg0LWtUJ5fE1oNXhWi5RVMTDAcLlF7C3sH/DpreobP0M8u/s9IMPnR1PTES467JHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I5NlByW/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BRxcSK1O;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E23CE606A31A
-	for <linux-gpio@vger.kernel.org>; Tue,  1 Dec 2026 13:15:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F86B606A31A
+	for <linux-gpio@vger.kernel.org>; Tue,  1 Dec 2026 13:17:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I5NlByW/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F74E1F000C1;
-	Tue,  1 Dec 2026 13:15:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BRxcSK1O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E271B1F00893;
+	Tue,  1 Dec 2026 13:17:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796130906;
-	bh=La21drGD2YAoTQLjij2WrBQIdP5t7aaEOCCNHiuYNsQ=;
+	s=k20260515; t=1796131062;
+	bh=DifmPu67TTLEQkcncHgklgvP+9J7dgwEL4lq+ZGVjdI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=I5NlByW/NiFQsiZLJ75+Go4tsbZeZn8YqogOGwUw9KgtPoN1fe9aEdc/ZT9w3HOD8
-	 kndO7e6ce2+Vt4P8iSHVob9oliUz/GT7nsYua/LKi4dJ8y2tis54CEn1Lr/stp43Tj
-	 R4NriFsZ1Zd96/0d1SrlV2vCcaJOdMRObqYoNF5KJoMo0aogafxOivnSvXNRimytya
-	 uVOsuqb+GWQhZw+/ODjpcnlo9CRGPmIq/slAd1uc5loOXIwWH4b42ML1g2wgCs2ehl
-	 6OxAIwWBubwtPO7ZqLMcBkIKJG6qeE2oyiBHvX8HGG6nuQy9ZXAepa5sPcnl1ungK7
-	 L8sSHJ05WBIQA==
-Message-ID: <sashiko-outbox-243364@kernel.org>
+	b=BRxcSK1OVs296RlBINpm0aAnVaANI0+gxX+SvCeHYPjFzmRmBAHgx/SvB4S3g/qGP
+	 1egfGL6I5moBlW0h00zDOpA7vlHsxoCJ90ioEw12uCqXWdma3Hunaf6jWLDXWmURmO
+	 QXpWv1+fA8AdFQQKk/esjc8To664Nslzh8nxsS6senVNZr2buy5iJzukslcamdrh+G
+	 sGdNcXMqBQQMp3lCC0LT/OX0c3O+Mgs08LKd+m5Jx2qaVNttFEOEnDuDgblqhRtY2C
+	 6rClNz87ak5e8H5fP9iZx12xSH9yT261WCeU5SbAiMKsjcEvncrPBv2iwFQaCiXVbP
+	 22dbFYBdCUgWg==
+Message-ID: <sashiko-outbox-243373@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v16 4/4] reset: Leverage revocable for accessing struct
- reset_controller_dev
+Subject: Re: [PATCH v16 1/4] revocable: Revocable resource management
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Tzung-Bi Shih" <tzungbi@kernel.org>
 Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261201130303.14530-5-tzungbi@kernel.org>
+In-Reply-To: <20261201130303.14530-2-tzungbi@kernel.org>
 References: <20261201130303.14530-1-tzungbi@kernel.org>
- <20261201130303.14530-5-tzungbi@kernel.org>
+ <20261201130303.14530-2-tzungbi@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 13:15:05 +0000
+Date: Tue, 01 Dec 2026 13:17:41 +0000
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -61,88 +60,91 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] reset: race in reset_controller_unregister() breaks
-  reset_control_acquire()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] revocable: exclusive context lock annotations used for shared
+  srcu_struct
+- [Low] revocable: missing Return section in revocable_init() kernel-doc
+  comment
 --
 
-commit 898d975d7b1e8a5978d7e104db12ced65e4b60a4
+commit 50e7a51b025e8180202192107f613bdccc5a9f5b
 Author: Tzung-Bi Shih <tzungbi@kernel.org>
 
-reset: Leverage revocable for accessing struct reset_controller_dev
+revocable: Revocable resource management
 
-This commit replaces the per-handle SRCU instances in struct reset_control
-with a single reference-counted struct revocable allocated per
-reset_controller_dev.
+This commit introduces an SRCU-based revocable resource management primitive
+that provides safe access to resources that can be asynchronously removed.
 
-> diff --git a/drivers/reset/core.c b/drivers/reset/core.c
-> index 0bff49d9b5586..afc17a3c698af 100644
-> --- a/drivers/reset/core.c
-> +++ b/drivers/reset/core.c
+> diff --git a/drivers/base/revocable.c b/drivers/base/revocable.c
+> new file mode 100644
+> index 0000000000000..a7fcda012f3c6
+> --- /dev/null
+> +++ b/drivers/base/revocable.c
+> @@ -0,0 +1,305 @@
 [ ... ]
-> @@ -197,27 +197,29 @@ void reset_controller_unregister(struct reset_contr=
-oller_dev *rcdev)
->  		 * Numb but don't free the remaining reset control handles that are
->  		 * still held by consumers.
->  		 *
-> -		 * Hold a temporary reference on rstc before clearing rstc->rcdev:
-> -		 * once rstc->rcdev is NULL, a concurrent reset_control_put_internal()
-> -		 * will not acquire rcdev->lock and could otherwise free rstc.
-> +		 * Hold a temporary reference on rstc before revocable_revoke():
-> +		 * once revocable_revoke() clears the resource pointer, a concurrent
-> +		 * reset_control_put_internal() will not acquire rcdev->lock and
-> +		 * could otherwise free rstc.
->  		 */
->  		list_for_each_entry_safe(rstc, pos, &rcdev->reset_control_head, list) {
->  			kref_get(&rstc->refcnt);
-> -			rcu_assign_pointer(rstc->rcdev, NULL);
->  			list_move(&rstc->list, &reset_control_head);
->  		}
->  	}
-> =20
->  	/*
-> -	 * Run synchronize_srcu() outside rcdev->lock to avoid a circular
-> +	 * Run revocable_revoke() outside rcdev->lock to avoid a circular
->  	 * locking dependency with paths that acquire rcdev->lock inside
-> -	 * the rstc->srcu read-side critical section.
-> +	 * the revocable access critical section.
->  	 */
-> +	revocable_revoke(rcdev->revocable);
-> +	revocable_put(rcdev->revocable);
+> +/**
+> + * revocable_init() - Initialize struct revocable.
+> + * @rev: The pointer of resource provider.
+> + * @res: The pointer of resource.
+> + *
+> + * This initializes a resource provider handle embedded within another s=
+truct.
+> + */
+> +int revocable_init(struct revocable *rev, void *res)
 
-[Severity: Medium]
-Can moving all handles off rcdev->reset_control_head before
-revocable_revoke() allow a concurrent reset_control_acquire() to succeed
-on an already-acquired exclusive reset line?
+[Severity: Low]
+revocable_init() returns an int, but its kernel-doc comment has no Return:
+section, causing scripts/kernel-doc to warn when run with -Wreturn (such as
+during W=3D2 builds).
 
-Previously, rcu_assign_pointer(rstc->rcdev, NULL) was executed under
-rcdev->lock alongside list_move().  Now the resource pointer is not
-cleared until revocable_revoke() runs after rcdev->lock is dropped:
+[ ... ]
 
-CPU0                                  CPU1
-reset_controller_unregister()         reset_control_acquire(rstc)
-                                        revocable_try_access_or_return()
-                                          // gets valid rcdev
-  lock(&rcdev->lock)
-  list_move(&rstc->list, ...)
-  unlock(&rcdev->lock)
-                                        lock(&rcdev->lock)
-                                        // rcdev->reset_control_head is emp=
-ty
-                                        rstc->acquired =3D true;  <-- bypas=
-ses check
-                                        unlock(&rcdev->lock)
-  revocable_revoke(rcdev->revocable)
+> diff --git a/include/linux/revocable.h b/include/linux/revocable.h
+> new file mode 100644
+> index 0000000000000..577ee1a8dc17e
+> --- /dev/null
+> +++ b/include/linux/revocable.h
+> @@ -0,0 +1,220 @@
+[ ... ]
+> +void *revocable_try_access(struct revocable_handle *rh)
+> +	__acquires(&rh->rev->srcu);
+> +void revocable_withdraw_access(struct revocable_handle *rh)
+> +	__releases(&rh->rev->srcu);
+> +
+> +DEFINE_FREE(access_rev, struct revocable_handle *, if (_T) {
+> +	revocable_withdraw_access(_T);
+> +	revocable_handle_destroy(_T);
+> +})
+> +
+> +#define _revocable_try_access_with(_rev, _rh, _res)				\
+> +	struct revocable_handle _rh;						\
+> +	struct revocable_handle *__UNIQUE_ID(name) __free(access_rev) =3D &_rh;=
+	\
+> +										\
+> +	revocable_handle_init(_rev, &_rh);					\
+> +	_res =3D revocable_try_access(&_rh)
 
-Because rcdev->reset_control_head has already been emptied,
-reset_control_acquire() does not see the other exclusive handle with
-rc->acquired =3D=3D true and returns 0 instead of -EBUSY.  If the second
-consumer then calls reset_control_reset(), reset_control_assert(), or
-reset_control_deassert() before revocable_revoke() clears the pointer, it
-can also manipulate the reset line while the first consumer still holds
-exclusive control.
+[Severity: Low]
+Should revocable_try_access() and revocable_withdraw_access() use
+__acquires_shared(&rh->rev->srcu) and __releases_shared(&rh->rev->srcu) here
+and in drivers/base/revocable.c?
+
+srcu_read_lock() and srcu_read_unlock() acquire and release srcu_struct in
+shared mode (__acquires_shared / __releases_shared), so the exclusive
+__acquires and __releases annotations trigger Clang -Wthread-safety warnings
+when context analysis is enabled.
+
+In addition, _revocable_try_access_with() and
+_revocable_try_access_with_scoped() call revocable_try_access(&_rh) directly
+in the caller's scope while relying on DEFINE_FREE(access_rev, ...) to rele=
+ase
+the SRCU read lock at scope exit.  Because DEFINE_FREE() generates
+__free_access_rev() with __context_unsafe and no release annotation, Clang
+context analysis reports &_rh.rev->srcu as still held at the end of the cal=
+ler
+scope.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201130303.1453=
-0-1-tzungbi@kernel.org?part=3D4
+0-1-tzungbi@kernel.org?part=3D1
