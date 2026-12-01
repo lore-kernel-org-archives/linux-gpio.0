@@ -1,93 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.31
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796124001;
-	b=nhmFdqwijjlSPmpaFFybQnlgsOKWV0YFve8VK82+mn2Zj3Fhxub/sKleoUTyQH7K0Jbw
-	 yaPv6mv1EAZti/naLMSGeyd2Ls95buqulHLIxoazf8lYSagWVxQIpS4+jlDLrE56yrdlt
-	 Aq5eMg8kqUOUWdeyyYKpav/xk8kSbJYD5REDelBbnwyKXuFocACrS67E09R9uytdEj8EJ
-	 9ZludmmGdBJADD7WMKPX1+iFWkCQLDp/dWen2vIoWi/tMAldGrEh3NRs9tBlvWRYnD1O9
-	 mw6n27uB7fkjGg0tCgizUk7MAYmzJgEo1+KDYPNYlCQIZAaxI86isJJ/LQnazQ+5z3Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796124001;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Z0751Ys7eb9wQxMX8hw02MPSbgHEFjNN81YDhfz8uIw=;
-	b=KwVYCxCduLniYHcozYge4gZJfHkznBPggNhfN0zWBklWFr3eynLfc+GPyiGHrVqrAWOo
-	 +d/USyDxh89iDXFY/8epZHz8jdtISmtUqowMeTvrIge+Q/FxY7zLtTSD3jlTbM1fnm139
-	 gR4cFWIcLDwgD4GJSboim7k9wUgToW0rBM6fnBwrSqbr8INDGkqchLLLy381L7dMdHpv0
-	 97jgGPG/zm222u1/QSqBDlBCy4rBk1uO1gLfXLlqxyeNlWpDCH3SiecUoWoMyLGuFxM13
-	 Q04NS14Wd/t51p1LPswrxZ7jrndI8mXBxyngBlIgLxF9BuzZInSZKfsPMUJS9tjDPHg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=AJuOdJBg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.31
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013031.outbound.protection.outlook.com [52.101.72.31])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796124129;
+	b=YL47wIhWpuhxlKFPnA6/Dn9RMgdV7cbxg7l8HYdkbwOJ9pgLyvctRvnn5NRtSinH2YTc
+	 l0HHgKw0gyPv0HiDG8Qbx2omdFyV+p3aGcRTRqib2wj/KwVF2r4ANDby5kfy6A0QJfrNf
+	 IxQmJs5s2yJk8F4xcudXq44q2PdRXT0GjA0xl2R2iJwJUjgJg5hJFO4W9Pd/UwW1NNzD8
+	 QEHp6cTBhES62yk+RKtYK3ciFe/hdxLvYci2vqMzWo8C9BYmvIxg+k2D+pILzaHasUqrk
+	 zNzzqnQgjkjTnyXVVfqgKXT3N9pib++ja6wM5LjIem1dTYF5rKl0wPHGbIjQxQitIlQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796124129;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=wg4A2VAF1qfHKMNe/jD352vqPzqYlq3AUli63qPx00U=;
+	b=iWsV6svfAmMhd/gFORC/ijsEr7OwyMDnbI62BkLBa5LUfQkpuKQD8d6EyN2csLPjqvrb
+	 jeZZLQvgJ9S1ZBRdCPcrWsCUWJSEbx31pYmr4QyUZGPy6KXbYl8Zv8nFq/zVBxWniiBt8
+	 FCd18DxRCgiQDEJ7Sjluje9AvO9/ZtxyzhjJeYykMD7gy5Wky5R8cV1dQRHatjBBT9Qwh
+	 EfiHz+kwVzZ2xkARu3AyrO2z5Eiw1teJQzCvB7j2PhqzonPqa1NHdStXz8eHqJzS/tNzP
+	 ovUVkW2lsmrpy1ynt49dW0o/W/Cb0Cr7KVMxjxPeu37vUEVxfNNkfXxgehnVijVGG/Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pHiGXXAw;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBE62606A320
-	for <linux-gpio@vger.kernel.org>; Tue,  1 Dec 2026 11:20:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBE62606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B9A8606A31A
+	for <linux-gpio@vger.kernel.org>; Tue,  1 Dec 2026 11:22:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B9A8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=AJuOdJBg
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Ou35Knkz/cUyjLDd7URrRaWrDk3danhzvEdJxcstKLixcL0jhIUBmBta46d2vGXKS8ph+wNz6vZVsRfT9Abf1DWRRksc3YF9y+zoXnJwgeAbRUa2cgXp4xtU92rOTi4P/ElONFizkr2keSOQ9dD5GmYY+cuIuZT7ep/U0Cmjr2QrNhAqfkIqw8sCW80W8yMexRykBS1xrYh8/ba6J5YPojp4IQ3IXq/VVDUNEoeZ00BmoU88z3UcmVXSc1Tsqr5uhMDeG2OdlhLTIwRdnaGIkEkMfYp4e4PzRpeeBY+OXgDzLwlF4KG7CIybgVvyYFerT3tAowrGBSbDQbfYSFtUNg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Z0751Ys7eb9wQxMX8hw02MPSbgHEFjNN81YDhfz8uIw=;
- b=YWY6IKBOQOtUmnVTAi2NuuL00Hxz3i1Bedn3bI9NOISH1ZghdGlYufhGvBr//w0NbvGK5H86M6Wc2RZdmU8iAtXF7Gk5UQiUftKYUx7RBWT/waNWbAGbJLKRJrC3iZiCBWOJ4uiOkw6oIR9B2Xy92Nrc7JojavA/0M9EqR62YKLtgsAlN9iLbmysUD+rnsLMF2gYMcAbK5UbTxVpOJzin6RxsD7XUjmMBoELEMHf0nWmiK3rKwW2IXW1Oto80qMYKzuwzEa7c0Z5TQ0Gg6CacjQAifJNueJarCAUCFKCPJ5LUdgF20pDdKOVWHpiCVikv1jDnS/4f9CuPrqfcOtS/Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Z0751Ys7eb9wQxMX8hw02MPSbgHEFjNN81YDhfz8uIw=;
- b=AJuOdJBgmw1Q8NNZ1k5pHT7yC6udR98JQtZloYdtcfBKuXEThDHYjIbxLBoP0xYZ9Ob6P6wQPqHEF7tRbC5M+psv9TMi5YyPXBs0KX6TF/U2pj3DevYTWUGkbS3Sm0FpIF/2+reN0Xi1sC/g9xrXd/oNBXmPOYbjM8jtk+vxnVN7uLYgIzpsc6mzeu7uNJr9q8YCrH6UZTUjotzesizohqX+ITiNPPwr/SZnejwqDjJjYyNE+62jirutHjmnFOdxEgiCDnUx0+T09Nq40eI14Ynqb1nOVjac/lI21vxz3f5Y5yHxekGM/MO2y0tCmTJQ5XdUI10gGP+nAplw9sJ/Tg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from AM8PR04MB7874.eurprd04.prod.outlook.com (2603:10a6:20b:24d::9)
- by DU4PR04MB10864.eurprd04.prod.outlook.com (2603:10a6:10:589::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
- 2026 11:19:56 +0000
-Received: from AM8PR04MB7874.eurprd04.prod.outlook.com
- ([fe80::ac38:1699:6f18:c5d9]) by AM8PR04MB7874.eurprd04.prod.outlook.com
- ([fe80::ac38:1699:6f18:c5d9%5]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
- 11:19:55 +0000
-Date: Tue, 1 Dec 2026 19:16:44 +0800
-From: Peng Fan <peng.fan@oss.nxp.com>
-To: Bartosz Golaszewski <brgl@kernel.org>
-Cc: Peng Fan <peng.fan@linux.dev>, Viresh Kumar <vireshk@kernel.org>,
-	Linus Walleij <linusw@kernel.org>, linux-gpio@vger.kernel.org,
-	virtualization@lists.linux.dev, Peng Fan <peng.fan@nxp.com>
-Subject: Re: [PATCH] gpio: virtio: simplify with cleanup API
-Message-ID: <aw6snPBIHXC-wmGU@nxa18884-linux-1.ap.freescale.net>
-References: <20261201-gpio-virtio-v1-1-3038754e9b26@nxp.com>
- <2u5zrmjkks3dgwwlz5vxmxbetaxkansyeczmlouzlbt7uz7yi4@dcixhowciea6>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <2u5zrmjkks3dgwwlz5vxmxbetaxkansyeczmlouzlbt7uz7yi4@dcixhowciea6>
-X-ClientProxiedBy: SG2PR06CA0246.apcprd06.prod.outlook.com
- (2603:1096:4:c8::25) To AM8PR04MB7874.eurprd04.prod.outlook.com
- (2603:10a6:20b:24d::9)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pHiGXXAw
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4b79502c27aso116726385e9.1
+        for <linux-gpio@vger.kernel.org>; Tue, 01 Dec 2026 03:22:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796124127; x=1796728927; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wg4A2VAF1qfHKMNe/jD352vqPzqYlq3AUli63qPx00U=;
+        b=pHiGXXAwHvqei5CaTTUIXq4ijRPzwV44V2aLv8QDNFFSIPUB0NGaChUVW9gFz8qVr4
+         yJEHPGmTJfSNM/E8vI5UWgVZlNOPyPKhz78qu1NsvXEBfK2C/wnz1u1hG1STdGu0bbZj
+         P9rljsA7S7myNAS1aQH26hIBeZsLH8TFIbHJ8dt9rjFtMme9WQESSyCZMhuAs94YuMEJ
+         xB9RZtfgkFmuP0rfWz8lJOjhsww53JjwrALgYjbhDA7wJ5dM7H8lSWm37DfPejcAjU8i
+         +uS15h7hulH8Lmn77GUw5JoYb40c3MSqWY9iKbm7BexyorTw1qVn4P84TkGxdvn6tzAT
+         GVlQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796124127; x=1796728927;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wg4A2VAF1qfHKMNe/jD352vqPzqYlq3AUli63qPx00U=;
+        b=siGvEYcc71PoAURrLw9uykO4eb6zDTyzZhHKKvlUwT1jDSXKXXYe8m7iPK2UzQJ5nc
+         hi52P/s9RkG6d9xhe7zpP7n3YUV3Lx3WAaE0zU/xNYsDhOpVMpCqR9fmu96yDK2X1PjZ
+         N/qyvkRbX9OyiZlUk/caxh+T5DENsgbKk6G3hJyprH0ZUD2djwCG0boTbCpbJdpaShUm
+         2ev1Y99Raw4P449GrxS47RQ/FtKO+YARQQYnVeqxicNdypRx874osAjuz0GpSW3sxWRe
+         LQ+zf8szWDUUha4dFJZyyW4bw0G0j+o9zjxn6nm/Az315sv2HYAji+CusXVNzvKCiTPl
+         cjbg==
+X-Forwarded-Encrypted: i=1; AL+hErH3+pA/9zeDGvbxxiTBGSt/7Y2AlkWi0kw/4gzZNOtWcsxnojcyqieAmHVcM4cViLzbG6C9wvO3Ib5l@vger.kernel.org
+X-Gm-Message-State: APuU4Z8d3RjN69jrKDOtpbnbgYfWUMlRuPK7SFgL/RXk1VuCpN/F6P4T
+	QjjHmyCEsJYMSN48a1TYjqfKtAAZiqnTwzEeR/eQwZDxI1phhjHgs2le
+X-Gm-Gg: AZFdTZc+JvE2aP8cyV8aj9446yvV+0x5q56S+U6qFYKpmZ92beymqf4jeYUcaQNZzae
+	UxQznQ6IPiuPq3AAX5C7XLnVwnlT3KTN+8fUwu2UdBP1dSJBUttGUWLEcyjchJjf8NWCqHeEPxq
+	vFdbhb+oEDAaRo5+RQW5jDTBZKzi/rT8uQSQhUP6nCy3uQ6MHtgzTrtj+mk1obqmR8bp+cQeDdN
+	RpTQzraPBmovODYaCS2D05ogzD/5/Lyy/id5g/944MJWB3VnUtL//4kgemMcyD0rAMXHeoxs7S1
+	0CA0aQgsQYQf7m0zJwfr8ksud2tteA5kSqidwSzkl2OcdKRIXXhicA12MAUMwp0BLiBLjM/LkZF
+	iu1DRE/ilrPubzgACG1piKrEDP3ech+92jN2YkEzkFoXHz9B+1cL5/SUg6ije643weL+jUBWCHW
+	T7/PgeHonXFNIsOSPl07Zi5bpQOnhcrQDtewAzth7TiqrtBNnuUPSBc/aXY69dVk+Zqgh5dmfjT
+	hPotx54ERmpARx8EDpw1/BGK0Xg5egMSaquJdKdLRC7rwnnSsIFBTToWpqUuhNb9gIm1+LJ1I+f
+	/saP+hCJ668A48HLD8c43Coyq+OSS7pO6O6bsE2DNoSKKYA=
+X-Received: by 2002:a05:600c:4e02:b0:4bb:5d39:95fa with SMTP id 5b1f17b1804b1-4bb88811c82mr694942795e9.12.1796124126739;
+        Tue, 01 Dec 2026 03:22:06 -0800 (PST)
+Received: from localhost.localdomain ([2a04:ee41:4:b2de:1ac0:4dff:fe0f:3782])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2d1bsm72545503f8f.8.2026.12.01.03.22.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 03:22:06 -0800 (PST)
+From: Anton Protopopov <a.s.protopopov@gmail.com>
+To: Linus Walleij <linusw@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Ye Zhang <ye.zhang@rock-chips.com>,
+	linux-gpio@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Cc: Anton Protopopov <a.s.protopopov@gmail.com>,
+	Bjorn Helgaas <bhelgaas@google.com>
+Subject: [PATCH] pinctrl: rockchip: Check the error of the pmu syscon lookup
+Date: Tue,  1 Dec 2026 11:33:49 +0000
+Message-ID: <20261201113351.342509-1-a.s.protopopov@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -97,89 +100,49 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AM8PR04MB7874:EE_|DU4PR04MB10864:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2ed4beb2-5e98-46f2-6346-08df4f9d06ef
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|23010399003|19092799006|376014|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261022105027099003|18002099003|22082099003|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	NyjKkqavBB4OZLCkBqd+htiaxcgxX1Y6WFSb0qOgGx9gZYowYq61aJCtx6ncPlGCPeNcZ5oRbvPsSIhyTkKAtOUsmdiW1763S/E32wPp5NbaNDGd/IUiPzWtdND+B1di3LQ7IV8oi9XNA9taeOKjLd69rbXbgAV0QxXx4f5CB+/O7nomG0A5G1KxC6pgpP282XukJouxZdGMWxmGL2WV0YzkEw1/q/Z4UkFHi0XHFgyz4Ggao7wVeetM4sPAz9CbmpBqdpGmbiYbJ2U+sfoLVxUvzq5UZcRul9lcqdIs3WrNPbggNuizPvzgZwbSMgSlJLfqIgsMg+CLLmRyqig5qJiztjUn9va+YlyPSWjYBz1sl4zqp0N5s1km17r6a2GWSVhQpamUGOiA9YNEvSncL5EQbEATaqqBh400wl+zIoH2RfTZY8ZTlBvR1zXBRzXuDfP6KuV27JzPO/4M9rgVxdF8poBlC7dq0Jr1fkvq+LHh4FAXg8eSjJde1IToKcPQop0QVmQF50rDCdabpH7ELwysIqDuhy09KVKc8oitGWCE8riocTqd6ubyFTHnSfJMzqLPku4utL9iugjtuuhQ3eSelwHsGxUL1pl70/g4Dbo0nVBbEqxUYYORwcGTre/+nw/fVFifczINPcK1fQRPCEmJIe8iUVFzB3e5HEi/NCk=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AM8PR04MB7874.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(19092799006)(376014)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(18002099003)(22082099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?8qqRwVWCt2dlRMjxRR9R5hBWEg5f5LFNTQ6yUF2YwIy43YdAXNynoY08m9Sa?=
- =?us-ascii?Q?ahdSBapZ+1cZeAQH1siVGTXUTjCjiBdynegiIJxwvQG1R48+hKhua/6BHVAU?=
- =?us-ascii?Q?ad3duQyJUg3pQ9Wwt4Io2oAWjSa9Kf4V6zm2r7u/8Azw5qNYUXVqZ2xxis3V?=
- =?us-ascii?Q?rQzU/cGw2cUsJXFwi9Am5MSeXe7PnMAlBEQ4m+2/J6jgHn+Ko84MpydhoGVA?=
- =?us-ascii?Q?ZRBA9/svsCi/H89quSnwi3JqZB2ILXeOZDuSHUSeFYg3B116vlq5UTN0IiOv?=
- =?us-ascii?Q?zyVGd2MhV8fwE3iQJ/9mhXC9SN9V9e7BPHRweA0umR6PJWVoa2MuVA+yyCF7?=
- =?us-ascii?Q?uTeb2KZ2HlJtBYzBRS1S8q85w0TErpmubpZ0vui8IOC3WE9ZKD/4h+Mgf1Ki?=
- =?us-ascii?Q?dn3zj7ka9MdFMQRdg14KGnjfTjbHx9JwrIMQ4wbuggGNdZMajDp2My34Yoae?=
- =?us-ascii?Q?XVasEz2GZHjCqT4bryX/G5QKDsZJ2Z0UzAnSpvqRYOsUXdS4qm4OmHjjU6LQ?=
- =?us-ascii?Q?NOteRDy0B8/ONMNPcrUKZwHDzYviGjSWxgNfLN5lMe/J+sRAI3zRz/KJd3Zc?=
- =?us-ascii?Q?TwO0Z3U10uxZ9cOVyELn4TL6IR80JR4s33P6NStlxG6+BQ3+cUFFyAL7Kx6j?=
- =?us-ascii?Q?XCTKgF7q8SkBkUWPLwWhAdN8smsATdJZkaoPqM8Ri/SYK7i7tHmMZ7Pjqqsa?=
- =?us-ascii?Q?Wdg2yyFclD6QRZt9/HlneoxGjTOUB8VO1hl8pt65fqyDbJW8+bwcqODfulQ8?=
- =?us-ascii?Q?AZI2aAJ7zNYw2fEn9c4xSJlCBrEWd+ypYNc8Gh404VzOdvB364BYycGpfGgP?=
- =?us-ascii?Q?L44eA5OzcUOc8dUO0Jzi3tbZI6qD5IaCfePWWE37N0O6YYPDTUzE5+J7LbOS?=
- =?us-ascii?Q?P0q+mb6zVSRXei9o5C2IEhjWP/7P+tPmPTOupg80FurjskJPQ40DAUYrf9Rc?=
- =?us-ascii?Q?WgdSrhfEC6MwPmayTRy/4kt9DaVtuG7FbPyACQH2HNZsOoA0813t2pDESJV6?=
- =?us-ascii?Q?vzYwRfWNWu//hn6n+1xPXIviZSQocVOkgbXM7o8am7xb2buSJAJgmJT1P8XL?=
- =?us-ascii?Q?SSlcv85fzvDq1bFFMlksKF+LrvYwpRL4kD4ZhOUFYQzRAWtXAcCbAU/NAXKB?=
- =?us-ascii?Q?tgCDQ5dsLftN98cIGsX6rwriRO3Sn6oXSCmWEGAwPzSwexE/PcvWu6KtuzlX?=
- =?us-ascii?Q?E2Jn94I7wZtw0oxbtRaatJe0a0NqVkHJnad5v6tIrmeWzr+CpNYhhklvwkME?=
- =?us-ascii?Q?17aJ66364+9ohcwiQkQf8uFGNpkxlZJjQI/EJMmcnYjWuzZ61R9KkoZLBpH8?=
- =?us-ascii?Q?OY/b6IzLv82s3+yoMjMFzS26F1weuQ5HUdG2pINqHnmimZBsC1kMS3qXpJhB?=
- =?us-ascii?Q?JX44B3QbsnCO1mixFQAaURClWt+6RtHcz9EIDpIjXPZ7ru+189JWbFuYdKlr?=
- =?us-ascii?Q?9mBHAC0WNQnZsBbPhe7X/eX+9tjQD/7DggYSI7hmIfBq/NXJEd7pxbERDoFR?=
- =?us-ascii?Q?6XCWs6eyrUrSgCos+NaFil7Q39rianH0thZq5s5lRRaMXoVRD9kWp5FVHabB?=
- =?us-ascii?Q?unS8V4Y6iNwQuiBSk/0dn0CxO1H9gh2zR2ZG94t10IGUySJlV4nROTY2Mb6c?=
- =?us-ascii?Q?isenT19UISMPLDLLLXXhL0uq25Bhn3D++nZJjeSnlnDXr+bYo23Ac48S2uhO?=
- =?us-ascii?Q?NmoQbb2Tjm1KK8p/ajhvxGM7m3+nca6U+sHLeKBFJqQUitl8rDgf5vID7Ywb?=
- =?us-ascii?Q?VRnGjgCZF0AK8Osvk+CtFKvQWDXBWvkZwGtLjJWdlOhcZ0ZQk0of?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2ed4beb2-5e98-46f2-6346-08df4f9d06ef
-X-MS-Exchange-CrossTenant-AuthSource: AM8PR04MB7874.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 11:19:55.8689
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: fK9SuueAfbegPTSnV783em6TVHlUsnPPiIIMTdYxw96nprlwW3HsTZle5Md+9LNRIUjhGHeEERnBMYi34s3j6awP4FbfkageVSUfmDjYfPKiuEPhUDMqHLD8KGh/luDP
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU4PR04MB10864
+Content-Transfer-Encoding: 8bit
 
-Hi Bartosz,
-On Tue, Dec 01, 2026 at 10:52:35AM +0100, Bartosz Golaszewski wrote:
->On Tue, Dec 01, 2026 at 01:21:46PM +0800, Peng Fan wrote:
->> From: Peng Fan <peng.fan@nxp.com>
->> 
->> Use the scope-based cleanup API to replace the manual lock/unlock pairs
->> and the goto-based error paths:
->> 
->Hi!
->
->Doesn't apply on top of my gpio/for-current branch.
+The syscon_regmap_lookup_by_phandle_optional() function returns NULL
+only when the property is missing (-ENODEV). On other errors it
+returns an error pointer. Before commit dbd2317d7b9f ("pinctrl:
+rockchip: Add rk3506 pinctrl support") the probe returned the error
+of the "rockchip,pmu" lookup. Now it stores the error pointer in
+info->regmap_pmu. The pin configuration code then uses an error
+pointer as a regmap, which leads to an oops.
 
-This patch is based on linux-next/master, seems some patches
-are in linux-next/master, but not in your for-current branch:
+The lookup may fail with a correct device tree too: it returns
+-EPROBE_DEFER when the hwspinlock of the syscon or the driver which
+registers its regmap is not probed yet. Return the error from the
+probe, so that it is retried.
 
-0fa38ba784896f2fc gpio: Unify style of various *_device_id arrays
-7c01eb6861833cfb9 gpio: virtio: Use a named initializer for virtio_device_id array
-d5d4132419a41d711 gpio: virtio: convert to immutable irq_chip
+Fixes: dbd2317d7b9f ("pinctrl: rockchip: Add rk3506 pinctrl support")
+Suggested-by: Bjorn Helgaas <bhelgaas@google.com>
+Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
+---
 
-This patch is not bug fix. I see your gpio/for-current branch only
-has bug fixes, or I may miss-understand.
+It's one of three related changes, but for different trees.
+See https://lore.kernel.org/linux-pci/20261127101915.1348807-1-a.s.protopopov@gmail.com/
 
-Should I repost this patch based on gpio/for-current branch?
+This is based on the for-next branch of
+git://git.kernel.org/pub/scm/linux/kernel/git/linusw/linux-pinctrl.git
+and applies to its fixes branch too.
 
-Thanks
-Peng
+ drivers/pinctrl/pinctrl-rockchip.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
->
->Thanks,
->Bartosz
->
+diff --git a/drivers/pinctrl/pinctrl-rockchip.c b/drivers/pinctrl/pinctrl-rockchip.c
+index cad602fa41ae..76e6ce2d52bc 100644
+--- a/drivers/pinctrl/pinctrl-rockchip.c
++++ b/drivers/pinctrl/pinctrl-rockchip.c
+@@ -5022,6 +5022,9 @@ static int rockchip_pinctrl_probe(struct platform_device *pdev)
+ 
+ 	/* try to find the optional reference to the pmu syscon */
+ 	info->regmap_pmu = syscon_regmap_lookup_by_phandle_optional(np, "rockchip,pmu");
++	if (IS_ERR(info->regmap_pmu))
++		return dev_err_probe(dev, PTR_ERR(info->regmap_pmu),
++				     "failed to look up pmu syscon\n");
+ 
+ 	if (ctrl->type == RK3308) {
+ 		ret = rk3308_soc_data_init(info);
+
+base-commit: 948b743d6ce070e3d6a31806b8aab4f151e69178
