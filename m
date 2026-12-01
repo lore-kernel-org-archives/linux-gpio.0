@@ -1,69 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.162
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796121869;
-	b=p+p/D4+v5VEwEKhkkXa4aXTZc+UurFxill5Y0BVuEToccSVx7R1JfDhf4iYv3ucoiC1O
-	 +oXHR3dnH4gLe8UmIeh9U76iVYvZRbsipznPmqF9mA9H0MQJBwn60P7zErV4i+zu4GjiB
-	 IB7I8BC/zTVTnyLrcG18RfF2mg4oVlF9ajJxpKLPnuFkm1wFZLsXsuQBq11Pjk4nBIG4K
-	 I5VksX6CmpaCJOqKAlRdgKQdIuHwD5Txy0CIT67BPA6KBQT2wwVYQdw+6CsCOygsAS1jk
-	 J3AR1xcmJ8iNBcGSFrCq04TpyKbWa+ulnEtA5LiY51HeuPYYpXfdXW0sq/MCybldSnQ==
+	t=1796122058;
+	b=TPFfSwhenKCgiw8fc/hUuwyRl/r+fdCVk0f9HCq9oE/0icHJ6yO9ibNerPnBaahOXtI1
+	 E3xxmPlPhiVa+slYq1KuJj4yJsqY3UGG5zlIhDerMC6bZ8KvSZydyavflCigNHOR0w3op
+	 C/6gy/NCZf1BQUGoLon8U038FSB1tFspRPVgTsRcP8F8a1kpDT2sh8qMSK7KL1fOvjI27
+	 5dex0bzMOdsQU/5Sj6fnqTLM1ETzWATfNty85NXS6jcYHS99lY5J+i+7mz0PVWuTyoCU8
+	 voI+MWjn85zm5+BlLe/9nmhxrdprcQ+PU6h6p/mkXu7/QiHcC3pt4bD3xaRE6/LpPTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796121869;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-NC-CID;
-	bh=j3g24WgCQaoWT2/mEnMlVl/1nd4dbV9LUWJlhMx9k/U=;
-	b=KYKoDZxHkeOMks1gPvRdV2Zb967GKbP7K4883RicEIRqlwyvl5ogqCsV69ET3VKJvNaO
-	 032iy6l8hVsSbjs9Bu6Ge0MgDzx3E4hO1HDCiTYCwdRm/HnKExUPvJLD2Xt0DUNcjfp3L
-	 cTqpXdWD9dtaWf5cehIT6Z+F9YHKkoet5P3D+eKGtFJqa7LN+cnVerySjuwkMZs6qY4MV
-	 9TBmGVAw87PvFRDNytbwb6kBKB+vLMm9dqsrVRk8LVNIlIgdFhz1ivOhYLZBu7iANwWHD
-	 Dhd5ro/hn/zLvxVe4Z9JTzrTkjr1EQbYMwOtr0hSUVt3CDJy82IVZp0h7uIUCW0pdkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796122058;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Co626y0PHcMb8ydI5JPzBCEHUV3e47xNeU1E0sZN9rg=;
+	b=5QIfWGDQYlfjtlkoctlP9xI8pDb2uFGVsa2Ak1n8yoHwOlC4OscdthF5dH/n/QTtyFzL
+	 hDm+Hu/8sBQ9BVRNYJ6bSX7cG/MSJFqUTEeGjybFdaawdf79ROcVA5MK3XB6soEi/1JE6
+	 +bcKVxX2zxU2N+zqXmHb6EVcoYWXimjzS2BpiyD8d+vjglvZJB3eQlgIoMXEBIVsIWrzg
+	 2+empCUIhlyu9nAxebGMGn7GoFAFvH3at8xykcCRcJDCjk39ROWm43DsLAhkXg5OcRxlf
+	 xWqFWRe6piRVpCMknbSd0psdwFRZgj6vrgyjBPDNwwfFqtg23a5hJian6tOgbgwIrvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=CgwdmcYC;
-	arc=none smtp.remote-ip=188.68.63.162
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.162])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nhL6hVpF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE8CA606A329;
-	Tue,  1 Dec 2026 10:44:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE8CA606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3903606A320
+	for <linux-gpio@vger.kernel.org>; Tue,  1 Dec 2026 10:47:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=CgwdmcYC
-Received: from mors-relay-8201.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jdyF10bLCz40JN;
-	Tue,  1 Dec 2026 11:44:21 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1796121861;
-	bh=p3ABH3Owp+tM6pwzLxkW6RBukM4hKSFAAVUY/5AP9tY=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=CgwdmcYCQKkw/IpUG6AU7ILVpetaLSiX7blNk/n8fO8u6Fgjm66IzToJs82GEFw7q
-	 pJNNcAy0F06lWAN1bDFpoclR4pCM9h/nBCYY1jWnpEL/aRu9xH9sFU9jNQtJLYPF/o
-	 Ulx6r8Y+oWTfi2TppzwmDoNzXH7VnbeT6dwjujvfTjdaNzShmhiIeQGqOAcXUyWuWW
-	 UmWwiOLAb0fwu0bQNrkjHqaF1wiiKS24zKIEo4mePK8kbV1WmyZLZNYDE2wY1Fu5sG
-	 mu/ApZ541P/pEzQev3WRUpgqFLGVJ6xdXXJzOIJhIp2d08nk9gyaPeS6tO8j46S3rF
-	 +bisZEGvRdl8g==
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jdyDh1f2yz4BmC;
-	Tue,  1 Dec 2026 11:44:04 +0100 (CET)
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jdyDf5dXdz8svZ;
-	Tue,  1 Dec 2026 11:44:02 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 7E01E5FAF0;
-	Tue,  1 Dec 2026 11:43:37 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <6c9a5589-914f-4330-b3cc-4ccd7d82fb59@leemhuis.info>
-Date: Tue, 1 Dec 2026 11:43:35 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nhL6hVpF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 910E31F00923
+	for <linux-gpio@vger.kernel.org>; Tue,  1 Dec 2026 10:47:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796122058;
+	bh=Co626y0PHcMb8ydI5JPzBCEHUV3e47xNeU1E0sZN9rg=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=nhL6hVpFGjTxINNYghHJoPG8YZQMK5nJtI7y4FF9Fru/IqnzF7heMXfQrS8RGYUGS
+	 UW8neVfx4JGcWbLgV9n2aNajssLj88xGGq21AhsQnp8dSNdPbzvQ9hTDvCpV9R5gjC
+	 xZnE+S88eu+wAFcLRAi1apkRd7hrO3faYaWy9f7K4uSnJBS8Xwd+hHREOxycpDcZbN
+	 +QPN3vGOUMlTiKLmaAVWKQS8RZYRkTtmwkXcl3SOAVQ6je+uoTGAV8CtYvRzOa5tuF
+	 hLjgkKdHvdTblqEnB2DCKC9g/4GM7QZ7Zv8HNevZBIhzVS9SUxfchYj6Gbiax+75lj
+	 4pUBoTXQWDjLg==
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c158c4c15fso13202054e87.1
+        for <linux-gpio@vger.kernel.org>; Tue, 01 Dec 2026 02:47:38 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFY8MyE52zfjKCcCx5D6y3iqLZjxEVX0/hgWrsdGAKzx7mYY9WeZHFgK6AZaNjY03jFLOTdoT46RY5A@vger.kernel.org
+X-Gm-Message-State: APuU4Z/CliAfjgO1fHv9nKWVKwVJ6vuOa0JxLFN2I8gjBFQoEzV3dihp
+	mVupc5qPbEJdtQpwz9XWDZRpGW3BNTmbcUS9uO9v0qR3NZnL5Lc419rYHgwVlCKKer0Gk6wMqcD
+	UXrghjRQ3DPtCOUKUV6YqN8lWorw8sPg=
+X-Received: by 2002:a05:6512:1192:b0:5c1:a96d:911e with SMTP id
+ 2adb3069b0e04-5c1b79fccd9mr9685183e87.5.1796122057340; Tue, 01 Dec 2026
+ 02:47:37 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -73,198 +59,39 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 2/2] usb: misc: onboard_usb_dev: don't defer probing
- after the device is configured
-To: James Clark <jjc@jclark.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Alan Stern <stern@rowland.harvard.edu>, Matthias Kaehlcke <mka@chromium.org>
-Cc: Johan Hovold <johan@kernel.org>, Bastien Nocera <hadess@hadess.net>,
- Arnd Bergmann <arnd@arndb.de>,
- Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
- Douglas Anderson <dianders@chromium.org>,
- Robert Nelson <robertcnelson@gmail.com>, linux-usb@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
- regressions@lists.linux.dev
-References: <cover.1794018128.git.jjc@jclark.com>
- <e0e60a57c500ffbdb6addc268d41b7dcc4cf6c4a.1794018128.git.jjc@jclark.com>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: 
- <e0e60a57c500ffbdb6addc268d41b7dcc4cf6c4a.1794018128.git.jjc@jclark.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: <179612181808.363945.12894832429781739908@mxe9fb.netcup.net>
-X-NC-CID: 6TB+u3O/1Wt0AMcYYvT4XkuCAgb5D7AXBQyl+YUn8KD0+jU5y4M=
+References: <20261124215048.42074-1-pmazzini@gmail.com>
+In-Reply-To: <20261124215048.42074-1-pmazzini@gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Tue, 1 Dec 2026 11:47:23 +0100
+X-Gmail-Original-Message-ID: <CAD++jLmUpXKE8b-2twbSON-JcaUbruM6LqZyiA7juDFSWT77jQ@mail.gmail.com>
+X-Gm-Features: Aa3M54qcw2-vCfq_73jfD-2-GPI5LM1E-E9Q1epY9fKeEXb64Jm00xnDdcx7vW4
+Message-ID: <CAD++jLmUpXKE8b-2twbSON-JcaUbruM6LqZyiA7juDFSWT77jQ@mail.gmail.com>
+Subject: Re: [PATCH RESEND v3 0/3] pinctrl: sunxi: number the IRQ banks from
+ the first one that has IRQs
+To: Pablo Mazzini <pmazzini@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
+	Andre Przywara <andre.przywara@arm.com>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 11/7/26 03:36, James Clark wrote:> onboard_usb_dev breaks the rule
-that a driver must not return
-> -EPROBE_DEFER from its probe after it has registered child devices (see
-> commit fbc35b45f9f6 ("Add documentation on meaning of -EPROBE_DEFER")).
-> Its USB device driver sets generic_subclass, so the generic probe runs
-> first and registers the device's interfaces. onboard_dev_usbdev_probe()
-> then returns -EPROBE_DEFER until the platform device for the onboard
-> device has probed. On the BeagleY-AI, this results in a probe loop,
-> which has broken booting since commit f918e3804498 ("arm64: enable
-> HAVE_SHARED_GPIOS for all ARM64 platforms").
+On Tue, Nov 24, 2026 at 10:51=E2=80=AFPM Pablo Mazzini <pmazzini@gmail.com>=
+ wrote:
 
-Is this patch still in somebody's to-review queue? It fixes a 7.4-rc1
-regression (the BeagleY-AI stopped booting for James since
-8bc063641cebf9, which was authored by Matthias Kaehlcke), so it would be
-good to get this fixed before -rc6, as Linus by then wants all known
-regressions to be fixed.
+> The DT pinctrl helper numbers the IRQ banks from PA, even when PA has
+> none. The A523 got a DT interrupt for its unimplemented PA bank to work
+> around that, the A733 would need the same, and on both PK is written
+> past the end of irq_array.
+>
+> Number the IRQ banks like the static drivers do, with irq_bank_map for
+> the A523 and A733, and drop the PA interrupt from the binding and the
+> A523 DT. The B288 (IRQ banks on PB, PD, PF and PG) then needs no
+> made-up interrupt.
 
-Or is a quick revert a better option? Or was this fixed already, and I
-just missed this? Or is everybody busy or afk, so we should ask Linus to
-pull this straight from the list?
+Patches 1+2 applied for pinctrl fixes.
 
-Ciao, Thorsten
-> Call the generic driver's operations from the driver itself instead of
-> relying on generic_subclass, so that the probe is deferred before the
-> device is configured. The device now stays unconfigured while the probe
-> is deferred, including when the platform device never probes. Before, it
-> was configured and unconfigured repeatedly until the platform device
-> probed.
-> 
-> Make onboard_dev_usbdev_match() not match a device when neither its
-> node nor its peer hub's node has a platform device, so that the generic
-> driver binds it instead. If the platform device goes away between match
-> and probe, return -ENODEV instead of -EINVAL, so that usb_probe_device()
-> falls back to the generic driver.
-> 
-> Fixes: 8bc063641ceb ("usb: misc: Add onboard_usb_hub driver")
-> Suggested-by: Johan Hovold <johan@kernel.org>
-> Signed-off-by: James Clark <jjc@jclark.com>
-> ---
-> Changes in v5:
-> - Stopped matching a device when neither its node nor its peer hub's
->   node has a platform device, so that the generic driver binds it
->   (Sashiko)
-> - Split the platform device lookup out of _find_onboard_dev() into
->   onboard_dev_find_pdev(), and dropped the "failed to find device node
->   for peer hub" error
-> - Commit message: explained the -ENODEV
-> 
-> Changes in v4:
-> - Switched to calling the generic driver's operations instead of
->   setting generic_subclass, replacing pre_probe in the USB core
-> 
->  drivers/usb/misc/onboard_usb_dev.c | 67 +++++++++++++++++++++---------
->  1 file changed, 48 insertions(+), 19 deletions(-)
-> 
-> diff --git a/drivers/usb/misc/onboard_usb_dev.c b/drivers/usb/misc/onboard_usb_dev.c
-> index c60406240416..299e39b55e73 100644
-> --- a/drivers/usb/misc/onboard_usb_dev.c
-> +++ b/drivers/usb/misc/onboard_usb_dev.c
-> @@ -576,6 +576,25 @@ static struct platform_driver onboard_dev_driver = {
->  #define VENDOR_ID_VIA		0x2109
->  #define VENDOR_ID_XMOS		0x20B1
->  
-> +static struct platform_device *onboard_dev_find_pdev(struct device *dev)
-> +{
-> +	struct platform_device *pdev;
-> +	struct device_node *np;
-> +
-> +	pdev = of_find_device_by_node(dev->of_node);
-> +	if (pdev)
-> +		return pdev;
-> +
-> +	np = of_parse_phandle(dev->of_node, "peer-hub", 0);
-> +	if (!np)
-> +		return NULL;
-> +
-> +	pdev = of_find_device_by_node(np);
-> +	of_node_put(np);
-> +
-> +	return pdev;
-> +}
-> +
->  /*
->   * Returns the onboard_dev platform device that is associated with the USB
->   * device passed as parameter.
-> @@ -583,23 +602,11 @@ static struct platform_driver onboard_dev_driver = {
->  static struct onboard_dev *_find_onboard_dev(struct device *dev)
->  {
->  	struct platform_device *pdev;
-> -	struct device_node *np;
->  	struct onboard_dev *onboard_dev;
->  
-> -	pdev = of_find_device_by_node(dev->of_node);
-> -	if (!pdev) {
-> -		np = of_parse_phandle(dev->of_node, "peer-hub", 0);
-> -		if (!np) {
-> -			dev_err(dev, "failed to find device node for peer hub\n");
-> -			return ERR_PTR(-EINVAL);
-> -		}
-> -
-> -		pdev = of_find_device_by_node(np);
-> -		of_node_put(np);
-> -
-> -		if (!pdev)
-> -			return ERR_PTR(-ENODEV);
-> -	}
-> +	pdev = onboard_dev_find_pdev(dev);
-> +	if (!pdev)
-> +		return ERR_PTR(-ENODEV);
->  
->  	onboard_dev = dev_get_drvdata(&pdev->dev);
->  	put_device(&pdev->dev);
-> @@ -619,8 +626,22 @@ static struct onboard_dev *_find_onboard_dev(struct device *dev)
->  
->  static bool onboard_dev_usbdev_match(struct usb_device *udev)
->  {
-> -	/* Onboard devices using this driver must have a device tree node */
-> -	return !!udev->dev.of_node;
-> +	struct platform_device *pdev;
-> +
-> +	/*
-> +	 * Onboard devices using this driver must have a device tree node with
-> +	 * a platform device, its own or its peer hub's. Leave any other device
-> +	 * to the generic driver.
-> +	 */
-> +	if (!udev->dev.of_node)
-> +		return false;
-> +
-> +	pdev = onboard_dev_find_pdev(&udev->dev);
-> +	if (!pdev)
-> +		return false;
-> +
-> +	put_device(&pdev->dev);
-> +	return true;
->  }
->  
->  static int onboard_dev_usbdev_probe(struct usb_device *udev)
-> @@ -639,7 +660,11 @@ static int onboard_dev_usbdev_probe(struct usb_device *udev)
->  	if (err)
->  		return err;
->  
-> -	return 0;
-> +	err = usb_generic_driver_probe(udev);
-> +	if (err)
-> +		onboard_dev_remove_usbdev(onboard_dev, udev);
-> +
-> +	return err;
->  }
->  
->  static void onboard_dev_usbdev_disconnect(struct usb_device *udev)
-> @@ -647,6 +672,7 @@ static void onboard_dev_usbdev_disconnect(struct usb_device *udev)
->  	struct onboard_dev *onboard_dev = dev_get_drvdata(&udev->dev);
->  
->  	onboard_dev_remove_usbdev(onboard_dev, udev);
-> +	usb_generic_driver_disconnect(udev);
->  }
->  
->  static const struct usb_device_id onboard_dev_id_table[] = {
-> @@ -697,7 +723,10 @@ static struct usb_device_driver onboard_dev_usbdev_driver = {
->  	.match = onboard_dev_usbdev_match,
->  	.probe = onboard_dev_usbdev_probe,
->  	.disconnect = onboard_dev_usbdev_disconnect,
-> -	.generic_subclass = 1,
-> +#ifdef CONFIG_PM
-> +	.suspend = usb_generic_driver_suspend,
-> +	.resume = usb_generic_driver_resume,
-> +#endif
->  	.supports_autosuspend =	1,
->  	.id_table = onboard_dev_id_table,
->  };
-
+Yours,
+Linus Walleij
