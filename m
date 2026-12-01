@@ -1,45 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.47.186.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796107298;
-	b=IvL8Wwsao+tdcr4HymKCTrhXKcRhZm4fjONK0fYt7e26IqsKI2hsMwaA0KxdVvx3Bju0
-	 +X3nsxOG5lG4qI4Gcm25odSQ8TOhDDzphP5x1vGCRnESdBBetc4KmQ9ym7GbmtzA+tqR/
-	 tjKCxzm6Q4UHcjQYAm/p405fZHEa1xljLC6s3JVQm8h8irVsXWQhIgyMhk8uXcBCnX965
-	 EZyvXi54SElJvOQRGQw/iHxNIDfxM5tX2uMVIl3OpMUBnHaBBi50YUAKZ5UELc4q2ahQD
-	 a+eqUGp3LlKlvvNQl4ZZXKHW3FFL5S5b15y3KKnpir5l4vmwQrFd6mPK+DtavMIQOcg==
+	t=1796108328;
+	b=Te7w04YoNct+xTk36SGHsmZdrs02wxrHJCT4ielKiprzkuBuoiTL0A+by7o3nKdm/u8F
+	 zZdiictFvCLDAwSvLXANlW/rV3GG3EpeXBITRklW4F/gtv8XTU86ECI2+LmofoHfSVOSK
+	 zIwmn58qDhtc9oJ8ExB7rnG3yh8xZtF6wqP1rXUzjugM8V3/zhyq0zX6BCDYZDFwryyyi
+	 MteXAv88yKeSZ4CyaEnKlI1t9Op+EgLrewQON3gTaGfAsH2JIs33CAZEqu9mgZOI6Hj+p
+	 nf6afhxLC3tK7sZHjKS781XgcK4VvE3nuRvkHVIdLG1kY0dLEUtgQZl4trf2GpLffQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796107298;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=wpKPml2R4v1/b0fFlX3gezvmTR4i6AO3k0z2bJ5RIws=;
-	b=v2wFssZ0r0sQ/6WE4KDTh5NPVtH/M82e3yKT1cqEcAmqcgIzWFUc2fpPvDvI3CWeWMSX
-	 A4zvUTUt/prJGlLv47mKhhWB7cd1aFPpiFu6jrbe2FOOjL/Z1CHdooqAXuRiohrBBeOad
-	 8tEFS/JokkI25WvfDnns27SdLsF9evUm4dFuzOkdjAPlTs/vquV0ZFr2trk5QD080sMW1
-	 oCTymcdv9gJvTkvOSKrtDeHjWF8smH5zqgkPyjOBsHZk8ETJ1X8pK0l4moVKyIrE1xhwY
-	 6zzHCPbyYQzNRVXGOff9IqyIzGjghW6TdtAa+NOmSSsEV14jbk/RyTrnaZhy4kXfcDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796108328;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=dkT5NtPmtNVE+5WZgo86ioIuL8/8hO/cJDx8L+2ZAu0=;
+	b=OYQjomeITd5sg4vy1xTvylZOjxGF9entsEA2TRzRcGtUgcfNNyPLvbRnnSlVuskqFxfQ
+	 0lG2T4rPAa80VCe/EDIvCLote0OkHxVSCrf/iYOiGI7UOB7O6yeI0OT6bof/jDTf85/s8
+	 Mk4J8YNJFTqTaJREIlzKcr+auLnLuendGhbqetl99BTgKkhKEMXnKOKiaQOyRF7Ch6Qha
+	 OBH0AT1KrfmB8J9S/Tl6DY4hRoLDgN0TTZOwQS67c5Hqc2jjWhJ0PQCX0XB+kOPhLsOX9
+	 8m54O2J/uOJuxUFKkLmGLrKnIMmw7TJLKLjK4N7aC+l/oVRtsNuStukuK9Q67kXipNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=krgm.moe;
-	spf=pass smtp.mailfrom=krgm.moe;
-	arc=none smtp.remote-ip=103.47.186.116
-Received: from krgm.moe (krgm.moe [103.47.186.116])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 94183606A31A;
-	Tue,  1 Dec 2026 06:41:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94183606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=krgm.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=krgm.moe
-Received: from yuno-loong.localnet (unknown [114.242.206.180])
-	by krgm.moe (Postfix) with ESMTPSA id 136E181E;
-	Tue, 01 Dec 2026 12:11:28 +0530 (IST)
-From: SignKirigami <prcups@krgm.moe>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5 0/2] Add Qualcomm Netrani TLMM support
-Date: Tue, 01 Dec 2026 14:40:41 +0800
-Message-ID: <XCLnP1w9THaVXgFnzBkrmw@krgm.moe>
-In-Reply-To: <20261201-mighty-inventive-crab-d13a23@quoll>
-References:
- <20261127-netrani-tlmm-v5-v5-0-f60f7b45c3dd@krgm.moe>
- <20261201-mighty-inventive-crab-d13a23@quoll>
+	dmarc=pass header.from=free.fr;
+	spf=pass smtp.mailfrom=free.fr;
+	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=hDeiVxv1;
+	arc=none smtp.remote-ip=212.27.42.5
+Received: from smtp5-g21.free.fr (smtp5-g21.free.fr [212.27.42.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B522C606A329;
+	Tue,  1 Dec 2026 06:58:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B522C606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=hDeiVxv1
+Received: from L30177.local (unknown [IPv6:2a01:e0a:ac2:22b0:cc6:2dfb:42cd:8026])
+	(Authenticated sender: vjardin@free.fr)
+	by smtp5-g21.free.fr (Postfix) with ESMTPSA id 74EBA5FFBA;
+	Tue,  1 Dec 2026 07:58:17 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
+	s=smtp-20201208; t=1796108318;
+	bh=5GwoTCJnxV/KF/JmzXaP0F7aFwvCJMcJDp24ZD5pURU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=hDeiVxv13HMpUG/7WNlkGuDNQ8TpFmeqNkdoQdHweyqOnY5X0erVkwT5e5Vf0SGq1
+	 rugKm2ElQL+ZOt/oVzof67xQbiH8h0mqKrsJ3lQXvm8Url8UtIP7mIAagOxOSPRG+3
+	 HYYlM2kCv0W2w9N5wCwWmUykLescLqbBAOWSv7T61a6MzgeutX00hFheftoqokzSih
+	 pdoUiOs9YIHoK+fiCg0zZrLivHTU9S3SE00D+6y/OWIZ03mXHW39UQIdzjUAH90SOC
+	 D+myxyCTrZsPLI8JaP9E+AzER3BeqjY2pVNoCtREHURBm8UfkulDTwleAWvOgrl/ez
+	 erdcIw1PYDQKA==
+Date: Tue, 1 Dec 2026 07:58:16 +0100
+From: Vincent Jardin <vjardin@free.fr>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Dong Aisheng <aisheng.dong@nxp.com>, Fabio Estevam <festevam@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>, Jacky Bai <ping.bai@nxp.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	NXP S32 Linux Team <s32@nxp.com>, Linus Walleij <linusw@kernel.org>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	Shawn Guo <shawnguo@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>, linux-gpio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org,
+	imx@lists.linux.dev, Vladimir Oltean <vladimir.oltean@nxp.com>,
+	Ioana Ciornei <ioana.ciornei@nxp.com>
+Subject: Re: [PATCH v8 1/6] dt-bindings: pinctrl: add the NXP LX2160A RCW pad
+ mux
+Message-ID: <aw5wCHLjc9fFKQjq@L30177.local>
+References: <20261118-for-upstream-lx2160a-rcw-pinmux-v1-v8-0-d01bc837593e@free.fr>
+ <20261118-for-upstream-lx2160a-rcw-pinmux-v1-v8-1-d01bc837593e@free.fr>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -49,71 +76,20 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261118-for-upstream-lx2160a-rcw-pinmux-v1-v8-1-d01bc837593e@free.fr>
 
-On 2026=E5=B9=B412=E6=9C=881=E6=97=A5=E6=98=9F=E6=9C=9F=E4=BA=8C =E4=B8=AD=
-=E5=9B=BD=E6=A0=87=E5=87=86=E6=97=B6=E9=97=B4 13:35:51=EF=BC=8CKrzysztof Ko=
-zlowski wrote=EF=BC=9A
-> On Fri, Nov 27, 2026 at 08:51:55PM +0800, SignKirigami wrote:
-> > Add the devicetree binding and pinctrl driver for the Qualcomm Netrani
-> > (SM7435) TLMM controller. The controller provides 142 GPIOs, pin
-> > configuration, eGPIO, dedicated SDC/UFS pins and a PDC wakeup mapping.
-> >=20
-> > Changes in v5:
-> > - Move GP_MN on GPIO18 from selector 2 to selector 4.
-> > - Add GP_PDM_MIRA on GPIO14 (selector 4) and GPIO15/17 (selector 3).
-> > - Add GP_PDM_MIRB on GPIO59/60 (selector 2) and GPIO61 (selector 1).
-> > - Add RFFE0_CLK/DATA through RFFE4_CLK/DATA on GPIO76-85 at selector 1.
-> > - Add GRFC0-GRFC9 on GPIO76-85 at selector 2, plus GRFC12 on GPIO86,
-> >   GRFC0_MIRA on GPIO87 and GRFC10/11 on GPIO90/91 at selector 1.
-> > - Rebase onto the latest brgl/pinctrl-qcom/for-next branch.
-> >=20
-> > Link to v4:
-> > https://lore.kernel.org/all/20261127-netrani-tlmm-v4-20261127-v4-0-a774=
-15255784@krgm.moe/
-> >=20
->=20
-> Please keep complete changelog here.
->=20
-> > Signed-off-by: SignKirigami <prcups@krgm.moe>
-> > ---
-> > SignKirigami (2):
-> >       dt-bindings: pinctrl: Add Qualcomm Netrani TLMM
-> >       pinctrl: qcom: Add Netrani TLMM support
-> >=20
-> >  .../bindings/pinctrl/qcom,netrani-tlmm.yaml        |  144 ++
-> >  drivers/pinctrl/qcom/Kconfig.msm                   |   10 +
-> >  drivers/pinctrl/qcom/Makefile                      |    1 +
-> >  drivers/pinctrl/qcom/pinctrl-netrani.c             | 1489 ++++++++++++=
-++++++++
-> >  4 files changed, 1644 insertions(+)
-> > ---
-> > base-commit: 55d571be69fa9b1ecf8b417fdf768c4eb8b28d23
-> > change-id: 20261127-netrani-tlmm-v5-b798d86c3837
->=20
-> Heh? What happened here? How are we suppose to track this changeset if
-> it is changing EVERY time?
->=20
-> b4 diff '20261127-netrani-tlmm-v5-v5-0-f60f7b45c3dd@krgm.moe'
-> Looking up 20261127-netrani-tlmm-v5-v5-0-f60f7b45c3dd@krgm.moe
-> Checking for older revisions
-> Grabbing search results from lore.kernel.org
-> ---
-> Analyzing 4 messages in the thread
-> Could not find lower series to compare against.
-I am sorry for always creating a new branch for a new revision, which breaks
-old change-id of b4...If needed, I will resend v5 patch based on v4 branch =
-to
-keep change-id same, and with full changelog.
+Hi Rob, Krzysztof, Conor,
 
-Best regards,
-SignKirigami
-> Best regards,
-> Krzysztof
->=20
->=20
+> Once the review is complete, can I merge all patches except the DTSI
+> patch through the pin control tree, i.e. does it have the right ACKs?
 
+A gentle ping on this binding: I understand that Linus Walleij is
+ready to take 1/6 to 4/6 into the pinctrl tree once
+1/6 has a DT review/ack from one of you, please ?
 
+  https://lore.kernel.org/all/CAD++jLnRWZrLfyBGGOikx_eeYXirahuB7E7yuDhB6KoSAQoA5w@mail.gmail.com/
 
-
+Thank you,
+  Vincent
