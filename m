@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796158698;
-	b=fSuEON2NQMrUdgoIrqoNO+fE71guP8+EYP9WdC/KrvaR2K3QttvyFThUSZGYQFpj9g6i
-	 L7B/rIL4O/zwdrKAYLzmrbDkDgx0vYavmyvy6wqeb0bb9B45kYJG/vGObnhOLX9WJo30j
-	 0Ql1reYLnCUiSpUCiry9EYZnhPneEOkxH7jwvtS18HLTgAjcA9jh2y8grUS1WdXUotIp4
-	 YfLz4+8YtSJXiSTUZtbA72hBsI4kPkM+2wg6N3RHmStGePCpSc1HzvGXc5z3R6njNXOZ5
-	 BA1TuVlLVPAPEsu62hBRz3RjonfxnRjpBRcsuP6Fz/wn7UHk3X9ZBGbnAHuaAkAu8Vg==
+	t=1796159561;
+	b=bONlkV6+fHxeNxaGaeRS9XEoeLZcuF4s8Fw5YnjypjdvLxqInVE8W5zt5mGLiGxlhLG3
+	 oFfXpkOM6IpbsGhAf+quhZllilSocK/tnP2LH2WcqmQ+QTqDzjhRwBP4Ol3Dmt7uMa9+f
+	 iZ/4+SBbQzYnzZwWr+FYWY4eS6TzY1/vQSi7Ui27vNPFyGtv/8gx6JDplxmxY6RQeNJZN
+	 muMJRXmgLPg8oZ+VSzBSumJBg5TtKrkflSjdsbGF51/SXyvbyTETswmR7Hf53VQCPNPSX
+	 EdVrpdXot+VK21wnpSlMQdaQqxUYIgV9HLztFKnZIddvKWxhmWV5clBjC8Z6lLBkX6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796158698;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796159561;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=t48RFkhFeFuTs8/JYeLIeOsnYFQA+DO+KlMuWiHCTCY=;
-	b=VN8SzIoTYyr/CeWm9+9xvFFO+OSiwofEF2T6kDubpSVypZRSfF3LowZP3n7D9ZSf8AYc
-	 kSr+b6mN8+nlOrylNGXElAU+7QIWd/SJoKAr6cnvIgQSjN1UkFoOacKNyc0zH1ugsbItp
-	 NZRNphU9ZYn2/VjTtq2SjET4Ywcha7/+x1rP1BaAXnj1GQIdEJaualBZCNmPjzRe3kyTM
-	 ZlrEYo2Wb7Y6POSytzhrY+/IqhR/q/GRSZ3m83fBKe9iLz90qkHb/QFfCRBza/dkpv9gg
-	 YYjcUPIxyGCAp69MuysHrEqPW+M3uBkkG/rZaCuXGTo2vW+ZXGJDCbKkKfH5KDwO7BQ==
+	bh=s1FSOGJkjQOsC/1kNXPuQqE+ihMzIzy2cy6kBRhN/4Q=;
+	b=Z/+Tja7YJUlxztIt4WvNBcbnSxlL1MqcXO8YRKjsBphby7/IyRPVw24ntHEom78H68Lc
+	 DQTqniJZypA4LfZUafqBfeyaV0o/L3tBcADA5Kxgh8Ilr6By70DjBGluyHu8qDAN0jXFy
+	 kKompMzL73C8DuhXfTK3J3WJ2mteVPCM1gcYWJKZ5dQTPK3TrIqWyb9DzLWyG7ok/oRUA
+	 mKS701neY1o6casLm6JwjOqGACmQHEel+ZQ2ZYtHorY1wDjA7ZnPuMi5QUWamxgeCiGZG
+	 34vuuJdZLxNgEkixyW7ogdjBj7WIX1tJ1bDbn2WhKbH5QCSKeGZV++KEk58Fqs+mULQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqzGg+ry;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UvRIUaTf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59E72606A332
-	for <linux-gpio@vger.kernel.org>; Tue,  1 Dec 2026 20:58:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AD02606A327
+	for <linux-gpio@vger.kernel.org>; Tue,  1 Dec 2026 21:12:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqzGg+ry
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 045921F0089A
-	for <linux-gpio@vger.kernel.org>; Tue,  1 Dec 2026 20:58:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UvRIUaTf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC0651F00897
+	for <linux-gpio@vger.kernel.org>; Tue,  1 Dec 2026 21:12:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796158698;
-	bh=t48RFkhFeFuTs8/JYeLIeOsnYFQA+DO+KlMuWiHCTCY=;
+	s=k20260515; t=1796159560;
+	bh=s1FSOGJkjQOsC/1kNXPuQqE+ihMzIzy2cy6kBRhN/4Q=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=CqzGg+rySLQvTXNQOW997pDHah+Qk2Ze90V/LjNshs4oi+BBygY3JDrk+pOi0FJTk
-	 8eNz3E3df3gM9NbrxGr7QULC/ZiicSTrbkoND0N16yd9gHLauv1FjabbCldIVgCgSm
-	 +GomJhX3qQbGc6gZChQDGNA6wBlSkKRy/mymJTJ4QaJWKO5Wvw6uRlB4Aba5YU/y7W
-	 8FYmyq+0BeADPQEFAj5EPNUxRq1BhxsPacEfjD8Ft9OyU+1fUwOLsRM7ukVnoJ6POd
-	 lCjbWvdrIFGAtleDzffVG2PXofoMMbFiXbkLmYXlzj2b0y6ORH3YkEs/LYKi3XfZhb
-	 quan+OHy2fTdA==
-Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5be3d5927ceso1827531e87.3
-        for <linux-gpio@vger.kernel.org>; Tue, 01 Dec 2026 12:58:17 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErF08Zy4HTTO0cC7mQxHYAQYWDp2hNnmkXwxfyAxhw+eyzBSW9V2r4WtwGgf1CIloikfJLGS6U/LdsAI@vger.kernel.org
-X-Gm-Message-State: APuU4Z/10cBDu5+r9kpjN0jXlaXhEnreYvdKO3PLL0i+4pFCayVWqNzR
-	RTRf59L+dk5tApwyv6zskPNrADttWPv+Lv/85DZMP/cdlOpF5wGsae5broYAzjM8PKGV03EBJZo
-	WP/QZHJKs+dZadB3dvcKvoEw0P+1/Sw8=
-X-Received: by 2002:a05:6512:1042:b0:5c1:4c4a:f026 with SMTP id
- 2adb3069b0e04-5c1bc6f633dmr11845562e87.4.1796158696796; Tue, 01 Dec 2026
- 12:58:16 -0800 (PST)
+	b=UvRIUaTfM5Hpaw2VsnXG9/8bM3u1YWn3WERyjtTK4rrFE8Ys5ybdLv7JW90coSdBL
+	 SPPnzuORRSOAryL/zjRZZvedY1hLoncoFIJQa5C2dpGep0dOJhhhq1cty7fgH70MBw
+	 bAmnvTi2gnxNue11UdUgEshnHRVMLtoZ9Mef1MY/UhIieGIxNV9wBzjW4Cr7sLBCk3
+	 UY2aaeBUSEn7/nXksNKbWRTw6Qz9w/ra2dHmiNzjl5CuUMfTcmgEN7ToJz6UOpt+QE
+	 e8kCpTgRWqa4fSRCXb4wVaZBBh7aI+IbIrCyWdDWjtoebYBttusly3Oh8nSnfhpVJN
+	 cx8P38E5oW8Ew==
+Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5bccecba199so11907807e87.1
+        for <linux-gpio@vger.kernel.org>; Tue, 01 Dec 2026 13:12:40 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGp0QJ68V3ErCQj4WRLj5PSHmfIogLU2QDBxGsQkJ2esitpFHU9TN00EwweuuOW279dnr01vrvu5k/c@vger.kernel.org
+X-Gm-Message-State: APuU4Z9LR/PU4RV5ujQ3ZBOxVfH2gWo5Ezwt1cxaz8/jBsRXbwgn9a0c
+	EIC7gx3oOfy65XEfrOq3H/H5QpOt2iu3w+hvwNeweZ+lqAAxT27ATuywCxB2aeZ0fwWo9IzzKUt
+	3D0l0hu1otcTn1HqoUjCIfoksRg+XgIE=
+X-Received: by 2002:a05:6512:1599:b0:5c3:3b1a:1c9 with SMTP id
+ 2adb3069b0e04-5c33b1a0266mr6212374e87.50.1796159559405; Tue, 01 Dec 2026
+ 13:12:39 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,46 +59,135 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261117200423.19561-1-michael.zaidman@gmail.com>
- <20261117200423.19561-4-michael.zaidman@gmail.com> <sashiko-outbox-219595@kernel.org>
- <CAD++jLkYkuCLgA27gQwzv4YW3Js5F4njJwDqCeG=5as1u_=KSQ@mail.gmail.com> <aad705560d3d562f7ad7703092433a88@gmail.com>
-In-Reply-To: <aad705560d3d562f7ad7703092433a88@gmail.com>
+References: <CAD++jLm3C1VZU5OSQ8OV03B-L=f=MjMnH5Sr9DF00cZ-jXKuGQ@mail.gmail.com>
+ <20261130204656.8744-1-michael.zaidman@gmail.com>
+In-Reply-To: <20261130204656.8744-1-michael.zaidman@gmail.com>
 From: Linus Walleij <linusw@kernel.org>
-Date: Tue, 1 Dec 2026 21:58:04 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=EWxORKsgdEmjYoXOosYxTieLOofUnNN=ssDTNm60JkA@mail.gmail.com>
-X-Gm-Features: Aa3M54o5wlOoOQvsCuZKTKgleEE4lsnnPQeAQS-bTbudjXkp--wbEXjPpYw9MLQ
-Message-ID: <CAD++jL=EWxORKsgdEmjYoXOosYxTieLOofUnNN=ssDTNm60JkA@mail.gmail.com>
+Date: Tue, 1 Dec 2026 22:12:25 +0100
+X-Gmail-Original-Message-ID: <CAD++jL=ztsS+czHukvjWCPTK2Sw__=MZxy7YRt0FMbdUOW6YoA@mail.gmail.com>
+X-Gm-Features: Aa3M54qDAnnIj8rgV_Pc_7Vd_w5k4W1LlQy8UXSpBfz6onXtmThk3Z8SnrL7YnI
+Message-ID: <CAD++jL=ztsS+czHukvjWCPTK2Sw__=MZxy7YRt0FMbdUOW6YoA@mail.gmail.com>
 Subject: Re: [PATCH v4 03/16] HID: ft260: add GPIO support
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: sashiko-reviews@lists.linux.dev, 
-	Michael Zaidman <michael.zaidman@gmail.com>, linux-input@vger.kernel.org, 
-	linux-serial@vger.kernel.org, linux-gpio@vger.kernel.org
+To: Michael Zaidman <michael.zaidman@gmail.com>
+Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
+	Bartosz Golaszewski <brgl@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Jiri Slaby <jirislaby@kernel.org>, 
+	Raman Varabets <kernel-linux-20260610-80b7ab08@raman.v1.sg>, 
+	Germain Hebert <germain.hebert@ca.abb.com>, Christina Quast <contact@christina-quast.de>, 
+	Rio Liu <rio@r26.me>, Bruno Giacomazzi <brunoceg1@gmail.com>, linux-input@vger.kernel.org, 
+	linux-serial@vger.kernel.org, linux-gpio@vger.kernel.org, 
+	linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Dmitry,
+Hi Michael,
 
-On Mon, Nov 30, 2026 at 5:35=E2=80=AFAM Dmitry Torokhov
-<dmitry.torokhov@gmail.com> wrote:
+On Mon, Nov 30, 2026 at 9:47=E2=80=AFPM Michael Zaidman
+<michael.zaidman@gmail.com> wrote:
 
-> Yes, kernel/subsystem/gpio.md in review-prompts would be the place for
-> it. It already triggers on gpio_chip usage anywhere in the tree, whereas
-> a separate pinctrl guide would not load when a driver avoids pinctrl
-> altogether.
+> > If I was doing this I would spawn a new platform device,
+> > figure out some transport mechanism and create a new
+> > combined pin control and GPIO driver in drivers/pinctrl/* for this.
+>
+> This fits the MFD split that we discussed in the v1 thread, with the
+> pin control and GPIO driver as one child device. There I wrote that I
+> would land the current driver first, and do the MFD split as its own
+> series once this one is in the tree [1]. I keep that plan.
 
-I don't know, it could be a mux between i2c and spi on the same
-pins and a GPIO driver wouldn't trigger it.
+Well I'm not overly enthusiastic about the "merge now, fix later"
+approach to anything to be frank.
 
-They could appear in MFD but I think Lee would immediately
-see it so that would be safe.
+Sometimes "later" never happens because people get other
+priorities, like children, or new silicon.
 
-> That said, this rule is not really documented in the kernel tree either,
-> so neither humans nor LLMs have much to go on. If the diff below matches
-> what you have in mind, I am happy to send it as a proper patch.
+> > 1. Do what I did in
+> >   commit 200e6c6e94fa786e36e4fe33eebf16b822181b99
+> >   "HID: mcp2221: Add module parameter to enfoce GPIO mode"
+> >   and control the mode with a module parameters instead
+> >   of custom sysfs files.
+>
+> For the FT260 this removes functions that the files have now:
+>
+> - A parameter like gpio_mode_enforce has one value for all FT260
+>   chips in the system. The sysfs files set each chip on its own.
 
-This certainly makes the kernel a better place!
-Send it to Bartosz.
-Reviewed-by: Linus Walleij <linusw@kernel.org>
+Yeah I agree it would be better to have something runtime
+for this. And sysfs does have the topology of things laid out
+and that is to its advantage.
+
+> - It can only switch a pin to GPIO. The three pins have more
+>   functions: GPIOA can be TX_ACTIVE or TX_LED, GPIO2 can be
+>   SUSPOUT_N, SUSPOUT or PWREN_N, and GPIOG can be BCD_DET, RX_LED or
+>   PWREN_N. To select one of these, the user would have to program
+>   the eFUSE or an EEPROM with the FTDI tool FT_PROG.
+>
+> The out-of-tree driver has had the three *_func files since December
+> 2022, and uart_dcd_ri since March 2024.
+
+Interesting solution. But does not scale and is not standard.
+
+> > 2. Bite the bullet and implement some standardized
+> >   sysfs ABI for pin control for selected groups and functions
+> >   of a pin controller from userspace. No custom stuff.
+> >   This to be done after moving the driver over to
+> >   drivers/pinctrl.
+>
+> Documentation/driver-api/pin-control.rst describes no such interface.
+
+I mean literally what I say, that you should implement it,
+as opt-in, per-driver, in the pin control core. I could help, of
+course.
+
+> For userspace it has only the debugfs file pinmux-select. As you say,
+> this work comes after the move to drivers/pinctrl, so it belongs to
+> the MFD series.
+
+Okay.
+
+> For v5 I propose this:
+>
+> - Patch 3 adds the gpiochip without the four files. The gpiochip uses
+>   the pin functions that the chip reports at probe.
+
+Fair enough.
+
+> - The four files move to a separate patch at the end of the series,
+>   with an entry in Documentation/ABI/testing/. No other patch
+>   depends on it.
+
+I would NACK that patch, so I recommend not sending it.
+
+> Without that patch the driver loses functions that users of the
+> out-of-tree driver have today.
+
+We (the Linux kernel community) don't care about out-of-tree
+drivers. We care about the right, maintainable, generalized
+solution to a problem more than most things.
+
+Other projects are more utility-oriented than Linux
+along the lines "look users must have this now" but this is
+not a technical argument to push in a substandard solution.
+
+OpenWrt where I also work is such a project and there
+I act differently, it's not like I don't understand the stance
+or somewhat agree with it in other contexts.
+
+> With the chip defaults, GPIO2, GPIOA
+> and GPIOG are not GPIO lines, and the driver gives no other way to
+> make them GPIO lines. For example, in [2] a user writes 0 to
+> gpio2_func to get GPIO2 as a GPIO line.
+>
+> Jiri, Benjamin, the separate patch lets you decide on it apart from
+> the rest of the series. When the MFD series moves the pins to a pin
+> control driver, the files go to Documentation/ABI/obsolete/.
+
+You are advising the HID maintainers to merge a custom pin
+control ABI that the pin control maintainer is opposed to?
+
+Oh well, I've had worse things done to code I care
+about.
+
+But I don't think that's good for the community.
 
 Yours,
 Linus Walleij
