@@ -1,43 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796196415;
-	b=xg+cCBJ9eUmFK9CXI4KQRBf2lJ7wXvfla36W3bQyiAsOLSIjNea9r9GfME1ryp5cD4wG
-	 FQErGTKcKyVI3qItwgZ8nMXebGaJvu49RZ+fWIVXyu4W8MXPP/Abu2j1N5QuVajkU3tgI
-	 Al5We2WlnBLxMBUB58VikGmGpohDOhB6eQbd9cVVY7hSpFD0dS8iXhIxKyaRKTPiTTl71
-	 EgSrE8K0fFvCiTh907BeSKDmn+bJcBHanrGlcbuXcDj/9AfXqgYpcELEPO4UcqmOGbrNL
-	 924Ai+p7zikFT4edBfsaLy8qV3fYgX2QifLrnr31Ch/YLnG0SgiZ7vILwK02jp0eN0Q==
+	t=1796200320;
+	b=kYBwKr87p26H+june5+4WRWyEZF1KRqz+s/EkvawlV/lje4HKCRs2CmV61L3wC9hwhdB
+	 eGM9otar50lvftHmU7ZYD4f/fnWqj09hE0fwZ8E9HiyRc0KY8r3fiaqlnvgmJJm2DCsIE
+	 aioq22kZt5I7V2GqsiuI8n7J2V1yANXlhn6T+kF7dG6cNsxXlMKI7ZXcdxuYr/8wY02uD
+	 5IDtmCr+/68+YIaoDjCb23e/+BbFmIqBpNVa/e0/f3ZH77os0fZ2kq6ALVKK8o23tJT1c
+	 BdZwse8eJZVJW1rdWxmFKPJnGRQ617/3xtIDzSp351Kb4a19fHiW8Dav0qoEjZzSATg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796196415;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=xQ4gw5S0xc596dh94Hn4Asz05tJgTdIsF8hutUe0bXU=;
-	b=J/3zSthWYAibsKCePjZnIApPP70ipCDVYYWlJ2ApiF6GhHsqpc6Zt0lsVSBuWMJouujh
-	 CJBiu2OdZS+CvA+5cyXGdBP+pHgFvp94grG1KtKV3NVeJqJkVoM9yqvcBCxWHFKTd85FE
-	 Ao5xlBgTtbDNNbkxAcquCNNO+AicV4Es5HZc6yWWMUA3fxzavo6Zzh5XAWdmzm3euXeBh
-	 4X5lESNyL4+nCXIHfOEJU5AEmsJJNmk9P7jXEfX+Z0JoOmAQPA1qnNAoG8+gy3DBwaHXQ
-	 ESBiYyv7O4Y6TOIUQ+4bzGwIVnpkPu8lrlrJ+yvwPJkfsmsYEiv3w/xINw1+Ug+VjRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796200320;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=XAS5g8j4ZqkaKQy+XdiVxpH8hPQSBBPMFemKi/jRjFk=;
+	b=Tnx2mwYoZhDdFokJZlqenQuSUZLu1k8L0wy6lp6fx352afyK47gJNpuqYGL3zj8m4xf2
+	 0VFd3sApFpTMa2kZBYcPC608RCYMbL5T0vD9xPefALX/OLtmT7t530lSXDoXnIuVgVY/+
+	 Us7fXxo5NzPTwJ9idqNS8KNeAMks7Ux2e8NBSa/vop8WRIsLTHMmGjkHhSVLP/gec2oD8
+	 SsfyGigSEcybrr8dCDoV9Ge+Ltymj79eJZUVC7T8L568+W03wTRbLyabg3NX6/sr97nBx
+	 MwtvtseHDjVP+5/48NKGB3rtF4Hajlo44v1IHmzuHrZCsl/zk5eobQt+DH/MEMVRDfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=phrozen.org;
-	spf=pass smtp.mailfrom=phrozen.org;
-	arc=none smtp.remote-ip=46.4.11.11
-Received: from nbd.name (nbd.name [46.4.11.11])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gT7ReSZ9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6F0A606A325
-	for <linux-gpio@vger.kernel.org>; Wed,  2 Dec 2026 07:26:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6F0A606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phrozen.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phrozen.org
-Received: from [2a04:4540:1404:c8fc:997d:7823:eba1:4f5c]
-	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-	(Exim 4.96)
-	(envelope-from <john@phrozen.org>)
-	id 1xYejo-00B94z-0r;
-	Wed, 02 Dec 2026 08:26:48 +0100
-Message-ID: <660a180e-2aed-4b32-ab99-7b17b2e2de35@phrozen.org>
-Date: Wed, 2 Dec 2026 08:26:47 +0100
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 737FC606A31A;
+	Wed,  2 Dec 2026 08:32:00 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gT7ReSZ9
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 898131F000C1;
+	Wed,  2 Dec 2026 08:31:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796200320;
+	bh=XAS5g8j4ZqkaKQy+XdiVxpH8hPQSBBPMFemKi/jRjFk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gT7ReSZ9AhfPWaTO/Mgon7cc4yu4YVRxuWacp/tot270sxftHFi4lx/cZNDuh0tq4
+	 YFlQ4TkxAOfCFL44x7gKeVJZUS0nJTIX9ycSyGdIueK2ZMUWnK0PpcLA6H+havnoST
+	 dw8X797wGdiKevOlMTiv+rwMbwAmkEFNuLW8no/jE3yH/xanfxWTOpAJthwt6FLtVE
+	 ZRfQT7WikhdFP52P9xYfg7ndHmxmW8x7xud2u5wKdvVNVBzkrdTiqMx8H5ZXxYjhV5
+	 WYBdpQhE96lNvDSqspNDbo+i0cL2vX+D9xMVgV+Uks+tefQYEqSJWSx3LvKQ/PFTk0
+	 wzTQP4uNTQPBg==
+Date: Wed, 2 Dec 2026 09:31:51 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Linus Walleij <linusw@kernel.org>
+Cc: Lin Tzu Yang <rongh7426@gmail.com>, linux-gpio@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] gpio: virtuser: fix one-byte overflow in lookup entry
+ key show
+Message-ID: <5xeemdsqdvgung2nkjnhdciumwgxcgacoczshlvfou7sd56avm@inwosodccfml>
+References: <20261201024151.872725-1-rongh7426@gmail.com>
+ <CAD++jLnVDDdvEYbV_Uh3RJ33VZzZrik35viTA42+in93b3NAxw@mail.gmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -47,37 +59,43 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] pinctrl: airoha: fix parent IRQ vs gpiochip registration
- order
-To: Linus Walleij <linusw@kernel.org>,
- Vikrant Yadav <vikrantyadav4802@gmail.com>
-Cc: lorenzo@kernel.org, angelogioacchino.delregno@collabora.com,
- benjamin.larsson@genexis.eu, linux-mediatek@lists.infradead.org,
- linux-gpio@vger.kernel.org
-References: <20261201145624.30092-1-vikrantyadav4802@gmail.com>
- <CAD++jLmnj7Wbc8ABpBVKm=H+a6cUDm+gsDcqfs=VfVkgsBMcBQ@mail.gmail.com>
-Content-Language: en-GB
-From: John Crispin <john@phrozen.org>
-In-Reply-To: <CAD++jLmnj7Wbc8ABpBVKm=H+a6cUDm+gsDcqfs=VfVkgsBMcBQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAD++jLnVDDdvEYbV_Uh3RJ33VZzZrik35viTA42+in93b3NAxw@mail.gmail.com>
 
-
-
-On 01.12.26 23:26, Linus Walleij wrote:
->> Register the gpiochip first and request the parent IRQ afterwards, so
->> the IRQ is freed before the domain is removed.
->>
->> Fixes: 1c8ace2d0725 ("pinctrl: airoha: Add support for EN7581 SoC")
->> Signed-off-by: Vikrant Yadav <vikrantyadav4802@gmail.com>
+On Tue, Dec 01, 2026 at 10:14:51PM +0100, Linus Walleij wrote:
+> Hi Lin Tzu,
 > 
-> Looping in John on this one too.
+> On Tue, Dec 1, 2026 at 3:42 AM Lin Tzu Yang <rongh7426@gmail.com> wrote:
 > 
-The new order is right. One nit on the description: after
-gpiochip_remove() the domain pointer is not NULL but stale, as
-irq_domain_remove() frees it and gpiolib does not clear the pointer.
-The NULL case is the probe side, where the handler could run before
-the gpiochip was added. This patch fixes both.
+> > The key attribute of a lookup entry is a configfs simple attribute, so
+> > its store callback accepts up to 4095 bytes and keeps them in
+> > entry->key. The show callback then prints it with
+> >
+> >         sprintf(page, "%s\n", entry->key ?: "");
+> >
+> > With a 4095-byte key this writes 4095 characters, the newline and the
+> > terminating NUL, 4097 bytes in total, into the 4096-byte page buffer.
+> > KASAN reports it as a slab-out-of-bounds write in vsnprintf() when the
+> > attribute is read back.
+> >
+> > Use sysfs_emit(), which is bounded by PAGE_SIZE. A key of that length
+> > is truncated in the output instead of overflowing the buffer.
+> >
+> > Tested in an arm64 QEMU/KVM guest with KASAN: before this change,
+> > writing a 4095-byte key and reading it back triggers the KASAN report;
+> > with it, the read returns 4095 bytes and there is no report. Normal
+> > keys and the other entry attributes read back unchanged.
+> >
+> > Fixes: 91581c4b3f29 ("gpio: virtuser: new virtual testing driver for the GPIO API")
+> > Cc: stable@vger.kernel.org
+> 
+> Oh come on, a small bug in testing code does not need to
+> go into stable!
+>
 
-Reviewed-by: John Crispin <john@phrozen.org>
+FWIW it would probably been picked up by Sasha's automated system
+anyway, at least this is my experience with anything containing Fixes:.
+
+Bart
