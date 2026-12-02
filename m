@@ -1,56 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796215893;
-	b=EW0ZjxHwyHjX8YhE5ThS3J61pIi/FGETx6jT9YB0ottoMly1h7VZVNgYUT8DmSb957ir
-	 qK1GeR0Fddwh67SM2JSBg6EVFWUKYyvRHvBFiPvQWvpAVDciEuq/FXyjf3xGphSk5m9in
-	 hwhDe8F0fIMpwgM5ZI/QoiE2QmyKhY7ic8vCUoa91AMEwfbXtmVcuuJUrUqajKKFUrhUA
-	 5bWtXhTJTePnr5UmWSFztu8rxcy9y4GWrz1vZxZ0cpfo6JjHIbJzJm4DuSKyBi649Xgvy
-	 Dp6bYJ+D2PcQEttWGoLyQpv1BvtE5i066M65TR7AkYK4E06qCvCnXL5CFBQjjrwI/KQ==
+	t=1796215974;
+	b=zPb03fOFYCmGi5/fxHAJXqL2UwT7A5VA9dILexhNLSU8A/lydqAgXSD+h7QvEXu6WQiD
+	 RhDChv3hwIvcUeQw+AEjKnevHVMUf4VfRb/wNFJ6NsJu51z6I3c3wxkHiZQ1tBhPoTnV2
+	 4AmxgA//7exRNz0v3KSLKfxqJXjGJvMK8Y5648wNyXcPYBc+ln1egys4W51hjDFt3QIIK
+	 tS681CT8mOpOGGjQoFUNACXW3bZX3P7dA7fdJ3aZV1aXhKz46r8I+TFaq0HF1caQghNoE
+	 MFT9kS/5VbvKf00TbWEUINVC9IS5ExkEm++71y00PzlqYS+ZOq9HR5bd3O0JmX/lQCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796215893;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=+B7RCAif7PvIRxAoCuskiiSKd4/XcZxfTLOg+kA7D7g=;
-	b=oKx6QvKlsA2Toiv+vrfpSGIBWp8HOiSwqAwejmFnrxJhA/vnZ8N86kcoKR5evXGvhE9k
-	 VaszHej8Nom5iAKqEpavMT0wgTGK9fmjI+E+BBxba8WNkYJ9FNjuEQNwtfv13SR53Fu2Z
-	 pnlDtZA/o0EfLsxs2xk2T61BFHTvjfH8U1wFP2CDhFi+XWcm64Y3AZ+7vIK6fnYIVgzEe
-	 frdY3OYfy5vKkbgay1h1oZ/TZt9hhvXJ8k5fdXMkjJIjZoYrxpjmsARQhwICKLoQu1Xh2
-	 X8KczXfkxyUBKKkMYJIPlmK3vMwt7ksGPxNR46UksevgzseF2CmoW6nyK315yi/kriQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796215974;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=VMP1zjOwJQvla3goUt/ib6mD/YUyNRn1B/vhyI1rnyo=;
+	b=pRFmEVoSIuy5lsAPPaVItjfyCS2AZQivR9+bw9lWkRl8VSnU53mKq941+AgfzyXOfk8z
+	 7rgG5wvFqPeQMn8556/1ZHvqURPRdBtQ0PQx25Jgj8W93PtGSlaaPH+6wtZJ9Mvo43QyM
+	 CfhUrtTvgSz+YaPhxzofDVHJsY3J7dW1w1ad2CB6v6IQd3FDcMU/lEJA/oS5FsKU3sDbU
+	 aXYc4EToFk7HGCxr84RS+IfEeE3wJRAcEqq+2E3lR46WFCp1FgJSu/m129TokOHGl2n1B
+	 m9lmJAvSic7Tcs3HEDr5tRO+79Eep6u/wNPbechjBWYN4h4O6Zfme0l7swjCfWUb7/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iha55Nbd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=UNM8D2Bq;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C951606A31A
-	for <linux-gpio@vger.kernel.org>; Wed,  2 Dec 2026 12:51:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5545E606A31A
+	for <linux-gpio@vger.kernel.org>; Wed,  2 Dec 2026 12:52:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5545E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iha55Nbd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF3C51F00896;
-	Wed,  2 Dec 2026 12:51:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796215892;
-	bh=+B7RCAif7PvIRxAoCuskiiSKd4/XcZxfTLOg+kA7D7g=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Iha55NbdnfE0N0UklffOVjC4aCJsh9vu3N0g1d00BrP+ejRSaubjfo15K3Wx+qNx2
-	 VococanspWYm+51jUX7VW2y2EBbmnkt8PS5gBtL1zt01LlMqZ71lU+A+TuhSEFKRAD
-	 AuJiOBasY4O2jnUqMPbtWBIQlAWnFqCsVeoPY2RDFIByeZFIWNzZMZhC/qy6W/BHT9
-	 A37rHhBrDYpzLVND8H+ElHON9hKsC2cgL6l85nVcV+KEae89frLB7k7Vz5EUwcUf9w
-	 8nWbFOWfX4GdBjE9+RqScjDfTAfoqzQnpK5gmfESevH6P4UwnGybGb4hYSSflzZSi0
-	 WmKgkruD7Gmbg==
-Message-ID: <sashiko-outbox-245810@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RESEND] i2c: i2c-gpio: Enhance driver for buses with
- shared SDA
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Anatoliy Oleinikov" <admin@wizle.tech>
-Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261202-i2c-gpio-shared-sda-v1-1-8b411d498d14@wizle.tech>
-References: <20261202-i2c-gpio-shared-sda-v1-1-8b411d498d14@wizle.tech>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 12:51:32 +0000
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=UNM8D2Bq
+Received: from user.localdomain (unknown [223.80.110.101])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 56d68c4a9;
+	Wed, 2 Dec 2026 20:52:47 +0800 (GMT+08:00)
+From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+To: linusw@kernel.org,
+	brgl@kernel.org,
+	frank.li@nxp.com,
+	s.hauer@pengutronix.de
+Cc: kernel@pengutronix.de,
+	festevam@gmail.com,
+	shawn.guo@linaro.org,
+	grant.likely@secretlab.ca,
+	arnd@arndb.de,
+	linux-gpio@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH] gpio: mxs: Fix potential stale handler on probe failure
+Date: Wed,  2 Dec 2026 20:52:46 +0800
+Message-Id: <20261202125246.182994-1-202300460064@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,80 +61,58 @@ List-Subscribe: <mailto:linux-gpio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa236d08f5f03a2kunm5977d17a4c675c
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDQx1LVkIZSEJOGkhCTkhIT1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
+	NDTFVKS0tVS1kG
+DKIM-Signature: a=rsa-sha256;
+	b=UNM8D2BqRwp8DhbSqIqsY5RdaJXjmQFGppEx7NeIDOqcBsN/sDLKMTIhvIDjIkZg1sY2r6uitLSt9iy0SCN38AzSoP2NTjsNJIbtoj44ksR652RNMi8TWalQEEMe9JXeOE5iFgOlslXmfzFxZ6Zu7s6D5wAPr46Quc00J2kU6Lo=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=VMP1zjOwJQvla3goUt/ib6mD/YUyNRn1B/vhyI1rnyo=;
+	h=date:mime-version:subject:message-id:from;
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] i2c: gpio: race in i2c_gpio_cleanup_line() unlocking before
-  gpiod_put()
---
+From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 
-commit dfec81ba8dfe460cb6648555affaacf28b81ef65
-Author: Anatoliy Oleinikov <admin@wizle.tech>
+The chained handler is installed before GPIO initialization and
+registration can fail. Those failures release the port without clearing
+the handler, leaving its handler data pointing to freed memory.
 
-i2c: i2c-gpio: Enhance driver for buses with shared SDA
+Install the handler after the last fallible initialization step.
 
-This commit generalizes the shared SCL line tracking and locking in
-i2c-gpio to also support sharing the SDA line across multiple I2C
-adapters.
+Fixes: 8d7cf8370d5f ("gpio/mxs: Change gpio-mxs into an upstanding gpio driver")
+Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+---
+ drivers/gpio/gpio-mxs.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-> diff --git a/drivers/i2c/busses/i2c-gpio.c b/drivers/i2c/busses/i2c-gpio.c
-> index 56d6847cbf6d7..40d7d0178af86 100644
-> --- a/drivers/i2c/busses/i2c-gpio.c
-> +++ b/drivers/i2c/busses/i2c-gpio.c
-[ ... ]
-> @@ -455,66 +480,76 @@ static bool i2c_gpio_scl_matches(struct i2c_gpio_sc=
-l_data *a, struct i2c_gpio_sc
-[ ... ]
-> -static void i2c_gpio_cleanup_scl(struct i2c_gpio_scl_data *scl)
-> +static void i2c_gpio_cleanup_line(struct i2c_gpio_line_data *line)
->  {
-> -	if (!refcount_dec_and_mutex_lock(&scl->ref, &i2c_gpio_scl_list_lock))
-> +	if (!refcount_dec_and_mutex_lock(&line->ref, &i2c_gpio_line_list_lock))
->  		return;
-> =20
-> -	list_del(&scl->list);
-> -	mutex_unlock(&i2c_gpio_scl_list_lock);
-> -	gpiod_put(scl->gpio);
-> -	i2c_gpio_free_scl(scl);
-> +	list_del(&line->list);
-> +	mutex_unlock(&i2c_gpio_line_list_lock);
-> +	gpiod_put(line->gpio);
-> +	i2c_gpio_free_line(line);
->  }
+diff --git a/drivers/gpio/gpio-mxs.c b/drivers/gpio/gpio-mxs.c
+index 09e16ce6a9fa..70039181da15 100644
+--- a/drivers/gpio/gpio-mxs.c
++++ b/drivers/gpio/gpio-mxs.c
+@@ -317,10 +317,6 @@ static int mxs_gpio_probe(struct platform_device *pdev)
+ 	if (err < 0)
+ 		goto out_irqdomain_remove;
+ 
+-	/* setup one handler for each entry */
+-	irq_set_chained_handler_and_data(port->irq, mxs_gpio_irq_handler,
+-					 port);
+-
+ 	config = (struct gpio_generic_chip_config) {
+ 		.dev = &pdev->dev,
+ 		.sz = 4,
+@@ -342,6 +338,10 @@ static int mxs_gpio_probe(struct platform_device *pdev)
+ 	if (err)
+ 		goto out_irqdomain_remove;
+ 
++	/* setup one handler for each entry */
++	irq_set_chained_handler_and_data(port->irq, mxs_gpio_irq_handler,
++					 port);
++
+ 	return 0;
+ 
+ out_irqdomain_remove:
 
-[Severity: Medium]
-Can a concurrent i2c_gpio_lookup_line() fail with -EBUSY if it runs
-between mutex_unlock(&i2c_gpio_line_list_lock) and gpiod_put(line->gpio)?
-
-With both SDA and SCL now going through i2c_gpio_lookup_line(), a probe
-that succeeds on SDA and hits -EPROBE_DEFER on SCL unwinds via
-err_cleanup_sda -> i2c_gpio_cleanup_line(priv->sda).  If another adapter
-sharing that SDA pin probes at the same time, the following interleaving
-can occur:
-
-CPU0                                  CPU1
-i2c_gpio_probe() [adapter A]          i2c_gpio_probe() [adapter B]
-  priv->sda =3D i2c_gpio_lookup_line()
-  priv->scl =3D i2c_gpio_lookup_line()
-    -> -EPROBE_DEFER
-  i2c_gpio_cleanup_line(priv->sda)
-    refcount_dec_and_mutex_lock()
-    list_del(&line->list)
-    mutex_unlock(&i2c_gpio_line_list_lock)
-                                      i2c_gpio_lookup_line("sda", ...)
-                                        lock(&i2c_gpio_line_list_lock)
-                                        // misses entry, adds new_line
-                                        unlock(&i2c_gpio_line_list_lock)
-                                        i2c_gpio_get_desc()
-                                          gpiod_get() -> -EBUSY
-    gpiod_put(line->gpio)
-
-Because the GPIO descriptor still has FLAG_REQUESTED set until
-gpiod_put() finishes, adapter B fails permanently with -EBUSY instead of
-deferring probe.  Calling gpiod_put(line->gpio) before removing the entry
-and unlocking i2c_gpio_line_list_lock (or clearing line->gpio under the
-lock before dropping it for gpiod_put()) would avoid this race.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-i2c-gpio-s=
-hared-sda-v1-1-8b411d498d14@wizle.tech?part=3D1
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
