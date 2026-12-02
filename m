@@ -1,88 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796206911;
-	b=lxZHq1YbT7yBWQAYpzqehMzyA6MjK9drJ3DdDNKrUqhaowjBD2xYVtLHE7g1VVQsq5p9
-	 2Pz0eWorncPWZXclPEUgcxbht5Bl/9zIE8VU/cHsn+hDTHm1/lVaLb77zFbEUzpuA59sa
-	 Rg4MwU8HZZq7FzUHxOdR9bTQmH5TlivhIrJK5z8iHDVe90ct7wu7iHPt9Q3q0S+PPqrvR
-	 sdbY/YrXn165jlCWP9WIxQPb1Gctp1B3LIufT6uVqVN+GzaiYAjA1sa5XP/5CecDHLU1w
-	 lc/EED6ce2LE9HK3dzl0OHennWx5zunadLFwvHqF/YHYQne7CAzMATEVqMnQXMvnEhw==
+	t=1796207941;
+	b=i/6YPXsqZrf837nHs1OVYlor7h2HdecqMb8rxR+8DN5qL3BE7dMpVMs3gSnA4RXzk/vo
+	 tfJzcu8aJ+UpotlSjbiWjVWgzDvKodr96Ed6qUDvFVeNk01VdPWd2Xht40Qqqk0+r+CXY
+	 xughFDiP3SkcOXJGN8vaH+41eHvj7rSpcg18SUQUTdPTiyUHwXyJzLWk+gtCKSqomRInD
+	 Mxyb3l4C7T6bd7dsI83hgjyoZC/jFUKc73qDeWtALSjrrM9bwDPparropigRdV1DW2Hdp
+	 dD1Y8nDeKMnReup0X0dn3af0RS8nc/JN7uiRc7PVDbwihnp18LeFtKhGaL/Qk3zIT8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206911;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796207941;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=MsZAqv8++J/gUsHpUybuu45lSpPUaNInQcKwOZnsMEk=;
-	b=hE3rGleA+9EB0swz+67FSEWn23OXNM431y3zjcwe0/ku4T1Q2MWCI2NzP7/GDsP2qwPs
-	 9utl6ZTaaZKdxKLchZTLMjdj8LeW3oxwJPskeO7xFpWI+U5cwlTCqum8K33b0b0Ejv8kP
-	 65yPOHulAuOezdprGyDlXz67TBUhGwjvY7USZB5J1fGDBsDtaLGgTjxUHO6hZxQ/uhIYV
-	 KvkzAznLPhqTLebRo8+BpyzQ8gwRISxdoSux9yy4gDELRuwVoPRBT6dN/sxlJt0ZNJpNz
-	 mB3tA5ogLL4nyDGIx5lzXjcX4OJ5EA5ukOAPgrCsKDsHEbpcDsa4oTIcamaLekki6+A==
+	bh=9Jnx+CB8Xf6i5KGRYDYpLtnxiB51uDnJMr0z3mV0DCU=;
+	b=TBkDHCjimTyRekLiH884v8B8mrz+TxVutEtjSA1iRZcS546AhOqZ4QbtU1MQFd9HVEBr
+	 ucX9DYpHeZC3mY9opZcquusI1eodDTB9We/x/XtBKsyNY74wzsB7Hl9GkMXZLnJXvjYkY
+	 Uwq3CQpm7EfLx+7r1YJCBlIgJqydpOE3WuupnMc9fx3dRgw4PW6Itic4pB1lQyi+Cxqsx
+	 I9vqp/SDGkXqMAbTE7O8K7pAFf9r99mfHLUrafGRC5zaPbjruxjH+Tj7XPOO22JhrsxWK
+	 PyKrELW670p29tgtagM6iq5RVdAo0zX2r5qZH9gXVU04ccwsaFhgPet+IkMCYAv5mXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=tuxon.dev;
-	spf=pass smtp.mailfrom=tuxon.dev;
-	dkim=pass header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256 header.s=google header.b=MDC2Ubn8;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dmarc=none header.from=jclark.com;
+	spf=pass smtp.mailfrom=jclark.com;
+	dkim=pass header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=T49g1jyL;
+	arc=none smtp.remote-ip=74.125.82.47
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E4D2606A329
-	for <linux-gpio@vger.kernel.org>; Wed,  2 Dec 2026 10:21:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E4D2606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tuxon.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tuxon.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDC3C606A688
+	for <linux-gpio@vger.kernel.org>; Wed,  2 Dec 2026 10:39:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDC3C606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jclark.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jclark.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256 header.s=google header.b=MDC2Ubn8
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb55cda775so77821215e9.0
-        for <linux-gpio@vger.kernel.org>; Wed, 02 Dec 2026 02:21:50 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=T49g1jyL
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-15ea896ddc8so20924299c88.0
+        for <linux-gpio@vger.kernel.org>; Wed, 02 Dec 2026 02:39:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tuxon.dev; s=google; t=1796206909; x=1796811709; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MsZAqv8++J/gUsHpUybuu45lSpPUaNInQcKwOZnsMEk=;
-        b=MDC2Ubn8RHEuxUwMOrYO5kg633q+Vhh/f3zHAA3DnMAy4HrVhp8wuPrcCwq7Uix83T
-         2dOR3Ieebhd8fp7oXU/vIVGTZJI8tHEweuBpeop6GOTKQq7CKxj8asdbVpG7d6ixMrv3
-         lwo23fu1FCps5R/5OZH4/SoHOlPbn/o6hw+ESC4+fFHTKzEDZaO3q8Dud+5F3nLiI3sc
-         s9th7bOAP7vd6Ihs7B7+P/Wv76REIJcZWRbApwEpuxQEy74+UiYoj5ACQzMU+TzvPle7
-         f6799IIjm+aKldvuJeFgLq06OLXzlFh3VienjH2rNZ/Crea55YZpaNTWdBhJKIQWaljx
-         sMwQ==
+        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1796207940; x=1796812740; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9Jnx+CB8Xf6i5KGRYDYpLtnxiB51uDnJMr0z3mV0DCU=;
+        b=T49g1jyLL/Hyuu/EprX4ybLWXmJAlWaCpQfOIRN9f/lSmj+RJgLFiEgI9vp8Vemext
+         igKMJftl2mgbp7JOuCgGN1Hnc0CPyjTRrvAPLMXeE8A+7wZH+50okGprZbirI3ul8Y65
+         0+H/hKQeJ7tuxWpXAdmT0rBxcoEKEwGeNNjxks9cDfoSWcAMNa1omYiGQK30gdS0EO1Z
+         sL8oACEzQOZ3XnAuoYnd6YM5xJ/Mi8bzh7OqvcB+/d3eXP+xL87hDhnTZ+DWuBiHJ9j9
+         BJEs+0tHbmsAHSnj5b392/cqwTPHV1XgNQDWFAkgO2Iqjj13fYYCDFHl+H2ZmSwlymbi
+         XpeQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796206909; x=1796811709;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796207940; x=1796812740;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MsZAqv8++J/gUsHpUybuu45lSpPUaNInQcKwOZnsMEk=;
-        b=fRcX39MVq0HFJLMTkDCJl38pSkkGen9NQpU5vMMctgkniQjyrDXMIbtoLcKQrjiTsM
-         NcMhc0o4Pay6mtmkBrvEvQXCABrknqKtQrI3vVR5c3rrkpfM0rFdI+wSR8veh60DQIDL
-         Uvgu46FVVIBVirsBcCGRtKHXCzj49UOWaWX6tF0ET/zCs+wg3tXuSEl09sSOo/glBbEB
-         P1NNpfsBuzelcgYe6GYNKKNKYXLjydavQ5wJao5KFXfeDIzfLvzj29D8ZjnwHnEs4j+M
-         +/Am0k+5zvmgXAITbJPRUiivKQB7gH6GUwB/Eoe3eULs0ryneKWGYo4OQrtQhj5weOsp
-         K+QQ==
-X-Forwarded-Encrypted: i=1; AL+hErH/oJA7fR8IDU7qRjUOJKsCWxvi4ilJVpvz8dCipsz1lsThcuJJwFEh2JQDe971KxNZkqc79M8LaJXE@vger.kernel.org
-X-Gm-Message-State: APuU4Z9ZE8yAppRy+Z5huHDQoycj2vo0AHk0iTSv1DhBW57HNhOllRwq
-	nXgA40kclZT/+2k7cO7K9A/tgy6+eJNKYcItMLoBHyH0q5joEQzGNPAHC0TE+E3LCxQ=
-X-Gm-Gg: AZFdTZeKcFMPJmTWNamoPruTBe3ivg+sVfRcokKE1GwEOBIUVPEWyVmjoFmyiEVbeG4
-	o8zWV4Ma6pO65Xw2e124EfZ9VbkAfTtY6gGwW90MQy5ghi/iGIK7BBikw6bSRHwWotMCx+mI1ND
-	Rg1SZno2NdTM3IjjHROuaT3am45IIw95vxm32YDoJAjnWS0ZTeEy3c137H/SoSseRpgxR5ve/64
-	iRR8tXJCMrPBrZpRj6jEs8MoEn5f1jKt7akpBfuSHS/Q3oE4ItaMq9xM48X/loVTAgaWJ2Oc+4s
-	GAecG2tZXsGlT3GpzMhswJTFW+MGIWw9xLG1haNWdW0wfZzxuIbqsC8+VtU+uVu9hr4pi2rycOZ
-	+FPgaHTBl7iVJqklSZnuomFh+U6vWqADizyIylsZw8xS2JuNpp8m21+1rNL6+pLDDtDopFu2t6A
-	D4v+v6uK2OE82KP4offAOgb4/gp39vdWICc7of+Z0QtQuPobgBLn09o7HFZZMe1FjJwnEMuYVwI
-	pkrNLKd/NW8p7Mzw7j6Y3AJD5MsXR6lbHR12pcwfRwPMo1LI0tI1+t9b+vO90vdE5E/d/RM/MsZ
-	xAQbvwGz/oWQGYTguOUNOz2k26GlP7Emu/tgYWVITsgtK0kqhWtx3s4e
-X-Received: by 2002:a05:600c:6749:b0:4bb:5d38:259f with SMTP id 5b1f17b1804b1-4bb8881099cmr748768165e9.12.1796206908678;
-        Wed, 02 Dec 2026 02:21:48 -0800 (PST)
-Received: from [192.168.50.4] ([82.78.167.114])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884ab091sm1470472875e9.11.2026.12.02.02.21.46
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 02:21:48 -0800 (PST)
-Message-ID: <5b0fdcb1-aaf1-4b1a-a774-99fc9d403b5a@tuxon.dev>
-Date: Wed, 2 Dec 2026 12:21:46 +0200
+        bh=9Jnx+CB8Xf6i5KGRYDYpLtnxiB51uDnJMr0z3mV0DCU=;
+        b=j3j8ahuKxUHazqdGNDLU4rEubfEnMxlZMG5FDW+WvVxYS7sWqRQ/QNUD9uOz22BZeX
+         tQVVxu9kKXRFw7lGybvyboa/xifCXTQEXkxDAYyEkf23U928c8GKecbZMwpvtNHSLsru
+         sL2EVNjX2Ps0IYeXA6yfs9mAlxq+kXuPdcLPi/7JgOH1rxhUbQC05dwYZk8VthIm3WYp
+         R6+2VD3VUq7LwWYypxxwjVIYwUNd0bu2zW4HsSw7xdmCaSJTmXMqdKUcA3jR9uLU4ZRO
+         MtXrm60tRQMv7wMskyYZSNjlDIfgLZ8JF0bluBSRaN1qWRPsN9lwhd+HbC4ra5pxxh7R
+         VBdA==
+X-Forwarded-Encrypted: i=1; AL+hErFNOGTZnwByNakkN7HYSNRnVa2EquFsgm1Oew/4vCvOtZIEouh+GBBaqF5fVPQBtDwwK1NE/YWz8qYQ@vger.kernel.org
+X-Gm-Message-State: APuU4Z97sHeFzUHP3TdovTZ4qXmeqSzREeIvXwhHFu4syW+xFAOcnxIk
+	xk/CCR2j1RbnlTIqZpvUE36AYuNPcCBuygma4as5gshp1aAOGMR4U4se1Bpk+cWNVw==
+X-Gm-Gg: AZFdTZeh/V2/1cvRsQ/MdV+Op42pjqfEdANIbS7KTlkqApSrZ7sL+E4pfynQupuaoMZ
+	DOEgKaVAMmPe5EADCL0Rk/oVteqFyaTGXvR3dZiBAIIm6+HONmbsZnHC5frZWCw8iTm3Dy2lldb
+	nDAUzc1PxXcfdH31POZa6TSTjLjdJzMm9iwoHXiucS9yEmFDhEZ3QpA+4xwdLGS1dNbTZdxcydF
+	CJrJ4p5lrLmdfFj1FupIh8QxYZPI7n5ozD1yaVaRBpsyKpDseWLzNa9O+BQ2hyYJHaxkhgvvoR2
+	R04rzcCF5IjeWY08feTMi7Csb7ZPRy+6cMG0afkHg4K/2HYMyo8kCMRnsxrPUfUt2h5UhN4A+Mj
+	ydZ0L/UVOBak7H5ch/7CCP7azGoaTr7N9ipYA+mE+fY3IenB6HkZ6JW2zomdZUrATU+WeHW+sXc
+	HlkwP45MF3h7yONVIfKcBgC6fMRNzlQskkk9Ud7IQiRUIuHfBMXP9JZ83n4/ukuLvZs3OG/vhjb
+	JeX9MqzN8lsXcPEPUQRllZIILfxJy/YIavtWS1E2UDq8edrlvlB5WppQE/w4B9luO27HPThThbR
+	/QvlNZSOI0OIlxnoixNv08pg8LK7FiI/FMumkEp3jfZADCKRnA2lqUNUnKGIGTyl/gyL5o+jHcb
+	eQbCVa5jHHelAwYZnNw==
+X-Received: by 2002:a05:7300:e9cd:20b0:387:2d4d:596e with SMTP id 5a478bee46e88-3872d4d5a9emr3714965eec.38.1796207939833;
+        Wed, 02 Dec 2026 02:38:59 -0800 (PST)
+Received: from cantal.lan ([58.136.75.118])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38707b612cbsm58172718eec.4.2026.12.02.02.38.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 02:38:59 -0800 (PST)
+From: James Clark <jjc@jclark.com>
+To: Arnd Bergmann <arnd@arndb.de>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>
+Cc: Thorsten Leemhuis <regressions@leemhuis.info>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Matthias Kaehlcke <mka@chromium.org>,
+	Robert Nelson <robertcnelson@gmail.com>,
+	soc@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	regressions@lists.linux.dev
+Subject: [PATCH] Revert "arm64: enable HAVE_SHARED_GPIOS for all ARM64 platforms"
+Date: Wed,  2 Dec 2026 17:38:53 +0700
+Message-ID: <20261202103853.3885406-1-jjc@jclark.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -92,103 +108,67 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/7] i3c: renesas: Fix zero I2C SCL rate on pure I3C
- buses
-To: Diogo Ivo <diogo.ivo.sx@renesas.com>,
- Wolfram Sang <wsa+renesas@sang-engineering.com>,
- Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Geert Uytterhoeven <geert+renesas@glider.be>,
- Magnus Damm <magnus.damm@gmail.com>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>
-Cc: linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
- linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, stable@vger.kernel.org
-References: <20261026-divo-ssgrlpcsrc-2966-i3c-v2-0-2e76b87209bb@renesas.com>
- <20261026-divo-ssgrlpcsrc-2966-i3c-v2-1-2e76b87209bb@renesas.com>
- <bd8014fe-6a77-445d-b73d-e87404638593@tuxon.dev>
- <d132b7e9-ead1-4f6b-a3c2-7240b89156ae@renesas.com>
-Content-Language: en-US
-From: claudiu beznea <claudiu.beznea@tuxon.dev>
-In-Reply-To: <d132b7e9-ead1-4f6b-a3c2-7240b89156ae@renesas.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-Hi, Diogo,
+This reverts commit f918e380449880824c415a39214b553aa7f64d5d.
 
-On 11/27/26 15:51, Diogo Ivo wrote:
-> On 11/27/2026 10:12 AM, claudiu beznea wrote:
->> Hi, Diogo,
->>
->> On 10/26/26 13:35, Diogo Ivo wrote:
->>> On a pure I3C bus there are no I2C devices, so the I3C core leaves
->>> bus->scl_rate.i2c at zero if i2c-scl-hz is not specified in DT.
->>> Deriving i2c_total_ticks from that zero rate programs a zero-width
->>> open-drain SCL into the STDBR open-drain fields, which are still used
->>> in pure I3C mode for example in DAA.
->>>
->>> Fall back to the 1 MHz FM+ limit instead, the fastest rate an I2C
->>> device could have, so that a sane open-drain timing is programmed.
->>>
->>> Fixes: d028219a9f14 ("i3c: master: Add basic driver for the Renesas I3C 
->>> controller")
->>> Cc: stable@vger.kernel.org
->>> Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
->>> Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
->>> ---
->>> Changes in v2:
->>>   - Substituted if/else with ternary operator
->>>   - Picked up R-b from Wolfram Sang
->>> ---
->>>   drivers/i3c/master/renesas-i3c.c | 10 +++++++++-
->>>   1 file changed, 9 insertions(+), 1 deletion(-)
->>>
->>> diff --git a/drivers/i3c/master/renesas-i3c.c b/drivers/i3c/master/ renesas- 
->>> i3c.c
->>> index 8b264f72e55c..78d0a2c4a19e 100644
->>> --- a/drivers/i3c/master/renesas-i3c.c
->>> +++ b/drivers/i3c/master/renesas-i3c.c
->>> @@ -579,7 +579,15 @@ static int renesas_i3c_bus_init(struct 
->>> i3c_master_controller *m)
->>>       if (!i3c->rate)
->>>           return -EINVAL;
->>> -    i2c_total_ticks = DIV_ROUND_UP(i3c->rate, bus->scl_rate.i2c);
->>> +    /*
->>> +     * A pure I3C bus has no I2C devices, so the I3C core leaves
->>> +     * scl_rate.i2c at zero if not explicitly defined in DT. The
->>> +     * open-drain SCL fields of STDBR, which are used for the DAA
->>> +     * pending read, are derived from it though, so fall back to
->>> +     * the 1 MHz FM+ limit instead of programming a zero-width clock.
->>> +     */
->>> +    i2c_total_ticks = DIV_ROUND_UP(i3c->rate,
->>> +                       bus->scl_rate.i2c ?: I3C_BUS_I2C_FM_PLUS_SCL_MAX_RATE);
->>
->> The manual (at lest the RZ/G3S, Rev.1.30) mentions on the documentation of 
->> BFCTL.FMPE bit:
->>
->> Set this bit to 1 when using the transmission rate within a range up to 1 Mbps 
->> (Fast-mode Plus [Fm+]) of the I3C-bus specification. Set this bit to 0 when 
->> using the transmission rate at other rates (up to 100 kbps [Sm], up to 400 kbps
->> [Fm]).
->>
->> In case the i2c_total_ticks = I3C_BUS_I2C_FM_PLUS_SCL_MAX_RATE should the 
->> BFCTL.FMPE bit also be set for the operation you mentioned? If so, maybe set 
->> the default to I3C_BUS_I2C_FM_SCL_MAX_RATE to avoid any further changes?
-> 
-> I checked the RZ/G3L manual Rev 1.00 and this same block about FMPE is there. 
-> However, in that case shouldn't this be applied to the whole driver? For example 
-> on a pure I3C bus with a bus speed of 12.5 MHz what
-> this section says is that the bit should be enabled. I checked the driver and 
-> neither the BFCTL register nor the FMPE bit in the register
-> are defined, so if I understand this correctly the FMPE bit seems like
-> something that should be addressed for the entire driver on a separate
-> patch and here we can keep this speed, but please correct me if I am wrong.
-You're right, it should be applied to the entire driver. I overlooked it. Sorry 
-for the noise.
+Since that commit, the BeagleY-AI no longer boots. The reset GPIO of its
+on-board USB hub is shared, so it is now handled by gpio-shared-proxy.
+This exposes a bug in onboard_usb_dev, which loops in deferred probing
+for about 90 seconds during boot, and systemd goes into emergency mode.
 
-Reviewed-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+A fix for onboard_usb_dev has been posted [1] but has not yet been
+reviewed. Revert this commit until the bug is fixed.
+
+Closes: https://lore.kernel.org/all/20261030114705.3159093-1-jjc@jclark.com/
+Link: https://lore.kernel.org/all/cover.1794018128.git.jjc@jclark.com/ [1]
+Link: https://lore.kernel.org/all/1f23ba10-a4d1-4d59-b869-1d29975cb852@leemhuis.info/
+Signed-off-by: James Clark <jjc@jclark.com>
+---
+I am sending this revert at the request of Thorsten Leemhuis, the Linux
+kernel regression tracker (see the last Link: above).
+
+Tested on a BeagleY-AI: with this revert on top of
+v7.4-rc5-48-g693c2e04e3f1, it boots normally.
+
+ arch/arm64/Kconfig           | 1 -
+ arch/arm64/Kconfig.platforms | 2 ++
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
+index 9b08b2457a55..dc4292f29a7f 100644
+--- a/arch/arm64/Kconfig
++++ b/arch/arm64/Kconfig
+@@ -196,7 +196,6 @@ config ARM64
+ 		if DYNAMIC_FTRACE_WITH_ARGS
+ 	select HAVE_SAMPLE_FTRACE_DIRECT
+ 	select HAVE_SAMPLE_FTRACE_DIRECT_MULTI
+-	select HAVE_SHARED_GPIOS
+ 	select HAVE_BUILDTIME_MCOUNT_SORT
+ 	select HAVE_EFFICIENT_UNALIGNED_ACCESS
+ 	select HAVE_EXIT_THREAD
+diff --git a/arch/arm64/Kconfig.platforms b/arch/arm64/Kconfig.platforms
+index 49dcd7be82ce..c52dc955df5f 100644
+--- a/arch/arm64/Kconfig.platforms
++++ b/arch/arm64/Kconfig.platforms
+@@ -37,6 +37,7 @@ config ARCH_APPLE
+ 	bool "Apple Silicon SoC family"
+ 	select APPLE_AIC
+ 	select APPLE_PMGR_PWRSTATE if PM
++	select HAVE_SHARED_GPIOS
+ 	help
+ 	  This enables support for Apple's in-house ARM SoC family, such
+ 	  as the Apple M1.
+@@ -336,6 +337,7 @@ config ARCH_QCOM
+ 	select GPIOLIB
+ 	select PINCTRL
+ 	select HAVE_PWRCTRL if PCI
++	select HAVE_SHARED_GPIOS
+ 	help
+ 	  This enables support for the ARMv8 based Qualcomm chipsets.
+ 
+
+base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
+-- 
+2.56.1
 
