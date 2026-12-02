@@ -1,57 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.162
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796205055;
-	b=JdqNm38WrPdipI9sbkpn1hfdzufjlfgA92VGj1VmKU6gGBRz9uNmlvkBF6OUgtQKts6W
-	 OWXPuUTqB3HI0EWHG0xAiDOBNXgbxibM+UGAMTeXdWAsqZex2cDWJOMg3dOET5cPW/NOX
-	 pGTEJg4Tbq1AXH0OdhWdqTWtpG3/FHy/cfbx/MLTJQQwlgD+k8moQ2OqESR9hysVgiDfk
-	 VmExfD8n/Ailjq+XkDYdY77ofrjWFHW3myGquL1oM2JanELVFC9m/KNkvI36iwHcNUZ2w
-	 ukkY6U75WbyzDp3tgvWweSrc5soq8Boe/CYLXvfuEn1bJeAKuNNbPDKT4AsY5BBqhLA==
+	t=1796206271;
+	b=jqQrdHQ3Mn/3v28rV6eYBk2MGsZYMO3DhGaVOQNPR+iY0Zw1KM8JPYd4nUV8Rq1eXhBI
+	 AoD2Fhid7nkKOkY4czs/gBk9kTyxcevT6Rd9Y8j8QSKIemptAF51AXYiQXCSzqXlcmhlq
+	 wM3m1ivIfGD80Or4VFoJYUsVrYvr1FCbSXn8XJU56GcuJakcQH43wzVt08MUsywyXrzkr
+	 6LCaa7weWbyEZQVu7hjzYlvZymLKCmLuBsNmnRfwxWpgWbzycVpbIbC3benoCmRSDcHP0
+	 f+nAbEZ036+SQxQGntXuZ7EJM0jtOpj/VDRvVFfJpjE43/2mFnhS3azlPLWRGG1dvPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205055;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=nVWUV+esR1a1pEcM+wXWUdj9JJc6+2GkENClF5l0p2Y=;
-	b=wMoci/5sIbzGO6bnemaqy3OGPr0mN6cgturECH5gePpATfV2DPfD6JvV9GFxuxu8KPq6
-	 +FtR/4WRX4tPhAFJ2BJRaJW5hRFNrw6z3kPhCFsJqoM1QC7i60jnNH/RYW+vFLS5Zv6iw
-	 mvYMSiQLxabmsHhUvuqudL3Z1hrG9gv6nEK3Mc9sRxhxUoiBaDPslZvdV+Mu9SIN8cF1T
-	 uJH6u/E5yuILvA+Dirp6r0rA1smlK0INhhBgZ40ZTDKHxgVqXIKgS/KUnrivTIux3NqCL
-	 ZZ/zTy1KR8a0vrwGG9K9BONotfBTN3NvKjI7zYM1eVznvA9cOYIAdwm/1kz2qQWb5jQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206271;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
+	 X-Rspamd-Queue-Id:X-NC-CID;
+	bh=tuBZgOzZhwkZERIhteRVm/EoENwCxuGVZT4DGG0KnCA=;
+	b=Fhw8OHqWWDfqMkSwFhVtKtoMumNSSTYwn7sAOWZAiFSxOoIpsaW77QYTrFyVit9eZBvj
+	 2zj4msgOnAVwg+Dl/H2mzTyFF2nIKuuwTDwqYPVRQPl6L1Sg5oPij25vTUtYwNGq5o9ge
+	 Q+56hsNDYU9W+9iJlQwOUdHN9/rza2n4ERdRpT+xFgORn3ozO2FfRVz6VFm8PTJ9EknVY
+	 SErfI9ym81uUnP11z+6RkSU8u/i1eMcaw7IolGhVDBe8hCSb/jXZrsHEWlj6WKyYLiSDG
+	 theTWSWJLpiAMFZAvDwxn8nkyRzzE5PSxudbNRnvHIJ1O9OYlmkeioMubPn6ax1tEBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nTnabEqk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=VJwDRjit;
+	arc=none smtp.remote-ip=188.68.63.162
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.162])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B76D4606A31A;
-	Wed,  2 Dec 2026 09:50:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DC3B60A5BCD;
+	Wed,  2 Dec 2026 10:11:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DC3B60A5BCD
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nTnabEqk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72C411F000C1;
-	Wed,  2 Dec 2026 09:50:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796205055;
-	bh=nVWUV+esR1a1pEcM+wXWUdj9JJc6+2GkENClF5l0p2Y=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nTnabEqkbfKP2qneuja98/DhcMrrxyDdnaaMRWVk6j5BGR9klnybRzvyUq852rlAd
-	 1ezfs3TvSRfq7H0szr5oxLsUcKSpw7jFF0JvTrgi5/PO6x/iiwNiooCimrtDBMHK5h
-	 TAGDObuOETbIU567Pl2kn7vptLJxSGueEkGM4qvO1n0CEGZv3fwLkjVGwACw1tnq4b
-	 Po2+dqYDjqhZExHGBfnc6zj7mFZ5oOfI274bjjgiQC/La+D+apNYL4TZx9yjVREf7f
-	 lN5idq11nivdlDhJF7VwDBOTv6j9ueKXKEZD0zFiJKmzqhAEp1EZG6V/5rjSoUjuM6
-	 dpNMJVA5/sdeA==
-Message-ID: <sashiko-outbox-245365@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 02/12] pinctrl: imx: Validate pin_id in
- imx_pinctrl_parse_pin_mmio()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lee Jones" <lee@kernel.org>, linux-gpio@vger.kernel.org, imx@lists.linux.dev
-Cc: Frank.Li@kernel.org
-In-Reply-To: <3ff7bc09afe8aee89aa7ddc76acd1a0cf4e1dc87.1796203691.git.lee@kernel.org>
-References: <cover.1796203691.git.lee@kernel.org>
- <3ff7bc09afe8aee89aa7ddc76acd1a0cf4e1dc87.1796203691.git.lee@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 09:50:55 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=VJwDRjit
+Received: from mors-relay-8201.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jfYRh4WW2z45n4;
+	Wed,  2 Dec 2026 11:10:40 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1796206240;
+	bh=1dh3s0BHd1Ih4FUoV3js23g+mj1Sd825yYUVZyhqnmc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=VJwDRjith/ustDQZr7zqb7qSh4kiN1Ra4DUAWtAauE+m/SjLj7I3EdedmXsZyiL9m
+	 CH/H7Zd/VaXV6ILLmSUskNNl4MqZNkjbHQ9iSqvTYTojEjIG8b8toA2Q6rE+81skAG
+	 iy3mjjEi2p8l1V9z0FfAuhIkTPrn4Zcti9cWYO9IuQNbtOUHpP/AoSQs5mnUtN+lB7
+	 oN2BgquUzXddITknqc7POQTINOBk9BAxFSJ9hlKnvLb+R+BklL5QJa/Qd0h1yrFMyN
+	 tAxF44iXcIZqbHhWoDHsOuZ3+XZ5ZUO8BIi2gxlInqR/v25SF/FXzxO3/SUqMnI3Wb
+	 duDRuWSqXpYXg==
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jfYRh3mctz4DQq;
+	Wed,  2 Dec 2026 11:10:40 +0100 (CET)
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jfYRf5159z8sgw;
+	Wed,  2 Dec 2026 11:10:38 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 396E15F9D2;
+	Wed,  2 Dec 2026 11:10:32 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <1f23ba10-a4d1-4d59-b869-1d29975cb852@leemhuis.info>
+Date: Wed, 2 Dec 2026 11:10:30 +0100
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -60,79 +73,53 @@ List-Subscribe: <mailto:linux-gpio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 2/2] usb: misc: onboard_usb_dev: don't defer probing
+ after the device is configured
+To: James Clark <jjc@jclark.com>
+Cc: Alan Stern <stern@rowland.harvard.edu>,
+ Matthias Kaehlcke <mka@chromium.org>, Johan Hovold <johan@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Bastien Nocera <hadess@hadess.net>, Arnd Bergmann <arnd@arndb.de>,
+ Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+ Douglas Anderson <dianders@chromium.org>,
+ Robert Nelson <robertcnelson@gmail.com>, linux-usb@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
+ regressions@lists.linux.dev
+References: <cover.1794018128.git.jjc@jclark.com>
+ <e0e60a57c500ffbdb6addc268d41b7dcc4cf6c4a.1794018128.git.jjc@jclark.com>
+ <6c9a5589-914f-4330-b3cc-4ccd7d82fb59@leemhuis.info>
+ <2026120143-earplugs-cyclic-e886@gregkh>
+ <9a10ba9d-d6b1-4d85-9b38-eb1e2acba09b@leemhuis.info>
+ <20261201115842.3173386-1-jjc@jclark.com>
+ <2026120147-snuff-praying-afca@gregkh>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <2026120147-snuff-praying-afca@gregkh>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-PPP-Message-ID: <179620623285.800880.4385033503100878381@mxe9fb.netcup.net>
+X-Rspamd-Server: rspamd-worker-8404
+X-Rspamd-Queue-Id: 396E15F9D2
+X-NC-CID: qCoKpFAGaM9HKXJ9R//oG3yhREiXYj79/2Eme2oz9/+ByeMH/Z0=
 
-Thank you for your contribution! Sashiko AI review found no new issues
-in this patch, but noticed 1 related pre-existing issue it does not
-introduce:
-- [High] pinctrl: imx: unhandled errors in imx_pinctrl_probe_dt() [1]
---
+On 12/1/26 13:41, Greg Kroah-Hartman wrote:> On Tue, Dec 01, 2026 at
+06:58:42PM +0700, James Clark wrote:
+>> On Tue, Dec 01, 2026 at 12:53:09PM +0100, Thorsten Leemhuis wrote:
+>>> See "On the BeagleY-AI, this results in a probe loop, which has broken
+>>> booting since commit f918e3804498 [...]" quoted above, which is a
+>>> 7.4-rc1 commit.
+>>
+>> That's right. The bug in onboard_usb_dev is old, but the regression is
+>> new: the BeagleY-AI boots with 7.3 and stops booting with 7.4-rc1
+>> because of f918e3804498.
+>>
+>> Maybe the best solution at this point is to revert f918e3804498.
+> 
+> That's fine with me, it's not a USB patch :)
 
-commit 6b0819d145656fd0c5efa904a33b1bacd1462e80
-Author: Lee Jones <lee@kernel.org>
+James, given that we get closer to -rc6 and you seem to known how to
+submit patches, could you be so kind to submit such a revert?
 
-pinctrl: imx: Validate pin_id in imx_pinctrl_parse_pin_mmio()
-
-This commit bounds-checks the derived pin_id against info->npins in
-imx_pinctrl_parse_pin_mmio() and propagates -EINVAL to
-imx_pinctrl_parse_groups().
-
-> diff --git a/drivers/pinctrl/freescale/pinctrl-imx.c b/drivers/pinctrl/fr=
-eescale/pinctrl-imx.c
-> index ebcce9aeac8c3..0a825f58448f9 100644
-> --- a/drivers/pinctrl/freescale/pinctrl-imx.c
-> +++ b/drivers/pinctrl/freescale/pinctrl-imx.c
-
-[ ... ]
-
-> @@ -611,10 +621,16 @@ static int imx_pinctrl_parse_groups(struct device_n=
-ode *np,
-> =20
->  	for (i =3D 0; i < grp->grp.npins; i++) {
->  		pin =3D &((struct imx_pin *)(grp->data))[i];
-> -		if (info->flags & IMX_USE_SCU)
-> +		if (info->flags & IMX_USE_SCU) {
->  			info->imx_pinctrl_parse_pin(ipctl, &pins[i], pin, &list);
-> -		else
-> -			imx_pinctrl_parse_pin_mmio(ipctl, &pins[i], pin, &list, np);
-> +		} else {
-> +			int ret;
-> +
-> +			ret =3D imx_pinctrl_parse_pin_mmio(ipctl, &pins[i], pin,
-> +							 &list, np);
-> +			if (ret)
-> +				return ret;
-> +		}
->  	}
-> =20
->  	return 0;
-
-[Severity: High]
-This problem wasn't introduced by this patch, but can returning an error
-from imx_pinctrl_parse_groups() leave a partially initialized group
-registered in pin_group_tree [1]?
-
-imx_pinctrl_parse_functions() inserts grp into pctl->pin_group_tree and
-then calls imx_pinctrl_parse_groups() without checking its return value,
-and imx_pinctrl_probe_dt() likewise ignores the return value of
-imx_pinctrl_parse_functions():
-
-drivers/pinctrl/freescale/pinctrl-imx.c:imx_pinctrl_parse_functions() {
-	...
-		radix_tree_insert(&pctl->pin_group_tree,
-				  ipctl->group_index++, grp);
-		mutex_unlock(&ipctl->mutex);
-
-		imx_pinctrl_parse_groups(child, grp, ipctl, i++);
-	}
-}
-
-If imx_pinctrl_parse_groups() fails before allocating grp->data or
-grp->grp.pins (or if a later pin entry fails after only part of the group
-is populated), probing still succeeds and later group activation such as
-imx_pmx_set() can dereference a NULL or unpopulated pin array.
-
-[1] https://sashiko.dev/#/bug/linux-70c60bc4-5868-4c94-b1bb-7073f7a3316c
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796203691.gi=
-t.lee@kernel.org?part=3D2
+Ciao, Thorsten
