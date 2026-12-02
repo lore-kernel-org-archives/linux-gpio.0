@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796219273;
-	b=eeuTDcJqnYqOaNOcYsQjSfZAwPaunVjMPxHNap9l7g8wcvZXuF/K3wipTEsm+sz/PYEC
-	 Ezrm39/TFNdafXA9/x9iY+c5rLzixxpYNleI/B5LpOfdRcqNRXdY5t9Q5TeGw14AU+8ZW
-	 OnyI1jPoSVSCH6T3cLVrT8IDlrxxmmPUwRqnsIOfIa/1CsvtIcfCEgwOX76roOudp/0Zf
-	 WD6b8CfaQRmNDzQkJ+SLtUO4mgSVx7UGdRg4jaAl8gegEDFc6alsJtC/U/n38dmxBPB5v
-	 lDps4DiBnHNrBlJwoia5R8qEw/naS3Ie2Fhsc8BRA+Z+8vhhKcBY3idMXqCEpv3NU+A==
+	t=1796219681;
+	b=D1yqUfkp6Hh7THCmvtXalJIdyJEiAYjXqsxMHXd9DTPUspz8f69byzLXxd9E7lcGKEfz
+	 XQ2Gc16P98AFoeAE7jKVYPRdvwPJofmZ44GuuoYoKI/ThgxMe4PAqWEayIEZqRBKAplm/
+	 5WN+I29l9ugjMhmd+DgRX4HvH3Nij/jDrViPoXRBppEbibRH+Ma9d0Q/kjJWZAY5T9IZh
+	 g8/r9wJitlCpl730QN7rMWSgbmUuzBRRgMIKvjaJb5PqpCXNZG7k6XLSelxxbmT8lHPSu
+	 0t2d13zsb2SViHohTSmbrQYyzgWB/+GjA3JtOQCLHGSNStefN577m5sC3SjRcR+gjZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796219273;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=IZUn6xKX4LUiLOAipGV4roggeuqvcX3g8sdii5LlaEw=;
-	b=wYLD/FW6kx1ZjpeyCBUQ0hxWB8kSpqmQaLb0x35Zpl71LvnQB8/mdAkTtBWBS7mRgzhY
-	 wEIPOQ8/Y9mtm8r2bND/nxRdM3g9ruSVcALqpri+C87OK//eM0LWzohcRtU+Ko88e7Exh
-	 buMpcYlczpWkR3Kd16u4/nFw4fRYxkD7Yws3mrWBMlCLSQmu5oti7Mfdmt3W64FfBsIhq
-	 /41zL9DMnuHo2o4O+OFk4+B76fHKV81EcIykJYtbU5qGFrDbi1EkCsb09CchWT0hkSQya
-	 APScjNB1i9/BeAgxBTbsc1Ha46EKUY2pXSqwHVPUY1h3JrQQqeDK8YADm09Qup63Ibw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796219681;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Eyo0yw3K1mcSoEpW+gxJK8YAIfJls702b4PhtIZ9mIc=;
+	b=LzvpauFlcyoJgHsxfe+tHm4Do5/BRt8R5nbSH0WDCFMYZy3oFJBLMJsJ6/4kRXQ322gt
+	 s/2d/sBs4ddDcj/pXIxT74QOxLsdVHDw/kRc3vFnsFmnVLdOGPTqKQtBfVqoZJTFEAzml
+	 TphXyUp8wjMgdv3khvUK6b3GkR92QuddqODsQD9sQMenLSPCj4r/cLOjuggLn1KsfhN4e
+	 QENrGsV7FCwygfQvQ9VqCksxbo0kh0IsBCEZ/AmxIh4rdjzuwg2nwUwHuigzpB9a3DbtT
+	 k1I+HycYQRiV+f08Y4SRD+r1wv2ko4hwsgWPx0VekbgWrXQehpDSaldaxTnCZc0nl0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZRg49c4G;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Swa0Pv32;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47DE1606A322
-	for <linux-gpio@vger.kernel.org>; Wed,  2 Dec 2026 13:47:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C0C5606A322
+	for <linux-gpio@vger.kernel.org>; Wed,  2 Dec 2026 13:54:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZRg49c4G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 924B81F0089F
-	for <linux-gpio@vger.kernel.org>; Wed,  2 Dec 2026 13:47:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Swa0Pv32
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF7BD1F0089F
+	for <linux-gpio@vger.kernel.org>; Wed,  2 Dec 2026 13:54:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796219272;
-	bh=IZUn6xKX4LUiLOAipGV4roggeuqvcX3g8sdii5LlaEw=;
+	s=k20260515; t=1796219680;
+	bh=Eyo0yw3K1mcSoEpW+gxJK8YAIfJls702b4PhtIZ9mIc=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=ZRg49c4GOGzSCKWKzwWolGs7EKlvtF5SAbQdZ4xIOxHwGjHVo4pMT+hewHw8hq7nP
-	 AKWI8b5iIpZJUhz5gCdISNVJB2ZXrgB21u6m9IQZx0BVhmiSRMygG3EUCMRoajm78d
-	 BUjQRE0C65QEHBCtftW/2Rt6T+tcXNa3W59Rety2kf+WmFmY3uGB1KlpZZHj4vFJBj
-	 +ka1nOW/8p06rxiWdK1ps48P+tOAt34X03POnl3vqNuIKwhhTFdPFyNSohby7r8yf+
-	 4drlPs5ud35FMOQMJcyrqxAtNcqaR9XPdknnsFbJWl5P1ogxKN7fULI4QleIS/DlBr
-	 z/HLk6hwYibNg==
-Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5bccecba199so12574659e87.1
-        for <linux-gpio@vger.kernel.org>; Wed, 02 Dec 2026 05:47:52 -0800 (PST)
-X-Gm-Message-State: APuU4Z8d4lD5w/r+VO1mfUvVrtfRjYPaYZZpIIHlKQC+FVK3LvodKUZA
-	Bv+Pxp8E1TZbPfkSag0rPkkfyYvRGCSJs+WjiupD6FTpTPeLPMYBPAYjlif+uKhYEd4vn5JjVHr
-	/hHzcRnZe64t7nsIozNGemCn3DnkmaWA=
-X-Received: by 2002:a05:6512:3f03:b0:5bf:e7af:8db6 with SMTP id
- 2adb3069b0e04-5c1bc7c3b6bmr15546332e87.15.1796219271461; Wed, 02 Dec 2026
- 05:47:51 -0800 (PST)
+	b=Swa0Pv329kQznOCNhW7woC6Gw8vjCRkat9uKhQ+AkWGcveysqq7+0XA9ooThmaDJi
+	 rlcBrBhKeUOghM3rCK9nADQ05gltoIqnNvQjmsD7sshu3qKxM1sDQdbAS/Y3cxPcbV
+	 p1ZTYjCHMGO1G1aGRR8C5/jYPeLaD3u+LTgDLbLVXcPjZISUJjagAmH5OWVWB6yNQ+
+	 GkRRfZPOSmGwmPRq7a31E4l8OguyaOq2rFngBpyObkm7uz9TB3h4ls+p3mKzOV76JG
+	 wySUqsQzUQdeDnW8Pa/BBxxcBC/s7FhALrCTrtUaIX91/NBwzgFtFuK7Al4yLq8PR9
+	 6EcupLZx5gqLw==
+Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3ae2ab35d82so108547371fa.0
+        for <linux-gpio@vger.kernel.org>; Wed, 02 Dec 2026 05:54:40 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErE6sKUBCWkgnXly/wfpEa7JMaqRhsCYlJcBEJUVzwBGjAJn7YgtY/3O6WnoY6VySMsZyM/EVStgYXdj@vger.kernel.org
+X-Gm-Message-State: APuU4Z/fj27G5RpQNNHwiebIx/w80L3Wf1MxL7qPLRYKpi3m+V8ccGg0
+	cgC3nY4J4v9wypQFe263/c+CXDx/R+cmFNDBbkhjN682sUcT64hI7RLUapfSp45hFB3zOEUFCJQ
+	kBjgJ4gORqzMD2J61dk2HGcBs6r+63D4=
+X-Received: by 2002:a05:6512:1093:b0:5c0:46a:af07 with SMTP id
+ 2adb3069b0e04-5c1bc7dece9mr12181397e87.24.1796219679528; Wed, 02 Dec 2026
+ 05:54:39 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -58,29 +59,57 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201165751.2692571-1-sudeep.holla@kernel.org>
-In-Reply-To: <20261201165751.2692571-1-sudeep.holla@kernel.org>
+References: <20261123-clegoffic-pinctrl-scmi-gpio-v3-0-d61f039be008@baylibre.com>
+In-Reply-To: <20261123-clegoffic-pinctrl-scmi-gpio-v3-0-d61f039be008@baylibre.com>
 From: Linus Walleij <linusw@kernel.org>
-Date: Wed, 2 Dec 2026 14:47:39 +0100
-X-Gmail-Original-Message-ID: <CAD++jLmfHeKkRzDddFQ-popPEBpdsXvdzX_ZY3YXUO1D4SPMdQ@mail.gmail.com>
-X-Gm-Features: Aa3M54oGHQ7KoeWhi3FoLUYgrEXavb3lfGaszZ19H37LinS38jUppH8CrPu1LZg
-Message-ID: <CAD++jLmfHeKkRzDddFQ-popPEBpdsXvdzX_ZY3YXUO1D4SPMdQ@mail.gmail.com>
-Subject: Re: [GIT PULL] Immutable branch between SCMI and pinctrl due for the
- v7.5 merge window
-To: Sudeep Holla <sudeep.holla@kernel.org>
-Cc: linux-gpio@vger.kernel.org, ALKML <linux-arm-kernel@lists.infradead.org>, 
-	Arnd Bergmann <arnd@kernel.org>
+Date: Wed, 2 Dec 2026 14:54:26 +0100
+X-Gmail-Original-Message-ID: <CAD++jL=aUNbdTPhMsTAfnQDro6DFD0p+L1VNnEAe05UNM_p+pw@mail.gmail.com>
+X-Gm-Features: Aa3M54q3QJCPj0HxgFb75L-ljTuTudwxeKIyTfgD9odIqCachdjRw7e0PfM9YQo
+Message-ID: <CAD++jL=aUNbdTPhMsTAfnQDro6DFD0p+L1VNnEAe05UNM_p+pw@mail.gmail.com>
+Subject: Re: [PATCH v3 00/10] pinctrl: scmi: fixes and GPIO function support
+To: =?UTF-8?Q?Cl=C3=A9ment_Le_Goffic?= <clegoffic@baylibre.com>
+Cc: Sudeep Holla <sudeep.holla@kernel.org>, Cristian Marussi <cristian.marussi@arm.com>, 
+	Peng Fan <peng.fan@nxp.com>, Oleksii Moisieiev <oleksii_moisieiev@epam.com>, 
+	Andy Shevchenko <andy@kernel.org>, Dhruva Gole <d-gole@ti.com>, Bartosz Golaszewski <brgl@kernel.org>, 
+	arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Geert Uytterhoeven <geert@linux-m68k.org>, 
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 1, 2026 at 5:57=E2=80=AFPM Sudeep Holla <sudeep.holla@kernel.or=
-g> wrote:
+Hi Cl=C3=A9ment,
 
-> As discussed in [1], here is the requested branch.
+On Mon, Nov 23, 2026 at 4:21=E2=80=AFPM Cl=C3=A9ment Le Goffic
+<clegoffic@baylibre.com> wrote:
 
-Pulled in as prerequisite, I'll apply the pinctrl patches on top.
+> Cl=C3=A9ment Le Goffic (10):
+>       pinctrl: scmi: report an off setting as not set
+>       pinctrl: scmi: refuse an inexact drive strength in milliamperes
 
-Thanks a lot Sudeep, much appreciated!
+Those already applied.
+
+>       firmware: arm_scmi: stop reading past PINCTRL_LIST_ASSOCIATIONS rep=
+lies
+>       firmware: arm_scmi: report the pin-only and GPIO flags of functions
+(...)
+>       firmware: arm_scmi: add an operation to set the function of a singl=
+e pin
+
+I pulled in these from Sudeep's branch.
+
+>       pinctrl: scmi: give no groups to pin-only functions
+(...)
+>       pinctrl: scmi: mark the GPIO functions
+>       pinctrl: scmi: report whether a function is GPIO
+>       pinctrl: scmi: select the GPIO function on GPIO requests
+
+Applied on top of Sudeep's branch.
+
+>       pinctrl: scmi: convert the drive strength with MICRO / MILLI
+
+I applied this for fixes, because otherwise conflicts ensue,
+also it is small.
 
 Yours,
 Linus Walleij
