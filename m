@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796245664;
-	b=VI5B9VltvQE5LsURIDIyL5uTZuZ45YIg8cEFhKr+miFKjhk9uU2Xv0l5pvwX2PQQ6JjW
-	 U+1Sae6K2eoX89HHhdFW0hKQEwijvhSHlOR6eKvDOP/wRP8zNumwBShgC8zobjIEolKSF
-	 svc+dkcSKovP/s7NZiRHlg618DpS1fpwqd+wKJLayB67FRhj+eo9COCzHGUwHmfSsarWV
-	 /mARfR/qSSXIDpOEe2WtynBkwgv6yH1QF77f2G3LQ2IwVUzFNZPu/OBj47+wLei/fms6X
-	 xpD6tFcv7vqv9/RYPSlIje2C/rgrGrvKGbM9y0AGtGuCnoitAvZcwaeYQZN0plPoK9w==
+	b=Of59+BNnPpj9F1wJflllwZ6WYeFwozIxZM5H2DSKb9b8xiKSRsBlV4g/zp1RaLjS7+H0
+	 K8X/VIof+GC5n9ozwyrwx2rEeIakB6wR8rQwKjlvmqRwOoavriH1DnhoBOq44aRwUuWpM
+	 6Zl6c2ZJquuGZhENA0Gbmp+/JzJ9Vw5KZX/rFOoCCBFucrY4Or738RJps12Bcmt047hr7
+	 mC/5GTt1EBYmLHcu7FDc08IGX7uj8vtLYtVFmfy3bndPPisLsZ56IuWkJRqDlwb3A67BB
+	 1oljjBpw1zh6uG6L2lrjb6t9gCi6VlMCGbKIzfXcXjqpyv6yzAIjHEbT6gqUNrWGb9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796245664;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=7X39u5HHqY9CrWsPOUav56QrMs/L5mYXWAIgVNgvqBA=;
-	b=MQICb/mNmq1NY3Z5Dbg0esO8aRl5nbVLvAfopvIrnBOfDwoNsgrm0h3UJxzanucwCyfz
-	 GHTMgAFqK8KKiG3qWv+bDUjXVe8pKZWEW1q6rqf0aNxYo5mPn7PARmo93erSADCUXbuSl
-	 49YYW75WWkmTWjJOoqoaw3GoluppFFhKhwR20Pn2Y+9NfRudaNfwtahzpd7v+Qe7O1cP8
-	 os4lZJTgrBm82vcugrYY+Xl7gNHrVcnlmgy5lMIy3mZzO7Y9rYHqbPS5eYEfmLwu8SZbK
-	 8L71goC9BnbCx8d+i2+UzxNX8I4L76cTI6WAgqWovIpCzfpZTGvuElniKyp/R5tEkBA==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=EV8NTlk62F3tJujad7dxL2lp45j408Q7ICH01fDmPEw=;
+	b=j6RSWpgxR9OSZ+k/7MwMAwgLmYbz/C8QPokcQj+SGoAEJK97/MPBXPO+DHuZO15BGC7q
+	 DH99ZjuCwDQGto5NONPSEy99cKDP36AiQYdoJ3AJm3JzlSbumWzXy0oCoFy1jrzwCUx2G
+	 O/oTAAnPj9gPPd0qCUewXz+8qAf6u+lMmAbIcv1zwfZlI4vBEmRTXeUPSjWZrDDQ8AzlA
+	 YZRivAExROdYDlSQ/Vg3YxH8DO8MPAadwUCBk+oBVovF7y3wjd2NZclOKp6dVRKQy4Chf
+	 KBDysTz8lrZGglz7QHJCIW4KMB/H0qeDA6dAKoUprhVkV46rKwScPUbgG7eFoVtAI6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u8BLXl7F;
-	arc=none smtp.remote-ip=209.85.167.178
-Received: from mail-oi1-f178.google.com (mail-oi1-f178.google.com [209.85.167.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=duKGv6rZ;
+	arc=none smtp.remote-ip=209.85.167.175
+Received: from mail-oi1-f175.google.com (mail-oi1-f175.google.com [209.85.167.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEE57606A322
-	for <linux-gpio@vger.kernel.org>; Wed,  2 Dec 2026 21:07:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEE57606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CCCD606A32C
+	for <linux-gpio@vger.kernel.org>; Wed,  2 Dec 2026 21:07:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CCCD606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u8BLXl7F
-Received: by mail-oi1-f178.google.com with SMTP id 5614622812f47-53ec92375d2so7911430b6e.1
-        for <linux-gpio@vger.kernel.org>; Wed, 02 Dec 2026 13:07:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=duKGv6rZ
+Received: by mail-oi1-f175.google.com with SMTP id 5614622812f47-53c156ba662so7707347b6e.1
+        for <linux-gpio@vger.kernel.org>; Wed, 02 Dec 2026 13:07:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796245662; x=1796850462; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=7X39u5HHqY9CrWsPOUav56QrMs/L5mYXWAIgVNgvqBA=;
-        b=u8BLXl7FLcGW0hhAj6hwAlc+Gcy7RAlyZHaNpsBpLXGg8f2z5RQJBNwvzZuDDPCfw5
-         i7sB3JQPic8jlodjVIMvn8r3VuIqIKbz8Id2dIBH12IJhCZ/dLtUX+GDxN6+FKPYgWfx
-         M3i9al+GUSq5hWwBZ9DxNn+mm33G8x7AwJNcJYiYZPV4vqecaJZzIxHgaWZLrEaOTaa5
-         7ua8Ky2kxmMLwdiNyzrnWfRAmlvhDGLIIvBkLklnuoqXkgl5rgVLZknyAjn7l/DRR5cv
-         TLZm0jXiFFbLIVIk/OQQhX4sYCfP9m9mMSoenpVyt2mstjgn7C3NT/snzV/fymmahSFR
-         oaVw==
+        d=gmail.com; s=20260707; t=1796245663; x=1796850463; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EV8NTlk62F3tJujad7dxL2lp45j408Q7ICH01fDmPEw=;
+        b=duKGv6rZeoWgFyU6FKrdhzKkWjN94htvY5zv4lnNKQKaneJiDDIRoFCMgpHL/ZDlZl
+         elFK4cg4prRvVj++ZOKAM1w2IjBQ5Lit8UO6QGSLNQCXZWSbyuxwA+D3i9WGEWlghBGG
+         amjUdg4gkAiQ0Jjjn0RYr+n9ZKd7rRJV40h6YAcUsm6oo0B3U5JLiKG7SpTH2wumIoWM
+         gl/NmsuNh22/mYw1dupoEZpZBh9WiRHOp/6acPlS5tFOkUu/shrsQrPf4VES2B9lA5PG
+         ae7F4j7f+afaoNFtXQXftAduVOSJjTrIN4ZMzCr5D2FhMHVAg4EShLgQmFhi61YQAgbH
+         dFwQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796245662; x=1796850462;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=7X39u5HHqY9CrWsPOUav56QrMs/L5mYXWAIgVNgvqBA=;
-        b=xj9B2SGP2VXREOAUREFA/P74Kbkc0A5PF0APKLls1hxUH/k86tR2yZBVvwXL7syFWt
-         nJI2FYr5jP7OZNdzSgggSD61E7caRrAX0VZmG+jqaeicwaHxRrpH37YFJYsQQJITFP9E
-         xnlDPB28vv9vzZJETBnpVbgfTgBX12fiZfwviYMTQcUJz6lpcvjeKMZ9/ZXRDCs3QSxY
-         Q6zLZhz/twJOCo8Um9PDUm3cffrUUR/Bm5T4cW1H7b216N3M34Qx2giFVTniUKcBEAvv
-         lPxkRTPWRwYa77vyKRUQ/ZvZsNJOE8J43AJiT3RL2FATJ5D/MZGGCsN2HkPQvwOOEB9V
-         DazQ==
-X-Forwarded-Encrypted: i=1; AL+hErFK3OVybHRFaqtN+98IW2+07Ve1uLHBxeyhhnu4fBxn8J1cRtMmxG4/gqB1qI5/FLoTPOe62jUKDArA@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Fgri2Y75UGFHXCYs34uIIL6Ht5GzwCLB/xcyrftaBPfT5blt0
-	YIRAJf4/ADfZ9rSRIeENCZX8uWJO4QlF4znmH8P4P0LapudKhcib9bGJ
-X-Gm-Gg: AZFdTZcj3bYHk3On0wRVa3i+qe4UtA9q9YNDMxxWET7T/3c6OarMp0N5iUQz/CHXRQ4
-	4nEArABrR0ZfkLCX5wqzwjPck+H/fxQOytaPnoDQh6qK3x+v/vwTNbwJQtiN0DWxmVTgYJ8YDmp
-	ayBctZRxpz7ARaQf8Q7miyt6Yq5uda3zeJXwM6qHuTLuzD1lEHTzzxYVhII5r3nrf/i4LtJIbwY
-	s8aFgd1T26ChZ9AF/OudH1eRYbV4Z4paC5lHq8phLySHtHVcKF/K23jhBxZhsx4GTg8Rxn+M3NG
-	WH+1pmfjqVfuhOEu4GCijqgI8QXUguH/A1IZ2J/W3jsRgMWvjX/YQ1mtoGZNRC55H8dfUNCfFQ2
-	tOACsFkduMrONR/zeKo9awTKO5LK5OnuF7qumz5kBRt+97t2jXZ2ltCl2EFRk2jvgWwyOzIs7bO
-	Y1Ng/GJ/M2D/+0IHGjhxSqmc5sgwELFMTzXQ5gSNEIyDRN4h8XRJ697ocGZ6GHtAQ89MXeuLjlv
-	zilCsiQ5MNIU27RGcW0wTPoU2vLwp46A16RlDeCCHgBrQjn6UERJ2A3l4pBDQcPB/rhVM8gzCI6
-	A5CQYKC/OODRHJVn1jycert1wbHXoEYdM2rvWx46T4XQzLEc0w==
-X-Received: by 2002:a05:6808:1496:b0:4ed:7045:d3bc with SMTP id 5614622812f47-57a0b03bdbcmr47007970b6e.32.1796245662584;
-        Wed, 02 Dec 2026 13:07:42 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796245663; x=1796850463;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EV8NTlk62F3tJujad7dxL2lp45j408Q7ICH01fDmPEw=;
+        b=QvcfPNeH/HZTgsPrQf++pFICbhBkibiDJBcCK80sjj+t6PHLE82wiejGr+Fm3whQXU
+         0Yla1WrfNWAHqFc1Jq68OUApU+sgpSkmAyXM22fdgRYCf2qIE/z5uWvr0vgzP7doVL6x
+         tdKel6FFZ0/+ZupaqVyBwkWqe0TCfDfM9B+5ZqUm+/zzZKoZnnaFYYnmt2y3ReofPAA2
+         b5A3smlhNrYeS7cLQeYzGH7Q6AbAgKZAkhyBmiUmkuXCwctAEyO63tqsENt7bJhfGh/C
+         4y2BI0RvGHoto09T6S/SRqYk6IaT9sU+zzZGhWZT0UhLBJM1/9CFdzuZ0xB4vYRSsz0H
+         1ilA==
+X-Forwarded-Encrypted: i=1; AL+hErHSYr9EGX+8ZM0NLRAwgz9tGV0Szi8X/BlwAA9BGWnKxECkJuVTbpCAyenM4RCyj221hYdKPxrD2jYK@vger.kernel.org
+X-Gm-Message-State: APuU4Z/RK/1w5PMUQALbFMEsVICPoQ6wcWN3mO8udHY+Ui3pSmFMp/qH
+	e/EUFs9FrGhJJ5za0ASGKhuj+xZPL18qhuJ5Dgo1dqLXHXWFIrQ+g9Cw
+X-Gm-Gg: AZFdTZd+/hCsyoGy3KAR/Ofj12ROJdMMYhk4ItPXPbMK865dlXH0AlP2UJQug/gzNZy
+	aUGzhNvBF6MkR2+gfPiCzdITGQWwiwTLcXjk5Dst9hyXnSeKnZyDcoNUplWT9V+sgStRE0CelRZ
+	LtDHm2UndFxYtbaT8HiBsPFw8XWaD5qtqw/AIzD8ediJgua3HDGL85+zODm8K9Uh1F9AABTgF7B
+	7zzWUU9MgsnQWtOSYZdHxcm3+DxNe0iJCUMTMhZfHoqlaZpjaH0bs4gX9j9TNcXtYEa9v9IMZ9a
+	mxiG4F1YiAYjD6FGw44hAOy5vOBWS0A7x5c1vluuK6CyG++fyrnyfwTBgs7ovZIVT76+Gv2JN+k
+	HSyyKIZEaNOULRacJzj8oI+9bkILyYBX1Q6P0YzaXMUewpD3lstF4FpUxp8wUiOnre1Kmt5M6+x
+	1ej09EqQJRTyjwPWMGi05XDmUon551GhrxbvHYeHgl2zHWGdnAFSU2LbiSgoOriLjYek/HHGTRJ
+	+sBGwDmugx6nSaiQPZYL+1G5EDcki0wZphv9SM/nQgXscwqRqXb6lcfz65x5vPwmMTpXOq6IAX/
+	aQrtWkiW2bh28v7LCgLCeATYCfbXn7WMhjZv6MqSUbpAFgs8Sg==
+X-Received: by 2002:a05:6808:1801:b0:4e8:721f:2824 with SMTP id 5614622812f47-57a0ccdfd83mr40175538b6e.60.1796245663226;
+        Wed, 02 Dec 2026 13:07:43 -0800 (PST)
 Received: from [127.0.1.1] ([185.153.204.24])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a35655a5bsm31659562b6e.13.2026.12.02.13.07.41
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a35655a5bsm31659562b6e.13.2026.12.02.13.07.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 13:07:42 -0800 (PST)
+        Wed, 02 Dec 2026 13:07:43 -0800 (PST)
 From: Payton Fack <facksweng@gmail.com>
-Subject: [PATCH libgpiod v3 0/2] dbus: add optional D-Bus activation for
- gpio-manager
-Date: Wed, 02 Dec 2026 15:06:28 -0600
-Message-Id: <20261202-master-v3-0-08bbf2ce59b0@gmail.com>
+Date: Wed, 02 Dec 2026 15:06:29 -0600
+Subject: [PATCH libgpiod v3 1/2] meson: fail if systemd is enabled but
+ D-Bus is not available
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -94,63 +94,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAFSIEGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyjHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIKGbm1hcklqkm2KSZmicaGaRlJSWpARUXFCUmpZZATYoOhbCLy5Nykp
- NLgHpVqqtBQA02N0IagAAAA==
-X-Change-ID: 20261202-master-d4f13a68bbfb
+Message-Id: <20261202-master-v3-1-08bbf2ce59b0@gmail.com>
+References: <20261202-master-v3-0-08bbf2ce59b0@gmail.com>
+In-Reply-To: <20261202-master-v3-0-08bbf2ce59b0@gmail.com>
 To: Bartosz Golaszewski <brgl@kernel.org>, 
  Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
  linux-gpio@vger.kernel.org
 Cc: Vincent Fazio <vfazio@gmail.com>, Payton Fack <facksweng@gmail.com>
 X-Mailer: b4 0.17-dev
 
-This series adds an optional D-Bus activation file so that dbus-daemon
-can start gpio-manager on demand via systemd, and tightens a related
-meson check.
+The systemd data files are installed from the dbus subdirectory, which
+is only processed when the D-Bus dependencies were found. The check
+that -Dsystemd=enabled requires D-Bus only verified that the dbus
+option was not disabled, so with -Ddbus=auto and missing dependencies
+the build silently skipped the systemd files.
 
-The first patch fixes the existing check that -Dsystemd=enabled requires
-D-Bus. The systemd data files are installed from the dbus subdirectory,
-which is only processed when the D-Bus dependencies are found, but the
-check only verified that the dbus option was not disabled. With
--Ddbus=auto and missing dependencies, the build would silently skip the
-systemd files. Assert on dbus_enabled instead.
-
-The second patch installs an io.gpiod1.service system-service file whose
-SystemdService= points at gpio-manager.service. It is gated behind a new
-dbus-activation feature option that defaults to disabled and requires
-systemd support, since on-demand activation is not wanted on every
-system.
-
-Changes in v3:
-- Add a new patch cleaning up the systemd/D-Bus dependency check in meson.
-- Use pkg-config paths for the install location of the D-Bus activation
-  file instead of hardcoding it.
-- Make dbus-activation default to disabled.
-- Fail the build if dbus-activation is enabled while D-Bus is disabled.
-- Link to v2: https://lore.kernel.org/linux-gpio/20261029154623.387575-1-facksweng@gmail.com/
-
-Changes in v2:
-- Make service run as gpio-manager user
-- Force debus service to use systemd to start
-- Fix dbus-activation systemd dependency
-- Link to v1: https://lore.kernel.org/linux-gpio/20261026221323.2235111-1-facksweng@gmail.com/
+Assert on dbus_enabled instead, now that it is computed before the
+check.
 
 Signed-off-by: Payton Fack <facksweng@gmail.com>
 ---
-Payton Fack (2):
-      meson: fail if systemd is enabled but D-Bus is not available
-      dbus: add optional D-Bus activation file for gpio-manager
+ meson.build | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
- dbus/data/io.gpiod1.service |  8 ++++++++
- dbus/data/meson.build       |  7 +++++++
- meson.build                 | 37 +++++++++++++++++++++++++++++++------
- meson_options.txt           |  6 ++++++
- 4 files changed, 52 insertions(+), 6 deletions(-)
----
-base-commit: b1071a55288d595a80709204a73932eb19a0a400
-change-id: 20261202-master-d4f13a68bbfb
+diff --git a/meson.build b/meson.build
+index c92179c..6eac41e 100644
+--- a/meson.build
++++ b/meson.build
+@@ -85,12 +85,6 @@ opt_introspection = opt_introspection.require(
+   get_option('default_library') != 'static',
+   error_message: 'introspection requires -Ddefault_library=shared or both')
+ 
+-# systemd requires D-Bus.
+-if opt_systemd.enabled()
+-  assert(opt_dbus.allowed(),
+-    'systemd support requires -Ddbus=enabled')
+-endif
+-
+ libgpiod_inc = include_directories('include')
+ 
+ libedit_dep = dependency('libedit', version: '>= 3.1', required: opt_gpioset_interactive)
+@@ -151,6 +145,12 @@ else
+   dbus_enabled = false
+ endif
+ 
++# systemd requires D-Bus.
++if opt_systemd.enabled()
++  assert(dbus_enabled,
++    'systemd support requires D-Bus, which is disabled or was not found')
++endif
++
+ if opt_introspection.allowed()
+   gir_dep       = dependency('gobject-introspection-1.0', version: '>= 0.6.2',
+                              required: opt_introspection)
 
-Best regards,
---  
-Payton Fack <facksweng@gmail.com>
+-- 
+2.56.1
 
