@@ -1,56 +1,88 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796228442;
-	b=Gi7b0KtoBIKpRhbS+Bs5UAkOVad0rxZ4Mz++UedrI37hy+ewcSjaiTdzDyQEyBiZ9Byb
-	 AQJUtjcr+8cvscFmIleSICThxwR1GvP5tyL3oYdnj3+ZXstRH48TbkIebb69vdRlApZyj
-	 XGwrE127FFEE4sDWz2DK4b11tK08SCZ1bbHYTu4f29v2c/eFvQXXy1T/8ioKBPeaNOamj
-	 bH2gvpUbzKvlcRF4RtIBDgYr0hGyFnN9BmKjcxDcpYxpttt1yfX9cJjM1LK8p29O3NcpZ
-	 XKXD0LkneHKZY19Fu3V7LXDmFmKjfloxMvwwLlSn2e9q1RrdHEmT0NVNxls6eIgSTIA==
+	t=1796229694;
+	b=MSLAJ0iqShRMxYlNW2fayjrQz6dAjKXZHUawOGOAV3QnwB/oMFl9PEPOt0dsHCrZJ5VL
+	 //yIthd4SuOKLYAPl7LE14jIOFBZv7w5wX52we1zMKLSgo6nnb9fQ784QspbSJYE0Nq/8
+	 VN59Sc2MotXzZCVY8fLimnhVn6qv86iOtw/vNkWU6Qlds4uXlGEv5TIU2VRlh27yv+It/
+	 9s0W4tt0Su8/Ond0yYkAo16f80xWHXTUHr21evayP5CV1FCFD2ALlfQ456AdnSPtry/lE
+	 wNxQgSi6Kf2hm8SpNxbxf8TBdvYropeNIfJH+sjF1fAxaohlJzyXLr+niTv5fhGW1Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796228442;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229694;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+EDz6EPCfQ3HveqMPlONbK9J6aVyiqC1riYSHI9xJeA=;
-	b=UO6rqlc5+yCfIlsWbnNvBSd6UPFbBPcE6EsfUOlux4FWZp/HO65lUBCk0+UDpmQOCYqd
-	 HobbNR//ckZkEbohKddkJ3N4pmi75rQ1+MO2aCHUT7KxL5z2aRZDAsfLmx1rmXwKBakP1
-	 cZc26LsZiKjxf/rI93L4u9Kj/2A9ox/+YpVmoYhk1gmPpGRBbwrAZ10PVdbphiuL+6E9H
-	 tRK5saslHJQdTnnHbLyuAZ7nfrSlfGWdKw6m5vw1rsStUQKKMt4Le2LBTyb1p5t06uMUW
-	 69MVoUQlChSqhWPAbJp946zrGiIB/SGa/vFszts5h3Za0hVASjm4NJ8H//5rW7CI0ug==
+	bh=iDYpKlDUtrIRjdoz9TLmAhDG+b9d+SN+tsagbMa11VE=;
+	b=SiEomqDN6sYroltXButT6E8pyMMe9yGQvJaOB1gOdMNHhIT2+okAiPPdrOqxtSNL44qj
+	 hypN/Qpf3J2QG+ldQna0itoVWO0mtY+XfdixWtopSXYf3nUUVAYzsP+yBkCOUTY9kHeEJ
+	 tATXAlW9rPwBAd4MN2Tb++EBVgtnYOpzTTBApuLpg9p8VSqsksQWrjOXI2ygHb25KsQwH
+	 OZcsaEFAQiI5VPvFCYE/4FIbCqHegrD6kvtBrtY2847QFNkMIb1doUR8r6iZVCn2050EY
+	 6m1HOYplrgRq8fJOQ3LujWlx9+Iju+rNM0txeZduWD/TSDpTmcjVyyQdEzTasmzymsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YuuPrHQ7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFqbr4xV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B10C8606A31A;
-	Wed,  2 Dec 2026 16:20:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7995606A31A;
+	Wed,  2 Dec 2026 16:41:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YuuPrHQ7
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 94D591F000C1;
-	Wed,  2 Dec 2026 16:20:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFqbr4xV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B40AB1F00893;
+	Wed,  2 Dec 2026 16:41:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796228442;
-	bh=+EDz6EPCfQ3HveqMPlONbK9J6aVyiqC1riYSHI9xJeA=;
+	s=k20260515; t=1796229693;
+	bh=iDYpKlDUtrIRjdoz9TLmAhDG+b9d+SN+tsagbMa11VE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YuuPrHQ702ZV+qQTGFYR0UywI+Ryw26Ce2tZwAR0Zb86mI8c5Zhk/ravtp/dSOGZX
-	 HRvI82RHra5Zk2Hzp30xO4NWEpWFfMaHG04p3sKy1RsO9BKCw8zc2AeLXwPLgpKT90
-	 PbzGGIalL5BwfVGkrLIKn7GBQTqNYMl5EGzIdpxCwrn9IV0PYqpv6lF7ANSkI1BSvb
-	 ARwLI4+o6fKw4Ks02m2dypYHieh8LbO9khxVUi0oLQvkFHbOFEcGhmYDqjSOt0/sjA
-	 9QhwELpqEy3WM9lccd2StuFnnZpf7X29zGcufdc1n4rtanofWnWa94715Hm+lWIuEN
-	 6izuheVB/PJRA==
-Date: Wed, 2 Dec 2026 17:20:38 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Philipp Zabel <p.zabel@pengutronix.de>, 
-	Abel Vesa <abel.vesa@oss.qualcomm.com>
-Cc: birk.skyum@pm.me, linux-kernel@vger.kernel.org, 
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
-	linux-gpio@vger.kernel.org, linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH] reset: gpio: Keep reset-gpio device under the GPIO
- controller device
-Message-ID: <eifiq3wdwijohfyyjhqpixgx5tr45euddqqqmu7ykbc7zemntz@vls7url3vcvj>
-References: <20261201-reset-gpio-parent-devlink-v1-1-5195e8b377c4@pm.me>
- <618fb869a169e5783a0e079f33db512b17b094ce.camel@pengutronix.de>
+	b=XFqbr4xVj2pg5nPG6onTFHYGwL3fB1Z7s8JFVoG6kxHQW9pnjlH2HPvd2dOl1dweq
+	 1joMgAXzsjSmsudHBmFV/mQ8UKCenlypcY7MnM5wuXMmDlj3Yk5O55hFjnwG9zKV6E
+	 euUwpPPs9EU4gWDc4PoNFXdKxpkatQnuQtskpqSdntdym+RhUA1XdJ4AzMK6h9BhsB
+	 gKYR1b7/D5JusNDR9Q1w6axVTuBBLNOzWkQ7C09Y+jxwiOfMEvBoccH02JYAqih+cu
+	 90B3q5I0olxf90VC54nMnJf9GvADthk1V7lkvqJ34ZbhrQceGsbpcYcoaJwRfJk7FD
+	 bOG/9dI7BcyPw==
+Date: Wed, 2 Dec 2026 10:41:30 -0600
+From: Rob Herring <robh@kernel.org>
+To: 1579567540@qq.com, Linus Walleij <linusw@kernel.org>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Elaine Zhang <zhangqing@rock-chips.com>, Lee Jones <lee@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Richard Cochran <richardcochran@gmail.com>,
+	Ulf Hansson <ulfh@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Jisheng Zhang <jszhang@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	David Wu <david.wu@rock-chips.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+	Jaehoon Chung <jh80.chung@samsung.com>,
+	Shawn Lin <shawn.lin@rock-chips.com>, linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
+	mfd@lists.linux.dev, linux-gpio@vger.kernel.org,
+	netdev@vger.kernel.org, linux-pm@vger.kernel.org,
+	linux-i2c@vger.kernel.org, linux-serial@vger.kernel.org,
+	linux-mmc@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+	linux-phy@lists.infradead.org, linux-usb@vger.kernel.org
+Subject: Re: [PATCH 08/27] pinctrl: rockchip: Add RK3572 support
+Message-ID: <20261202164130.GA3326332-robh@kernel.org>
+References: <20261022-add-board-ok3572-c-v1-0-0b0fd85a31ee@qq.com>
+ <20261022-add-board-ok3572-c-v1-8-0b0fd85a31ee@qq.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -62,87 +94,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <618fb869a169e5783a0e079f33db512b17b094ce.camel@pengutronix.de>
+In-Reply-To: <20261022-add-board-ok3572-c-v1-8-0b0fd85a31ee@qq.com>
 
-On Tue, Dec 01, 2026 at 05:57:36PM +0100, Philipp Zabel wrote:
-> On Di, 2026-12-01 at 17:28 +0100, Birk Skyum via B4 Relay wrote:
-> > From: Birk Skyum <birk.skyum@pm.me>
-> > 
-> > reset-gpio auxiliary devices are persistent subsystem devices that are
-> > never removed, but they are created as children of the GPIO device
-> > (gpiochipN). That GPIO device is unregistered whenever the GPIO
-> > controller's driver unbinds and recreated when it binds again.
-> > 
-> > On a Lenovo Yoga Slim 7x (X1E80100), the WSA884x speaker amplifiers
-> > share reset GPIOs on the LPASS LPI pin controller. Because that
-> > controller depends on clocks supplied by the audio DSP, it unbinds and
-> > rebinds whenever the ADSP restarts (such as after crash recovery,
-> > driver reload, or resuming from hibernation). The reset-gpio auxiliary
-> > devices are then left attached to the deleted GPIO device, subsequent
-> > probes fail with "really_probe: driver_sysfs_add failed", the speakers
-> > never acquire their reset line, and the sound card cannot return.
-> > 
-> > Parent the reset-gpio auxiliary device under the GPIO device's parent
-> > (the GPIO controller device, which persists across driver unbind/rebind)
-> > when available, and add a DL_FLAG_AUTOPROBE_CONSUMER device link to it
-> > so the reset-gpio driver unbinds with the controller and probes again
-> > once it returns. Tested on a Lenovo Yoga Slim 7x across ADSP reloads
-> > and five consecutive hibernation cycles.
-> > 
-> > Fixes: 46dae84a90f9 ("reset: make the provider of reset-gpios the parent of the reset device")
-> > Signed-off-by: Birk Skyum <birk.skyum@pm.me>
-> > ---
-> >  drivers/reset/core.c | 28 +++++++++++++++++++++++++---
-> >  1 file changed, 25 insertions(+), 3 deletions(-)
-> > 
-> > diff --git a/drivers/reset/core.c b/drivers/reset/core.c
-> > index 38e189d04..09bb7784c 100644
-> > --- a/drivers/reset/core.c
-> > +++ b/drivers/reset/core.c
-> > @@ -1015,7 +1015,7 @@ static int __reset_add_reset_gpio_device(struct fwnode_handle *fwnode,
-> >  	struct property_entry properties[3] = { };
-> >  	unsigned int offset, flags, lflags;
-> >  	struct reset_gpio_lookup *rgpio_dev;
-> > -	struct device *parent;
-> > +	struct device *gdev_dev, *parent;
-> >  	int ret, prop = 0;
-> >  
-> >  	/*
-> > @@ -1070,9 +1070,20 @@ static int __reset_add_reset_gpio_device(struct fwnode_handle *fwnode,
-> >  	}
-> >  
-> >  	lflags = GPIO_PERSISTENT | (flags & GPIO_ACTIVE_LOW);
-> > -	parent = gpio_device_to_device(gdev);
-> > +	gdev_dev = gpio_device_to_device(gdev);
-> >  	properties[prop++] = PROPERTY_ENTRY_STRING("compatible", "reset-gpio");
-> > -	properties[prop++] = PROPERTY_ENTRY_GPIO("reset-gpios", parent->fwnode, offset, lflags);
-> > +	properties[prop++] = PROPERTY_ENTRY_GPIO("reset-gpios", gdev_dev->fwnode, offset, lflags);
-> > +
-> > +	/*
-> > +	 * The reset-gpio device is never removed, but the GPIO device goes
-> > +	 * away whenever the GPIO controller's driver unbinds, for example the
-> > +	 * LPASS pin controller when the audio DSP restarts. A reset-gpio
-> > +	 * device left under the old GPIO device can never bind again
-> > +	 * ("driver_sysfs_add failed"). Put it under the device that provides
-> > +	 * the GPIO controller instead, which stays, and link it to that
-> > +	 * device below so it follows the controller's driver.
-> > +	 */
-> > +	parent = gdev_dev->parent ?: gdev_dev;
-> >  
-> >  	/* Not freed on success, because it is persisent subsystem data. */
-> >  	rgpio_dev = kzalloc_obj(*rgpio_dev);
+On Thu, Oct 22, 2026 at 12:11:05AM +0800, Cunhao Lu via B4 Relay wrote:
+> From: Cunhao Lu <1579567540@qq.com>
 > 
-> This part is already covered by [1].
+> Support RK3572 pinmux, bias, drive-strength, and Schmitt controls.
+> Enable input buffers during mux changes for the RGMII receive clocks.
 > 
-> [1] https://lore.kernel.org/all/20261026-b4-reset-gpio-parent-to-gpio-controller-v1-1-11549e6ea930@oss.qualcomm.com/
->
-> Could you test if that fixes your issue?
->
+> Signed-off-by: Cunhao Lu <1579567540@qq.com>
+> ---
+>  drivers/pinctrl/pinctrl-rockchip.c | 230 ++++++++++++++++++++++++++++++++++++-
+>  drivers/pinctrl/pinctrl-rockchip.h |   1 +
+>  2 files changed, 230 insertions(+), 1 deletion(-)
 
-Cc'ing Abel.
 
-Abel: do you plan to follow up on your patch (squash it with Tyler's?)
-and address my comments wrt the commit message wording?
+> @@ -4296,6 +4503,7 @@ static const struct pinconf_ops rockchip_pinconf_ops = {
+>  
+>  static const struct of_device_id rockchip_bank_match[] = {
+>  	{ .compatible = "rockchip,gpio-bank" },
+> +	{ .compatible = "rockchip,rk3572-gpio-bank" },
 
-Thanks,
-Bartosz
+This now warns as undocumented in linux-next because the GPIO binding 
+change has not been picked up.
+
+Rob
