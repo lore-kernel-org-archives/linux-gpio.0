@@ -1,70 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.162
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796206271;
-	b=jqQrdHQ3Mn/3v28rV6eYBk2MGsZYMO3DhGaVOQNPR+iY0Zw1KM8JPYd4nUV8Rq1eXhBI
-	 AoD2Fhid7nkKOkY4czs/gBk9kTyxcevT6Rd9Y8j8QSKIemptAF51AXYiQXCSzqXlcmhlq
-	 wM3m1ivIfGD80Or4VFoJYUsVrYvr1FCbSXn8XJU56GcuJakcQH43wzVt08MUsywyXrzkr
-	 6LCaa7weWbyEZQVu7hjzYlvZymLKCmLuBsNmnRfwxWpgWbzycVpbIbC3benoCmRSDcHP0
-	 f+nAbEZ036+SQxQGntXuZ7EJM0jtOpj/VDRvVFfJpjE43/2mFnhS3azlPLWRGG1dvPw==
+	t=1796206911;
+	b=lxZHq1YbT7yBWQAYpzqehMzyA6MjK9drJ3DdDNKrUqhaowjBD2xYVtLHE7g1VVQsq5p9
+	 2Pz0eWorncPWZXclPEUgcxbht5Bl/9zIE8VU/cHsn+hDTHm1/lVaLb77zFbEUzpuA59sa
+	 Rg4MwU8HZZq7FzUHxOdR9bTQmH5TlivhIrJK5z8iHDVe90ct7wu7iHPt9Q3q0S+PPqrvR
+	 sdbY/YrXn165jlCWP9WIxQPb1Gctp1B3LIufT6uVqVN+GzaiYAjA1sa5XP/5CecDHLU1w
+	 lc/EED6ce2LE9HK3dzl0OHennWx5zunadLFwvHqF/YHYQne7CAzMATEVqMnQXMvnEhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206271;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-NC-CID;
-	bh=tuBZgOzZhwkZERIhteRVm/EoENwCxuGVZT4DGG0KnCA=;
-	b=Fhw8OHqWWDfqMkSwFhVtKtoMumNSSTYwn7sAOWZAiFSxOoIpsaW77QYTrFyVit9eZBvj
-	 2zj4msgOnAVwg+Dl/H2mzTyFF2nIKuuwTDwqYPVRQPl6L1Sg5oPij25vTUtYwNGq5o9ge
-	 Q+56hsNDYU9W+9iJlQwOUdHN9/rza2n4ERdRpT+xFgORn3ozO2FfRVz6VFm8PTJ9EknVY
-	 SErfI9ym81uUnP11z+6RkSU8u/i1eMcaw7IolGhVDBe8hCSb/jXZrsHEWlj6WKyYLiSDG
-	 theTWSWJLpiAMFZAvDwxn8nkyRzzE5PSxudbNRnvHIJ1O9OYlmkeioMubPn6ax1tEBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206911;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=MsZAqv8++J/gUsHpUybuu45lSpPUaNInQcKwOZnsMEk=;
+	b=hE3rGleA+9EB0swz+67FSEWn23OXNM431y3zjcwe0/ku4T1Q2MWCI2NzP7/GDsP2qwPs
+	 9utl6ZTaaZKdxKLchZTLMjdj8LeW3oxwJPskeO7xFpWI+U5cwlTCqum8K33b0b0Ejv8kP
+	 65yPOHulAuOezdprGyDlXz67TBUhGwjvY7USZB5J1fGDBsDtaLGgTjxUHO6hZxQ/uhIYV
+	 KvkzAznLPhqTLebRo8+BpyzQ8gwRISxdoSux9yy4gDELRuwVoPRBT6dN/sxlJt0ZNJpNz
+	 mB3tA5ogLL4nyDGIx5lzXjcX4OJ5EA5ukOAPgrCsKDsHEbpcDsa4oTIcamaLekki6+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=VJwDRjit;
-	arc=none smtp.remote-ip=188.68.63.162
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.162])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=tuxon.dev;
+	spf=pass smtp.mailfrom=tuxon.dev;
+	dkim=pass header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256 header.s=google header.b=MDC2Ubn8;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DC3B60A5BCD;
-	Wed,  2 Dec 2026 10:11:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DC3B60A5BCD
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E4D2606A329
+	for <linux-gpio@vger.kernel.org>; Wed,  2 Dec 2026 10:21:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E4D2606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tuxon.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tuxon.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=VJwDRjit
-Received: from mors-relay-8201.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jfYRh4WW2z45n4;
-	Wed,  2 Dec 2026 11:10:40 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1796206240;
-	bh=1dh3s0BHd1Ih4FUoV3js23g+mj1Sd825yYUVZyhqnmc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=VJwDRjith/ustDQZr7zqb7qSh4kiN1Ra4DUAWtAauE+m/SjLj7I3EdedmXsZyiL9m
-	 CH/H7Zd/VaXV6ILLmSUskNNl4MqZNkjbHQ9iSqvTYTojEjIG8b8toA2Q6rE+81skAG
-	 iy3mjjEi2p8l1V9z0FfAuhIkTPrn4Zcti9cWYO9IuQNbtOUHpP/AoSQs5mnUtN+lB7
-	 oN2BgquUzXddITknqc7POQTINOBk9BAxFSJ9hlKnvLb+R+BklL5QJa/Qd0h1yrFMyN
-	 tAxF44iXcIZqbHhWoDHsOuZ3+XZ5ZUO8BIi2gxlInqR/v25SF/FXzxO3/SUqMnI3Wb
-	 duDRuWSqXpYXg==
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jfYRh3mctz4DQq;
-	Wed,  2 Dec 2026 11:10:40 +0100 (CET)
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jfYRf5159z8sgw;
-	Wed,  2 Dec 2026 11:10:38 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 396E15F9D2;
-	Wed,  2 Dec 2026 11:10:32 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <1f23ba10-a4d1-4d59-b869-1d29975cb852@leemhuis.info>
-Date: Wed, 2 Dec 2026 11:10:30 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256 header.s=google header.b=MDC2Ubn8
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb55cda775so77821215e9.0
+        for <linux-gpio@vger.kernel.org>; Wed, 02 Dec 2026 02:21:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=tuxon.dev; s=google; t=1796206909; x=1796811709; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MsZAqv8++J/gUsHpUybuu45lSpPUaNInQcKwOZnsMEk=;
+        b=MDC2Ubn8RHEuxUwMOrYO5kg633q+Vhh/f3zHAA3DnMAy4HrVhp8wuPrcCwq7Uix83T
+         2dOR3Ieebhd8fp7oXU/vIVGTZJI8tHEweuBpeop6GOTKQq7CKxj8asdbVpG7d6ixMrv3
+         lwo23fu1FCps5R/5OZH4/SoHOlPbn/o6hw+ESC4+fFHTKzEDZaO3q8Dud+5F3nLiI3sc
+         s9th7bOAP7vd6Ihs7B7+P/Wv76REIJcZWRbApwEpuxQEy74+UiYoj5ACQzMU+TzvPle7
+         f6799IIjm+aKldvuJeFgLq06OLXzlFh3VienjH2rNZ/Crea55YZpaNTWdBhJKIQWaljx
+         sMwQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796206909; x=1796811709;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MsZAqv8++J/gUsHpUybuu45lSpPUaNInQcKwOZnsMEk=;
+        b=fRcX39MVq0HFJLMTkDCJl38pSkkGen9NQpU5vMMctgkniQjyrDXMIbtoLcKQrjiTsM
+         NcMhc0o4Pay6mtmkBrvEvQXCABrknqKtQrI3vVR5c3rrkpfM0rFdI+wSR8veh60DQIDL
+         Uvgu46FVVIBVirsBcCGRtKHXCzj49UOWaWX6tF0ET/zCs+wg3tXuSEl09sSOo/glBbEB
+         P1NNpfsBuzelcgYe6GYNKKNKYXLjydavQ5wJao5KFXfeDIzfLvzj29D8ZjnwHnEs4j+M
+         +/Am0k+5zvmgXAITbJPRUiivKQB7gH6GUwB/Eoe3eULs0ryneKWGYo4OQrtQhj5weOsp
+         K+QQ==
+X-Forwarded-Encrypted: i=1; AL+hErH/oJA7fR8IDU7qRjUOJKsCWxvi4ilJVpvz8dCipsz1lsThcuJJwFEh2JQDe971KxNZkqc79M8LaJXE@vger.kernel.org
+X-Gm-Message-State: APuU4Z9ZE8yAppRy+Z5huHDQoycj2vo0AHk0iTSv1DhBW57HNhOllRwq
+	nXgA40kclZT/+2k7cO7K9A/tgy6+eJNKYcItMLoBHyH0q5joEQzGNPAHC0TE+E3LCxQ=
+X-Gm-Gg: AZFdTZeKcFMPJmTWNamoPruTBe3ivg+sVfRcokKE1GwEOBIUVPEWyVmjoFmyiEVbeG4
+	o8zWV4Ma6pO65Xw2e124EfZ9VbkAfTtY6gGwW90MQy5ghi/iGIK7BBikw6bSRHwWotMCx+mI1ND
+	Rg1SZno2NdTM3IjjHROuaT3am45IIw95vxm32YDoJAjnWS0ZTeEy3c137H/SoSseRpgxR5ve/64
+	iRR8tXJCMrPBrZpRj6jEs8MoEn5f1jKt7akpBfuSHS/Q3oE4ItaMq9xM48X/loVTAgaWJ2Oc+4s
+	GAecG2tZXsGlT3GpzMhswJTFW+MGIWw9xLG1haNWdW0wfZzxuIbqsC8+VtU+uVu9hr4pi2rycOZ
+	+FPgaHTBl7iVJqklSZnuomFh+U6vWqADizyIylsZw8xS2JuNpp8m21+1rNL6+pLDDtDopFu2t6A
+	D4v+v6uK2OE82KP4offAOgb4/gp39vdWICc7of+Z0QtQuPobgBLn09o7HFZZMe1FjJwnEMuYVwI
+	pkrNLKd/NW8p7Mzw7j6Y3AJD5MsXR6lbHR12pcwfRwPMo1LI0tI1+t9b+vO90vdE5E/d/RM/MsZ
+	xAQbvwGz/oWQGYTguOUNOz2k26GlP7Emu/tgYWVITsgtK0kqhWtx3s4e
+X-Received: by 2002:a05:600c:6749:b0:4bb:5d38:259f with SMTP id 5b1f17b1804b1-4bb8881099cmr748768165e9.12.1796206908678;
+        Wed, 02 Dec 2026 02:21:48 -0800 (PST)
+Received: from [192.168.50.4] ([82.78.167.114])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884ab091sm1470472875e9.11.2026.12.02.02.21.46
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 02:21:48 -0800 (PST)
+Message-ID: <5b0fdcb1-aaf1-4b1a-a774-99fc9d403b5a@tuxon.dev>
+Date: Wed, 2 Dec 2026 12:21:46 +0200
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -75,51 +93,102 @@ List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 2/2] usb: misc: onboard_usb_dev: don't defer probing
- after the device is configured
-To: James Clark <jjc@jclark.com>
-Cc: Alan Stern <stern@rowland.harvard.edu>,
- Matthias Kaehlcke <mka@chromium.org>, Johan Hovold <johan@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Bastien Nocera <hadess@hadess.net>, Arnd Bergmann <arnd@arndb.de>,
- Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
- Douglas Anderson <dianders@chromium.org>,
- Robert Nelson <robertcnelson@gmail.com>, linux-usb@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
- regressions@lists.linux.dev
-References: <cover.1794018128.git.jjc@jclark.com>
- <e0e60a57c500ffbdb6addc268d41b7dcc4cf6c4a.1794018128.git.jjc@jclark.com>
- <6c9a5589-914f-4330-b3cc-4ccd7d82fb59@leemhuis.info>
- <2026120143-earplugs-cyclic-e886@gregkh>
- <9a10ba9d-d6b1-4d85-9b38-eb1e2acba09b@leemhuis.info>
- <20261201115842.3173386-1-jjc@jclark.com>
- <2026120147-snuff-praying-afca@gregkh>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: <2026120147-snuff-praying-afca@gregkh>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: <179620623285.800880.4385033503100878381@mxe9fb.netcup.net>
-X-Rspamd-Server: rspamd-worker-8404
-X-Rspamd-Queue-Id: 396E15F9D2
-X-NC-CID: qCoKpFAGaM9HKXJ9R//oG3yhREiXYj79/2Eme2oz9/+ByeMH/Z0=
+Subject: Re: [PATCH v2 1/7] i3c: renesas: Fix zero I2C SCL rate on pure I3C
+ buses
+To: Diogo Ivo <diogo.ivo.sx@renesas.com>,
+ Wolfram Sang <wsa+renesas@sang-engineering.com>,
+ Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Geert Uytterhoeven <geert+renesas@glider.be>,
+ Magnus Damm <magnus.damm@gmail.com>, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>
+Cc: linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+ linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, stable@vger.kernel.org
+References: <20261026-divo-ssgrlpcsrc-2966-i3c-v2-0-2e76b87209bb@renesas.com>
+ <20261026-divo-ssgrlpcsrc-2966-i3c-v2-1-2e76b87209bb@renesas.com>
+ <bd8014fe-6a77-445d-b73d-e87404638593@tuxon.dev>
+ <d132b7e9-ead1-4f6b-a3c2-7240b89156ae@renesas.com>
+Content-Language: en-US
+From: claudiu beznea <claudiu.beznea@tuxon.dev>
+In-Reply-To: <d132b7e9-ead1-4f6b-a3c2-7240b89156ae@renesas.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On 12/1/26 13:41, Greg Kroah-Hartman wrote:> On Tue, Dec 01, 2026 at
-06:58:42PM +0700, James Clark wrote:
->> On Tue, Dec 01, 2026 at 12:53:09PM +0100, Thorsten Leemhuis wrote:
->>> See "On the BeagleY-AI, this results in a probe loop, which has broken
->>> booting since commit f918e3804498 [...]" quoted above, which is a
->>> 7.4-rc1 commit.
+Hi, Diogo,
+
+On 11/27/26 15:51, Diogo Ivo wrote:
+> On 11/27/2026 10:12 AM, claudiu beznea wrote:
+>> Hi, Diogo,
 >>
->> That's right. The bug in onboard_usb_dev is old, but the regression is
->> new: the BeagleY-AI boots with 7.3 and stops booting with 7.4-rc1
->> because of f918e3804498.
+>> On 10/26/26 13:35, Diogo Ivo wrote:
+>>> On a pure I3C bus there are no I2C devices, so the I3C core leaves
+>>> bus->scl_rate.i2c at zero if i2c-scl-hz is not specified in DT.
+>>> Deriving i2c_total_ticks from that zero rate programs a zero-width
+>>> open-drain SCL into the STDBR open-drain fields, which are still used
+>>> in pure I3C mode for example in DAA.
+>>>
+>>> Fall back to the 1 MHz FM+ limit instead, the fastest rate an I2C
+>>> device could have, so that a sane open-drain timing is programmed.
+>>>
+>>> Fixes: d028219a9f14 ("i3c: master: Add basic driver for the Renesas I3C 
+>>> controller")
+>>> Cc: stable@vger.kernel.org
+>>> Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+>>> Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
+>>> ---
+>>> Changes in v2:
+>>>   - Substituted if/else with ternary operator
+>>>   - Picked up R-b from Wolfram Sang
+>>> ---
+>>>   drivers/i3c/master/renesas-i3c.c | 10 +++++++++-
+>>>   1 file changed, 9 insertions(+), 1 deletion(-)
+>>>
+>>> diff --git a/drivers/i3c/master/renesas-i3c.c b/drivers/i3c/master/ renesas- 
+>>> i3c.c
+>>> index 8b264f72e55c..78d0a2c4a19e 100644
+>>> --- a/drivers/i3c/master/renesas-i3c.c
+>>> +++ b/drivers/i3c/master/renesas-i3c.c
+>>> @@ -579,7 +579,15 @@ static int renesas_i3c_bus_init(struct 
+>>> i3c_master_controller *m)
+>>>       if (!i3c->rate)
+>>>           return -EINVAL;
+>>> -    i2c_total_ticks = DIV_ROUND_UP(i3c->rate, bus->scl_rate.i2c);
+>>> +    /*
+>>> +     * A pure I3C bus has no I2C devices, so the I3C core leaves
+>>> +     * scl_rate.i2c at zero if not explicitly defined in DT. The
+>>> +     * open-drain SCL fields of STDBR, which are used for the DAA
+>>> +     * pending read, are derived from it though, so fall back to
+>>> +     * the 1 MHz FM+ limit instead of programming a zero-width clock.
+>>> +     */
+>>> +    i2c_total_ticks = DIV_ROUND_UP(i3c->rate,
+>>> +                       bus->scl_rate.i2c ?: I3C_BUS_I2C_FM_PLUS_SCL_MAX_RATE);
 >>
->> Maybe the best solution at this point is to revert f918e3804498.
+>> The manual (at lest the RZ/G3S, Rev.1.30) mentions on the documentation of 
+>> BFCTL.FMPE bit:
+>>
+>> Set this bit to 1 when using the transmission rate within a range up to 1 Mbps 
+>> (Fast-mode Plus [Fm+]) of the I3C-bus specification. Set this bit to 0 when 
+>> using the transmission rate at other rates (up to 100 kbps [Sm], up to 400 kbps
+>> [Fm]).
+>>
+>> In case the i2c_total_ticks = I3C_BUS_I2C_FM_PLUS_SCL_MAX_RATE should the 
+>> BFCTL.FMPE bit also be set for the operation you mentioned? If so, maybe set 
+>> the default to I3C_BUS_I2C_FM_SCL_MAX_RATE to avoid any further changes?
 > 
-> That's fine with me, it's not a USB patch :)
+> I checked the RZ/G3L manual Rev 1.00 and this same block about FMPE is there. 
+> However, in that case shouldn't this be applied to the whole driver? For example 
+> on a pure I3C bus with a bus speed of 12.5 MHz what
+> this section says is that the bit should be enabled. I checked the driver and 
+> neither the BFCTL register nor the FMPE bit in the register
+> are defined, so if I understand this correctly the FMPE bit seems like
+> something that should be addressed for the entire driver on a separate
+> patch and here we can keep this speed, but please correct me if I am wrong.
+You're right, it should be applied to the entire driver. I overlooked it. Sorry 
+for the noise.
 
-James, given that we get closer to -rc6 and you seem to known how to
-submit patches, could you be so kind to submit such a revert?
+Reviewed-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
 
-Ciao, Thorsten
