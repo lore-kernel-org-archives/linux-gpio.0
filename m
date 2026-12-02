@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796201269;
-	b=Gn2leBPljCSNJQDBt9JjogywamBlt6KcOt4NJNZueHoxUcephqtFhpxWGmFhytq5yYfN
-	 8rBtdZMV0OpHyBIAuCJCv0G986ZssjOCs5aY7KVLI9d8KAjksQxolZaAgfRPkg/3ZoMKw
-	 kq5iJ093cHFIS49ZTdRs9VTn9p4CTtTC7u3MhQR4pofP8cC1c2svC2k81szmT+ZF0SnvS
-	 Hrds+sqP8PS0Wla9NANXn3NSZ/kHDtJCqv1Wpiwa86knel7IAdCoEs+1Ll6l9L3Valjmj
-	 JZCVVF6Fc3hJ6RE4Vzs23V7Mp+DOhOzzG2BVrMUpOjmHq0BXEGQuw6kEEu6l6z1T5Cg==
+	t=1796201336;
+	b=1EXDZBYsrMtbpUQR7M5uqPCn3gVaeK3+IsmAfG/T9nixAoC4pzn5E5mbD/6fVdN64NDU
+	 sTrRmtWIGWrBzaILw7CtanUe28epbn4ASTgHTaMtcK4ZRZfoCcYs6Llm7Zqd4uRilc9z6
+	 CsgHtw/ntGC9FlrLnay1uDJXQT1Xty6HsO2P3HZPZwPHzv6WCBxEdDUjSWG/oQw0qxNrV
+	 9RbP7+l7LGInEFCYuqBAc744CbjFMMsmIJTacP2DZOkclpRRq4yIhv2mW0Va3bEpl+0I9
+	 tCY1iknuvSJajRGnMBz8SVhqmxW4dNddDIG0xALCsxJMdALdx7lEl8VFtNgf2uq3E/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201269;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796201336;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3WcVOKCqhR3rFk6XaMCbey6RC/tP7BE7TExDZgh62uE=;
-	b=lKRyFHDiByyYEJf+JnjKwK268L+EW17rOQWqieNztwf2tBcx1tFMvx3J/kNN+6OgrhoQ
-	 gvO9i2Dm45ceD4Pdeul09ipS/KTVaYq/oRf2l7jExflzbRwSLqwSYUR2oJK3Kn58Q9oYQ
-	 lcEgA79/JGobfSMe5OcrN60y2XA0mb/8Hu/S2Jp7mdaskbykw0fxNEq/AXT9lD0vzVjQI
-	 oQyGa08lpJzu8atsbOqr4H9xb4cbYR5lb3uUrOqeNG+keYQvnC/c9d9xpHgRxAkRYZysG
-	 hr3tkZ2hc67Jia/GK4UzK9uH+iqakOBZV23PRMC0IGh8REsPrvCTlSf6goyqNzaSVlQ==
+	bh=FOENt9zsDn6fajiFaJ9hRrS2GDEWFZbL7UQHTTwnpPk=;
+	b=Me9y+/6GHVhAHVIk9lW+XhN4X6kafsXRCUtkUf10FCw8Js9kWZ1np7zNCvuhnjmeIhHT
+	 qMao3jLhbVtpIIgCEyJ9SYr7ztiV4dIOg4Nf6ho8KH3WEtNVt4+KPt/tSyoxACtjH3wCM
+	 1U6Nwq2+caquJNJKSC1lCmEAoAi2Rjljvc7qz6b7vxMhUNHZ+dL3wlpTd3H8tMLbf/yLJ
+	 BcyNjsQhgMfbPCMPEdGIHe+4Xr8yy0dQAuZ23Kz2PFjxQSOR1BAZ8F4Z6oCogUYHS9Pgh
+	 W3pshEXPDFI64a36rq4D3gXPi0uet139/nauyaH5MxC1VUEYJdMnmM8JETn70gWQPVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RnhvS3+X;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NAa86cXU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C068F606A33B;
-	Wed,  2 Dec 2026 08:47:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 1E7E6606A32C;
+	Wed,  2 Dec 2026 08:48:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RnhvS3+X
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6AD881F00A02;
-	Wed,  2 Dec 2026 08:47:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NAa86cXU
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7671B1F00897;
+	Wed,  2 Dec 2026 08:48:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796201269;
-	bh=3WcVOKCqhR3rFk6XaMCbey6RC/tP7BE7TExDZgh62uE=;
+	s=k20260515; t=1796201335;
+	bh=FOENt9zsDn6fajiFaJ9hRrS2GDEWFZbL7UQHTTwnpPk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RnhvS3+X1O8OuL/J7+650Pn0+aHdTR9HCyEjK9bIBAhcs7vA9QGbg7uDuqJfSnG+e
-	 6jpreSi8S8vBfToUcldDMiFB4BH4Mvq5S8DXeck4s85jKIaDXA3rw4N+nwI9Z6dmVG
-	 wffLN7v+AqH5qRkFHr0GdZQ4t2FlEsR9aaQOrp3hfRTIEHlKXIGk8xgp47SMUWjGQL
-	 l2OAtqrbucMLWyOAjU6r0r+0zlh6zI/nv4QzI9OKcCCRa/zZDsUJxrZFuKAL4sAmrT
-	 CmWpR1dr17De4OWdGCyPOm4TGZ3bTEIp4Zg35wBJU7zdhEczHbdg+q/jI8Tv3dkFJe
-	 wWYrzCq7Gf4KA==
-Date: Wed, 2 Dec 2026 09:47:45 +0100
+	b=NAa86cXUYpnFlDjLGfB8X8CMJ5yySUv5CL1AsXA5NcOmd9MwQMLmjmVe/EJ605UR1
+	 8W6gASjI0GOGNzNEil6wq+wvF3xX9rqBaA8Jkeg0XfA11JW3EI+03ihRm5hAPPKeaU
+	 BVdoNy4f/nJrE5mV3A5gZFxtIsGyEqqHx1WwgWWU7skyOnKOM4OcwsrhMt1ZmYvfU6
+	 pRjq4x0CfAYGgiabSLEvkoZO6KmNJJ0rvOAvawOly2o5ixoIJTO8jXFi/wKsFw+qNV
+	 pir8poHR9xK8UCpfpjc52NMbF+VcaChtpz2o/qyYmCNSuBZYr84h7rzGKAcysFoZsL
+	 YhnPnnegZgKbg==
+Date: Wed, 2 Dec 2026 09:48:51 +0100
 From: Bartosz Golaszewski <brgl@kernel.org>
 To: Lin Tzu Yang <rongh7426@gmail.com>
-Cc: Linus Walleij <linusw@kernel.org>, linux-gpio@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] gpio: virtuser: refuse the atomic attributes for lines
- that can sleep
-Message-ID: <romn6ojdo22ayq6as5z222zspitxci3ae63b5jpxn5zu3uabqt@tm4qehpnutrb>
-References: <20261201144950.901806-1-rongh7426@gmail.com>
+Cc: Linus Walleij <linusw@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+	Bamvor Jian Zhang <bamv2005@gmail.com>, Jonathan Corbet <corbet@lwn.net>, linux-gpio@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] gpio: virtuser: add a selftest
+Message-ID: <6ze2bt7j7k2buqo3ayht4v43ljtfpfyu3e2cuobmovyj4ncdqc@scuzs3cd5r7t>
+References: <20261201142703.900902-1-rongh7426@gmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,40 +59,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261201144950.901806-1-rongh7426@gmail.com>
+In-Reply-To: <20261201142703.900902-1-rongh7426@gmail.com>
 
-On Tue, Dec 01, 2026 at 10:49:50PM +0800, Lin Tzu Yang wrote:
-> The *_atomic debugfs attributes run the non-sleeping GPIO calls from a
-> hard irq_work, but they are created for every line, also for lines on
-> chips that can sleep. Using them on such a line, for example one of
-> gpio-sim, makes gpiolib warn and the chip driver sleep in hard
-> interrupt context. Reading value_atomic of a gpio-sim line gives:
+On Tue, Dec 01, 2026 at 10:27:01PM +0800, Lin Tzu Yang wrote:
+> gpio-virtuser has no selftest yet, while gpio-sim and gpio-aggregator
+> do. Patch 2 adds one, driving the consumer against a gpio-sim chip.
+> Writing it turned up a documentation mismatch, fixed in patch 1, and
+> two driver bugs, fixed separately against gpio/for-current:
 > 
->   WARNING: drivers/gpio/gpiolib.c:3689 at gpiod_get_value+0xb4/0x128
->   BUG: sleeping function called from invalid context at kernel/locking/mutex.c:623
->   [ BUG: Invalid wait context ]
->   cat/108 is trying to lock:
->    (mutex_){+.+.}-{4:4}, at: gpio_sim_get+0x30/0xb4
->    ...
->    gpio_sim_get+0x30/0xb4
->    gpiochip_get+0x78/0x150
->    gpiod_get_raw_value_commit+0x10c/0x2ac
->    gpiod_get_value+0x74/0x128
->    gpio_virtuser_get_value_atomic+0x34/0x9c
->    irq_work_single+0xb0/0x1e0
+> - "gpio: virtuser: fix one-byte overflow in lookup entry key show"
+>   (20261201024151.872725-1-rongh7426@gmail.com, sent earlier today):
+>   test 2.3 reads back a 4095-byte key. Without that fix the read
+>   still returns the right bytes, but KASAN reports the overflow.
+> - "gpio: virtuser: report the right dev_name before the device is
+>   live" (sent just before this series): without it, test 1.1 fails
+>   with "dev_name changed when the consumer was enabled".
 > 
-> and value_atomic writes and values_atomic reads and writes hit the
-> matching warnings in gpiod_set_value() and the array helpers.
+> Testing, in a QEMU/KVM arm64 guest (KASAN, configfs-next 2e0fad9d2eae,
+> gpio-sim and gpio-virtuser built in, busybox userspace):
+> - with both fixes: PASS in five runs, no kernel warnings
+> - without the dev_name fix: FAIL at 1.1, as expected
+> - with only the dev_name fix: PASS, plus two KASAN reports from 2.3
 > 
-> Return -EOPNOTSUPP from the atomic variants when a line can sleep,
-> before queueing the irq_work. Lines on chips that don't sleep behave
-> as before.
+> The series is against gpio/for-next.
 > 
-> Fixes: 91581c4b3f29 ("gpio: virtuser: new virtual testing driver for the GPIO API")
-> Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
-> ---
 
-Thanks for the catch. Makes perfect sense so I queued it right away for
-fixes.
+Thanks,
+
+This looks good to me but I'll wait with applying it until the two fixes
+you sent are upstream in order to not carry buggy code in gpio/for-next.
 
 Bart
