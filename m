@@ -1,55 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.128.198.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796164034;
-	b=UCi1cS6CAP0M49g5tOw2PpdEIer6N/LnRfYo2DY/fnxuZJK0rbN0HJ9Qodro+htyn1oa
-	 cDltGU/2Zi1c39Inevupq3NjZTFdm/rn1AXhBO6hcZtYR6YhBhjGkmksV0j0etPUBMMCm
-	 skB++63axEcH5METmvXb+OiW7y7Qq6ySvYYSEERkYYq4txUr2onFGjc9ZpeK0osAUF3Sy
-	 AU0ijZi20qG2nZI08keEth0FvMK2gf9X/dVYGhDp1Tp0kyNSUpPKpK+ve9nq71nA64BYk
-	 vMSrZrCKZrrlm2S57l9Zdk3ZfcU1FgVqyUyhfXBhhrYUxonh4+OnDxuc2khA/yYSSpg==
+	t=1796172442;
+	b=jkkwf6sWWeDp4ntevpuJtmYkrKsyX+DOUrTjt1cactoqqOhBIpl6b53Xw+GnZvJFcHB3
+	 E3XsrpOgV7qCXHG+GiduZ+xKQ8jDXfk5Cxszwvxs6fEtQ22pndaoKABenY7t8EraYRO3S
+	 LGUMQjQYkR4ohG3U5o8pvDjkb7LrD80UdWCBZ3V5RunbapKIpS3Mu5Y8ZOTa3RR6dTPsd
+	 YtGvevzfNRUbKkHdX9TYRyumscbAXehvfHBTieN6pyNGY7pdZltC0bxPajAPPU/j/hZ9D
+	 33pUJATm9lADoyt2+Fm5vyBdp9BviKHaFd+EMeK/0Zaub5tyWy/i1HlSGrYbFi0zY4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796164034;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=G8VnDS9cFPQi191o7ROZuhT6yS918zw8zceDDgZY7MQ=;
-	b=GpHqTaWQ4eoWt+Jjd07uM5Hw9lHmKlNiWHVozGZvqM5nUfQbdj5nA4UNIXH3r+nHsl8Q
-	 Azp5sI+NMiopbQYgP5Cugg0W17Tf64XGIgi6H6LNcjD5/n46cx1aUhNXOXbtT2MxhC+mc
-	 yizsdcySTag9Gds8UMqj14qDg27HHRVhsSh8yd5OaE2eMVavSOvqAGCPCJwkLVihsol5X
-	 dGFZ7F4mcuH9xTF+QlxqujF5Eep8ZUz+lH/syKFZ17ISayl04zUIIlzLQ5UAy+Pced9t0
-	 QpWPeOLWpbGUAFdUbqKzElY3CYbuni7OYf0oOyDhpSjinMHD9+ain4d5DS/8+/ATL4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796172442;
+	h=DMARC-Filter:Received:Received:Received:From:To:CC:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-Originating-IP:X-ClientProxiedBy:X-DKIM-Results:
+	 X-DNSRBL:X-SPAM-SOURCE-CHECK:X-MAIL;
+	bh=4gDPkRyuGR5ocs5txcyHYOB6+KXLTyG3h5/u7x/vCi8=;
+	b=vBu+ZZamdW+dcI4NW7BXqYr00qEiFJRvg4+EfHi7tIn7AkFDeqglx1oFpW7vuxPV+dtR
+	 gAutGL344uSM+90GG4tOMeyMb697SUz4xPEKMg600LJ7clD1O1eV2MtwggFE75AvMv2nu
+	 BAhUz/q0EeJGxcF1lp6foJPzcerWvULmnC6yd59HOD7xOG7r7b8nMR9Zu57bPQH1zYh6p
+	 gYlEQkZVTj8vJlOI8WfwWry9ZBhYaZm1YsfhlVaW0gdidpSVOla7OtOgPum7I5U6mXC3I
+	 YRvlvqjP6HmdD7M3p80cy3zYnP6tbNbMM3ZzulxjnP5RvgrW/jI30nZWQFZp0BuJTlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YHwNVy/Q";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=andestech.com;
+	spf=pass smtp.mailfrom=andestech.com;
+	arc=none smtp.remote-ip=220.128.198.184
+Received: from Atcsqr.andestech.com (atcsqr.andestech.com [220.128.198.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CA4B606A31A
-	for <linux-gpio@vger.kernel.org>; Tue,  1 Dec 2026 22:27:13 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YHwNVy/Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE8811F0089B
-	for <linux-gpio@vger.kernel.org>; Tue,  1 Dec 2026 22:27:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796164033;
-	bh=G8VnDS9cFPQi191o7ROZuhT6yS918zw8zceDDgZY7MQ=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=YHwNVy/Qq0DLV4d3dvICRfFNFx4agwSK/Z+/3isXxRvySPcKliIo49PXvFrx0wJnC
-	 +Zs0Z0H/8V35++he+Rct04lBAMy80FQaXeJg9EhxpXRseKEkbl5MiCiYzEZqnApUoi
-	 Mt7Qrra/0TqRT7tgiXI1Wsk1MPKEXsr7CBnwCVboaiST/GeuXkwjvGhfaFQByl2yMJ
-	 oAVB8oALTiD64JxHb/ctFx59eB6G3GyoXeWCyY9tZGBEchNsVF9Qi1ksVFSb87FQfN
-	 eH52yqQmQDFqFtxrwtCEk4ylVVV9U67ldh2LS6UAjiwIOGS4poBgtKH+X92Ck2VD/8
-	 72OqtnjX2oINA==
-Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3adf9b1f5aeso113477471fa.0
-        for <linux-gpio@vger.kernel.org>; Tue, 01 Dec 2026 14:27:13 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHpV/AhSMTjoRTWMejBkgGWrb38Xb1B3/LaBLZP1X1p00RnrL+gfPcuNgS3IRFtRm9emz3S/Cs6xbaX@vger.kernel.org
-X-Gm-Message-State: APuU4Z+nSx6vVT2S31wynUjsPYoa9wxjpHn5/Z24pM32DSET5NTjTVc4
-	aFs0ddWsO+qdIKtQV+f0Nc+sukjX6tzWw/VFVu2UX3sdODlqkcvjKAwgUUuF9cIzaMsCXUGK8oq
-	ogf3oCcLVmplsZeGtaARYRBpzboRPasw=
-X-Received: by 2002:a05:6512:239c:b0:5c0:6a:3fd5 with SMTP id
- 2adb3069b0e04-5c1bc8a6694mr10242929e87.22.1796164032615; Tue, 01 Dec 2026
- 14:27:12 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84B1C606A330;
+	Wed,  2 Dec 2026 00:47:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84B1C606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andestech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andestech.com
+Received: from mail.andestech.com (atcpcs54.andestech.com [10.0.1.154])
+	by Atcsqr.andestech.com with ESMTPS id 6B20kkCZ073967
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Wed, 2 Dec 2026 08:46:46 +0800 (+08)
+	(envelope-from cl634@andestech.com)
+Received: from ATCPCS34.andestech.com (10.0.1.134) by atcpcs54.andestech.com
+ (10.0.1.154) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.56; Wed, 2 Dec
+ 2026 08:46:46 +0800
+Received: from swlinux02.andestech.com (10.0.15.183) by ATCPCS34.andestech.com
+ (10.0.1.134) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.39; Wed, 2 Dec
+ 2026 08:46:46 +0800
+From: CL Wang <cl634@andestech.com>
+To: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+CC: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+        <linux-gpio@vger.kernel.org>, <devicetree@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>, <tim609@andestech.com>,
+        CL Wang
+	<cl634@andestech.com>
+Subject: [PATCH v2 0/3] gpio: Add support for Andes ATCGPIO100 GPIO controller
+Date: Wed, 2 Dec 2026 08:46:33 +0800
+Message-ID: <20261202004636.1969718-1-cl634@andestech.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,37 +67,55 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201145624.30092-1-vikrantyadav4802@gmail.com>
-In-Reply-To: <20261201145624.30092-1-vikrantyadav4802@gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Tue, 1 Dec 2026 23:26:59 +0100
-X-Gmail-Original-Message-ID: <CAD++jLmnj7Wbc8ABpBVKm=H+a6cUDm+gsDcqfs=VfVkgsBMcBQ@mail.gmail.com>
-X-Gm-Features: Aa3M54rkyO685QApb1clhwCBJ47SXMDkJnGvE5IiDrmk6uOql2BfLKgt0ogKpIw
-Message-ID: <CAD++jLmnj7Wbc8ABpBVKm=H+a6cUDm+gsDcqfs=VfVkgsBMcBQ@mail.gmail.com>
-Subject: Re: [PATCH] pinctrl: airoha: fix parent IRQ vs gpiochip registration order
-To: Vikrant Yadav <vikrantyadav4802@gmail.com>, John Crispin <john@phrozen.org>
-Cc: lorenzo@kernel.org, angelogioacchino.delregno@collabora.com, 
-	benjamin.larsson@genexis.eu, linux-mediatek@lists.infradead.org, 
-	linux-gpio@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: ATCPCS33.andestech.com (10.0.1.100) To
+ ATCPCS34.andestech.com (10.0.1.134)
+X-DKIM-Results: atcpcs54.andestech.com; dkim=none;
+X-DNSRBL: 
+X-SPAM-SOURCE-CHECK: pass
+X-MAIL:Atcsqr.andestech.com 6B20kkCZ073967
 
-On Tue, Dec 1, 2026 at 3:56=E2=80=AFPM Vikrant Yadav <vikrantyadav4802@gmai=
-l.com> wrote:
+This series adds support for the Andes ATCGPIO100 GPIO controller.
+The driver integrates with the Linux GPIO framework and supports:
+  - Up to 32 GPIOs
+  - Input/Output modes
+  - Debounce configuration
+  - Interrupt generation
+  - System suspend and resume
 
-> The parent IRQ was requested before devm_gpiochip_add_data(). devm
-> releases resources in reverse order, so on unbind gpiochip_remove()
-> tore down the IRQ domain while the (shared) parent IRQ handler was
-> still registered. A late interrupt could then call
-> generic_handle_domain_irq() with a NULL domain.
->
-> Register the gpiochip first and request the parent IRQ afterwards, so
-> the IRQ is freed before the domain is removed.
->
-> Fixes: 1c8ace2d0725 ("pinctrl: airoha: Add support for EN7581 SoC")
-> Signed-off-by: Vikrant Yadav <vikrantyadav4802@gmail.com>
+Changes in v2:
+  - dt-bindings:
+    - Dropped "andestech,qilai-gpio" from compatible property.
+    - Dropped property ngpios.
+    - Made "pclk, extclk, interrupts, interrupt-controller and
+      #interrupt-cells" required.
 
-Looping in John on this one too.
+  - gpio: atcgpio100:
+    - Dropped unused <linux/mod_devicetable.h>.
+    - Added local variable "struct device *dev" to hold "&priv->pdev->dev"
+      for better readability.
+    - Used devm_kzalloc_obj() instead of devm_kzalloc().
+    - Used devm_kzalloc_objs() instead of devm_kcalloc().
+    - Dropped redundant comments.
 
-Yours,
-Linus Walleij
+v1:
+  - https://lore.kernel.org/all/20261116040914.368298-1-cl634@andestech.com/
+
+CL Wang (3):
+  dt-bindings: gpio: Add support for ATCGPIO100 GPIO controller
+  gpio: atcgpio100: Add ATCGPIO100 GPIO driver
+  MAINTAINERS: Add entry for Andes ATCGPIO100 GPIO
+
+ .../bindings/gpio/andestech,ae350-gpio.yaml   |  80 +++
+ MAINTAINERS                                   |   6 +
+ drivers/gpio/Kconfig                          |  16 +
+ drivers/gpio/Makefile                         |   1 +
+ drivers/gpio/gpio-atcgpio100.c                | 628 ++++++++++++++++++
+ 5 files changed, 731 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/gpio/andestech,ae350-gpio.yaml
+ create mode 100644 drivers/gpio/gpio-atcgpio100.c
+
+-- 
+2.34.1
+
