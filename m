@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.31
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.29
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796233704;
-	b=YuYAqGfjY6TuUnicKjwvOJMM2cG0A32tnCOac2t9WsXsxgHTfGtoycgMTOl/IbFXWBcp
-	 4N5QSLxd96nvrvRejw2a2ZupoBXjwwbMms3jzUE7q8LNIw71v18r7WiZAGoxnSCL6cJ9u
-	 fBmvK/59tNOvo5FQpwLNMMMAPH/X0W+t++BzeatgLW9poWvarZY7/4nWQGvxfWrQV02JQ
-	 Xk7w9Polv7mCr2zXg4u4W08bzAQ5MpBdQzsDJqJr2gXBkfbhC77zEKeXV6RP906H03jO5
-	 FOcbuMSu4pYmP6YKcly24cBAb2jak2J5ko58NAoebHBARMj3Oycme4WcNTCM9IJtLqQ==
+	t=1796239621;
+	b=kCmyEY8V+VDf28uoQK2YDug0kCi6ZjVADKz/oSHRhi0QFEP6srMPfPOUSBOyrkFTxOx/
+	 4gi/PYbq6r+bIxPqODilygbX7VZaixFreEEwA+YdW7s5UeUZNt7+QscwX+0dvi3u7Ge0I
+	 6/GrnpYTz/gv8JR60SdeOkEFuRXmf2dyb4taMo5U/dokE0WBLRXPbtLWum+gPZDzJCEPu
+	 1pQ4igEimYR4Ek8VnmaAwXzdC6BY06lKqU8ntlGQ6mLPVLCqfN0D7sURpgwaTh4IYSlPf
+	 dtBKiaeYByIO/2ERvE5W6AmSSKWGOwhye7QG2qxvNr49WGnYg3hNHDPaBFraWIurlgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796233704;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796239621;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=Qdc1wS3MalzsknHyhmTzCnySUbliNvSzUjQEbIEwwqY=;
-	b=qbgSlF8TPK6Yx4FjkNUBNlzD37nZDONXql47zxgDOXNkWpQRqcinf5TRR96zMJDCd4r7
-	 L+rfQrAoyORxCRMojNdKyAR6iI/zInxJ185IliMbB5RaA2OtQ+Gna+sdcnL3Lg6aej8EQ
-	 y6KXejaRDwORcj3QNR11CflOLDUcE+u8DTtqMHKLHE/+01X4diG0QRmm+YSCKIbiew96W
-	 o2/JOEN6OUYkLXjm7/vspiSCeYkNmzwRjw6py77TnEaWTTJ6MJ48pKJ1HIi7TvY+LjcIR
-	 zrFgpzbbfV7/mvVnik99k2o679urzPO2UzWULxaxtY5GKTM3hhaBjCq4TUXQcmHuGqw==
+	bh=UDG7rQA1YW+C5ueP0zc1Km7HWHA24N4OSlURFJU8JyY=;
+	b=I8rj3B3AkLVIK/fdzWqpaF92W2jmc7Qym4PqCBPw8Dwdi6SfM8U/R1dne4oqFB0mZoMY
+	 Uv/BGmj6DDw81UddTKczLsDYvd+/hiINC/yYABMMjB7BDT2eT05qoO2ED8DWHs5G97JTu
+	 ly+q50QWqoCDI4/2w42RqLDbYt/gMNDt+X5fI4NbIJL0HABjtmWuZZakHVGOJV7Pikr8G
+	 4ODMCt8h4RLGlnEtlieAptgbBN9l1vAWN8QT5sUwHyzFCF47IiaohplLqdo1nnDYGsWBT
+	 OygZhDB1nUoYAzmJKageedkGCkQDjtBtgrB7j/HnKxP1rqZnMTQKZcqQsN2zb+9Ppug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=protonmail.com;
 	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=XLJFsZxK;
-	arc=none smtp.remote-ip=79.135.106.31
-Received: from mail-10631.protonmail.ch (mail-10631.protonmail.ch [79.135.106.31])
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=PQiDb4Ee;
+	arc=none smtp.remote-ip=79.135.106.29
+Received: from mail-10629.protonmail.ch (mail-10629.protonmail.ch [79.135.106.29])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42BB1606A322
-	for <linux-gpio@vger.kernel.org>; Wed,  2 Dec 2026 17:48:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42BB1606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8565A606A33B;
+	Wed,  2 Dec 2026 19:27:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8565A606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=XLJFsZxK
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=PQiDb4Ee
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796233700; x=1796492900;
-	bh=Qdc1wS3MalzsknHyhmTzCnySUbliNvSzUjQEbIEwwqY=;
+	s=protonmail3; t=1796239617; x=1796498817;
+	bh=UDG7rQA1YW+C5ueP0zc1Km7HWHA24N4OSlURFJU8JyY=;
 	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=XLJFsZxK3raSw0W+YlB69nsxZLGww4jtI2TnCxjp8iXNSs1xn85BDE5pmRrRaZN37
-	 zHRyd/FkwdGRKXTvb/7S65wh6zruJnfuMUaSkQDYoGnnxi572MIacS843rswg6QVlh
-	 q4jjUdVl+1SHbdsKIX6t5TKDlAnw/q6DZbq1hktiRmm4juU8vj015SAkXuI/Tp0glu
-	 YYR8jYo42HYYECBQjMgF8cHeFz9GOnuGF3XT1L9wncpfF4b5hHuvwhr2qUcw+a07Lv
-	 NhAU5RJtkbc87Fn1fbdV0li8zw1US8mh+kBrgGrRkeMQ9CBaZh5VcjCl46OfKOEhjc
-	 xwY+yF6hxkc7g==
-Date: Wed, 02 Dec 2026 17:48:14 +0000
+	b=PQiDb4EeeagiSo0olQMExw+ZE+Vd3+6lx0MFR7tRbaAFRwjQ3h3tuL89TBqllOPrW
+	 xKo3OVGcfFIqhtrU/V1DqzKVv2OXPSI/OFtwBKBCfxWi0t4f1TwLbN9fc3eVsSfgw6
+	 y+xqvlEobTs25DGoDz1++pjMl/bpQON1HfD6hyWOXeuosFjHNdLPFXVRMNnn9wYluj
+	 K8sa34v1+icd953cjmgqdwtqTwnEPlnd+Gqd/msYGb6T880VbPaMyqnDmmGteUMeAk
+	 Ym5tHcqOWspS4wjtR9wknL4qwmNb4ykTvyHIGukpnm4JGlTDCHRoZFrJOy1FzKQOnc
+	 w1F1RkD9iXHpQ==
+Date: Wed, 02 Dec 2026 19:26:51 +0000
 To: bengris32@protonmail.ch
 From: Roman Vivchar <rva333@protonmail.com>
 Cc: Sean Wang <sean.wang@kernel.org>, Yassine Oudjana <y.oudjana@protonmail.com>, Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Andy Teng <andy.teng@mediatek.com>, linux-mediatek@lists.infradead.org, linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH 2/4] pinctrl: mediatek: mt6797: Add pin configuration support
-Message-ID: <BKEX3DsmX44SzwILvrST0ZaEmP_fJtxW6d1WnracnEbqaJjGoH7BfQnuzrrt9qyZm4OtjZh76Y3-8FVjk7VJFOwF91G6TKlfCpWQPY37K_k=@protonmail.com>
-In-Reply-To: <20261202-mt6797-pinctrl-improvements-v1-2-86e87235fcb8@protonmail.ch>
-References: <20261202-mt6797-pinctrl-improvements-v1-0-86e87235fcb8@protonmail.ch> <20261202-mt6797-pinctrl-improvements-v1-2-86e87235fcb8@protonmail.ch>
+Subject: Re: [PATCH 4/4] pinctrl: mediatek: mt6797: Add EINT support
+Message-ID: <_vFb3r5kDATAykHHhW5Wad0nnzJc1mpx6XP-qFW3i924QTbZLO7I1dc6ssUnA0cCJLgwLDTTboyLm0Sdxm2Ib4UlQCGDraKgZDtqERSFpP4=@protonmail.com>
+In-Reply-To: <20261202-mt6797-pinctrl-improvements-v1-4-86e87235fcb8@protonmail.ch>
+References: <20261202-mt6797-pinctrl-improvements-v1-0-86e87235fcb8@protonmail.ch> <20261202-mt6797-pinctrl-improvements-v1-4-86e87235fcb8@protonmail.ch>
 Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 7bb9d5ec089dcd436c1e50a99f9cef91fe877bfa
+X-Pm-Message-ID: 02ef3cf7af74b9b3fc50f8beee0d611b18e39e9b
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -72,16 +72,32 @@ null+bengris32.protonmail.ch@kernel.org> wrote:
 
 > From: Ben Grisdale <bengris32@protonmail.ch>
 >=20
-> The MT6797 pinctrl driver currently only provides support for GPIO
-> mode, direction and data, whilst pull, drive strength, input enable,
-> Schmitt trigger and slew rate cannot be configured.
+> The MT6797 EINT controller supports 192 external interrupts. 174 of
+> these are routed to GPIOs, though EINT70-EINT72 are unusable as noted
+> in the EINT table of the MT6797 functional specification [1].
 >=20
-> Add the IES, SMT, SR, PU, PD, PUPD, R0, R1, DRV, TDSEL and RDSEL fields
-> of the four IOCFG banks, along with the pull type and drive strength
-> group of each pin, as described in the MT6797 register tables [1].
+> Among the GPIO EINTs, only EINT0-EINT15 provide debounce registers [2],
+> sharing the same debounce time configuration as MT6765. The functional
+> specification also marks EINT16 as debounced, but there is no debounce
+> register for it.
+>=20
+> The EINT signals for the EINT0-EINT16 pins are only routed to the
+> controller when they are set to their dedicated EINT function (mode 1).
+> The other GPIO EINTs are routed to the controller by default in GPIO
+> mode (mode 0).
+>=20
+> In addition to the EINTs wired to GPIOs, 12 EINTs are wired internally
+> to the PMIC, the C2K modem and SSUSB. Define virtual GPIOs for these
+> after the last real GPIO (GPIO262-GPIO273), as they have no physical
+> pin. The remaining EINTs marked as "RESERVED" [1] are not included.
+>=20
+> Add the EINT number of each pin and describe the EINT hardware. Also
+> use the Paris PM ops, which handle EINT wakeup sources during suspend.
 >=20
 > Link: https://www.96boards.org/documentation/consumer/mediatekx20/additio=
-nal-docs/docs/MT6797_Register_Table_Part_1.pdf [1]
+nal-docs/docs/MT6797_Functional_Specification_V1_0.pdf [1]
+> Link: https://www.96boards.org/documentation/consumer/mediatekx20/additio=
+nal-docs/docs/MT6797_Register_Table_Part_1.pdf [2]
 > Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
 > ---
 
