@@ -1,55 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796285527;
-	b=ObjNwCXuAwlIQy22J8asfZ5NicDyZIFHYfnYsBjGoasFLwppHCrbGPIJhqrW9/ETYkXK
-	 XseyY4kcSU8w5UQgMUKwiQnog71p0x8X2UqemWfOhawIqaPGPX+XS/o3hOy1xrlR/Iy5B
-	 S3J7zGDiHKHfmHsUFDi59RK3bIy1aKCyJmJqm3uyCzRyOGxWs5w5Vw4XkHiLH74ZbQ6rx
-	 6l2Za1L4FJcEF1UE6fApadYivhCHyrbdal/AX4Em1+ZM+LFUaE4T9pC5jZDgIJaVE1paM
-	 NXQlRdGSlisjh9/VFZBl/Bf+AcvIdAk+bqqOl9EpV0gKBdW8iJtt+bzGxHqGOWKtrRg==
+	t=1796285917;
+	b=zpP36SU1tUcfF8MlywA7E4RXTxGTSf8nqgJ0sBFh5AyuQw0QNt/AKi9KohYIv1QoejvZ
+	 rXHgzaFzNXsB/gcKbsdlNPd7sx0mwSkp+VD3t6i5h1Cg/Rlm5gtEQpX6kBjR2ytWe3sS0
+	 Nrwi66FSF/DBdWCxotiSh5o8y1MKUxlkwvqaC2doGfr/tlPa6noYgkG2mlmRpxgeoiGMF
+	 Ek2cxffZz8YYwb4myMhB4MHrNeWZbbGX8ksYePucD/ChXfkoZYEw/FUFgWZskUV1ZA0qO
+	 FHKY4iRQpamPXbkpcimaA7sr8E6XbSWkgXx2rvzlR5Hus3UlHgtzmmrSmI4FOhu5FkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796285527;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=MejG8IlGFBqV548pRRO9i/ObdmEGXA6og/Eey/Pv+3A=;
-	b=XFYXRwv79VnYfIEbl5T1gVdPd9cSlOpZi2bfGs1l19aYTeJziTMV4cCFB7HvLsUZ5N/2
-	 RZ2bCznRKkd79/eH8k2GisyV0N7dVJzEiiUK7gBQleusFGxGh+vf9C9ldW8qSJkrWqcC4
-	 /nERHKLxlGc4FfpPHRli09sjKJmcHdjym/hxz7SC7LA/eJX7WxbrZ+/DFHADefbTKRGRB
-	 jVSc0+YwrDl8GcNj8SYrIdK/PyUVFpuDMeoLAqx9pBnyIEfCgeykpo61ZZ99Zi/en2Rrc
-	 x7aDfHdLChso7CJgo5cbAGai39fdlmhJkcsQdy52hLF/zpap51RS10AF2+2bVcvLveQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796285917;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=djE4ykDsDNOasjhIgqtkBJRctLQ8q+uhJvxjl+T3ZcM=;
+	b=1AQ7m7TAJ+5vQqpFJ82itcFoIKvre8OgnoNKJNrYpvjAErmakafqQr5egVjb1wEmCFyT
+	 NtDYZClL5f9aM1tOmJs66OGBrmBgZrnVNT8v9UJY5rwTLzLZu/pQ67qsli3Cz1KRkp/AK
+	 BeAV4X+dwbXJwsRxzP9+xgs+NLoq7Rsrq9nvVaosaJ48P3glvfwQb7XX0UwR4rxqpTc5s
+	 AbC+kb3AD7Bva/tMm6Kln+xuhL9yypSkb/kvg39xA4+F65+UnJ+tv1VlJS1bMjPzlNCP6
+	 Gb4kqKI54dNoPy/8mnThyiY+xyrctdR2FAv4LRoY3HcdlYMnkT+3iNHyOeMc/ErzEew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WzCzH1f5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fu0leyP+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40D27606A32F
-	for <linux-gpio@vger.kernel.org>; Thu,  3 Dec 2026 08:12:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D54C0606A322;
+	Thu,  3 Dec 2026 08:18:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WzCzH1f5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2B311F00893
-	for <linux-gpio@vger.kernel.org>; Thu,  3 Dec 2026 08:12:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fu0leyP+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 380531F00893;
+	Thu,  3 Dec 2026 08:18:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796285526;
-	bh=MejG8IlGFBqV548pRRO9i/ObdmEGXA6og/Eey/Pv+3A=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=WzCzH1f5YtLkfFgUzzPrd44+o7k0PTvvy/aQRnbFoAk0R/y9XWo263hXp4f6p5c7W
-	 mU2aGhpe4fmRR5UF979Fc+6qhCdFBCvi5LazDMcCv9bBK0OqIfs1kPeyxvYQ74WHkL
-	 2ch3+/rhySXI3UotICMxrI4GGGhTLCHQRnCaO18C0O/28bPdtb3xs1r/CuVfX/KjAN
-	 C0Yy8sPtnmd93yW58uGWabB4iPOl6/yv4v4ygYniVM2SE0J2vFKhFq6q//lERfEodu
-	 ycz413edcSHSA7OxFawVrXc6T/Yorg43NxEKxmwGvXdM5OdK/fdOG7LjlvWD6XFtrJ
-	 FHAEOflxH0/TQ==
-Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3acef9307c7so118995691fa.2
-        for <linux-gpio@vger.kernel.org>; Thu, 03 Dec 2026 00:12:06 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG1x9gpBnm7y5Lz0DfhqQaiLIDUQeE7gVMQTdsEbDusTNRc8XARDUxIb8Cp1IkQ4b+gBpCxK+eBTxDO@vger.kernel.org
-X-Gm-Message-State: APuU4Z/3/CaDGLyqPJo+Lw2uXI732X6KBWe+VZvE/6m1Gf5g7MnE0+eb
-	4Vy7CpG3hykCRe28ovdm1hHUx9Vrta7mzSnTQm1gIl/KFYdm7WMbGUXgCRmBIlgdtAqIrwaX2FL
-	FrlpnScnEm5XrjND7ALFplEcAMx4tXws=
-X-Received: by 2002:a05:651c:43da:20b0:3af:9509:b62b with SMTP id
- 38308e7fff4ca-3af9509b65fmr61511791fa.20.1796285525599; Thu, 03 Dec 2026
- 00:12:05 -0800 (PST)
+	s=k20260515; t=1796285917;
+	bh=djE4ykDsDNOasjhIgqtkBJRctLQ8q+uhJvxjl+T3ZcM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Fu0leyP+wxsG3ucQQ53qDnpyji0xCw31XY2HH0GQew0M66KBRy66QcPVOnhKWDnnP
+	 NR/v8SX8cpOkv1T7wTCC8EqYE+AVtYfnqc5O1Hwn4hC1QyvOx6PjeDJTQaQDnrkKIE
+	 d1sh/+3lGQTvEmbKujqwzMHewst35jmnv1TuqglM/Uwsfvk/qDiaGAbkGLpoYGcMIL
+	 rkUcFxcALW+ykFtLmMipHucJsNTOdSrr40n9yoFyzo+X3BkLnWXGrqlV9yMPvGKLux
+	 F6xPsHeWZYqW4nmhiuRAoPvJjj9RPG8BKmr9Z8M8Mt33MGVgeLb4RUGFwpsCW2To+A
+	 pNMhS9bWgIdCQ==
+Date: Thu, 3 Dec 2026 08:18:32 +0000
+From: Lee Jones <lee@kernel.org>
+To: Ju Nan <junan76@163.com>
+Cc: Antonio Borneo <antonio.borneo@foss.st.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	linux-gpio@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 11/12] pinctrl: stm32: Protect irqmux restore with
+ hwspinlock during resume
+Message-ID: <20261203081832.GI98551@kernel.org>
+References: <cover.1796203691.git.lee@kernel.org>
+ <f5e091f326df21947e11a6c41b4f7544a461a16f.1796203691.git.lee@kernel.org>
+ <5b7dec9d.16c0.1a23994d4ed.Coremail.junan76@163.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,82 +65,87 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125060741.14033-1-zhiqizhangg@gmail.com>
-In-Reply-To: <20261125060741.14033-1-zhiqizhangg@gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 3 Dec 2026 09:11:52 +0100
-X-Gmail-Original-Message-ID: <CAD++jLm6Gf9kvO8PiW+LwURv=3EUiMYE6oJFwz1S-q3Ywoz9ng@mail.gmail.com>
-X-Gm-Features: Aa3M54qvtVbBjQ1uMZHrzU4TvEiLwhi59HpaLJvHg6mz_5XcKOZH63F45DSBO3Y
-Message-ID: <CAD++jLm6Gf9kvO8PiW+LwURv=3EUiMYE6oJFwz1S-q3Ywoz9ng@mail.gmail.com>
-Subject: Re: [PATCH] pinctrl: starfive: jh7100: Reject malformed pin properties
-To: Zhiqi Zhang <zhiqizhangg@gmail.com>, 
-	"open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS" <devicetree@vger.kernel.org>
-Cc: Emil Renner Berthing <kernel@esmil.dk>, Hal Feng <hal.feng@starfivetech.com>, 
-	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <5b7dec9d.16c0.1a23994d4ed.Coremail.junan76@163.com>
 
-On Wed, Nov 25, 2026 at 7:07=E2=80=AFAM Zhiqi Zhang <zhiqizhangg@gmail.com>=
- wrote:
+> At 2026-12-02 17:30:05, "Lee Jones" <lee@kernel.org> wrote:
+> >Four IRQ lines share each 32-bit EXTI mux register in SYSCFG, and on
+> >heterogeneous multi-core SoCs (such as STM32MP1) those registers are
+> >shared with a remote coprocessor.  While stm32_gpio_domain_alloc()
+> >serialises regmap_field_write(pctl->irqmux[...]) with both
+> >pctl->irqmux_lock and pctl->hwlock, stm32_pinctrl_restore_gpio_regs()
+> >updates pctl->irqmux[offset] during resume without acquiring either
+> >lock, risking a read-modify-write race with the coprocessor.
+> >
+> >Acquire pctl->irqmux_lock and pctl->hwlock around the irqmux register
+> >restore in stm32_pinctrl_restore_gpio_regs().
+> >
+> >Fixes: e2f3cf18c3e2 ("pinctrl: stm32: add suspend/resume management")
+> >Closes: https://sashiko.dev/#/bug/linux-f428a25e-342d-4e81-bdba-0948cff6c22d
+> >Cc: stable@vger.kernel.org
+> >Signed-off-by: Lee Jones <lee@kernel.org>
+> >---
+> > drivers/pinctrl/stm32/pinctrl-stm32.c | 20 +++++++++++++++++++-
+> > 1 file changed, 19 insertions(+), 1 deletion(-)
+> >
+> >diff --git a/drivers/pinctrl/stm32/pinctrl-stm32.c b/drivers/pinctrl/stm32/pinctrl-stm32.c
+> >index 01c8a646d9a0..897da5fafaf4 100644
+> >--- a/drivers/pinctrl/stm32/pinctrl-stm32.c
+> >+++ b/drivers/pinctrl/stm32/pinctrl-stm32.c
+> >@@ -2094,9 +2094,27 @@ static int __maybe_unused stm32_pinctrl_restore_gpio_regs(
+> > 			return ret;
+> > 	}
+> > 
+> >-	if (pin_is_irq)
+> >+	if (pin_is_irq) {
+> >+		unsigned long flags;
+> >+
+> >+		spin_lock_irqsave(&pctl->irqmux_lock, flags);
+> >+		if (pctl->hwlock) {
+> >+			ret = hwspin_lock_timeout_in_atomic(pctl->hwlock,
+> >+							    HWSPNLCK_TIMEOUT_MS);
+> >+			if (ret) {
+> >+				dev_err(pctl->dev, "Can't get hwspinlock\n");
+> >+				spin_unlock_irqrestore(&pctl->irqmux_lock, flags);
+> >+				return ret;
+> >+			}
+> >+		}
+> >+
+> > 		regmap_field_write(pctl->irqmux[offset], bank->bank_ioport_nr);
+> > 
+> >+		if (pctl->hwlock)
+> >+			hwspin_unlock_in_atomic(pctl->hwlock);
+> >+		spin_unlock_irqrestore(&pctl->irqmux_lock, flags);
+> >+	}
+> >+
+> > 	return 0;
+> > }
+> > 
+> >-- 
+> 
+> Hi Lee,
+> 
+> Can we do this without holding `&pctl->irqmux_lock` ? since `pctl->irqmux_map` is not touched.
 
-> The JH7100 binding allows each pin group to specify either "pinmux" or
-> "pins", but not both. starfive_dt_node_to_map() uses
-> of_property_count_u32_elems() to decide which property is present, so a
-> negative parser error is handled the same way as an absent property.
->
-> A group that contains a malformed "pinmux" property and a valid "pins"
-> property is therefore accepted as a "pins" group. Similarly, a malformed
-> "pins" property can be ignored when a valid "pinmux" property is present.
-> Both cases silently accept a device tree node that the binding rejects.
->
-> Check property presence separately from array length. Reject groups that
-> specify both or neither property, and require the selected property's u32
-> array to contain at least one element before sizing and filling the maps.
->
-> I found this issue. OpenAI Codex helped draft the fix, and I reviewed the
-> result.
->
-> Fixes: ec648f6b7686 ("pinctrl: starfive: Add pinctrl driver for StarFive =
-SoCs")
-> Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
+No, I don't think so.  For two reasons.
 
-What I want to know is if such a malformed pinmux property and pins
-present condition passes the device tree schema validation for this
-driver?
+1. hwspin_lock_timeout_in_atomic() and hwspin_unlock_in_atomic() do not
+acquire the 'hwlock->lock' and do not disable preemption or interrupts
+themselves.  As their name implies, they require the caller to already
+be in an atomic context so that the CPU cannot be preempted or
+interrupted whilst holding the hardware spinlock (which could otherwise
+stall the remote coprocessor past timeout).
 
-I guess we should check for this kind of stuff to some extent but it can
-become overzealous and bloat the kernel with runtime checks of
-device trees that wouldn't pass validation in the first place, and the
-boot chain should protect against attackers inserting invalid device
-trees so it's not really an attack vector.
+2. In stm32_gpio_domain_alloc(), 'pctl->irqmux_lock' is the local lock
+used to serialise CPUs on the Linux side before acquiring 'pctl->hwlock'
+and calling regmap_field_write().  Acquiring 'pctl->irqmux_lock' here
+maintains the exact same locking strategy and prevents two local CPUs
+from racing on the same 'pctl->hwlock' without its internal spinlock.
 
-> -               if (npinmux > 0)
-> +               if (has_pinmux) {
-> +                       npins =3D of_property_count_u32_elems(child, "pin=
-mux");
-> +                       if (npins < 1)
-> +                               return npins ?: -EINVAL;
-> +
->                         nmaps +=3D 2;
-> -               else
-> +               } else {
-> +                       npins =3D of_property_count_u32_elems(child, "pin=
-s");
-> +                       if (npins < 1)
-> +                               return npins ?: -EINVAL;
-> +
-(...)
-> +               } else {
-> +                       npins =3D of_property_count_u32_elems(child, "pin=
-s");
-> +                       if (npins < 1) {
-> +                               ret =3D npins ?: -EINVAL;
-> +                               goto free_map;
-> +                       }
+> Reviewed-by: Ju Nan <junan76@163.com>
 
-Three copies of very similar code?
+Thank you.
 
-Create a static helper function to check the property count.
-
-Yours,
-Linus Walleij
+-- 
+Lee Jones
