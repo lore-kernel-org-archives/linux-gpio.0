@@ -1,61 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299426;
-	b=IULyUjQFMk6LyCwWAB6mUW8u3bkfj3bSgkui2/r61rWYxhOjQwyn2utqEPTqUHl0pYL3
-	 wcQrKVYGRVz83JL25n4gBywJ57XkM6Q2VjBEwWbyHPUcT8oqYmFFSMeEWRCVfWosdth67
-	 Lw3EYBE1H/jOAEhRHsuWR7gOmVIvcSA/33abGQ3UftwYSNXegXthaQCqiioFO95rK36An
-	 Py1FWP6w1emMS2zsL22mvtq0G6xFDTL0I4Mzz3/tQ018w5EkFy+pOVWoPZ+lJpiqaD9Js
-	 NEYmA/6CQHJXt2Re347MY4J29CPCXP6ySgToXuOsN7eYKkPelUbZFr99YyTb5oDLcMg==
+	t=1796299938;
+	b=2VLHJCkQhlqATAC5vm6xSm/Yq84/fgoOMZRymVt0ucRyvycwJ0wJW3gqkXfNSYjzyS0s
+	 B+lkU3SQBA47HtmWK9rK8t2q6z/ga9engjSzHtRy2d0PM513qnUStmB7GehkrIkdyqKZH
+	 qTrklowZdxuKIqe7gc+zBh+og2F5V1zesip7KCBQiGKoBKZM1lcPGAIwFBpaJ3YdrujNh
+	 rohH1L1TD+92NeCRl4yhqa97SdzAu/qiXSKdZP0dvQM2oEonsPI01EWFGM77XHkUY6H65
+	 0da7367ItXja36BDcZnHtpt84Gx1SfMTOG9EWwc9dM6gVa5AK79wLrC0nTa+BybW9WQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299426;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=t8MQUGrDjClOZU1nHUIKILCt/shkjbTefmiB9REhvDw=;
-	b=29G8w+3YdrriQX0juMNbDnmsbM0sRWxow/re1xVfu+FVG6f2YtmPqvrr6m8GkpEDNRvm
-	 MB7WomyVyDnCYRnHs9ECFrC8umj7i9ierpID8nx3AqeTqEDS5GCMMHUgH6c1NzyoIrM91
-	 NIKjV4WH6tCAj/H0Cb+66j+Sb/X6WME7pwQPf8H2L0BAMZjOL2V+HqZWrBN9q8lXlb/xE
-	 ERE0KrKrdYfQ+1+S6C1sxqCA1UpPTiZO3PEp3EkmoNthvpmSNRF74KAA430kXxNLZgn8O
-	 5DbGXUIWAchflZ7OMNC/n5ChhV7yBOcbt2sx4SRMu3cSsVKzpL1AbuH/FDkCOy2BaYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299938;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=Yz64wNd9211T22zSgzRqMxZtZyML1NnfAcQc1d8J6w8=;
+	b=D7LQfYVgKDjMGdWXULCTBfe2+u3GgIAX5/qxBZALe3vwn6YyQ+hhnC1zFyANdJ9BgtDb
+	 5vk/Lgxsvlx59yJR78PIBHxCuENlrdwqkj+TjyNKAlP+VhinyM8Q5LsRXVzD8uxuNYYKr
+	 OLYKZJpT/UNwNh0X+7iZCuJFWjOyU9fqKsFWWZZgnDFzQtX0mJjFNhFzPuWdf7fjfRDpm
+	 LH+7/1zf1tGnrVcw01W7JOYpPHG3L/3NM4AhQcBhEwsC5CwWZZQkMNRZXpKV9m/12doOp
+	 bpc76GNfDBLSejP6gFcNtBzxicUEd+YiVk9FZRQNf4vOuVshj9MLevHLgsLf6+4ZO1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NZ5+DLSl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QSPPlaAi;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35DD1606A691;
-	Thu,  3 Dec 2026 12:03:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3258606A6BA;
+	Thu,  3 Dec 2026 12:12:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3258606A6BA
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NZ5+DLSl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52F481F00A02;
-	Thu,  3 Dec 2026 12:03:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796299426;
-	bh=t8MQUGrDjClOZU1nHUIKILCt/shkjbTefmiB9REhvDw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NZ5+DLSlPgwbYJ24CMftQFXexi8zHmmo4XzF57YvqN/GNI1jR9Xejk8A/zAPGAvko
-	 CG3IAF8AhCIPXqmuZ39B6kdc0fZbaPtyk3kv/LImabt4AQZPNzzJKX4BsvELcHNqDp
-	 aQw7QHHOHIWxKI6bY0ly/GROKxZxtDO4wsGBKFjI=
-Date: Thu, 3 Dec 2026 12:56:56 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Catalin Marinas <catalin.marinas@arm.com>
-Cc: Bartosz Golaszewski <brgl@kernel.org>, James Clark <jjc@jclark.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Will Deacon <will@kernel.org>,
-	Thorsten Leemhuis <regressions@leemhuis.info>,
-	Linus Walleij <linusw@kernel.org>, Frank Li <Frank.Li@nxp.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Matthias Kaehlcke <mka@chromium.org>,
-	Robert Nelson <robertcnelson@gmail.com>, soc@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org, regressions@lists.linux.dev
-Subject: Re: [PATCH] Revert "arm64: enable HAVE_SHARED_GPIOS for all ARM64
- platforms"
-Message-ID: <2026120325-preseason-excess-b507@gregkh>
-References: <20261202103853.3885406-1-jjc@jclark.com>
- <rn5onpjymzbdzemuxa6qd7jbm4kpm5stpqv6z3mtozizavmmqu@nibvjcnwtu7h>
- <axFXhmo9SIPVT_F0@arm.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QSPPlaAi
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796299938; x=1827835938;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=Yz64wNd9211T22zSgzRqMxZtZyML1NnfAcQc1d8J6w8=;
+  b=QSPPlaAiMLyrfSdEyiRSlj63hfmicYAFrj8A0rwHBAkDwq5MALqcDS7w
+   +4wBKEFTWjo8LjhG4ppxNZC0+KfJT/lQCHyWHOoDN3lug7ZTlYizQAW/v
+   VcDvgF483obF9hvHW590ANFaV0GZMJ9E8eKu2np6ieaZIngB+G9yp0wjn
+   kTpQO6iVl8rvF1Y4pWDiTjezaszSB2hesK5rXE3yrGShKPpxH3GipOWtE
+   QyXfumsnP0Dv4I4xGuuiImv0J0uc1irQnNC2+pIO73xLwSjD4pp4qTqqq
+   AeY6T32Fv8zFjJ3R+atrghh452Rpj7mt4yxhxPJShIU+/bam/qShhyQJQ
+   Q==;
+X-CSE-ConnectionGUID: d0BboAv9Q8SfAWXMu0zuvA==
+X-CSE-MsgGUID: votc8uVxT06X//rrgAksPQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5107306"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5107306"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 04:12:02 -0800
+X-CSE-ConnectionGUID: XOxfBP6nTsGfzdesPwHR4w==
+X-CSE-MsgGUID: 8gHB8TI6TSGVkNR5MHMuGQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="14189812"
+Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 04:11:59 -0800
+Date: Thu, 3 Dec 2026 14:11:56 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Benson Leung <bleung@chromium.org>,
+	Guenter Roeck <groeck@chromium.org>,
+	Stephen Boyd <swboyd@chromium.org>, patches@opensource.cirrus.com,
+	linux-gpio@vger.kernel.org, chrome-platform@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 6/6] gpio: cros-ec: Fix firmware node reference count
+ underflow
+Message-ID: <axFcjECOAf9rg5Fu@ashevche-desk.local>
+References: <20261202-gpio-arizona-fwnode-fix-v1-0-3899179bf9d1@gmail.com>
+ <20261202-gpio-arizona-fwnode-fix-v1-6-3899179bf9d1@gmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -67,46 +87,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axFXhmo9SIPVT_F0@arm.com>
+In-Reply-To: <20261202-gpio-arizona-fwnode-fix-v1-6-3899179bf9d1@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Thu, Dec 03, 2026 at 11:50:30AM +0000, Catalin Marinas wrote:
-> On Wed, Dec 02, 2026 at 02:59:03PM +0100, Bartosz Golaszewski wrote:
-> > On Wed, Dec 02, 2026 at 05:38:53PM +0700, James Clark wrote:
-> > > This reverts commit f918e380449880824c415a39214b553aa7f64d5d.
-> > > 
-> > > Since that commit, the BeagleY-AI no longer boots. The reset GPIO of its
-> > > on-board USB hub is shared, so it is now handled by gpio-shared-proxy.
-> > > This exposes a bug in onboard_usb_dev, which loops in deferred probing
-> > > for about 90 seconds during boot, and systemd goes into emergency mode.
-> > > 
-> > > A fix for onboard_usb_dev has been posted [1] but has not yet been
-> > > reviewed. Revert this commit until the bug is fixed.
-> > > 
-> > > Closes: https://lore.kernel.org/all/20261030114705.3159093-1-jjc@jclark.com/
-> > > Link: https://lore.kernel.org/all/cover.1794018128.git.jjc@jclark.com/ [1]
-> > > Link: https://lore.kernel.org/all/1f23ba10-a4d1-4d59-b869-1d29975cb852@leemhuis.info/
-> > > Signed-off-by: James Clark <jjc@jclark.com>
-> > > ---
-> > > I am sending this revert at the request of Thorsten Leemhuis, the Linux
-> > > kernel regression tracker (see the last Link: above).
-> > 
-> > Honestly, I don't see a good reason to revert it. The commit uncovered an
-> > existing bug (didn't cause a regression due to its own bad logic) and this bug
-> > has a pending fix on the list (how far are we from getting it upstream
-> > anyway?).
+On Wed, Dec 02, 2026 at 10:45:51PM -0800, Dmitry Torokhov wrote:
+> cros_ec_gpio_probe() attaches the underlying EC protocol device's
+> firmware node to the child platform device using device_set_node()
+> without taking a reference. On teardown, platform_device_release() drops
+> a firmware node reference and removes any attached software node,
+> underflowing the protocol device's reference count and prematurely
+> tearing down an attached software node.
 > 
-> I agree. Before this commit, HAVE_SHARED_GPIOS was already selected by
-> ARCH_QCOM and ARCH_APPLE, both enabled in the arm64 defconfig (and
-> likely in most distro kernels). So I'd expect the BeagleY-AI to hit the
-> same problem with a 7.3 defconfig kernel. I'd rather get the
-> onboard_usb_dev fix merged.
+> Take a reference with fwnode_handle_get() when attaching the protocol
+> device's firmware node if the platform device does not already have one,
+> and register cros_ec_gpio_put_fwnode() via devm_add_action_or_reset()
+> before devm_gpiochip_add_data() to clear the platform device's node and
+> drop the reference. Because devres runs in LIFO order, the GPIO chip and
+> acpi_gpiochip_remove() on the parent device finish before the node is
+> cleared, and device_del() unbinds the driver before
+> device_platform_notify_remove() and platform_device_release().
 > 
-> However, it's Arnd's call since the patch went in via the soc tree.
+> This preserves ACPI companion attachment for acpi_gpiochip_add(), which
+> inspects the parent device while cros-ec-dev does not propagate it,
+> while gpio_chip.fwnode is also assigned explicitly.
 
-Worse case, I can take the usb patch now, and get it merged into -final,
-if this is going to be a pain for any other platforms.  Just let me
-know.
+...
 
-thanks,
+> +		ret = devm_add_action_or_reset(dev, cros_ec_gpio_put_fwnode,
+> +					       dev);
 
-greg k-h
+Don't hesitate in such a case to use longer line.
+
+		ret = devm_add_action_or_reset(dev, cros_ec_gpio_put_fwnode, dev);
+
+is only 2 characters longer than 80. It's allowed in order to improve
+readability.
+
+> +		if (ret)
+> +			return ret;
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
