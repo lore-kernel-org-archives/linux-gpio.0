@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796293752;
-	b=wGeCx2x5ubmBeZOCV0h0giRvrz70wi1nKOKrnXNH925mEyM9rBrOdT1WL8ggkg6+KrrR
-	 h6NlkQOOue4MeYvv+pnP60ODLwiP0BRPpyysyVZZyaSINdxwXi/wBdkaGsYSRJKw6lpWf
-	 4sj3utuow4dvAn0cnD9pVvvVJQefHUJN1QJ0ry1PVDASofoQOy0sTAWwxKrUmR6IRVvFn
-	 mdJ1Zy6dXsndf9eX3gngixN8COeXInCbEh+RWFaI3MwourZZ6K1mjvNHiw6x19BKo4iYh
-	 qwLQ1M2CKgPuK6V6JUR48VI7ZWOB4iJOvjdjifp1aNOA5Y9YaYtT8snM1w8jqKjIU0Q==
+	t=1796293949;
+	b=HiLuioiO6yu18SLsvET4cXNNkrg083UpPAzjJMAMGidy4aGF6rQ23N2nfH14U7HiD//d
+	 kK9vovHBwiwvB2n3Y/Iv8p5HgANzvVSPPvXvt1zNXieljls31mcku+iXGWpzl30NcA1Cq
+	 w93Qw4S55yMvnufrlIXaQ1b7XeTRfZZ99oIgLjuE9vXyGzd6nsvDhHaee/hcoKjvvZ5e0
+	 LaVOcf3PcNlpW+GWRNBK6Db8tSeF6KqSEP7tlHDOAy5rLJXOKgEE2fQD6rjLM0obRAI13
+	 8v7h3N5HEH40aIKNLk/NQHjdV66CiEER8LkOX+KX5kDmNCZZz25/OpfjZKpVZAatOqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796293752;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796293949;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Date:
 	 MIME-Version:Subject:To:Cc:References:From:Content-Language:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=TlscxpZeKkP0vfI5wM7mVHiwmzhKNyJkedQiF2ABKJ8=;
-	b=4HrlbnAyVbCZyTR1YD5xAM+QkedN46zQ5h02bFoE4o1hlhY6XiZ1HMA5degnVMTHK+h3
-	 HkL6lW4GykVSb1kVhXKI7MMKQ/J7ehkOhrz3WuJoWSnCgvn45nDiD+Aj2OGfzzd7YVjOl
-	 pi8yhMwLLZM96fLawhkdTB6tdWAW/uvWw9ZJQg07fSNK6pTTnjCAasWQWB2noM+MOHxN3
-	 xuLqEjJ7UTf+z6/8FXYFJ7M9MhcsnJ3XH8qsSwKbSFhpDcMY7XI9Jg/Xn2CHtteivKypc
-	 CUWEsxXF5y01rxxnJb2DHzBY0Szw7X17BJFYC/FpMx0vWmFlC1oVraBJnes3uExLjLQ==
+	bh=VaMn2TTkeBEnZagRfobdMeMjVIBLVvL+isD4hNJebfQ=;
+	b=qE10NDnnw951b6HqLVekQ41NljJDwuq77Vx+Ow+t6BUBcDGe8J/gpfOUNgRhhArTbdES
+	 X2r42cAcEXMs3GR1oLJgdal5kA9Z+XDQ9GeUkKvO7zP+U3YGfJ47dia/i4af6R+QTEp8O
+	 Xj+wfBOXr0wu+mA8E4oU62bEkv62b9rkTpLm4zHVgx2CEYz1PIr81Msd+946Zi76OTanL
+	 pKUbw4pB2ykjT+SZYgNqjZ9NvjP2dVOrjpIz+x3hgDRRuDUAMTTofWi35LMoFj1bqennd
+	 d/uyTvaPwLEzuW+exngE5FIWVVjYYw1Pn41w7FcVuNh5LfUfwCKjpmRjHROMFSN4bOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=posteo.net;
 	spf=pass smtp.mailfrom=posteo.net;
-	dkim=pass header.d=posteo.net header.i=@posteo.net header.a=rsa-sha256 header.s=1984.8680eb header.b=S6mqng62;
+	dkim=pass header.d=posteo.net header.i=@posteo.net header.a=rsa-sha256 header.s=1984.8680eb header.b=YKi1Y23L;
 	arc=none smtp.remote-ip=185.67.36.66
 Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1274606A32C
-	for <linux-gpio@vger.kernel.org>; Thu,  3 Dec 2026 10:29:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1274606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CEEE606A32F
+	for <linux-gpio@vger.kernel.org>; Thu,  3 Dec 2026 10:32:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CEEE606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.net header.i=@posteo.net header.a=rsa-sha256 header.s=1984.8680eb header.b=S6mqng62
+	dkim=pass (2048-bit key) header.d=posteo.net header.i=@posteo.net header.a=rsa-sha256 header.s=1984.8680eb header.b=YKi1Y23L
 Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id 720F024010B
-	for <linux-gpio@vger.kernel.org>; Thu,  3 Dec 2026 11:29:03 +0100 (CET)
+	by mout02.posteo.de (Postfix) with ESMTPS id E1B59240105
+	for <linux-gpio@vger.kernel.org>; Thu,  3 Dec 2026 11:32:26 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.net;
-	s=1984.8680eb; t=1796293743;
-	bh=TlscxpZeKkP0vfI5wM7mVHiwmzhKNyJkedQiF2ABKJ8=;
+	s=1984.8680eb; t=1796293946;
+	bh=VaMn2TTkeBEnZagRfobdMeMjVIBLVvL+isD4hNJebfQ=;
 	h=Message-ID:Date:MIME-Version:Subject:To:Cc:From:Content-Type:
 	 Content-Transfer-Encoding:From;
-	b=S6mqng62BzN5ol+NZwb4+gYomUeb0T3o59QPcbguoVyqyJuJKO5eFbljvW9bKyvSK
-	 3EVGftayUd2V2VdhYLxF5dgGd7DO6X2nTqxf5I6aXF3x6A3NWMzuQyb/LufcPZA2RG
-	 B9P0BqumSnH8/If++K2DbuSiPYmmRGX2n3QTfU9yOIHx6JMclwOOM9AIOHcsOo2GDn
-	 f1QmM8KHEi7MsCwiLl7qs+9SyYb9Eab0ty8fJkk2q6ivSt7XSIVufn4uiXVRARD2QB
-	 b2R6rt7PlI2gpca+Dt1WbM0ArlDQS4MiCrNQXuMRZV42JOP26fwPTbRQJOq/sXxXXU
-	 ZkDCHgkR8xRZA==
+	b=YKi1Y23LxZNwjLYh4tGvlZXHKe0pDIVY05eEqEK73GsvroTOTO1aNf0ZG9kJE5hwM
+	 GW1b17lxfSkj6P4gTYkHIMEAFSskqc9SdVyw3ON7kW7nhPd5f72GVGnBwlYRk9HHGN
+	 uUHn+WWKpjxfzNaBSdBcMXkwIv+pmOu0pUmsecn77r8ZhOwifgr21QR599Zq5vaJhX
+	 MlP5zQyViu58Fl5Zx3WOPb7L08GLrPfmzyoJCI+vEisYd6CrXzQIG9zmmfU15afb8P
+	 yHfRFmnoELOYIslELEelDPYcnq+m4Jnh/Huh8bLOOiiFrIBAeYYRYl39qwdmpGYsd0
+	 49029enup48GA==
 Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jg9pN4L4cz9rxW;
-	Thu,  3 Dec 2026 11:29:00 +0100 (CET)
-Message-ID: <cebd31b1-a246-4c58-8a97-f784a0c612dd@posteo.net>
-Date: Thu, 03 Dec 2026 10:29:02 +0000
+	by submission (posteo.de) with ESMTPSA id 4jg9tH6T1wz9rxV;
+	Thu,  3 Dec 2026 11:32:23 +0100 (CET)
+Message-ID: <9647c127-392e-46e0-87b5-502e05c61e58@posteo.net>
+Date: Thu, 03 Dec 2026 10:32:25 +0000
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -61,8 +61,7 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Subject: Re: [PATCH v3 07/13] reset: add Synaptics SL2610 reset controller
- support
+Subject: Re: [PATCH v3 03/13] pinctrl: berlin: enable module build support
 To: Jisheng Zhang <jszhang@kernel.org>, Rob Herring <robh@kernel.org>,
  Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski
  <krzk+dt@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>,
@@ -75,120 +74,145 @@ Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org,
  linux-gpio@vger.kernel.org
 References: <20261130170352.12853-1-jszhang@kernel.org>
- <20261130170352.12853-8-jszhang@kernel.org>
+ <20261130170352.12853-4-jszhang@kernel.org>
 From: Richard GENOUD <richard.genoud@posteo.net>
 Content-Language: en-US, fr
-In-Reply-To: <20261130170352.12853-8-jszhang@kernel.org>
+In-Reply-To: <20261130170352.12853-4-jszhang@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
 Hi Jisheng,
 
 Le 30/11/2026 à 18:03, Jisheng Zhang a écrit :
-> Support the SoC and MCU reset controls exposed by the SL2610 system
-> controllers. Match the MFD-created platform devices, use the parent
-> syscon regmap and register each reset provider against the parent DT node.
+> For Android GKI + vendor_dlkm deployments, where vendor-specific
+> drivers must be kept separate from the GKI vmlinux and loaded as
+> modules from the vendor partition, we need to enable module build
+> support for berlin pinctrl drivers.
 > 
-> Handle both pulse resets and sticky resets with assert/deassert controls.
+> To acchive this goal:
+> 
+> 1.Use devm_* APIs to alloc memory, so that we don't need to care free when
+> unloading.
+> 
+> 2.Export two symbols which will be used by SoC pinctrl drivers.
+> 
+> 3.Add MODULE_LICENSE and MODULE_DESCRIPTION
 > 
 > Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
 > ---
->   drivers/reset/Kconfig        |  13 ++
->   drivers/reset/Makefile       |   1 +
->   drivers/reset/reset-sl2610.c | 224 +++++++++++++++++++++++++++++++++++
->   3 files changed, 238 insertions(+)
->   create mode 100644 drivers/reset/reset-sl2610.c
+>   drivers/pinctrl/berlin/berlin.c | 27 ++++++++++++++-------------
+>   drivers/pinctrl/berlin/berlin.h | 15 +++++++++++++++
+>   2 files changed, 29 insertions(+), 13 deletions(-)
 > 
-> diff --git a/drivers/reset/Kconfig b/drivers/reset/Kconfig
-> index eda9c698a95f..981d3ec29595 100644
-> --- a/drivers/reset/Kconfig
-> +++ b/drivers/reset/Kconfig
-> @@ -358,6 +358,19 @@ config RESET_SUNXI
->   	help
->   	  This enables the reset driver for Allwinner SoCs.
+> diff --git a/drivers/pinctrl/berlin/berlin.c b/drivers/pinctrl/berlin/berlin.c
+> index 8a612ce2d1d3..a0ae75b1d705 100644
+> --- a/drivers/pinctrl/berlin/berlin.c
+> +++ b/drivers/pinctrl/berlin/berlin.c
+> @@ -215,7 +215,8 @@ static int berlin_pinctrl_build_state(struct platform_device *pdev)
+>   	}
 >   
-> +config RESET_SL2610
-> +	tristate "Synaptics SL2610 Reset Driver"
-> +	depends on ARCH_BERLIN || COMPILE_TEST
-> +	depends on OF && HAS_IOMEM
-> +	depends on MFD_SL2610_SYSCON
-> +	help
-> +	  Support the reset controllers in the SoC and MCU system control
-> +	  blocks of Synaptics SL2610 SoCs. Both pulse and sticky reset lines
-> +	  are supported.
+>   	/* we will reallocate later */
+> -	pctrl->functions = kzalloc_objs(*pctrl->functions, max_functions);
+> +	pctrl->functions = devm_kcalloc(&pdev->dev, max_functions,
+> +					sizeof(*pctrl->functions), GFP_KERNEL);
+>   	if (!pctrl->functions)
+>   		return -ENOMEM;
+>   
+> @@ -230,13 +231,11 @@ static int berlin_pinctrl_build_state(struct platform_device *pdev)
+>   		}
+>   	}
+>   
+> -	new_functions = krealloc(pctrl->functions,
+> -				    pctrl->nfunctions * sizeof(*pctrl->functions),
+> -				    GFP_KERNEL);
+> -	if (!new_functions) {
+> -		kfree(pctrl->functions);
+> +	new_functions = devm_krealloc(&pdev->dev, pctrl->functions,
+> +				      pctrl->nfunctions * sizeof(*pctrl->functions),
+> +				      GFP_KERNEL);
+> +	if (!new_functions)
+>   		return -ENOMEM;
+> -	}
+>   
+>   	pctrl->functions = new_functions;
+>   	/* map functions to theirs groups */
+> @@ -257,20 +256,17 @@ static int berlin_pinctrl_build_state(struct platform_device *pdev)
+>   				function++;
+>   			}
+>   
+> -			if (!found) {
+> -				kfree(pctrl->functions);
+> +			if (!found)
+>   				return -EINVAL;
+> -			}
+>   
+>   			if (!function->groups) {
+>   				function->groups =
+>   					devm_kzalloc_objs(&pdev->dev,
+>   							  *function->groups,
+>   							  function->ngroups);
+> -				if (!function->groups) {
+> -					kfree(pctrl->functions);
 > +
-> +	  To compile this driver as a module, choose M here. The module will
-> +	  be called reset-sl2610.
+> +				if (!function->groups)
+>   					return -ENOMEM;
+> -				}
+>   			}
+>   
+>   			groups = (const char **)function->groups;
+> @@ -326,6 +322,7 @@ int berlin_pinctrl_probe_regmap(struct platform_device *pdev,
+>   
+>   	return 0;
+>   }
+> +EXPORT_SYMBOL_GPL(berlin_pinctrl_probe_regmap);
+>   
+>   int berlin_pinctrl_probe(struct platform_device *pdev,
+>   			 const struct berlin_pinctrl_desc *desc)
+> @@ -340,3 +337,7 @@ int berlin_pinctrl_probe(struct platform_device *pdev,
+>   
+>   	return berlin_pinctrl_probe_regmap(pdev, desc, regmap);
+>   }
+> +EXPORT_SYMBOL_GPL(berlin_pinctrl_probe);
 > +
->   config RESET_TENSTORRENT_ATLANTIS
->   	tristate "Tenstorrent atlantis reset driver"
->   	depends on ARCH_TENSTORRENT || COMPILE_TEST
-> diff --git a/drivers/reset/Makefile b/drivers/reset/Makefile
-> index 489fafd6bbe3..d28276a4f2ea 100644
-> --- a/drivers/reset/Makefile
-> +++ b/drivers/reset/Makefile
-> @@ -42,6 +42,7 @@ obj-$(CONFIG_RESET_SCMI) += reset-scmi.o
->   obj-$(CONFIG_RESET_SIMPLE) += reset-simple.o
->   obj-$(CONFIG_RESET_SKY1) += reset-sky1.o
->   obj-$(CONFIG_RESET_SKY1_AUDSS) += reset-sky1-audss.o
-> +obj-$(CONFIG_RESET_SL2610) += reset-sl2610.o
->   obj-$(CONFIG_RESET_SOCFPGA) += reset-socfpga.o
->   obj-$(CONFIG_RESET_SUNPLUS) += reset-sunplus.o
->   obj-$(CONFIG_RESET_SUNXI) += reset-sunxi.o
-> diff --git a/drivers/reset/reset-sl2610.c b/drivers/reset/reset-sl2610.c
-> new file mode 100644
-> index 000000000000..dc55a05d29d8
-> --- /dev/null
-> +++ b/drivers/reset/reset-sl2610.c
-> @@ -0,0 +1,224 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * Copyright (C) 2026 Synaptics Incorporated
-> + *
-> + * Synaptics SL2610 reset driver
-> + *
-> + * Author: Jisheng Zhang <jszhang@kernel.org>
-> + */
-> +
+> +MODULE_LICENSE("GPL v2");
 
-[...]
+checkpatch reports that GPL should be used over "GPL v2"
+cf commit bf7fbeeae6db ("module: Cure the MODULE_LICENSE "GPL" vs. "GPL 
+v2" bogosity")
 
-> +
-> +static int sl2610_reset_assert(struct reset_controller_dev *rcdev,
-> +			       unsigned long id)
-> +{
-> +	struct sl2610_reset_priv *priv = to_sl2610_reset_priv(rcdev);
-> +	const struct sl2610_reset_cfg *cfg = &priv->cfgs[id];
-> +
-> +	if (!cfg->sticky)
-> +		return -ENOTSUPP;
 
-Prefer EOPNOTSUPP over ENOTSUPP
-
+> +MODULE_DESCRIPTION("pinctrl library for Synaptics SoCs");
+> diff --git a/drivers/pinctrl/berlin/berlin.h b/drivers/pinctrl/berlin/berlin.h
+> index 7e7096842eda..8ff70d682593 100644
+> --- a/drivers/pinctrl/berlin/berlin.h
+> +++ b/drivers/pinctrl/berlin/berlin.h
+> @@ -20,6 +20,8 @@ struct berlin_desc_group {
+>   	u16				offset;
+>   	u8				bit_width;
+>   	u8				lsb;
+> +	u16				conf_offset;
+> +	u8				conf_bits;
+>   	struct berlin_desc_function	*functions;
+>   };
+>   
+> @@ -28,6 +30,19 @@ struct berlin_pinctrl_desc {
+>   	unsigned			ngroups;
+>   };
+>   
+> +#define BERLIN_PINCTRLCONF_GROUP(_name, _offset, _width, _lsb,		\
+> +		_conf_offset, _conf_bits, ...)				\
+> +	{								\
+> +		.name = _name,						\
+> +		.offset = _offset,					\
+> +		.bit_width = _width,					\
+> +		.lsb = _lsb,						\
+> +		.conf_offset = _conf_offset,				\
+> +		.conf_bits = _conf_bits,				\
+> +		.functions = (struct berlin_desc_function[]){		\
+> +			__VA_ARGS__, { } },				\
+> +	}
 > +
-> +	return regmap_clear_bits(priv->regmap, cfg->reg, cfg->bit);
-> +}
-> +
-> +static int sl2610_reset_deassert(struct reset_controller_dev *rcdev,
-> +				 unsigned long id)
-> +{
-> +	struct sl2610_reset_priv *priv = to_sl2610_reset_priv(rcdev);
-> +	const struct sl2610_reset_cfg *cfg = &priv->cfgs[id];
-> +
-> +	if (!cfg->sticky)
-> +		return 0;
-> +
-> +	return regmap_set_bits(priv->regmap, cfg->reg, cfg->bit);
-> +}
-> +
-> +static int sl2610_reset_reset(struct reset_controller_dev *rcdev,
-> +			      unsigned long id)
-> +{
-> +	struct sl2610_reset_priv *priv = to_sl2610_reset_priv(rcdev);
-> +	const struct sl2610_reset_cfg *cfg = &priv->cfgs[id];
-> +
-> +	if (cfg->sticky)
-> +		return -ENOTSUPP;
-ditto
-
+>   #define BERLIN_PINCTRL_GROUP(_name, _offset, _width, _lsb, ...)		\
+>   	{								\
+>   		.name = _name,						\
 
