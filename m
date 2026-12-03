@@ -1,57 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796306483;
-	b=CiN3LMpECK5oRejqJ01k/JD4FB9GcnydK6O10vF0B8amNmJUGVtabL41wgtS4Q1yI5xk
-	 OI90MMf1TArzBojhxvgD2dvFp74zHCf2yMadpODIVxeKhEdVxA3UVq0bh8Fsp1tqhftz4
-	 Pt/Nv86pwpIdWILn/Fs4lDGxSSgf/YllskXhyOeZocf9dYpDQdOezuvUvUK0NQUW0ovi/
-	 M3E2k/9w09oSbzyL6PdCsoP7xSHQWE82TRFPiO9rNlvgD/ylkVQEdk6Tz0vdGMc6+X5Lp
-	 VSuCe/5KU/aw3cy9hYZRDJD2Dsgp/pfMwEsV+2EHqCUdxrgrtVW7ALFN+nh+jLVGzoQ==
+	t=1796307066;
+	b=j0LPo2Gnm4rsnoCkXvanJMag3cgfWEDo07IZnpBxML0bsxYopRMPr9EQgYj9sjHEFE/c
+	 3HY9s/P+/RFxNjtiyev1Migg90LgJQ9F7GzkCB98W0vtkltA0zjc0yLfTBub8TzU3Zhl0
+	 j2c940HdihSKV73BpZtfSwe/tm7gXdkwqOk8RSXkKgJnEsnNwmo5++JRAqhMALY8YY5fh
+	 WDIGPhhxvBXLy44x5bDYdpjVMn+i306ov1XA/MJvjbp/cCbscXHMM/JO3M6bue82eFpxz
+	 dvTcu7l0koczjrMIRonIL3wHgEkdSjK10wA/M4XKNkWfBXGb/JAgwbSlHp59lRDtfTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796306483;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=aFu0UmYQXUJe2HFrol27ke31atGCVCSLivACaiSCf3w=;
-	b=qNSshqHaW3IsHnrL6Srwa9/xo7A09F8z/ut96h+W+Mtk1nh/F1JmK4IGjbHMLEF3iGPe
-	 LcApWbcyaCsbgE712gustgKiKHFC8/Sc1ddaef9Pj0cZNN0sHbzJ1UdsavWliyUBOzj/5
-	 WTDh9nd5pxgtf5lpmZodadl12ljQVxiw6vKbtpJ+MxMhw9a+60QWwWOOKT7DHt5v7NMUA
-	 7+oBEI+hB+ZuzXIBxe9oWEwB6HANA65fYm7IT8aiykdrZMrodWFhxMEVLWAFl+Srio9kX
-	 94jkr+03wU5TjrIAdhVB0dD4uPowDCZJzaXNix3gDjMnLzLKCfY6rr7DA1FGUpB8TYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307066;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=JCPvKvfFS5yiRE9H03v8K3zI4lQm3t1hXTLAeRlIgUs=;
+	b=JZVAvjSLjeIItvSt0IPhF+oRIM5i2w78ghUBUTuMmbLYqaYeKE4ELB9lEjLPKF1SsWph
+	 K3rRARO+JCOa+CMKCWZwu90b5u4FvhSE/mHflct4TA/4miBuVgz0Y4qTQaMkqQQxjiJuk
+	 E78ZzdGJ5QauDC8Tj9W7u0NpkKrPwGxFRtPdDaPsE+/QUZ5pg9LC8W4F5z2O6o/0XO5MH
+	 w9vB7ueDSxP97WVJ4+TlTDAtQAfKyL/m6BibhkL2E4NdZT9iazJ0XuHt7xyjWGwfVBBLM
+	 UGd0BtW97KeRnah0vKw4Q0dZF/CIw+ZLDHpWE/s/ferpv0mTbrkRCkZQZ4KSU9viGFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ajC06Mby;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MYRCbsAV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E1E3606A322;
-	Thu,  3 Dec 2026 14:01:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E1E3606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63F7C606A332
+	for <linux-gpio@vger.kernel.org>; Thu,  3 Dec 2026 14:11:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ajC06Mby
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796306480;
-	bh=DLaCEPihY7bZfgAHZNGK+0YZPT3/JEySQovA7wEuwmg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=ajC06MbyRDBGCKHF1jErJVEG6xem7001j6EnHlp/JZTtyqEEPMadiati1dur2AXp0
-	 +KW5sDVQ7gbhX1UqsHDprG6KL94r3Gegrrw8HibCuyGs0o/RFtiY4afboZsid0VK55
-	 h0r3sxwK4vGzMxBynYapFPv/tuIuEs6ebhtlFDca5BvETeTTE3kllrtcT0zfacv774
-	 TGN09j9GqYCzmWpenYGVNcT7Tl17iusbZwWHiA4eo4bywDFz3PI/Mz4lSVJTSOugfm
-	 xkt6a/jsl9XNu0PFGTVDEQZzxKkHfGz+HYzcgnWxI76URA/mkF25MFFpbyIm2J0Jah
-	 K1ljBcPCzwWmg==
-Received: from [100.64.1.21] (unknown [100.64.1.21])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: kholk11)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 0393217E0192;
-	Thu, 03 Dec 2026 15:01:19 +0100 (CET)
-Message-ID: <17e4b779-e447-4e99-b7a2-2f7ba63efa4d@collabora.com>
-Date: Thu, 3 Dec 2026 15:01:19 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MYRCbsAV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A3D11F00925
+	for <linux-gpio@vger.kernel.org>; Thu,  3 Dec 2026 14:11:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796307066;
+	bh=JCPvKvfFS5yiRE9H03v8K3zI4lQm3t1hXTLAeRlIgUs=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=MYRCbsAVZlzwrqqjv072WzzVNjVRCAWoLoyWV7lXSawkhvoVvqAL912xDDVKGZFoL
+	 OZhc8oqmmw+A9zCczHP0rmHQtNcncZS7bWKMz+MQ5Y4D+dbPqBxpLDZB3l7emclaGq
+	 pErBaqHf02p0C6tfSx74YKIrrKZC6n9w1XEcab43HvzKjV7+NoSzbEyqlJ99IN3yVi
+	 EpTx0xUT9Q6XhznM4a20b+iF46GDsbhI6ErulhLugF0fnbhYS+6orLaEbRVBm+NfMO
+	 VLZ15pEiaB5z9GlQorV8g6yQyPmHTsu/pnjpTwpj8z5TpVfAQfSl6lybaM/IjMuKQs
+	 m55q8ombV2Jog==
+Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3ada7d53082so11332411fa.0
+        for <linux-gpio@vger.kernel.org>; Thu, 03 Dec 2026 06:11:06 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGbbA0884t6xUefvPPbdQLzoN16FSdYFLONNelZ4aVG+G3RwGtdzAhzZXUk14xQJyPsSz7A1cbRck4q@vger.kernel.org
+X-Gm-Message-State: APuU4Z/DZIQjGGSVNXnJvjlJLAIF6We848/D9ZXc0NAMf1bjwVV8kBB7
+	crnaD/Sv5UTaggDZLNVE7MecRayyaHfOJWrgNBy4SL1s3A5OPxPeUF5aXU57sJFf4BCdIkjY5Qg
+	VsVjbgciqXsjo/U6GmOhveVR8X68BG8M=
+X-Received: by 2002:a05:651c:1552:b0:3ae:25c8:dce3 with SMTP id
+ 38308e7fff4ca-3aff0838b69mr6801931fa.0.1796307064794; Thu, 03 Dec 2026
+ 06:11:04 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -61,29 +59,25 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] pinctrl: mediatek: support PCIe on MT8196 pins
- 169-171
-To: Arnaud Ferraris <arnaud.ferraris@collabora.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Matthias Brugger
- <matthias.bgg@gmail.com>, Sean Wang <sean.wang@kernel.org>,
- Linus Walleij <linusw@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
- linux-gpio@vger.kernel.org
-References: <20261203-mt8196-pcie-pinctrl-v1-0-3ad964dca8a3@collabora.com>
-From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Content-Language: en-US
-In-Reply-To: <20261203-mt8196-pcie-pinctrl-v1-0-3ad964dca8a3@collabora.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261125222549.1447825-1-elkin@google.com>
+In-Reply-To: <20261125222549.1447825-1-elkin@google.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 3 Dec 2026 15:10:53 +0100
+X-Gmail-Original-Message-ID: <CAD++jLnFx-_zyp+GbsaLVcbyR_4CzthEbsWvYwFoExrhRo7b6w@mail.gmail.com>
+X-Gm-Features: Aa3M54p9dCik1nisF84IXkUdDYe8veIxSimk2G4MavkTrU0Ss95damHiBAqqPvE
+Message-ID: <CAD++jLnFx-_zyp+GbsaLVcbyR_4CzthEbsWvYwFoExrhRo7b6w@mail.gmail.com>
+Subject: Re: [PATCH 0/2] pinctrl: tegra: fix Tegra186 AON bank index and add
+ bank bounds checks
+To: Elkin Cruz <elkin@google.com>
+Cc: Thierry Reding <thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, 
+	linux-gpio@vger.kernel.org, linux-tegra@vger.kernel.org, 
+	Aaron Kling <webgeek1234@gmail.com>, linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
+	irogers@google.com
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/3/26 14:05, Arnaud Ferraris wrote:
-> Pins 169 to 171 can be used for PCIe port 0 when selecting alternate
-> mode 6, support this configuration as used on the Genio Pro 5100 EVK.
-> 
-> Signed-off-by: Arnaud Ferraris <arnaud.ferraris@collabora.com>
+Hi Elkin,
 
-Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+patch 1 applied for fixes, patch 2 as nonurgent.
 
+Thanks!
+Linus Walleij
