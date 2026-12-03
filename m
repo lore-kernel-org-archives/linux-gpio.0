@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796316026;
-	b=uhL2/l69kgIgM3QnfBLKTlRC07f9PwLJFRzm034ih/hvjSg1Pf80d1+fjjK7zI5Z2YkX
-	 ovZnHxApMkKahcKTmNiHA1WRSk8Kr09BtVXdZuO14PhPzxMIa8vkBR/gXWsbETJ8q/Z3Y
-	 0LCRb4BHrX3wty/WWMhnvKuKefSIh6dLQioChAV+shMWBYiF33Ybh5BOwtQY8dRjIqwHi
-	 aQj0Tll4u6cmaHJeWQPCRf3sKzDgiby+kO6nLf+n9d0Z1AqjxCUWeJtLGYggUtNRR2LPw
-	 F49Zpewh42jR1Eu4ioWvhYxV59WFlmZAC7sOxlJABN5MfGLp3VlNdkVLwMM7uI1Z46A==
+	t=1796316027;
+	b=Th/26uWowou/mTZkYK4j6XzwSKAvXQbcEp0cy/0LFQ5bLhiumnIF3Lcoe9cx52vf766G
+	 tIQxAp/FGZCALBqPO9HuZSUSY0QiLIy7gjuq8VTjBk9UlU156HQVFC9t7x9PibsD7FBBd
+	 /9d6CBrQPXcCbMi7UcADsNmrD8GJWTDla8LvC5/D/TZvViR4oTFjWxEr+vzSQG3CozxIr
+	 x6w/pGnG43OO0BeYlKf/lvdYK8us9nKxpqtsniQ1oXh0aJZDKqtop8zXVIbLX9kvjHbau
+	 HWhReUaZCiOoI3Y8a2su3qSuVbcNNtNtD2hYcWibr2ChFYZY3Afy6Z6Xna1VFopHuaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796316026;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316027;
 	h=Received:DKIM-Signature:Received:From:Date:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:To:Message-ID:In-Reply-To:References:
 	 Subject:X-Bugzilla-Product:X-Bugzilla-Component:X-Mailer;
-	bh=/tPGwB8wNid6vFMOEcFM7ezoaXwWjc6/2LQobKrfBxs=;
-	b=zp/v8ukkYCPoyMd+cjp5Hl2ZAWAx+CjSur7DyyYcPxrZ8pI/eZ5VccFpW0J08hxStj2w
-	 NY784zzzNaKeO4LZKMB4p/Y7ia73DcijTcwX3PLpzSWt7Cy8RmusT0GioV2fR9/49F6aV
-	 wgWMwoq568yHB0PAIwrXhih8UCLt7W2jCRRwybEFPu9bufo7nRCX5nF6YXTgH7hMZiIGc
-	 Bk9JC2XhCxVqYcWZHqp8ukfbH4HfPwM9K8dAjKQc55lsFVNl7hAn+fbmfC6xa5eH8L4Bi
-	 KK4UBVEeMKBUtzzDdoeUs7JITJm8FWg+9Z0SnFsZKSV9yDVTrzcCogbeXxkEKhGdnTA==
+	bh=mcjBHxvUAkJs0LN9J8HOP4p37dzCRJMucjyGsgt41Ew=;
+	b=HTrkrJSotok2vQoTGXkt7Jvy7R99eXcL63Ls/AboBRMBEkI6t0C7ly3fNj5TlTZs9nJi
+	 iSA5kDtdf1Fhm7wDBa4JJjmbhcmKYR/PWTw3t5Xgkk0hiDzLCgLJJgBf72Q2s7eYPWZKx
+	 42A+EdMGFrdcwlrIRaBw37yBNXqFPGVRNPxOaiDBCB5L+W7pc6hF71c+OrENvp0rvzyOn
+	 PmMLbU6kKNzNdkixFf0ZufTitt64T96Nz09SO32V+IkjnkwEPsTYeGrIdC3cNKl+Eh9Es
+	 LVvhd7TcrWhCrvh9LV7JhJMmepBtSLTKUOEX+6hgPqf/t1nX6NxDlyyGQTica5+WMSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LLq4EVsj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JpBhKKbO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06744606A322
-	for <linux-gpio@vger.kernel.org>; Thu,  3 Dec 2026 16:40:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5450606A322
+	for <linux-gpio@vger.kernel.org>; Thu,  3 Dec 2026 16:40:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LLq4EVsj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FFEE1F000C1
-	for <linux-gpio@vger.kernel.org>; Thu,  3 Dec 2026 16:40:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JpBhKKbO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24C231F000C1
+	for <linux-gpio@vger.kernel.org>; Thu,  3 Dec 2026 16:40:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796316025;
-	bh=/tPGwB8wNid6vFMOEcFM7ezoaXwWjc6/2LQobKrfBxs=;
+	s=k20260515; t=1796316027;
+	bh=mcjBHxvUAkJs0LN9J8HOP4p37dzCRJMucjyGsgt41Ew=;
 	h=From:Date:To:In-Reply-To:References:Subject;
-	b=LLq4EVsjcFK2+gypurMAlPDxmOAwFhps91BZheBkrsaf7KvYMjWEJsjMGfI2zwbtB
-	 jAXlj16E5g/lLZiAykoHTZK0ydV2nClwycbxPYr0u6LKP4+m/RMfyh7T/QmZ1CcNiw
-	 CJolT724/pEdCUlms0eAky7PNgBbvEunj/eJ7SujUOiUQUTblody1UhkA+hzfj0Dzs
-	 BS07kjxul82RhZnFVNNaaKIcwQvZzhkT86yuzuEzEwNX65cqEaNdm6CLrYgV0QcceQ
-	 Mkz0M7fqYblGmoLtAuEacO91yBMXH4ghjLSlE6E8rvQA5CvgheEYxdneVfOFZAyZBW
-	 iDsDqF+1CnLFA==
+	b=JpBhKKbOE2vh1+uktr+mGVkVjbQiG1sq2QSdumN/2sRn64TKCGQUXdBYxyGSg2Kh5
+	 OEJK9JDS/aITjmwXu6ewoZJ/Tp5OcKZSJf0mfvCZHMdEsHzgYQPMI4myjmNQVAaQjU
+	 R8rJrfaiqCgRsFw7vSfEydg5YLurNDkggqs2GsKzf/EXlXtO46PQG01jm814+JUPxq
+	 rhJ8avIGm/Y9hmd3eNAePYS87MaJt1QSz+afJgDm5t9ijbG72iQ7aq51vqR/g7Jv7A
+	 aRw0pv5gyQG55dhI0lkMiBRpxTACd19dDFOThlW3XSiUOqu0lTT4fIPnjnc4AB2A1p
+	 WOxrVkq3qz1kg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96BF83805D97
-	for <linux-gpio@vger.kernel.org>; Thu,  3 Dec 2026 16:40:25 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1C9D83805D97
+	for <linux-gpio@vger.kernel.org>; Thu,  3 Dec 2026 16:40:27 +0000 (UTC)
 From: Guido Trentalancia via Bugspray Bot <bugbot@kernel.org>
-Date: Thu, 03 Dec 2026 16:40:48 +0000
+Date: Thu, 03 Dec 2026 16:40:49 +0000
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -57,7 +57,7 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 To: linux-gpio@vger.kernel.org
-Message-ID: <20261203-b220056c27-5f70f450be35@bugzilla.kernel.org>
+Message-ID: <20261203-b220056c28-480ff6e50852@bugzilla.kernel.org>
 In-Reply-To: <20250425-b220056c0-ca0f4862134d@bugzilla.kernel.org>
 References: <20250425-b220056c0-ca0f4862134d@bugzilla.kernel.org>
 Subject: Re: PixArt touchpad not detected due to wrong pinctrl
@@ -67,11 +67,9 @@ X-Mailer: bugspray 0.1-dev
 
 Guido Trentalancia writes via Kernel.org Bugzilla:
 
-A valid resolution is proposed here:
+Fixed here: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=fc32c5725fbe1164d353400389d3e29d19960a3a
 
-https://lore.kernel.org/linux-gpio/20260120110042.1021199-1-raag.jadav@intel.com/
-
-View: https://bugzilla.kernel.org/show_bug.cgi?id=220056#c27
+View: https://bugzilla.kernel.org/show_bug.cgi?id=220056#c28
 You can reply to this message to join the discussion.
 -- 
 Deet-doot-dot, I am a bot.
