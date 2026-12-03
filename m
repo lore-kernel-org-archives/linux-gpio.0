@@ -1,61 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796317013;
-	b=Q5hQ8lPeCLlfgGzNcm7Rphh9vGKR+JeRuOEPPQDy+Qz/U+3DastiwQRpvNqqnD9BW1yB
-	 Tel00g1gF/AZlhY+FBSnvXWjsKAFGOdgjrOb1TlNctshK36rqk7X+kYqZDxfzMI03V7b9
-	 5KwwWLw9z8XnVIidfP06V8nmbueNAuVSUpe14rPm+X11G9TjiUT6DhS/VeyVHXYHexe3R
-	 PsOwGofdu1lh31uxAHgQP+h48UVA8I9W6PHr6F0r/gbdIEeAloFj2O4OEuTntU7Aw0gXG
-	 qbLbKBHTrgOwjs+Sd3P8GLkbYi0rQMthbj0M/3vXrYdSPr5FZI4GIvlgVaZODKLJS2Q==
+	t=1796319039;
+	b=oeDxbFThc48AqpOlSvdquiwExmGkjmvSmEtqAAn+S+lnpMZG7RIkb/6rY27hf5Xju5Fq
+	 jEqit1RIO7lh+RTDvOMVX5MeXK4wUN1XJMexyWGF5Lx75Y41Zi63oIOsLF7W9ObVOJB13
+	 Tg5bYzUMZPJg9mxJphVQ0fJdABnPH7ptxfLxnB0vUV2Y3ZGI2zQ7wz90WhfutV6gTLHWm
+	 rsTMS3LqF8q6rSyPU6dQS2MsesUtam1NASah290VeND1JMkCFvXmMDR1dOIeA4tD4KExM
+	 xuoIMMpUhTGZS4AO/o26NMzTmNuMCXs5Mb904kuPJ7gVz4K2STwPdW7DCYOJ4GHGiBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796317013;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=eUnGNvIA0ZL8686aKW0JLMqVbzX826B9beUWf26dEcg=;
-	b=dhJeCMZzgodhvgWpSwFYq7CIUtwsDdzJ2oENBH+Xos6lo6BBE4HAQUIOnph2zOJTLwgi
-	 y52OFojBM8E4yiNy61+VQThD76FHxvDkZZEZSCKYrzxEI8rvjkd1th1OITIxsw24xtpDn
-	 QLsGcO4jS+nvJbLkoKjMvuGzPMajowVhLAQ2fFysl3H7Ds0wD7okd6q+v2SmB1Hcg8Kbn
-	 eqeoudY37bvuxl9R4uV140ICvGyVXxY1kFWFIGamJvJLcyTMGOsCwMRmGkg0Dq6JVf4DO
-	 bBdcoqovaVGV7trD+I8gG9dM/nG0inIryc68GMPTLUWszmz9P1YqKddkgYUuZm0DzuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796319039;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=FK07E+f8uYT+K+bL35c5MxcTso4j5Y7wYDPT+qYQlYU=;
+	b=SQ3bl+ENbVq642QaPEt55CeYpiL0J+jcML96ztrUSd9FFvvQtosLnkzT35xrZPNgFPW9
+	 APwvnwnVjeKgAtx6naNttu5R41rMs3vvB3ygI7Y2RDqd9L2RK4ixKLTtYCtk3lDX+ZOAF
+	 zyaBzQtxmHMt/XdhxJ4c/jmWLyMJa0V579Uwv2v36bSn1KJ5JN1ZCmOd9U31SmmeRC2CA
+	 a9a52TXQuvPNHkJjzWceBZi21HqrJnDRhb83mXfi1Csz6IuEfFHI/M2KZvdxMVRN0qz6z
+	 3S7hpLkGD39xYLiHSpBLAk9+2pfMszm13eMaX1DpSnzcicNrMEim7BUtVW4dJqNvkfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GESnNNZ7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oEtiNEoa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A5B3606A32C;
-	Thu,  3 Dec 2026 16:56:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 317FF606A322
+	for <linux-gpio@vger.kernel.org>; Thu,  3 Dec 2026 17:30:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GESnNNZ7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EB1E1F0089F;
-	Thu,  3 Dec 2026 16:56:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oEtiNEoa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF7FD1F00896;
+	Thu,  3 Dec 2026 17:30:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796317012;
-	bh=eUnGNvIA0ZL8686aKW0JLMqVbzX826B9beUWf26dEcg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GESnNNZ7s2zSlT9PHu9fRCCN+kjX9OL6mQdKzCrZ1SeK+5i2/ont2aLOC/DsBfJRo
-	 RxC84xyur2pvS9hO5dD/ESUC/OXuKZgC/TxaVnTVddOdlzC/o6OkJGETdABrUqOJMo
-	 3ErVr1xwoiGkKLFc5tqcMN9H7L9DX/Z8Ea5Sz0RdKbYVTWAvRXizE7YrX5ragY4Ndr
-	 eVTF8+rdFaAwCz16sS+H6QvAqcCX/p959sPxlziTyiGZ3BcohCmI0osdTmsS65EK9B
-	 3wtWBjVodqk6LqiuXj/DLMmfx4FIpC4xQFgjMvqTKvuNbo7Z/JdwcxfAG4huKakH4i
-	 i8vwrhwBRIxxA==
-Date: Thu, 3 Dec 2026 10:56:50 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Fil Dunsky <filipp.dunsky@gmail.com>
-Cc: Conor Dooley <conor+dt@kernel.org>, Linus Walleij <linusw@kernel.org>,
-	linux-clk@vger.kernel.org, Jerome Brunet <jbrunet+clk@baylibre.com>,
-	linux-arm-kernel@lists.infradead.org,
-	Philipp Zabel <p.zabel@pengutronix.de>,
+	s=k20260515; t=1796319038;
+	bh=FK07E+f8uYT+K+bL35c5MxcTso4j5Y7wYDPT+qYQlYU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=oEtiNEoagxzYQFrq21lS71ge8Leo5gv0BpoqZv2AuO2bUw3ug7AebG/52f+MtGM1Z
+	 BtADmv0Ojj+5N5L/q4cgTkaZf6opHnwseKnD1qVyIjGyngZiPovI2pnmht0kHM69yQ
+	 pzxiyYf4sNVN7ZRccJVY+NrHM9mCuxBgucbNdB0NsN1mMis8kdlWj8iaZfGgHb62Aq
+	 VlVLXgPVYfmQdeFW7VyNFJ+m0VPhLE2vlG3oCaniDR4uyToYwtN3XLHFe/fYRKtisO
+	 7mDwInGpgntyrLzv/IHYxHSc55OtxPzVBzFLi+x93PBZQjzXWmeiGIDm8/v44AD4Gn
+	 idne7nQnf2now==
+From: William Breathitt Gray <wbg@kernel.org>
+To: Michael Walle <mwalle@kernel.org>
+Cc: William Breathitt Gray <wbg@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
 	Bartosz Golaszewski <brgl@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Stephen Boyd <sboyd@kernel.org>, devicetree@vger.kernel.org,
-	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>
-Subject: Re: [PATCH v6 2/6] dt-bindings: soc: Add Cortina Systems CS7542
- global controls
-Message-ID: <179631700968.3479928.13263371376572551107.robh@kernel.org>
-References: <20261129-cs7542-syscon-v6-0-553dc4c01460@gmail.com>
- <20261129-cs7542-syscon-v6-2-553dc4c01460@gmail.com>
+	Petar Stepanovic <pstepanovic@axiado.com>,
+	SriNavmani A <srinavmani@axiado.com>,
+	Prasad Bolisetty <pbolisetty@axiado.com>,
+	Tzu-Hao Wei <twei@axiado.com>,
+	Karthikeyan Mitran <kmitran@axiado.com>,
+	Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>,
+	Lee Jones <lee@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Long Zhao <longzhao@ambarella.com>,
+	Joseph Telaak <joseph@telaak.dev>,
+	linux-gpio@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [RFT PATCH v2 00/14] gpio: regmap: IRQ domain cleanups
+Date: Thu,  3 Dec 2026 12:30:29 -0500
+Message-ID: <20261203173032.636221-1-wbg@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261127145232.814492-1-mwalle@kernel.org>
+References: <20261127145232.814492-1-mwalle@kernel.org>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -65,23 +72,19 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261129-cs7542-syscon-v6-2-553dc4c01460@gmail.com>
+X-Developer-Signature: v=1; a=openpgp-sha256; l=624; i=wbg@kernel.org; h=from:subject; bh=FK07E+f8uYT+K+bL35c5MxcTso4j5Y7wYDPT+qYQlYU=; b=owGbwMvMwCW21SPs1D4hZW3G02pJDNmCy+Wynqz8Hb91Uf23NyVTbAWsxNevORxe3BDiMm+ey JKDbr7BHaUsDGJcDLJiiiy95mfvPrikqvHjxfxtMHNYmUCGMHBxCsBENG8yMlza3a3k8cog13r/ yWBmq4J/aQUmfPd5mOqWZ9q/azza8I3hv2+E7hGriVfV7kx6uXljkdCBmg1zPbpOb+VIj8ievfQ VAw8A
+X-Developer-Key: i=wbg@kernel.org; a=openpgp; fpr=8D37CDDDE0D22528F8E89FB6B54856CABE12232B
+Content-Transfer-Encoding: 8bit
 
+On Fri, Nov 27, 2026 at 03:52:17PM +0100, Michael Walle wrote:
+> There is one change in behavior: sl28cpld, ws16c48 and 104-idi-48
+> now lock their interrupt lines and cannot switch to output while
+> they are locked. The remaining ones already used the locking or now
+> use the _nolock() variant and retain their current behavior.
 
-On Sun, 29 Nov 2026 15:00:51 +0300, Fil Dunsky wrote:
-> Describe the syscon containing the CS7542 boot straps, clocks, resets
-> and pin multiplexer, including a complete example of its child node.
-> Define the clock gates and individual reset lines used by consumers.
-> 
-> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
-> ---
->  .../soc/cortina/cortina,cs7542-syscon.yaml         | 76 ++++++++++++++++++++++
->  include/dt-bindings/clock/cortina,cs7542-clock.h   | 13 ++++
->  include/dt-bindings/reset/cortina,cs7542-reset.h   | 18 +++++
->  3 files changed, 107 insertions(+)
-> 
+When are the interrupt lines unlocked? The 104-idi-48 features only
+input lines so it won't need to configure GPIO output. However, I want
+to make sure we don't regress on ws16c48 which should be capable of
+switching between the two modes as users desire.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
-
+William Breathitt Gray
