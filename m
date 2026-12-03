@@ -1,90 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796281070;
-	b=QgWsbKhQIMm/KVdQUQrGVA9vXS0xZZuitl87oUfuNSLy51na7VbRj/e1F0Rs3+zocT7H
-	 +eOxCvmAHMJCjP0DWPOqFLg35Q4wgt1uCnVE9qhO2LXahudp2oKs0WVWXfeVDRpPyNrbH
-	 aRDu3/6xMwfw/GLMhzerHV3f58Im5v6vcgjQxGSePLGR2ML7zprpH+wgZV6GTCYGfc8MC
-	 RonVqB2jbNzY31BXwZtKkoc60psq94xmokb6+mAK0g5gvxd5YzZ12C/ofiDToPLHHe7Hp
-	 bTF9ceBH/dp0sjoGnQEnE89DPAGL4CiVWv2K0H9Wdo1dKmyFciAHZyEvzDPgsE2Jbdw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796281070;
-	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
-	 Received:Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
-	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
-	bh=aH7EEbedGGyurk1tQDk5osClE8cZ9kZxDg2xSneWax0=;
-	b=LcfjwVbB0Qa2Lx7T/0H4KRa6EDpNyCHP2PoGZuXTTddufBZSX0Y8LDUZFR3Hr91s6uIU
-	 Le3PvCB8U49QTy0x7n8lMRuSXuXPscYOOfKEne0bGZhfN8AbLGUxFaMDFXKjTIS/1wk/X
-	 fqczB6K5UgUOmJWNmWSx+ymFcS/TTZQAZzVUBEAxEDfEvnMZTJRUr8MVUILFIkfbxhiru
-	 BqHdLADUaKvVYfr2+KoVBNaIgIU2V3pqsmQlbTj9b3auAMSm31j7pxIapiZPRtawU2pK8
-	 sTODmfXGhpCtIieGazMHYTHKqIdsJsDdY+oG/PTc840FOOJQMRM7pTcuOZ2K4NnwzKg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goldelico.com;
-	spf=pass smtp.mailfrom=goldelico.com;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=C43bykq3;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=JBgzF9XO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.53
-Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [85.215.255.53])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796281308;
+	b=tsW+xIxV7B4xIS869WggBsDjDXMRy+5ebWo8VqnBP/qGGKIIBcri7VZC5STEZlXDBbsy
+	 tyivg9ETKj5N5AcHn1N6l0/YNTXBchBZO3pwHPQhldVbXBfW84kPtQp7/WO0E27nx/ZMz
+	 yxzovtXIv74cMGBcITkQAVoz/n6VoiF1+DIzPU/+DFZv8r9jrBq/zGVTX2pNR6kxdsd78
+	 Zqg31+OoV46TsOtskfah9yxczAB9nk3OV6JI77vlWtjM6YMOe+VaHbM4o6efaMhdd2VBX
+	 IMUYpSc+/GN2yUFYfoPX3hzshV0StYYa/S3de3O2go2vw6fZ5jhUCT/KoXCqI02wfsg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796281308;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=jQUuJzD/D44TBT20qjYLVKOU+AbfnsZXBap4Zu8TcE8=;
+	b=2wP+4MGqw2RR7fYt6O6DLEOEQngDBJh1pFlWy2Fe8XjwmTp47uojGJCdpcQVe8tLFTCp
+	 ZoTAv/BDr9BMif+w7Ecr+xLO5PFi9iv8EXMwucuaQhZveGvFOq0SJzT4ZX/fZOdsvvjZG
+	 kowIno2TGR0OaVboPnzfEn7Iuj10hw+2d7QEYj2JCDshuboactviyA4CBT+SdHPMGscmg
+	 BCshEg3yOdtI6lUVhsaa7Sf4FKrUv6tUv492Q4Xb1xgG9WtR1LLyTb4Ug4egpF1R+3adB
+	 Vsi5aVtMDVGrdUN4AQv+goE1SRgWRq3kw8Bqiiddi3PBGhZjrsrd1hboadzHoxYZ9cQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=d-silva.org;
+	spf=pass smtp.mailfrom=d-silva.org;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b="en/6Drz6";
+	arc=none smtp.remote-ip=119.15.109.137
+Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1626D606A322;
-	Thu,  3 Dec 2026 06:57:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1626D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=goldelico.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goldelico.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41026606A32C;
+	Thu,  3 Dec 2026 07:01:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41026606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=C43bykq3;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=JBgzF9XO
-ARC-Seal: i=1; a=rsa-sha256; t=1796281046; cv=none;
-    d=strato.com; s=strato-dkim-0002;
-    b=qfcvn+8T8HxyzgadP3CdtJ7i5URzou6zw6Zc/ZWL1ySulLpXgAcYNc+mEC3k/zVYY8
-    NkdO8Oq766RiZuw3klmU9gEmm3mQqXjYmRAV/Bg372ckuvCG+xYNNDRe7iPg0PXxjQrl
-    n6bYB/R4zXSbyNbeeMSjmpyPK63kPXBnojqPZb/6y6xzmxB5KXyGOlb5+8hX5/oO4TrK
-    vCLugPx0KrA1RNdV77lbZ2hwN3fm0y0GjU9Ota1TZsjjJk357dXCMOb3AKx8FdoCExo2
-    eld/UmH8Oh/jOccTdwMi2/Imwae6Fenfg2JlHOjXfKxDmnHcvqMV72POwkFhYutb/rJ5
-    32Rw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796281046;
-    s=strato-dkim-0002; d=strato.com;
-    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
-    From:Subject:Sender;
-    bh=aH7EEbedGGyurk1tQDk5osClE8cZ9kZxDg2xSneWax0=;
-    b=MODRvyl1Em+si8K7ABAFRDEQEhdpKFvzzhkGHRIQfBIhP4/QZwyUbupgll3jXDFkBJ
-    0Yp33xw7cLctmt5bISY8sNwN3pYZOEv19ZsYaK77/2152V7W90dcgn99FzMP4o0FuMzK
-    KrVlYTL2kC6aioW8gVAJ4Il90oda9Rh6PGVcg6kYV2nU7wM/DYMkpXdZpCMrouD7j71Z
-    BR8nGVofvYWnNxjsz67Y7oJOG08joh8EtUvdnCWmZ+TaIw3PPLXnsgrODFrZMpP1woSk
-    W+zHqdl9iOaJNP1X3S9Tsd8psFx1Ab7nOcNwQLw8ZlKryaxC8kyOEo14gCgdY0l/CCpF
-    FR/Q==
-ARC-Authentication-Results: i=1; strato.com;
-    arc=none;
-    dkim=none
-X-RZG-CLASS-ID: mo01
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796281046;
-    s=strato-dkim-0002; d=goldelico.com;
-    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
-    From:Subject:Sender;
-    bh=aH7EEbedGGyurk1tQDk5osClE8cZ9kZxDg2xSneWax0=;
-    b=C43bykq3FEdhTsgnTnphU5yI5T95HGhN8UPjwNQaUalRAebide8CGDoKcsCKhIseTr
-    XqBuEEKGAYFrl6oZbX+jrmoIRcJPOwBKM3t9OBokPmXOpH0FdrhS88Q3C1gnyzZDo4GN
-    OMF5o3OEh1L/fKph2FIG+pHRIIM6igYkTGnsZfpboLxq51li2Z8gJawiKokZ3stXZnNE
-    Uf0aY47OA4XzcuKamPhKssiwS36VlsyOPNXLjhWRVyThl2oTdAJJPUikqbp3RtZ9lcx1
-    aJwIIFvKTNcQ2spoYrcxkNn2/lBzxRaKYNfcZfcoZ+g36kvH2v1PQ2Pb+SN1gaJfjeHR
-    F6ag==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796281046;
-    s=strato-dkim-0003; d=goldelico.com;
-    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
-    From:Subject:Sender;
-    bh=aH7EEbedGGyurk1tQDk5osClE8cZ9kZxDg2xSneWax0=;
-    b=JBgzF9XOXMOjdkXaqBUbBqrMTQjWGgCRDNn4HJKv1GIY+e+kd5hogvX/LztYxaOJFN
-    I2Q5tPYn2sdg3wuLvbAw==
-X-RZG-AUTH: ":JGIXVUS7cutRB/49FwqZ7WcJeFKiMhflhwDubTJ9qVpwcQVkPW4I1HrTj5oLn8iNPJZ4z+Dxgr7D4ObTOAm888gGlw=="
-Received: from smtpclient.apple
-    by smtp.strato.de (RZmta 55.6.3 AUTH)
-    with ESMTPSA id Qb56a22B36vPg9p
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (curve X9_62_prime256v1 with 256 ECDH bits, eq. 3072 bits RSA))
-	(Client did not present a certificate);
-    Thu, 3 Dec 2026 07:57:25 +0100 (CET)
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key, unprotected) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=en/6Drz6
+Received: from Hawking.lan (hawking.lan [10.0.1.4])
+	by www.nmnhosting.com (Postfix) with ESMTP id E96C8403AD;
+	Thu,  3 Dec 2026 18:01:35 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1796281296;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=jQUuJzD/D44TBT20qjYLVKOU+AbfnsZXBap4Zu8TcE8=;
+	b=en/6Drz6DTt5A913PUpwoy5hdanKTugzkObzZSRbj5T2hWEAFkyq/lsW4fmNu9G81s5suf
+	5ASrTVoul3sr8x5eMjUCv9IZMkGTNj21bDzSxZSBVqDs1m7RxkE6IZBTpnFhxAn6fd5bvf
+	N8gqSYZwLlX1Tjl+5BuQsRTOirQ+D57a1n8FMvuVpRIXRYPfzO6FYqjqNjqjgmb867Rjlh
+	nvB0VeslLh8UyjpZnJOeGZdbpPwDuS34/bRpAmqg1Qub3+Xdpj/sVYq6MMm+b3hd2GFVov
+	XB6TkfbD1J7shK3zIgOW0PEvIy97Dtw2hQ618bqjbmDtvMv5NagiDHAgVNLJbg==
+From: Alastair D'Silva <alastair@d-silva.org>
+To: Pablo Mazzini <pmazzini@gmail.com>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Norman Herms <dockseed@proton.me>,
+	Alastair D'Silva <alastair@d-silva.org>,
+	Andre Przywara <andre.przywara@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-sunxi@lists.linux.dev
+Subject: Re: [PATCH v4 1/3] pinctrl: sunxi: dt: number the IRQ banks from the first one that has IRQs
+Date: Thu,  3 Dec 2026 18:01:35 +1100
+Message-ID: <20261203070135.3740142-1-alastair@d-silva.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261203024338.13729-2-pmazzini@gmail.com>
+References: <20261203024338.13729-1-pmazzini@gmail.com> <20261203024338.13729-2-pmazzini@gmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -93,77 +75,116 @@ List-Subscribe: <mailto:linux-gpio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3826.700.81.1.11\))
-Subject: Re: [RFC] pinctrl: ingenic: impossible MACH_* guards can drop OF
- match data
-From: "H. Nikolaus Schaller" <hns@goldelico.com>
-In-Reply-To: <20261203040116.70981-1-pengpeng@iscas.ac.cn>
-Date: Thu, 3 Dec 2026 07:56:54 +0100
-Cc: Paul Cercueil <paul@crapouillou.net>,
- Linus Walleij <linusw@kernel.org>,
- linux-mips@vger.kernel.org,
- linux-gpio@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- Discussions about the Letux Kernel <letux-kernel@openphoenux.org>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <748476AF-0736-4E73-96AD-577BC8EF17EB@goldelico.com>
-References: <20260625060959.17290-1-pengpeng@iscas.ac.cn>
- <DFFC2DF8-358D-4FA4-BCF1-9AF608940090@goldelico.com>
- <20261203040116.70981-1-pengpeng@iscas.ac.cn>
-To: Pengpeng Hou <pengpeng@iscas.ac.cn>
-X-Mailer: Apple Mail (2.3826.700.81.1.11)
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi Pengpeng,
+On Thu,  3 Dec 2026 02:43:35 +0000, Pablo Mazzini <pmazzini@gmail.com> wrote:
+> prepare_function_table() starts counting the IRQ banks at bank 0, so
+> on SoCs without PortA the first IRQ bank gets number 1. On the A523
+> and A733 this numbers PB to PK as 1 to 10, and PK is written past the
+> end of irq_array. Start counting at -1 instead, so that the IRQ banks
+> match the interrupts in the DT.
+>
+> irq_bank_map then maps them to the hardware, and both SoCs need one
+> for different reasons. The A523 does not implement PortA, but has IRQ
+> registers for it, which its map skips. The A733 uses the NCAT3 layout,
+> where the IRQ registers are part of the GPIO bank registers, so its
+> map gives the GPIO bank. Apply the map to that layout too, which so
+> far ignored it.
+>
+> Signed-off-by: Pablo Mazzini <pmazzini@gmail.com>
+> Tested-by: Norman Herms <dockseed@proton.me> # Radxa Cubie A7S (A733)
+> Reviewed-by: Alastair D'Silva <alastair@d-silva.org>
+> Tested-by: Alastair D'Silva <alastair@d-silva.org> # OrangePi 4 Pro
+> ---
+>  drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c | 6 +++++-
+>  drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c | 6 +++++-
+>  drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c    | 4 ++--
+>  drivers/pinctrl/sunxi/pinctrl-sunxi.h       | 7 ++++---
+>  4 files changed, 16 insertions(+), 7 deletions(-)
+>
+> diff --git a/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c b/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c
+> index 001bd42afa3e..9ebe0136d736 100644
+> --- a/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c
+> +++ b/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c
+> @@ -17,7 +17,11 @@ static const u8 a523_nr_bank_pins[SUNXI_PINCTRL_MAX_BANKS] =
+>  /*	  PA  PB  PC  PD  PE  PF  PG  PH  PI  PJ  PK */
+>  	{  0, 15, 17, 24, 16,  7, 15, 20, 17, 28, 24 };
+>  
+> -static const unsigned int a523_irq_bank_map[] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
+> +/*
+> + * The A523 does not implement PortA, but has IRQ registers for it, so
+> + * the map has to skip them.
+> + */
+> +static const unsigned int a523_irq_bank_map[] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+>  
+>  static const u8 a523_irq_bank_muxes[SUNXI_PINCTRL_MAX_BANKS] =
+>  /*	  PA  PB  PC  PD  PE  PF  PG  PH  PI  PJ  PK */
+> diff --git a/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c b/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c
+> index 456d9170c2a2..1540a8420e13 100644
+> --- a/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c
+> +++ b/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c
+> @@ -21,8 +21,12 @@ static const u8 a733_irq_bank_muxes[SUNXI_PINCTRL_MAX_BANKS] =
+>  /*	  PA  PB  PC  PD  PE  PF  PG  PH  PI  PJ  PK */
+>  	{  0, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14};
+>  
+> +/* Maps from the interrupts in the DT to the GPIO banks. */
+> +static const unsigned int a733_irq_bank_map[] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+> +
+>  static struct sunxi_pinctrl_desc a733_pinctrl_data = {
+> -	.irq_banks = 10,
+> +	.irq_banks = ARRAY_SIZE(a733_irq_bank_map),
+> +	.irq_bank_map = a733_irq_bank_map,
+>  	.io_bias_cfg_variant = BIAS_VOLTAGE_PIO_POW_MODE_SEL,
+>  };
+>  
+> diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c b/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c
+> index aeaf5534cf80..ea90eb28d9e7 100644
+> --- a/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c
+> +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c
+> @@ -208,8 +208,8 @@ static int prepare_function_table(struct device *dev, struct device_node *pnode,
+>  	 * Assign the function's memory and fill in GPIOs, IRQ and a sentinel.
+>  	 * The extra functions will be filled in later.
+>  	 */
+> -	irq_bank = 0;
+> -	last_bank = 0;
+> +	irq_bank = -1;
+> +	last_bank = -1;
+>  	for (i = 0; i < npins; i++) {
+>  		struct sunxi_desc_pin *pin = &pins[i];
+>  		int bank = (pin->pin.number - pin_base) / PINS_PER_BANK;
+> diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi.h b/drivers/pinctrl/sunxi/pinctrl-sunxi.h
+> index 7c2f29e75519..09ebf67767c0 100644
+> --- a/drivers/pinctrl/sunxi/pinctrl-sunxi.h
+> +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.h
+> @@ -257,12 +257,13 @@ static inline u32 sunxi_irq_hw_bank_num(const struct sunxi_pinctrl_desc *desc,
+>  
+>  static inline u32 sunxi_irq_base_reg(const struct sunxi_pinctrl *pctl, u16 bank)
+>  {
+> +	u32 hw_bank = sunxi_irq_hw_bank_num(pctl->desc, bank);
+> +
+>  	if (pctl->flags & SUNXI_PINCTRL_NCAT3_REG_LAYOUT)
+> -		return pctl->bank_offset + bank * pctl->bank_mem_size +
+> +		return pctl->bank_offset + hw_bank * pctl->bank_mem_size +
+>  		       A733_IRQ_REGS_OFFSET;
+>  
+> -	return IRQ_REGS_OFFSET +
+> -	       sunxi_irq_hw_bank_num(pctl->desc, bank) * IRQ_MEM_SIZE;
+> +	return IRQ_REGS_OFFSET + hw_bank * IRQ_MEM_SIZE;
+>  }
+>  
+>  static inline u32 sunxi_irq_cfg_reg(const struct sunxi_pinctrl *pctl,
+> -- 
+> 2.52.1
+>
 
-> Am 03.12.2026 um 05:01 schrieb Pengpeng Hou <pengpeng@iscas.ac.cn>:
->=20
-> Hi Nikolaus,
->=20
-> Comparing the OF match data in pinctrl-ingenic.c with the MACH entries
-> in arch/mips/ingenic/Kconfig, the names I can't find in that Kconfig
-> are JZ4730, JZ4750, JZ4755, JZ4760, JZ4775, X1500, X1600, X2000 and
-> X2100 (all with the MACH_ prefix).
->=20
-> That is a list of missing upstream configuration entries, not a list
-> of unsupported chips. In particular your Letux configuration is a
-> counterexample to calling JZ4730, X1600 or X2000 impossible.
+Re-tested v4 on Xunlong OrangePi 4 Pro V1.3.2 (Allwinner A733):
+- Both pinctrl controllers (2000000.pinctrl and 7025000.pinctrl) probe.
+- MMC0 card-detect on PF6 (sunxi_pio_edge 134) fires on card insertion
+  and hot-probes mmcblk0.
+- Bridged PL6 -> PL7 on the 40-pin header via /sys/class/gpio with
+  edge=both on PL7; toggling PL6 0 -> 1 -> 0 -> 1 fired 3 interrupts on
+  sunxi_pio_edge 7.
 
-As a distribution kernel it is adding the missing entries to upstream =
-Kconfig.
-
-> Removing
-> the guards would also take away the size choice you described. I'm
-> not proposing that change.
-
-Yes, not all configs that the driver assumes are selectable in upstream =
-kernels.
-
-Some of the missing configs (x1600, x2000, x2600, jz4730) are (will be) =
-fixed by:
-
-=
-https://lore.kernel.org/all/887d9b55de3804fa798781ca03b99402040cf833.camel=
-@crapouillou.net/
-=
-https://lore.kernel.org/all/a8706b933ed64eee14bcceaccda292a7e2ddf0a2.camel=
-@crapouillou.net/
-
-Several entries in pinctrl were added years ago by multiple authors and =
-likely some
-patch to arch/mips/ingenic/Kconfig was forgotten back then.
-
-I'd suggest to wait until the new pinctrl series is merged and then you =
-can add
-the missing MACH_ definitions to Kconfig.
-
-As a side-note: I think the entries for=20
-
-.compatible =3D "ingenic,x1000e-pinctrl",
-.compatible =3D "ingenic,x2000e-pinctrl",
-
-could be removed since the "e" suffix denotes a different RAM size but =
-not to add
-different pinmux controller and they share the same chip_info anyways.
-
-BR and thanks,
-Nikolaus=
+Reviewed-by: Alastair D'Silva <alastair@d-silva.org>
+Tested-by: Alastair D'Silva <alastair@d-silva.org> # OrangePi 4 Pro
