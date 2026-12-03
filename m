@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796316027;
-	b=Th/26uWowou/mTZkYK4j6XzwSKAvXQbcEp0cy/0LFQ5bLhiumnIF3Lcoe9cx52vf766G
-	 tIQxAp/FGZCALBqPO9HuZSUSY0QiLIy7gjuq8VTjBk9UlU156HQVFC9t7x9PibsD7FBBd
-	 /9d6CBrQPXcCbMi7UcADsNmrD8GJWTDla8LvC5/D/TZvViR4oTFjWxEr+vzSQG3CozxIr
-	 x6w/pGnG43OO0BeYlKf/lvdYK8us9nKxpqtsniQ1oXh0aJZDKqtop8zXVIbLX9kvjHbau
-	 HWhReUaZCiOoI3Y8a2su3qSuVbcNNtNtD2hYcWibr2ChFYZY3Afy6Z6Xna1VFopHuaQ==
+	t=1796316066;
+	b=JFG6aB6ptPHfZK4Hm62EeiP2hdEFA3zn/II8MxiQiItAW61c0An9IbVrtzmX6uTZuYVa
+	 QJkGft98f2m9Xn8T5mZ817G/klj45Bo2pD8xpTtzFPx0QzHX5nu7XSnJNNiNpnuoqnpqf
+	 CEc36x9lk3BXcVn9XeENYls+mbFcnieGUV0A/nCZ18zpjeMCWsizreh+lYh4F/EBr+Ffs
+	 Hoy74gAx0MdZ6E1icv4X/ywSgfNYc80u7/pVTWviySFJtAPgYqmpDDp12WC+gmdpI+aAC
+	 eaow+f5m5y3IdRQ0ktBLMM/PWgB5kv+Dj3+Ju7ZjR5XzlkWNU3MWoAZzR4DZw4NHahQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796316027;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316066;
 	h=Received:DKIM-Signature:Received:From:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:To:Message-ID:In-Reply-To:References:
-	 Subject:X-Bugzilla-Product:X-Bugzilla-Component:X-Mailer;
-	bh=mcjBHxvUAkJs0LN9J8HOP4p37dzCRJMucjyGsgt41Ew=;
-	b=HTrkrJSotok2vQoTGXkt7Jvy7R99eXcL63Ls/AboBRMBEkI6t0C7ly3fNj5TlTZs9nJi
-	 iSA5kDtdf1Fhm7wDBa4JJjmbhcmKYR/PWTw3t5Xgkk0hiDzLCgLJJgBf72Q2s7eYPWZKx
-	 42A+EdMGFrdcwlrIRaBw37yBNXqFPGVRNPxOaiDBCB5L+W7pc6hF71c+OrENvp0rvzyOn
-	 PmMLbU6kKNzNdkixFf0ZufTitt64T96Nz09SO32V+IkjnkwEPsTYeGrIdC3cNKl+Eh9Es
-	 LVvhd7TcrWhCrvh9LV7JhJMmepBtSLTKUOEX+6hgPqf/t1nX6NxDlyyGQTica5+WMSA==
+	 Content-Transfer-Encoding:To:Message-ID:Subject:X-Bugzilla-Product:
+	 X-Bugzilla-Component:X-Mailer;
+	bh=TQJDhEZ10imhf0ZNNuq4+8cYEH6OlVbypTwqF2/X+Ks=;
+	b=ZOzvreubZK7auA6nPJFXDK0RrNPJ824R0U9Qoy+bl2J2Zr1RK1eSYPdgA7Jsq13X+CLv
+	 i6xGZlpcVgMKFwtYSU+bzr/4bdnBgBoC82tH52CptWNqlz2EtFoK458s0waV0RtmEq+0Q
+	 vXw7vmuSCpbF9re+SJ8jaIzUVNvs2iYad+rBZ4GfEc/gedSmPeRUbpnS/NW56yeh35sdg
+	 NvXhD0ktHiFN20K7og2hvzhW2eCKkfq102kLtXSi0jbqlHusYV0uX4p5ugjnW6LOXFd8L
+	 gVEmeJVK6ex0nPv+dXpf4cXcWCgYSBNlsZ9TgCFcHPlWuSQrRZ33aB/28Ub9dUATbTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JpBhKKbO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEFc0Bi6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5450606A322
-	for <linux-gpio@vger.kernel.org>; Thu,  3 Dec 2026 16:40:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFA6F606A330
+	for <linux-gpio@vger.kernel.org>; Thu,  3 Dec 2026 16:41:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JpBhKKbO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24C231F000C1
-	for <linux-gpio@vger.kernel.org>; Thu,  3 Dec 2026 16:40:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEFc0Bi6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62EA31F000C1
+	for <linux-gpio@vger.kernel.org>; Thu,  3 Dec 2026 16:41:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796316027;
-	bh=mcjBHxvUAkJs0LN9J8HOP4p37dzCRJMucjyGsgt41Ew=;
-	h=From:Date:To:In-Reply-To:References:Subject;
-	b=JpBhKKbOE2vh1+uktr+mGVkVjbQiG1sq2QSdumN/2sRn64TKCGQUXdBYxyGSg2Kh5
-	 OEJK9JDS/aITjmwXu6ewoZJ/Tp5OcKZSJf0mfvCZHMdEsHzgYQPMI4myjmNQVAaQjU
-	 R8rJrfaiqCgRsFw7vSfEydg5YLurNDkggqs2GsKzf/EXlXtO46PQG01jm814+JUPxq
-	 rhJ8avIGm/Y9hmd3eNAePYS87MaJt1QSz+afJgDm5t9ijbG72iQ7aq51vqR/g7Jv7A
-	 aRw0pv5gyQG55dhI0lkMiBRpxTACd19dDFOThlW3XSiUOqu0lTT4fIPnjnc4AB2A1p
-	 WOxrVkq3qz1kg==
+	s=k20260515; t=1796316066;
+	bh=TQJDhEZ10imhf0ZNNuq4+8cYEH6OlVbypTwqF2/X+Ks=;
+	h=From:Date:To:Subject;
+	b=UEFc0Bi6tgZy/5kwhD2pdLOG9spAsNK8A/Z/ReSuhe7f8KPPzSgfUuliyXJBRd7TP
+	 zkyZjNDqZtPmtVjtGmkxXuIoR+nqEvAC/wQ5quFRW9YeTnloRlp4+SkkNSC//T1I2A
+	 vfwv8v1/0UGEOT+mxhe6Dmd4dkTc4S4QWa+iYrrAPFDjZXRB7dvag/cYNzzy4gyBPw
+	 jNxuYF0TlqYl2kgmRcYtdJZrGJmy4b8G13Twk2bQACCVtzf9ZwbA9G/GtMCJNHDOOU
+	 ov7wnwgAQiCvaz/dirHvjObHHx64Lg6LRwEhJVEJM9u3EGar6I3Yryx6ZJOdJ7bOeG
+	 IQ/ca2kIb45Tg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1C9D83805D97
-	for <linux-gpio@vger.kernel.org>; Thu,  3 Dec 2026 16:40:27 +0000 (UTC)
-From: Guido Trentalancia via Bugspray Bot <bugbot@kernel.org>
-Date: Thu, 03 Dec 2026 16:40:49 +0000
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59D8B3805D97
+	for <linux-gpio@vger.kernel.org>; Thu,  3 Dec 2026 16:41:06 +0000 (UTC)
+From: Jacob via Bugspray Bot <bugbot@kernel.org>
+Date: Thu, 03 Dec 2026 16:41:02 +0000
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -57,19 +57,44 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 To: linux-gpio@vger.kernel.org
-Message-ID: <20261203-b220056c28-480ff6e50852@bugzilla.kernel.org>
-In-Reply-To: <20250425-b220056c0-ca0f4862134d@bugzilla.kernel.org>
-References: <20250425-b220056c0-ca0f4862134d@bugzilla.kernel.org>
-Subject: Re: PixArt touchpad not detected due to wrong pinctrl
+Message-ID: <20261203-b221454c0-ce0b5cc616f4@bugzilla.kernel.org>
+Subject: [pinctrl-amd] FocalTech I2C touchscreen lost arbitration on Lenovo
+ Yoga 7a
 X-Bugzilla-Product: Drivers
 X-Bugzilla-Component: GPIO/Pin Control
 X-Mailer: bugspray 0.1-dev
 
-Guido Trentalancia writes via Kernel.org Bugzilla:
+Jacob added an attachment on Kernel.org Bugzilla:
 
-Fixed here: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=fc32c5725fbe1164d353400389d3e29d19960a3a
+Created attachment 310016
+Archive containing raw diagnostic files (clean dmesg, untouched acpidump, dmidecode, and kernel version) for the Lenovo Yoga 7a.
 
-View: https://bugzilla.kernel.org/show_bug.cgi?id=220056#c28
+Hardware: Lenovo Yoga 7a (14-inch)
+CPU: AMD Ryzen AI 7 445 w/ Radeon 840M
+OS: Arch Linux
+Kernel: 7.0.3-arch1-1
+
+The FocalTech internal touchscreen digitizer (ACPI ID: FTCS0038) is completely dead on arrival. The kernel fails to initialize the I2C bus, repeatedly throwing lost arbitration errors. The hardware is functional, as the touchscreen works perfectly in the Lenovo UEFI/BIOS and in Windows.
+
+[    2.130287] i2c_designware AMDI0010:02: i2c_dw_handle_tx_abort: lost arbitration
+
+Debugging & Analysis Performed:
+1) ACPI Power State Ghosting: Dumped the DSDT and found the _STA method for Device (TPD1) requires proprietary Windows OS strings (TPOS and TOPD). On Linux, _STA evaluates to Return (Zero)
+
+2)DSDT Override: I compiled a custom DSDT overriding the _STA method to unconditionally Return (0x0F). The kernel successfully applied the table upgrade, successfully bypassing the BIOS power lock
+
+3) I2C/GPIO Pin Mapping Failure: Even with the DSDT forcing the device into an active state, the lost arbitration error persists.
+
+4) Physical Bus Probe: I ran i2cdetect across all DesignWare I2C adapters (i2c-0 through i2c-3). All buses returned completely blank grids.
+
+Because the I2C bus cannot successfully complete a hardware ping even when the ACPI power state is forced active, it appears the pinctrl_amd driver lacks the correct GPIO pin routing for the touchscreen controller on this specific Lenovo Yoga 7a motherboard design.
+
+File: yoga7a_i2c_logs.tar.gz (application/gzip)
+Size: 657.00 KiB
+Link: https://bugzilla.kernel.org/attachment.cgi?id=310016
+---
+Archive containing raw diagnostic files (clean dmesg, untouched acpidump, dmidecode, and kernel version) for the Lenovo Yoga 7a.
+
 You can reply to this message to join the discussion.
 -- 
 Deet-doot-dot, I am a bot.
