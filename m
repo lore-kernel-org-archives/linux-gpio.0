@@ -1,78 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796265172;
-	b=vlGHYJTVlLnl0GLTowmnMdunb+71ZZxzXstqMRCM5wgBzciyoZ124UUf67AluFxzwsLM
-	 dnndOCqov9R4ZwdEewSSjdgcWIhfRu3kOBEH7FnFQ26zI0l8D4cN+7OOgGCxm00r0sUCd
-	 Bm3szdvVCHpp64hMCDQbuTGeC9uHhH65doeCyOyKGASUn5WV18JQN52I5dXxL92uflKpc
-	 DqoD7pOlxGm3HpRs181jONys8kp8+GbbgTe9qWadtEFj7lucXI8kRyLdLZITEoUNUNJGZ
-	 Yf6Ka+doGA2prm52GqaG7s2dRCmMkpVJrkcwk3UYlSDXqNdJIO6b6CYUpQLhZqujUkQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796265172;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3CAsfFTNyUT2nHQmW2dscdLUQQu6JnyOUYwEjEiF2rk=;
-	b=Li0k4bsaeVJyXIIHUq9/poZuhfruLLY2tY6KJC3wAVOdiun31KG5S9zSEBrMaLFuVybH
-	 tj5Fc0V7XZ49fxHDKu+O3VGkyTI6YxPiXWct4DPyUDXnOJ7FOeh7qisvnBlmmd/eBlxUX
-	 KS+AL41magWyvQOZWkBOl7ChKQR/yQkDamn/fhUp7R8nS+He3Hwyjti83W/0AcJDajEEF
-	 wrW4zHB16tMoDQl9QyK4dW7Hm0TWyJ7/mSmWqAkLIrA5gJ8YNVt0ZbuZvIcIJ89rJggYj
-	 imKXA/wCAFaEkDdXctYAGAQfTN2w4if+OEZaRWW0YyyGxcKAO9T2aXGLyd0U7N9C6Yg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cqdc3NrJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15F4D606A322;
-	Thu,  3 Dec 2026 02:32:51 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cqdc3NrJ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796265171;
-	b=i6pvq7uyAljlttNrxilNTbqkQOMdHTH3jkwTD2HYIcf/ysN1WC2SH5VxRInzukUP7ZUt
-	 WBBp+qpaVUjjZZ69HKpnLkjo6yOI+cv89u7O9bQmMk+iWqjpbECjOWwJ2zHJdshT6SSRB
-	 vs5JeF67yGBlH+/TeTlb3mOpTHP5S7LVBzpybM6zx+h0SOqmHhIH2jGk/C8XD81t82Wzp
-	 MTYPyrppQeBIOwKIgFhRMTHURYRvTqHiaGJyueQaRK0/Yx1aUqhcTiUEjaas+H6awPyMW
-	 8axD+ZCYGffgY7HEm0ftWhyhom2YODMayTjJzeIDeg0/j+Yk/nt/os9l+/tZl72KGjg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796265171;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3CAsfFTNyUT2nHQmW2dscdLUQQu6JnyOUYwEjEiF2rk=;
-	b=p5C/CYlH+Ccf8s3iJB9jjyBZMApGH12L4MvHaWmOjFFEVI7Zmk9RZCHBSvk//p1Mu4Kd
-	 t6kAwFr+MfCLP0gysTGu+4BustPIVft0fEpnd0zG0DiCIIwRhYe7sMeXpEM8m/8c+tRfd
-	 PLPPJbnaKaAg5TS4JJNc/dPE25bbsiljYrb1+yJx3NoYnQHz3rMun+qaqCnxUctnXczZo
-	 E70EG2+aB55+7tBszIljeYYRvIwRx2Bd62MBbsTNHAux4i7RA0oo/jDezKYQ5TqO8+IZw
-	 9Bw7+xP5uXSiC1y5CTf6TrZRP2zHJmzlBYs39mF5Bns3xTLIEjqtxioFE6wztfgEfyA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796265962;
+	b=QG3cgdG+XlzJeI/W7gnA3pyYwKaYHhxgQ2saydDpd/SLRJmcXuFW2eA4HVXywBRLGzc0
+	 lU9hDIPWVfJmYSdFzIjlSx5LvK+UsrgJ9KM/UMO6WN6//Bb9n6uQ96Cm1S/nIT89XiNdp
+	 xgSmS3i10ZV+ghZHAYZUsCA2ZmPc86ebsvj6c3pd59h5Q2NsKrCH4UOOr57Xq2uwc476x
+	 zydJob3O/+vzdREvU8OYeaxkPTRqnFEl1SDqBwCt9Qvj3AG3nSV6z0pnPEgsyjxa34S1c
+	 L+uw1RvFt5C9i9uj5rrMRiieMgE1K2Eiq3Jb1t5PmEedgZzXCSmKJk9jRoJy5PRPc5g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796265962;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=sfonlJfdd8SqIYCFkZbXSVH2NFN+YOgaRb68OR9Hsyk=;
+	b=wkfDZDFCrWL+vPm8sv3yul2LVbS+yMm4KvxWY4Gp8+iK7dGVHFijvvTxYWb1Gt1mLgnV
+	 NdFwE8djF7H8DAbMGnJQ9/svvlqGvYpuMgBmlpJnN4USekbmu3oQWl+gsv9BMon2sidor
+	 JCLFFG0+z4mY5403fF0tHdD1Lj3R+XCpy2nXpA448lkUK6qw7U+qr9rwy9LC4gbHNEzDc
+	 lpegbjN7/ZYbChef3VpmzTZ8Bbp3HwghHVVdx92YN1hlnkCVsYlenmlcZT4BFRjJPdDqk
+	 aHXd21mC24ULeHLB8hMP5smm1ZvDFZSlAmWd/8IB42CC4mmjc3mMn7eEQUGKt6B+/UA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LXjiSbdN;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2A8801F00893;
-	Thu,  3 Dec 2026 02:32:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796265171;
-	bh=3CAsfFTNyUT2nHQmW2dscdLUQQu6JnyOUYwEjEiF2rk=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Cqdc3NrJRjBT6k9+C1EO0R6NTE9YoMxrMq8GsuWqyA/CpPmzI502wbra8c5vKwNkn
-	 4eqbkCskmdP7wU2qUHHV0hecyetIOj5o/c34XT+RQ/hjy4TXmKX/WRzdVPpx2mkG+h
-	 TAFLbzdV7kM6+l1GbiKayM5UrK9aMlgLqrGiLns9wWFGNQc8VlrBhWeByPYr5ArmDf
-	 3fUrLgFg2yBmwDRJedNDWNurEx7vfd1838bbFjBhvpaLfN6xNbxv486wdyB2qC4is6
-	 QkW09zjxbHyZ+tPoLBuUPkqzZtlm35OuK+D6dvXbs2a1IM14KPlRJKxjfZDXVdDHyl
-	 AEXJJ+EYI6/Yw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AA2BA4F728;
-	Thu,  3 Dec 2026 02:32:50 +0000 (UTC)
-From: Cunhao Lu via B4 Relay <devnull+1579567540.qq.com@kernel.org>
-Date: Thu, 03 Dec 2026 10:32:48 +0800
-Subject: [PATCH v2] dt-bindings: gpio: rockchip: Add RK3572 GPIO banks
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 315FA606A333
+	for <linux-gpio@vger.kernel.org>; Thu,  3 Dec 2026 02:46:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 315FA606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LXjiSbdN
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-386bd881d39so9383542eec.1
+        for <linux-gpio@vger.kernel.org>; Wed, 02 Dec 2026 18:46:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796265961; x=1796870761; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sfonlJfdd8SqIYCFkZbXSVH2NFN+YOgaRb68OR9Hsyk=;
+        b=LXjiSbdNJKHmogJop4BcfGabosOmkaSWSnbhNcvEr2ZQzdIxJeb/bwfQoC0C9qs1Xo
+         sBtOCAHpACY1N73JJShTmhlKqJWx4A+EjFL2rVuo70Uaz9OwQEkX9YpOyWMAlcVQlsha
+         SrBh/h3EyQWhhwt+tCPxDh0kPeJS1mwyEYeLR8alc1JNDzBT/T4ZPEONwiDnm24jwF2B
+         akCqtHG9d5ONHpdR1MkrAMNKk+QO4m87J8V14DgjVCjQQAqW/KNSzklid0uIacfhrjNL
+         aGzW6Y5ZBaHmiuZ9r1JOZQYbS26NhSIVredRtdoBqrN2yk+7baezU6mjgSiXpGtKcDDT
+         UICQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796265961; x=1796870761;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sfonlJfdd8SqIYCFkZbXSVH2NFN+YOgaRb68OR9Hsyk=;
+        b=11fL4aj8rstVIUjCEfBjpnpBVT0MMuusconXYkwdw0pvCdplEVZqvZOzMEOGBHLxWw
+         hEM25vtIqTF1f3/UWiiaQw5fgHmTfoCUf27iqLZW/2Q5uxUJjMo/oxIqUqgdM9L77Z2g
+         gLY/d0+IHDrDpt3ZTeBpe6X7i9DHkNbGnai6GIYQZVsbdG3lOLy+F1lj/bl3GYNUcFsK
+         KsaZ2lygrT09bmDuhYHBxZ3FU9hRPtcX4dj57fFK3qUdAE7QfmMdjMUmLLgCOZUV8RTi
+         /FNUux70cBWXKJh83izrxd4f+JRExvBZ7XxwrgCNPIEUyT7o5bAGXUv4JvDdEeOANo5B
+         +iwg==
+X-Forwarded-Encrypted: i=1; AL+hErF/rVVkZvdIiDLgvcIhhapdq5kADkA62JOvRhZJL50KemnRS/z9dS/cAnRXlkG9sHnPEfFgCwDHI39Q@vger.kernel.org
+X-Gm-Message-State: APuU4Z/B4lLxqsLbjyW6pZsAG53jgp4YdyaLrdevQXItJAew0XD2D5j/
+	lmR3c5W8Xj0N875K11qbnSTefmj+OWO7UPjKbiflHLfaqCaOnvCblcsf
+X-Gm-Gg: AZFdTZevFUfaQwu2aC4USFrpvSamZQoS8+mfIu9AzdOsc6T7ZEUGcRjAKTM9PHrEhzL
+	ABZhQDTOgdJcwXsF1jVN8NjX0AhmfyQlYK6ORCp5BPwPZFvj3ap9nOusnleWnbqC5D01Ax5DnO3
+	PWhbtVuQ/rjroiXg2MaZ+4VROMrNIGGbzIdba9VOi7z/rUWWq+ONnTryq7rTvnpPZriw2mZvnSl
+	9lF6NP5AW8jDfieBC4x9WmuCESd9lW6NiAGnSCL59qq6B4CJ6yV3juUjdiyVpSMiSpw1JcTXmvz
+	0rEo2EQAHKeE3SQ+Ujd8WnowaMA0F33vvlCyQu5rnQxzvcXVDOh9Rzlp8zwPNv5S4ic1Hv08lX+
+	IR8E6/V3PgxTXCGuudH3pWVS77irYac8bnWw2EwJA68LL1ljCdDRv+bewk6GNudkuKqqc/Slnz/
+	J/Xv11GG+WTh1Dmz7QDSODBXgccUsG6g1uqmyMgSdfUnMw4m8ARMge8htwC6EkdKLjn3aym8HMm
+	eEI29BnWpgCZ2NnK6ZApc4M7ICSZO9swwWZIfeFTaaMTWh/az7U4BW3/puy3h+s4x2pzvet6krP
+	pXADUvMMLnUeq7KEV9UMp9bbBtiRquoq1XoTEo0r6+VezmXbS28Vqqs=
+X-Received: by 2002:a05:693c:415c:20b0:386:c4f1:bbdb with SMTP id 5a478bee46e88-386c4f1d23dmr34056237eec.21.1796265961242;
+        Wed, 02 Dec 2026 18:46:01 -0800 (PST)
+Received: from debian.tfbnw.net ([2620:10d:c090:400::5:6099])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38567ea2cc5sm110161104eec.29.2026.12.02.18.46.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 18:46:00 -0800 (PST)
+From: Pablo Mazzini <pmazzini@gmail.com>
+To: Linus Walleij <linusw@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>
+Cc: Pablo Mazzini <pmazzini@gmail.com>,
+	Andre Przywara <andre.przywara@arm.com>,
+	Alastair D'Silva <alastair@d-silva.org>,
+	Norman Herms <dockseed@proton.me>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-sunxi@lists.linux.dev
+Subject: [PATCH v4 0/3] pinctrl: sunxi: number the IRQ banks from the first one that has IRQs
+Date: Thu,  3 Dec 2026 02:43:34 +0000
+Message-ID: <20261203024338.13729-1-pmazzini@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -82,112 +107,53 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-add-board-ok3572-c-gpio-v2-1-8198accf4fe8@qq.com>
-X-B4-Tracking: v=1; b=H4sIAM/UEGsC/22Nyw6CMBBFf4XM2jF9yENX/odhUdoBRiOFFomG8
- O+CbF2e5N5zZogUmCJckhkCTRzZdyuoQwK2NV1DyG5lUEJlUgmNxjmsvAkO/UOnuUKLTc8edVG
- bc2Gy3KYnWN99oJrfP/Ot3Dm+qjvZcdNti5bj6MPnl57kttsrQql/lUmiQFGJ2hWp0ZLoOgxH6
- 59QLsvyBR6imfDIAAAA
-X-Change-ID: 20261203-add-board-ok3572-c-gpio-38fa98a67c54
-To: Linus Walleij <linusw@kernel.org>, 
- Bartosz Golaszewski <brgl@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
-Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
- Cunhao Lu <1579567540@qq.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796265169; l=2280;
- i=1579567540@qq.com; s=20261015; h=from:subject:message-id;
- bh=6midFJjSlceXCFehbqvssi4apJ/3PX8VD3BXe+emOhY=;
- b=I9ulbzh5sZUGPSyN+rSE9mBI6Alv+10i69OcMCtHK8/FI9QlQwrNLIK5MHhfgvvI5FKU2I8Fd
- 6Pph6m67UgyAoRRm5wmOfFbuRTWpok1AoTth9uidmQtDOc9dbffzyWI
-X-Developer-Key: i=1579567540@qq.com; a=ed25519;
- pk=sUTWrzlIwT4C7ctjNfVZAzzg0G7QUn2XxRGpYsw4RtM=
-X-Endpoint-Received: by B4 Relay for 1579567540@qq.com/20261015 with
- auth_id=1177
-X-Original-From: Cunhao Lu <1579567540@qq.com>
-Reply-To: 1579567540@qq.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Cunhao Lu <1579567540@qq.com>
+The DT pinctrl helper numbers the first IRQ bank 1 on SoCs without
+PortA. The A523 got a DT interrupt for its unimplemented PA bank to work
+around that, the A733 would need the same, and on both PK is written
+past the end of irq_array.
 
-RK3572 GPIO banks have four parent interrupts and a separate debounce
-clock.
+Number the IRQ banks from the first one that has IRQs, map them to the
+hardware with irq_bank_map on the A523 and A733, and drop the PA
+interrupt from the binding and the A523 DT. The B288 (IRQ banks on PB,
+PD, PF and PG) then needs no made-up interrupt.
 
-Signed-off-by: Cunhao Lu <1579567540@qq.com>
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
-Reviewed-by: Linus Walleij <linusw@kernel.org>
----
-This is one of the subsystem submissions for RK3572 support.
+v4:
+- rebased on the pinctrl fixes branch, where the A733 no longer sets
+  irq_read_needs_mux
+- 1/3: only start counting the IRQ banks at -1, comment the A523 and
+  A733 maps, and explain both in the commit message (Andre)
+- 2/3, 3/3: add Fixes tags, reword 3/3 (Andre)
+- add the review and test tags
 
-The Rockchip pinctrl driver in linux-next already matches
-rockchip,rk3572-gpio-bank, which is absent from the GPIO binding. This
-patch documents the compatible and describes the four parent interrupts
-and separate debounce clock.
----
-Changes in v2:
-- Split the original RK3572 support series.
-- Link to v1:
-  https://patch.msgid.link/20261022-add-board-ok3572-c-v1-0-0b0fd85a31ee@qq.com
----
- .../bindings/gpio/rockchip,gpio-bank.yaml          | 24 +++++++++++++++++++++-
- 1 file changed, 23 insertions(+), 1 deletion(-)
+v3 RESEND:
+- rebased on v7.4-rc1, no changes
+- add Rob's ack on 2/3
 
-diff --git a/Documentation/devicetree/bindings/gpio/rockchip,gpio-bank.yaml b/Documentation/devicetree/bindings/gpio/rockchip,gpio-bank.yaml
-index 774e9c7de606..8655854ac0a3 100644
---- a/Documentation/devicetree/bindings/gpio/rockchip,gpio-bank.yaml
-+++ b/Documentation/devicetree/bindings/gpio/rockchip,gpio-bank.yaml
-@@ -14,12 +14,14 @@ properties:
-     enum:
-       - rockchip,gpio-bank
-       - rockchip,rk3188-gpio-bank0
-+      - rockchip,rk3572-gpio-bank
- 
-   reg:
-     maxItems: 1
- 
-   interrupts:
--    maxItems: 1
-+    minItems: 1
-+    maxItems: 4
- 
-   clocks:
-     minItems: 1
-@@ -51,6 +53,26 @@ properties:
-       of this bank, on SoCs such as the RV1106 where each GPIO bank has
-       its own IOC block.
- 
-+allOf:
-+  - if:
-+      properties:
-+        compatible:
-+          const: rockchip,rk3572-gpio-bank
-+    then:
-+      properties:
-+        interrupts:
-+          items:
-+            - description: GPIO group 0
-+            - description: GPIO group 1
-+            - description: GPIO group 2
-+            - description: GPIO group 3
-+        clocks:
-+          minItems: 2
-+    else:
-+      properties:
-+        interrupts:
-+          maxItems: 1
-+
- patternProperties:
-   "^.+-hog(-[0-9]+)?$":
-     type: object
+v3:
+- apply irq_bank_map to the A733 register layout too (Sashiko)
 
----
-base-commit: 0e320f0c98b38bcea61b4ccda1bb1d929342b8f7
-change-id: 20261203-add-board-ok3572-c-gpio-38fa98a67c54
+v2:
+- give the A523 and A733 an irq_bank_map, and drop the PA interrupt
+  from the binding and the A523 DT
 
-Best regards,
---  
-Cunhao Lu <1579567540@qq.com>
+Pablo Mazzini (3):
+  pinctrl: sunxi: dt: number the IRQ banks from the first one that has
+    IRQs
+  dt-bindings: pinctrl: sun55i-a523: one interrupt per implemented bank
+  arm64: dts: allwinner: a523: drop the PA GPIO interrupt
 
+ .../bindings/pinctrl/allwinner,sun55i-a523-pinctrl.yaml   | 8 ++++----
+ arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi            | 3 +--
+ drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c               | 6 +++++-
+ drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c               | 6 +++++-
+ drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c                  | 4 ++--
+ drivers/pinctrl/sunxi/pinctrl-sunxi.h                     | 7 ++++---
+ 6 files changed, 21 insertions(+), 13 deletions(-)
+
+
+base-commit: 5ae02132d8038b5290a21e05c0fa5376472c191a
+-- 
+2.52.1
 
