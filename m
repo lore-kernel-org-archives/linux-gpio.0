@@ -1,88 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796245665;
-	b=lobGkZoQm1g06wciRIuhFH3VTeOfvLcf5DKhMkpfb8E/d/4Agc4WtAikA4Jl88zrkfGC
-	 4XQVjDsIUofnmadJWZhGxaNXW5q5zOtSsWdMOgoqeHq8z+IIbZVSnCCzKovrNdzGiWxa1
-	 mo41k477FmCEHZuW9sC1aFonWlEaf06ACEoZtHtEqzbL+ORKKWt3xxP13X6Hf/oBcQE4f
-	 DOZ2/IQwqjSUHtPgdpy+G3sb/WEYPdRcOchMyLlXnfvq1qlAVcXULk75rjYxlpqLuatFb
-	 j51xjZClssn5RvelQuC90BLKNwtc/yFNg7nzm61K9A8vwhV/1IhRWfj7TXmzixQodgw==
+	t=1796258843;
+	b=m+zjlekpZ6WVNAM2vFA34xXfWmfhALLCKq3MtLpQ98Oi+Ypfob+Sh4GPSP9qwEIXiZKG
+	 oX6mnfV+Lr8K/knnwGi40Cui1XuxE29e+vEGbwMSPsRwjr8xVQvS1RE6XyWdakevr040d
+	 aL9dCiM6eFCxWMp+52vAie4V2p9vW0uSlCKAa9FYnpgy8GhQjLmyQxGoBzUv9LOmosP+p
+	 MKzK18jdpBSpQoibTrzOKH95sesnToG/5KgYTRbxuVPskl4pEQXdrZOQDt1rYRHZ+jeLG
+	 0dIBdcpEcRfTx7YVqKLAvps9707vZnVWWf1V0M7kTC1K6W57ysGj8rcGHXXFzGKmrIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796245665;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=ExJvkTo+cx6g7U4FDCU5Ea+oCeftN24wLBGnQkXuu+s=;
-	b=gKxnUVPsTFT3m5mFX5iNX8EAwJcnwYs+GbgwEAGi5ViYYcfXjibrnUxpG7QfuhJGVB8t
-	 TqT5b82fG2iOyCzWaVVmbRyuVLvmHn3pYOu0o+c2Ax3/UCkt9CYXDyJ0oTkQ+lsPDwBBh
-	 8t+4IgG5BU0Pz1+Wr+LaL4sd8xsdZS0sOx0DeV5lqV8kCq9J3Es90dL5NKBAOuBnXc2rY
-	 2gvOB4wOz6aXdXvRjvuzcbW+ITaBdx5/jIVhjMI4N7JB065RoMqdy14n1yEfws3WK85yw
-	 2DHDcBypwylDUdU/WatCWjqKx8f+rKmTcUNH24ieqFVXSH3rwIpTpXX4YmXsWsBvqYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796258843;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=4sWMilaRiPVM2vHzqJ0tdqJqBzMWLt0eR4qZsA5ZVN4=;
+	b=GencQI1p22NaV+AAx9AbI9Vn/NPNLc93/AohlV3wKMoD/AaJ8Tb6jQCzwCB5ZYjK9P1n
+	 75mlUvTB6jGxblBme/zYlZc0t7bNBjpBxXX6CPdjk3S7K7UiAKbFnT4bFIZdnPr8e1q0K
+	 XZeN0aarcesbRLoqBww8q7hv3UcD0yMG9NJAWSA63iWD4m43zic3/xwjlpl+2dFpD1D05
+	 pZ/eJ0AQ6y+AAF9/VQdKFFXlpXxvzW1ZnYCHgYfLsqIx6yNtiHueODzAVNFkg2NJtqV3v
+	 //JrHgk5xgSViUuvSCf/2XInHN4WV+VJsv+1HgoRIxtTMmQFN71WZgWz/I7KarSaKtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kddqcb3v;
-	arc=none smtp.remote-ip=209.85.167.173
-Received: from mail-oi1-f173.google.com (mail-oi1-f173.google.com [209.85.167.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F18D0606A332
-	for <linux-gpio@vger.kernel.org>; Wed,  2 Dec 2026 21:07:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F18D0606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Q1F42f7k;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B0431606A322;
+	Thu,  3 Dec 2026 00:47:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0431606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kddqcb3v
-Received: by mail-oi1-f173.google.com with SMTP id 5614622812f47-4b28d9537bcso223543b6e.0
-        for <linux-gpio@vger.kernel.org>; Wed, 02 Dec 2026 13:07:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796245664; x=1796850464; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ExJvkTo+cx6g7U4FDCU5Ea+oCeftN24wLBGnQkXuu+s=;
-        b=Kddqcb3vJphrNOZLON9MdfOYxYfExGJaB2Lui+2m1s4ckx+SYIK22QiSya6IR5doL+
-         Z1O2CwKFpxGE8bEV8GNMAdmn5lkPVFFPoLJId+GSetfXIElF3g5xHalJuZhmSiLCoRly
-         VdQ8cVSUV6xq8xwgE1H3iYQo7LpW61enfQQw1lTFRPo/m4LHr79j9QXUqmsrD+iT9o8k
-         1BEgxLXkSFvhHuQrSXPIEPb9nCa+HQCI1cm/6Mi933Adz3fe+v4NYXMt1xD6j+PW4KWR
-         RP+8SLuTG2l3SViq1AenRilrXWheyZFpjMOqg/zQlSeTth7vKZVp3gFEge73AlGpbXBq
-         vokw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796245664; x=1796850464;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ExJvkTo+cx6g7U4FDCU5Ea+oCeftN24wLBGnQkXuu+s=;
-        b=N+h7OIHvyWCOqQjTvGC6PP5bWor1QPpVc2y1wVFuexAtzPxrjBGTOw2DRkYhQapSLV
-         fY3PYuK3V8XNVH4/FOW6WO0nh7BjlJglcrcINZ11A5SqsQtERhjK9kxfqRDtF1QD63+U
-         48m6UhQgZWyjOgteKpTZ4o1AK27orsT3L2LKuxW9hqPgz72l55RAo/NJ6oECm8YlX7x9
-         JBb+iLWHouvTiiVjdGpJIophLHuHK43tMfbDLcEzDCqrP+wIWBcS3HcPvYrfNFxU9eU3
-         QlzVofPVw6BqVaXBeq34Yn+SXgzdFq6jkcc4yPWvjDeko24DYHGfGBu6hABAXZ4UDKk6
-         II3w==
-X-Forwarded-Encrypted: i=1; AL+hErEWKiiCN14p+dwsB4R4SnsVb3fQRaQ6oBn3re2KJdwYw/5S52Rg66YdiaW7XUR/PV9a3wai4HlLpcoj@vger.kernel.org
-X-Gm-Message-State: APuU4Z81REVnI3tbmjP5d19vHuTEG0d0Fy4AhsQTZuUXZkzcUcbh7Xq8
-	Nqqy2fGOHhLsUYZhyK3uQ2LmSWMGUfi6J0VAD4Dtblp9qlFVXhqFhstp
-X-Gm-Gg: AZFdTZftlGTjCVCAY1jry1kuzub62s4bxGCfYzJoMzshM693bMRxLAq1awWypxYibKi
-	ZymtS75vt64ylIpH11Kl1SL+xIDznYqfcZIAVyqhItbhlRgp1RW6s26UYyzS4XRFVx57EbZwM7P
-	a+NW6ycNSZLfsxt9fRNb9sa6JeKWA08j6x199rZs12eX5kqqqZVkkBPdIimQM6aT19iBm3e56/g
-	E9J1n/X2YJUVLi4JlPyZxfea7o6W9m8TZKk3Q5U6zHqOK+5dz2KTeSVse7vhEMwRgUlRGwROw2w
-	+6ob4CG83JxB9lsNHKkXx3jYHk5V1djA7ihUH1d9ZmvJV9yfM8istyX390ob6EtLoLDMMqA7ush
-	TnDdUWic8w1MUFyilr8Y3QoCTd9FJWdlK6RuF9zVJTSU5MY8didFSK8L6mqCllWgPTKEFV/SrXE
-	egnOIkFOCiJ/Omj82Wga6SDnPOuB2K+PS8bzkiyer19AQckUTZHOdQGb0Gqn+eRxEOPLboZ5KKi
-	Ljn9pVpm8kbJDhmp9wUVD6sJ6j8Ugyxj+l0E3OIRVzHUOue9SEzjzEHpaeTY8j5J5yzYQTT3I1a
-	RRUBkuhjrrWj/bdO96QShPzMWfzCCNvkZzSeOHXtRnul9ffdVw==
-X-Received: by 2002:a05:6809:2008:10b0:4c4:a040:958b with SMTP id 5614622812f47-57f071fc9f7mr40147b6e.0.1796245664012;
-        Wed, 02 Dec 2026 13:07:44 -0800 (PST)
-Received: from [127.0.1.1] ([185.153.204.24])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a35655a5bsm31659562b6e.13.2026.12.02.13.07.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 13:07:43 -0800 (PST)
-From: Payton Fack <facksweng@gmail.com>
-Date: Wed, 02 Dec 2026 15:06:30 -0600
-Subject: [PATCH libgpiod v3 2/2] dbus: add optional D-Bus activation file
- for gpio-manager
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Q1F42f7k
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0CAE0152B;
+	Wed,  2 Dec 2026 16:47:18 -0800 (PST)
+Received: from ryzen.lan (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 33AF13F86F;
+	Wed,  2 Dec 2026 16:47:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796258840; bh=HCWz3OKpmbr82bgDWiy/vSOg5VYNOfcwx7B4THtzIS0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=Q1F42f7ksFsNksY+sRfh4h7JsLHoGSuvYovc2uKmvgiI4KZXa2eGmLsjNG20B4iPW
+	 aBIJNhfa9uFN0yp5x+LitQ27nr/j9B+1nZLxGxKkyoL56jperFT6rVIlnTaOYastwU
+	 1o4g8Yg9O19VTcPebb8mkGTsFanMyB1m5dFl4DEs=
+Date: Thu, 3 Dec 2026 01:47:01 +0100
+From: Andre Przywara <andre.przywara@arm.com>
+To: Pablo Mazzini <pmazzini@gmail.com>
+Cc: Linus Walleij <linusw@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland
+ <samuel@sholland.org>, linux-arm-kernel@lists.infradead.org,
+ linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-sunxi@lists.linux.dev
+Subject: Re: [PATCH RESEND v3 1/3] pinctrl: sunxi: dt: number the IRQ banks
+ from the first one that has IRQs
+Message-ID: <20261203014701.2ce9663f@ryzen.lan>
+In-Reply-To: <20261124215048.42074-2-pmazzini@gmail.com>
+References: <20261124215048.42074-1-pmazzini@gmail.com>
+	<20261124215048.42074-2-pmazzini@gmail.com>
+Organization: Arm Ltd.
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.31; x86_64-slackware-linux-gnu)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -92,136 +67,170 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-master-v3-2-08bbf2ce59b0@gmail.com>
-References: <20261202-master-v3-0-08bbf2ce59b0@gmail.com>
-In-Reply-To: <20261202-master-v3-0-08bbf2ce59b0@gmail.com>
-To: Bartosz Golaszewski <brgl@kernel.org>, 
- Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
- linux-gpio@vger.kernel.org
-Cc: Vincent Fazio <vfazio@gmail.com>, Payton Fack <facksweng@gmail.com>
-X-Mailer: b4 0.17-dev
 
-Add an io.gpiod1.service D-Bus system-service file whose
-SystemdService= points at gpio-manager.service, which lets dbus-daemon
-start the manager through systemd on demand when a client sends a
-request to io.gpiod1.
+On Tue, 24 Nov 2026 21:50:46 +0000
+Pablo Mazzini <pmazzini@gmail.com> wrote:
 
-On-demand activation is not wanted on every system, so gate it behind
-a new dbus-activation feature option. It defaults to disabled and
-requires systemd support. When disabled, the activation file is not
-installed.
+Hi Pablo,
 
-Signed-off-by: Payton Fack <facksweng@gmail.com>
----
- dbus/data/io.gpiod1.service |  8 ++++++++
- dbus/data/meson.build       |  7 +++++++
- meson.build                 | 25 +++++++++++++++++++++++++
- meson_options.txt           |  6 ++++++
- 4 files changed, 46 insertions(+)
+thanks for respinning this series!
 
-diff --git a/dbus/data/io.gpiod1.service b/dbus/data/io.gpiod1.service
-new file mode 100644
-index 0000000..893ed74
---- /dev/null
-+++ b/dbus/data/io.gpiod1.service
-@@ -0,0 +1,8 @@
-+# SPDX-License-Identifier: CC0-1.0
-+# SPDX-FileCopyrightText: 2026 Garmin Ltd. or its subsidiaries
-+
-+[D-BUS Service]
-+Name=io.gpiod1
-+Exec=/bin/false
-+User=gpio-manager
-+SystemdService=gpio-manager.service
-diff --git a/dbus/data/meson.build b/dbus/data/meson.build
-index 8af178b..afe9929 100644
---- a/dbus/data/meson.build
-+++ b/dbus/data/meson.build
-@@ -18,6 +18,13 @@ if opt_systemd.allowed() and systemd_dep.found()
-   install_data(gpio_manager_service,
-     install_dir: systemd_unit_dir,
-   )
-+
-+  if dbus_activation_enabled
-+    install_data('io.gpiod1.service',
-+      install_dir: system_bus_services_dir,
-+    )
-+  endif
-+
-   install_data('90-gpio.rules',
-     install_dir: get_option('libdir') / 'udev' / 'rules.d',
-   )
-diff --git a/meson.build b/meson.build
-index 6eac41e..2648792 100644
---- a/meson.build
-+++ b/meson.build
-@@ -56,6 +56,7 @@ opt_bindings_glib       = get_option('bindings-glib')
- opt_dbus                = get_option('dbus')
- opt_introspection       = get_option('introspection')
- opt_systemd             = get_option('systemd')
-+opt_dbus_activation     = get_option('dbus-activation')
- 
- if opt_bindings_cxx.allowed()
-   add_languages('cpp', native: false)
-@@ -178,6 +179,29 @@ else
-   systemd_enabled = false
- endif
- 
-+if opt_dbus_activation.allowed()
-+  dbus_dep = dependency('dbus-1', required: opt_dbus_activation)
-+  if dbus_dep.found()
-+    opt_system_bus_services_dir = get_option('system-bus-services-dir')
-+    if opt_system_bus_services_dir != ''
-+      system_bus_services_dir = opt_system_bus_services_dir
-+    else
-+      system_bus_services_dir = dbus_dep.get_variable('system_bus_services_dir')
-+    endif
-+  endif
-+
-+  dbus_activation_enabled = dbus_dep.found()
-+else
-+  dbus_activation_enabled = false
-+endif
-+
-+if opt_dbus_activation.enabled()
-+  assert(systemd_enabled,
-+    'D-Bus activation requires systemd support, which is disabled or was not found')
-+  assert(dbus_enabled,
-+    'D-Bus activation requires D-Bus support, which is disabled or was not found')
-+endif
-+
- if opt_bindings_rust.allowed()
-   cargo = find_program('cargo', required: opt_bindings_rust)
- 
-@@ -323,5 +347,6 @@ summary({
-   'gpioset interactive'   : libedit_dep.found(),
-   'GObject introspection' : introspection_enabled,
-   'systemd'               : systemd_enabled,
-+  'D-Bus activation'      : dbus_activation_enabled,
-   'Profiling'             : get_option('profiling'),
- }, section: 'Features', bool_yn: true)
-diff --git a/meson_options.txt b/meson_options.txt
-index 64e3c14..1fb6e00 100644
---- a/meson_options.txt
-+++ b/meson_options.txt
-@@ -34,8 +34,14 @@ option('introspection', type: 'feature',
- option('systemd', type: 'feature',
-   description: 'Install systemd unit and udev rules (requires dbus)')
- 
-+option('dbus-activation', type: 'feature', value: 'disabled',
-+  description: 'Install D-Bus activation file for gpio-manager (requires systemd)')
-+
- option('systemd-unit-dir', type: 'string', value: '',
-   description: 'Directory for systemd system unit files (default: from pkg-config)')
- 
-+option('system-bus-services-dir', type: 'string', value: '',
-+  description: 'Directory for D-Bus system bus service files (default: from pkg-config)')
-+
- option('profiling', type: 'boolean', value: false,
-   description: 'Enable gcov profiling on the core library and tests')
+> prepare_function_table() numbers the IRQ banks from PA, even when PA
+> has none.
 
--- 
-2.56.1
+Well, it actually number the IRQ banks starting with 1, because the
+initialisation is wrong. This is a bug in the DT code, just in favour
+of the A523. Because the A523 is actually some oddball: it doesn't
+implement PortA, but has IRQ registers for that (at 0x200). All other
+SoCs so far had a "dense" IRQ register implementation, where only
+implemented banks with IRQ functionality had IRQ registers, right next
+to each other. H3 for instance has IRQs on PortA and PortG, so at 0x200
+there are the IRQ registers for PortA, and at 0x220 the ones for PortG.
+The static pin description explicitly states the IRQ banks in the large
+array, but the DT based code uses the irq_bank_map[] to map between IRQ
+bank and GPIO bank.
+
+> The static drivers number only the banks that have IRQs, and
+> use irq_bank_map when the IRQ registers do not start at bank 0.
+> 
+> Do the same here, and give the A523 and A733, whose IRQ registers
+> start at PB, the map they need.
+
+And that's not fully true: The A523 IRQ registers start at PortA in the
+MMIO frame, which violates the "dense IRQ registers" rule of the
+previous SoC.
+And the A733 is a SUNXI_PINCTRL_NCAT3_REG_LAYOUT SoC, which addresses
+the IRQ registers very differently (as part of the GPIO bank
+registers), so it doesn't need the map to find the right IRQ index.
+
+But the A733 also skips PortA, and as it turns out, the irq_bank_map[]
+can cater for those special cases, so it becomes more of a quirk vehicle
+now.
+
+That's why I think the commit message needs to address those special
+cases, because it's somewhat convoluted, though using the map is a
+clever solution for the problem.
+
+> Apply the map to the A733 register
+> layout too, which so far ignored it. This also fixes PK on both, which
+> was numbered 10 and written past the end of irq_array.
+> 
+> Signed-off-by: Pablo Mazzini <pmazzini@gmail.com>
+> ---
+>  drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c | 2 +-
+>  drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c | 5 ++++-
+>  drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c    | 8 +++-----
+>  drivers/pinctrl/sunxi/pinctrl-sunxi.h       | 7 ++++---
+>  4 files changed, 12 insertions(+), 10 deletions(-)
+> 
+> diff --git a/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c b/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c
+> index 001bd42afa3e..f71a229926f5 100644
+> --- a/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c
+> +++ b/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c
+> @@ -17,7 +17,7 @@ static const u8 a523_nr_bank_pins[SUNXI_PINCTRL_MAX_BANKS] =
+>  /*	  PA  PB  PC  PD  PE  PF  PG  PH  PI  PJ  PK */
+>  	{  0, 15, 17, 24, 16,  7, 15, 20, 17, 28, 24 };
+>  
+
+Please add a comment here, stating that the A523 doesn't implement
+PortA, but has IRQ registers for that port. So we need the map to cater
+for that special case.
+
+> -static const unsigned int a523_irq_bank_map[] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
+> +static const unsigned int a523_irq_bank_map[] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+>  
+>  static const u8 a523_irq_bank_muxes[SUNXI_PINCTRL_MAX_BANKS] =
+>  /*	  PA  PB  PC  PD  PE  PF  PG  PH  PI  PJ  PK */
+> diff --git a/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c b/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c
+> index ca82f08a3a65..3ebe926a1bc6 100644
+> --- a/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c
+> +++ b/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c
+> @@ -21,8 +21,11 @@ static const u8 a733_irq_bank_muxes[SUNXI_PINCTRL_MAX_BANKS] =
+>  /*	  PA  PB  PC  PD  PE  PF  PG  PH  PI  PJ  PK */
+>  	{  0, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14};
+>  
+
+Here we don't have PortA as well, but want to only list interrupts in
+the DT which really exist. So irq_bank_map[] maps from the IRQs in the
+DT to the GPIO banks. Please state that in a comment:
+
+/* Maps from the interrupts in the DT to the GPIO banks. */
+
+> +static const unsigned int a733_irq_bank_map[] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+> +
+>  static struct sunxi_pinctrl_desc a733_pinctrl_data = {
+> -	.irq_banks = 10,
+> +	.irq_banks = ARRAY_SIZE(a733_irq_bank_map),
+> +	.irq_bank_map = a733_irq_bank_map,
+>  	.irq_read_needs_mux = true,
+>  	.io_bias_cfg_variant = BIAS_VOLTAGE_PIO_POW_MODE_SEL,
+>  };
+> diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c b/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c
+> index 8bcd566593ae..1577897a0299 100644
+> --- a/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c
+> +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c
+> @@ -209,7 +209,7 @@ static int prepare_function_table(struct device *dev, struct device_node *pnode,
+>  	 * The extra functions will be filled in later.
+>  	 */
+>  	irq_bank = 0;
+> -	last_bank = 0;
+> +	last_bank = -1;
+
+In my experiments it just worked to initialise both irq_bank and
+last_bank to -1, which fixes the bug I mentioned above.
+Then we don't need the changes in the rest of this function, below.
+Can you confirm that?
+
+>  	for (i = 0; i < npins; i++) {
+>  		struct sunxi_desc_pin *pin = &pins[i];
+>  		int bank = (pin->pin.number - pin_base) / PINS_PER_BANK;
+> @@ -222,16 +222,14 @@ static int prepare_function_table(struct device *dev, struct device_node *pnode,
+>  		func[1].muxval = 1;
+>  
+>  		if (irq_mux) {
+> -			if (bank > last_bank)
+> +			if (last_bank >= 0 && bank > last_bank)
+>  				irq_bank++;
+>  			func[lastfunc].muxval = irq_mux;
+>  			func[lastfunc].irqbank = irq_bank;
+>  			func[lastfunc].irqnum = pin->pin.number % PINS_PER_BANK;
+>  			func[lastfunc].name = "irq";
+> -		}
+> -
+> -		if (bank > last_bank)
+>  			last_bank = bank;
+> +		}
+>  
+>  		pin->functions = func;
+>  
+> diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi.h b/drivers/pinctrl/sunxi/pinctrl-sunxi.h
+> index 7c2f29e75519..09ebf67767c0 100644
+> --- a/drivers/pinctrl/sunxi/pinctrl-sunxi.h
+> +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.h
+> @@ -257,12 +257,13 @@ static inline u32 sunxi_irq_hw_bank_num(const struct sunxi_pinctrl_desc *desc,
+>  
+>  static inline u32 sunxi_irq_base_reg(const struct sunxi_pinctrl *pctl, u16 bank)
+>  {
+> +	u32 hw_bank = sunxi_irq_hw_bank_num(pctl->desc, bank);
+> +
+>  	if (pctl->flags & SUNXI_PINCTRL_NCAT3_REG_LAYOUT)
+> -		return pctl->bank_offset + bank * pctl->bank_mem_size +
+> +		return pctl->bank_offset + hw_bank * pctl->bank_mem_size +
+
+Yes, this change here allows both the A523 and A733 to work around the
+IRQ register oddity on both SoCs.
+
+Cheers,
+Andre
+
+>  		       A733_IRQ_REGS_OFFSET;
+>  
+> -	return IRQ_REGS_OFFSET +
+> -	       sunxi_irq_hw_bank_num(pctl->desc, bank) * IRQ_MEM_SIZE;
+> +	return IRQ_REGS_OFFSET + hw_bank * IRQ_MEM_SIZE;
+>  }
+>  
+>  static inline u32 sunxi_irq_cfg_reg(const struct sunxi_pinctrl *pctl,
 
