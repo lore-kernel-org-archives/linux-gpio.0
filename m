@@ -1,66 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796347091;
-	b=yqS02YJCzAIzu+khbDnK01fF8xv4BQcxe9PTWsTdEkJR5m+XgvBYz0lYNLVToIwrIfE7
-	 kzrMaT8+GayKgoLbxVS+HA/HO26g+7W5UT7YhOdXx9yNGTnVVVVnsm/mQ0WaIWs6XCiEZ
-	 Jfrsh013+Q+LdtKYPHwQ31WCLBRqXDeFkGwtg2Q1X/GPjokYh4xRlrDkZpYsLZeLsWmj1
-	 BXXPw/e0s9Nf+Sq3IVzhwvUQAdIin621rvw4++mtrjwHBKGHj9Xj4zySidRYpq8qRxOfx
-	 To+goTVa/aVpORTLKGo9fNd25CQMSEGKvxJQTsfh1Wr6bK4bOGutz2fZ7zsd72bgLag==
+	t=1796349165;
+	b=2lRsCJQbC8c2l8DaeDpaLbh53n/hzdWuber1ahYYpdASI4GWB3XWAiDK2aWDcl/XZJdl
+	 cghOrFcAylVicgz1dS1bfCTcBZ0DdDTF1jE7fssiu0CMZBsyTzXEv0tmUrQSxnD2GaXXD
+	 V0M9LCOLmOs8BwfS7NGYoqOrHBMfrtepjDRUy/YYTcqwKBqhG4mPPLWftUxU3nQIz7CuE
+	 b8o9Zhac9ZnfY/eaMmXb2dnH1PiJIKO74gpbpRMBc9yH0Q1ZbTXzEDryji86Hj4tFR/gD
+	 fUotPR0deZ/2ESXhJIfhC6w97dF4rE3Nt+eqoJs0q6i/EY7I3q+T5mKavUwxlTqIX/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796347091;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=Ne3pasZBduzkL7545qPh/ZeRewWql1uaJeVTQi4yXZU=;
-	b=wqb/YZB3WWRfLu1F49MJfaVf6HW01FozNjUUDIBFu0cjmg50VHoFGfyiurQxLUJ2sS2N
-	 Fp59S6ddCNjUT/h0Jrj8fWd8RhRBl+3tZL43msX1Db8r74U+t1SR/1NrkJp7S5rPnY3xS
-	 tEEVgBtGsso7evo5pt/KPDhoqfRlHBs/AaIuERgcgtYMGXAilEXhrqUCk9eret8SJfJyM
-	 eQYEeF1OAwXiyHqGOtnSIWAdBePUo/DMeTATOYEbowvE7+fVMj66wxIsHBjK8KRqJ5KGa
-	 QX4mJ9exdWReByLR/4xx/4Oxyz7HtcjDt/8d1SZtbXJoe74K8fJuNInLtdzgiHcCqbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796349165;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=2/pI6CW9KHIrMn18e1qa65WaA9usFohTxTN0SSUUKnc=;
+	b=1J62jQQMr9XQpoHOhK8L0rrVMHk+/bquahJOZ70uNhUSsGPY77vXHlOSWUyY3CbbPPxD
+	 aSguMAchb++COfn7BrE1vcxgIrPGRtrb2dkdTqfhbyKF6YZPz8zD9ImvBHjyqODCAwaTb
+	 WaqY0kcIjMhdFBeEIbHyPSBTNI7j7+AlN7/oFbhwQTjpf7asaFw9j6wCZK8OZc4gsXysL
+	 9IW+6A/i2LiG1GO2FWqMQR2uvdh0lmwD9jmZSOBPJf/Wpt6VBWZsiL/bAvDMjxsRsrgmS
+	 vt+VL3w2sjUlgskz/u03w9kuWGisN4wTtf0Ixhw5XeFfLL3PwTgvVeVnUnOkVzyi7jA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=nIrr9Hr+;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=R1LuJ8h1;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A49D606A322;
-	Fri,  4 Dec 2026 01:18:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A49D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 494AA606A322;
+	Fri,  4 Dec 2026 01:52:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 494AA606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=nIrr9Hr+
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Transfer-Encoding:Content-Disposition:
-	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:From:
-	Sender:Reply-To:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Content-Disposition:
-	In-Reply-To:References; bh=Ne3pasZBduzkL7545qPh/ZeRewWql1uaJeVTQi4yXZU=; b=nI
-	rr9Hr+zo5peXO9oF6q7B0xjR+2nPWbqUZCI9Cmvu6NXAnfLnQKEH3hBYltqng41Z7YELRCQEEOX0d
-	YgGidJ8+5GOOheMpIMH+TOVv69QMIcaD5Tag5OMQOBAdk6eaLQ+pxk5JlY3ISb6MJ0L6ugoR/8f4+
-	bOZrP66tG7liBBY=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xZHvt-0038Ef-2A; Fri, 04 Dec 2026 02:17:53 +0100
-Date: Fri, 4 Dec 2026 02:17:53 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Rosen Penev <rosenp@gmail.com>
-Cc: Lee Jones <lee@kernel.org>, Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Thomas Petazzoni <thomas.petazzoni@free-electrons.com>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Arnd Bergmann <arnd@arndb.de>, Jason Cooper <jason@lakedaemon.net>,
-	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 03/10] gpio: mvebu: Clear chained IRQ handlers on unbind
-Message-ID: <765b6606-a22b-4a03-a308-f42336fef91f@lunn.ch>
-References: <20261203205606.3905705-1-lee@kernel.org>
- <20261203205606.3905705-4-lee@kernel.org>
- <8d62ea51-d733-4720-b6ef-96ce81a3cbd6@lunn.ch>
- <CAKxU2N8KdVR34K7nM68D8m5UMHkE4bpsW4OkCfYJSAdGO2ns=A@mail.gmail.com>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=R1LuJ8h1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=2/
+	pI6CW9KHIrMn18e1qa65WaA9usFohTxTN0SSUUKnc=; b=R1LuJ8h1inL7kMEdWQ
+	esYHAZFgnbvo8T9tFyFAv6yuVZhn9NOpellS6cXbHr5+Y86lpvWrspzSbEBCNq+Z
+	pzbXa9CF3bmZWjcaJZIO0xGuQoaBUU9UU/1OLmlkMN+I2y+5akAv2WdNxFcZwaNt
+	1QwpqrnsZz0L7xaUOXnQLN+z8=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3TxLEHBJrVNXmMA--.45366S2;
+	Fri, 04 Dec 2026 09:52:05 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: Linus Walleij <linusw@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>
+Cc: Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	linux-gpio@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Pengpeng Hou <hppiscas@163.com>
+Subject: [PATCH] pinctrl: meson: require PINCTRL_MESON=y for Meson8/8b
+Date: Fri,  4 Dec 2026 09:52:02 +0800
+Message-ID: <179634912215.74470.18270513836413876412@163.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -70,39 +66,55 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAKxU2N8KdVR34K7nM68D8m5UMHkE4bpsW4OkCfYJSAdGO2ns=A@mail.gmail.com>
+X-CM-TRANSID:_____wD3TxLEHBJrVNXmMA--.45366S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Zw1kZryktry7Zr4kKr48Zwb_yoW8Ww1fpF
+	Z3KFyUKr1UJF48JF4UXFn7urWrGwn3JFW2gFZ8J3srZFWfCFykXrnrtr1DA34UC397CF47
+	Xa98W342qFy3ArUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JUU8n5UUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7QWXYGsSHMU9RQAA3H
 
-On Thu, Dec 03, 2026 at 04:05:36PM -0800, Rosen Penev wrote:
-> On Thu, Dec 3, 2026 at 2:11 PM Andrew Lunn <andrew@lunn.ch> wrote:
-> >
-> > On Thu, Dec 03, 2026 at 08:55:01PM +0000, Lee Jones wrote:
-> > > mvebu_gpio_probe() installs chained IRQ handlers pointing to the
-> > > devm-allocated mvchip structure, but neither sets suppress_bind_attrs
-> > > nor removes the chained handlers on unbind.  Unbinding the device tears
-> > > down mvchip->domain and frees mvchip while mvebu_gpio_irq_handler()
-> > > remains registered.
-> > >
-> > > Register a devm cleanup action after installing the chained handlers to
-> > > clear each bank IRQ handler before the IRQ domain, GPIO chip, and
-> > > mvchip are torn down.
-> > >
-> > > Fixes: fefe7b092345 ("gpio: introduce gpio-mvebu driver for Marvell SoCs")
-> >
-> > Does this bother anybody?
-> The issue is, Sashiko is enabled in most places. If not merged, it
-> warns on other unrelated patches, preventing merging for small
-> obviously correct patches.
+The Meson8 and Meson8b options select built-in driver objects under
+PINCTRL_MESON. If the containing directory is entered for modules,
+selecting these boolean options does not build the intended objects.
 
-I'm not saying it should not be merged. I'm just saying it should not
-be submitted to stable. The stable rules say:
+Require a built-in Meson core for these two built-in drivers. This does
+not add module support to either one.
 
-   It must either fix a real bug that bothers people or just add a device ID
+The issue was found by our static-analysis tool and manually reviewed.
 
-I expect this patch to be merged into gpio-next, or whatever it is
-called in the GPIO subsystem, and then into -rc1. That should stop
-Sashiko complaining.
+Fixes: 9c65441ec823 ("pinctrl/meson: enable building as modules")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+---
+The original patch was prepared with Gemini. Codex assisted with this
+review and revision (Assisted-by: gpt 5).
+On x86-64 with COMPILE_TEST, Kconfig accepted both Meson8 options with
+PINCTRL_MESON=m before the change, rejected both afterwards, and kept
+both available with PINCTRL_MESON=y. This was a configuration test; no
+target binary was built.
 
-	Andrew
+ drivers/pinctrl/meson/Kconfig | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/pinctrl/meson/Kconfig b/drivers/pinctrl/meson/Kconfig
+index 1af4fc320f42bb893ba9f42f4bb0b6d7e034e512..9f5937ca4171b78078153116e934290dff4319b6 100644
+--- a/drivers/pinctrl/meson/Kconfig
++++ b/drivers/pinctrl/meson/Kconfig
+@@ -14,12 +14,14 @@ if PINCTRL_MESON
+ 
+ config PINCTRL_MESON8
+ 	bool "Meson 8 SoC pinctrl driver"
++	depends on PINCTRL_MESON=y
+ 	depends on ARM || COMPILE_TEST
+ 	select PINCTRL_MESON8_PMX
+ 	default ARCH_MESON
+ 
+ config PINCTRL_MESON8B
+ 	bool "Meson 8b SoC pinctrl driver"
++	depends on PINCTRL_MESON=y
+ 	depends on ARM || COMPILE_TEST
+ 	select PINCTRL_MESON8_PMX
+ 	default ARCH_MESON
+
+base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+
