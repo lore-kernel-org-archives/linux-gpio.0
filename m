@@ -1,65 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796354610;
-	b=5iv7h45GbsGDw9i8pMeQDFTeJLfmFk2wrdUbaaN6/+l0QkjaWrj9OA/KsLoMoRNCg+2C
-	 GiXN5YxjnOtv6UsA2Nfb2meSPubefSfxLzzeKlDfEcBL+xLag5VlvLXGcyuym8im3YqfO
-	 gbKlsV/TuTVoyq6OGMiOv0lP0WuA3sQM27LT4fBfrQJCzms++3fJpQY8vdnhMQlHZKDuj
-	 gt38wFeSXpSpmGhJU6kjqhFRXr4V3vb9jYrBLFsxVrJzTzWAxqzG+58kMXx+bXVR1ZGs0
-	 HbPxrR/5+CskzpbdsDU/VIR5yDUOHf5eKWnT6Tvp8oDufgPwzAPrXF/OSQyDSJrjSEw==
+	t=1796356473;
+	b=qo31vYl2igdXpuE1LVjfcxK6ubT3OCB5vIpa3wkUcnQR43wrqYbYa1Y9u8P+E1k1awCi
+	 9C4xb9RbVzp80nYlyNssM84j973XO9O25nRP3LhBkxhCovPuF870nDC58eufi7CuA1mjo
+	 LAbWu51Sw6XC+lEgljwMJgXIWP00ZcphT24E0nskU5t+tTjjuV7E68iG0SauLqOOtXMvg
+	 WE8a4LvRw7vDQtQPQlSajQAbKioLcdlxo6mUqjh6d8lKTULwKqx7r4IaWzailFt665YqP
+	 MIzwToQliILrqmlKnNk8EML3P+ZAxMbAqlJyck2FVEezVTb1TZx5JkP87mceMuJbn3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796354610;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=WlrQTRjigag9JxaHPeA+NfObzFCX7BMQRIcbmrSKSQ8=;
-	b=A5owl8nF0B9opyXLs+2AglwG42vo4N1qvkq6HboRqO8k5nsGy3hVJt/B2E3VDkfBnSse
-	 iifouJCB03aXVyjxIZh8MMQUHuVBgHuKN4KCJipndEwdq79p4wAxCGWZ5iS8yGRmfPYWi
-	 U97c7XNNlw13O+NAUMEjEiXV0LS4KUp+QYM9N9CoKroW+gzArvzun4ESgrEnvy/FFVuye
-	 D/VMii9toewMC4Djye3SMq/LeT1d7mdCxeW3hUmQLoLgthnGRueA6nUvgCnbbWp6MOitg
-	 FJHyTJe4JMxjKo4vX5FhO3iG/nsVUANIJmy0r24TPQPg8GpgJm7iQ+WdwhfIp8NJ6zA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796356473;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-Originating-IP:X-CM-SenderInfo;
+	bh=4SgN7Klf9haW3j1qKwnkpnlCIedH735PCBHxdhFOP1A=;
+	b=hkpnltNvCWqlvrbIIDuIRK2VCkxeA7Zxj199YstolBU5XwnsG2zKz+5wzkVzCTjL8nei
+	 gxoGri4gshOW7AQeHlW+fLLtWbLaI2Jp5zLPhTI6kWLNpVHU8j/60uOZnO6re52FePoIs
+	 YoRdEmhFXzGnW5kl+2ATPY0Enr6Nkd1odg9qpdBQiqgrHVI2ZdX2CwKsEe+oVCb/ErcB2
+	 tFlJyR6GXS6NQR8Ivy/FKIF93NTojL6TxhIvV4FnwNZ6Gtg3OOSFWgQwY/nCQC9N7jVR9
+	 lM7fLmqZu8mTam25YIXzKfNKJVPuC/i3++/tOZaixll/R2hqC9qMhSjtlHGa8CZYcnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DvL7FsGP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PEJKMMbg;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97A1D606A322;
-	Fri,  4 Dec 2026 03:23:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FFD3606A322;
+	Fri,  4 Dec 2026 03:54:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FFD3606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DvL7FsGP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84A421F000C2;
-	Fri,  4 Dec 2026 03:23:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796354610;
-	bh=WlrQTRjigag9JxaHPeA+NfObzFCX7BMQRIcbmrSKSQ8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DvL7FsGPUXMkK8UKmvKptcrLdNtDCP0c7QsekvmxYPcajxSLP22r4uRMNe6gx77Os
-	 xs3cDIXzByXHHdeXcGFuWrc+muZu6hBdKjBZOsi6bXhfZVUh4RWDzAW0iMQbobdWd2
-	 hI+kKC+TZrirVPdS6YwqUkaIJrDVolFDwkp/XKbU=
-Date: Thu, 3 Dec 2026 18:51:43 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Rob Herring <robh@kernel.org>
-Cc: Josua Mayer <josua@solid-run.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Benjamin Bara <benjamin.bara@skidata.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
-	Jon Nettleton <jon@solid-run.com>,
-	Mikhail Anikin <mikhail.anikin@solid-run.com>,
-	Yazan Shhady <yazan.shhady@solid-run.com>,
-	linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PEJKMMbg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=4S
+	gN7Klf9haW3j1qKwnkpnlCIedH735PCBHxdhFOP1A=; b=PEJKMMbgzH6F65y2ID
+	b4Ir+YhOZrCLRqXrpycE5gPaTuQwHnF/QINO2L6wnz+WK6UGSEy5i0MEvIwOdXam
+	grw5E+tQUtMuYfPwDYMUMVtwVPskeItNFTb8yvE6QUTaQqdoXu1fEOmNa5Qjrpuf
+	eE+orh/n4OZxATPnzUD90pqwE=
+Received: from SYPC (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PigvCgBHxi9FORJrGPCiJw--.8808S2;
+	Fri, 04 Dec 2026 11:53:42 +0800 (CST)
+From: Yang Siyuan <hsyysy@163.com>
+To: Lee Jones <lee@kernel.org>,
+	Linus Walleij <linusw@kernel.org>
+Cc: Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Andre Przywara <andre.przywara@arm.com>,
+	Maxime Ripard <mripard@kernel.org>,
 	linux-gpio@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH v10 03/11] dt-bindings: usb: cypress,hx3: make peer-hub
- property optional
-Message-ID: <2026120339-capillary-undergrad-5959@gregkh>
-References: <20260928-rzg2-sr-boards-v10-0-91752ea39cbc@solid-run.com>
- <20260928-rzg2-sr-boards-v10-3-91752ea39cbc@solid-run.com>
- <20261102191628.GA834063-robh@kernel.org>
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 10/12] pinctrl: sunxi: Serialise per-bank regulator request and free
+Date: Fri,  4 Dec 2026 11:53:27 +0800
+Message-ID: <20261204035327.482831-1-hsyysy@163.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <9d72e998077256a13f53fa28658a7bc7f6afa84b.1796203691.git.lee@kernel.org>
+References: <9d72e998077256a13f53fa28658a7bc7f6afa84b.1796203691.git.lee@kernel.org>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -69,27 +70,47 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261102191628.GA834063-robh@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PigvCgBHxi9FORJrGPCiJw--.8808S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Zw1UGw13tw4rXrykAr18Zrb_yoW8GrW8pF
+	4YgrWjyr4ktr9agan7Cw1SqryFgw43Aan8CrykCryfGFnIgFsavw1Y9r1YqFyfGFWkGryF
+	vrWqq3Z5ZF1DZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Uov3nUUUUU=
+X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7ge+8msSOUf4wwAA3Z
 
-On Mon, Nov 02, 2026 at 01:16:28PM -0600, Rob Herring wrote:
-> On Mon, Sep 28, 2026 at 07:33:54PM +0200, Josua Mayer wrote:
-> > Cypress HX3 Hubs are combined USB-2.0 and USB-3.0 devices, and should be
-> > described by one node per speed and linked by peer-hub property.
-> > 
-> > It is however possible to install this Hub to a USB-2.0-only host, in
-> > which case the USB-3.0 peer has no place in device-tree.
-> > 
-> > Remove peer-hub from required properties.
-> > 
-> > Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> > Signed-off-by: Josua Mayer <josua@solid-run.com>
-> > ---
-> >  Documentation/devicetree/bindings/usb/cypress,hx3.yaml | 1 -
-> >  1 file changed, 1 deletion(-)
-> 
-> Applied for 7.4-rc as the .dts change has already been applied, and 
-> Greg seems a bit behind.
+Hi Lee,
 
-thanks!
+On Wed, Dec 02, 2026 at 09:30:04AM +0000, Lee Jones wrote:
+> The pinmux core invokes pmxops->request() and pmxops->free() without
+> holding a controller-wide lock.  When two pins in the same 32-pin bank
+> are requested or freed concurrently, sunxi_pmx_request() and
+> sunxi_pmx_free() race on s_reg->regulator and s_reg->refcount, which can
+> result in duplicate regulator_get()/regulator_enable() calls or
+> addition-on-zero refcount warnings.
+>
+> Serialise per-bank regulator acquisition and release in
+> sunxi_pmx_request() and sunxi_pmx_free() with a mutex.
+
+The race is real and serialising the two callbacks looks right to me.
+
+One note on merge order: there is an in-flight patch making the per-bank
+supply optional:
+
+  https://lore.kernel.org/linux-gpio/20261117231807.264348-1-hsyysy@163.com/
+
+With that patch sunxi_pmx_request() can return without taking a reference
+when vcc-pX-supply is absent, so sunxi_pmx_free() must not call
+refcount_dec_and_test() for such a bank, or the refcount underflows.  That
+check has to sit inside reg_lock, after the guard, so it cannot race with
+a concurrent acquisition:
+
+	guard(mutex)(&pctl->reg_lock);
+	if (!s_reg->regulator)
+		return 0;
+
+If this series lands first, I'll rebase the optional-supply patch on top
+of pinctrl/for-next and keep that ordering.
+
+Thanks,
+Yang
+
