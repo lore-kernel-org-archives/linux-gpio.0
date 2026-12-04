@@ -1,97 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796393474;
-	b=Y2L+cynr/hpWMB1LXKXm76D6CdJAYXXuHgFuZcdA1HqX5K8Fb/KDwk2WJz2fw54rRTcE
-	 vDai95g37+o4Qdge2Tb82/WKMrP8/Cft+Do8uP+PwvuHgFvteqDQZne3jrYl2WG9FFlQT
-	 K5AigLNTg3Y4yUKbH2bVboxpfwBCKI4thmunWgXmGeLzT8Cnqi6UBK+AYGQU2dxv/kSCT
-	 1JoRkk9AjdNiDNLby9A7m4qTAodvMtSPXrZfX9/Iy+SV7t19H6DhWNBUONNXG+BihMjfa
-	 a5oJ6JyY2inzvBruOAfh+1T09v1gSkDXBQ4PIjxfc+rF9miHhGKL7PYzH4tuWKTQVBQ==
+	t=1796393476;
+	b=U6Ys/Lp27WrATjs5rnKJKK5KtpWWiZXuzGsA9GO3Fa5y2wJa5APRAHyG5KY3rsKksfnt
+	 WecU9d2aW1m/GQGnWRM8dc9luxWCXbDPEkiucg+6ElNazDTiII76/unmAGWgbKws/ROk/
+	 l457I3hgbMqhJJOfWZWsx/I7KX9wCk1s2xqWONiCmXOj4hftObXamC+FjMsvQcm7viVqw
+	 x0A2iUyooStlnFGgK/rqin5jCQagBwao7yrXLX1NmpWIDqNXVBu9dJ0Cj8gPrnqMsYvFi
+	 8Ktqb7JyISh5VVUXKUyH/+nNv7TpSFrpau+jAUNs99KE20f6ZtLj20QPzd9gr2l2WGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393474;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=7zlsyS6Y6qSq2/Lm6NC3l++45H3LkXG3dZeYvRbp1LU=;
-	b=uQy7g8hkawcOUjWz5rlbDQ7vGVJ6kvysJKJLIzSGKQOLEAqZeyCkGjLcWJwDEQNq9uxa
-	 IcmA1Bn3DNvmokto0otDz7fDFjcK/WSGEY+xMC6GDOu5PIMgUSImiBv9szTy8mt8pfrMK
-	 3dvQvJLhqee3UfmBPkQNBuBbLHrm0nZygh5Yo5vW3cRBDAbWGyVveEBkVyCL4BfAm8LfS
-	 ZiZop0NAdq6zmOCu//EeGCd+hEYJcYf7NkdzlRTRciABfZa1pd7S531OWTkN4LCsTqrBV
-	 klBqpMXfSLwMn1o6qmbm45t/jg/qdL35TcR/KjgxLa9Tn1uKP5++EpvrxZAOGTdAq8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393476;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=g6I7+fIExs/yFebSc+cRQQRJayAPKykfPnM7EdR+QnA=;
+	b=ta7L77iWos+fkzg6RuPFVY9QYQHGDyXzQ0wU+5KdNKFQHdCv8Ee0hMbqREBbU5lR2oNX
+	 gZExc2tYv8yVW+J+xxcB3Jmy/8UwDgrbPCuu1BrPSrV1rWFPvMqn2Y8CCem/3foKn65tE
+	 HzVRDNXjMM/Li99DoX0gRnDffu+yTcqz6InMZ/Ku0pmnTzWrJNtjPCaUTf/fHdn3ypNRh
+	 IddAUB6gRMHwo+urWHLtNC3gRk793OCs08mDNwbZ+tEKflY9lrenszjpxyyCgF6cw/7wO
+	 woXAG/tGWA/c8S5arDNU9Un5YRra0SqDEAKJgCFxzugDvVWD4VZiDiiESaKBd8Bb/JA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lNHRRuYn;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Z5uFGl/o";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C494606A339
-	for <linux-gpio@vger.kernel.org>; Fri,  4 Dec 2026 14:11:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C494606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76EA0606A333;
+	Fri,  4 Dec 2026 14:11:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lNHRRuYn
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb666304fdso17886885e9.0
-        for <linux-gpio@vger.kernel.org>; Fri, 04 Dec 2026 06:11:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796393473; x=1796998273; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7zlsyS6Y6qSq2/Lm6NC3l++45H3LkXG3dZeYvRbp1LU=;
-        b=lNHRRuYn9TSyGuF1rukF4V4hcaFk58KTRuqtSQJ4ah21HplSwoPzuSFA17Yqci0Lmu
-         c15KcscWKCW4tFo+mpcqlDWoXBTC4bIm29u3QEFtrmJ3Ap3Qznuk70v69wYv9Yr1oUL+
-         nxej3zS9WYg629KT8uAd6Uc84VhLHxeMEtKzDiYaSNYRlxHyQzW8M9cUw9PGEZqNZ1ZD
-         k9dIG+r2e0jxWfOCW22eAZN94y9xxvkplUeSMm8Is7YQzJzvSWhPWLsoS+ii9vWdJbB/
-         mWsen9MCieA5DGraq3qzUny0avqwbUmFGMsVG8skxn/A9A9aOwV6vrvtlPZfY8LpoHeN
-         i1yA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796393473; x=1796998273;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7zlsyS6Y6qSq2/Lm6NC3l++45H3LkXG3dZeYvRbp1LU=;
-        b=ZFToWyVS09OkFxxKxagbMK93A5KiWHbpnpagC5X4rBxJClnCc6eqd8BCfdAX5YaR1k
-         azZQY4EDDfLTD8JfRMQg0CPtAOCH3taSBW5E6cLkJPI/uGFmOrWFTIGhfIkWi8W4c041
-         VcBMXvKa/WlxMyEmSexH524W1hs/okJd5dQ8/dVJay+WQxCni9jb3b0wsIAzaEPy6nmH
-         9VzxC1bFNKQOsNotxfDCt0h9m8PQG6ksZ8I2YdnH0hrPbyOYkcONnBBodswG4JdZDLQd
-         TevfQGYbo/Cu+Hz3h7SPtpk/I7scbJQUy/LnchX5VGum79RXZuuBYfXv8dHnYdw/YUwv
-         9Wrg==
-X-Forwarded-Encrypted: i=1; AL+hErFMeCAGunHWDqRB88oUCexSPBjd9E5F1pARGD8zJUExr9ETVRo+LJYrJl8ypcxyR5KbvoWUo9bAGDPn@vger.kernel.org
-X-Gm-Message-State: APuU4Z+nN73G0qleKTPEXbIpsGp1FNIDvqd9IpzlXtcWjkUn4jPGkgHl
-	0//rKO2QGTzIuuOVND/ZkEI+GwJAjOdC+mFs74YPb5aer7BENAcBd9x2hxkzDw==
-X-Gm-Gg: AZFdTZe6pvpuOHVU0cfN7qIMkqCksfbVwkPKAs+PgAQYomvkKQXga70AxteiV6CzuaE
-	pon3BsshaHV5NDxCagTuTUSdSjZfAmJ7M8m2F1m75WnpAAU0DnBjkxWRkK7rFq9nHjtmxdgy91+
-	T2iKlRdtJyGM3cqrzaV235vh6uY+QFoN6pWf6kSGZ3L2VT+jnLozs4h64m+CNcMLMH0ljPVk6LE
-	wPGmME2ypc6b+eOhMpxfvfTiMLgkBI+GMZkeyYKnMv94jki6K3Tcz7KoieBEvHdzKbpfyoactmf
-	RHJFuQ4PCaBt0dkRnF5WueF4tsravhf3GCnccedDzpXDodAy3qpV0WgXq7VXZk5hZJ97JYZXGAK
-	IrYbcTTr6u8/E8F/0VXx2/PPCeYksWceO3DY/4/i2Y49KTaLKKCUxrmpy7JqKRO7JC1EYcnBQ6L
-	nVMIhtk3s3pcEd4FtWrWv2GjmRN7zVbahWXEnzii5rTcLgaI7jOs8ahCSTHk7bj+MI4a1zG+4xf
-	BYA3a+5I/aCOOZnnYoLIaEmPf5QyNIzDkMwzqVY+VscVhbx2S7nvh9x0C9iA3x+9oCaK4NRORPq
-	du3deWFRXNuevOQTUO8KMj26jmoax+3KkOnnB5uMwrbI0q5yW1DlA2h6gGQHQxvi
-X-Received: by 2002:a05:600c:81c9:b0:4a0:20b4:ba93 with SMTP id 5b1f17b1804b1-4bbeb8bc0e5mr43914665e9.16.1796393472966;
-        Fri, 04 Dec 2026 06:11:12 -0800 (PST)
-Received: from x230 (gw1.ms-free.net. [185.243.124.10])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2acc6esm61607845e9.14.2026.12.04.06.11.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 06:11:12 -0800 (PST)
-From: Petr Vorel <petr.vorel@gmail.com>
-To: linux-arm-msm@vger.kernel.org
-Cc: Petr Vorel <petr.vorel@gmail.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	linux-gpio@vger.kernel.org,
-	Sreeshankar K <sreeshankar0910@gmail.com>
-Subject: [PATCH 1/2] dt-bindings: pinctrl: qcom: Add SM7250 TLMM
-Date: Fri,  4 Dec 2026 15:10:58 +0100
-Message-ID: <20261204141059.90918-2-petr.vorel@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204141059.90918-1-petr.vorel@gmail.com>
-References: <20261204141059.90918-1-petr.vorel@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z5uFGl/o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 633901F00937;
+	Fri,  4 Dec 2026 14:11:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796393476;
+	bh=g6I7+fIExs/yFebSc+cRQQRJayAPKykfPnM7EdR+QnA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Z5uFGl/oebPyGzBs44UBa0RBQPOVjjH9sZFa2lQLw0DObQcnMDvoEE7ZZWahzTfS7
+	 1NBKvRfM97uTLIGMkjK6mABzgz57OOSk1qO2ZiIwb0CBDExBLleay/uPgRScpzCVBs
+	 wLfnErLUOLcARJ2buXDafmUGGE1V+dNVVKp4Ca8IEGXYj25PqW/1IndwnwgyqU7sUN
+	 VIZuW0g2COyXCfd5Zb7LHxMZ+ZlCzkzFn2CMh9zJjT+hS+LOevhhmQDKeOxJ04vXep
+	 w6T6WDxWWUhSzN8mIfvOaiQFJZD65zTL747rbNnpoQHL3KudLJpiZ6srHkUau3qY3c
+	 QDDeSKNmAVpUA==
+Message-ID: <sashiko-outbox-249934@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 05/14] iio/accel: add driver for apple SMS
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Atharva Tiwari" <atharvatiwarilinuxdev@gmail.com>
+Cc: "Ihor Odainyi" <pv4k@odayny.com>, "Bjorn Helgaas" <bhelgaas@google.com>, "Thomas
+ Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>, "Borislav
+ Petkov" <bp@alien8.de>, "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org, "H.
+ Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>, "Len
+ Brown" <lenb@kernel.org>, "Linus Walleij" <linusw@kernel.org>, "Bartosz
+ Golaszewski" <brgl@kernel.org>, "Sven Peter" <sven@kernel.org>, "Janne
+ Grunau" <j@jannau.net>, "Neal Gompa" <neal@gompa.dev>, "Guenter Roeck" <linux@roeck-us.net>, "Jonathan
+ Cameron" <jic23@kernel.org>, "David Lechner" <dlechner@baylibre.com>,
+ =?utf-8?b?TnVubyBTw6E=?= <nuno.sa@analog.com>, "Andy Shevchenko" <andy@kernel.org>, "Lee
+ Jones" <lee@kernel.org>, "Pavel Machek" <pavel@kernel.org>, "Griffin
+ Kroah-Hartman" <griffin@kroah.com>, "Hans de Goede" <hansg@kernel.org>,
+ =?utf-8?b?SWxwbyBKw6RydmluZW4=?= <ilpo.jarvinen@linux.intel.com>, "Sebastian
+ Reichel" <sre@kernel.org>, "Alexandre Belloni" <alexandre.belloni@bootlin.com>, "Wim
+ Van Sebroeck" <wim@linux-watchdog.org>, "Jarkko Sakkinen" <jarkko@kernel.org>, "Mimi
+ Zohar" <zohar@linux.ibm.com>, "Roberto Sassu" <roberto.sassu@huawei.com>, "Dmitry
+ Kasatkin" <dmitry.kasatkin@gmail.com>, "Eric Snowberg" <eric.snowberg@oracle.com>, "Paul
+ Moore" <paul@paul-moore.com>, "James Morris" <jmorris@namei.org>, "Serge E.
+ Hallyn" <serge@hallyn.com>, linux-pci@vger.kernel.org, linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-leds@vger.kernel.org, mfd@lists.linux.dev, linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org, keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
+In-Reply-To: <20261204131619.5059-6-atharvatiwarilinuxdev@gmail.com>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-6-atharvatiwarilinuxdev@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 14:11:10 +0000
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -100,159 +76,265 @@ List-Subscribe: <mailto:linux-gpio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Add device tree bindings for the Top Level Mode Multiplexer (TLMM) block
-found on the Qualcomm SM7250 platform.
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [Medium] iio: accel: macsmc-accel: missing event config callbacks in
+  macsmc_accel_info
+- [Medium] iio: accel: macsmc_accel_probe() enables notifier before IIO
+  registration
+- [Medium] iio: accel: macsmc_accel_dev_init() ignores SMC errors and
+  misorders poll
+- [Medium] iio: accel: macsmc-accel: undocumented orientation change
+  event ABI
+- [Medium] mfd: macsmc: probing absent MOCN via apple_smc_key_exists()
+  stalls PIO boot
+- [Low] iio: accel: macsmc-accel: s16 passed to be16_to_cpu() in
+  macsmc_accel_read()
+- [Low] iio: accel: macsmc-accel: Makefile order, MFD cell ID, and
+  subject conventions
+--
 
-Assisted-by: LLM
-Signed-off-by: Petr Vorel <petr.vorel@gmail.com>
----
- .../bindings/pinctrl/qcom,sm7250-tlmm.yaml    | 134 ++++++++++++++++++
- 1 file changed, 134 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/pinctrl/qcom,sm7250-tlmm.yaml
+commit 72edf11305348abc7eba7049f44352095cfc9e6d
+Author: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 
-diff --git a/Documentation/devicetree/bindings/pinctrl/qcom,sm7250-tlmm.yaml b/Documentation/devicetree/bindings/pinctrl/qcom,sm7250-tlmm.yaml
-new file mode 100644
-index 0000000000000..2d7c3a8e11103
---- /dev/null
-+++ b/Documentation/devicetree/bindings/pinctrl/qcom,sm7250-tlmm.yaml
-@@ -0,0 +1,134 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/pinctrl/qcom,sm7250-tlmm.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Qualcomm SM7250 TLMM pin controller
-+
-+maintainers:
-+  - Petr Vorel <petr.vorel@gmail.com>
-+
-+description:
-+  Top Level Mode Multiplexer pin controller in Qualcomm SM7250 SoC.
-+
-+allOf:
-+  - $ref: /schemas/pinctrl/qcom,tlmm-common.yaml#
-+
-+properties:
-+  compatible:
-+    const: qcom,sm7250-tlmm
-+
-+  reg:
-+    maxItems: 3
-+
-+  reg-names:
-+    items:
-+      - const: south
-+      - const: west
-+      - const: east
-+
-+  interrupts:
-+    maxItems: 1
-+
-+  gpio-reserved-ranges:
-+    minItems: 1
-+    maxItems: 73
-+
-+  gpio-line-names:
-+    maxItems: 146
-+
-+patternProperties:
-+  "-state$":
-+    oneOf:
-+      - $ref: "#/$defs/qcom-sm7250-tlmm-state"
-+      - patternProperties:
-+          "-pins$":
-+            $ref: "#/$defs/qcom-sm7250-tlmm-state"
-+        additionalProperties: false
-+
-+$defs:
-+  qcom-sm7250-tlmm-state:
-+    type: object
-+    description:
-+      Pinctrl node's client devices use subnodes for desired pin configuration.
-+      Client device subnodes use below standard properties.
-+    $ref: qcom,tlmm-common.yaml#/$defs/qcom-tlmm-state
-+    unevaluatedProperties: false
-+
-+    properties:
-+      pins:
-+        description:
-+          List of gpio pins affected by the properties specified in this
-+          subnode.
-+        items:
-+          oneOf:
-+            - pattern: "^gpio([0-9]|[1-9][0-9]|1[0-3][0-9]|14[0-5])$"
-+            - enum: [ sdc1_rclk, sdc1_clk, sdc1_cmd, sdc1_data, sdc2_clk,
-+                      sdc2_cmd, sdc2_data, ufs_reset ]
-+        minItems: 1
-+        maxItems: 36
-+
-+      function:
-+        description:
-+          Specify the alternative function to be configured for the specified
-+          pins.
-+
-+        enum: [ gpio, adsp_ext, aoss_cti, atest_char, atest_tsens,
-+                atest_tsens2, atest_usb, aud_ref, cam_mclk, cci_async,
-+                cci_i2c, cci_timer0, cci_timer1, cci_timer2, cci_timer3,
-+                cci_timer4, cri_trng, cri_trng0, cri_trng1, dbg_out, ddr_bist,
-+                ddr_pxi0, ddr_pxi1, ddr_pxi2, ddr_pxi3, edp_hot, edp_lcd,
-+                gcc_gp1, gcc_gp2, gcc_gp3, gp_pdm0, gp_pdm1, gp_pdm2, gps_tx,
-+                gps_tx_mird, ibi_i3c, jitter_bist, ldo_en, ldo_update,
-+                lpass_slimbus, m_voc, mdp_vsync, mdp_vsync0, mdp_vsync1,
-+                mdp_vsync2, mdp_vsync3, mss_lte, nav_gpio, nav_pps_in,
-+                nav_pps_out, pa_indicator, phase_flag, pll_bist, pll_bypassnl,
-+                pll_clk, pll_reset, pon_beamer, pri_mi2s, pri_mi2s_ws,
-+                prng_rosc, qdss_cti, qdss_gpio, qlink0_enable, qlink0_request,
-+                qlink0_wmss, qlink1_enable, qlink1_request, qlink1_wmss,
-+                qua_mi2s, qup00, qup01, qup02, qup04, qup05, qup10, qup11,
-+                qup12, qup13, qup14, qup15, sd_write, sdc40, sdc41, sdc42,
-+                sdc43, sdc4_clk, sdc4_cmd, sec_mi2s, ter_mi2s, tgu_ch0,
-+                tgu_ch1, tgu_ch2, tgu_ch3, tsense_pwm1, tsense_pwm2, uim1_clk,
-+                uim1_data, uim1_present, uim1_reset, uim2_clk, uim2_data,
-+                uim2_present, uim2_reset, uim_batt, usb2phy_ac, usb_phy,
-+                vfr_1, vsense_trigger, wlan1_adc0, wlan1_adc1, wlan2_adc0,
-+                wlan2_adc1 ]
-+
-+    required:
-+      - pins
-+
-+required:
-+  - compatible
-+  - reg
-+  - reg-names
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+
-+    tlmm: pinctrl@f100000 {
-+        compatible = "qcom,sm7250-tlmm";
-+        reg = <0x0f100000 0x300000>,
-+              <0x0f500000 0x300000>,
-+              <0x0f900000 0x300000>;
-+        reg-names = "south", "west", "east";
-+        interrupts = <GIC_SPI 208 IRQ_TYPE_LEVEL_HIGH>;
-+        gpio-ranges = <&tlmm 0 0 146>;
-+        gpio-controller;
-+        #gpio-cells = <2>;
-+        interrupt-controller;
-+        #interrupt-cells = <2>;
-+        wakeup-parent = <&pdc>;
-+
-+        qup-uart12-state {
-+            pins = "gpio49", "gpio50";
-+            function = "qup12";
-+            drive-strength = <2>;
-+            bias-disable;
-+        };
-+    };
-+...
--- 
-2.56.1
+iio/accel: add driver for apple SMS
 
+This commit adds an IIO accelerometer driver for the Apple SMC Sudden
+Motion Sensor (reporting X/Y/Z axes and drop, orientation, and shock
+events) and registers it from the ACPI SMC MFD core when the MOCN key
+exists.
+
+> diff --git a/drivers/iio/accel/Makefile b/drivers/iio/accel/Makefile
+> index fa440a8592839..52fe661dec666 100644
+> --- a/drivers/iio/accel/Makefile
+> +++ b/drivers/iio/accel/Makefile
+> @@ -54,6 +54,7 @@ obj-$(CONFIG_KXSD9)	+=3D kxsd9.o
+>  obj-$(CONFIG_KXSD9_SPI)	+=3D kxsd9-spi.o
+>  obj-$(CONFIG_KXSD9_I2C)	+=3D kxsd9-i2c.o
+>  obj-$(CONFIG_MC3230)	+=3D mc3230.o
+> +obj-$(CONFIG_MACSMC_ACCEL)	+=3D macsmc-accel.o
+
+[Severity: Low]
+This isn't a bug, but CONFIG_MACSMC_ACCEL is placed after CONFIG_MC3230,
+breaking the alphabetical ordering in this Makefile.  Similarly, the new
+devm_mfd_add_devices() call in drivers/mfd/macsmc-core.c passes -1 instead
+of PLATFORM_DEVID_AUTO (or PLATFORM_DEVID_NONE), and the commit subject
+uses "iio/accel:" instead of the standard "iio: accel:" prefix.
+
+> diff --git a/drivers/iio/accel/macsmc-accel.c b/drivers/iio/accel/macsmc-=
+accel.c
+> new file mode 100644
+> index 0000000000000..79891fd13c56a
+> --- /dev/null
+> +++ b/drivers/iio/accel/macsmc-accel.c
+
+[ ... ]
+
+> +static int macsmc_accel_read(struct macsmc_accel *drv, smc_key key, s16 =
+*p)
+> +{
+> +	int ret;
+> +
+> +	ret =3D apple_smc_read_s16(drv->smc, key, p);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	*p =3D (s16)be16_to_cpu(*p);
+> +	return 0;
+> +}
+
+[Severity: Low]
+Does passing host-endian s16 *p directly to be16_to_cpu() trigger a sparse
+endianness warning?  __be16_to_cpu() expects a restricted __be16 value, so
+reading into a local __be16 (e.g., via apple_smc_read()) and converting
+with be16_to_cpu() into *p keeps the endianness types sparse-clean.
+
+> +static int macsmc_accel_dev_init(struct macsmc_accel *drv)
+> +{
+> +	int ret, total;
+> +	u16 buf, write_value;
+> +
+> +	ret =3D apple_smc_read_u16(drv->smc, SMC_KEY(MOCN), &buf);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	/* 0xE0 enables the interrupts and the actual motion sensors */
+> +	write_value =3D buf | 0xE0;
+> +
+> +	for (total =3D 0; total < 100; total++) {
+> +		ret =3D apple_smc_read_u16(drv->smc, SMC_KEY(MOCN), &buf);
+> +		if (!ret && (buf & 0xE0) =3D=3D 0xE0)
+> +			return 0;
+> +
+> +		apple_smc_write_u16(drv->smc, SMC_KEY(MOCN), write_value);
+> +		msleep(50);
+> +	}
+> +
+> +	return -ENODEV;
+> +}
+
+[Severity: Medium]
+Can this retry loop stall probe or hibernation restore for minutes while
+holding smc->mutex?
+
+Both read errors from apple_smc_read_u16() and the return value of
+apple_smc_write_u16() are ignored across 100 iterations.  Each SMC
+transaction holds smc->mutex and can wait up to SMC_TIMEOUT_MS (1000 ms),
+turning persistent timeouts into a multi-minute stall for sibling drivers.
+
+The loop also re-reads MOCN on iteration 0 without checking the initial
+read for (buf & 0xE0) =3D=3D 0xE0, and returns -ENODEV after the 100th write
+and sleep without checking whether that final write took effect.  Checking
+the initial read, propagating I/O errors (or bounding wall-clock time),
+and doing write, sleep, then read in the loop avoids these issues.
+
+[ ... ]
+
+> +	case SMC_INT_SMS_ORIENTATION:
+> +		code =3D IIO_MOD_EVENT_CODE(IIO_ACCEL, 0, IIO_MOD_X_OR_Y_OR_Z,
+> +					  IIO_EV_TYPE_CHANGE, IIO_EV_DIR_NONE);
+> +		break;
+
+[Severity: Medium]
+As reported by Jonathan Cameron on RFC [1], what acceleration condition
+triggers SMC_INT_SMS_ORIENTATION?  No other IIO_ACCEL driver uses
+IIO_EV_TYPE_CHANGE, and in_accel_x|y|z_change_en is undocumented in
+Documentation/ABI/testing/sysfs-bus-iio, so userspace cannot interpret it.
+
+[ ... ]
+
+> +static const struct iio_event_spec macsmc_accel_drop_events[] =3D {
+> +	{
+> +		.type =3D IIO_EV_TYPE_THRESH,
+> +		.dir =3D IIO_EV_DIR_FALLING,
+> +		.mask_separate =3D BIT(IIO_EV_INFO_ENABLE),
+> +	},
+> +};
+> +
+> +static const struct iio_event_spec macsmc_accel_any_axis_events[] =3D {
+> +	{
+> +		.type =3D IIO_EV_TYPE_THRESH,
+> +		.dir =3D IIO_EV_DIR_RISING,
+> +		.mask_separate =3D BIT(IIO_EV_INFO_ENABLE),
+> +	},
+> +	{
+> +		.type =3D IIO_EV_TYPE_CHANGE,
+> +		.dir =3D IIO_EV_DIR_NONE,
+> +		.mask_separate =3D BIT(IIO_EV_INFO_ENABLE),
+> +	},
+> +};
+
+[ ... ]
+
+> +static const struct iio_info macsmc_accel_info =3D {
+> +	.read_raw =3D macsmc_accel_read_raw
+> +};
+
+[Severity: Medium]
+Will all three exported *_en event sysfs attributes unconditionally fail
+with -EINVAL?
+
+Setting BIT(IIO_EV_INFO_ENABLE) registers the *_en attributes via
+iio_ev_state_show() and iio_ev_state_store(), which both return -EINVAL
+when read_event_config and write_event_config are NULL in
+macsmc_accel_info.  This either needs those callbacks implemented or
+BIT(IIO_EV_INFO_ENABLE) omitted if the events are always enabled.
+
+[ ... ]
+
+> +	ret =3D macsmc_accel_dev_init(drv);
+> +	if (ret)
+> +		return ret;
+> +
+> +	drv->indio_dev =3D indio_dev;
+> +	drv->nb.notifier_call =3D macsmc_accel_event;
+> +	ret =3D blocking_notifier_chain_register(drv->smc->event_handlers, &drv=
+->nb);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D devm_add_action_or_reset(&pdev->dev, macsmc_accel_unregister_no=
+tifier, drv);
+> +	if (ret)
+> +		return ret;
+> +
+> +	platform_set_drvdata(pdev, drv);
+> +
+> +	indio_dev->name =3D "macsmc-accel";
+> +	indio_dev->modes =3D INDIO_DIRECT_MODE;
+> +	indio_dev->info =3D &macsmc_accel_info;
+> +	indio_dev->channels =3D macsmc_accel_channels;
+> +	indio_dev->num_channels =3D ARRAY_SIZE(macsmc_accel_channels);
+> +
+> +	return devm_iio_device_register(&pdev->dev, indio_dev);
+> +}
+
+[Severity: Medium]
+Can macsmc_accel_event() hit a use-after-free on ev_int if
+devm_iio_device_register() fails?
+
+The parent SMC IRQ and notifier work are already active before
+macsmc_accel_probe() runs, and macsmc_accel_dev_init() enables motion
+sensor interrupts before the IIO device is registered.  If a late step in
+__iio_device_register() fails, it frees ev_int before devres unregisters
+the notifier:
+
+CPU0                              CPU1 (kworker)
+macsmc_accel_probe()
+  macsmc_accel_dev_init()
+  blocking_notifier_chain_register()
+  devm_iio_device_register()
+    iio_device_register_eventset()
+      iio_dev_opaque->event_interface =3D ev_int
+                                  apple_smc_acpi_notifier_work()
+                                    macsmc_accel_event()
+                                      iio_push_event()
+                                        ev_int =3D ...->event_interface
+    ... (error unwind)
+    kfree(ev_int)
+    iio_dev_opaque->event_interface =3D NULL
+                                        iio_event_enabled(ev_int)
+                                          <-- use-after-free
+
+If the freed slab object is reused with its enabled bit set, kfifo_put()
+and wake_up_poll() can also corrupt memory.  Registering the IIO device
+before registering the SMC notifier closes this window and ensures the
+notifier is torn down before iio_device_unregister() on remove.
+
+> diff --git a/drivers/mfd/macsmc-core.c b/drivers/mfd/macsmc-core.c
+> index 6014df4fe1c0a..6567d2f1f8f53 100644
+> --- a/drivers/mfd/macsmc-core.c
+> +++ b/drivers/mfd/macsmc-core.c
+
+[ ... ]
+
+> @@ -169,6 +173,12 @@ int apple_smc_probe(struct device *dev, const struct=
+ apple_smc_backend_ops *ops,
+>  				return ret;
+>  		}
+> =20
+> +		if (apple_smc_key_exists(smc, SMC_KEY(MOCN))) {
+> +			ret =3D devm_mfd_add_devices(dev, -1, apple_smc_acpi_accel,
+> +				ARRAY_SIZE(apple_smc_acpi_accel), NULL, 0, NULL);
+> +			if (ret < 0)
+> +				return ret;
+> +		}
+>  	} else
+>  		ret =3D devm_mfd_add_devices(dev, -1, apple_smc_rtkit_devs,
+>  			ARRAY_SIZE(apple_smc_rtkit_devs), NULL, 0, NULL);
+
+[Severity: Medium]
+Does probing SMC_KEY(MOCN) via apple_smc_key_exists() add a 1-second
+synchronous boot stall on PIO-based Intel Macs without a motion sensor?
+
+On PIO Macs, apple_smc_acpi_port_get_key_info() has no non-timeout error
+check, so an absent key only fails after apple_smc_acpi_port_wait() polls
+SMC_IO_CMD_PORT for the full SMC_TIMEOUT_MS (1000 ms).  Binary searching
+via GET_KEY_BY_INDEX (like applesmc_has_key()) avoids this timeout.
+
+[1] https://lore.kernel.org/r/20261101013540.3af16ea0@jic23-hlaptop
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204131619.5059=
+-1-atharvatiwarilinuxdev@gmail.com?part=3D5
