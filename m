@@ -1,96 +1,148 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.17
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796390578;
-	b=0FlNJQ7Bokg4oHiNSlnJtL57XGHtnmIfCT05gNmdYx7wyuoXbQ5cdmDmEdZtXA9/ORzk
-	 dkzM1M0/n2qCTMedbj4BZI+wyEy6AJ1F19uwbpTU5Bzp/26bPDoQHFSpX0MBzCrFivZHE
-	 G4RktHTKDo8XLyxBeNuCs3ZkYVZaiIEEJ/tXtEb3A4CoUzXNpD0fror8gElwu5zRyc4mr
-	 4HrfCod1r6crGmCDxqckyatQXQHLIQENlSrvVm+cZ7weY6xQLUQr76UBPGK3ZvlPjppxD
-	 q/sOhq5j1u3l8LwIe1pD3nl/aaydwD6Ju0A5yknhx0EyZ0N/ep2FlQVKrXhLgcZqIYg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796390578;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=UPK/odcPOAcRCFAk9RkNSMSHtY/1BokE5Nk8SlfKbDQ=;
-	b=RTMOOV7k1Dt7BakIrL8BU6CI1UPW9tPAh8nb4dmBHXiWc4LnNlQBA96i9RVLg5h7n5+l
-	 1KBtiC7lg86xuS6IJAGiMtarhWixSVnmBs1nhJkmZJN1iHZXsFgke9oUUNfQV8yBaBARv
-	 TT2eT7griioc9Oo3eQSHATGX49fOGX88wTzWG/4VeH3Z/H5z1Bow6OJ+X5bRBNO+tDREU
-	 u8+gbDw0fTrhJaTIOs1Fdr/24+kayCHz/wkB3Dn16cKhDnGqkhdUbvb6fGxRjFVuK/9uv
-	 OMl7xgxN9b1lChNxHTcikKDpEj17pkUjNIWfs1Ue4icUNq0qx8cCfUsp0tYGFMhXwvA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=renesas.com;
-	spf=pass smtp.mailfrom=renesas.com;
-	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=fpX26FBA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.17
-Received: from TYVP286CU001.outbound.protection.outlook.com (mail-japaneastazon11011017.outbound.protection.outlook.com [52.101.125.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796390593;
+	b=kNT1NMRBi8v6mcqxyb3nXV2VTDJCV9u3lKbzoAi9ns/qU8LwI8js7p6UoGQEMzDdaaWI
+	 do9C0DH6H9ja6ptV3m2qDazjmaaqykHgAueeGl/C4uwYDCouznGU/WqCOj92oBlPAmxZk
+	 0AKr1ni+WEi8Run+ytTM8p2K1EHHkg5pNwSXa5Imwuacj0aYvLOCYjTiDfYI/KpBUmEbr
+	 MDYE8qvD0G04yT+/Po+wlhpr/63gJR4rcjJYyHOTml4gMy+PqBrEfu2Mp6dGryxEuW214
+	 AgV4ncPspW9+4zhvZrdDdKxUQSqpOvsfyM1aze2W3jr0rxJuY1IlFlEoC8sD5Nv+QkQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390593;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=G2qe3Y2SWRphdcLUEBxzRuB+CcF9U/KupbvhwPbxo5o=;
+	b=3JLraffDwf4k+0aasFJ/QlxOHdWAwok/AakS6fqQ46+pE7fBtVUDT8Sp80d4UVrgREzo
+	 c/Mf69WbvFTEjawFBNYkQONKux7hIZTcAPZttjvZjV7j8iT3jXZeLiFgEnIgM9oKLI2nA
+	 4PogsgsCv9AQk3W+LDWaAVpStAiowgcSn2NgfiTrO8K08SWxEfL7jdXiw3fukIN+A4z1j
+	 05cLcGhtGtjjnjVH7G65aXh+msQXrGMC4b7TAESrI59x3A0x7qOJuw9FXiUkHIWWC1IqO
+	 xAiIkMhoMXsN5vM3PaejJ+xZ+qwSfGaurV+l3KsJDSAQag5quKWC/HomNkaiopSIFfQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yJVVwkz2;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BE6D606A337;
-	Fri,  4 Dec 2026 13:22:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BE6D606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06F12606A689
+	for <linux-gpio@vger.kernel.org>; Fri,  4 Dec 2026 13:23:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06F12606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=fpX26FBA
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WnGtRtwJ35LKvxeoRI6C0s68hKHJSQ/exrxZoKUbYKQzWmBg8beQTRfO81Y75ecuFmV71THPztRqkoQ6omr6JonGfJNyPaQ2haU00XoA0WsdduSKYJZup+qx6xnBkMk4Ube7SYDMhAtbnlmlcfaBA7S+QlWs5GN6LmxQJBynnwoNdwGMROzimf8O9MQGBenoOzkK5syNQMTagiXZSPrhZgcosxCG8yTxDkm12QWLtHd0oRaDvcxFe9/Nqxy598K9VH4XcOH+bIOWwmMeq2S+/mhG7WhrcIuwnRZcp5Diz9+Ho8BrRuqK5xjNj8JPqSAttV3c9O6tbNrDAUM0IvF63g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=UPK/odcPOAcRCFAk9RkNSMSHtY/1BokE5Nk8SlfKbDQ=;
- b=nwqnTcJj8ahXHDs2DwYG7ReKB4BKVYwejaut62MxHj6/aMT+omV/qpyzmYczLhHUqpF3ydbT5glBlFtwt8DKfJid1OIT4cx8HRuTx1P4WC9sXJPizMjhSK83kO2hMMc21kjJMKv5MItO7TickcOfM0YpLRux2+SMJdZoFgtEKsS0cAMLzgKMRvhS8jvWXVReDJEqVrwQajaJD3OYLyPDAL6GxhEglQeT+VxX9t+NsICVBE78ZEbPPBSMpB1j4w1O3VZOkdRblAWj4u61C5z06804TEHe1OLXB4C/Tla9GyQhLkQhEup4N3zWQJ/uqplbLgQjJyV50GgGj+bhfUnZNg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 8.62.32.50) smtp.rcpttodomain=baylibre.com smtp.mailfrom=renesas.com;
- dmarc=pass (p=none sp=none pct=100) action=none header.from=renesas.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=UPK/odcPOAcRCFAk9RkNSMSHtY/1BokE5Nk8SlfKbDQ=;
- b=fpX26FBA1A/O4y/xd4FVvon9lQnhDiAtuL5usP8EzaK2rn9ahkhbMx1MUw440jvkNzKfGyWQiIRNvQ4BTbl8sWoV5UvzTDafU1B3z5L+9SVKrqdgFy97yWlc9M5Mpm6SHClonTPeya9HkzJ9qd5andZNu71/FXjN2M5TwNfclmA=
-Received: from OSTPR01CA0031.jpnprd01.prod.outlook.com (2603:1096:604:21b::17)
- by OS7PR01MB18539.jpnprd01.prod.outlook.com (2603:1096:604:4c3::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
- 2026 13:22:54 +0000
-Received: from OS1PEPF0000D213.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:604:21b:cafe::26) by OSTPR01CA0031.outlook.office365.com
- (2603:1096:604:21b::17) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
- Dec 2026 13:22:54 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 8.62.32.50) smtp.mailfrom=renesas.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=renesas.com;
-Received-SPF: Pass (protection.outlook.com: domain of renesas.com designates
- 8.62.32.50 as permitted sender) receiver=protection.outlook.com;
- client-ip=8.62.32.50; helo=ejcrelay004p.adwin.renesas.com; pr=E
-Received: from ejcrelay004p.adwin.renesas.com (8.62.32.50) by
- OS1PEPF0000D213.mail.protection.outlook.com (10.167.240.20) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
- via Frontend Transport; Fri, 4 Dec 2026 13:22:54 +0000
-Received: from [192.168.1.82] (unknown [10.226.93.179])
-	by ejcrelay004p.adwin.renesas.com (Postfix) with ESMTP id EF6353000226;
-	Fri,  4 Dec 2026 22:22:46 +0900 (JST)
-From: Diogo Ivo <diogo.ivo.sx@renesas.com>
-Date: Fri, 04 Dec 2026 13:22:03 +0000
-Subject: [PATCH v3 3/6] dt-bindings: i3c: renesas,i3c: Add RZ/G3L support
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yJVVwkz2
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38190551625so947794eec.1
+        for <linux-gpio@vger.kernel.org>; Fri, 04 Dec 2026 05:23:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796390590; x=1796995390; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=G2qe3Y2SWRphdcLUEBxzRuB+CcF9U/KupbvhwPbxo5o=;
+        b=yJVVwkz29vW2IF1BXDDpHwuXXZvfyJVF3+VYyNmjwxhBORKFFaqaOcNUlXC/qOSEmT
+         zbSI+cBPzDXg06FWdQ3U9v3bYwY/oFfwG9sMcvZ2caaCXpn9eTZ14MZHCVLNLURv3Z82
+         5akzJMtzROiT1UYXDCwPMq14jptJntHt+uI/zfoLm7hr4MAS8UHdBkSlHrlh2C1bTnOz
+         3MwQZAWlaJrBxei3ZP3XFPF7F7o986xspZipv97I8s5AuqSBmvqEhQfQnNAIv0F3hkSb
+         5ItiB2Cczagv6vIJeUG/4pbxQmB5IplJdaz6wLRlptZVw7Ni5jRpxMNXofw3NOVeX+3w
+         CLKA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796390590; x=1796995390;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=G2qe3Y2SWRphdcLUEBxzRuB+CcF9U/KupbvhwPbxo5o=;
+        b=yZitkCkdUhqRhLlKkd/Ve2nrK9Gx7gLCVPI6Wg2lIdCaHRU6SU2GQiYjbPO9R8a6QZ
+         V+Dm0pIChPLR4MtONLbC20XHAZYjbgYxGHUh3rgmMEmlZc/MrQQfGqBgpMZkHBIp4elx
+         8rbIrWSAuqx+umkk2Zs/EDCOvaUGAKYZ5Ba8n3MOwYiZozNWreCCr2u0CrxBzO5Pc+63
+         6RAAH22dHtaUDk+PVnujiPAKTJJeh0Qr9xoBvN1imOtc8Jl+5rxYzA6K3FEi8fnUnFLL
+         zqDw0nRggsa0igwZqLpWMWj5bnBjSH8mcfhigW4noc3thk4ayA6Ffr+rOAcbVG231b2l
+         RafQ==
+X-Forwarded-Encrypted: i=1; AL+hErEk7Wm5kfauISPr6KdVvHlOUMR/MOk4ZGCcvzIW8D1SsLX+SDXvL4L8750YW/fGOjjB8tF3sLFGvcnp@vger.kernel.org
+X-Gm-Message-State: AB4q+uGpHwT50tlcG28SMteTJDf/jL0fXLKxIBqGvExHvoGtjQt3++xg
+	AfWrcGaHzmgrX17+8cFn47vlRRpvf0u6h84GCRV4ePkM++UxYTTI3UM=
+X-Gm-Gg: AZFdTZeR8Zt51qx32BiNFFt4aE2uTewjW3AKn2/Ro1fHoIsi+XjmxO1KGTBZqShgD46
+	8FETZkBnfWRWLmbZq641ktM96NiWX0BO7+OWyTxCW3XGnx4F/lSi3H5Dop+W/OKN2GJ1P86VGbO
+	s0EoIA8m2SwlS7pUkr3byZPcY4qJcOCdTj8iK82s/Tx4QHznTB78f/SE9+T91v5FEhRSz2aNm3m
+	MJJuP/D3gW5N+2oN+aln/OmjRX9o7uorXjiweQaTqqbWN9r+wwEzCWnbu6tlL6vl72m+VPYRuWR
+	aOl+uOT7jLSNGuYOsP0UUIJj7lapo5iLg9OkB/Z0XxTd0NAS0pBF8HqvMgX6oxlcWeSTwVBAcj+
+	T/a5Aib32St6Z8cnMltqrSZ/aQUf57pFyk8V+w+AE6B0XK1ZyR8qq/12dvnnBbtw6mK3xJdI/A3
+	C9sBvi4WlM6Ka0mJQ5oxxArhzmVV/L1NzFGbZ+iq/C0tmjFWypg0s4+WrHJSSmeXwInIORpCZ4z
+	qTKq6fpblxz3TuCIYAKdAQAVSZYEUENHUws6gyZIUhb6s8oMXfak6KbZgN7xGBCBxCcoPs2qGkr
+	m+EYsSxAw7AvGoxTWm5cb6lS9dTA0sgX+p/fsoB/WlVL4oDYqNod5cc4v9bLZQ==
+X-Received: by 2002:a05:7301:9c90:b0:376:b957:bfb with SMTP id 5a478bee46e88-3875218d7ecmr2998615eec.17.1796390589794;
+        Fri, 04 Dec 2026 05:23:09 -0800 (PST)
+Received: from at-Standard-PC-Q35-ICH9-2009 ([27.60.19.167])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm7152700eec.16.2026.12.04.05.22.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 05:23:09 -0800 (PST)
+From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+To: 
+Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
+	Ihor Odainyi <pv4k@odayny.com>,
+	Antoine Sidem <sidemantoine@gmail.com>,
+	Aditya Garg <aditya.garg@linux.dev>,
+	Andre Eikmeyer <dev@deq.rocks>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>,
+	Neal Gompa <neal@gompa.dev>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	mfd@lists.linux.dev,
+	platform-driver-x86@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-rtc@vger.kernel.org,
+	linux-watchdog@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	keyrings@vger.kernel.org,
+	linux-security-module@vger.kernel.org
+Subject: [PATCH 10/14] power/supply: add support for x86 macs in macsmc-power
+Date: Fri,  4 Dec 2026 08:12:50 -0500
+Message-ID: <20261204131619.5059-11-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -100,152 +152,1047 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-divo-ssgrlpcsrc-2966-i3c-v3-3-f502c6f6947d@renesas.com>
-References: <20261204-divo-ssgrlpcsrc-2966-i3c-v3-0-f502c6f6947d@renesas.com>
-In-Reply-To: <20261204-divo-ssgrlpcsrc-2966-i3c-v3-0-f502c6f6947d@renesas.com>
-To: Wolfram Sang <wsa+renesas@sang-engineering.com>, 
- Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Geert Uytterhoeven <geert+renesas@glider.be>, 
- Magnus Damm <magnus.damm@gmail.com>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>
-Cc: linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
- linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, 
- Diogo Ivo <diogo.ivo.sx@renesas.com>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796390540; l=3256;
- i=diogo.ivo.sx@renesas.com; s=20240529; h=from:subject:message-id;
- bh=//LwlGyryJJrB5emz32zH7/HKHQ+pyatCSNr0Ayjbhs=;
- b=fAqaPPHBnoTQu28SVfm3lPVvbkujMhYmC2KHINABZLYH8SdXu1lMdunNAKdkVCOD8yCnuloFY
- DvQnJ8TuJdYDjkAlT4qhoW8gAaXJq6FrxLlmuwuuHBvQpDLNgjMtj+I
-X-Developer-Key: i=diogo.ivo.sx@renesas.com; a=ed25519;
- pk=BRGXhMh1q5KDlZ9y2B8SodFFY8FGupal+NMtJPwRpUQ=
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OS1PEPF0000D213:EE_|OS7PR01MB18539:EE_
-X-MS-Office365-Filtering-Correlation-Id: 23fb6ab7-e5fc-4615-676b-08df5209b43b
-X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|82310400026|1800799024|7416014|376014|36860700016|11063799006|18002099003|22082099003|3023799007|921020|10067099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261021123027099003|261021121427099003|261009223027099003|261022105027099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info:
-	7LWKbgub1Tf0iYlWdwRFeCjQx35p3bwyDTQMsIUUrub6p+tEfTnwtC1GZ8jWtBZ9fb9Jf1uE3XgbfMJwEbkxXuROOOiX88Y9k5DVCt/2TVVpyfw+Bfh52UC7mY+Sl2LhWDnTQHfhFei7JhVaBgEufmXPEQrQjk3SHm/wCUiY54w4rZH0CIClOgn59YfZPmzH0jxi4d1n1Dpvf01VkbhHe6Tw4n9esue1gEn4n8FFsrqsDZcvPk3hSRrPeiAEam++1SJFJ0abX7cnEzz6TWXRB1c+aQeCHVXi+2yy4FZKa3Bqk4u6JvwZskv755c/T3KZgyDe8MwxYS/ZSoq2GkSWW4ePsFiqfedUEdSe8GdZeOc/P2QPG8Ux4jZrmAH39mJTM3dfX2FjFL6jZLEmS3yoYjBgE0M1vw1E/troQmyVfmOuj19iKDrOtmyPGPbljUu4S9Tq5QDOu5WaN8W3zJzSibK/TTfqP0p659Z2vPztCc+lAOeM4uKthSCLkypXsjLx4jD8FW6Atmxqn4jnzDTLsEMXauZbtN8HGv6ruQ5XlTY8cxXCvbeh+obtuezz629lh9Jz3ULkeqmjwxQbzEACpSKtemjc/qpgJdkyRVFTdfIBI6UzG/FOxMJQswyogP9aA9ttvQmaCfJFsd7i25mamVuHVDpb/GHqkgde2z/90My1SMcwAUbhahkEUAEPENxAJHsLucgjQPk6toAAlWE/2/pkLxn5WHoZN+bfJDp4X4Qaieowt6+aIdryjH/IdHpT
-X-Forefront-Antispam-Report:
-	CIP:8.62.32.50;CTRY:JP;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ejcrelay004p.adwin.renesas.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(1800799024)(7416014)(376014)(36860700016)(11063799006)(18002099003)(22082099003)(3023799007)(921020)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261021123027099003)(261021121427099003)(261009223027099003)(261022105027099003)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	PTuQfzfmDwkNJPlQdWY4zWdj1Ra4fz/s8A0shIvYy1mOgp8M7F+VQCKpcWWXfL0A1RPza2dbAqsq+UIXtLs6AMlhOhusn7o7KXQzd5lYYYOrp2z8J7bxtvMgvsLq9bDiH3zoLReJU5VG0WJEzSA22r1YHVAGIqtkS1n7FFdbczeGoBHw0oXTSBXzYUyj5cssxImirzPw4QD+sRmaonaPgvmTL6QrW7pOl55DGTVJE29ajYCDH2jfZMR3w669s2UN3BFhpiegvHfRdltxdZUrDhhI355ozWfD8UnrvlElBOfvDChB6cUIGHwngra0Zdu+yGrPmqcz4tQfmGDM4zfOLNyBm1orI0m52u83n9ss/SlRiL6NXJn7wxl8lyBFO/e4PsiRvviG8N5Jet2xwj0Z+3MzrzIPqLH/FXY4XkkuHFQ4BWd08g02FI069LlSq58A
-X-OriginatorOrg: renesas.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 13:22:54.1231
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 23fb6ab7-e5fc-4615-676b-08df5209b43b
-X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=53d82571-da19-47e4-9cb4-625a166a4a2a;Ip=[8.62.32.50];Helo=[ejcrelay004p.adwin.renesas.com]
-X-MS-Exchange-CrossTenant-AuthSource: OS1PEPF0000D213.JPNP286.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS7PR01MB18539
+Content-Transfer-Encoding: 8bit
 
-Add device tree binding support for I3C on the Renesas RZ/G3L
-(R9A08G046) SoC.
+Make macsmc-power work on Intel Macs, as a replacement for
+acpi-sbs. It exposes a lot more sensors than acpi-sbs, such
+as voltage, current, power, temperature, charge and health
+info, and also the adapter state.
 
-The I3C IP on the RZ/G3L is a subset of the one on the RZ/G3S, as the
-RZ/G3L has no HDR Exit Pattern detection interrupt. The resources are
-consumed by name (the tclk clock, the presetn and tresetn resets and
-seven of the named interrupts), all of which the RZ/G3L provides, so
-software can match and bind a RZ/G3L node through the RZ/G3S
-compatible. Add the RZ/G3L-specific "renesas,r9a08g046-i3c" compatible
-with a fallback to the RZ/G3S "renesas,r9a08g045-i3c" compatible.
+It also adds a charge limit, which acpi-sbs doesn't offer.
 
-The RZ/G3L is not compatible with the RZ/G3E, which has no input analog
-filters and supports high-speed mode (up to 3.4 Mbps).
+And now we have power stats on non-mobile macs as well (iMacs,
+MacPros,etc), using macsmc-ac.
 
-Split the clock and interrupt constraints into separate if/else blocks
-so that RZ/G3L nodes inherit the 2-clock limit from the RZ/G3S fallback
-while being constrained to 16 interrupts alongside the RZ/G3E.
-
-Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
+Tested-by: Ihor Odainyi <pv4k@odayny.com>
+Tested-by: Antoine Sidem <sidemantoine@gmail.com>
+Tested-by: Aditya Garg <aditya.garg@linux.dev>
+Co-developed-by: Andre Eikmeyer <dev@deq.rocks>
+Signed-off-by: Andre Eikmeyer <dev@deq.rocks>
+Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 ---
-Changes in v2:
-- Describe the RZ/G3L by a SoC-specific compatible with a fallback to
-  the renesas,r9a08g045-i3c compatible of the RZ/G3S, instead of a
-  plain compatible, and drop the corresponding driver patch.
-- Split the clock and interrupt constraints into separate if/else
-  blocks to handle the RZ/G3S fallback on RZ/G3L nodes.
-- Explain in the commit message why the RZ/G3L is not made compatible
-  with the RZ/G3E.
----
- .../devicetree/bindings/i3c/renesas,i3c.yaml       | 27 ++++++++++++++--------
- 1 file changed, 18 insertions(+), 9 deletions(-)
+ drivers/power/supply/macsmc-power.c | 803 ++++++++++++++++++++++------
+ 1 file changed, 654 insertions(+), 149 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/i3c/renesas,i3c.yaml b/Documentation/devicetree/bindings/i3c/renesas,i3c.yaml
-index a20d875086d4..9f69766df07c 100644
---- a/Documentation/devicetree/bindings/i3c/renesas,i3c.yaml
-+++ b/Documentation/devicetree/bindings/i3c/renesas,i3c.yaml
-@@ -17,6 +17,9 @@ properties:
-           - enum:
-               - renesas,r9a08g045-i3c # RZ/G3S
-               - renesas,r9a09g047-i3c # RZ/G3E
-+      - items:
-+          - const: renesas,r9a08g046-i3c # RZ/G3L
-+          - const: renesas,r9a08g045-i3c
-       - items:
-           - enum:
-               - renesas,r9a09g056-i3c # RZ/V2N
-@@ -120,26 +123,32 @@ allOf:
-           maxItems: 2
-         clock-names:
-           maxItems: 2
--        interrupts:
--          minItems: 17
--        interrupt-names:
--          minItems: 17
-+    else:
-+      properties:
-+        clocks:
-+          minItems: 3
-+        clock-names:
-+          minItems: 3
+diff --git a/drivers/power/supply/macsmc-power.c b/drivers/power/supply/macsmc-power.c
+index ced37a701..2ebf620a2 100644
+--- a/drivers/power/supply/macsmc-power.c
++++ b/drivers/power/supply/macsmc-power.c
+@@ -7,8 +7,11 @@
+  * on Apple Silicon systems.
+  *
+  * Copyright The Asahi Linux Contributors
++ *
++ * Copyright (C) 2026 Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+  */
  
-   - if:
-       properties:
-         compatible:
-           contains:
--            const: renesas,r9a09g047-i3c
-+            enum:
-+              - renesas,r9a08g046-i3c
-+              - renesas,r9a09g047-i3c
-     then:
-       properties:
--        clocks:
--          minItems: 3
--        clock-names:
--          minItems: 3
-         interrupts:
-           maxItems: 16
-         interrupt-names:
-           maxItems: 16
-+    else:
-+      properties:
-+        interrupts:
-+          minItems: 17
-+        interrupt-names:
-+          minItems: 17
++#include <linux/acpi.h>
+ #include <linux/ctype.h>
+ #include <linux/delay.h>
+ #include <linux/devm-helpers.h>
+@@ -80,12 +83,17 @@ struct macsmc_power {
+ 	char serial_number[MAX_STRING_LENGTH];
+ 	char mfg_date[MAX_STRING_LENGTH];
  
- unevaluatedProperties: false
++	bool has_battery;
++
+ 	/* Supported feature flags based on SMC key presence */
++	bool has_b0ap; /* Power Now (New intel macs and Apple silicon) */
+ 	bool has_chwa; /* Charge limit (Modern firmware) */
+-	bool has_chls; /* Charge limit (Older firmware) */
++	bool has_chls; /* Charge limit (Older firmware And New firmware on Intel macs) */
+ 	bool has_ch0i; /* Force discharge (Older firmware) */
+ 	bool has_ch0c; /* Inhibit charge (Older firmware) */
+ 	bool has_chte; /* Inhibit charge (Modern firmware) */
++	bool has_pd0r; /* AC Adapter current power in watts (Old Intel macs) */
++
+ 	/*
+ 	 * Battery critical key is 1 byte and charge key is little endian
+ 	 * (Modern firmware)
+@@ -95,6 +103,7 @@ struct macsmc_power {
+ 	u8 num_cells;
+ 	int nominal_voltage_mv;
  
-
++	struct acpi_device *adapter;
+ 	struct notifier_block nb;
+ 	struct work_struct critical_work;
+ 	bool emergency_shutdown_triggered;
+@@ -195,6 +204,41 @@ static int macsmc_battery_get_status(struct macsmc_power *power)
+ 	return POWER_SUPPLY_STATUS_CHARGING;
+ }
+ 
++static int macsmc_battery_acpi_get_status(struct macsmc_power *power)
++{
++	acpi_status status;
++	int ret;
++	s16 vs16;
++	u16 vu16;
++	unsigned long long adapter_status;
++
++	ret = apple_smc_read_s16(power->smc, SMC_KEY(B0AC), &vs16);
++	if (ret < 0)
++		return ret;
++
++	ret = apple_smc_read_u16(power->smc, SMC_KEY(BRSC), &vu16);
++	if (ret < 0)
++		return ret;
++
++	vu16 = swab16(vu16);
++	vs16 = (s16)swab16(vs16);
++
++	status = acpi_evaluate_integer(power->adapter->handle, "_PSR", NULL, &adapter_status);
++
++	if (ACPI_SUCCESS(status) && !!adapter_status) {
++		if (vu16 == 100 && vs16 <= 0)
++			return POWER_SUPPLY_STATUS_FULL;
++
++		if (vs16 > 0)
++			return POWER_SUPPLY_STATUS_CHARGING;
++
++		return POWER_SUPPLY_STATUS_NOT_CHARGING;
++	}
++
++	return POWER_SUPPLY_STATUS_DISCHARGING;
++}
++
++
+ static int macsmc_battery_get_charge_behaviour(struct macsmc_power *power)
+ {
+ 	int ret;
+@@ -322,6 +366,210 @@ static int macsmc_battery_get_capacity_level(struct macsmc_power *power)
+ 		return POWER_SUPPLY_CAPACITY_LEVEL_NORMAL;
+ }
+ 
++static int macsmc_battery_acpi_get_capacity_level(struct macsmc_power *power)
++{
++	int ret;
++	u16 vu16;
++
++	ret = apple_smc_read_u16(power->smc, SMC_KEY(BRSC), &vu16);
++	if (ret < 0)
++		return ret;
++
++	vu16 = swab16(vu16);
++
++	if (vu16 <= 5)
++		return POWER_SUPPLY_CAPACITY_LEVEL_CRITICAL;
++	if (vu16 <= 20)
++		return POWER_SUPPLY_CAPACITY_LEVEL_LOW;
++	if (vu16 <= 80)
++		return POWER_SUPPLY_CAPACITY_LEVEL_NORMAL;
++	if (vu16 < 100)
++		return POWER_SUPPLY_CAPACITY_LEVEL_HIGH;
++
++	return POWER_SUPPLY_CAPACITY_LEVEL_FULL;
++}
++
++static int macsmc_battery_acpi_read_f32_scaled(struct apple_smc *smc, smc_key key,
++	int *p, int scale)
++{
++	u32 fval;
++	u64 val;
++	int ret, exp;
++
++	ret = apple_smc_read_u32(smc, key, &fval);
++	if (ret < 0)
++		return ret;
++
++	val = (u64)((fval & GENMASK(22, 0)) | BIT(23));
++	exp = ((fval >> 23) & 0xff) - 127 - 23;
++
++	val *= (u64)scale;
++
++	if (exp > 63)
++		val = U64_MAX;
++	else if (exp < -63)
++		val = 0;
++	else if (exp < 0)
++		val >>= -exp;
++	else if (exp != 0 &&
++		 (val & ~((1ULL << (64 - exp)) - 1)))
++		val = U64_MAX;
++	else
++		val <<= exp;
++
++	if (fval & BIT(31)) {
++		if (val > (u64)INT_MAX + 1)
++			*p = INT_MIN;
++		else
++			*p = -(int)val;
++	} else {
++		if (val > INT_MAX)
++			*p = INT_MAX;
++		else
++			*p = (int)val;
++	}
++
++	return 0;
++}
++
++static int macsmc_battery_acpi_read(struct apple_smc *smc, smc_key key, int *val,
++	int scale)
++{
++	int ret;
++	struct apple_smc_key_info info;
++
++	ret = apple_smc_get_key_info(smc, key, &info);
++	if (ret)
++		return ret;
++
++	switch (info.type_code) {
++	/* 32-bit IEEE 754 float */
++	case __SMC_KEY('f', 'l', 't', ' '): {
++		int flt_ = 0;
++
++		ret = macsmc_battery_acpi_read_f32_scaled(smc, key, &flt_, scale);
++		if (ret)
++			return ret;
++
++		*val = flt_;
++		break;
++	}
++
++	/* 3.13 fixed point decimal */
++	case __SMC_KEY('f', 'p', '3', 'd'): {
++		u16 fp3d;
++
++		ret = apple_smc_read_u16(smc, key, &fp3d);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)be16_to_cpu(fp3d), scale, BIT(13));
++		break;
++	}
++
++	/* 5.11 fixed point decimal */
++	case __SMC_KEY('f', 'p', '5', 'b'): {
++		u16 fp5b;
++
++		ret = apple_smc_read_u16(smc, key, &fp5b);
++		if (ret)
++			return ret;
++
++		*val = mult_frac(be16_to_cpu(fp5b), scale, BIT(11));
++		break;
++	}
++
++	/* 8.8 fixed point decimal */
++	case __SMC_KEY('f', 'p', '8', '8'): {
++		u16 fp88;
++
++		ret = apple_smc_read_u16(smc, key, &fp88);
++		if (ret)
++			return ret;
++
++		*val = mult_frac(be16_to_cpu(fp88), scale, BIT(8));
++		break;
++	}
++
++	/* 3.12 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', '3', 'c'): {
++		s16 sp3c;
++
++		ret = apple_smc_read_s16(smc, key, &sp3c);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)(s16)be16_to_cpu(sp3c), scale, BIT(12));
++		break;
++	}
++
++	/* 4.11 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', '4', 'b'): {
++		s16 sp4b;
++
++		ret = apple_smc_read_s16(smc, key, &sp4b);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s16)be16_to_cpu(sp4b), scale, BIT(11));
++		break;
++	}
++
++	/* 5.10 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', '5', 'a'): {
++		s16 sp5a;
++
++		ret = apple_smc_read_s16(smc, key, &sp5a);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s16)be16_to_cpu(sp5a), scale, BIT(10));
++		break;
++	}
++
++	/* 6.9 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', '6', '9'): {
++		s16 sp69;
++
++		ret = apple_smc_read_s16(smc, key, &sp69);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s16)be16_to_cpu(sp69), scale, BIT(9));
++		break;
++	}
++
++	/* 7.8 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', '7', '8'): {
++		s16 sp78;
++
++		ret = apple_smc_read_s16(smc, key, &sp78);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s16)be16_to_cpu(sp78), scale, BIT(8));
++		break;
++	}
++
++	/* 8.7 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', '8', '7'): {
++		s16 sp87;
++
++		ret = apple_smc_read_s16(smc, key, &sp87);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s16)be16_to_cpu(sp87), scale, BIT(7));
++		break;
++	}
++
++	default:
++		return -EOPNOTSUPP;
++	}
++
++	return 0;
++}
++
+ static s16 macsmc_swap_b0rm(struct macsmc_power *power, s16 b0rm)
+ {
+ 	/* B0RM was Big Endian, likely pass through from TI gas gauge */
+@@ -343,7 +591,10 @@ static int macsmc_battery_get_property(struct power_supply *psy,
+ 
+ 	switch (psp) {
+ 	case POWER_SUPPLY_PROP_STATUS:
+-		val->intval = macsmc_battery_get_status(power);
++		if (power->smc->is_acpi)
++			val->intval = macsmc_battery_acpi_get_status(power);
++		else
++			val->intval = macsmc_battery_get_status(power);
+ 		ret = val->intval < 0 ? val->intval : 0;
+ 		break;
+ 	case POWER_SUPPLY_PROP_PRESENT:
+@@ -359,36 +610,82 @@ static int macsmc_battery_get_property(struct power_supply *psy,
+ 		break;
+ 	case POWER_SUPPLY_PROP_TIME_TO_FULL_NOW:
+ 		ret = apple_smc_read_u16(power->smc, SMC_KEY(B0TF), &vu16);
+-		val->intval = vu16 == 0xffff ? 0 : vu16 * 60;
++		if (power->smc->is_acpi)
++			val->intval = vu16 == 0xffff ? 0 : swab16(vu16) * 60;
++		else
++			val->intval = vu16 == 0xffff ? 0 : vu16 * 60;
+ 		break;
+ 	case POWER_SUPPLY_PROP_CAPACITY:
+-		ret = apple_smc_read_u8(power->smc, SMC_KEY(BUIC), &vu8);
+-		val->intval = vu8;
++		if (power->smc->is_acpi) {
++			ret = apple_smc_read_u16(power->smc, SMC_KEY(BRSC), &vu16);
++			val->intval = swab16(vu16);
++		} else {
++			ret = apple_smc_read_u8(power->smc, SMC_KEY(BUIC), &vu8);
++			val->intval = vu8;
++		}
+ 		break;
+ 	case POWER_SUPPLY_PROP_CAPACITY_LEVEL:
+-		val->intval = macsmc_battery_get_capacity_level(power);
++		if (power->smc->is_acpi)
++			val->intval = macsmc_battery_acpi_get_capacity_level(power);
++		else
++			val->intval = macsmc_battery_get_capacity_level(power);
+ 		ret = val->intval < 0 ? val->intval : 0;
+ 		break;
+ 	case POWER_SUPPLY_PROP_VOLTAGE_NOW:
+ 		ret = apple_smc_read_u16(power->smc, SMC_KEY(B0AV), &vu16);
+-		val->intval = vu16 * 1000;
++		if (power->smc->is_acpi)
++			val->intval = swab16(vu16) * 1000;
++		else
++			val->intval = vu16 * 1000;
+ 		break;
+ 	case POWER_SUPPLY_PROP_CURRENT_NOW:
+ 		ret = apple_smc_read_s16(power->smc, SMC_KEY(B0AC), &vs16);
+-		val->intval = vs16 * 1000;
++		if (power->smc->is_acpi)
++			val->intval = (s16)swab16(vs16) * 1000;
++		else
++			val->intval = vs16 * 1000;
+ 		break;
+ 	case POWER_SUPPLY_PROP_POWER_NOW:
+-		ret = apple_smc_read_s32(power->smc, SMC_KEY(B0AP), &vs32);
+-		val->intval = vs32 * 1000;
++		if (power->smc->is_acpi) {
++			if (power->has_b0ap) {
++				ret = macsmc_battery_acpi_read(power->smc, SMC_KEY(B0AP),
++						&val->intval, 1000000);
++				if (ret < 0)
++					return ret;
++
++				val->intval = -val->intval;
++			} else {
++				ret = apple_smc_read_u16(power->smc, SMC_KEY(B0AV), &vu16);
++				if (ret < 0)
++					return ret;
++
++				ret = apple_smc_read_s16(power->smc, SMC_KEY(B0AC), &vs16);
++				if (ret < 0)
++					return ret;
++
++				val->intval = (s16)swab16(vs16) * swab16(vu16);
++			}
++		} else {
++			ret = apple_smc_read_s32(power->smc, SMC_KEY(B0AP), &vs32);
++			val->intval = vs32 * 1000;
++		}
+ 		break;
+ 	case POWER_SUPPLY_PROP_VOLTAGE_MIN_DESIGN:
+ 		ret = apple_smc_read_u16(power->smc, SMC_KEY(BITV), &vu16);
+-		val->intval = vu16 * 1000;
++		if (power->smc->is_acpi)
++			val->intval = swab16(vu16) * 1000;
++		else
++			val->intval = vu16 * 1000;
+ 		break;
+ 	case POWER_SUPPLY_PROP_VOLTAGE_MAX_DESIGN:
+ 		/* Calculate total max design voltage from per-cell maximum voltage */
+-		ret = apple_smc_read_u16(power->smc, SMC_KEY(BVVN), &vu16);
+-		val->intval = vu16 * 1000 * power->num_cells;
++		if (power->smc->is_acpi) {
++			ret = apple_smc_read_u16(power->smc, SMC_KEY(BCMV), &vu16);
++			val->intval = swab16(vu16) * 1000 * power->num_cells;
++		} else {
++			ret = apple_smc_read_u16(power->smc, SMC_KEY(BVVN), &vu16);
++			val->intval = vu16 * 1000 * power->num_cells;
++		}
+ 		break;
+ 	case POWER_SUPPLY_PROP_VOLTAGE_MIN:
+ 		/* Lifetime min */
+@@ -400,17 +697,36 @@ static int macsmc_battery_get_property(struct power_supply *psy,
+ 		ret = apple_smc_read_s16(power->smc, SMC_KEY(BLPX), &vs16);
+ 		val->intval = vs16 * 1000;
+ 		break;
++	case POWER_SUPPLY_PROP_CHARGE_CONTROL_END_THRESHOLD:
++		if (power->has_chls) {
++			ret = apple_smc_read_u16(power->smc, SMC_KEY(CHLS), &vu16);
++			val->intval = vu16 & 0xFF;
++		} else {
++			ret = apple_smc_read_u8(power->smc, SMC_KEY(BCLM), &vu8);
++			val->intval = vu8;
++		}
++		break;
+ 	case POWER_SUPPLY_PROP_CHARGE_TERM_CURRENT:
+ 		ret = apple_smc_read_u16(power->smc, SMC_KEY(B0RC), &vu16);
+ 		val->intval = vu16 * 1000;
+ 		break;
+ 	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT_MAX:
+-		ret = apple_smc_read_u16(power->smc, SMC_KEY(B0RI), &vu16);
+-		val->intval = vu16 * 1000;
++		if (power->smc->is_acpi) {
++			ret = apple_smc_read_u16(power->smc, SMC_KEY(CHBI), &vu16);
++			val->intval = swab16(vu16) * 1000;
++		} else {
++			ret = apple_smc_read_u16(power->smc, SMC_KEY(B0RI), &vu16);
++			val->intval = vu16 * 1000;
++		}
+ 		break;
+ 	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE:
+-		ret = apple_smc_read_u16(power->smc, SMC_KEY(B0RV), &vu16);
+-		val->intval = vu16 * 1000;
++		if (power->smc->is_acpi) {
++			ret = apple_smc_read_u16(power->smc, SMC_KEY(CHBV), &vu16);
++			val->intval = swab16(vu16) * 1000;
++		} else {
++			ret = apple_smc_read_u16(power->smc, SMC_KEY(B0RV), &vu16);
++			val->intval = vu16 * 1000;
++		}
+ 		break;
+ 	case POWER_SUPPLY_PROP_CHARGE_FULL_DESIGN:
+ 		ret = apple_smc_read_u16(power->smc, SMC_KEY(B0DC), &vu16);
+@@ -418,27 +734,64 @@ static int macsmc_battery_get_property(struct power_supply *psy,
+ 		break;
+ 	case POWER_SUPPLY_PROP_CHARGE_FULL:
+ 		ret = apple_smc_read_u16(power->smc, SMC_KEY(B0FC), &vu16);
+-		val->intval = vu16 * 1000;
++		if (power->smc->is_acpi)
++			val->intval = swab16(vu16) * 1000;
++		else
++			val->intval = vu16 * 1000;
+ 		break;
+ 	case POWER_SUPPLY_PROP_CHARGE_NOW:
+ 		ret = apple_smc_read_u16(power->smc, SMC_KEY(B0RM), &vu16);
+-		val->intval = macsmc_swap_b0rm(power, vu16) * 1000;
++		if (power->smc->is_acpi)
++			val->intval = swab16(vu16) * 1000;
++		else
++			val->intval = macsmc_swap_b0rm(power, vu16) * 1000;
+ 		break;
+ 	case POWER_SUPPLY_PROP_ENERGY_FULL_DESIGN:
+ 		ret = apple_smc_read_u16(power->smc, SMC_KEY(B0DC), &vu16);
+-		val->intval = vu16 * power->nominal_voltage_mv;
++		if (power->smc->is_acpi) {
++			if (ret < 0)
++				return ret;
++
++			u16 voltage;
++
++			ret = apple_smc_read_u16(power->smc, SMC_KEY(B0AV), &voltage);
++			val->intval = vu16 * swab16(voltage);
++		} else
++			val->intval = vu16 * power->nominal_voltage_mv;
+ 		break;
+ 	case POWER_SUPPLY_PROP_ENERGY_FULL:
+ 		ret = apple_smc_read_u16(power->smc, SMC_KEY(B0FC), &vu16);
+-		val->intval = vu16 * power->nominal_voltage_mv;
++		if (power->smc->is_acpi) {
++			if (ret < 0)
++				return ret;
++
++			u16 voltage;
++
++			ret = apple_smc_read_u16(power->smc, SMC_KEY(B0AV), &voltage);
++			val->intval = swab16(vu16) * swab16(voltage);
++		} else
++			val->intval = vu16 * power->nominal_voltage_mv;
+ 		break;
+ 	case POWER_SUPPLY_PROP_ENERGY_NOW:
+ 		ret = apple_smc_read_u16(power->smc, SMC_KEY(B0RM), &vu16);
+-		val->intval = macsmc_swap_b0rm(power, vu16) * power->nominal_voltage_mv;
++		if (power->smc->is_acpi) {
++			if (ret < 0)
++				return ret;
++
++			u16 voltage;
++
++			ret = apple_smc_read_u16(power->smc, SMC_KEY(B0AV), &voltage);
++			val->intval = swab16(vu16) * swab16(voltage);
++		} else
++			val->intval = macsmc_swap_b0rm(power, vu16) * power->nominal_voltage_mv;
+ 		break;
+ 	case POWER_SUPPLY_PROP_TEMP:
+-		ret = apple_smc_read_u16(power->smc, SMC_KEY(B0AT), &vu16);
+-		val->intval = vu16 - 2732; /* Kelvin x10 to Celsius x10 */
++		if (power->smc->is_acpi)
++			ret = macsmc_battery_acpi_read(power->smc, SMC_KEY(TB0T), &val->intval, 10);
++		else {
++			ret = apple_smc_read_u16(power->smc, SMC_KEY(B0AT), &vu16);
++			val->intval = vu16 - 2732; /* Kelvin x10 to Celsius x10 */
++		}
+ 		break;
+ 	case POWER_SUPPLY_PROP_CHARGE_COUNTER:
+ 		ret = apple_smc_read_s64(power->smc, SMC_KEY(BAAC), &vs64);
+@@ -446,7 +799,10 @@ static int macsmc_battery_get_property(struct power_supply *psy,
+ 		break;
+ 	case POWER_SUPPLY_PROP_CYCLE_COUNT:
+ 		ret = apple_smc_read_u16(power->smc, SMC_KEY(B0CT), &vu16);
+-		val->intval = vu16;
++		if (power->smc->is_acpi)
++			val->intval = swab16(vu16);
++		else
++			val->intval = vu16;
+ 		break;
+ 	case POWER_SUPPLY_PROP_SCOPE:
+ 		val->intval = POWER_SUPPLY_SCOPE_SYSTEM;
+@@ -489,6 +845,15 @@ static int macsmc_battery_set_property(struct power_supply *psy,
+ 	switch (psp) {
+ 	case POWER_SUPPLY_PROP_CHARGE_BEHAVIOUR:
+ 		return macsmc_battery_set_charge_behaviour(power, val->intval);
++	case POWER_SUPPLY_PROP_CHARGE_CONTROL_END_THRESHOLD:
++		if (val->intval > 100 || val->intval < 1)
++			return -EINVAL;
++		if (power->has_chls) {
++			u16 vu16 = val->intval & 0xFF;
++
++			return apple_smc_write_u16(power->smc, SMC_KEY(CHLS), vu16);
++		}
++		return apple_smc_write_u8(power->smc, SMC_KEY(BCLM), (u8) val->intval);
+ 	default:
+ 		return -EINVAL;
+ 	}
+@@ -500,6 +865,8 @@ static int macsmc_battery_property_is_writeable(struct power_supply *psy,
+ 	switch (psp) {
+ 	case POWER_SUPPLY_PROP_CHARGE_BEHAVIOUR:
+ 		return true;
++	case POWER_SUPPLY_PROP_CHARGE_CONTROL_END_THRESHOLD:
++		return true;
+ 	default:
+ 		return false;
+ 	}
+@@ -524,12 +891,55 @@ static int macsmc_ac_get_property(struct power_supply *psy,
+ 
+ 	switch (psp) {
+ 	case POWER_SUPPLY_PROP_ONLINE:
+-		ret = apple_smc_read_u32(power->smc, SMC_KEY(CHIS), &vu32);
+-		val->intval = !!vu32;
++		if (power->smc->is_acpi) {
++			if (power->has_battery) {
++				acpi_status status;
++				unsigned long long adapter_status;
++
++				status = acpi_evaluate_integer(power->adapter->handle,
++								"_PSR", NULL, &adapter_status);
++				if (ACPI_FAILURE(status))
++					return -EIO;
++
++				val->intval = !!adapter_status;
++			} else
++				val->intval = 1;
++		} else {
++			ret = apple_smc_read_u32(power->smc, SMC_KEY(CHIS), &vu32);
++			val->intval = !!vu32;
++		}
++		break;
++	case POWER_SUPPLY_PROP_CURRENT_NOW:
++		if (power->has_battery)
++			ret = macsmc_battery_acpi_read(power->smc, SMC_KEY(ID0R),
++					&val->intval, 1000000);
++		else
++			ret = macsmc_battery_acpi_read(power->smc, SMC_KEY(ID2R),
++					&val->intval, 1000000);
++		break;
++	case POWER_SUPPLY_PROP_POWER_NOW:
++		if (power->has_pd0r)
++			ret = macsmc_battery_acpi_read(power->smc, SMC_KEY(PD0R),
++					&val->intval, 1000000);
++		else if (power->has_battery)
++			ret = macsmc_battery_acpi_read(power->smc, SMC_KEY(PDTR),
++					&val->intval, 1000000);
++		else
++			ret = macsmc_battery_acpi_read(power->smc, SMC_KEY(PD2R),
++					&val->intval, 1000000);
+ 		break;
+ 	case POWER_SUPPLY_PROP_VOLTAGE_NOW:
+-		ret = apple_smc_read_u16(power->smc, SMC_KEY(AC-n), &vu16);
+-		val->intval = vu16 * 1000;
++		if (power->smc->is_acpi) {
++			if (power->has_battery)
++				ret = macsmc_battery_acpi_read(power->smc, SMC_KEY(VD0R),
++						&val->intval, 1000000);
++			else
++				ret = macsmc_battery_acpi_read(power->smc, SMC_KEY(VD2R),
++						&val->intval, 1000000);
++		} else {
++			ret = apple_smc_read_u16(power->smc, SMC_KEY(AC-n), &vu16);
++			val->intval = vu16 * 1000;
++		}
+ 		break;
+ 	case POWER_SUPPLY_PROP_INPUT_CURRENT_LIMIT:
+ 		ret = apple_smc_read_u16(power->smc, SMC_KEY(AC-i), &vu16);
+@@ -537,7 +947,10 @@ static int macsmc_ac_get_property(struct power_supply *psy,
+ 		break;
+ 	case POWER_SUPPLY_PROP_INPUT_POWER_LIMIT:
+ 		ret = apple_smc_read_u32(power->smc, SMC_KEY(ACPW), &vu32);
+-		val->intval = vu32 * 1000;
++		if (power->smc->is_acpi)
++			val->intval = swab32(vu32) * 1000;
++		else
++			val->intval = vu32 * 1000;
+ 		break;
+ 	default:
+ 		return -EINVAL;
+@@ -634,6 +1047,19 @@ static int macsmc_power_event(struct notifier_block *nb, unsigned long event, vo
+ 	return NOTIFY_DONE;
+ }
+ 
++static void macsmc_power_acpi_notify(acpi_handle handle, u32 event, void *context)
++{
++	struct macsmc_power *power = context;
++
++	if (event == 0x80) {
++		if (power->batt)
++			power_supply_changed(power->batt);
++		if (power->ac)
++			power_supply_changed(power->ac);
++	}
++}
++
++
+ static int macsmc_power_probe(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
+@@ -667,18 +1093,23 @@ static int macsmc_power_probe(struct platform_device *pdev)
+ 		return ret;
+ 
+ 	/*
+-	 * Check for battery presence.
+-	 * B0AV is a fundamental key.
++	 * On Intel Mac's we have a key that indicates if the device has a battery,
++	 * but on Apple silicon Mac's we dont, so we check for B0AV
+ 	 */
+-	if (apple_smc_read_u16(power->smc, SMC_KEY(B0AV), &vu16) == 0 &&
++	if (smc->is_acpi && apple_smc_read_flag(power->smc, SMC_KEY(BBIN), &flag) == 0 && flag)
++		has_battery = true;
++
++	else if (!smc->is_acpi &&
++	    apple_smc_read_u16(power->smc, SMC_KEY(B0AV), &vu16) == 0 &&
+ 	    macsmc_battery_get_status(power) > POWER_SUPPLY_STATUS_UNKNOWN)
+ 		has_battery = true;
+ 
++	power->has_battery = has_battery;
+ 	/*
+ 	 * Check for AC adapter presence.
+ 	 * CHIS is a fundamental key.
+ 	 */
+-	if (apple_smc_key_exists(smc, SMC_KEY(CHIS)))
++	if (apple_smc_key_exists(smc, SMC_KEY(CHIS)) || smc->is_acpi)
+ 		has_ac_adapter = true;
+ 
+ 	if (!has_battery && !has_ac_adapter)
+@@ -694,118 +1125,161 @@ static int macsmc_power_probe(struct platform_device *pdev)
+ 
+ 		nprops = 0;
+ 
+-		/* Fundamental properties */
+-		props[nprops++] = POWER_SUPPLY_PROP_STATUS;
+-		props[nprops++] = POWER_SUPPLY_PROP_PRESENT;
+-		props[nprops++] = POWER_SUPPLY_PROP_VOLTAGE_NOW;
+-		props[nprops++] = POWER_SUPPLY_PROP_CURRENT_NOW;
+-		props[nprops++] = POWER_SUPPLY_PROP_POWER_NOW;
+-		props[nprops++] = POWER_SUPPLY_PROP_CAPACITY;
+-		props[nprops++] = POWER_SUPPLY_PROP_CAPACITY_LEVEL;
+-		props[nprops++] = POWER_SUPPLY_PROP_TEMP;
+-		props[nprops++] = POWER_SUPPLY_PROP_CYCLE_COUNT;
+-		props[nprops++] = POWER_SUPPLY_PROP_HEALTH;
+-		props[nprops++] = POWER_SUPPLY_PROP_SCOPE;
+-		props[nprops++] = POWER_SUPPLY_PROP_MODEL_NAME;
+-		props[nprops++] = POWER_SUPPLY_PROP_SERIAL_NUMBER;
+-		props[nprops++] = POWER_SUPPLY_PROP_MANUFACTURE_YEAR;
+-		props[nprops++] = POWER_SUPPLY_PROP_MANUFACTURE_MONTH;
+-		props[nprops++] = POWER_SUPPLY_PROP_MANUFACTURE_DAY;
+-
+-		/* Extended properties usually present */
+-		props[nprops++] = POWER_SUPPLY_PROP_TIME_TO_EMPTY_NOW;
+-		props[nprops++] = POWER_SUPPLY_PROP_TIME_TO_FULL_NOW;
+-		props[nprops++] = POWER_SUPPLY_PROP_VOLTAGE_MIN_DESIGN;
+-		props[nprops++] = POWER_SUPPLY_PROP_VOLTAGE_MAX_DESIGN;
+-		props[nprops++] = POWER_SUPPLY_PROP_VOLTAGE_MIN;
+-		props[nprops++] = POWER_SUPPLY_PROP_VOLTAGE_MAX;
+-		props[nprops++] = POWER_SUPPLY_PROP_CHARGE_TERM_CURRENT;
+-		props[nprops++] = POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT_MAX;
+-		props[nprops++] = POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE;
+-		props[nprops++] = POWER_SUPPLY_PROP_CHARGE_FULL_DESIGN;
+-		props[nprops++] = POWER_SUPPLY_PROP_CHARGE_FULL;
+-		props[nprops++] = POWER_SUPPLY_PROP_CHARGE_NOW;
+-		props[nprops++] = POWER_SUPPLY_PROP_ENERGY_FULL_DESIGN;
+-		props[nprops++] = POWER_SUPPLY_PROP_ENERGY_FULL;
+-		props[nprops++] = POWER_SUPPLY_PROP_ENERGY_NOW;
+-		props[nprops++] = POWER_SUPPLY_PROP_CHARGE_COUNTER;
+-
+-		/* Detect features based on key availability */
+-		if (apple_smc_key_exists(smc, SMC_KEY(CHTE)))
+-			power->has_chte = true;
+-		if (apple_smc_key_exists(smc, SMC_KEY(CH0C)))
+-			power->has_ch0c = true;
+-		if (apple_smc_key_exists(smc, SMC_KEY(CH0I)))
+-			power->has_ch0i = true;
+-
+-		ret = apple_smc_get_key_info(power->smc, SMC_KEY(BCF0), &info);
+-		if (ret) {
+-			dev_err(&pdev->dev, "Failed to determine BCF0 key size\n");
+-			return ret;
+-		}
+-		if (info.size == 1)
+-			power->fw_ge_27 = true;
+-		else if (info.size == 4)
+-			power->fw_ge_27 = false;
+-		else {
+-			dev_err(&pdev->dev, "Unexpected BCF0 key size %d\n", info.size);
+-			return -EIO;
+-		}
+-
+-		/* Reset "Optimised Battery Charging" flags to default state */
+-		if (power->has_chte)
+-			apple_smc_write_u32(smc, SMC_KEY(CHTE), 0);
+-		else if (power->has_ch0c)
+-			apple_smc_write_u8(smc, SMC_KEY(CH0C), 0);
+-
+-		if (power->has_ch0i)
+-			apple_smc_write_u8(smc, SMC_KEY(CH0I), 0);
+-
+-		apple_smc_write_u8(smc, SMC_KEY(CH0K), 0);
+-		apple_smc_write_u8(smc, SMC_KEY(CH0B), 0);
+-
+-		/* Configure charge behaviour if supported */
+-		if (power->has_ch0i || power->has_ch0c || power->has_chte) {
+-			props[nprops++] = POWER_SUPPLY_PROP_CHARGE_BEHAVIOUR;
+-
+-			power->batt_desc.charge_behaviours =
+-				BIT(POWER_SUPPLY_CHARGE_BEHAVIOUR_AUTO);
++		if (smc->is_acpi) {
++			props[nprops++] = POWER_SUPPLY_PROP_STATUS;
++			props[nprops++] = POWER_SUPPLY_PROP_PRESENT;
++			props[nprops++] = POWER_SUPPLY_PROP_VOLTAGE_NOW;
++			props[nprops++] = POWER_SUPPLY_PROP_CURRENT_NOW;
++			props[nprops++] = POWER_SUPPLY_PROP_POWER_NOW;
++			props[nprops++] = POWER_SUPPLY_PROP_CAPACITY;
++			props[nprops++] = POWER_SUPPLY_PROP_CAPACITY_LEVEL;
++			props[nprops++] = POWER_SUPPLY_PROP_TEMP;
++			props[nprops++] = POWER_SUPPLY_PROP_CYCLE_COUNT;
++			props[nprops++] = POWER_SUPPLY_PROP_HEALTH;
++			props[nprops++] = POWER_SUPPLY_PROP_SCOPE;
++			props[nprops++] = POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT_MAX;
++			props[nprops++] = POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE;
++			props[nprops++] = POWER_SUPPLY_PROP_TIME_TO_FULL_NOW;
++			props[nprops++] = POWER_SUPPLY_PROP_CHARGE_FULL;
++			props[nprops++] = POWER_SUPPLY_PROP_CHARGE_NOW;
++			props[nprops++] = POWER_SUPPLY_PROP_ENERGY_FULL;
++			props[nprops++] = POWER_SUPPLY_PROP_ENERGY_NOW;
++
++			if (apple_smc_key_exists(smc, SMC_KEY(B0DC))) {
++				props[nprops++] = POWER_SUPPLY_PROP_CHARGE_FULL_DESIGN;
++				props[nprops++] = POWER_SUPPLY_PROP_ENERGY_FULL_DESIGN;
++			}
++			if (apple_smc_key_exists(smc, SMC_KEY(CHLS)))
++				power->has_chls = true;
++			if (power->has_chls || apple_smc_key_exists(smc, SMC_KEY(BCLM)))
++				props[nprops++] = POWER_SUPPLY_PROP_CHARGE_CONTROL_END_THRESHOLD;
++			if (apple_smc_key_exists(smc, SMC_KEY(B0AP)))
++				power->has_b0ap = true;
++			if (apple_smc_key_exists(smc, SMC_KEY(B0TE)))
++				props[nprops++] = POWER_SUPPLY_PROP_TIME_TO_EMPTY_NOW;
++			if (apple_smc_key_exists(smc, SMC_KEY(BITV)))
++				props[nprops++] = POWER_SUPPLY_PROP_VOLTAGE_MIN_DESIGN;
++			if (apple_smc_key_exists(smc, SMC_KEY(BCMV)))
++				props[nprops++] = POWER_SUPPLY_PROP_VOLTAGE_MAX_DESIGN;
++
++			if (apple_smc_key_exists(smc, SMC_KEY(BC3V)))
++				power->num_cells = 3;
++			else
++				power->num_cells = 2;
++		} else {
++			/* Fundamental properties */
++			props[nprops++] = POWER_SUPPLY_PROP_STATUS;
++			props[nprops++] = POWER_SUPPLY_PROP_PRESENT;
++			props[nprops++] = POWER_SUPPLY_PROP_VOLTAGE_NOW;
++			props[nprops++] = POWER_SUPPLY_PROP_CURRENT_NOW;
++			props[nprops++] = POWER_SUPPLY_PROP_POWER_NOW;
++			props[nprops++] = POWER_SUPPLY_PROP_CAPACITY;
++			props[nprops++] = POWER_SUPPLY_PROP_CAPACITY_LEVEL;
++			props[nprops++] = POWER_SUPPLY_PROP_TEMP;
++			props[nprops++] = POWER_SUPPLY_PROP_CYCLE_COUNT;
++			props[nprops++] = POWER_SUPPLY_PROP_HEALTH;
++			props[nprops++] = POWER_SUPPLY_PROP_SCOPE;
++			props[nprops++] = POWER_SUPPLY_PROP_MODEL_NAME;
++			props[nprops++] = POWER_SUPPLY_PROP_SERIAL_NUMBER;
++			props[nprops++] = POWER_SUPPLY_PROP_MANUFACTURE_YEAR;
++			props[nprops++] = POWER_SUPPLY_PROP_MANUFACTURE_MONTH;
++			props[nprops++] = POWER_SUPPLY_PROP_MANUFACTURE_DAY;
++
++			/* Extended properties usually present */
++			props[nprops++] = POWER_SUPPLY_PROP_TIME_TO_EMPTY_NOW;
++			props[nprops++] = POWER_SUPPLY_PROP_TIME_TO_FULL_NOW;
++			props[nprops++] = POWER_SUPPLY_PROP_VOLTAGE_MIN_DESIGN;
++			props[nprops++] = POWER_SUPPLY_PROP_VOLTAGE_MAX_DESIGN;
++			props[nprops++] = POWER_SUPPLY_PROP_VOLTAGE_MIN;
++			props[nprops++] = POWER_SUPPLY_PROP_VOLTAGE_MAX;
++			props[nprops++] = POWER_SUPPLY_PROP_CHARGE_TERM_CURRENT;
++			props[nprops++] = POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT_MAX;
++			props[nprops++] = POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE;
++			props[nprops++] = POWER_SUPPLY_PROP_CHARGE_FULL_DESIGN;
++			props[nprops++] = POWER_SUPPLY_PROP_CHARGE_FULL;
++			props[nprops++] = POWER_SUPPLY_PROP_CHARGE_NOW;
++			props[nprops++] = POWER_SUPPLY_PROP_ENERGY_FULL_DESIGN;
++			props[nprops++] = POWER_SUPPLY_PROP_ENERGY_FULL;
++			props[nprops++] = POWER_SUPPLY_PROP_ENERGY_NOW;
++			props[nprops++] = POWER_SUPPLY_PROP_CHARGE_COUNTER;
++
++			/* Detect features based on key availability */
++			if (apple_smc_key_exists(smc, SMC_KEY(CHTE)))
++				power->has_chte = true;
++			if (apple_smc_key_exists(smc, SMC_KEY(CH0C)))
++				power->has_ch0c = true;
++			if (apple_smc_key_exists(smc, SMC_KEY(CH0I)))
++				power->has_ch0i = true;
++
++			ret = apple_smc_get_key_info(power->smc, SMC_KEY(BCF0), &info);
++			if (ret) {
++				dev_err(&pdev->dev, "Failed to determine BCF0 key size\n");
++				return ret;
++			}
++			if (info.size == 1)
++				power->fw_ge_27 = true;
++			else if (info.size == 4)
++				power->fw_ge_27 = false;
++			else {
++				dev_err(&pdev->dev, "Unexpected BCF0 key size %d\n", info.size);
++				return -EIO;
++			}
++
++			/* Reset "Optimised Battery Charging" flags to default state */
++			if (power->has_chte)
++				apple_smc_write_u32(smc, SMC_KEY(CHTE), 0);
++			else if (power->has_ch0c)
++				apple_smc_write_u8(smc, SMC_KEY(CH0C), 0);
+ 
+ 			if (power->has_ch0i)
+-				power->batt_desc.charge_behaviours |=
+-					BIT(POWER_SUPPLY_CHARGE_BEHAVIOUR_FORCE_DISCHARGE);
+-
+-			if (power->has_chte || power->has_ch0c)
+-				power->batt_desc.charge_behaviours |=
+-					BIT(POWER_SUPPLY_CHARGE_BEHAVIOUR_INHIBIT_CHARGE);
++				apple_smc_write_u8(smc, SMC_KEY(CH0I), 0);
++
++			apple_smc_write_u8(smc, SMC_KEY(CH0K), 0);
++			apple_smc_write_u8(smc, SMC_KEY(CH0B), 0);
++
++			/* Configure charge behaviour if supported */
++			if (power->has_ch0i || power->has_ch0c || power->has_chte) {
++				props[nprops++] = POWER_SUPPLY_PROP_CHARGE_BEHAVIOUR;
++
++				power->batt_desc.charge_behaviours =
++					BIT(POWER_SUPPLY_CHARGE_BEHAVIOUR_AUTO);
++
++				if (power->has_ch0i)
++					power->batt_desc.charge_behaviours |=
++						BIT(POWER_SUPPLY_CHARGE_BEHAVIOUR_FORCE_DISCHARGE);
++
++				if (power->has_chte || power->has_ch0c)
++					power->batt_desc.charge_behaviours |=
++						BIT(POWER_SUPPLY_CHARGE_BEHAVIOUR_INHIBIT_CHARGE);
++			}
++
++			/* Detect charge limit method (CHWA vs CHLS) */
++			if (apple_smc_read_flag(power->smc, SMC_KEY(CHWA), &flag) == 0)
++				power->has_chwa = true;
++			else if (apple_smc_read_u16(power->smc, SMC_KEY(CHLS), &vu16) >= 0)
++				power->has_chls = true;
++
++			/* Fetch identity strings */
++			apple_smc_read(smc, SMC_KEY(BMDN), power->model_name,
++				       sizeof(power->model_name) - 1);
++			apple_smc_read(smc, SMC_KEY(BMSN), power->serial_number,
++				       sizeof(power->serial_number) - 1);
++			apple_smc_read(smc, SMC_KEY(BMDT), power->mfg_date,
++				       sizeof(power->mfg_date) - 1);
++
++			apple_smc_read_u8(power->smc, SMC_KEY(BNCB), &power->num_cells);
++			power->nominal_voltage_mv = MACSMC_NOMINAL_CELL_VOLTAGE_MV *
++							power->num_cells;
++
++			/* Enable critical shutdown notifications by reading status once */
++			macsmc_battery_read_bcf0(power, &val32);
+ 		}
+-
+-		/* Detect charge limit method (CHWA vs CHLS) */
+-		if (apple_smc_read_flag(power->smc, SMC_KEY(CHWA), &flag) == 0)
+-			power->has_chwa = true;
+-		else if (apple_smc_read_u16(power->smc, SMC_KEY(CHLS), &vu16) >= 0)
+-			power->has_chls = true;
+-
+ 		if (nprops > MACSMC_MAX_BATT_PROPS)
+ 			return -ENOMEM;
+ 
+ 		power->batt_desc.properties = props;
+ 		power->batt_desc.num_properties = nprops;
+ 
+-		/* Fetch identity strings */
+-		apple_smc_read(smc, SMC_KEY(BMDN), power->model_name,
+-			       sizeof(power->model_name) - 1);
+-		apple_smc_read(smc, SMC_KEY(BMSN), power->serial_number,
+-			       sizeof(power->serial_number) - 1);
+-		apple_smc_read(smc, SMC_KEY(BMDT), power->mfg_date,
+-			       sizeof(power->mfg_date) - 1);
+-
+-		apple_smc_read_u8(power->smc, SMC_KEY(BNCB), &power->num_cells);
+-		power->nominal_voltage_mv = MACSMC_NOMINAL_CELL_VOLTAGE_MV * power->num_cells;
+-
+-		/* Enable critical shutdown notifications by reading status once */
+-		macsmc_battery_read_bcf0(power, &val32);
+-
+ 		psy_cfg.drv_data = power;
+ 		power->batt = devm_power_supply_register(dev, &power->batt_desc, &psy_cfg);
+ 		if (IS_ERR(power->batt)) {
+@@ -829,16 +1303,27 @@ static int macsmc_power_probe(struct platform_device *pdev)
+ 		/* Online status is fundamental */
+ 		props[nprops++] = POWER_SUPPLY_PROP_ONLINE;
+ 
+-		/* Input power limits are usually available */
+-		if (apple_smc_key_exists(power->smc, SMC_KEY(ACPW)))
+-			props[nprops++] = POWER_SUPPLY_PROP_INPUT_POWER_LIMIT;
+-
+-		/* macOS 15.4+ firmware dropped legacy AC keys (AC-n, AC-i) */
+-		if (apple_smc_read_u16(power->smc, SMC_KEY(AC-n), &vu16) >= 0) {
+-			props[nprops++] = POWER_SUPPLY_PROP_VOLTAGE_NOW;
+-			props[nprops++] = POWER_SUPPLY_PROP_INPUT_CURRENT_LIMIT;
++		if (smc->is_acpi) {
++			props[nprops++] = POWER_SUPPLY_PROP_CURRENT_NOW;
++			props[nprops++] = POWER_SUPPLY_PROP_POWER_NOW;
++			if (apple_smc_key_exists(power->smc, SMC_KEY(PD0R)))
++				power->has_pd0r = true;
++			/* MacBookPro5,x and 7,x dosent have VD0R key or any equivalent */
++			if (!power->has_battery || apple_smc_key_exists(power->smc, SMC_KEY(VD0R)))
++				props[nprops++] = POWER_SUPPLY_PROP_VOLTAGE_NOW;
++			if (apple_smc_key_exists(power->smc, SMC_KEY(ACPW)))
++				props[nprops++] = POWER_SUPPLY_PROP_INPUT_POWER_LIMIT;
++		} else {
++			/* Input power limits are usually available */
++			if (apple_smc_key_exists(power->smc, SMC_KEY(ACPW)))
++				props[nprops++] = POWER_SUPPLY_PROP_INPUT_POWER_LIMIT;
++
++			/* macOS 15.4+ firmware dropped legacy AC keys (AC-n, AC-i) */
++			if (apple_smc_read_u16(power->smc, SMC_KEY(AC-n), &vu16) >= 0) {
++				props[nprops++] = POWER_SUPPLY_PROP_VOLTAGE_NOW;
++				props[nprops++] = POWER_SUPPLY_PROP_INPUT_CURRENT_LIMIT;
++			}
+ 		}
+-
+ 		if (nprops > MACSMC_MAX_AC_PROPS)
+ 			return -ENOMEM;
+ 
+@@ -858,9 +1343,22 @@ static int macsmc_power_probe(struct platform_device *pdev)
+ 	if (!power->batt && !power->ac)
+ 		return -ENODEV;
+ 
+-	power->nb.notifier_call = macsmc_power_event;
+-	blocking_notifier_chain_register(smc->event_handlers, &power->nb);
++	if (!smc->is_acpi) {
++		power->nb.notifier_call = macsmc_power_event;
++		blocking_notifier_chain_register(smc->event_handlers, &power->nb);
++	} else if (power->has_battery) {
++		power->adapter = acpi_dev_get_first_match_dev("ACPI0003", NULL, -1);
++		if (!power->adapter)
++			return -ENODEV;
+ 
++		ret = acpi_dev_install_notify_handler(power->adapter, ACPI_DEVICE_NOTIFY,
++					macsmc_power_acpi_notify, power);
++		if (ret) {
++			acpi_dev_put(power->adapter);
++			power->adapter = NULL;
++			return ret;
++		}
++	}
+ 	return 0;
+ }
+ 
+@@ -868,7 +1366,13 @@ static void macsmc_power_remove(struct platform_device *pdev)
+ {
+ 	struct macsmc_power *power = dev_get_drvdata(&pdev->dev);
+ 
+-	blocking_notifier_chain_unregister(power->smc->event_handlers, &power->nb);
++	if (!power->smc->is_acpi)
++		blocking_notifier_chain_unregister(power->smc->event_handlers, &power->nb);
++	else if (power->has_battery) {
++		acpi_dev_remove_notify_handler(power->adapter, ACPI_DEVICE_NOTIFY,
++				macsmc_power_acpi_notify);
++		acpi_dev_put(power->adapter);
++	}
+ }
+ 
+ static const struct platform_device_id macsmc_power_id[] = {
+@@ -891,3 +1395,4 @@ MODULE_LICENSE("Dual MIT/GPL");
+ MODULE_DESCRIPTION("Apple SMC battery and power management driver");
+ MODULE_AUTHOR("Hector Martin <marcan@marcan.st>");
+ MODULE_AUTHOR("Michael Reeves <michael.reeves077@gmail.com>");
++MODULE_ALIAS("platform:macsmc-power");
 -- 
-2.56.1
+2.55.0
 
