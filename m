@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796405955;
-	b=aZnWE8V0GOGjH2IECPUcuzHuZXFG6STSB0W7qGET337qdZyiWHXGXXyBEye6P1dDQIxV
-	 KT2BEvEX0WviY9TDibNMm66Ab6IS5wgV/rCIz+sdmbnUD9HB0zbfG8W9rUI5QEMA0aInB
-	 nzn5J147exgAFQ8od+o08Gh9TaeijQvx/4Mc6RfI0qyrcbsCocE7LK+pgABm0rgZaBYIU
-	 kNeEx5nlswm2FnRaHaozvgPq7LP1VV00YqUZAmrksZVOauD1UZoBZqtE73HBeytfjGrbz
-	 Qk4NyASJJv3GZqlRGgpN2GqbqsnLCh5WNIrIKdWADJl9/nCSiY+koBzD8NXXwS8JN/w==
+	t=1796407548;
+	b=bc/0qEmchjvUwhRJ1vG7fYhyYGTnMRFM1oAFSoSBccwxJslFHNN3Csp0mrJsad+mRp86
+	 +MplFH28kFOCTZ0wXVNbskBlvEeOFDkY8IUuPOMy2pxzftbwADrylqN4sckfl1Nd5MPs6
+	 KrpWjDKUwltsrvCG8u6WWCnPgmARNCeSm96U5O5F2ID9mlIlMnx2+5xfQDhYge2Z9NIEI
+	 5p7wyXkSW2GIgRbpQmoVbnbr6PDkHyPVM8W/N6MdiXQOvuGR0FBeBLe36prW+El6AtlqK
+	 pqVs7k0VxeIaEgF1dnz6XbORy8H8R4+o1xtFRKjAefNI/njOSXvg8DxS/zksizf1dyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796405955;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796407548;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=c73jSv+Ca4ie5A74ZvoUfETk7Nxw7mDiMfVsFJ6CuG8=;
-	b=OXOnISL2Us1QvsHr9EOCXxMFiENMsi9neQvJUoRL1tydHtGJt3+7Tk4JKbrUa/zGzffL
-	 G0hG55nocVHT87Ro22L82JsBHV/P63j/5TZYOnxmhn8ivrUA7APaCcn2giQZsKr0RrbGa
-	 bDVzjaA6TdZ77yFkg/DHPnqbXagyVTs8IlPG0374BCLBhLO/Aa6hg7FW1arcaw8M3dGUb
-	 0kYA09hjXngtwIP3tyOuesqnAZdRgFxjQ5us5Eh4buIqG/f6SFYztX7upVDF/r/UcvPxT
-	 39wzQd4xZD6e+5iYVcRRJfe66NWZgLoLkuCaPUxQN1ETDvW2TIz6jmCSN1qWtu2OLPA==
+	bh=epbtHJ7LvH3dZQNPrRX5Zk8m9wKNbytuJP/5VQR6wbI=;
+	b=dLTlONeSHvh+IfSf2awkCfCUjRBWMxYmInlvqEdLDkg1TLmthHRCebaB4enKCKdor48F
+	 y3iE/UCd01qVKugSdgnHGuGTN+lVOaZA8hzoXF24KaNdVs1EH1HTjRIso6N7fn1mdB0vh
+	 VjhrFtwFMk37Ur1hSItS/Tfb9cLsDA4Pb8Y83YE3aLdZEUrDb9u8q7Q8UDkrP6iNBuHDL
+	 Qje/EzWCsmEYr8I3d+CmsQal3YW5qJc16evzCsDxpcwoICrP1N1h+xr3OUXGun4vDe0iE
+	 yrEllvJO7BJu0PNLXdjnAh7/OM9OgR+Qjm0VyLuZSzyj8+AAHwoMSK0OEApJrhcs/VA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N74URSAa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Upo1cxJm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 735C4606A322;
-	Fri,  4 Dec 2026 17:39:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE091606C719;
+	Fri,  4 Dec 2026 18:05:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N74URSAa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0E1A1F00936;
-	Fri,  4 Dec 2026 17:39:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Upo1cxJm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E51D51F00A25;
+	Fri,  4 Dec 2026 18:05:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796405955;
-	bh=c73jSv+Ca4ie5A74ZvoUfETk7Nxw7mDiMfVsFJ6CuG8=;
+	s=k20260515; t=1796407548;
+	bh=epbtHJ7LvH3dZQNPrRX5Zk8m9wKNbytuJP/5VQR6wbI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=N74URSAaOef0QVKBdCH2J4QSFW6E11CaRGgdhRTvTJJZ5qfirWxf8WXknipi/KH0w
-	 /JdobQSAl6awwWvg80KrMyfJInAzgj4KphWHc0pEUE/z8J+v5YQ+UcYHI6ixNoNzdR
-	 1CmHBpNAvUTu47ExgbYsePUhROssk+BjH5gd1eGcCrkzXHf8xMg8zNgKrtSjja5jmZ
-	 UJQQ7GTrDu7VOVVM2Lxs8YjabD0EHScLDChfntWSyVaBjrINdqMCGxlCASINPvzPLK
-	 sCXelzCscXlG653WMmM/E52/UF7SSX4eKIDjVSzLggv/GgmYp0M1oFl5Nvj8Is3hBo
-	 i/gAJL6/YMnhg==
-Message-ID: <sashiko-outbox-250330@kernel.org>
+	b=Upo1cxJm6pNUgKWMvg2kgIwpK4weVt8TozT7kUKfQnxbkOKFXsv1BLoX67fcMIbrl
+	 AsJ76ZzVQPr9Azb9lc9UZ/QsToQGOCp59vGJASZ5iyyVL92F0AlsiBRCeDQzlgSBz2
+	 pKSDSCd5yjwojFkIZjC9k2vWVbtQ5xTBuHVVi3hqOjU+/P4AUXtR1wsSeiE9xrsVkS
+	 w0jrYhS6kVYE7WRZMTumk8RVBoGq0Oj02TQ1Lssim72fTD7qOPzw17aKvLYNldWRr3
+	 t59//VvD8dJLllDII9t7hpzpr3dwN5XkO9AN7W+J5fq+GXYpTMG5jR+xiG34TCguCj
+	 AGbndb1+MVrDQ==
+Message-ID: <sashiko-outbox-250368@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 10/13] clk: berlin: add Synaptics SL2610 clocks and
- PLLs
+Subject: Re: [PATCH v4 12/13] arm64: dts: synaptics: add SL2610 family SoCs
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jisheng Zhang" <jszhang@kernel.org>
 Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261204140732.31223-11-jszhang@kernel.org>
+In-Reply-To: <20261204140732.31223-13-jszhang@kernel.org>
 References: <20261204140732.31223-1-jszhang@kernel.org>
- <20261204140732.31223-11-jszhang@kernel.org>
+ <20261204140732.31223-13-jszhang@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 17:39:14 +0000
+Date: Fri, 04 Dec 2026 18:05:47 +0000
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -61,240 +60,227 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 8 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [Medium] clk: berlin: hardcoded osc parent breaks ge0 and ge1 ptp
-  refclks
-- [Medium] clk: berlin: IRQ-unsafe sl_sysmgr_gateclk_lock risks hardirq
-  deadlock
-- [Medium] clk: berlin: external clk_hw stored in clk_parent_data.hw
-- [Medium] clk: berlin: unchecked platform_get_device_id() in
-  sl2610_clks_probe()
-- [Low] clk: berlin: misspelled gate clock names apbuart3lck and
-  apbi2c1lck
-- [Low] clk: berlin: unused SL2610_APLL macro and struct forward
-  declarations
-- [Low] clk: berlin: ARCH_BERLIN gate in drivers/clk/Makefile breaks
-  COMPILE_TEST
-- [Low] clk: berlin: dereference of dev before NULL check in
-  sl2610_pll_register()
+- [Medium] arm64: dts: synaptics: missing clock-output-names on
+  clock-osc node
+- [Medium] arm64: dts: synaptics: missing sticky resets on SL2610 MCU
+  UART nodes
+- [Low] arm64: dts: synaptics: optee node placed under root instead of
+  /firmware
+- [Low] arm64: dts: synaptics: 4-CPU PPI mask used on 1-core and 2-core
+  SL2610 SoCs
+- [Low] arm64: dts: synaptics: non-generic sm-bus node name in
+  sl2611.dtsi
+- [Low] arm64: dts: synaptics: duplicated cpu1 and pmu nodes in
+  sl2615/17/19.dtsi
+- [Low] arm64: dts: synaptics: missing root compatible property in
+  sl2619.dtsi
 --
 
-commit b1f80cb9b6c334b2a4faa23585bae12adc210391
+commit 9e9c29c7ff9d5fff145a2b154951b9695d30488a
 Author: Jisheng Zhang <jszhang@kernel.org>
 
-clk: berlin: add Synaptics SL2610 clocks and PLLs
+arm64: dts: synaptics: add SL2610 family SoCs
 
-This commit adds the Synaptics SL2610 PLL and clock controller drivers,
-registering the SoC, CPU, AVIO, and MCU clocks via MFD platform devices.
+This commit adds Devicetree source files for the Synaptics SL2610 family
+SoCs (SL2611, SL2613, SL2615, SL2617, and SL2619), describing their
+CPUs, GIC, system controllers, and on-chip peripherals.
 
-> diff --git a/drivers/clk/berlin/Kconfig b/drivers/clk/berlin/Kconfig
-> index 8f71d4c7a478b..88760ad0af5b9 100644
-> --- a/drivers/clk/berlin/Kconfig
-> +++ b/drivers/clk/berlin/Kconfig
-> @@ -5,3 +5,29 @@ config SL_COMMON_CLK
-> =20
->  config SL_SYSMGR_CLK
->  	bool
-> +
-> +config SL2610_PLL
-> +	tristate "Synaptics SL2610 PLL Driver"
-> +	depends on ARCH_BERLIN || COMPILE_TEST
-> +	default n
-> +	help
-> +	  Support the integer and fractional PLL outputs used by the SoC,
-> +	  CPU and audio clock controllers on Synaptics SL2610 SoCs.
-> +
-> +	  To compile this driver as a module, choose M here. The module will
-> +	  be called sl2610-pll.
-> +
-> +config SL2610_CLK
-> +	tristate "Synaptics SL2610 Clock Driver"
-> +	depends on ARCH_BERLIN || COMPILE_TEST
-> +	depends on OF && HAS_IOMEM
-
-[Severity: Low]
-Will SL2610_PLL and SL2610_CLK actually be built when COMPILE_TEST is
-enabled without ARCH_BERLIN?
-
-drivers/clk/Makefile still gates descent into the directory on
-obj-$(CONFIG_ARCH_BERLIN) +=3D berlin/, so Kbuild silently skips
-drivers/clk/berlin/ when ARCH_BERLIN is disabled.  Switching that entry to
-obj-y +=3D berlin/ would also require gating the unconditional berlin2-*.o
-objects in drivers/clk/berlin/Makefile.
-
-> diff --git a/drivers/clk/berlin/clk-sl2610.c b/drivers/clk/berlin/clk-sl2=
-610.c
+> diff --git a/arch/arm64/boot/dts/synaptics/sl2611.dtsi b/arch/arm64/boot/=
+dts/synaptics/sl2611.dtsi
 > new file mode 100644
-> index 0000000000000..b51d3523028de
+> index 0000000000000..03859bae07bda
 > --- /dev/null
-> +++ b/drivers/clk/berlin/clk-sl2610.c
+> +++ b/arch/arm64/boot/dts/synaptics/sl2611.dtsi
+> @@ -0,0 +1,466 @@
 
 [ ... ]
 
-> +	{ "apbuart3lck",	"apbcoreclk",	CLK_APBUART3,		13 },
-> +	{ "apbi2c0clk",		"apbcoreclk",	CLK_APBI2C0,		14 },
-> +	{ "apbi2c1lck",		"apbcoreclk",	CLK_APBI2C1,		15 },
+> +	osc: clock-osc {
+> +		compatible =3D "fixed-clock";
+> +		#clock-cells =3D <0>;
+> +	};
+
+[Severity: Medium]
+Does this node need clock-output-names =3D "osc"?
+
+Without clock-output-names, _of_fixed_clk_setup() registers the clock
+under the node name ("clock-osc"), because the DTS label is discarded by
+dtc.
+
+In drivers/clk/berlin/clk-sl2610.c, ge_ptp_refclk_parent_names[] looks
+up parent index 0 by the literal name "osc".  Without a matching clock
+name, CLK_GE0_PTP_REF and CLK_GE1_PTP_REF remain orphaned at 0 Hz and
+sl_clk_determine_rate() returns -EINVAL when parent 0 is selected.
+
+[ ... ]
+
+> +	optee {
+> +		compatible =3D "linaro,optee-tz";
+> +		method =3D "smc";
+> +	};
 
 [Severity: Low]
-apbuart3lck and apbi2c1lck appear to be typos for apbuart3clk and
-apbi2c1clk, which exposes misspelled names in debugfs and breaks any
-name-based lookup for those clocks.
+Should this optee node live under a /firmware container node instead of
+directly under the root node?
+
+Documentation/devicetree/bindings/arm/firmware/linaro,optee-tz.yaml
+places optee under /firmware, and of_platform_default_populate_init()
+populates /firmware children ahead of general root devices.
 
 [ ... ]
 
-> +static const char * const ge_ptp_refclk_parent_names[] =3D {
-> +	"osc",
-> +	"apll0_outf",
-> +	"syspll1_out",
-> +	"syspll0_out",
-> +	"clk_mcu_axi",
-> +};
+> +		sm-bus {
+> +			compatible =3D "simple-bus";
+> +			ranges;
+> +			#address-cells =3D <1>;
+> +			#size-cells =3D <1>;
+> +			dma-ranges =3D <0xa0000000 0x00000000 0x10000000>;
 
-[Severity: Medium]
-Can ge0_ptp_refclk and ge1_ptp_refclk end up orphaned at 0 Hz when parent
-index 0 is selected?
-
-The DT binding passes the external reference clock by phandle without
-requiring it to be globally named "osc".  In sl2611.dtsi, the fixed-clock
-node is named clock-osc without clock-output-names, so
-_of_fixed_clk_setup() registers it as "clock-osc" rather than "osc".
-Resolving the reference clock from dev->parent->of_node or using
-clk_parent_data would avoid the mismatch.
+[Severity: Low]
+This isn't a bug, but Devicetree convention prefers generic node names
+such as bus (for example sm_bus: bus) rather than subsystem-prefixed
+names like sm-bus.
 
 [ ... ]
 
-> +static int sl2610_sysmgr_clk_setup(struct platform_device *pdev)
-> +{
-> +	return sl_sysmgr_clk_setup(pdev, sl2610_sysmgr_fixeds, ARRAY_SIZE(sl261=
-0_sysmgr_fixeds),
-> +				   sl2610_sysmgr_gates, ARRAY_SIZE(sl2610_sysmgr_gates),
-> +				   CLK_GATE_CTRL0,
-> +				   sl2610_sysmgr_clks, ARRAY_SIZE(sl2610_sysmgr_clks));
-> +}
-
-[Severity: Medium]
-Can registering these MCU gate clocks trigger a hardirq deadlock on
-sl_sysmgr_gateclk_lock?
-
-In drivers/clk/berlin/sl-sysmgr-clk.c, both sl_sysmgr_gateclk_enable() and
-sl_sysmgr_gateclk_is_enabled() acquire sl_sysmgr_gateclk_lock with plain
-guard(spinlock) without disabling interrupts.  Reading
-/sys/kernel/debug/clk/clk_summary calls sl_sysmgr_gateclk_is_enabled() in
-process context with IRQs enabled, which can deadlock if a hardirq enables
-a gate clock on the same CPU:
-
-clk_summary_show_one()
-  clk_core_is_enabled()
-    sl_sysmgr_gateclk_is_enabled()
-      guard(spinlock)(&sl_sysmgr_gateclk_lock)
-      <hardirq>
-        clk_enable()
-          sl_sysmgr_gateclk_enable()
-            guard(spinlock)(&sl_sysmgr_gateclk_lock)  <-- spins forever
-
-It also creates an ABBA lock inversion with CCF's global enable_lock across
-CPUs.  Using guard(spinlock_irqsave) in sl_sysmgr_gateclk_enable() (and
-either guard(spinlock_irqsave) or a lockless readl_relaxed() in
-sl_sysmgr_gateclk_is_enabled()) avoids the inversion.
-
-[ ... ]
-
-> +static int sl2610_clks_probe(struct platform_device *pdev)
-> +{
-> +	int (*clk_setup)(struct platform_device *pdev);
+> +			sm_uart0: serial@e5030000 {
+> +				compatible =3D "syna,sl2610-uart", "snps,dw-apb-uart";
+> +				reg =3D <0xe5030000 0x100>;
+> +				clocks =3D <&sm_clk CLK_SER_UART0>, <&sm_clk CLK_CFG_UART0>;
+> +				clock-names =3D "baudclk", "apb_pclk";
+> +				interrupts =3D <GIC_SPI 130 IRQ_TYPE_LEVEL_HIGH>;
+> +				reg-shift =3D <2>;
 > +
-> +	clk_setup =3D (void *)platform_get_device_id(pdev)->driver_data;
-> +
-> +	return clk_setup(pdev);
-> +}
+> +				status =3D "disabled";
+> +			};
 
 [Severity: Medium]
-Can platform_get_device_id(pdev) return NULL and cause a NULL pointer
-dereference here?
+Are sm_uart0 through sm_uart3 missing their resets properties for the
+sticky PRST and SRST lines in sm_rst?
 
-If an unbound platform device is bound to sl2610-clk via sysfs
-driver_override, platform_match() returns early on
-device_match_driver_override() without calling platform_match_id(), leaving
-pdev->id_entry NULL.  Checking for a NULL id and returning -ENODEV prevents
-the oops.
+drivers/reset/reset-sl2610.c defines RST_SM_UART{0..3}PRST and SRST in
+SL2610_SMGBL_STICKYRST0, and commit ac04a6daa030 ("dt-bindings: serial:
+snps-dw-apb-uart: Add Synaptics sl2610 uart") allowed two resets for
+syna,sl2610-uart.  Sibling sm_i3c0 also declares its pair from sm_rst.
 
-> diff --git a/drivers/clk/berlin/sl2610-pll.c b/drivers/clk/berlin/sl2610-=
-pll.c
+Without resets, dw8250_probe() cannot deassert them, so any MCU UART
+left asserted in reset by hardware defaults or firmware (such as
+non-console ports like sm_uart1) will fail to operate or fault on
+register access.
+
+[ ... ]
+
+> +		gic: interrupt-controller@f7e59000 {
+> +			compatible =3D "arm,gic-400";
+> +			reg =3D <0xf7e59000 0x1000>,
+> +			      <0xf7e5a000 0x2000>,
+> +			      <0xf7e5c000 0x2000>,
+> +			      <0xf7e5e000 0x2000>;
+> +			#interrupt-cells =3D <3>;
+> +			interrupt-controller;
+> +			interrupts =3D <GIC_PPI 9 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_HI=
+GH)>;
+> +		};
+
+[ ... ]
+
+> +	timer {
+> +		compatible =3D "arm,armv8-timer";
+> +		interrupts =3D <GIC_PPI 13 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LO=
+W)>,
+> +			     <GIC_PPI 14 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>,
+> +			     <GIC_PPI 11 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>,
+> +			     <GIC_PPI 10 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>;
+> +	};
+
+[Severity: Low]
+Should these PPI interrupts use GIC_CPU_MASK_SIMPLE(1) here and
+GIC_CPU_MASK_SIMPLE(2) in the dual-core SoC files instead of a 4-CPU
+mask?
+
+sl2611 and sl2613 are single-core SoCs and sl2615, sl2617, and sl2619
+are dual-core.  While Linux masks off bits [15:8] in
+gic_irq_domain_translate(), other DT consumers receive an inaccurate
+4-CPU PPI mask.
+
+[ ... ]
+
+> diff --git a/arch/arm64/boot/dts/synaptics/sl2617.dtsi b/arch/arm64/boot/=
+dts/synaptics/sl2617.dtsi
 > new file mode 100644
-> index 0000000000000..62c5d2d19c362
+> index 0000000000000..17f8ea9f2a44b
 > --- /dev/null
-> +++ b/drivers/clk/berlin/sl2610-pll.c
+> +++ b/arch/arm64/boot/dts/synaptics/sl2617.dtsi
+> @@ -0,0 +1,46 @@
 
 [ ... ]
 
-> +#define SL2610_APLL
-> +struct sl2610_pll {
+> +	cpus {
+> +		cpu1: cpu@100 {
+> +			device_type =3D "cpu";
+> +			compatible =3D "arm,cortex-a55";
+> +			reg =3D <0x100>;
+> +			cpu-idle-states =3D <&cpu_sleep_0>;
+> +			d-cache-line-size =3D <64>;
+> +			d-cache-sets =3D <128>;
+> +			d-cache-size =3D <32768>;
+> +			enable-method =3D "psci";
+> +			i-cache-line-size =3D <64>;
+> +			i-cache-sets =3D <128>;
+> +			i-cache-size =3D <32768>;
+> +			next-level-cache =3D <&l2_1>;
+> +
+> +			l2_1: l2-cache {
+> +				compatible =3D "cache";
+> +				cache-level =3D <2>;
+> +				cache-line-size =3D <64>;
+> +				cache-sets =3D <256>;
+> +				cache-size =3D <65536>;
+> +				cache-unified;
+> +				next-level-cache =3D <&l3>;
+> +			};
+> +		};
+> +	};
+> +
+> +	pmu {
+> +		interrupt-affinity =3D <&cpu0>,
+> +				     <&cpu1>;
+> +		interrupts =3D <GIC_SPI 77 IRQ_TYPE_LEVEL_HIGH>,
+> +			     <GIC_SPI 78 IRQ_TYPE_LEVEL_HIGH>;
+> +	};
 
 [Severity: Low]
-SL2610_APLL is an unused leftover macro.  In addition, sl2610-pll.h
-contains unused forward declarations for struct clk_hw_onecell_data and
-struct device_node.
+Can sl2617.dtsi and sl2619.dtsi include sl2615.dtsi (or a shared
+dual-core dtsi) and override only the root compatible property, the way
+sl2613.dtsi includes sl2611.dtsi?
+
+Right now the same cpu1, l2_1, and pmu definitions are duplicated
+verbatim across sl2615.dtsi, sl2617.dtsi, and sl2619.dtsi.
+
+> diff --git a/arch/arm64/boot/dts/synaptics/sl2619.dtsi b/arch/arm64/boot/=
+dts/synaptics/sl2619.dtsi
+> new file mode 100644
+> index 0000000000000..6539c5a3dce04
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/synaptics/sl2619.dtsi
+> @@ -0,0 +1,44 @@
 
 [ ... ]
 
-> +int sl2610_pll_register(struct device *dev, void __iomem *ctrl,
-> +			const char *out, const char *outf)
-> +{
-> +	struct device_node *np =3D dev->parent->of_node;
-> +	struct clk_parent_data parent =3D {};
-> +	struct clk_init_data init =3D {};
-> +	struct sl2610_pll *pll;
-> +	struct clk *input;
-> +	int ret;
+> +#include "sl2613.dtsi"
 > +
-> +	if (!dev || !ctrl || !out || !outf)
-> +		return -EINVAL;
+> +/ {
+> +	cpus {
 
 [Severity: Low]
-Does the initializer for np dereference dev before the !dev check?
+Is compatible =3D "syna,sl2619" missing from the root node here?
 
-Initializing np after validating dev (and dev->parent and np if defensive
-checking is intended) avoids the dead NULL check and prevents an oops if a
-caller ever passes a NULL dev.
-
-> +	input =3D of_clk_get(np, 0);
-> +	if (IS_ERR(input))
-> +		return dev_err_probe(dev, PTR_ERR(input),
-> +				     "failed to get PLL reference clock\n");
-> +	parent.hw =3D __clk_get_hw(input);
-> +	ret =3D devm_add_action_or_reset(dev, sl2610_pll_put_clk, input);
-> +	if (ret)
-> +		return ret;
-> +
-> +	pll =3D devm_kzalloc(dev, sizeof(*pll), GFP_KERNEL);
-> +	if (!pll)
-> +		return -ENOMEM;
-> +	pll->ctrl =3D ctrl;
-> +
-> +	init.name =3D out;
-> +	init.ops =3D &sl2610_pllout_ops;
-> +	init.parent_data =3D &parent;
-> +	init.num_parents =3D 1;
-> +	init.flags =3D CLK_GET_RATE_NOCACHE;
-> +	pll->pllout.init =3D &init;
-> +
-> +	ret =3D devm_clk_hw_register(dev, &pll->pllout);
-
-[Severity: Medium]
-Can storing __clk_get_hw(input) in parent.hw cause a use-after-free if the
-external reference clock provider is unregistered?
-
-clk_parent_data.hw is only valid for provider-internal clocks, and holding
-the struct clk from of_clk_get() does not prevent an external provider from
-unregistering and freeing its struct clk_hw.  On unregistration,
-clk_core_evict_parent_cache() clears entry->core while leaving entry->hw
-set, so a later clk_core_fill_parent_index() dereferences entry->hw->core
-on the freed clk_hw.  Since clk_hw_register() already attaches
-dev->parent->of_node, initializing parent with { .index =3D 0 } lets CCF
-resolve the DT parent directly without of_clk_get() or storing an external
-clk_hw pointer.
+Because sl2619.dtsi includes sl2613.dtsi without overriding compatible,
+it inherits "syna,sl2613" instead of "syna,sl2619", unlike sl2615.dtsi
+and sl2617.dtsi.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204140732.3122=
-3-1-jszhang@kernel.org?part=3D10
+3-1-jszhang@kernel.org?part=3D12
