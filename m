@@ -1,57 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.117
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796408371;
-	b=LOoCTzTrioCXHpgFetRneVH4oSaBFE4kCapzw6Ee1YwUulYOqxU4wtqUi5ninGosPMEC
-	 536g9Nr8BJLBthqosfo4iaQmCQdA075K3xvGLlYj77NmUrVNPmmXWyJd4FsyKYqlBSzN7
-	 qndwKoo7WNQ02Fnb9uY62wKDrN2+PKrtQo0+sesoiKIk4r7KOnu1TVOngisnEDi+/2thB
-	 /0E/wkU3TXWBvcHGZ0cQAZGMaENuT+g3+UoPYQU2RPQP42voEmW3YxFpKD53h9cI06ok/
-	 9eK6+G8CFWayBS9r4BPWiDNu84HvoH7qZjJOeJB0/jVayYE2CA1duPRRBEqB8so9e6w==
+	t=1796409281;
+	b=Q/NRnzlFRmJH1y/P+Y1k4xfMFtDxv8LSGdbXpy6sClpvhVfDN9gNaZvk0PnVtL/9zSw9
+	 aBPsaCMRmU3S521tX4Xd/apA4JvL+HokNRUVSTHVenUyVypdy5nYcawfzMNMfIhmnLZMb
+	 68CLBMQSC8OTin9MhaE3yZxaszew4938wbWwnzNxvqMgrTvf3gQUpjX2RE3HdtgZ1bRmy
+	 NRXy70OaQ2TGg3Jemx+R+ka4NA/BDjDixD1RE6Ep3fbuAIr2kI4TCGd8CLBcR1j/faNPc
+	 wXHQaeNZOqkaSCVal0a0ygoxnvj7MPTcNjH8noAjy/YkqQLUL96B+UPIxmpmgRwkn3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796408371;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=IiQ62WX42rUrPds1WidHacCyI5xTWy9IkhaqqAvT8kA=;
-	b=jkhcbxlzCeRhmTMf/4JtFeYVzaWtDoEtbkGNfFBcuKHpN4E/uQ/FjOQWuVyVgUtPUwtd
-	 3xe4klHrCU2ynagbaKZTe5O9vrANdE/vhUOMoMiu7sR4OZ5HM347z52H5pZ56K1GyWL15
-	 /pOuta+6+PRHLAxO6ZX5tceRcpDZnA76CjvsTx5+nhxUix7Dxmd3z4sqJUaY5NG9iuLCM
-	 zI06Ia7zquS1UgJt7vrASEe9x90xpjjjg7RVTHLtT5wqZGXpT/bcKEteMHsCPCIwehhTI
-	 6NL+/N4HTN0eJkfeyNwkLtB9znACnyTnOS5I8rMOvMhXdv2sZGmtqSgf+DHeGG/DPHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409281;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=8rN4rAUEEKLgDSAA6FtwOV2rqGMESQNw7UbQbDn/Sp8=;
+	b=UhIQYm3XfMY3PjKE5n/Iva/g6mhJGJ8FDtqP7Yq5ELzzCqpI/ppCFdeFaHmazWt4QPX5
+	 2PlQcxHB8YRSx1C89o07bmW+134l+xibfadx1tIHaMnW+V3oqJ3myeGWSgj2bNPjzcpXN
+	 Am3eg/ImTXYUdK/v+g1uHdMQgfeQIPRB0S+lhalLZNn9E+cpsqIvGxL0GCypqSA74fkn0
+	 k7OTXTFgeWSAxVGJjKgR36KeyyTr2pc3hDKfIgBsRpTRGTwxxX6CK7v/BGwkS8SuQ4/bh
+	 DNunNlWc+h7yOVjuD/5WS3iv4G+EOOYaDfMwFfYnX/NXHBcMGt4xJ5EGuiYODnbnblA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HP+Nm0Lj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pPfTF2GQ;
+	arc=none smtp.remote-ip=95.215.58.117
+Received: from mta1.migadu.com (out-117.mta1.migadu.com [95.215.58.117])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21290606A32C;
-	Fri,  4 Dec 2026 18:19:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41481606A33D
+	for <linux-gpio@vger.kernel.org>; Fri,  4 Dec 2026 18:34:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41481606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HP+Nm0Lj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 594C21F00936;
-	Fri,  4 Dec 2026 18:19:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796408370;
-	bh=IiQ62WX42rUrPds1WidHacCyI5xTWy9IkhaqqAvT8kA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HP+Nm0LjY1ZzS5i0xXv8jsjn1vdqPKsurT0sKaQceV/5OSNXK0/RX7Qj6lyVWbdMc
-	 6w5SytyMCnROZsoXPm18TtPf1Wr0b6stTZkfO9TkK1btZ18Qr+sqd0yjxIgGp1/XcP
-	 55eSVSBXStjSQ8tSLXL3DvBU/m/NOdeOrtVSwnw3pvppMnie17zCOskv0PdAear62s
-	 yvoVOoa+EFg8Zm/RMEiVX3UNjY1mXrpM3pWfnivXLsNRfztOnXMj70gHInFaVHmw5K
-	 cHch++UEcVRvSmqGqnK7Brhxwu7+oDv5oqyVWTkbB3c/iJ9pJOnwYdoOQScX1qq4vw
-	 ZHcccLM2G3azg==
-Message-ID: <sashiko-outbox-250403@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 13/13] arm64: dts: synaptics: add SL2610 family RDK
- boards
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jisheng Zhang" <jszhang@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261204140732.31223-14-jszhang@kernel.org>
-References: <20261204140732.31223-1-jszhang@kernel.org>
- <20261204140732.31223-14-jszhang@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 18:19:29 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pPfTF2GQ
+X-Envelope-To: linux-gpio@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=4SQijGedIXf/YGtPDDt3LIp+2SVTaMUCm8YCAD4SMV4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796409279; v=1; x=1797014079;
+ b=pPfTF2GQMZe4Iz2BW+xoCK8k9XFYSUkryT7llbOXjcqk5nXytF15kqs1k9jW2JuYZBK/j5WM
+ qaLPQH5A9nwTvheOY81QfCJNCZiIbHPD5JMSS3u7meiwGpZRdW9bC8JNRJzEEghC6fgrALngXn+
+ /dyF6F1OpHZvx0imJRSgla6Q=
+X-Envelope-To: linux-gpio@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id c73395f64fd49c80;
+	Fri, 04 Dec 2026 18:34:38 +0000
+X-Mizu-Trace-ID: c73395f64fd49c80
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <9e0ef9cd-b180-44b2-b80c-045a028e0a8a@linux.dev>
+Date: Sat, 5 Dec 2026 00:04:21 +0530
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -60,83 +57,96 @@ List-Subscribe: <mailto:linux-gpio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 02/14] platform/x86: add backend for macsmc in intel macs
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
+ Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
+ Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+ Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+ Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
+ David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
+ Griffin Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Sebastian Reichel <sre@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Wim Van Sebroeck <wim@linux-watchdog.org>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
+ Roberto Sassu <roberto.sassu@huawei.com>,
+ Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+ Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
+ James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
+ linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
+ linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
+ asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-leds@vger.kernel.org, mfd@lists.linux.dev,
+ platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
+ linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
+ linux-security-module@vger.kernel.org,
+ Linus Torvalds <torvalds@linux-foundation.org>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-3-atharvatiwarilinuxdev@gmail.com>
+ <axLL5X8wA-DULZgY@ashevche-desk.local>
+ <70a1e05f-af45-46d0-ad03-8592e0ca0342@linux.dev>
+ <axL3E7vRIqERv4J6@ashevche-desk.local>
+Content-Language: en-US
+From: Aditya Garg <aditya.garg@linux.dev>
+In-Reply-To: <axL3E7vRIqERv4J6@ashevche-desk.local>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] arm64: dts: synaptics: sl261x-rdk omits reserved-memory for
-  TrustZone RAM
-- [Low] arm64: dts: synaptics: deprecated cpu0-supply used in
-  sl261x-rdk-common.dtsi
-- [Low] arm64: dts: synaptics: unused linux-event-codes.h include in
-  sl261x-rdk-common.dtsi
---
 
-commit e756e60b82640c39699865a0df9714da4784bfde
-Author: Jisheng Zhang <jszhang@kernel.org>
 
-arm64: dts: synaptics: add SL2610 family RDK boards
+On 04-Dec-26 10:53 PM, Andy Shevchenko wrote:
+> On Fri, Dec 04, 2026 at 08:22:52PM +0530, Aditya Garg wrote:
+>> On 04-Dec-26 07:49 PM, Andy Shevchenko wrote:
+>>> On Fri, Dec 04, 2026 at 08:12:42AM -0500, Atharva Tiwari wrote:
+> 
+> ...
+> 
+>>>> +static const struct acpi_device_id apple_smc_acpi_ids[] = {
+>>>> +	{"APP0001", 0},
+>>>> +	{}
+>>>> +};
+>>>
+>>> Where have you been last half a year?
+>>
+>> He is a new kernel dev. Not your fault for assuming he is a seasoned one.
+> 
+> Oh, sorry for that. Do you have any internal mailing list to discuss patches
+> before sending, or is it just this mailing list for the fully open discussion?
 
-This commit adds devicetree files for the SL2611, SL2613, SL2615, SL2617
-and SL2619 RDK boards along with a shared sl261x-rdk-common.dtsi describing
-their common memory, console, pinctrl, regulator and peripheral setup.
+There has been an internal discussion. Infact an RFC was also sent for this series.
+> 
+>> Can the maintainers be friendly and point out code errors rather than the
+>> RTFM thing for LKML as well? Or atleast point out some examples rather than
+>> just ranting.
+> 
+> Sure. The C99 initialisers is a requirement nowadays for the ID tables.
+> As well as common style. I highly recommend to check with Git history
+> for each of the subsystem and check the last contributions. AI actually
+> may be helpful with collecting and summarising such an info.
+> 
+> The above should be
+> 
+> static const struct acpi_device_id apple_smc_acpi_ids[] = {
+> 	{ .id = "APP0001" },
+> 	{ }
+> };
 
-> diff --git a/arch/arm64/boot/dts/synaptics/sl261x-rdk-common.dtsi b/arch/=
-arm64/boot/dts/synaptics/sl261x-rdk-common.dtsi
-> new file mode 100644
-> index 0000000000000..bad11a9066ccb
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/synaptics/sl261x-rdk-common.dtsi
-> @@ -0,0 +1,150 @@
-> +// SPDX-License-Identifier: (GPL-2.0 OR MIT)
-> +/*
-> + * Copyright (C) 2025 Synaptics Incorporated
-> + *
-> + * Author: Jisheng Zhang <jszhang@kernel.org>
-> + */
-> +
-> +#include <dt-bindings/gpio/gpio.h>
-> +#include <dt-bindings/input/linux-event-codes.h>
+Thank you very much for this. I appreciate it.
+> 
+> P.S. Sorry for my tone, I'm so grumpy on the later AI slop here and there,
+> especially when people do not read anything.
 
-[Severity: Low]
-Is dt-bindings/input/linux-event-codes.h needed here?  Neither
-sl261x-rdk-common.dtsi nor any of the board dts files that include it
-defines input devices or uses symbols from this header.
-
-[ ... ]
-
-> +	cpus {
-> +		cpu@0 {
-> +			cpu0-supply =3D <&vcore>;
-> +		};
-> +	};
-
-[Severity: Low]
-Should this use cpu-supply instead of cpu0-supply?
-
-Documentation/devicetree/bindings/arm/cpus.yaml marks cpu0-supply as
-deprecated in favor of cpu-supply.  drivers/cpufreq/cpufreq-dt.c only
-checks cpu0-supply on CPU 0 as a legacy fallback, and dual-core variants
-(SL2615, SL2617, SL2619) define cpu1 where only cpu-supply is recognized.
-
-> +
-> +	memory@0 {
-> +		device_type =3D "memory";
-> +		reg =3D <0x0 0x00000000 0x0 0x80000000>;
-> +	};
-
-[Severity: Medium]
-As reported by Richard GENOUD on v2 [1], should TrustZone secure RAM be
-excluded here via a reserved-memory no-map node, or is the bootloader
-expected to fix up memory@0 at runtime?
-
-sl2611.dtsi declares an optee node (linaro,optee-tz), and existing
-Synaptics boards like berlin4ct-dmp.dts statically exclude firmware memory.
-If the bootloader passes this DTB without trimming memory@0 or adding a
-reserved-memory no-map node, Linux can map secure RAM and abort at boot.
-
-[1] https://lore.kernel.org/r/53f65c05-1c09-410d-8f49-9175f46a0609@bootlin.=
-com
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204140732.3122=
-3-1-jszhang@kernel.org?part=3D13
+I understand your feeling here. I myself am frustrated because of a pile load of slop PRs on my projects xD.
