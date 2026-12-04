@@ -1,107 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796418164;
-	b=NrZzG0D9tVd14kwuWfvid2eg9RGb0jDkx4eHfuV7I18L6JsOxMisxtvBFYRBGfYGzK+j
-	 1avV2exY1mmWFbnBnu2w9xlq4EL7kx6VP3Dqo8ayNlt0jOr1JbrLCHltAlJ6BdVSVRwIR
-	 ngHInxklm83FzZ3efBtUekYa+TGA7y2kn55ga2M2O09oZv2bMTl/oZzKx6zZaIa+aOMla
-	 2GqXq3b/BP/JM1RpH12r1nwowhdATY+XR+UMVXjNHALV5U3p0xRwXa/TSZ4Hqn2/JB4Wd
-	 vgGCS2EQDZyupcuLdB0arjqw7ued1Nz8C7lfNTP2Mgk4F5m8BKWfF9vDR994W5orw6Q==
+	t=1796422091;
+	b=Y/i1Rz7mG73pJySo2cqb4DzDRS31eDxCbOZ0Ecrepjsp7c86Tps/3eJrHFYGcWHhpc7m
+	 F4YCeKcHFkT9axu43BdXCpn7VR0l3bXJo6mMylQlxzKfnsB2+pWQj6EDVH9cujVwM/Kby
+	 3lc58u3NG/qEHZ6TS/0lsY50yl67NGd0jUj5vYt331pgr+9Xkjp12iy7AzsDdilBYDYvZ
+	 37T2bLJ9BKbWFrQlGfxq4t3UgR+HnHRTwOgC+d+Pa7nmstYWVY7+a2EOTIPA4432e8l+p
+	 PEOWJ2iu4O0cBhzlgQKL6PSQNxgYf26O0PesENql2y0/gINfKhaIsRZIU89Jy+edUoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796418164;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=sow3NX2bFiPzDSP6Sq8egKNyAJkNKfe665JWVQKEUmI=;
-	b=W5cTeJPW1KPTSRF/MaB+5q4FNm2hnKaBC/vlRK65v5YFwCsFrPF7XEPcTdgV1U8NiE6B
-	 hamENnnA0O7QTPT1Sgkz1z2PQdTG2GD38TjQMgdR6/oXt1fQ2nQtAJ7thTgQtlgnLLSVO
-	 I73ZwDQX8WlI+7rmjAry08KrA92qnzpfwjSImnI94fNB0q4lgqcEedQJrg/c8Ua23PcoX
-	 wA2MdH9k2cvYJUjg4+OSlqHcT36frTLA9bRRhY1+BYvB0UE59j7K4zVsezmVSDLslV+K/
-	 6vrYhzNMcDvkQHMEEw5MBJO8+RYPICZSl/dmsWD1oiKk+gWyhr7oRVsz6Vw/nFLBD/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796422091;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=NfHUkI6adGMUVQh3AF6W+Q1xrz8DuUdGLFN0k+ntM3g=;
+	b=O/nP0NCFpZlbo8Sg5vUYZJjbuJTbuWviylvvh24mZxK5MXwcaPDTrFHykTMsTbokzxm7
+	 A6OxB1sRL1q0dQ4kE1lmOE68CbjNyo33o/QOVxOw2qkpFx8O1yVI5THi1PvPOdToK7XON
+	 bTPe+COms4L5kAhjdBISw/ghBcwwLnerjTv/XUhFXW7zvr6Rlbg/PeZNfHU5KszT4RwHw
+	 rAH+OV7vIGDPbSTV6grqbu5BR/EGbzP8kTINgPVWT2XLQFZpAZLGJz5w5FSu91haUA8zO
+	 qXmLavAS0fS8sy0kMgjhi0KdRwvKVZ6TBxBNl7BRl778w0Piy+U4QG9StuJd4wLyaow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NxOFgkK+;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yh+UlgVm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA4F8606A330
-	for <linux-gpio@vger.kernel.org>; Fri,  4 Dec 2026 21:02:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA4F8606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 457DA606A32C
+	for <linux-gpio@vger.kernel.org>; Fri,  4 Dec 2026 22:08:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NxOFgkK+
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so1214403f8f.0
-        for <linux-gpio@vger.kernel.org>; Fri, 04 Dec 2026 13:02:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796418162; x=1797022962; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sow3NX2bFiPzDSP6Sq8egKNyAJkNKfe665JWVQKEUmI=;
-        b=NxOFgkK+NEOBbUIwZLPxU8PzOxttAjsSJFay5B2Xt9YxOC6Sr1monwLEXn0yPhTMfC
-         cl1CZGSotgszUjWj4qDk9SdGfRrY5CD/vOTFvFPgqvq2kdCehY4t+5Vuvwz9aFAfY+w7
-         qPTGTOIWgkRMWGV6QtjePfJXzZtThOMAirR/T7F/c7uWy/Huv5J2yc8JT7yox6B5EXYu
-         xI3AyRBFgifzelZnJFFZmkLiCJxC3LFz/fGjV4xRak0X9VZY6ws+UMibPCBx5p8qSyKH
-         fiQHzoXo1DUNv3THfmJb2CdYofFCaD6VHo/VtmTPZ6UHHkU69jtdxy1+7Efi9NMPU+hK
-         dgGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796418162; x=1797022962;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sow3NX2bFiPzDSP6Sq8egKNyAJkNKfe665JWVQKEUmI=;
-        b=ZIObvaRkguzNSnp67hpNy1HnZ2KQlIw1imIIVLElr9pB7cntyWU4XXleJJhp80hyxI
-         A4+IcKhE/eUsxgrkbyW6Yt8EelVD64WVWysXzCbbws81DQFlWBizB9INUQcnSUSFfOPR
-         CJCQrEOX0NYxiAkeZyFM++IsIcZC6+HRceja9xtO+BvehD0FkJT251dC0oZ+ZfIRAGLo
-         usw1+qZ+VCPEp+uoUD69RlLgwqkoDZp5kh/S8Sf1/EKa5bCsK6UEc/xmMDSSJR0LHtHd
-         h5TpXi8xQGBLbmpo+P0oEZPSfwJlUaCm4X8zv+sHAY3p0d8XVYmWUbjBSRc1zUPQFvw8
-         l+/w==
-X-Forwarded-Encrypted: i=1; AL+hErGmszj3qxfQWZQKW9RamJatsodiI9WsFPMggiatj0bsitZrpW5y5bQLHT+CFKciJ2TWN5/TEI2wXxOQ@vger.kernel.org
-X-Gm-Message-State: AB4q+uEGjZFgHDbman9Umh9u+FBx5vt9Cmoo3Dldkje49MYUTxgOn+4t
-	BHPPxyTHPjpKZR2oP2tkxTLkrbrNYtqHEO07HmP3X/qJWf7IJ9tsmmw7
-X-Gm-Gg: AZFdTZdf077+8VD4s2X1i22JUy14HrpRz9Fhd9HnEL6sm4GHJRcaMFoi8+APEfNMHJE
-	cyRNNBv6Cf8hsbTR+r1WjGgsgHt4nnphkg/DxjeW1qdMHGVizbcFXaDzOXhZFe8erZYG6K3+4HJ
-	Jl4spSocDAHTe3FDTeKu8ng15t3KMVj68nCAUj2+ooJ9f8ZjMtC+on8TPjIrbWm6MpbaJAg9m5l
-	WmfoP0g/uqm3V0m+MgcCWoHSID/pthqtAkFVkr1lB4MYeJexNYlqE9S9Kw+6gXkMAFG8XJTVcpf
-	6qUZwwqrZgKtwwCld17B2mjgcTJDVuycUGMz2942Rg/s9XstIAq6WuB1rUk1zQrOZiSr3jvZRnY
-	RvTEfV1ns4vGdMkl6s7/eUMgyCafn9n8DWiplHQCY28BYW2o7tf0iXFchjsEBEYKNOiB27HF/ee
-	Sr/tBJ7EG1VkFCl6KrWFxPRddo05W92Mjh9SUEHnJguuaWdu5ZTb+LJiyStrphrhpLGljhYJ51Q
-	eQrB+k755kfp9AnGGDTofsIO9os3Qz5pUcxrVlnYl62fcquEnC80O9S9JjObaSSuivbg2G2ANk2
-	2yGAueVKJW8TQdGNpqpoaHbio+Mt
-X-Received: by 2002:a5d:5f8a:0:b0:4a9:3fba:5eef with SMTP id ffacd0b85a97d-4d1e974df14mr6412927f8f.24.1796418161963;
-        Fri, 04 Dec 2026 13:02:41 -0800 (PST)
-Received: from m2.. ([37.142.157.219])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4d168a63852sm7225027f8f.0.2026.12.04.13.02.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 13:02:41 -0800 (PST)
-From: Michael Zaidman <michael.zaidman@gmail.com>
-To: Linus Walleij <linusw@kernel.org>
-Cc: Michael Zaidman <michael.zaidman@gmail.com>,
-	Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Raman Varabets <kernel-linux-20260610-80b7ab08@raman.v1.sg>,
-	Germain Hebert <germain.hebert@ca.abb.com>,
-	Christina Quast <contact@christina-quast.de>,
-	Rio Liu <rio@r26.me>,
-	Bruno Giacomazzi <brunoceg1@gmail.com>,
-	linux-input@vger.kernel.org,
-	linux-serial@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	linux-i2c@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 03/16] HID: ft260: add GPIO support
-Date: Fri,  4 Dec 2026 23:02:31 +0200
-Message-ID: <20261204210233.11284-1-michael.zaidman@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <CAD++jL=ztsS+czHukvjWCPTK2Sw__=MZxy7YRt0FMbdUOW6YoA@mail.gmail.com>
-References: <CAD++jL=ztsS+czHukvjWCPTK2Sw__=MZxy7YRt0FMbdUOW6YoA@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yh+UlgVm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 222F31F00A13
+	for <linux-gpio@vger.kernel.org>; Fri,  4 Dec 2026 22:08:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796422091;
+	bh=NfHUkI6adGMUVQh3AF6W+Q1xrz8DuUdGLFN0k+ntM3g=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Yh+UlgVmc+0nobZJPLTpqJ1cuN5TBhbU12Cyrt2oExDg68ZjCzGei7wAJ5f3eVylU
+	 /IgTrmx70EA2e1njK7MY8oTPlXBRH0T8o2mXjWU8YuQlpIyJ1aaMsgrplDMaZ/jKta
+	 gUznm0XIQpMAeL3dYL/AKLgKU06Y/8TEvBgIjNVB3aoOYhAt2BZXjmo7dEGS0UXn4j
+	 VF05GMjRMo3/gVQgoyBsFPtRu+bj9AkDkXh4uQbCk8FWFMGFtFoEHcBb2o7QpcQtCo
+	 Ybx2VgjD+YgIBKBJSArOybR0YiQPDKACyFPBYCZRpTamnRb82G4txx/JM/lFEmEJgw
+	 hdTMhAKkMZI5Q==
+Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3ae5ab4fcdcso13146531fa.3
+        for <linux-gpio@vger.kernel.org>; Fri, 04 Dec 2026 14:08:11 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGCkwIMCs/ZS2nJNsjvxX7RkS7mu1xvMqPL0VwPIyKDMhsuzWB3JOpcQaSartnUFN9jL4mfcU9oqnA0@vger.kernel.org
+X-Gm-Message-State: APuU4Z9X7T6VtmguBt6hPWYbUP5BiI/c7gAlgnobUWJiAoMezDUOTWpn
+	tHryjPIJhAVIc0D6+YnK3dqf/ZyKAVd2yLBPUSC4DeKUTAxiqqAGYKCvhkJ2IaqQmT0tRvXS9cF
+	rdYjMUiWWKZMOa9DJIFQSVRRP0pbVzTw=
+X-Received: by 2002:a05:6512:1292:b0:5be:5199:1c11 with SMTP id
+ 2adb3069b0e04-5c3861a2623mr896956e87.60.1796422089884; Fri, 04 Dec 2026
+ 14:08:09 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -111,38 +59,110 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261202004636.1969718-1-cl634@andestech.com> <20261202004636.1969718-3-cl634@andestech.com>
+In-Reply-To: <20261202004636.1969718-3-cl634@andestech.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Fri, 4 Dec 2026 23:07:51 +0100
+X-Gmail-Original-Message-ID: <CAD++jL=Q9PyGsyHJ+dWghBgEFaqjVWon-+h6j1MiqwNhUJHXKQ@mail.gmail.com>
+X-Gm-Features: Aa3M54r_IRKkFg9y-xXuiGnFhRQ_9kstPRqMC6VPsmoKioHV69qzpGOxI6AUY5U
+Message-ID: <CAD++jL=Q9PyGsyHJ+dWghBgEFaqjVWon-+h6j1MiqwNhUJHXKQ@mail.gmail.com>
+Subject: Re: [PATCH v2 2/3] gpio: atcgpio100: Add ATCGPIO100 GPIO driver
+To: CL Wang <cl634@andestech.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	=?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+	linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, tim609@andestech.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Linus,
+Hi CL,
 
-On Tue, Dec 01, 2026 at 10:12:25PM +0100, Linus Walleij wrote:
-> > Documentation/driver-api/pin-control.rst describes no such interface.
+thanks for your patch!
+
+On Wed, Dec 2, 2026 at 1:47=E2=80=AFAM CL Wang <cl634@andestech.com> wrote:
+
+
+> Add driver for the Andes ATCGPIO100 GPIO controller.
 >
-> I mean literally what I say, that you should implement it,
-> as opt-in, per-driver, in the pin control core. I could help, of
-> course.
-
-Thanks. I'll look into this as part of the MFD rework after this series
-is merged. Your help will be very welcome then.
-
-> > - Patch 3 adds the gpiochip without the four files. The gpiochip uses
-> >   the pin functions that the chip reports at probe.
+> This controller supports:
+>  - Up to 32 GPIOs
+>  - Input/Output modes
+>  - Debounce configuration
+>  - Interrupt generation
+>  - System suspend and resume
 >
-> Fair enough.
->
-> > - The four files move to a separate patch at the end of the series,
-> >   with an entry in Documentation/ABI/testing/. No other patch
-> >   depends on it.
->
-> I would NACK that patch, so I recommend not sending it.
+> Signed-off-by: CL Wang <cl634@andestech.com>
 
-Understood. v5 will not include that patch. Patch 3 adds the gpiochip
-without the four files.
+OK terse but to the point.
 
-> You are advising the HID maintainers to merge a custom pin
-> control ABI that the pin control maintainer is opposed to?
+> +static u32 atcgpio_read(struct atcgpio_priv *priv, unsigned int reg)
+> +{
+> +       return readl(priv->base + reg);
+> +}
+> +
+> +static void atcgpio_write(struct atcgpio_priv *priv, unsigned int reg, u=
+32 val)
+> +{
+> +       writel(val, priv->base + reg);
+> +}
 
-No, that was not my intention. Sorry if my wording gave that impression.
+Why this indirection?
 
-Thanks,
-Michael
+Just inline readl() writel() everywhere, this indirection has no purpose.
+
+> +static void atcgpio_update_bits(struct atcgpio_priv *priv, unsigned int =
+reg,
+> +                               u32 mask, u32 val)
+> +{
+> +       u32 tmp;
+> +
+> +       tmp =3D atcgpio_read(priv, reg);
+> +       tmp =3D (tmp & ~mask) | (val & mask);
+> +       atcgpio_write(priv, reg, tmp);
+> +}
+
+If you want this kind of helper use regmap-mmio and use
+the standard helper regmap_update_bits(). Otherwise I'd just
+inline this kind of stuff.
+
+> +static u64 atcgpio_calc_cycles(u32 clk_rate, u32 debounce_us)
+> +{
+> +       if (!clk_rate)
+> +               return 0;
+
+Isn't this an error?
+
+> +       return DIV_ROUND_UP_ULL((u64)debounce_us * clk_rate, 1000000);
+
+In that case just inline this into set_debounce() after a bailout
+for !clk_rate.
+
+> +static int atcgpio_set_debounce(struct atcgpio_priv *priv,
+> +                               unsigned int gpio,
+> +                               unsigned int debounce_us)
+> +{
+> +       unsigned long flags;
+> +       u64 ext_cycles, pclk_cycles, cycles;
+> +       u32 ctrl_val;
+> +       u32 active_users, current_ctrl;
+> +
+> +       if (!debounce_us) {
+> +               gpio_generic_chip_lock_irqsave(&priv->chip, flags);
+> +               atcgpio_update_bits(priv, REG_DEBOUNCE_EN, BIT(gpio), 0);
+> +               gpio_generic_chip_unlock_irqrestore(&priv->chip, flags);
+> +               return 0;
+
+If you instead use regmap_update_bits() I think regmap can manage the
+locking as well with its own lock or a custom lock or callback, look into i=
+t.
+
+Otherwise nice that you implemented .set_config()!
+
+I don't know how well regmap-mmio will blend with GPIO_GENERIC
+but I'd say give it a try. There is also GPIO_REGMAP for regmap-oriented
+GPIO drivers, but these typically have one register p=C3=A5 GPIO line
+though it can deal with individual bits as well.
+
+Yours,
+Linus Walleij
