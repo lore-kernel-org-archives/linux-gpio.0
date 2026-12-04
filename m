@@ -1,97 +1,147 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796390630;
-	b=AGEgyQobbWZ0OtjDMxVJGZx9NEw8gGp/h71P4juY2V6/YGeYqeg+g/bsLmsjaYOEXDJI
-	 Jmoxjc9aMc1hGBej4GFnFwGO/272iz+BSqL71M1ZD0iGO78No3K+kGS6rQvXaRCfD1b5B
-	 AKdvRMLQxfRcWM7WkmWdCIK2gwI2wfbyRYTHzMvTj3ce5uYSG4kjqe5bmuEhmMKivZuqT
-	 HWyF/RRdGF2Ohlo+tIPUF0ahMCep6P83Rvv1Tnob+GhOuILRmygoxaekVJqmtoDAnYaem
-	 9ElzBYmriHtRQaSWLquU5qx2FoH/G1kZctlgjZ4g+nNPWb2PQOeKxLCTqHG4thTFMFw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796390630;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=zS5u1YWrbekGGDE5D6bIHg4umiTIHWEzQ+bErmoiYf4=;
-	b=IruSYRXjKijoRogDuCRSSjopJEEojZ3dpA9dUehNwvgRxhQQnfTFIhsbhIErRN8Ia9cP
-	 MLCc5+KOPOxzxkI/UlVu18d0VjSMMhFTt0pMggs+5Px3nuPXmsW13R8rOZNmgaDqkqRJP
-	 5icL2R89H3Fkov2ixgrQW7SlofiALCZRg8sNcGk/9b6Awb+mQrssPWYdrht3LHecyHFl9
-	 bE9ANTmPJHM7oa21cZ0TFQ2NSIV2ibgvMhWb4zmMzG79AV9vwkp18TlPYKQCysZ6kOErv
-	 +cME662fft9tqKP2nQmH/pgQIwqcmqVvqO0gafMopmCRYNYy0tSJdZ76+4blvyWEFjA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=renesas.com;
-	spf=pass smtp.mailfrom=renesas.com;
-	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=NDxoK01j;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.49
-Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazon11010049.outbound.protection.outlook.com [52.101.228.49])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796390648;
+	b=x0BrknxbyDkHh5GGRtrHv0JMxJJxAkzZmF51skEsFpSX5eNouM7gBBQXs+uSdQBdugXo
+	 qNjh0XnxO+3o5NsJU+QV7Y1LSZf+eNKtoFVC8785/R5z1vnXn1UmyL2QUXWkbWEoxrBxX
+	 HCjX9eV5Kh3xITlweC0vuWzyjBzcQkrOHg4V9XuI8rD3cw9gFG+Bn02riCogOP8zxR12O
+	 OIG9OwNvTOSRa/8pEU5JgHl7yNXhoH+UwDbHfOGsUJ9PCgtvcF58mPvgyCfNZDzoKtxAE
+	 ga1jJItKwSel1ZmhFuzNVLLbGnk7wtHjfSjp4tK519BN8/ozxsmhvGt0R4CzIiwXX2w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390648;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=U+B8zJt6s2EGqKJFOj8cIhSlDHxM7jc4f2NS4Enwa98=;
+	b=G4/DpFDJKdISVXNJDMZcpB0Spi4ccHdVdWeZYOwEGSB19BlNp62WZgE173J8iypzA7c4
+	 cSNk7wOrL30CAWC1AFJ4zydyOkMO0QYiWLYA059amMsdpWpGLw6qn9zbfRrTOejwOLkbN
+	 /P+maODJnf6qhMEEvoL7e2iQYLJWi3003J39vQC57TEQ7eLQkXsb+OXRwSnb+JvlmPmgN
+	 4K6nnYhdrTbZ23796kelRAvmFbcPnEFF9YAeGNmnp1ybKxigDlvjiJKcnXBeFfO7MMWGA
+	 XHfJPF6zAByRUe6wBBSn+oiF5aXmzKGm/igPhkDNu+64IMM6gN9elOnFsboC7t0huOQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TZkcOiwf;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4122E606A32F;
-	Fri,  4 Dec 2026 13:23:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4122E606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 762A2606A33C
+	for <linux-gpio@vger.kernel.org>; Fri,  4 Dec 2026 13:24:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 762A2606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=NDxoK01j
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=pt18rHZMewabcMV4n0e0JkltlIdebC+zBobLSGQ3WdwnE1knoVXKtruNYSzkY1/Oo3AZjFSCCrWqKrwG+fcyvH0V8/7P9Y/HJFU2ia1aUtqPEb1aZBsyJ7wM3LZI2H9pROO21Dp/o0MHP645ogIunMnT1SRTCj2mVELbIvrFiKTDX6w1vjHfLiC/SEZND2uQlDkts4akkqCkuqzCW7jMflvkF5e4EQFu0w5hsxcDm6z/9LSbh5xXnQJKPqGEpmYfJ0THfr4aw4SSM3BTbrfvsawBS2U8+hpaerC/x/afCbTaQoleRsTZwoUgk8fQr81h/Z9Zb0PIGsAo9yF9E64zZw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=zS5u1YWrbekGGDE5D6bIHg4umiTIHWEzQ+bErmoiYf4=;
- b=MWkPMpH2d3uCk+YaEMemBjZ4wUJPo3ly3nHWvwT7gyMpipGiXWwCxJRLcc3/i+xHEtBs81uuoRvEDIpREUKuxe+SsujLY0lwXJbKpzu4tr+dtAKm/CI3I1sqOs9qZxcKrN1avNAfol4Z+J5eRJam9cmVoyYKkRYcBcligRftB6bIZ2TAMB2zs5EIxcBu2UJ2iCkVfH3ESU3PU6CAmv3sAuqpP6BVY/QLshKNTnc69k96tqpUw5TIkaNx86v/DPIeon/YvL7wx6yCBtOGzof2hcV1LnnsBhrVakXd1buG6fqvCItEVSqwRKrRM4BJra1D+rNuGVwlh01rDxgZ+crWTg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 8.62.32.50) smtp.rcpttodomain=baylibre.com smtp.mailfrom=renesas.com;
- dmarc=pass (p=none sp=none pct=100) action=none header.from=renesas.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=zS5u1YWrbekGGDE5D6bIHg4umiTIHWEzQ+bErmoiYf4=;
- b=NDxoK01j41KuhovMfxQqS2BSCTGJ8VyZ4JLFt+axdfJmdwKXWu/BfGSudlX5nhOJI+3IG95Sk2LfElPyhTpvsKg5o5T5At3a6QFs59QSGJ+/PApeQ25OzEtIkEgCt+AX0dy4c2PDr/HNiuX00CcBH8y4YQiIHywkopy0F62VFRw=
-Received: from TY4P301CA0009.JPNP301.PROD.OUTLOOK.COM (2603:1096:405:26f::16)
- by OS3PR01MB9961.jpnprd01.prod.outlook.com (2603:1096:604:1de::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
- 2026 13:23:39 +0000
-Received: from TY1PEPF0000BAD9.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:405:26f:cafe::5) by TY4P301CA0009.outlook.office365.com
- (2603:1096:405:26f::16) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
- Dec 2026 13:23:09 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 8.62.32.50) smtp.mailfrom=renesas.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=renesas.com;
-Received-SPF: Pass (protection.outlook.com: domain of renesas.com designates
- 8.62.32.50 as permitted sender) receiver=protection.outlook.com;
- client-ip=8.62.32.50; helo=ejcrelay004p.adwin.renesas.com; pr=E
-Received: from ejcrelay004p.adwin.renesas.com (8.62.32.50) by
- TY1PEPF0000BAD9.mail.protection.outlook.com (10.167.240.38) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
- via Frontend Transport; Fri, 4 Dec 2026 13:23:08 +0000
-Received: from [192.168.1.82] (unknown [10.226.93.179])
-	by ejcrelay004p.adwin.renesas.com (Postfix) with ESMTP id 08A0B300020C;
-	Fri,  4 Dec 2026 22:23:01 +0900 (JST)
-From: Diogo Ivo <diogo.ivo.sx@renesas.com>
-Date: Fri, 04 Dec 2026 13:22:05 +0000
-Subject: [PATCH v3 5/6] pinctrl: renesas: rzg2l: Add RZ/G3L support for
- selecting I3C power source
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TZkcOiwf
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-387486ad5abso1286614eec.0
+        for <linux-gpio@vger.kernel.org>; Fri, 04 Dec 2026 05:24:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796390647; x=1796995447; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=U+B8zJt6s2EGqKJFOj8cIhSlDHxM7jc4f2NS4Enwa98=;
+        b=TZkcOiwfpsoFmJKa17fyoftmZqc9E8y6EK6LQrT6PKFt+pmcrHrIZnmbZ++51fzeVN
+         AfiOAKQHAvr3ACxrHifyjgIrfwPXCCszWbqPD9lZCE8TSCuBTdoI4AxnxxklSNuYkvqg
+         1hbPHrINk99L5L3zZhdDo9VHUQwgN654+h6ztCqumF1CtsBr0gQbzOLae3JrUvj84jLb
+         T0EqVvWEIZ8MQYjrbiR/lJBfV8NX3NTAOsCq6w3nslWOkYxU3jeNsAgLtVRokRCzKUS+
+         hVLU/KH6/Dj2W04+QUcmUKZw6GhYVqpsMl5mOoPUjV0i2mmfuRiq9di3WJc7oKXDkzs/
+         l7JA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796390647; x=1796995447;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=U+B8zJt6s2EGqKJFOj8cIhSlDHxM7jc4f2NS4Enwa98=;
+        b=PZ++/qcUGPxhFmeT1vzT4LQnBvvKSNLfQZkPxwqm4c/0hwpdJpU2WpQ8A0iJ1Vr/Tf
+         4KWLACXN6UcsQVTmpfK1Z9nk695bHBV6u9ufhh+rcxDkwD8l4SzIpyHZsP3AKE7hBcWC
+         o0IRMtbrh9QR2uhF+jBKZgCKnY4QMhdgdQWJwG/00QY/KZKay6ay4jZkD588eZUfaJhZ
+         EQMBZa2ZimY5VMPGv8E6Sy+tYwDmn063WhlRThsUGGvTWzFEzwWYHiPaQe94xuwoOSXp
+         NTu0GNv4adHrFAgJHWTJoDs1TgReAbvXeZABTSF5JhnKbBLevOFvuFZhz2gtZHol44AD
+         WbGg==
+X-Forwarded-Encrypted: i=1; AL+hErEPS4Osxa2LSnoHn2PghGjGH3B6XQNIk7m0JduB/LN9IZhLjgXtHyziDLNK+wYSPHAR5Bm+smmiuvp3@vger.kernel.org
+X-Gm-Message-State: AB4q+uFWC7aYgCoAJqOUeDRSg0YBVlWW06bsIR3dKckNvqGySoN4RBW4
+	l/Wt29sCeFyKwC+/sS3uOBqRxS6d+XR/ZisJf1PuiLw705Yj9cReAkA=
+X-Gm-Gg: AZFdTZdZveBCbBAGjyCkBq+u8U24HMILjEg1lqnzTx/2xWEwll7TSPHavtZ5/aY+8nh
+	LaE/4HyB4ORrdiuHeZI2eFEegf4clpYYakpSa1NfSBDwLvugasEb7+z2HFfNlCTfRl8rvtcas5u
+	anG21DoskpX3O+ebRziW29m93TgFE7hNSYsnOo5mi8JwaEOiaNBd/C9tZ6OZQ2qgAK/n0v1/E/8
+	2Ajr1m+IXeXtIsQFed8fKuNwxLSPHj3R2qMuEEPdsT/JKUROPUO2Ftq8iCSzPNF0zZ76CAVScHq
+	HcyuWhPJlKzYYwPgHYYeq/u9BKAiGpmUqSBNo16zYslCPI2nQks9oVatUbMd7eqQdNELHjuUJNT
+	t1RuY0QtWzHAQI2iJ/4zpwLOrWwIj/C7UWZmWl8y1eIJbY8lem+6lDk7cFYObSqnbEKBsBcsLZQ
+	QUILEZRDmWJVDlrruI00FkkrxkgBlAH3ofKuodHcm7UOAVfhUrr/o409deNeOLXpYGYroC1PJLo
+	JvSY/ijd9ZDvUqJjISPuHZ9kA4Jw94kUwtd0kOxGg5QGhDb/64ud//cKoEohN95vN2fF4NcYAMH
+	t90bbq6UnYXeU+FBEsYSflqfWDl86EGfnitpR5TYgbcC3t2PMqU61Bv+C3QRJHw=
+X-Received: by 2002:a05:693c:83dc:10b0:386:c3ab:ab7d with SMTP id 5a478bee46e88-38751fe20abmr2126645eec.3.1796390646330;
+        Fri, 04 Dec 2026 05:24:06 -0800 (PST)
+Received: from at-Standard-PC-Q35-ICH9-2009 ([27.60.19.167])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm7152700eec.16.2026.12.04.05.23.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 05:24:05 -0800 (PST)
+From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+To: 
+Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
+	Ihor Odainyi <pv4k@odayny.com>,
+	Antoine Sidem <sidemantoine@gmail.com>,
+	Aditya Garg <aditya.garg@linux.dev>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>,
+	Neal Gompa <neal@gompa.dev>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	mfd@lists.linux.dev,
+	platform-driver-x86@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-rtc@vger.kernel.org,
+	linux-watchdog@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	keyrings@vger.kernel.org,
+	linux-security-module@vger.kernel.org
+Subject: [PATCH 12/14] hwmon/macsmc: add more types
+Date: Fri,  4 Dec 2026 08:12:52 -0500
+Message-ID: <20261204131619.5059-13-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -101,105 +151,351 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-divo-ssgrlpcsrc-2966-i3c-v3-5-f502c6f6947d@renesas.com>
-References: <20261204-divo-ssgrlpcsrc-2966-i3c-v3-0-f502c6f6947d@renesas.com>
-In-Reply-To: <20261204-divo-ssgrlpcsrc-2966-i3c-v3-0-f502c6f6947d@renesas.com>
-To: Wolfram Sang <wsa+renesas@sang-engineering.com>, 
- Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Geert Uytterhoeven <geert+renesas@glider.be>, 
- Magnus Damm <magnus.damm@gmail.com>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>
-Cc: linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
- linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, 
- Diogo Ivo <diogo.ivo.sx@renesas.com>, 
- Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796390540; l=1739;
- i=diogo.ivo.sx@renesas.com; s=20240529; h=from:subject:message-id;
- bh=rfHlcmYRaQtPQTEndnqJAkqB/FLcRdG8/TNApitySGc=;
- b=Rar1GgjP7vXVHFi8h/Ej9hPIMgqES5N9b1HpRRnux9qIXoC6ZPSul8E50O2G4V4rarJ4C23aU
- ntFMf0qVBTmC8O2UcmVjtkxNz7quS8qRXuOyBS8XERY1tB0c6RshOVf
-X-Developer-Key: i=diogo.ivo.sx@renesas.com; a=ed25519;
- pk=BRGXhMh1q5KDlZ9y2B8SodFFY8FGupal+NMtJPwRpUQ=
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: TY1PEPF0000BAD9:EE_|OS3PR01MB9961:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9998e98c-e722-4097-f503-08df5209bd0a
-X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|376014|7416014|23010399003|1800799024|36860700016|11063799006|261009223027099003|18002099003|22082099003|921020|10067099003|261021123027099003|56012099006|261102123227099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info:
-	WREbdN4+aAgv5Bxb55Hov28I0dlVbsWXvWgFaPLReHO31RiIPH42uCACLrBnFDwh/FvxRs9Y9tLZjuRJuHas9Wxbw7rw3wf0CvXWPaofzIPRHe/d9dlyYuuZaJU+6tNUWhjb5hi7m+nenT8GSCaGSNunIGFYF+5NxkEzzqNqkrV3uoL8M6qASZrDznMZ2sqHUuNaBLIqWY4/pL0AtlwvQ17QrTxgirkB9cBrlXIzDcVh0SPB0BZ1wmaOEGDdkzpRWY2GaozgEUejVQr4+nBZFQAZkBEmrT3ioQHSmnCqCkLv4YA7RH4kXdRu3/aV+BkNuNQ4JtXK+vNuXgsQ+dR9pKl5S5WOnGQZOc3ihRn1Up0N7ijHK3PsyvAwXrBIWNneUxWEoNqhqxYHDa5eo4LA7fLX2BJDn0xq5M3JAy9rp/F0BQKFGYLGuLPPRiaWAds+VcKT0EZUmCTeuR1S4QbX6x8cwVYHEXbVkVViha3XpEXflf1Ya7Scjmdy45HPtkukWvdZ4+TVpPIMe4Rmjsn1qwj7HtuIS+rwxn2JqKYv3HNRhZxbPKlGKR6VElYRMWrDIJY/1jz5RnpUEfmfOLpf6RHgFqnCiRzMnP3raIGoykkLAd4Z/OJt9UvB0Ach3PtAEGnl8G2cAVEQowFiuVlbTngQpU3l2J78LWQWOi7mlioOGHN/oMy5lhWiiAX7dacz70rrxfPN2PHOJhV5ZZYBj3wXrozZTd1U8rP9YHOFvDUbT1BHvOnDYzGRWF6rmb9i
-X-Forefront-Antispam-Report:
-	CIP:8.62.32.50;CTRY:JP;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ejcrelay004p.adwin.renesas.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(376014)(7416014)(23010399003)(1800799024)(36860700016)(11063799006)(261009223027099003)(18002099003)(22082099003)(921020)(10067099003)(261021123027099003)(56012099006)(261102123227099003)(261021121427099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	8wvhVVkdMgDcymY1pDOiA2eLETyNicy3UmBF8JwCj585AjG7tfkMvbp7qRxJtGMpbsXAhKSXHlOhfDyLDAmE/Zu2b7We43MMT4pTnmEgRLl/FS0WUIsX8WOrEi7IpL7nzv/XiscCjNSPDt/pU9X40cGrk/dXYv9Inb3pSTDQTIH52JVsgpzIOkdh9Gtx1E2tVFLcsJX2WsM388aiUlioieF05MmjvM0GKuE9XQgDHlKncuRzgvo6PAs6UAKh0wxjzVn9dmaFOChx+IsLVModtjdrBYU5AbDuoJwcxE0tKI5Iv7QC4z0aLsjqsr6R4GUvpRe3YZsKqd7hEYmghrMfwNatBZiK4gveIk5Ku20h4mqZpmTNILoh0zbaNjaaTzWKbW7IC+1AyDKLB1o1MKL4ugvcmtCX1n+85YzOlD1QNaYXCDzo4NcD7wct9qEEfela
-X-OriginatorOrg: renesas.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 13:23:08.9181
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9998e98c-e722-4097-f503-08df5209bd0a
-X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=53d82571-da19-47e4-9cb4-625a166a4a2a;Ip=[8.62.32.50];Helo=[ejcrelay004p.adwin.renesas.com]
-X-MS-Exchange-CrossTenant-AuthSource: TY1PEPF0000BAD9.JPNP286.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS3PR01MB9961
+Content-Transfer-Encoding: 8bit
 
-The Renesas RZ/G3L I3C pins can be powered at either 1.8V or 1.2V.  The
-pin controller provides a register to select between these two options.
-On RZ/G3L the I3C signals are multiplexed on the P2 port pins.  Update
-the Renesas RZ/G2L pin controller driver to allow selecting the I3C
-power source on RZ/G3L SoC.
+SMC keys come in many data types, and Intel Macs use a lot
+that macsmc-hwmon couldn't read, such as the signed fixed
+point types like sp1e.
 
-Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
-Reviewed-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
-Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
+Add support for the common integer and fixed point types,
+and allow writing fan speeds.
+
+Tested-by: Ihor Odainyi <pv4k@odayny.com>
+Tested-by: Antoine Sidem <sidemantoine@gmail.com>
+Tested-by: Aditya Garg <aditya.garg@linux.dev>
+Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 ---
-Changes in v2:
- - No changes
----
- drivers/pinctrl/renesas/pinctrl-rzg2l.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/hwmon/macsmc-hwmon.c | 310 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 310 insertions(+)
 
-diff --git a/drivers/pinctrl/renesas/pinctrl-rzg2l.c b/drivers/pinctrl/renesas/pinctrl-rzg2l.c
-index d8075671e803..e7369527f995 100644
---- a/drivers/pinctrl/renesas/pinctrl-rzg2l.c
-+++ b/drivers/pinctrl/renesas/pinctrl-rzg2l.c
-@@ -2425,7 +2425,8 @@ static const char * const rzg3l_gpio_names[] = {
- static const u64 r9a08g046_gpio_configs[] = {
- 	0x0,
- 	0x0,
--	RZG2L_GPIO_PORT_PACK(2, 0x22, PIN_CFG_NF | PIN_CFG_IEN),	/* P2 */
-+	RZG2L_GPIO_PORT_PACK(2, 0x22, PIN_CFG_NF | PIN_CFG_IEN |
-+				      PIN_CFG_IO_VMC_I3C),		/* P2 */
- 	RZG2L_GPIO_PORT_PACK(7, 0x23, RZG3L_MPXED_PIN_FUNCS_POC(A, AWO)), /* P3 */
- 	0x0,
- 	RZG2L_GPIO_PORT_PACK(7, 0x25, RZG3L_MPXED_PIN_FUNCS_POC(A, ISO)), /* P5 */
-@@ -3926,10 +3927,12 @@ static const struct rzg2l_hwcfg rzg3l_hwcfg = {
- 		.sd_ch = 0x3004,
- 		.sd_ch2 = 0x3024,
- 		.eth_poc = 0x3010,
-+		.i3c_set = 0x301c,
- 		.oen = 0x3018,
- 		.other_poc = 0x3028,
- 	},
- 	.masks = {
-+		.i3c_set_poc = BIT(2),
- 		.other_poc_pvdd1833_oth_awo_poc = BIT(0),
- 		.other_poc_pvdd1833_oth_iso_poc = BIT(1),
- 		.other_poc_wdtovf_n_poc = BIT(2),
-
+diff --git a/drivers/hwmon/macsmc-hwmon.c b/drivers/hwmon/macsmc-hwmon.c
+index 1500ec2cc..14b68cf8c 100644
+--- a/drivers/hwmon/macsmc-hwmon.c
++++ b/drivers/hwmon/macsmc-hwmon.c
+@@ -221,6 +221,313 @@ static int macsmc_hwmon_read_key(struct apple_smc *smc,
+ 			*val = (long)ioft;
+ 		break;
+ 	}
++	/* unsigned 8-bit integer */
++	case __SMC_KEY('u', 'i', '8', ' '): {
++		u8 ui8 = 0;
++
++		ret = apple_smc_read_u8(smc, sensor->macsmc_key, &ui8);
++		if (ret)
++			return ret;
++
++		*val = ui8 * scale;
++		break;
++	}
++	/* signed 8-bit integer */
++	case __SMC_KEY('s', 'i', '8', ' '): {
++		s8 si8 = 0;
++
++		ret = apple_smc_read_s8(smc, sensor->macsmc_key, &si8);
++		if (ret)
++			return ret;
++
++		*val = si8 * scale;
++		break;
++	}
++	/* unsigned 16-bit integer */
++	case __SMC_KEY('u', 'i', '1', '6'): {
++		u16 ui16 = 0;
++
++		ret = apple_smc_read_u16(smc, sensor->macsmc_key, &ui16);
++		if (ret)
++			return ret;
++
++		*val = (s64)ui16 * scale;
++		break;
++	}
++	/* signed 16-bit integer */
++	case __SMC_KEY('s', 'i', '1', '6'): {
++		s16 si16 = 0;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &si16);
++		if (ret)
++			return ret;
++
++		*val = (s64)si16 * scale;
++		break;
++	}
++	/* unsigned 32-bit integer */
++	case __SMC_KEY('u', 'i', '3', '2'): {
++		u32 ui32 = 0;
++
++		ret = apple_smc_read_u32(smc, sensor->macsmc_key, &ui32);
++		if (ret)
++			return ret;
++
++		*val = (s64)ui32 * scale;
++		break;
++	}
++	/* signed 32-bit integer */
++	case __SMC_KEY('s', 'i', '3', '2'): {
++		s32 si32;
++
++		ret = apple_smc_read_s32(smc, sensor->macsmc_key, &si32);
++		if (ret)
++			return ret;
++
++		*val = (s64)si32 * scale;
++		break;
++	}
++	/* 2.14 unsigned fixed point decimal */
++	case __SMC_KEY('f', 'p', '2', 'e'): {
++		u16 fp2e;
++
++		ret = apple_smc_read_u16(smc, sensor->macsmc_key, &fp2e);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)be16_to_cpu(fp2e), scale, BIT(14));
++		break;
++	}
++
++	/* 3.13 unsigned fixed point decimal */
++	case __SMC_KEY('f', 'p', '3', 'd'): {
++		u16 fp3d;
++
++		ret = apple_smc_read_u16(smc, sensor->macsmc_key, &fp3d);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)be16_to_cpu(fp3d), scale, BIT(13));
++		break;
++	}
++
++	/* 4.12 unsigned fixed point decimal */
++	case __SMC_KEY('f', 'p', '4', 'c'): {
++		u16 fp4c;
++
++		ret = apple_smc_read_u16(smc, sensor->macsmc_key, &fp4c);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)be16_to_cpu(fp4c), scale, BIT(12));
++		break;
++	}
++
++	/* 5.11 unsigned fixed point decimal */
++	case __SMC_KEY('f', 'p', '5', 'b'): {
++		u16 fp5b;
++
++		ret = apple_smc_read_u16(smc, sensor->macsmc_key, &fp5b);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)be16_to_cpu(fp5b), scale, BIT(11));
++		break;
++	}
++
++	/* 6.10 unsigned fixed point decimal */
++	case __SMC_KEY('f', 'p', '6', 'a'): {
++		u16 fp6a;
++
++		ret = apple_smc_read_u16(smc, sensor->macsmc_key, &fp6a);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)be16_to_cpu(fp6a), scale, BIT(10));
++		break;
++	}
++
++	/* 8.8 unsigned fixed point decimal */
++	case __SMC_KEY('f', 'p', '8', '8'): {
++		u16 fp88;
++
++		ret = apple_smc_read_u16(smc, sensor->macsmc_key, &fp88);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)be16_to_cpu(fp88), scale, BIT(8));
++		break;
++	}
++	/* 14.2 fixed point decimal */
++	case __SMC_KEY('f', 'p', 'e', '2'): {
++		/*
++		 * fpe2 is only used for fan stats and fan control
++		 * so precision is not needed
++		 */
++		u16 fpe2;
++
++		ret = apple_smc_read_u16(smc, sensor->macsmc_key, &fpe2);
++		if (ret)
++			return ret;
++
++		*val = (be16_to_cpu(fpe2) >> 2);
++		break;
++	}
++	/* 1.14 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', '1', 'e'): {
++		s16 sp1e;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &sp1e);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)(s16)be16_to_cpu(sp1e), scale, 1 << 14);
++		break;
++	}
++
++	/* 2.13 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', '2', 'd'): {
++		s16 sp2d;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &sp2d);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)(s16)be16_to_cpu(sp2d), scale, 1 << 13);
++		break;
++	}
++
++	/* 3.12 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', '3', 'c'): {
++		s16 sp3c;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &sp3c);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)(s16)be16_to_cpu(sp3c), scale, 1 << 12);
++		break;
++	}
++
++	/* 4.11 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', '4', 'b'): {
++		s16 sp4b;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &sp4b);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)(s16)be16_to_cpu(sp4b), scale, 1 << 11);
++		break;
++	}
++
++	/* 5.10 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', '5', 'a'): {
++		s16 sp5a;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &sp5a);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)(s16)be16_to_cpu(sp5a), scale, 1 << 10);
++		break;
++	}
++
++	/* 6.9 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', '6', '9'): {
++		s16 sp69;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &sp69);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)(s16)be16_to_cpu(sp69), scale, 1 << 9);
++		break;
++	}
++
++	/* 7.8 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', '7', '8'): {
++		s16 sp78;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &sp78);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)(s16)be16_to_cpu(sp78), scale, 1 << 8);
++		break;
++	}
++
++	/* 8.7 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', '8', '7'): {
++		s16 sp87;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &sp87);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)(s16)be16_to_cpu(sp87), scale, 1 << 7);
++		break;
++	}
++
++	/* 9.6 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', '9', '6'): {
++		s16 sp96;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &sp96);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)(s16)be16_to_cpu(sp96), scale, 1 << 6);
++		break;
++	}
++
++	/* 10.5 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', 'a', '5'): {
++		s16 spa5;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &spa5);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)(s16)be16_to_cpu(spa5), scale, 1 << 5);
++		break;
++	}
++
++	/* 12.3 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', 'c', '3'): {
++		s16 spc3;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &spc3);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)(s16)be16_to_cpu(spc3), scale, 1 << 3);
++		break;
++	}
++
++	/* 13.2 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', 'd', '2'): {
++		s16 spd2;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &spd2);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)(s16)be16_to_cpu(spd2), scale, 1 << 2);
++		break;
++	}
++
++	/* 15.0 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', 'f', '0'): {
++		s16 spf0;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &spf0);
++		if (ret)
++			return ret;
++
++		*val = (s64)(s16)be16_to_cpu(spf0) * scale;
++		break;
++	}
+ 	default:
+ 		return -EOPNOTSUPP;
+ 	}
+@@ -263,6 +570,9 @@ static int macsmc_hwmon_write_key(struct apple_smc *smc,
+ 	/* unsigned 8-bit integer */
+ 	case __SMC_KEY('u', 'i', '8', ' '):
+ 		return apple_smc_write_u8(smc, sensor->macsmc_key, val);
++	/* 14.2 fixed point decimal */
++	case __SMC_KEY('f', 'p', 'e', '2'):
++		return apple_smc_write_u16(smc, sensor->macsmc_key, cpu_to_be16(val << 2));
+ 	default:
+ 		return -EOPNOTSUPP;
+ 	}
 -- 
-2.56.1
+2.55.0
 
