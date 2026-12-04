@@ -1,57 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796339651;
-	b=PastUBpc68+jUM6/dsIs+Oi+cSTZWh15kf6PYIFkl/4O/H5+kOpHb+7omu4CuinGfieB
-	 CMRB4WHktX7Z+XMoKGRL/s3lYPkKAEk/V9fg1oDhSWRnj2n68y1ORCbL35SlpPYuMhitX
-	 G/Hi6zSDetzFRsKlhB6QMy1oEluQw7e5NtfNdzibsJ9ZgR1BlFYc0YW3Ew52tbf8kYR/s
-	 1Qezz1w1+5ZJRydvxBroZKp1Sq6p6Vw2/3sfwOGqil1phZpDBRgGoiYWJF6zZL/eBmY/r
-	 SOo46LQ0JRaK9lhLwd9hY9sbNbfswL6ybV7xGxYk9t5Z4MbERbjHd/Z9BVJrVorkGDg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796339651;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=jSpa5nx5uaQiOczmX+8PGvtXOhMdPeKXRSOdckio7Bk=;
-	b=SbI3qAqlvs/Fyv15R6NkTu01IOevwiKsKUCn+JxD7LR98H7itDiyJ3c/+AxUnEhMwRtF
-	 ZBdsIVGFIgSrn3DJMMJN/XlgIWlCAE8oIHoUvbMf7oxG7xOhRa4pvW0+U1BNz2ecvUNFy
-	 pQIrM+2Uogytxwd82pEhYy+fVtdoxI4ZhouvlNCMwfkhD9Lev0cN8+/KIEYMRleY+a8BW
-	 YmInXncRgP97FtKFKHoKbqKQj2vfD5Zo0FnugvW+MdofKrlTvQGe4zoSLYwXebxf8dh8U
-	 7/P81JGwbLsKb1lzxCG4OUldKrdNor3G6pKofaQT5tZnUresyWaZjOtPIwxUk1hhWRA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBcsQQ8I;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796342749;
+	b=4sJmy6yMHyHqaDpqpzG5mBlM5DerciCtaJNsw5lMLwDC8Rj84S6x2Y23HFySkQkPtqPB
+	 EeR9PoCrSOZGCe0QgAR88g6mt6s3ppKqpoSnOl2Vgx1SEmFTu0sD//ksNX28+751Pc3m7
+	 uhJ8b2jmqHzl3VU7/Cj6caG872oTgwlpbtQRZ56wb7NVj8ngUb1Vp0OlZw3Mt/pNv26La
+	 UKN5zRXSWlsSe+eublcP//8oc4HpqSvW6dg9YAMpvPG8eS7pF4jBjbSrv/27f1eYSYHgG
+	 mmMG5QaBCxbKggDIpEs1CWK7Vquzd6xPK9E1FkL7Blp+XOIYckgrBnce2yia2mTDVmA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796342749;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Yswm+8W7QELR4IglEzADmmMmuJzL5g9IRSkILsE/Oik=;
+	b=KDZPKa6US+RJrhvWTiv0Xn+PZWpBleTmIzHfhL/19rChA/DohBMJwu5sy7QlKF2CGym+
+	 Xupntxn04DSEj06Ix/8Kxx0Of3L2lEhYCjphD8Zd66UksZq3xlOoLKQl5ZbORP/X0hI54
+	 FBpJtDspbf1gAe+rsgZphLTziL/17olU3/NJO0tWaiJwFH5gRpwUB2iAoX567NyOuDH9H
+	 5+waYtlnL4PLXV0HvlOgBpikQb4ZJLXCdbzjpc82OtNIuF3/UKzVtK1JZVShK1s2staIJ
+	 6EFYoDmbcamxdTEhwMLBljGOggsX+hRoaPS6moEQupseGpp6jOph8RL5trISDXn7cGg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ijGYVMj2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
+Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15B49606A32C;
-	Thu,  3 Dec 2026 23:14:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 607A8606A336
+	for <linux-gpio@vger.kernel.org>; Fri,  4 Dec 2026 00:05:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 607A8606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBcsQQ8I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C49D51F000C2;
-	Thu,  3 Dec 2026 23:14:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796339650;
-	bh=jSpa5nx5uaQiOczmX+8PGvtXOhMdPeKXRSOdckio7Bk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lBcsQQ8IOBAzhCsJt3uu/IHmbE4QspZSuj9SubiFx5g1UMlY3bEeHVclW9049Qf/Q
-	 Ciayki2+IKOn5GOGGQI0f5lJMen0oeNOvftN4NfOs3kb9KW21RrEb7IZlWYQ0eiRoy
-	 pbkwydPo3Jq5VUvyh7PdsWcDSjUmigMaSN12b6B3LG4vrSQSqdLrMaKkc0I/9mr4Bb
-	 2JDWChbttXBHurPvIHV+y+bffqzcJ7DBOBMqnbwUQpK96DHYwlhvhE5rGzB8Abm0JN
-	 Wy+CwMRv7EJ2+LellP3W91GnqGBObrN/0f3MLXACosc08Mcybw+0YPw//cVCFG3eFG
-	 9+VKkoloFARhQ==
-Message-ID: <sashiko-outbox-248781@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] gpio: mvebu: restore suspend-time irq masks under
- gc->lock
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Rosen Penev" <rosenp@gmail.com>
-Cc: linux-gpio@vger.kernel.org, linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261203225820.83277-2-rosenp@gmail.com>
-References: <20261203225820.83277-1-rosenp@gmail.com>
- <20261203225820.83277-2-rosenp@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 23:14:10 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ijGYVMj2
+Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6b47c1a3c74so432790a12.3
+        for <linux-gpio@vger.kernel.org>; Thu, 03 Dec 2026 16:05:49 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796342748; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LRmcU9amwDjZOaNRaMNXA4dvOofTj0/dvMt0ILg6dmGJ8Yq+uvNdKMkcQ23aRPs2xt
+         75CNovTpVxrhn02jA8eyJ9cI+TbkVzsEI0qZBeAsco2JndLmXMGxtGBY70OV0s4N37gl
+         ih/9Hl1wdpfL3oxzyxQaLbpSydfxNkEd/SzI0ZTaDFV8e1amuOvjmAbdpJoTs+W+/GZD
+         5rxSt7/ajty5se+MObsoHaKL44Yn+RKiiO+OgOQYb5S2FXD37cFY7t5Zn0cIBiYBKgNj
+         g2ZypdtszPRiWodWqBKqaqCOQQ47L3CzMPEy9vxoo3NWqucVdYrjsMfTSMbFJNagQcEu
+         FVQw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Yswm+8W7QELR4IglEzADmmMmuJzL5g9IRSkILsE/Oik=;
+        fh=NyeDkXhCuPiFoieSzIreCK0shE+ux1VDcqB4iLUsl68=;
+        b=Q2tu85Uj7UqQu2NYhbmYHLEtANG8a4Na9DNjvtX4JtA7KuFdi0fCiskTPThb50BOLm
+         qhsQRZCSTdywmjlFJlBFyL6QcmYWAa0DC0cf2OcsqpK/nz5cIDvE3Dw5YwVVzhmxDEYm
+         2YW9Jk6fFdzpkzwiDc2luOJsWTz9S564VfhSSE/XmHFBkaeRKDC65kbMSDN4eVsl3fXo
+         PzO7KN5ydsdP7ypC0kcmTQ+EodoAt5bZSOpJBQsHbpdikQjPOljTPp8N2kRQ/h5dzdPL
+         A7ZdwfNLUXZGdI3IxEr7NikEAVrNyy9O1n/RMSlfuepYFtB2+2QwzRdbKa5YIeL7TD74
+         vN9w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796342748; x=1796947548; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Yswm+8W7QELR4IglEzADmmMmuJzL5g9IRSkILsE/Oik=;
+        b=ijGYVMj20D4GVMpNdwlXZSzoZ/00R/qYvC6xce2xrHPz1+C3qP3B0/2XRsnvoQSfKl
+         nUDaxRvXlInWbFfhRfIdmbRKn1nlMI6YA4zlfYSh5hoihhEL0ETkC5tAs8SYKsWtg3I/
+         rr77cIaHTvozFRUzXDBKEauUHo3AMg5/04pXEUL13XajRJ9yHLE3ujTwcmnWSCJW10C4
+         qO5w9y4fn7LNyTjyDPaUoAqXgsePgef/LqadG6lUKUggnz/tPH5eAeIRCGHl9sjAmV31
+         qNv+lw38m362+M1xMGkLFeoL9coR4C0jCObEZaOoL1FNLEY0EmQys3EHvBQ9sMew1B1v
+         oINg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796342748; x=1796947548;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Yswm+8W7QELR4IglEzADmmMmuJzL5g9IRSkILsE/Oik=;
+        b=Fuh4uYRqUITZR6WwwQ3GhWGEhW/k3pATNf+vfu/ljEtX6NNv62SoPTIICMvVlIT7oA
+         TRN0mpUmSS07GX2dM2VJz9sObvTk/7BHlAKHjD9cD2nQe99s7I+18XOBv9a3wmI++0pY
+         OBv96sjl53TUTfAJBsCK45VbgWoF5nwwyVGm1fKfUVGnuhZTq1oZWVb4VTAcvCSWz6vX
+         WYvfvFlvRDHZCGdOyMQXijBJ2gpi9LfTLvhT+Pa/461Elwc/fGUksDdGFZ6I5r3qhaAi
+         woyRTcmwSffX12VqeMwKdB+B3I7hE9Q6ibXsI3aKCqbz6wLwHDqJyBNd+O3bdO9fS8tR
+         arSg==
+X-Forwarded-Encrypted: i=1; AL+hErFmnThhu5M3mftEPKJ1n//5DCkPt64NAdsNalxRtmnY/dm8g3ssCkCEeFOQ45yGLjKnCSt58WGboFiA@vger.kernel.org
+X-Gm-Message-State: APuU4Z+TTpVGcD9nXng6eUORgUKmuWs3B1GRKE2Yj00eVFuMtGFtVPZN
+	2GMO6nzOgpJx6qTgudpm5aqTFKvijxW52t1gA09Fcze75O1yKc8L0UFYmefbHCKTsBYQkX4Egea
+	gZRt9sppsVDVCO60U0agWBvLoZoj9NzE=
+X-Gm-Gg: AZFdTZcydEewjkigzs16cTcK4+AkAXrzZz+C81lTRqci2DYigj9Cminr5R1RyLY9JGX
+	XrzlPsG1Y6iVVxKsfAYdEUnl8yqnHQ9RP9aKSHm0TLy/3tX/QbkK1YcH3BpvkJk8PG7gNPe+HeK
+	qe5l2dPYg4b2kFq5NZKi8pB9VRAMdoisbAd6nTu4O09Qw5IKOzeIP0pQeQDUEHKY3nyMhHD3Pqk
+	s4JpaRtl9FO5ZyRvJ2HsuMZhCrV8/Wv4LI6dByVymgZ1GW/Oq1khxiY4CTeOIX+Ip/vVDVxWogP
+	TxyU/C8JbWg5t77g8flvdam83DnC/QALUhtomb/qBMg4iNwTonMSLyOSXtBscyJrX1wUCKnGcjB
+	MdRLNeAA6l6OnU6S+C/KgJGYo8mfAkwk+uuyUlGqwkjnfqjvNNCkNDvlf5lzvbvIvr1qIkWWb9r
+	KcPv77D4VT0L0QlCnPkJFWgEC8V0LqzeorWpv9UIZLcumGnmsuvFcw8TbpKhax+Iyl7xpEToROO
+	cvP/FqWbNmBA3Xf/GUF298WH/VvCd/Bmp92f2TWMczNB7c5Lg==
+X-Received: by 2002:a05:6402:c9c4:b0:6ac:c1fc:8a98 with SMTP id
+ 4fb4d7f45d1cf-6bcc225a1demr232302a12.42.1796342747686; Thu, 03 Dec 2026
+ 16:05:47 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -60,101 +105,53 @@ List-Subscribe: <mailto:linux-gpio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20261203205606.3905705-1-lee@kernel.org> <20261203205606.3905705-4-lee@kernel.org>
+ <8d62ea51-d733-4720-b6ef-96ce81a3cbd6@lunn.ch>
+In-Reply-To: <8d62ea51-d733-4720-b6ef-96ce81a3cbd6@lunn.ch>
+From: Rosen Penev <rosenp@gmail.com>
+Date: Thu, 3 Dec 2026 16:05:36 -0800
+X-Gm-Features: Aa3M54qqN0EKqUBZxlTbDLNiyMKkHFN3UDjNS6qar1JZdxrVLNmNK3vFAquXYvg
+Message-ID: <CAKxU2N8KdVR34K7nM68D8m5UMHkE4bpsW4OkCfYJSAdGO2ns=A@mail.gmail.com>
+Subject: Re: [PATCH 03/10] gpio: mvebu: Clear chained IRQ handlers on unbind
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: Lee Jones <lee@kernel.org>, Linus Walleij <linusw@kernel.org>, 
+	Bartosz Golaszewski <brgl@kernel.org>, Thomas Petazzoni <thomas.petazzoni@free-electrons.com>, 
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, Arnd Bergmann <arnd@arndb.de>, 
+	Jason Cooper <jason@lakedaemon.net>, linux-gpio@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] gpio: mvebu: mvebu_gpio_resume() nests spinlock_t under raw
-  gc->lock
-It also noticed 1 related pre-existing issue this patch does not
-introduce:
-- [High] gpio: mvebu: dropped unmasked IRQs in mvebu_gpio_resume() [1]
---
+On Thu, Dec 3, 2026 at 2:11=E2=80=AFPM Andrew Lunn <andrew@lunn.ch> wrote:
+>
+> On Thu, Dec 03, 2026 at 08:55:01PM +0000, Lee Jones wrote:
+> > mvebu_gpio_probe() installs chained IRQ handlers pointing to the
+> > devm-allocated mvchip structure, but neither sets suppress_bind_attrs
+> > nor removes the chained handlers on unbind.  Unbinding the device tears
+> > down mvchip->domain and frees mvchip while mvebu_gpio_irq_handler()
+> > remains registered.
+> >
+> > Register a devm cleanup action after installing the chained handlers to
+> > clear each bank IRQ handler before the IRQ domain, GPIO chip, and
+> > mvchip are torn down.
+> >
+> > Fixes: fefe7b092345 ("gpio: introduce gpio-mvebu driver for Marvell SoC=
+s")
+>
+> Does this bother anybody?
+The issue is, Sashiko is enabled in most places. If not merged, it
+warns on other unrelated patches, preventing merging for small
+obviously correct patches.
 
-commit 2b335edf3e9a01fe8cd24e622c3bca3a7c7c7760
-Author: Rosen Penev <rosenp@gmail.com>
-
-gpio: mvebu: restore suspend-time irq masks under gc->lock
-
-This commit moves the suspend-time IRQ mask register restoration in
-mvebu_gpio_resume() into a helper called under gc->lock so it cannot race
-with concurrent mask or unmask handlers.
-
-> diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
-> index 6c2bcc5d749cc..c202b946f595e 100644
-> --- a/drivers/gpio/gpio-mvebu.c
-> +++ b/drivers/gpio/gpio-mvebu.c
-> @@ -996,6 +996,45 @@ static const struct of_device_id mvebu_gpio_of_match=
-[] =3D {
->  	},
->  };
-> =20
-> +static void
-> +mvebu_gpio_restore_irq_masks(struct mvebu_gpio_chip *mvchip, u32 level_c=
-ache,
-> +			     u32 edge_cache)
-> +{
-> +	int i;
-> +
-> +	switch (mvchip->soc_variant) {
-> +	case MVEBU_GPIO_SOC_VARIANT_ORION:
-> +	case MVEBU_GPIO_SOC_VARIANT_A8K:
-> +		regmap_write(mvchip->regs, GPIO_EDGE_MASK_OFF + mvchip->offset,
-> +			     mvchip->edge_mask_regs[0] & edge_cache);
-> +		regmap_write(mvchip->regs, GPIO_LEVEL_MASK_OFF + mvchip->offset,
-> +			     mvchip->level_mask_regs[0] & level_cache);
-> +		break;
-
-[Severity: High]
-This problem wasn't introduced by this patch, but can bitwise-ANDing with
-the suspend-time snapshot in [1] silently re-mask an IRQ that was
-enabled during early resume?
-
-If a driver disables its IRQ before suspend, the saved mask register
-records 0.  If it then calls enable_irq() during resume_noirq, the line is
-unmasked and set to 1 in the cache, but mvebu_gpio_resume() later writes
-0 & 1 to hardware and silently drops subsequent interrupts.
-
-[ ... ]
-
-> @@ -1069,50 +1105,18 @@ static int mvebu_gpio_resume(struct platform_devi=
-ce *pdev)
->  	 * unmasking one behind its back leaves an asserted level line that
->  	 * nobody masks. Restore only bits the irqchip cache still has set.
->  	 *
-> -	 * Snapshot the caches under the raw spinlock, but release it before
-> -	 * the regmap writes below: regmap_write() takes a sleepable lock on
-> -	 * PREEMPT_RT.
-> +	 * Hold gc->lock across the writes so the restore cannot race the
-> +	 * mask/unmask handlers, which update the cache and write the mask
-> +	 * registers under the same lock.
->  	 */
->  	if (mvchip->domain) {
->  		struct irq_chip_generic *gc;
-> =20
->  		gc =3D irq_get_domain_generic_chip(mvchip->domain, 0);
-[ ... ]
-> +		guard(raw_spinlock_irqsave)(&gc->lock);
-> +		mvebu_gpio_restore_irq_masks(mvchip,
-> +					     gc->chip_types[0].mask_cache_priv,
-> +					     gc->chip_types[1].mask_cache_priv);
->  	}
-
-[Severity: Medium]
-Can calling regmap_write() under gc->lock sleep on CONFIG_PREEMPT_RT or
-trigger a lockdep invalid wait context splat on Armada 7K/8K?
-
-At this commit, mvebu_gpio_probe_syscon() still uses the parent syscon
-regmap, whose syscon_regmap_config does not set use_raw_spinlock.
-mvebu_gpio_resume() -> mvebu_gpio_restore_irq_masks() -> regmap_write()
-therefore acquires a regular spinlock_t inside raw_spinlock_t gc->lock.
-
-Because commit "gpio: mvebu: use a raw-locked regmap on Armada 7K/8K too"
-later in the series switches Armada 7K/8K to a raw-locked MMIO regmap,
-ordering that commit before this one would avoid the intermediate
-bisection regression.
-
-[1] https://sashiko.dev/#/bug/linux-21cc7884-41c0-4b66-ad75-b626faddba53
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203225820.8327=
-7-1-rosenp@gmail.com?part=3D1
+It's very annoying yes, but there's also a lot of technical debt.
+>
+> https://www.kernel.org/doc/html/latest/process/stable-kernel-rules.html
+>
+> This patch is from 2012. If it did bother somebody i would of expected
+> it to be fixed by now.
+>
+> Linus has been pushing back on patches like this, and i don't think
+> stable is justified here.
+>
+>         Andrew
