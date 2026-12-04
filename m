@@ -1,54 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.207
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796396228;
-	b=bV+uuxOqtl0x+7UYerfX5UrToCTIhz5JqPH6/xHeRmQefJLIb06YsBL4GZYN9JAk3O2V
-	 +x+PLb3RZ20yrQbhD8h29+bGkHcmK1bY/9MCX3VxRwElFsi4qxmHCwdLWzpJH0bYk4f+Q
-	 7e61DqxzGE+6EV57/t6NZcERtMuUf0J1xQ/iRI5oo/0fs1FSBdWUAkUssr2h1yEU0ZNOc
-	 Oaa/uJXYXruBonBRlCryXPW+W18qmp6QmZUZHtOsVgvZq+XQG0nUPTbjPEumN4dEnjaUx
-	 On8bJwPHN3mRCzuoGQNlcoYvZUpEYkUZgun+Yab1Z6ySZdmJ8nI8r1dmHt7AVq6vUkA==
+	t=1796396587;
+	b=ekA7WdmgcCtbO/M/5ahu7hjazDwK7wM+NPnh4fczTYooTaG4AVv78ZHHJPNzkNY7jpMh
+	 RgFGk4dGYog4zXMt3/h6IJL8MnM+Wy84ofyMyRnwsWTYtdUlvWTX9vELC4DpAvs85ueBP
+	 NjtAIJ1D+Egg/AHv7PAYs+H9veQp8ME5dhfbtCvt43n+gFvllGpY0bMSQfENPrgyKYrFG
+	 IPewPWl9ZSB7fC4UFNK2xmeK/nq299xfia2SU2g0SoSlrNC7INZF8Ya2sfBZVnyuqQJqw
+	 KiXZIlyLt/TbaaR/pJbZ87aRzfFePTS6EMdbqX8MuqxPfMXLYCxze7WXTkOwcmEXs7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796396228;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=5qrttvcxnckYT6W/9+zd48NRVKEEHM3ZSzsPRiFEViA=;
-	b=RdynRISwRW/q9MUATIn+I13eDNJE7eHGVYq+DHLapbna0ha/Vohe0pN/IY/19gn4DS+4
-	 VHGA3Efd5bogp2/5rcL5ZrKN1sz1IeM318s2gN/FYtoD/AVJ9xnmjR2BfKdduXpoogpof
-	 Bo2DyUZEn72GZJfGrsmF8wkiNROugfNh43E7fLoxUL4N8/Ey0UAlQWrlu70Bw4Yedf0hu
-	 pcfNOPNIBNVMwPYy9Z+Jz+gsMoTpShylkjj8/55Rxa3GEqozLP3F9yrgCOU2UF7VodYu0
-	 cUlYGGu59drgcQ/rCW21BTiJ82XGpEkRpul7rrs5Ufy2uU7KPS9Bwr+0hg9I8sXQBCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796396587;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=PUbtBKx8dKkVfXz9dkGsBPJZUzv8I6Jdgq+zJaJbRbg=;
+	b=ZnnkeLiPs5KpO7hAwJVJ2gFuacuR1KneFBB3sPTZKOTUWS+0iJN4piw6EUVtOQPmVX0B
+	 O7cVEH5vRv4mnFh3Awa72yNjd0NUkx/O0uJMynu7glbRinwct8wX4ftOCPHeclJ6JJKPn
+	 pQdySh/VQoOtQ3LrcYiOUI+4GsGOn33mC5n/32FQeKGcsybMWdiK4ronZozQpjzDmVDav
+	 VPlp0Yw0q/O3T4k4Y+SErTKDb2XiPJ5PbU2RfEIzUXxyGFVUCDcO00zqTexeGvoAoxWH/
+	 4Bcrw3MhdSbEpZrFnBhoCYmcIQwVTbA3iF/b9BEVTIdklcdJA/NjFpkQ6RjfA3ImlHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="uiWnPu6/";
-	arc=none smtp.remote-ip=95.215.58.207
-Received: from mta1.migadu.com (out-207.mta1.migadu.com [95.215.58.207])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=coqGR7cX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6496E606A69C
-	for <linux-gpio@vger.kernel.org>; Fri,  4 Dec 2026 14:57:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6496E606A69C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0624E606A322;
+	Fri,  4 Dec 2026 15:03:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uiWnPu6/
-X-Envelope-To: linux-gpio@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=7wxoQOrcbYufVPrEZ3eLtNmHZ7sefa7dN5CF0Y6N3ZI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796396224; v=1; x=1797001024;
- b=uiWnPu6/p9gJ3dwbqFi7Kp3sVIi3phw+YKTpHAF5h/y1ZLv58l5NYc2vFbP4T+qux2lzjHKm
- BkQQ0cDNps0g/9uIbC/af/n36qF4szCBakxPUMwAD1RyH56iFK2o7ExTm1MiJkAdHBMFyouC3YK
- MznQDLtvD4Ph8c+Fl80Yq9pA=
-X-Envelope-To: linux-gpio@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id fb8099c699a7548d;
-	Fri, 04 Dec 2026 14:57:04 +0000
-X-Mizu-Trace-ID: fb8099c699a7548d
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <185f1d2a-fdf8-44f5-95b4-148dade83930@linux.dev>
-Date: Fri, 4 Dec 2026 20:26:48 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=coqGR7cX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48F711F000C2;
+	Fri,  4 Dec 2026 15:03:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796396586;
+	bh=PUbtBKx8dKkVfXz9dkGsBPJZUzv8I6Jdgq+zJaJbRbg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=coqGR7cXK4tY/pPHIbArXCY130dr4y/iEgoVf3ePBwi+yRbJ9WkL57/Vy7YxqJoyK
+	 RJmx/cJFfcT6pJCcwBrDlsOZvQtKUyeJFzGCxk76ICbilIQN9LpNXzrcb9t1WKnC0J
+	 UA0AJpEH4y1OfY2vAKfMfgLrLqesJDL1kcX7HzlYp8upnJZ1LKEGQ7X2iRWxyn86hP
+	 o+CcrZCvbqO+mJ4jdyzcbJBTcmxxAhOooy4ufvDKb8aYMR1OIXq4L7EKQ9XD/Zm3uP
+	 6Mll6garnvvPcA5XF/nn+keFFZ+ocjCLlSivMej8a7F0fphFWQS5vi4dkzdTJzzj9j
+	 ra+47Od45XUfg==
+Message-ID: <sashiko-outbox-250051@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 03/13] pinctrl: berlin: enable module build support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jisheng Zhang" <jszhang@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261204140732.31223-4-jszhang@kernel.org>
+References: <20261204140732.31223-1-jszhang@kernel.org>
+ <20261204140732.31223-4-jszhang@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 15:03:05 +0000
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -57,85 +59,117 @@ List-Subscribe: <mailto:linux-gpio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 11/14] acpi: disable battery and adapter for x86 apple
- machines
-To: Andy Shevchenko <andriy.shevchenko@intel.com>,
- Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
- Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
- Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
- Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
- Griffin Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Sebastian Reichel <sre@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Wim Van Sebroeck <wim@linux-watchdog.org>,
- Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
- Roberto Sassu <roberto.sassu@huawei.com>,
- Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
- Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
- James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
- linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
- asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-leds@vger.kernel.org, mfd@lists.linux.dev,
- platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
- linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
- linux-security-module@vger.kernel.org
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-12-atharvatiwarilinuxdev@gmail.com>
- <axLJYvPr8XmszLZg@ashevche-desk.local>
-Content-Language: en-US
-From: Aditya Garg <aditya.garg@linux.dev>
-In-Reply-To: <axLJYvPr8XmszLZg@ashevche-desk.local>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] pinctrl: berlin: PINCTRL_BERLIN remains bool and built via
+  obj-y
+- [Low] pinctrl: berlin: unrelated pinconf changes mixed into module
+  build commit
+- [Low] pinctrl: berlin: pinctrl patches not split out as requested by
+  maintainer
+--
 
+commit 3e5d5d3d1e00faf42d4508d236eb2eb377780414
+Author: Jisheng Zhang <jszhang@kernel.org>
 
-On 04-Dec-26 07:38 PM, Andy Shevchenko wrote:
-> On Fri, Dec 04, 2026 at 08:12:51AM -0500, Atharva Tiwari wrote:
->> When macsmc-power is enabled on an Intel Mac, skip acpi-sbs
->> and the ACPI battery and adapter drivers, since macsmc-power
->> now provides them. This avoids duplicate devices.
-> 
-> ...
-> 
->> +	if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
->> +			IS_ENABLED(CONFIG_MACSMC_POWER) && x86_apple_machine)
->> +		return -ENODEV;
-> 
-> 
-> This is a hack. And it's even indented wrongly.
+pinctrl: berlin: enable module build support
 
-Do you have a better idea to avoid using duplicate devices?
-> 
-> ...
-> 
->> @@ -664,7 +668,6 @@ static int acpi_sbs_probe(struct platform_device *pdev)
->>  					acpi_battery_add(sbs, id);
->>  		}
->>  	}
->> -
->>  	if (!sbs->manager_present)
->>  		acpi_battery_add(sbs, 0);
-> 
-> What the heck is this?
-> 
-> ...
-> 
-> Please, read what you is about to send,
-> 
+This commit converts berlin_pinctrl_build_state() allocations to devm_*
+helpers, exports berlin_pinctrl_probe() and berlin_pinctrl_probe_regmap(),
+and adds module metadata to drivers/pinctrl/berlin/berlin.c.
 
+> diff --git a/drivers/pinctrl/berlin/berlin.c b/drivers/pinctrl/berlin/ber=
+lin.c
+> index 8a612ce2d1d36..9337de1973af9 100644
+> --- a/drivers/pinctrl/berlin/berlin.c
+> +++ b/drivers/pinctrl/berlin/berlin.c
+
+[ ... ]
+
+> @@ -326,6 +322,7 @@ int berlin_pinctrl_probe_regmap(struct platform_devic=
+e *pdev,
+> =20
+>  	return 0;
+>  }
+> +EXPORT_SYMBOL_GPL(berlin_pinctrl_probe_regmap);
+
+[Severity: Low]
+As reported by Linus Walleij on v2 [1], should the pinctrl patches be split
+out and sent separately for the pinctrl tree?
+
+The core Berlin pinctrl patches have no build-time dependencies on the rest
+of the series, and commit "pinctrl: berlin: add Synaptics SL2610 pin
+controller support" only references MFD_SL2610_SYSCON in Kconfig.
+
+>  int berlin_pinctrl_probe(struct platform_device *pdev,
+>  			 const struct berlin_pinctrl_desc *desc)
+> @@ -340,3 +337,7 @@ int berlin_pinctrl_probe(struct platform_device *pdev,
+> =20
+>  	return berlin_pinctrl_probe_regmap(pdev, desc, regmap);
+>  }
+> +EXPORT_SYMBOL_GPL(berlin_pinctrl_probe);
+> +
+> +MODULE_LICENSE("GPL");
+> +MODULE_DESCRIPTION("pinctrl library for Synaptics SoCs");
+
+[Severity: Medium]
+Can berlin.c actually be built as a loadable module with these changes?
+
+PINCTRL_BERLIN in drivers/pinctrl/berlin/Kconfig is still bool, so selecting
+it from a modular SoC driver such as PINCTRL_SL2610 forces berlin.o into
+vmlinux instead of building berlin.ko.
+
+In addition, drivers/pinctrl/berlin/Makefile still uses obj-y +=3D berlin.o
+instead of obj-$(CONFIG_PINCTRL_BERLIN) +=3D berlin.o.  When PINCTRL_BERLIN=
+ is
+tristate, drivers/pinctrl/Makefile descends via obj-m and drops obj-y, so
+berlin.ko is never built and modular SoC drivers fail to link.
+
+> diff --git a/drivers/pinctrl/berlin/berlin.h b/drivers/pinctrl/berlin/ber=
+lin.h
+> index 7e7096842eda0..8ff70d682593a 100644
+> --- a/drivers/pinctrl/berlin/berlin.h
+> +++ b/drivers/pinctrl/berlin/berlin.h
+> @@ -20,6 +20,8 @@ struct berlin_desc_group {
+>  	u16				offset;
+>  	u8				bit_width;
+>  	u8				lsb;
+> +	u16				conf_offset;
+> +	u8				conf_bits;
+>  	struct berlin_desc_function	*functions;
+>  };
+> =20
+> @@ -28,6 +30,19 @@ struct berlin_pinctrl_desc {
+>  	unsigned			ngroups;
+>  };
+> =20
+> +#define BERLIN_PINCTRLCONF_GROUP(_name, _offset, _width, _lsb,		\
+> +		_conf_offset, _conf_bits, ...)				\
+> +	{								\
+> +		.name =3D _name,						\
+> +		.offset =3D _offset,					\
+> +		.bit_width =3D _width,					\
+> +		.lsb =3D _lsb,						\
+> +		.conf_offset =3D _conf_offset,				\
+> +		.conf_bits =3D _conf_bits,				\
+> +		.functions =3D (struct berlin_desc_function[]){		\
+> +			__VA_ARGS__, { } },				\
+> +	}
+> +
+>  #define BERLIN_PINCTRL_GROUP(_name, _offset, _width, _lsb, ...)		\
+>  	{								\
+>  		.name =3D _name,						\
+
+[Severity: Low]
+Do these pinconf additions belong in commit "pinctrl: berlin: add optional
+pinconf support" instead?  conf_offset, conf_bits, and
+BERLIN_PINCTRLCONF_GROUP are unrelated to module build support and are not
+mentioned in the commit message.
+
+[1] https://lore.kernel.org/r/CAD++jL=3DTE0pF60vR-Y=3D=3Dz2LDfs4n2rvfZ5FMOu=
+EoFsD2PwMXhw@mail.gmail.com
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204140732.3122=
+3-1-jszhang@kernel.org?part=3D3
