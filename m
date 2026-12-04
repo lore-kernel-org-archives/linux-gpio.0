@@ -1,57 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796401451;
-	b=nFzWZP+/UOmbpyNcgUNjr3rT5r40gk7+IHc/bAHCMuo19jGCr5fwWXB52fbzEs7dTwnZ
-	 WiHuS7lvrMo9q8ltzDZOMngpOGYI/sX0VxJ21bINLygIrvJaybUsZ8eUCcJr4ZyDnIo8J
-	 klRKQluskgPbANxX8x7Wwze+1CZK4D35K8iVfOvj+Av3qwDUNLNOIXG40F/+0gYGbcm/f
-	 8yNo0Se4Zn4UUEXqlQTVQ5Peza6HnhiOkSDW6KXOUdLVuaokRmrBN5iMwEMdVmSELXfr3
-	 r4N7NytK3BjjBVOp5Ao62y2w3rWAyy9ddJ0iMfoenMQB3+090e9JffcLgZAvGRJGyvQ==
+	t=1796402755;
+	b=ZgAIPOzHEblaX3i78xVWkxmNo/y3P7DfOWLtfAR12R+GrmxizCZbvFe717vHQ/owPXsQ
+	 R3rStZ4bB6AAZTdlh0xMEwyv4BGl3/OKyO9KZp48bdkkJp2A4hCNWc4BhbE+HCHLz+QeN
+	 AiQ1Z2OPmNEDQ0GmE1U28TU3GLMqDQlInHRkqYPFm9Ex8UtNptpJVRkqWq2B5r3hgo4TL
+	 z9RJ49K9krleParliNKPTAyhT5w7txyYd9E/C1c0vcD6193dfEzOG3Oahi/XzZUP42pIm
+	 A9ccXW4ruoem/7g4oD9Q0OAsUzs1Pb9hnY9t0TI1DM8km1ZJkExM90fCDbNY8Gk6pgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796401451;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=MT5tI1/f0BE43q0dppLdQj64W+EBMoenoUkM6/09P70=;
-	b=KjL6b1Z4YHwFZuXPnXourdwd+JJZMpwZoeoyjQZEYqcK3vUuBmKUxkqVPaKEQT4y5mks
-	 thE775Kao196s5Wh/UUJPmxTItngscVYgsi/O1UP1+kJBXc7mKNcJgI2BtLpymow1JJZU
-	 TpRBukBpuvDUc6ksrIiMtt6EmlAiLaqsDm/1vco9YRIU+AgB+52Azms83qGlMBxq2Cxyy
-	 LDiMadrwnTzJP/97++7CpIv1qXkPNlhw3RHrgG6HWWUsn1XWw3U4Lmj8Inx15D2gb4XxA
-	 GdMzmzEm50+JcabgutwLNS2Y119EnQgzQymh6YLMBNqpRNLzxa5LvoEZKIQHTQoCFXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796402755;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=MW8qvPw9zl8vc+Pezycd3f9EIPvE653AK2g4Pmu6ZPA=;
+	b=tgqCZKaABsARqo7ZmmJcvgmg0egEZ7MClaWamljlxrbVG/6aO39i2UAKZNJOPTTTd3T7
+	 SR4OqXqYqnxX6jgb+MSRnfFfeqxpU5Dw/jcH4/q8/OlaIufnuorpmaxkjtJ8MIC3JgCXb
+	 28JxFCo1Z+VgB55h3QiM35P3a717N3fQEAvNcPAiuSV2v/tZFM5i8Hi6DChZIYzMHMk5E
+	 6gVfpgCPnqr1LSY3eoV7EfQyGoxTuMOYudg9CHtWY0YaBhiFPiWMnR7FtY6EWCXKJUL0X
+	 mbsUwnbOic8sQTtL/fRHvSPzRELF8Y6rS9uHLfP8HW1RJ7qmVb5M9OAmPaufNFAiWTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OslqIiTl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5TyWDZW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 401EC606A322;
-	Fri,  4 Dec 2026 16:24:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08D84606A322;
+	Fri,  4 Dec 2026 16:45:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OslqIiTl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 894041F000C2;
-	Fri,  4 Dec 2026 16:24:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5TyWDZW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AFBD1F000C2;
+	Fri,  4 Dec 2026 16:45:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796401450;
-	bh=MT5tI1/f0BE43q0dppLdQj64W+EBMoenoUkM6/09P70=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OslqIiTlrUlsFPZElBtVRb+qrw6mjnp3GO/7/PpORSFBQinSx9JpOZVSFUT7FPDTa
-	 iQE2iY612lsqViDxrj76rGrTfd+5WlwUvGfy6LRpeD3qTzsTjrvMT/NYSFlRyjajzB
-	 nsHAme9rEr3YXJDJPJuaa6mcYkr3ChCZhyuG9Cp42Z6gNmYhp4aOA+EUqbnH37Nplm
-	 I/AiP4Pyi0crkTpcAGsvZZoNwHWxb2ZaiBgyRNB6ys0DvoRhsdjkBJSw53NncjJ0j7
-	 +nXpjKVOnzrNWeO/wgDdJyAqlHyGTKgvcby6fKIUctK0we97HNKyO7hE1ZTUEKKn8U
-	 5k+OqHi7X9RuQ==
-Message-ID: <sashiko-outbox-250182@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 07/13] reset: add Synaptics SL2610 reset controller
- support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jisheng Zhang" <jszhang@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261204140732.31223-8-jszhang@kernel.org>
-References: <20261204140732.31223-1-jszhang@kernel.org>
- <20261204140732.31223-8-jszhang@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 16:24:10 +0000
+	s=k20260515; t=1796402754;
+	bh=MW8qvPw9zl8vc+Pezycd3f9EIPvE653AK2g4Pmu6ZPA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=j5TyWDZWYLHELwIkHBCNBa4YYkd1SHW1mkA+ipGzs5votg/5OJO8kLKfaOj2vY0Ln
+	 3PCcqfNpm9vMhvdAjFJWcwn/YA7jeW/HlKFU8tGM11z4JDe99IihcOYg3daN96huAP
+	 EizPazCGI5dOHI5RjdKSq40VO9s+CWinw4FJCupHsNA7G5ifMxYWjya0hHu9IWBU3u
+	 IWPGXSc2NYf2JJ76hOXIcpv+iO+a3qFZLjLhS1SmZCiHKaDqvfo+gJxp52cHTAH9j3
+	 jF1+E8V3U5jtLtVX3paAPBQr3d5gdSOoFXWtelQpJ29o28zcJ2NxpgIV3qzEmHloij
+	 lSlAWSHaTs4zA==
+Message-ID: <a5825a4c-8a5a-46f8-b3be-1f59b35b416d@kernel.org>
+Date: Fri, 4 Dec 2026 17:45:41 +0100
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -60,78 +50,74 @@ List-Subscribe: <mailto:linux-gpio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 01/14] treewide: Add backend for macsmc
+To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
+ Aditya Garg <aditya.garg@linux.dev>, Bjorn Helgaas <bhelgaas@google.com>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
+ Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
+ Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+ Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
+ David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
+ Griffin Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Sebastian Reichel <sre@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Wim Van Sebroeck <wim@linux-watchdog.org>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
+ Roberto Sassu <roberto.sassu@huawei.com>,
+ Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+ Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
+ James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
+ linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
+ linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
+ asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-leds@vger.kernel.org, mfd@lists.linux.dev,
+ platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
+ linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
+ linux-security-module@vger.kernel.org
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-2-atharvatiwarilinuxdev@gmail.com>
+Content-Language: en-US
+From: Sven Peter <sven@kernel.org>
+In-Reply-To: <20261204131619.5059-2-atharvatiwarilinuxdev@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] reset: sl2610_reset_reset() uses regmap_set_bits() RMW on
-  pulse reset bits
-- [Medium] reset: sl2610_reset_probe() dereferences NULL
-  platform_get_device_id()
---
 
-commit ce7199e60b6a12fd2ab39a73fe98cf4ce93b1945
-Author: Jisheng Zhang <jszhang@kernel.org>
 
-reset: add Synaptics SL2610 reset controller support
+On 04.12.26 14:12, Atharva Tiwari wrote:
+> Split the Apple SMC driver into a common core and a backend
+> that handles the actual communication. The existing RTKit
+> code moves to its own backend, and nothing changes for
+> Apple Silicon.
+> 
+> This lets the same SMC drivers run on other kinds of
+> hardware, starting with Intel Macs, as a replacement for
+> applesmc.
+> 
+> Tested-by: Ihor Odainyi <pv4k@odayny.com>
+> Tested-by: Antoine Sidem <sidemantoine@gmail.com>
+> Tested-by: Aditya Garg <aditya.garg@linux.dev>
+> Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+> ---
 
-This commit adds a reset controller driver for the Synaptics SL2610 SoC and
-MCU system controllers, handling both pulse and sticky reset lines via the
-parent syscon regmap.
+Why is this is a single patch? That makes review very hard and I'm 
+pretty sure there's no need for "treewide: " here. You probably want at 
+least few mfd patches that prepare the split, then one that moves the 
+rtkit stuff to soc/apple and then probably another patch to add the ACPI 
+specific stuff that's in this commit. And the gpio changes here probably 
+should be separate as well.
 
-> diff --git a/drivers/reset/reset-sl2610.c b/drivers/reset/reset-sl2610.c
-> new file mode 100644
-> index 0000000000000..dc55a05d29d89
-> --- /dev/null
-> +++ b/drivers/reset/reset-sl2610.c
-> @@ -0,0 +1,224 @@
 
-[ ... ]
+Sven
 
-> +static int sl2610_reset_reset(struct reset_controller_dev *rcdev,
-> +			      unsigned long id)
-> +{
-> +	struct sl2610_reset_priv *priv =3D to_sl2610_reset_priv(rcdev);
-> +	const struct sl2610_reset_cfg *cfg =3D &priv->cfgs[id];
-> +
-> +	if (cfg->sticky)
-> +		return -ENOTSUPP;
-> +
-> +	return regmap_set_bits(priv->regmap, cfg->reg, cfg->bit);
-> +}
-
-[Severity: Medium]
-Can regmap_set_bits() skip the pulse reset or reset sibling peripherals her=
-e?
-
-regmap_set_bits() calls regmap_update_bits_base() with force =3D false, so
-_regmap_update_bits() skips the write when cfg->bit already reads as 1 and
-returns 0 without pulsing the reset.
-
-It also writes back orig | cfg->bit, which re-triggers any sibling peripher=
-al
-bit in SL2610_GBL_PERIFRESET or SL2610_GBL_APBPERIFRESET that currently rea=
-ds
-as 1.  Using regmap_write() with cfg->bit (as in berlin_reset_reset()), or
-regmap_write_bits() if other bits must be preserved, avoids both issues.
-
-[ ... ]
-
-> +static int sl2610_reset_probe(struct platform_device *pdev)
-> +{
-> +	struct device_node *parent_np =3D pdev->dev.parent->of_node;
-> +	struct sl2610_reset_priv *priv;
-> +	const struct sl2610_reset_data *data =3D
-> +		(void *)platform_get_device_id(pdev)->driver_data;
-
-[Severity: Medium]
-Could platform_get_device_id(pdev) return NULL here?
-
-When a platform device is bound via sysfs driver_override, platform_match()
-returns early via device_match_driver_override() without calling
-platform_match_id(), leaving pdev->id_entry NULL and causing a NULL pointer
-dereference.  Check platform_get_device_id(pdev) for NULL and return -ENODE=
-V.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204140732.3122=
-3-1-jszhang@kernel.org?part=3D7
