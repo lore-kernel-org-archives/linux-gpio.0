@@ -1,62 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.10.4.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796349165;
-	b=2lRsCJQbC8c2l8DaeDpaLbh53n/hzdWuber1ahYYpdASI4GWB3XWAiDK2aWDcl/XZJdl
-	 cghOrFcAylVicgz1dS1bfCTcBZ0DdDTF1jE7fssiu0CMZBsyTzXEv0tmUrQSxnD2GaXXD
-	 V0M9LCOLmOs8BwfS7NGYoqOrHBMfrtepjDRUy/YYTcqwKBqhG4mPPLWftUxU3nQIz7CuE
-	 b8o9Zhac9ZnfY/eaMmXb2dnH1PiJIKO74gpbpRMBc9yH0Q1ZbTXzEDryji86Hj4tFR/gD
-	 fUotPR0deZ/2ESXhJIfhC6w97dF4rE3Nt+eqoJs0q6i/EY7I3q+T5mKavUwxlTqIX/Q==
+	t=1796350563;
+	b=ornwzIan+ekmOaSLrtr6YamtUOBcHnuCBSrMvBTEQMx9pe3ksESgXjV7YKDiZQttu0u0
+	 +1UYdiSJT7jtR1qr7rTiI5bznNczHXOebfYpEIJwylozYtHwlF9BRjckwpSZqWnagPh9m
+	 BPzyQXGsad0Hkx+PB79KafqpvQWhtzxK8JwCVnvy3gGd0E7UlqROgatWEuCute1IJrWNh
+	 xZGwlAcL3Tm7bAxD6OGQGkb2ijh6ICHLvFb/POAnJhLViU8Ebc+umWNtggGudm0qzwC4p
+	 3mTvt2OtNBhNas++GjZif3fs2A0OVYx3AjH+gUXPSAEOqr7A3NIR2Zpgc0h1KmIaEeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796349165;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=2/pI6CW9KHIrMn18e1qa65WaA9usFohTxTN0SSUUKnc=;
-	b=1J62jQQMr9XQpoHOhK8L0rrVMHk+/bquahJOZ70uNhUSsGPY77vXHlOSWUyY3CbbPPxD
-	 aSguMAchb++COfn7BrE1vcxgIrPGRtrb2dkdTqfhbyKF6YZPz8zD9ImvBHjyqODCAwaTb
-	 WaqY0kcIjMhdFBeEIbHyPSBTNI7j7+AlN7/oFbhwQTjpf7asaFw9j6wCZK8OZc4gsXysL
-	 9IW+6A/i2LiG1GO2FWqMQR2uvdh0lmwD9jmZSOBPJf/Wpt6VBWZsiL/bAvDMjxsRsrgmS
-	 vt+VL3w2sjUlgskz/u03w9kuWGisN4wTtf0Ixhw5XeFfLL3PwTgvVeVnUnOkVzyi7jA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796350563;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-TM-AS-Product-Ver:X-TM-AS-Result:
+	 X-TMASE-MatchedRID:X-TM-AS-User-Approved-Sender:
+	 X-TM-AS-User-Blocked-Sender:X-TMASE-Result:X-TMASE-Version:
+	 X-TM-SNTS-SMTP;
+	bh=fvUEa4kuZs3a9fOFVKxt0+oliT2//7Klq7zlkoodWeQ=;
+	b=ThI8+/WYVlldpgGvhJo0L4Y1GqZqRH2uMEZrBiIeLN42FB3+0na5arjyc+DRrQNMygFQ
+	 eWJ+buuT1AlOOYyvAiUocYzsVumZWt6kb2JZkLfP/fGEzJ30+GKUHKQctK0Z34iiQ2V5c
+	 XOD62LTwyhmgDOmNf/VWU12GtUnv1sboEYFIMI6g6ZAXUaAQsmtjxnqy4CTl0/AhIFp+b
+	 OOGaikB8mReYoVjtqewIl6PiPUq2T3epqChTVupSxofyur+6SNLHziXFngRQKkdZwXCb1
+	 1OaTAp8E2oj3ETXPyvqj90APAVRxofac2PZSqCUeJAWXoJDrb6ymKwpDD+RDHpPRTwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=R1LuJ8h1;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=asmedia.com.tw;
+	spf=pass smtp.mailfrom=asmedia.com.tw;
+	dkim=pass header.d=asmedia.com.tw header.i=@asmedia.com.tw header.a=rsa-sha256 header.s=asmediacomtw header.b=PmYflCWz;
+	arc=none smtp.remote-ip=103.10.4.13
+Received: from ms.asus.com (ms.asus.com [103.10.4.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 494AA606A322;
-	Fri,  4 Dec 2026 01:52:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 494AA606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0488E606A32C;
+	Fri,  4 Dec 2026 02:16:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0488E606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=asmedia.com.tw
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asmedia.com.tw
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=R1LuJ8h1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=2/
-	pI6CW9KHIrMn18e1qa65WaA9usFohTxTN0SSUUKnc=; b=R1LuJ8h1inL7kMEdWQ
-	esYHAZFgnbvo8T9tFyFAv6yuVZhn9NOpellS6cXbHr5+Y86lpvWrspzSbEBCNq+Z
-	pzbXa9CF3bmZWjcaJZIO0xGuQoaBUU9UU/1OLmlkMN+I2y+5akAv2WdNxFcZwaNt
-	1QwpqrnsZz0L7xaUOXnQLN+z8=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3TxLEHBJrVNXmMA--.45366S2;
-	Fri, 04 Dec 2026 09:52:05 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: Linus Walleij <linusw@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>
-Cc: Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	linux-gpio@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Pengpeng Hou <hppiscas@163.com>
-Subject: [PATCH] pinctrl: meson: require PINCTRL_MESON=y for Meson8/8b
-Date: Fri,  4 Dec 2026 09:52:02 +0800
-Message-ID: <179634912215.74470.18270513836413876412@163.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (1024-bit key, unprotected) header.d=asmedia.com.tw header.i=@asmedia.com.tw header.a=rsa-sha256 header.s=asmediacomtw header.b=PmYflCWz
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=asmedia.com.tw; i=@asmedia.com.tw; q=dns/txt;
+  s=asmediacomtw; t=1796350563; x=1827886563;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=vfwBKWVgNgz5Gx9okwRCLC7gs9r3cuXhZ5oPd2R08R8=;
+  b=PmYflCWzsmFXCYNZj+1y7OYEHWHsRp+XuGClPPEEKIqy8i75KRfkBd6b
+   3qNW9K4xbhvzQUiK1VobysbZeET+Gf2CVSuDUo9yilNSPxdCYoV2skzxk
+   HCbbojfXIzJt2CkEXsKnvjvTRQEDvOzXwj6eDhOSSpHcLceNR6beKvVJr
+   Q=;
+X-CSE-ConnectionGUID: Sz9uxyXTTReeN83ipMTvQA==
+X-CSE-MsgGUID: XX4NVryLRH+4XNa6JupVAw==
+Received: from unknown (HELO APZA006TMD.corpnet.asus) ([172.22.47.66])
+  by ms.asus.com with ESMTP; 04 Dec 2026 10:15:55 +0800
+Received: from mymail.asus.com (42.79.173.80) by APZA006TMD.corpnet.asus
+ (172.22.47.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
+ 2026 10:15:52 +0800
+From: Szuying Chen <Chloe_Chen@asmedia.com.tw>
+To: <linusw@kernel.org>, <Markus.Elfring@web.de>,
+	<linux-gpio@vger.kernel.org>, <brgl@kernel.org>,
+	<linux-kernel@vger.kernel.org>
+CC: <Yd_Tseng@asmedia.com.tw>, <Jesse1_Chang@asmedia.com.tw>,
+	<Richard_Hsu@asmedia.com.tw>, Szuying Chen <Chloe_Chen@asmedia.com.tw>
+Subject: [PATCH v4] gpio: amdptpci: add support for AMD PT PCI controller
+Date: Fri, 4 Dec 2026 10:15:35 +0800
+Message-ID: <20261204021535.5199-1-Chloe_Chen@asmedia.com.tw>
+X-Mailer: git-send-email 2.48.1
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -67,54 +74,58 @@ List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3TxLEHBJrVNXmMA--.45366S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Zw1kZryktry7Zr4kKr48Zwb_yoW8Ww1fpF
-	Z3KFyUKr1UJF48JF4UXFn7urWrGwn3JFW2gFZ8J3srZFWfCFykXrnrtr1DA34UC397CF47
-	Xa98W342qFy3ArUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JUU8n5UUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7QWXYGsSHMU9RQAA3H
+Content-Type: text/plain
+X-ClientProxiedBy: APZA003MDI.corpnet.asus (172.22.47.31) To
+ APZA006TMD.corpnet.asus (172.22.47.66)
+X-TM-AS-Product-Ver: SMEX-14.0.0.3239-9.1.2019-30360.003
+X-TM-AS-Result: No-10--7.305300-8.000000
+X-TMASE-MatchedRID: GQw6Xh/XS6VJgCmvore+f7Iyl8KAIcW/polXqDXvwwpeI9IT4juafRxN
+	chz8YyqGcNemmRu1D13VZAhrcVL/wynXF9niKMSLCqJ0RbJ3bb3PaW4rD8GWjNTHFoOVTUKPa+J
+	/7rGlx9XJmFqbZmpmf4Z16UXrFSk9d8I9llA0+y8Mfiba6PAK27/9l9LtinWjVc6oxg15iGYRLj
+	qoJJt/9XwuCMDi78rn+IXNEO3LsZJxg7svMtapLrAdecdWQCzFy4offpx2osh1ta57u5+LMuW5t
+	4/ItMx3oLLb3CVAIaNYVoXTHCYBCKl/pcz5Ura5
+X-TM-AS-User-Approved-Sender: No
+X-TM-AS-User-Blocked-Sender: No
+X-TMASE-Result: 10--7.305300-8.000000
+X-TMASE-Version: SMEX-14.0.0.3239-9.1.2019-30360.003
+X-TM-SNTS-SMTP:
+	8A23E28D1566C70988DBAB08739F5B009CEF3686244ACB5D68A54D1E37F139B42000:8
 
-The Meson8 and Meson8b options select built-in driver objects under
-PINCTRL_MESON. If the containing directory is entered for modules,
-selecting these boolean options does not build the intended objects.
+Hi Linus,
 
-Require a built-in Meson core for these two built-in drivers. This does
-not add module support to either one.
+Thanks for the review.
 
-The issue was found by our static-analysis tool and manually reviewed.
 
-Fixes: 9c65441ec823 ("pinctrl/meson: enable building as modules")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
----
-The original patch was prepared with Gemini. Codex assisted with this
-review and revision (Assisted-by: gpt 5).
-On x86-64 with COMPILE_TEST, Kconfig accepted both Meson8 options with
-PINCTRL_MESON=m before the change, rejected both afterwards, and kept
-both available with PINCTRL_MESON=y. This was a configuration test; no
-target binary was built.
+>(...)
 
- drivers/pinctrl/meson/Kconfig | 2 ++
- 1 file changed, 2 insertions(+)
+>> +#include <linux/bits.h>
+>> +#include <linux/gpio/driver.h>
+>> +#include <linux/gpio/generic.h>
 
-diff --git a/drivers/pinctrl/meson/Kconfig b/drivers/pinctrl/meson/Kconfig
-index 1af4fc320f42bb893ba9f42f4bb0b6d7e034e512..9f5937ca4171b78078153116e934290dff4319b6 100644
---- a/drivers/pinctrl/meson/Kconfig
-+++ b/drivers/pinctrl/meson/Kconfig
-@@ -14,12 +14,14 @@ if PINCTRL_MESON
- 
- config PINCTRL_MESON8
- 	bool "Meson 8 SoC pinctrl driver"
-+	depends on PINCTRL_MESON=y
- 	depends on ARM || COMPILE_TEST
- 	select PINCTRL_MESON8_PMX
- 	default ARCH_MESON
- 
- config PINCTRL_MESON8B
- 	bool "Meson 8b SoC pinctrl driver"
-+	depends on PINCTRL_MESON=y
- 	depends on ARM || COMPILE_TEST
- 	select PINCTRL_MESON8_PMX
- 	default ARCH_MESON
+>> +static void pt27_irq_ack(struct irq_data *d) {
+>> +       struct gpio_chip *gc   = irq_data_get_irq_chip_data(d);
+>> +       struct pt27_gpio *chip = gpiochip_get_data(gc);
+>> +
+>> +       iowrite32(BIT(irqd_to_hwirq(d)), chip->base +
+>> +PT27_REG_INT_STAT); }
 
-base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+> No need to use the lock here? I think this should probably take a lock
+> and use read-modify-write, think about what happens if two interrupts
+> arrive at the same time.
+
+INT_STAT is write-1-to-clear, so writing BIT(hwirq) only affects that
+line and needs no lock. If two interrupts arrive at the same time, both
+bits are set in INT_STAT; the ISR dispatches them one by one and each ack
+clears only its own bit, so the other line stays pending until it is
+handled.
+
+> Other than that it looks good, but look into Sashiko's comments too.
+
+I went through the Sashiko review and addressed the points in v5.
+
+> Yours,
+> Linus Walleij
+
+Best regards,
+Szuying
 
