@@ -1,145 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796390562;
-	b=d4kVMay9a1zdHoCK28ZfiQ1U474BvoUk5s7BAB889vy6Iz6LtMV4dy9VvXJFLybxbB5B
-	 0SgQNwhpdEU+CUqh3GOJ5b0nvUcUqQp0msBjzJi2L8ThlpBWwHeET4kjjKmb3Zl7tGrz2
-	 AtLcmttbzZ2MzctSS6hGjfRY5OtmqMsx4cNS+Hi1mNVCAb3rJPCCMHB1jaoZMH8J+mG8z
-	 WCLr6kYRnb2XCMIRSheGk9Lmfgr8lgl1BU6Cswg24vZSvWvNhqtC2ou06Nzj+QMhkl8Iv
-	 B1ha9Duv3eFBDZ4MytB1269Sb6w/IVapMD9ocyq3FUKavdjJz7ks3okk56f88ukf/GQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796390562;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+DQy4zHk9hkQsjKpbOPgm+4LJMhT7+iSwsJ/p/a2HZk=;
-	b=xwL/a0tlyBOKr/4EVptUL7F6Vv882cFVPhDE+nhkaC3jvV15mTofm4mAtyQJBwoCKOyw
-	 BxbX52dETUbpQUXMaR1bByyMsKKogwaPFWINHhtJcLy0I/vHJjHLp9K7hOKlawd/FyM9F
-	 +GB+52+oCbqbCS00CdPVQvljwuo+MwMHgDnaio9OhrayL7PbcqyU0g536hZkn3JhwBUW0
-	 tAPj4ZVeytT5KDvHpt5clm5yOHhYOZWgftm+vFLMkfW9LeLnXi8aC3FpcxmBf68YDTnI8
-	 1JQT+2fkvIlO+E5MGwN+xRFE9Xyt711IzjVjyyP2quz6m8vExMZBjAX5plCH2rb8QVA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TTnbEKwE;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.69
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796390564;
+	b=IMhvKsq/0NU0Y7TwaSxPHmrDCRpCHFe5GnPLmyHqmvz7/NGk2HysItpsHjXLYT4Rp8DL
+	 k0TiBC4NCos7/DSQ7gYCVIdz1GF4ar6sQDgggntJlEXow16xn2ACwAdiRjpk3lBPv4sEM
+	 UiM4vyQ8tbWxJTDlDfzF0dRAH+CFZ4I+yMQ50MM3us3mg75nNY4a4h4oe28MFLmtwUOAM
+	 ej97DUiot/KNi/HkA1rLLBy88/khQ9B7gziPRpT3jy91iefQXr4HojbVofsvJGbX2sMxD
+	 wRjO5ugEQHVR9fxOu0S/xexRk7vaZUk9/Os0lEr2ooyqljxU5As8TxRaQcM3BEAYCig==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390564;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=pli9sfS1jI+17eeVTo0Oz3OHNgURHrQrdTJ8wjwFSd4=;
+	b=3wviL3z43sTj59qDItX8ZhSR+pvnBG4pOQgNaiZxJSr5yEICTdPBxghgSNuI0R8/bZ+6
+	 pSIb75nX1VHxolDor5JPs66hcSlJr6yMsHAjJ2ZuNBKS1WyJHvgleL+qLXnAMdEOj+F8Z
+	 jQZBe14z/RhkisWKib2vxzQLoL/UljOecplVlyRBs7AFKH8iwEfwaum1nDF3GqjjBH7CA
+	 O68JrWw2C88Gz+UhW5pnGa1zPiIykuQS8L61eHIA4yVwt9n2fGRB2yGqf/jOPCU7bk++t
+	 tDOGJj9Z/dw2GS8Ww46Bc+FTKAIyVetiWOhR7lkKjbiMebkFJ+1XBrYoTGSGiHE2XLw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=renesas.com;
+	spf=pass smtp.mailfrom=renesas.com;
+	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=gdZ+dDir;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.69
+Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazon11011069.outbound.protection.outlook.com [40.107.74.69])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBFFC606A682
-	for <linux-gpio@vger.kernel.org>; Fri,  4 Dec 2026 13:22:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBFFC606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DEB6606A686;
+	Fri,  4 Dec 2026 13:22:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DEB6606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TTnbEKwE
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-386c336eab8so2634041eec.0
-        for <linux-gpio@vger.kernel.org>; Fri, 04 Dec 2026 05:22:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796390561; x=1796995361; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+DQy4zHk9hkQsjKpbOPgm+4LJMhT7+iSwsJ/p/a2HZk=;
-        b=TTnbEKwEeYQQJ7OSorvy77O3gJp3FddLBwsAEP3QqkIn1YCObiM7Nzhs+K5FnMwZtx
-         dJvU/tohZjm+v4xa+/J93XBPOQMD/dhyDTCarrNtDp/UfuO3eYM0vyZUmB8lMlM3856C
-         5mDMEusAsQBLx+c1VocqHH0Hg51h1lucDfclwr/PnBNFeqzhb3uO/RjEy/5xJDMjrdWQ
-         dsfxq3T5tBQYToQ3UR+OOxRfCk8h6gZBjasvHzuZ3TSqaP1zHOEB2CZE+lR99pykM8fY
-         RlLT2mEf4tol3vjyDhIldJjt77MYufW1hbuzBWWbj2hXZBk77S0mlkQsoCfWV2R74KyI
-         +gtQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796390561; x=1796995361;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+DQy4zHk9hkQsjKpbOPgm+4LJMhT7+iSwsJ/p/a2HZk=;
-        b=aKkxPe23A2R+SiM2W4jhlB8Az9SeBHj0PbsEcEq4GgDi8eyGF5zurg5sYpfitNy5QR
-         YhGtsvabuqJYSLIigmZ1O2PT0oLkKcKjiP+eSFC7DuPlKWujyBXSEucD4cok0UPpsxig
-         l6WNoKJZCZO+urq+srtZ6XMxzMv0G1K7+2xYkof9Gwxi9Vu3O1ZEZyYVGM6jT1vNE2xv
-         Obn3E5TBiu+2AnCBVl9EmzVgCz4hgPq0hkGd29jogSrekEQl2vHTuFvfvFLHGEz2pV+l
-         kGzCNN7hZ4DW7n0Lyx2OiMSh7/6SmFmj/2nVd3W0TRtV1PPTdV6KoOuTRCGvFK7e4ICP
-         VobA==
-X-Forwarded-Encrypted: i=1; AL+hErEjaw92dlwoQAUcYoWl9y5l1mwNNpGSyNSyekDBfhbrNMZcD1p8Yrb73zmK5auVyd9lS45R1WuP1Dus@vger.kernel.org
-X-Gm-Message-State: AB4q+uFfJ9VqUZjHFs0XNPVazHmtFzZKDT3MJSOkzWsTrRT4zw4fM9NZ
-	NuMfwO6/x38/n8HBI67i2BywO/b+8UEo8xm4jOCzeF2YY82qam/yFZY=
-X-Gm-Gg: AZFdTZd1VbJarbbO2SUr3veOW6B16daHVcNBLcEbIXvnnCfPlGECIuRliEX7wuNrG/R
-	/8yirhPLntmFkLf6p0fOhfplsICEKQbh/PXCjDMG7RGOkUG2kAXeMqMNU7xQ8HzRPlmvItsEBAC
-	jHJs/ysx3Uuoaqe1N5M1id9w+1gNVATlLlpXShVYAE+XvCRBFCdvxLeO9fEf1D4b5WBeoMBZebb
-	zttkeua8GLMRN0yw+eWddpOhm/xvh5OKz5ZORBYyT/Gkulm0428y7UN141dqNNl6vDatURQKwBN
-	ZiQCDckskS41tIvGjL907ZTKu+V6EuOAzkQyo6x394sxWsRqvp510bf+InxrBsxWusloecGXqB1
-	5P6CTq9RAC/uOyXXocF9O9aY2mCimWGAUBsIkilMfI9X8YY3tDbH8B/TdkkZpwJz7YCnsq8p4/v
-	oNBEklCGH5Yz6pbsSkJdvyUZ7tcPuGBscctVGl+prtVm2pMgVExGarBFypGkgrBkX7kl7ZBp3jy
-	5KnAlJdFMD9Zu2F/ClrT+jtjMGCg9cYFkMGWBFEApe05Dxo6WULZ9UNtOsq3rHVU/Cuc4+GwiMH
-	qebi/4v4RiWi8fOWrCGBG8W0zU92wBtl6w+bivrdrW3vjoiCPB50zrmhQc+Tuw==
-X-Received: by 2002:a05:7300:4312:b0:382:2ae3:b1d0 with SMTP id 5a478bee46e88-38742d574b9mr7045174eec.13.1796390560687;
-        Fri, 04 Dec 2026 05:22:40 -0800 (PST)
-Received: from at-Standard-PC-Q35-ICH9-2009 ([27.60.19.167])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm7152700eec.16.2026.12.04.05.22.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 05:22:40 -0800 (PST)
-From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-To: 
-Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
-	Aditya Garg <aditya.garg@linux.dev>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Sven Peter <sven@kernel.org>,
-	Janne Grunau <j@jannau.net>,
-	Neal Gompa <neal@gompa.dev>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Sebastian Reichel <sre@kernel.org>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	Paul Moore <paul@paul-moore.com>,
-	James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	linux-kernel@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-hwmon@vger.kernel.org,
-	linux-iio@vger.kernel.org,
-	linux-leds@vger.kernel.org,
-	mfd@lists.linux.dev,
-	platform-driver-x86@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-rtc@vger.kernel.org,
-	linux-watchdog@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	keyrings@vger.kernel.org,
-	linux-security-module@vger.kernel.org
-Subject: [PATCH 09/14] treewide: disable other rtc's in t2 macs
-Date: Fri,  4 Dec 2026 08:12:49 -0500
-Message-ID: <20261204131619.5059-10-atharvatiwarilinuxdev@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=gdZ+dDir
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=bYCb425p+4XqQLX+QE0u4naQokZJigsP/y2x2rfWN4gGATMGVidIXltCtwBsrXgwWemEflDmGKnA1c0MWPP4Yzl7zdmHcoyGrwqYILOoKqnIiYwodnuAgY1iupEHrGAlABDXxb1bM5VO6+LRf/cMdQJoRIC0Q6weEyw5BLxG8dPjVqyzJAhetM0KNtqOwyUR/+fA9jYHKWvrVLzXQnfCq+1irlgrGW7geH4UxKzfw6rFDg/rO/zdnAosvNZFD2XkZEJlL3c1b27vQwI1CiNxmaM8wpXGWjmwvG2Fq8Z9YTRNE4MNiRXqJpn/2ozKoI3NwW8sLb7sRi2OVbrfISY4Vw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=pli9sfS1jI+17eeVTo0Oz3OHNgURHrQrdTJ8wjwFSd4=;
+ b=QvcwhXatgd8ZqS+1y+bcA1MPrADv6aIA6y6MddM8d6lSj06GsD6Av4AR/XGJDudbQyCmGCe2OrFIZ37ZD+gJkJ0jdAMLIqxzhLPVWOxUzgxPG1Bh9pbKeM/0lrswo1tXv+3AHrEZoMSHHObhRQci+gal7tC2sfS7Qqk2IARjp+NbeOXBSVXg/Cli95HLTLRx7dsayJ0SlG7IlLbzCJdfafLuTLCcSxTzOE/T90YdeCugYQMGRqQQtTJal+vtbA+oQiFbc64NWtv9M817DYG5DstulksedXWzmz0XwEQES3hUK1buhZ8xzKFH7JQHz1xSmJMW4Rr5N0wYMm0zu1+w8A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 8.62.32.50) smtp.rcpttodomain=baylibre.com smtp.mailfrom=renesas.com;
+ dmarc=pass (p=none sp=none pct=100) action=none header.from=renesas.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=pli9sfS1jI+17eeVTo0Oz3OHNgURHrQrdTJ8wjwFSd4=;
+ b=gdZ+dDirUEE/srq/j/R6krMdO1VZrOsw93X/QqkrWJ1KTlw4VWYJX8pca0E8ejFGvTKjbwhaHlH7Y06ymDbkjx3cZubUgr3jG8FYBvY6a5dw0GuZPEeaCLqvQLmN576VJ4+avVRs3PGOhZYeRRE6n4meHLELfnCPCBp8BYVB4vg=
+Received: from TY4P301CA0017.JPNP301.PROD.OUTLOOK.COM (2603:1096:405:2b1::18)
+ by OSOPR01MB12184.jpnprd01.prod.outlook.com (2603:1096:604:2d9::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 13:22:39 +0000
+Received: from TY1PEPF00046B4F.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:405:2b1:cafe::3d) by TY4P301CA0017.outlook.office365.com
+ (2603:1096:405:2b1::18) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
+ Dec 2026 13:22:39 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 8.62.32.50) smtp.mailfrom=renesas.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=renesas.com;
+Received-SPF: Pass (protection.outlook.com: domain of renesas.com designates
+ 8.62.32.50 as permitted sender) receiver=protection.outlook.com;
+ client-ip=8.62.32.50; helo=ejcrelay004p.adwin.renesas.com; pr=E
+Received: from ejcrelay004p.adwin.renesas.com (8.62.32.50) by
+ TY1PEPF00046B4F.mail.protection.outlook.com (10.167.253.39) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
+ via Frontend Transport; Fri, 4 Dec 2026 13:22:39 +0000
+Received: from [192.168.1.82] (unknown [10.226.93.179])
+	by ejcrelay004p.adwin.renesas.com (Postfix) with ESMTP id 935A3300020C;
+	Fri,  4 Dec 2026 22:22:29 +0900 (JST)
+From: Diogo Ivo <diogo.ivo.sx@renesas.com>
+Date: Fri, 04 Dec 2026 13:22:01 +0000
+Subject: [PATCH v3 1/6] i3c: renesas: Fix zero I2C SCL rate on pure I3C
+ buses
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -149,92 +101,106 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261204-divo-ssgrlpcsrc-2966-i3c-v3-1-f502c6f6947d@renesas.com>
+References: <20261204-divo-ssgrlpcsrc-2966-i3c-v3-0-f502c6f6947d@renesas.com>
+In-Reply-To: <20261204-divo-ssgrlpcsrc-2966-i3c-v3-0-f502c6f6947d@renesas.com>
+To: Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+ Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Geert Uytterhoeven <geert+renesas@glider.be>, 
+ Magnus Damm <magnus.damm@gmail.com>, Stephen Boyd <sboyd@kernel.org>, 
+ Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>
+Cc: linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
+ linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, 
+ Diogo Ivo <diogo.ivo.sx@renesas.com>, stable@vger.kernel.org, 
+ Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796390540; l=1971;
+ i=diogo.ivo.sx@renesas.com; s=20240529; h=from:subject:message-id;
+ bh=kPtkx68BZJFNfS+05bk9xw7+sEV0Sf3TCQW+k3z6vJs=;
+ b=oGUEBhZ5txIqXBOoGjpNrgCkvzw4CgjydeFAPF2NEosYK0R6bruWzIGMN9XiWJJgaQKepBUw+
+ RX0qtknfc/QCsGnrgUWwrzBW6wpQOtRQys/8c0/breSWCJXgzOoNMro
+X-Developer-Key: i=diogo.ivo.sx@renesas.com; a=ed25519;
+ pk=BRGXhMh1q5KDlZ9y2B8SodFFY8FGupal+NMtJPwRpUQ=
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: TY1PEPF00046B4F:EE_|OSOPR01MB12184:EE_
+X-MS-Office365-Filtering-Correlation-Id: dcb733c9-caaa-4e30-224d-08df5209ab39
+X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|36860700016|376014|23010399003|7416014|82310400026|921020|56012099006|261102123227099003|261021121427099003|261022105027099003|10067099003|261028144727099003|261026140227099003|261021123027099003|261009223027099003|261009221227099003|22082099003|18002099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	wJnitfsC805H2xLiggHpQXGtbA7Rc9D/vSYxYrg/O/Wwh0q2IMYQqIkTDXOP/WOCuAAINGDcjYtVu+mYnQcQyf5nfLDpxxJId+9AVPG3YCTrPZpD3NFTw6FHSXXaW9BVNa0UY3fXbnYCPX2kL5gSyFZekRg3cTJiQtzNyBltM9GWwgT0/Vp3nG31+kw5jJG0yk7u3JJ+AX62bxYSczNB3uMn4M4miBcaaKfxozNvhoX6674TAU2ZbaQEhoehaSyICHWwOtS9sU+hEjYBy6DAFjF5puVDgDhh7AJshW7AfPWDmfKTi5VRqAQDHaMbtDCVfaRLJ2eq0hV3xNXE+IRFa5nAQflEXQqN08G50jnAF05wVIV+MZDoGL5933NPDJM129LQGvJXSrFW9iXIBp8DO0cnY2BQQ6zCB/B3CVQST8VcP6PquxcE9JPX3/bZXWcvBdOmFbyJVKB6E6pZGTU0iOk37UXPFJp/3jK/0fTIwZoB28hogKYe5m4jOiqSV/+OmliFrqvlNqtMi6yxGFn4vGTUbO8z+KQPgj6JhnrIWP5cJkJPB35FIf6aiY/RXbT/QLFwTqDjgruFo2brMFSqyO1yGAgj73v86fFj6TUYwknynfV31XXbs/v9YlYL1RFkHEu17YTwo17f6IOqUOOiIJ2Jl2X+6ZZvnFW62H1aQjP6ZwMLt0kccNGB/NmDYsJiyHVbGPbdlEcnNSb4WXRSRK2cqrkUl8QQQJg1qfGf/qffbNLm2iajLJsWN8GN00pk
+X-Forefront-Antispam-Report:
+	CIP:8.62.32.50;CTRY:JP;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ejcrelay004p.adwin.renesas.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(376014)(23010399003)(7416014)(82310400026)(921020)(56012099006)(261102123227099003)(261021121427099003)(261022105027099003)(10067099003)(261028144727099003)(261026140227099003)(261021123027099003)(261009223027099003)(261009221227099003)(22082099003)(18002099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	W8Cf7LAIUnMHtHWPPQffJL7gPrKZC2iyR99kg19xMNAJNEF4w51zgoH79Wj2uGrtFs8hAqZdQAWwM1TCLWXfdOakNjc2siOt3nl8HVsqguE3gx/t+cIXQH8dwc5r9nFTG2rq4YHmqKzNko+MZ8VpLeHKZj9TCDNoQXIjdiLOwNBc+MlH8sy1dAxOKwx4J1PkO0B1twxOqtcpaHgYD8ClUVPMscXJloNxdQowu4x+RZIv/92A5dSHZeX5HmLT1yVAMPkl4d3jCEATC+O/091MRgSydzV/VmUBfc+zcBRR9SM9QXDsnZeU2UpZ3QXZ2muFxAkderDBmgogbqScMhYDTGn4r3VjAlnw1F2TSJ8nsAttOEjg22ezV0P14fS5MLA2A61m/82pnue/yBWby59A8EPU4hy8W046+wf7pdG8/6of7IYejCO8Ph7DlI2l0rDT
+X-OriginatorOrg: renesas.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 13:22:39.0221
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: dcb733c9-caaa-4e30-224d-08df5209ab39
+X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=53d82571-da19-47e4-9cb4-625a166a4a2a;Ip=[8.62.32.50];Helo=[ejcrelay004p.adwin.renesas.com]
+X-MS-Exchange-CrossTenant-AuthSource: TY1PEPF00046B4F.JPNP286.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSOPR01MB12184
 
-The CMOS RTC and the ACPI TAD clock don't work correctly on
-T2 Macs. When macsmc-rtc is enabled, turn them off on these
-machines so macsmc-rtc is the only clock.
+On a pure I3C bus there are no I2C devices, so the I3C core leaves
+bus->scl_rate.i2c at zero if i2c-scl-hz is not specified in DT.
+Deriving i2c_total_ticks from that zero rate programs a zero-width
+open-drain SCL into the STDBR open-drain fields, which are still used
+in pure I3C mode for example in DAA.
 
-Apple also uses RTC to update NTP instead of wallclock so we
-do that also.
+Fall back to the 1 MHz FM+ limit instead, the fastest rate an I2C
+device could have, so that a sane open-drain timing is programmed.
 
-Tested-by: Aditya Garg <aditya.garg@linux.dev>
-Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+Fixes: d028219a9f14 ("i3c: master: Add basic driver for the Renesas I3C controller")
+Cc: stable@vger.kernel.org
+Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Reviewed-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
 ---
- arch/x86/kernel/rtc.c   | 5 +++++
- drivers/acpi/acpi_tad.c | 5 +++++
- drivers/rtc/rtc-cmos.c  | 5 +++++
- 3 files changed, 15 insertions(+)
+Changes in v2:
+ - Substituted if/else with ternary operator
+ - Picked up R-b from Wolfram Sang
+---
+ drivers/i3c/master/renesas-i3c.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/arch/x86/kernel/rtc.c b/arch/x86/kernel/rtc.c
-index 314b062a1..90f24e6ce 100644
---- a/arch/x86/kernel/rtc.c
-+++ b/arch/x86/kernel/rtc.c
-@@ -3,6 +3,7 @@
-  * RTC related functions
-  */
- #include <linux/acpi.h>
-+#include <linux/platform_data/x86/apple.h>
- #include <linux/platform_device.h>
- #include <linux/mc146818rtc.h>
- #include <linux/export.h>
-@@ -101,6 +102,10 @@ EXPORT_SYMBOL(rtc_cmos_write);
+diff --git a/drivers/i3c/master/renesas-i3c.c b/drivers/i3c/master/renesas-i3c.c
+index 5719b78f0503..9ae901008c6c 100644
+--- a/drivers/i3c/master/renesas-i3c.c
++++ b/drivers/i3c/master/renesas-i3c.c
+@@ -579,7 +579,15 @@ static int renesas_i3c_bus_init(struct i3c_master_controller *m)
+ 	if (!i3c->rate)
+ 		return -EINVAL;
  
- int update_persistent_clock64(struct timespec64 now)
- {
-+	if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
-+			IS_ENABLED(CONFIG_RTC_DRV_MACSMC) && has_apple_t2_chip)
-+		return -ENODEV;
-+
- 	return x86_platform.set_wallclock(&now);
- }
+-	i2c_total_ticks = DIV_ROUND_UP(i3c->rate, bus->scl_rate.i2c);
++	/*
++	 * A pure I3C bus has no I2C devices, so the I3C core leaves
++	 * scl_rate.i2c at zero if not explicitly defined in DT. The
++	 * open-drain SCL fields of STDBR, which are used for the DAA
++	 * pending read, are derived from it though, so fall back to
++	 * the 1 MHz FM+ limit instead of programming a zero-width clock.
++	 */
++	i2c_total_ticks = DIV_ROUND_UP(i3c->rate,
++				       bus->scl_rate.i2c ?: I3C_BUS_I2C_FM_PLUS_SCL_MAX_RATE);
+ 	i3c_total_ticks = DIV_ROUND_UP(i3c->rate, bus->scl_rate.i3c);
  
-diff --git a/drivers/acpi/acpi_tad.c b/drivers/acpi/acpi_tad.c
-index 45459a4ca..a13716451 100644
---- a/drivers/acpi/acpi_tad.c
-+++ b/drivers/acpi/acpi_tad.c
-@@ -28,6 +28,7 @@
- #include <linux/ktime.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
-+#include <linux/platform_data/x86/apple.h>
- #include <linux/platform_device.h>
- #include <linux/pm_runtime.h>
- #include <linux/rtc.h>
-@@ -845,6 +846,10 @@ static int acpi_tad_probe(struct platform_device *pdev)
- 		return -ENODEV;
- 	}
- 
-+	if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
-+			IS_ENABLED(CONFIG_RTC_DRV_MACSMC) && has_apple_t2_chip)
-+		caps &= ~ACPI_TAD_RT;
-+
- 	if (!acpi_has_method(handle, "_PRW")) {
- 		dev_info(dev, "Missing _PRW\n");
- 		caps &= ~(ACPI_TAD_AC_WAKE | ACPI_TAD_DC_WAKE);
-diff --git a/drivers/rtc/rtc-cmos.c b/drivers/rtc/rtc-cmos.c
-index fa04ece15..f930a36d0 100644
---- a/drivers/rtc/rtc-cmos.c
-+++ b/drivers/rtc/rtc-cmos.c
-@@ -33,6 +33,7 @@
- #include <linux/init.h>
- #include <linux/interrupt.h>
- #include <linux/spinlock.h>
-+#include <linux/platform_data/x86/apple.h>
- #include <linux/platform_device.h>
- #include <linux/log2.h>
- #include <linux/pm.h>
-@@ -944,6 +945,10 @@ cmos_do_probe(struct device *dev, struct resource *ports, int rtc_irq)
- 		.priv = &cmos_rtc,
- 	};
- 
-+	if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
-+			IS_ENABLED(CONFIG_RTC_DRV_MACSMC) && has_apple_t2_chip)
-+		return -ENODEV;
-+
- 	/* there can be only one ... */
- 	if (cmos_rtc.dev)
- 		return -EBUSY;
+ 	i2c_parse_fw_timings(&m->dev, &t, true);
+
 -- 
-2.55.0
+2.56.1
 
