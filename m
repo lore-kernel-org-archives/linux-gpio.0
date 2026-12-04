@@ -1,55 +1,140 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796410292;
-	b=HInS6JQnaJw0PImy4ojuILBkB7F+Mu0P6Jsdv88RUBh54rUk8ifroHw1baN7XCQ+Wex4
-	 kHpR49mFEaegR5FLZqjBjmgEYKUUKnjlYPboSDLimqYxYmkupgjIf0SULVfflqGCYCN2p
-	 vPw40oHPAF+xW+O3cistJaE4WTAN9DFU+iKD594+cnvkR4YufpsBAYIOl/osSFnpyIHyY
-	 8EdxmlP8s5PVzecaMRGk9St7mzCmQrPCV2+grUtZQX65gSJ69EQvrsIb9S1UbSQqnffnr
-	 e5h2GTnYvx+0TD58j5Ep1ZI6AmVG3w3I+kZTozs2Ui1ApWk910Fc/7hVEL6BsVSIbmw==
+	t=1796413410;
+	b=OXagbFfwvIoDis2vapQZMmoBKDiHuw6QytWEVnY0MRoJzuPCuZBQHwqnlfc18pSL9raN
+	 xxXCc6ZLBm/8cII2maxgx9YNYBNfjGLuw2NnftlARmTCl3UtRR2kJskr2Y+9PpHq6tiCU
+	 WteFeRNEaWMiZjQA9/A1lQg7XwwZ21Xtsq8hE6EJXB0azCC2Nynu52yvNWOpCxGgtfpa/
+	 kO2q0mnKhUxiB1D8KPff08cnzK1omFQ4RnqqONqcFr2CGB6CNjRKAIUKWvmw3SqzI7bx8
+	 u+TvmZ3oS60VmLtLmpHBpthGFOhkMHOr9v0EomRpmCRmspZggmDCZoxQLqsFK8QSJfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410292;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Content-Transfer-Encoding:
-	 From:Mime-Version:Subject:Date:Message-Id:References:Cc:In-Reply-To:
-	 To:X-Mailer;
-	bh=+sdtuj2H5fEM/tU1uJhBHWtACZg9Ssk1WQ41y2/SPxk=;
-	b=MBdQ/pSXPJOgJ4Ji+cfqxGQi0dFqjgrcid8j4Kpum7818zn4pnp5S7c0y3xqpmmsFiCI
-	 49A0ErIgW9U+Uu8v153IqCKJ5le0oEj0hz1IQKTuX0EW+wEfK+evqUx+RaiOvjO0BL6qA
-	 2G1AEGD+QXqLCDugov9HcrNQYH8QJ+YrQTMClXZRZ2ISe4Zr7tiCBSi2wYn8Azzp4tQKT
-	 dqejae/ZTiwhPn2BMSgDAoJl/xst8ni88JBiC2AokVAcbHfZzjlpe82MxZ+L7kw52OEs1
-	 139lIkyBoZy7D5U7HJmU6J7jP67msgwAnmKgENk5l02ms9UP80kdsTKCovlqqg/Ek0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413410;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=okqHludBJ6kvXXJCpgbRsMcpTkSl8dNcgnkQr4bHc9A=;
+	b=1c5hMRqzX+GcMTqX8M6u1En+ummL10mdnSkPs1Gx769yUm81H8JNhOxUEA9LLuGVrNdi
+	 nDdgq8wtgRpxSsy3HADQyYN59/D+0mFHaayAuWmpqLER0qLq+Lw00YkwXIyU2LsWGOQdZ
+	 PF4ZJ0331C14e464dlfgdtsyh5GY/1qb2XTx5Q+v40adO6RIejkK4QhmCEkGoVR8F/1lu
+	 TGaOMRzsiN2rmsX8QQF6KPEgkAv1cWj2zrLL8COFDz8ugeLzsKB00Zs2zje26ytnfVWqi
+	 zdvooh87T4DhpA82PgLc0lqAycLY6dLO98Ism8x8SYhZhvrVgHqDodUm6nlrfU4xyqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hxOa0J0M;
-	arc=none smtp.remote-ip=95.215.58.56
-Received: from mta1.migadu.com (out-56.mta1.migadu.com [95.215.58.56])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ithMdBLg;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34AF4606A336
-	for <linux-gpio@vger.kernel.org>; Fri,  4 Dec 2026 18:51:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34AF4606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63332606A698
+	for <linux-gpio@vger.kernel.org>; Fri,  4 Dec 2026 19:43:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63332606A698
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hxOa0J0M
-X-Envelope-To: linux-gpio@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=PJNEmn32tA59nRqLOEdvZZrPudSNoM7wQov/sGO9vfc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796410289; v=1; x=1797015089;
- b=hxOa0J0MZdfVOrycJx0ejo7FK65c2WpCNsMdFG24lBzY6nUbzB2BLOH6lsSVvqxrBbJOazJn
- UgwjJxVkncqKmnbXeTtiyCaXSlAjzW3iZEbEbPC4dnahPNUOwt0BSzuHH2+6/GQtPkhop2Q9mdu
- X0GpXbdvcIcFKafxoleX2IjE=
-X-Envelope-To: linux-gpio@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id c914a38758e8f9c5;
-	Fri, 04 Dec 2026 18:51:28 +0000
-X-Mizu-Trace-ID: c914a38758e8f9c5
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-From: Aditya Garg <aditya.garg@linux.dev>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ithMdBLg
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-3874cf7625cso1628979eec.0
+        for <linux-gpio@vger.kernel.org>; Fri, 04 Dec 2026 11:43:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796413409; x=1797018209; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=okqHludBJ6kvXXJCpgbRsMcpTkSl8dNcgnkQr4bHc9A=;
+        b=ithMdBLgBAR3TF9o6KXo6ZfgtMjr9gj0xsWHYBY9Fkwxf+mVTl2hbcoGhdKzamaMSY
+         Iakq7YeDiSXgcngW3CNyTrBB7EnCI5V4ku55sNfdenT2H0TWJSIOkHYjW2VTWX8zRBbm
+         /oS58sOTe3SKoBMbqfZLwektO6Vng0OweXkn5wRp0ajPF6ohpG57NrfthvV3ETfWDbrs
+         gAG/Trq9IMYyaomsNsqs/PhnidepmC5os5RFAkbEW8+bAjWfGq+4OjfHrVcxXkEEsPaR
+         KABM7HqoqigdYMXHJ/gDHZDHiBwSVyV4SpUrqie52wmzEV5VykqeS/mFY49Stec8Uavk
+         7DRA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796413409; x=1797018209;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=okqHludBJ6kvXXJCpgbRsMcpTkSl8dNcgnkQr4bHc9A=;
+        b=ldP3t6nRgVVz78OGSXowpjrVCiZoXYe1X6VWOEj5zq2/bL5I3togjEMZpsUAdrnoNd
+         qeHU2IazxBDdde64QaZfd2/NzsjzP2Eg8s8LiPvcdsDFUFRGpahuO8q+vy5ARFIeLkgK
+         cHFn4Z+R+5ngdpIFpH9LtW9murd+fXNTKIZT/l7WTjWk3C3Aycl0zPuiDChexRK3hy7A
+         q6GMdORa4m3f/WmMXI9G6YD99miHO2c63z81s88nvLha4PQPUW/uyE8JVlAINe0p1pko
+         ca7pEKSOGAYdS8WiXsjNHT/y5aHkz+MuotNfAJyfThZy3N1u99CiCC3sCtc+kw1I/Bue
+         Ok5g==
+X-Forwarded-Encrypted: i=1; AL+hErE7n4C/C2MtkHoowzDV39aBeILRzRIcqzW8wcHJvuUNaVbTgIh1VYaK5SGWDMZX1G9eubc0j9mg1rXw@vger.kernel.org
+X-Gm-Message-State: AB4q+uExOSu4hggdtvymx7X0ikYsyiEC+YiB4myFNYh7yjcQK4htPkWe
+	wE6DOzB4ZroEoa4pd6YnXQKGAyjSXUafSOnQO7S647URTeziAhN8Ss8=
+X-Gm-Gg: AZFdTZeaWGNen+MFkYDr4sZelhobC1HAANw0a88op0n+BkedIufgPWMM0KT8kUWaNHN
+	ky4iIsS65CkFZf0FaH5eEe4ZLkmqJrI7eE3zoqxA7QzN0BSfrstOpxr4UNzxOzv9lzp5zyFDNlf
+	W13k1f+wG7dv2oepAS7g/R6Ah0asqLdSluNz+klhPXp0f6WBXUzR/00ZV1k876gs8CETyceDjMF
+	79GRSneu6ovQwvcmKg25nbCA7sWqcFkFor6Cj6OvSpcAM87kmbBt3Jhre7B9vzLKjOk/j/MHkaW
+	VF8Ud9M/nZ7KFVielhY8SPdRf7RAUv9NCxPwaltc89+VxaFCud1b9TtkBRbWtiDY5PrEO9D600h
+	QMmZCShasZPo73nFqcDOARHlnl5ey03xcOm1wJwpKdJ0k62o1nXI06PqJhbCA2C7QxwXsJzI7w+
+	DN7bjS0vuCi0Oq/vnwoylMU25l3GN5b0jA+pVeZAPqa9/nxipP6Qm9vh7xxeWjGwAQux4p3B+Kq
+	S7buqxwB0wJsrJ4LpaBIJPjX7oldm2pe9BAs7AJj8leAOiGXOAhAOI+YG+WvytovaBfyeu1JQ10
+	rkqSTliOxv3oSUgpDvm8o1EKAEaPwA06TG/AFor2BEFzlNyyJ+XxaayLZ7JUKQ==
+X-Received: by 2002:a05:7300:dc14:b0:386:d917:8d8a with SMTP id 5a478bee46e88-3875219719emr3538675eec.27.1796413409302;
+        Fri, 04 Dec 2026 11:43:29 -0800 (PST)
+Received: from at-Standard-PC-Q35-ICH9-2009 ([27.60.19.167])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5c89sm15679300eec.18.2026.12.04.11.43.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 11:43:28 -0800 (PST)
+From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+To: k@chaosmail.tech
+Cc: aditya.garg@linux.dev,
+	alexandre.belloni@bootlin.com,
+	andy@kernel.org,
+	asahi@lists.linux.dev,
+	atharvatiwarilinuxdev@gmail.com,
+	bhelgaas@google.com,
+	bp@alien8.de,
+	brgl@kernel.org,
+	dave.hansen@linux.intel.com,
+	dlechner@baylibre.com,
+	dmitry.kasatkin@gmail.com,
+	eric.snowberg@oracle.com,
+	griffin@kroah.com,
+	hansg@kernel.org,
+	hpa@zytor.com,
+	ilpo.jarvinen@linux.intel.com,
+	j@jannau.net,
+	jarkko@kernel.org,
+	jic23@kernel.org,
+	jmorris@namei.org,
+	lee@kernel.org,
+	lenb@kernel.org,
+	linusw@kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-gpio@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux@roeck-us.net,
+	mfd@lists.linux.dev,
+	mingo@redhat.com,
+	neal@gompa.dev,
+	nuno.sa@analog.com,
+	paul@paul-moore.com,
+	pavel@kernel.org,
+	platform-driver-x86@vger.kernel.org,
+	pv4k@odayny.com,
+	rafael@kernel.org,
+	roberto.sassu@huawei.com,
+	serge@hallyn.com,
+	sidemantoine@gmail.com,
+	sre@kernel.org,
+	sven@kernel.org,
+	tglx@kernel.org,
+	wim@linux-watchdog.org,
+	x86@kernel.org,
+	zohar@linux.ibm.com
+Subject: Re: [PATCH 14/14] mfd/macsmc: add ioctl to access smc keys
+Date: Fri,  4 Dec 2026 14:43:13 -0500
+Message-ID: <20261204194313.2874-1-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <7BA90F52-9A11-436E-8C8E-7F3ED38851F1@chaosmail.tech>
+References: <7BA90F52-9A11-436E-8C8E-7F3ED38851F1@chaosmail.tech>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -58,85 +143,11 @@ List-Subscribe: <mailto:linux-gpio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (1.0)
-Subject: Re: [PATCH 11/14] acpi: disable battery and adapter for x86 apple machines
-Date: Sat, 5 Dec 2026 00:21:14 +0530
-Message-Id: <B6359248-87E3-41D7-81B0-668D3A7E859E@linux.dev>
-References: <axL1C-mnA4gNJNi6@ashevche-desk.local>
-Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
- Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
- Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
- Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
- Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>,
- =?utf-8?Q?Nuno_S=EF=BF=BD?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
- Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
- Hans de Goede <hansg@kernel.org>,
- =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Sebastian Reichel <sre@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Wim Van Sebroeck <wim@linux-watchdog.org>,
- Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
- Roberto Sassu <roberto.sassu@huawei.com>,
- Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
- Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
- James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
- linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
- asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-leds@vger.kernel.org, mfd@lists.linux.dev,
- platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
- linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
- linux-security-module@vger.kernel.org
-In-Reply-To: <axL1C-mnA4gNJNi6@ashevche-desk.local>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-X-Mailer: iPad Mail (24B156)
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
+> This needs a key whitelist too, AS has read-sensitive keys.
 
+If thats the case, i will just disable reading for AS, or if you can provide
+the keys that are read-sensitive i can add a whitelist.
 
-> On 4 Dec 2026, at 10:45=E2=80=AFPM, Andy Shevchenko <andriy.shevchenko@int=
-el.com> wrote:
->=20
-> =EF=BB=BFOn Fri, Dec 04, 2026 at 08:26:48PM +0530, Aditya Garg wrote:
->>> On 04-Dec-26 07:38 PM, Andy Shevchenko wrote:
->>> On Fri, Dec 04, 2026 at 08:12:51AM -0500, Atharva Tiwari wrote:
->=20
-> ...
->=20
->>>> +    if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
->>>> +            IS_ENABLED(CONFIG_MACSMC_POWER) && x86_apple_machine)
->>>> +        return -ENODEV;
->>>=20
->>> This is a hack. And it's even indented wrongly.
->>=20
->> Do you have a better idea to avoid using duplicate devices?
->=20
-> The commit message is poorly written to advice anything.
-> It's unclear why we have duplicate drivers for the same ACPI HID to begin w=
-ith.
-> Can MAC case be enumerated differently? When the SMS driver is not compile=
-d
-> this one is still in use, why is it not a problem? So, there are many unas=
-wered
-> questions...
-
-On Macs you can get battery and adapter stats using both ACPI and SMC. The S=
-MC reported values are more reliable so we developed a driver for that. But i=
-f we use that driver, Linux thinks there are 2 batteries, one from ACPI and o=
-ther from SMC. So we need to disable it from ACPI.
-
-One way is to simply check is the device is a Mac and disable ACPI permanent=
-ly. Other way is check if SMC is compiled or not. If not, fall back to ACPI s=
-o that we don't loose battery.
-
-I understand the issue with commit messages. The author's native language is=
-n't English so he is unable to communicate properly and thus is using AI to w=
-rite the messages. I'll try and help him here.=
