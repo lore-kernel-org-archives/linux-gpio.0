@@ -1,58 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796391859;
-	b=E/b56XW7aydT/mUdgd7fnXRWvCC0Iiun3a22vktAJZ1070H8iZsvovf8XCbEJVnKG+Ac
-	 7Qj36jiTn0I/B1WaZ3SlWYNlHDaibL1Ms0c0Yjq159/0z9JS03fK2HcE8Z6xmYX4u6Vxh
-	 g9l0Phx/azkxPWWAaeOjMEnFpHv6juaI0OB7CljP15ykbK02xsK8D/1jkyJIxw7MhauQy
-	 JbASern5jQHJpBRAlE0JyiJ+61gpu5Cot8X1cxp9PttEst905+JRDz3kYp8Bj6wVkRKJ6
-	 hUO2pYTVuSSmG7nAHEt6TM1RQPBjiH6NleXXN9SckAguOXdkr43eJjTBmV89QgAGg2w==
+	t=1796392025;
+	b=ywVREVicA4WqPkg8p0vSrnv5MxJpWl29jw/axKR2V7FvLy/Wc9eN3xAHxwm67ecMqslz
+	 cJwt5+qF7+AVVZdpXeSQEGepybipTw2XdS8JvVtCZn7O0IMF0reW0KqpLAE/4Y6Yq4rLY
+	 RFRKd6c4IlZVZC9bJM//yIq9v145b9GTxRHIrHCvY7v5ntiwhK2pkgVDTyGdi0DUM21C8
+	 RrihYIMPXKOXtTvvkYlQtfhu4BvvkXTmqPEEEoe2nZbmP1xQ3A8xvrqw3nFo+JGP+ynUd
+	 dI6gzIZxqHjKe9bmb9i9xUmvQpRbInlX9csfucO3Ly/pPLZViWfUQ809eEjHhTbJL6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796391859;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796392025;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=vZSpgSVNPi7vCAhq154CPy/az/YEq/aNCjYqg50btHU=;
-	b=QWxI9Sok77EjA8yDDqA5QGgHFI0ayv6thC607Pgzcm899FYJ1CK18ORJsb/wNDG+4bHa
-	 GrfDmFi7jPTRDvPtBJZNluWyEuRwnTa14k3RhC56BteONcRsnc8L5WTuzF6XVIU1VJZAh
-	 sFQH4Nxk/VS6fQ31mu+l9zwhrWEvUhsTGYV8vSCuOWPJZ21qsH54aD5EnRuwCaTRvJAQS
-	 2U3Ja77STFtWrX0aT9wHcS7kqQrFCSbbrPoiPzBakzXvLP8NZotv71wuPpnFtUGxEBqvp
-	 I7LeOdLZo8qVlBzROsUOwtLSOWe/KNULAsi9tIBa44t6LbFYTXWRNIk38Ncxe0GUYFw==
+	bh=jSk0ycLREsj78qYSIQjroH+2EfDHVXKdwoLTlJr1cnQ=;
+	b=cFvQvZV5yBoFmXD/nrXmqkF0Nik3SUYkiqH5d17lOOCep3mA9Z+xGFv7UQmomg1OkhL+
+	 30CtV2vgxDlXf/I6eZdZzU1QNhP+FbHUrnp5sRrZmq44TfW7XDuaMo+wMFIaW+KHfBJuf
+	 iFcYN0dF9pAktMQBdfAfEckrSvIOVY+8bznJ7B/Z6QX3TA55vfIWA8tkHSa28sYzdFuSr
+	 MwfqqRRI5rDzVluvTibg76kv4IU1SNtohuXe6EH8Ge5vO7cHnjt24eiyGu/livUvjA3d+
+	 B4xrFMVQcJYf2cA+JuqWnb222RTfDfAtajp0B2yhGAf8HlKkvgW0DTKMi+7G1poXHOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G+nZFvM9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ChdIr8yE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7AC3606A682;
-	Fri,  4 Dec 2026 13:44:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B39F9606A322;
+	Fri,  4 Dec 2026 13:47:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G+nZFvM9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E131F1F00A10;
-	Fri,  4 Dec 2026 13:44:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ChdIr8yE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93EB61F000CE;
+	Fri,  4 Dec 2026 13:47:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796391859;
-	bh=vZSpgSVNPi7vCAhq154CPy/az/YEq/aNCjYqg50btHU=;
+	s=k20260515; t=1796392025;
+	bh=jSk0ycLREsj78qYSIQjroH+2EfDHVXKdwoLTlJr1cnQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=G+nZFvM9pfSGbhPlMA4D4fdoV9+uyX6N4R8nNMixdb/LIMb+SSTcm/VF/AxTppaZa
-	 kBFsDEXFaown3QXQPWY+MjGH5H2+JKdeo01rOH+x/H61pTMQh9N2wzjnuZmiom2UlI
-	 vTi7tmVmd3C6kPxGkJaY2rsSejEfOM55m1KDt9UJD5GgXhkl7j0PsSD7/3Dzq7Kidw
-	 DKuK/xj5QPNzBCtf7qNxIHli2xouVC/yVzqP0nT67EPtCrcFtvFRGzg4UJjul82vci
-	 lrIx2gkXQ9aryZrTRaCv5k2FJZ+lJ3fzi7ENccIRdLpXHdTdlH3053OWJnLNjInTOv
-	 Nv91U2pKYqpyA==
-Message-ID: <sashiko-outbox-249892@kernel.org>
+	b=ChdIr8yEhdwQfLVVTnY8T2jTtdgQ5zWCcfX6f6gbvev8PGleEJcESKuEO1KFDIgza
+	 kSi7fnTU1+Kt2Vq3gZK4cZ5rB65BBBKvN6QHWwFnhOrBf35U31BdJ+47mwrKKtIReo
+	 yuHTde4gvdzpgus4O73UOWQZRq+OBg3oqlGBhQ5+MyFZM8CfIathQUjCDWlC0qNaYy
+	 GbP1JoTqUMGrNXXiXx1BIQlsESkxd9lzd7Ae8JOEs3Ay8D/MCATlcd3ckvytOYLks9
+	 r8ByOfsOK4J5V8GKsj92wavfZalAXfOiU1lH3PaNW5//PBmbL8rXr3Dc5/2he5mmo1
+	 gDMiOkcj+DFzA==
+Message-ID: <sashiko-outbox-249895@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/6] i3c: renesas: Fix zero I2C SCL rate on pure I3C
- buses
+Subject: Re: [PATCH 04/14] iio/light: add new driver for macsmc
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Diogo Ivo" <diogo.ivo.sx@renesas.com>
-Cc: linux-i3c@lists.infradead.org, devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org, "Alexandre
- Belloni" <alexandre.belloni@bootlin.com>, wsa+renesas@sang-engineering.com
-In-Reply-To: <20261204-divo-ssgrlpcsrc-2966-i3c-v3-1-f502c6f6947d@renesas.com>
-References: <20261204-divo-ssgrlpcsrc-2966-i3c-v3-0-f502c6f6947d@renesas.com>
- <20261204-divo-ssgrlpcsrc-2966-i3c-v3-1-f502c6f6947d@renesas.com>
+To: "Atharva Tiwari" <atharvatiwarilinuxdev@gmail.com>
+Cc: "Ihor Odainyi" <pv4k@odayny.com>, "Antoine Sidem" <sidemantoine@gmail.com>, "Bjorn
+ Helgaas" <bhelgaas@google.com>, "Thomas Gleixner" <tglx@kernel.org>, "Ingo
+ Molnar" <mingo@redhat.com>, "Borislav Petkov" <bp@alien8.de>, "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org, "H.
+ Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>, "Len
+ Brown" <lenb@kernel.org>, "Linus Walleij" <linusw@kernel.org>, "Bartosz
+ Golaszewski" <brgl@kernel.org>, "Sven Peter" <sven@kernel.org>, "Janne
+ Grunau" <j@jannau.net>, "Neal Gompa" <neal@gompa.dev>, "Guenter Roeck" <linux@roeck-us.net>, "Jonathan
+ Cameron" <jic23@kernel.org>, "David Lechner" <dlechner@baylibre.com>,
+ =?utf-8?b?TnVubyBTw6E=?= <nuno.sa@analog.com>, "Andy Shevchenko" <andy@kernel.org>, "Lee
+ Jones" <lee@kernel.org>, "Pavel Machek" <pavel@kernel.org>, "Griffin
+ Kroah-Hartman" <griffin@kroah.com>, "Hans de Goede" <hansg@kernel.org>,
+ =?utf-8?b?SWxwbyBKw6RydmluZW4=?= <ilpo.jarvinen@linux.intel.com>, "Sebastian
+ Reichel" <sre@kernel.org>, "Alexandre Belloni" <alexandre.belloni@bootlin.com>, "Wim
+ Van Sebroeck" <wim@linux-watchdog.org>, "Jarkko Sakkinen" <jarkko@kernel.org>, "Mimi
+ Zohar" <zohar@linux.ibm.com>, "Roberto Sassu" <roberto.sassu@huawei.com>, "Dmitry
+ Kasatkin" <dmitry.kasatkin@gmail.com>, "Eric Snowberg" <eric.snowberg@oracle.com>, "Paul
+ Moore" <paul@paul-moore.com>, "James Morris" <jmorris@namei.org>, "Serge E.
+ Hallyn" <serge@hallyn.com>, linux-pci@vger.kernel.org, linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-leds@vger.kernel.org, mfd@lists.linux.dev, linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org, keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
+In-Reply-To: <20261204131619.5059-5-atharvatiwarilinuxdev@gmail.com>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-5-atharvatiwarilinuxdev@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 13:44:18 +0000
+Date: Fri, 04 Dec 2026 13:47:03 +0000
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -62,60 +77,196 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] i3c: renesas: uncapped 1 MHz OD fallback exceeds low
-  i3c-scl-hz
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] iio: light: notifier registered before
+  devm_iio_device_register() causes UAF
+- [Medium] iio: light: unconditional RIGHT_LIGHT channel and missing
+  ALV1 validation
+- [Medium] iio: light: macsmc-light exposes unitless raw SMC counts as
+  IIO_LIGHT
+- [Low] iio: light: Kconfig module name mismatch and MACSMC_ACPI
+  dependency
+- [Low] mfd: macsmc: literal -1 passed to devm_mfd_add_devices() for
+  light cell
 --
 
-commit ea7d51bd4ae0958787be77dec64c429b5eefe33b
-Author: Diogo Ivo <diogo.ivo.sx@renesas.com>
+commit e9ed4cb9e8bdd5a53203bb98eb77007e4876b53e
+Author: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 
-i3c: renesas: Fix zero I2C SCL rate on pure I3C buses
+iio/light: add new driver for macsmc
 
-This patch falls back to I3C_BUS_I2C_FM_PLUS_SCL_MAX_RATE (1 MHz) when
-calculating i2c_total_ticks in renesas_i3c_bus_init() if bus->scl_rate.i2c
-is zero on a pure I3C bus.
+This commit adds an IIO ambient light sensor driver for Apple SMC
+(macsmc-light) exposing left and right channels, and registers its MFD
+cell from macsmc-core when the ALV0 key is present.
 
-> diff --git a/drivers/i3c/master/renesas-i3c.c b/drivers/i3c/master/renesa=
-s-i3c.c
-> index 5719b78f05036..9ae901008c6c5 100644
-> --- a/drivers/i3c/master/renesas-i3c.c
-> +++ b/drivers/i3c/master/renesas-i3c.c
-> @@ -579,7 +579,15 @@ static int renesas_i3c_bus_init(struct i3c_master_co=
-ntroller *m)
->  	if (!i3c->rate)
->  		return -EINVAL;
+> diff --git a/drivers/iio/light/Kconfig b/drivers/iio/light/Kconfig
+> index 462fff1ddef20..f84707edc6772 100644
+> --- a/drivers/iio/light/Kconfig
+> +++ b/drivers/iio/light/Kconfig
+> @@ -457,6 +457,17 @@ config LV0104CS
+>  	  To compile this driver as a module, choose M here:
+>  	  the module will be called lv0104cs.
 > =20
-> -	i2c_total_ticks =3D DIV_ROUND_UP(i3c->rate, bus->scl_rate.i2c);
-> +	/*
-> +	 * A pure I3C bus has no I2C devices, so the I3C core leaves
-> +	 * scl_rate.i2c at zero if not explicitly defined in DT. The
-> +	 * open-drain SCL fields of STDBR, which are used for the DAA
-> +	 * pending read, are derived from it though, so fall back to
-> +	 * the 1 MHz FM+ limit instead of programming a zero-width clock.
-> +	 */
-> +	i2c_total_ticks =3D DIV_ROUND_UP(i3c->rate,
-> +				       bus->scl_rate.i2c ?: I3C_BUS_I2C_FM_PLUS_SCL_MAX_RATE);
->  	i3c_total_ticks =3D DIV_ROUND_UP(i3c->rate, bus->scl_rate.i3c);
+> +config MACSMC_LIGHT
+> +	tristate "Apple SMC Light Sensor"
+> +	depends on MACSMC_ACPI
+> +	help
+> +	  Say Y here if you have a Intel-based Mac. and you
+> +	  want support for light sensors.
+> +
+> +	  To compile this driver as a module, choose M here:
+> +	  the module will be called macsmc_light
+
+[Severity: Low]
+The Makefile builds macsmc-light.o, so the help text should say
+macsmc-light (with a hyphen and trailing period) rather than
+macsmc_light.
+
+Also, macsmc-light only uses architecture-independent interfaces from
+MFD_MACSMC_CORE.  Should this depend on MFD_MACSMC_CORE (or MACSMC_ACPI
+|| (MFD_MACSMC_CORE && COMPILE_TEST)) like the sibling macsmc drivers so
+it can be compile-tested on non-x86 builds?
+
+> diff --git a/drivers/iio/light/macsmc-light.c b/drivers/iio/light/macsmc-=
+light.c
+> new file mode 100644
+> index 0000000000000..12d88035ad746
+> --- /dev/null
+> +++ b/drivers/iio/light/macsmc-light.c
+
+[ ... ]
+
+> +static const struct iio_chan_spec macsmc_light_channels[] =3D {
+> +	{
+> +		.type =3D IIO_LIGHT,
+> +		.channel =3D LEFT_LIGHT,
+> +		.indexed =3D 1,
+> +		.info_mask_separate =3D BIT(IIO_CHAN_INFO_RAW),
+> +		.event_spec =3D macsmc_light_events,
+> +		.num_event_specs =3D ARRAY_SIZE(macsmc_light_events),
+> +	},
+> +	{
+> +		.type =3D IIO_LIGHT,
+> +		.channel =3D RIGHT_LIGHT,
+> +		.indexed =3D 1,
+> +		.info_mask_separate =3D BIT(IIO_CHAN_INFO_RAW),
+> +		.event_spec =3D macsmc_light_events,
+> +		.num_event_specs =3D ARRAY_SIZE(macsmc_light_events),
+> +	},
+> +};
 
 [Severity: Medium]
-Can this fall back to 1 MHz even when bus->scl_rate.i3c is configured
-below 1 MHz?
+Should these channels use IIO_INTENSITY instead of IIO_LIGHT?
 
-On a pure I3C bus with i2c-scl-hz omitted, i3c_bus_set_mode() allows any
-i3c-scl-hz below 1 MHz while leaving bus->scl_rate.i2c at zero.  In that
-case open-drain SCL runs faster than the configured push-pull rate.
+Per Documentation/ABI/testing/sysfs-bus-iio, IIO_LIGHT
+(in_illuminanceY_raw) must report illuminance in lux after scale and
+offset.  macsmc_light_read_raw() instead returns uncalibrated, unit-less
+raw SMC counts with no scale attribute.
 
-The shared cks prescaler loop also halves i2c_total_ticks alongside
-i3c_total_ticks to fit pp_low_ticks.  At 25 kHz on a 200 MHz tclk,
-i2c_total_ticks shrinks to 1 with od_low_ticks =3D 1, leaving
-od_high_ticks =3D 0 in STDBR_SBRHO and breaking open-drain transfers.
+Exposing unit-less counts under in_illuminanceY_raw locks in wrong units
+for userspace.  Without a lux conversion or scale factor, IIO_INTENSITY
+(in_intensityY_raw) is the documented type for unit-less light readings.
 
-Capping the fallback to min_t(unsigned long, bus->scl_rate.i3c,
-I3C_BUS_I2C_FM_PLUS_SCL_MAX_RATE) would keep open-drain SCL bounded by
-the configured I3C rate.
+[ ... ]
+
+> +	ret =3D apple_smc_get_key_info(drv->smc, SMC_KEY(ALV0), &info);
+> +	if (ret < 0)
+> +		return -ENODEV;
+> +
+> +	if (info.size < 3 || info.size > 10)
+> +		return -ENODEV;
+> +
+> +	drv->size =3D info.size;
+> +	drv->single_sensor =3D info.size =3D=3D 10;
+
+[Severity: Medium]
+Does macsmc_light_probe() need to check ALV1 separately and register
+only one channel when a single sensor is present?
+
+On single-sensor Macs (10-byte ALV0), registering both channels exposes
+a nonexistent right channel that always returns 0 and never emits
+events.
+
+When ALV0 is 3 to 9 bytes on hardware without a matching-length ALV1,
+reading RIGHT_LIGHT with drv->size fails or reads past ALV1 while
+macsmc_light_event() still pushes RIGHT_LIGHT events.  Querying ALV1 in
+probe and sizing indio_dev->num_channels accordingly would avoid both.
+
+> +	drv->indio_dev =3D indio_dev;
+> +	drv->nb.notifier_call =3D macsmc_light_event;
+> +	ret =3D blocking_notifier_chain_register(drv->smc->event_handlers, &drv=
+->nb);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D devm_add_action_or_reset(dev, macsmc_light_unregister_notifier,=
+ drv);
+> +	if (ret)
+> +		return ret;
+> +
+> +	indio_dev->name =3D "macsmc-light";
+> +	indio_dev->modes =3D INDIO_DIRECT_MODE;
+> +	indio_dev->info =3D &macsmc_light_info;
+> +	indio_dev->channels =3D macsmc_light_channels;
+> +	indio_dev->num_channels =3D ARRAY_SIZE(macsmc_light_channels);
+> +
+> +	return devm_iio_device_register(dev, indio_dev);
+
+[Severity: Medium]
+Can registering the SMC notifier before devm_iio_device_register() cause
+a use-after-free on probe failure and inverted teardown on unbind?
+
+apple_smc_acpi_probe() enables SMC interrupts before adding MFD
+children, so SMC_INT_ALS_CHANGE can invoke macsmc_light_event() while
+devm_iio_device_register() is still running or unwinding:
+
+CPU0                                CPU1
+macsmc_light_probe()
+  blocking_notifier_chain_register()
+  devm_iio_device_register()
+    iio_device_register_eventset()
+      event_interface =3D ev_int
+    ... (cdev_device_add() fails)
+    iio_device_unregister_eventset()
+                                    apple_smc_acpi_notifier_work()
+                                      macsmc_light_event()
+                                        iio_push_event()
+                                          ev_int =3D ...->event_interface
+      kfree(ev_int)
+      event_interface =3D NULL
+                                          iio_event_enabled(ev_int)
+                                            <-- use-after-free
+
+On normal unbind, devres LIFO order also runs iio_device_unregister()
+before macsmc_light_unregister_notifier(), leaving the notifier pushing
+events after the IIO device is torn down.  Registering the notifier
+after devm_iio_device_register() succeeds fixes both.
+
+> diff --git a/drivers/mfd/macsmc-core.c b/drivers/mfd/macsmc-core.c
+> index 1c14698285456..6014df4fe1c0a 100644
+> --- a/drivers/mfd/macsmc-core.c
+> +++ b/drivers/mfd/macsmc-core.c
+
+[ ... ]
+
+> @@ -158,6 +162,13 @@ int apple_smc_probe(struct device *dev, const struct=
+ apple_smc_backend_ops *ops,
+>  				return ret;
+>  		}
+> =20
+> +		if (apple_smc_key_exists(smc, SMC_KEY(ALV0))) {
+> +			ret =3D devm_mfd_add_devices(dev, -1, apple_smc_acpi_light,
+> +				ARRAY_SIZE(apple_smc_acpi_light), NULL, 0, NULL);
+> +			if (ret < 0)
+> +				return ret;
+> +		}
+
+[Severity: Low]
+This isn't a bug, but devm_mfd_add_devices() here passes a literal -1
+instead of PLATFORM_DEVID_AUTO (or PLATFORM_DEVID_NONE if a fixed
+single-instance name is required).
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-divo-ssgrl=
-pcsrc-2966-i3c-v3-0-f502c6f6947d@renesas.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204131619.5059=
+-1-atharvatiwarilinuxdev@gmail.com?part=3D4
