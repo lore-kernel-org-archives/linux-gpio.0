@@ -1,88 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796452778;
-	b=sEtR/ZeuYVRf0VmclhQX575NcZlPxR1+VAxbaaUmQ8q5g64MTR9dvrQk1Mbztfqsjxbt
-	 gRadH4Bli2NwkaCrmLyQ2x4QXFlG+NWkVjC6xlsTaUtAS8PPvAfVUdhnBSIPjc6qfhlKo
-	 qwoN+r52INKYE0PMb/dNI3IfFSm8WEkSxyhIZmqV8uxHVO4/n+FDGflJOwwwgZdswsGa6
-	 U1QortOQDe4NlBa9Huo8mT1oy5gMVyo+JKwZxLiB8UeJ3FaoL35m52JU6p7rFwiM7yBND
-	 0xhkWJS7e8POw36Z1aoTI0XTydTjxGRnJ7rb2qLLxWON8ZB7g9qDBU2v8r9kXo5lQyA==
+	t=1796453044;
+	b=kFAX4/m9Memkuvw7gTCDz0lP1YnBeGQl+9VKn7Q6RGNBMjMUzEziVhN26Zr9wHTKmOx4
+	 rO4R/zvjxigD8vWvOhhlUnTn74R8PLUBFKSJ9xFq61oDFkNsyFnq8Zfv9LLWZWq9JCRSh
+	 qUyEMY2TzqgpD0mxrldC1JvQIdJrQX6Ypq9Nw9qmrvLdpIKBeH3gPov9BBID9zX96i3Ku
+	 IGVKSfLcSmmThFO4qP3K61gqA6NDT1ncA2T5dnLH2YA3mw2pvqTa8QtJtkat1w80FKoc+
+	 Er0NozhwKjqDaAL8wRTpKgJej++XNjZYWlYQuB8kcWz7fkTz7Ys13RerWzDwVJqw81A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796452778;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796453044;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=DSC2/Yyjvt9z0UeR+a91rwEBi0PdEvA/NGwaZ3A6d5U=;
-	b=T4eJNt66pKlZW1tScWaet7m5/f6AJMeMGSgpQlczNTIgefJhbJjNhYEIJ0wv05aKgHLV
-	 SwJ0oea+nXK2K2Wdw9iW0BBccqdlVvpouewa+E9vs75DvfdD7hU0fNkFFGGfzBApqb4gQ
-	 r/A3tX4iyW159e8QgDeG6le6CkxGl7sNBpsgMDEgEnZhsQdYa+LdWHPr2ysqaubanzCRZ
-	 Pca/fjCshVkJz9gddHAiC+eDNdBiBx8MVGLeMCe58KRPqoa7i6fhwy8H02iv+f2vv/jDI
-	 6Ck8K9ggEKVOc1lBFgsDjeqqNlGAf9fJlLPQjlqi4nXEmpX7umjtpdbKHRVqI+/Xzgg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=G/LIVyq6GChLQeWSyDCV/bIddYr5YmByJfWBslpY28M=;
+	b=2VB3x2H4mR9JekY+DkBaV6GTmB+/4AnYaJiUbF5LRm0DeEQK7T0imhr9YF/UjMGGso0M
+	 jExDfn383GGFfz+9ftjr9duwplwX9vTx99/5H7OMdTtfZZFy0i+q3nC/2jX6APFzmqcfc
+	 sDxSVxQYxJeXwh6Uy1KGM/xEfRP4cQCV5El5b9ba7mmHhMa2GbQ2HuN349Vl6LdMmE/3T
+	 It2V9IrgI2Dtmvyw7f5Ko+VgacfvtpkWTTFy17CvO+qp2lhq+Y+4F7QEQK8BNB1TXzgU1
+	 XOAk9MEApn0n2yod9atiYdeUeM+0VxVMnC1vcqfnRwuRH2OCV5Un0l7T3AfelDqL4Ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lrLM8ybO;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rUfEJnec;
+	arc=none smtp.remote-ip=74.125.227.139
+Received: from mail-pj2-f11.google.com (mail-pj2-f11.google.com [74.125.227.139])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1575D60A2600
-	for <linux-gpio@vger.kernel.org>; Sat,  5 Dec 2026 06:39:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1575D60A2600
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EC90606A32F
+	for <linux-gpio@vger.kernel.org>; Sat,  5 Dec 2026 06:44:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EC90606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lrLM8ybO
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-3874cf36e63so2354218eec.0
-        for <linux-gpio@vger.kernel.org>; Fri, 04 Dec 2026 22:39:36 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rUfEJnec
+Received: by mail-pj2-f11.google.com with SMTP id d9443c01a7336-2f14313e64eso6177325ad.0
+        for <linux-gpio@vger.kernel.org>; Fri, 04 Dec 2026 22:44:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796452776; x=1797057576; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DSC2/Yyjvt9z0UeR+a91rwEBi0PdEvA/NGwaZ3A6d5U=;
-        b=lrLM8ybOsjv0oQSHx0pfC3N7DlhTH7T4rvEORKO+1d3o+3KD+g990czoeSQSrgV6UZ
-         yOS76EcoeT/RfZeCpD7AdUQP3rKY57ZHp9kflNyd6f/OLmMUMRO4czPgjkiBv0L11wSo
-         elLAewYDBnlG3plyXRjtp2JlAtxc/ZJIEDSeJAjgzZLkdGCS1Wa2MpZEibweKPlIusq7
-         sV+R9l99JzyWi3B1dPZMKgG9wzetLWPIBSfxJnghZPvsGk5d92XqNCE0UCOqziPa4hgT
-         hDsHqAbs5EZyOhuQwSoMGfqwdd4K5BHYoKV70fKGUCRYotDxd84Di1VlwSC+zizVsxbE
-         qyxA==
+        d=gmail.com; s=20260707; t=1796453043; x=1797057843; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=G/LIVyq6GChLQeWSyDCV/bIddYr5YmByJfWBslpY28M=;
+        b=rUfEJnec17ahmpezCeeSybLXMlI/sqQMXyPRwyzVO8ewnYDOgYX410C1quzaVMYPTf
+         nx0Ei4ZUjpwwVLJKzU0H/gsnwmXypYyhK3uadS5qSxosLE/kFaXPS6uCGd/SUAush6qM
+         xQX8glJUbSR1rSQ1g84TDDOdVgilsqy/oPSZis4Yw4OmqHYoTwilL/KckS9QDr0qlwyp
+         RWmpA2NFQZMILsp1FuquBEU1k+yMOw5NzVoPR8K3Hf3HGRZtrH5K8r+3BuWh6ws2wKfB
+         PMKyahDpj6icmmbFO+5MYebWk5kj5Rf1aQtGLH4kMnLFI4EdxxlM93E6v53VS+/tnoCB
+         aWQQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796452776; x=1797057576;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DSC2/Yyjvt9z0UeR+a91rwEBi0PdEvA/NGwaZ3A6d5U=;
-        b=1zqp1CsM50mUPx1EGNZpHtbi68C6szRPg7HosJqP/XzKYxTBYo1R0B2Pl6ly/TJrod
-         hahoPb0Sbg8/YNPW9UTkQ9X1coyS1Z3/cNCzNg/PzFx7euMWB5/bcKNvbAVKnWjXl3iT
-         0gc4ka2Y8YPY3Fner6BSoK3Q09Jyth7yBsW8sEcPK9HfkrLfARPv5osPNtwWtZMPoUVN
-         jzo2W4+C9ipCbu87d+iI8ugaHUraRM8cSDx3+OsaHBkkTQRAs5iAu5tFVU1YR2t8A42Q
-         zmoyi6pmeO20VXoM7v+sjLZaNk6kcn3k7/o1+j1PDnSZ+fWbhIsYFDTHvnR2TbvWUldF
-         KBog==
-X-Forwarded-Encrypted: i=1; AL+hErHLTM4NDr4jFShsbylkbOKeaeCHiwJ32gN5h3ZqKClgWMEsS1Rb98YwI1OH+STLA3yDX5Qtn3wJ5Pp4@vger.kernel.org
-X-Gm-Message-State: AB4q+uEGLjjo1Sg9b0DST5UnfkDGycqvffFUy6xePo2mEe6SNqV4OT04
-	KFGCCNQOZ2Fi/cRtqI8tstEhD4xBLNTfZaMtcfCElqS7Xm5Z28i/1tb/
-X-Gm-Gg: AZFdTZe31gKMyTctJhjyo9LrY+AlUAekzB3klSu/HQdsQBtz782yGEMRC4JIcfB4pQq
-	80ntDXdkzDF+7EiWk2eO1ebSwaPfizOjnzlKGEsQ0pAK1/qXhgPWm9qw0YoiM2TD8xhjWlJzuCQ
-	Sojhf/ph50vLCPG5I/1jNa9+6IkBljS1hvEDMVocQP4flg978+o/rJSHhQ5tYXyKWstk25XRBDi
-	iLmZ7t/Sa+c7jAfdMn6YdMuMu3X+bTX41OJIHOmEMycWeqe3Q6Zl4V2RGteI7syRRgq6J76JAKz
-	p74p5hZwobq0dRJaAhWhZg07062LPgXiSwfKA4CSeG6ZvcZ9siJpuh7NgdWpajmNMaIB7FXz+Lm
-	VOy8n7U/9X5+vCfpeVXv+Mai/KGcmMXS3vRdGd8/4z6Zuac9J6y7GTYL3k2CM2keX+5lI/69J9j
-	Fd6lhwVqvo/3LS4eqhGgOBtkIn9gdSM2N6LzoGfGX9kZMS1+uMkSIbjoThEe43yHxQxOdoHXhD8
-	bjNxQg4gpGY+AVL/wQWz3DD1NvnVyL7xo+LICv7y/rk+niFi6l6E5PgxQFwi8E6e4Kt1cvwm5kA
-	6ZWMPTcAF/uBzQbjrZYk+HiLsSH5v+er0pMDbaD9PzEUg9MI/zXQ21ADz+NpCLJQhIxb6YcAuvc
-	+ucWJRRTsLSBOkPFJvg==
-X-Received: by 2002:a05:693c:4150:20b0:386:a0d1:1b41 with SMTP id 5a478bee46e88-38752199c53mr4625160eec.34.1796452776219;
-        Fri, 04 Dec 2026 22:39:36 -0800 (PST)
-Received: from dtor-ws.sjc.corp.google.com ([2a00:79e0:2ebe:8:17a1:4895:5021:5d36])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875221a4a3sm14754370eec.24.2026.12.04.22.39.34
+        d=1e100.net; s=20260707; t=1796453043; x=1797057843;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=G/LIVyq6GChLQeWSyDCV/bIddYr5YmByJfWBslpY28M=;
+        b=xImctuzQGxJLYAXsr/l49AiXh+XFWBbfwKQkMfWcmK1ICLYlr0AAH4VgDsdiiYQw05
+         SfKIqqM3XzkfUxe6Rebamh1V1klK1WVwWgvJeL4zxJ5Vc+TopOXF6nV1/GzxvFdxZZas
+         C6WdacfmFWEsxCXi+fu1A9AjdgW7b7pPLy7vI5z8KmeVb7mMiJFwpjUMNt1pabeF4Unj
+         S/N2h/VCXQ22kutlDwrbP/xDLxJiQMSjD1s6Juxiu3hUzklSl6T3XvpCF5czJK9zvx87
+         nMzWf/2dYfgdvwyAPqyS+MUwWJiNuDEFEXV1hvRaUbdx0vKEfpucMUqVD0YMkSEjH8VK
+         rgqQ==
+X-Forwarded-Encrypted: i=1; AL+hErHUs8HP24O1qKcDZjZimpZaSUwkt7IRgDh0pmtlDw7JhK5pdmaQijhmO765MFZ05x2X5ReFKBwbxSVG@vger.kernel.org
+X-Gm-Message-State: AB4q+uG6lZL9YN4Ly35pteJJ43KgWOsKiNrVVLt9iojqee0ammMVXuXt
+	sU1QwdnrfVqozzg6UQbFUYXRXOY0oHfoTITa/05oDuNhoUTVcpTiPcTT
+X-Gm-Gg: AZFdTZcDi4Fdo3vOkYus2y8L7fMUdtAbl4EpfhZwGGn76GFyUIggvCYZ4/7n4GTmMf4
+	YqwkVBon4c3w1Emapi1MV78LgrZ/82hCM7zurQBqkMFkFPa4L/3LrPrHvHdWl6M++9g9nfbDOfD
+	ekV34+Ki4GesfV++fEth2N2hCrMsBtsfeZInVZI+L+YkpcAYTCS+BSpWF+yxIO7DXH6p3Z8VNJ5
+	WZTfRLwctmhmKFxeg2yQMp5zoVGGeLgfw8raJMSMA69LuEw8fXBlvcjR5Mv+Ioc8Y+eVIBppKBG
+	5c+qldZrX2Oom8cyYbgYZOnfUO5oG9tXX7nlTnurlwhycJX7MwNdaK2trb4OnBbG8CpcVjoLjyu
+	HnY2GpH5xtQzWAs1dyLQcUIK7EEG7FY2/CgUuwNEz15rp0M3O1ue5JNV1qMRiciGdmZuJfDXZrP
+	ws3bW7wlgF+xJNOU3hlvgqqumcYS1aVUhECMPFg/+Xocz3Ho+UnqqLAFj2fofrRmrkyta3sVsZb
+	GJRVhtcVrTRg0pxXSntZdMV//2E+jQ2dgXZj/b0Gl8ianxMrIH5iFanFNZhYP4RzWQaxZTva2h3
+	Zr1+K9Fx86HoChn0hRzWxLRLZhQCUw==
+X-Received: by 2002:a17:902:ec8f:b0:2f0:313b:3f99 with SMTP id d9443c01a7336-2f1ba1583dcmr38672635ad.46.1796453043167;
+        Fri, 04 Dec 2026 22:44:03 -0800 (PST)
+Received: from AERO17.orionisli.com ([2001:49f0:d142:0:1fa4::])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78f9d99sm23235125ad.16.2026.12.04.22.43.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 22:39:35 -0800 (PST)
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Date: Fri, 04 Dec 2026 22:38:40 -0800
-Subject: [PATCH 12/12] pinctrl: ep93xx: Pass parent fwnode via pinctrl_desc
+        Fri, 04 Dec 2026 22:44:02 -0800 (PST)
+From: Pufan Jin <cyan2254650260@gmail.com>
+To: Bartosz Golaszewski <brgl@kernel.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/5] gpiolib / reset: resolve GPIO specifiers via gpiolib
+Date: Sat,  5 Dec 2026 14:43:50 +0800
+Message-ID: <20261205064355.137581-1-cyan2254650260@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -92,58 +98,60 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-pinctrl-fwnode-fix-v1-12-8589cbd35fb2@gmail.com>
-References: <20261204-pinctrl-fwnode-fix-v1-0-8589cbd35fb2@gmail.com>
-In-Reply-To: <20261204-pinctrl-fwnode-fix-v1-0-8589cbd35fb2@gmail.com>
-To: Support Opensource <support.opensource@diasemi.com>, 
- Linus Walleij <linusw@kernel.org>, 
- Charles Keepax <ckeepax@opensource.cirrus.com>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- Laxman Dewangan <ldewangan@nvidia.com>, 
- Richard Fitzgerald <rf@opensource.cirrus.com>, Lee Jones <lee@kernel.org>, 
- Joseph Chen <chenjh@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>, 
- Herve Codina <herve.codina@bootlin.com>, 
- Christophe Leroy <chleroy@kernel.org>, 
- David Rhodes <david.rhodes@cirrus.com>, 
- Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>, 
- Nikita Shubin <nikita.shubin@maquefel.me>
-Cc: Bartosz Golaszewski <brgl@kernel.org>, 
- Haotian Zhang <vulab@iscas.ac.cn>, linux-gpio@vger.kernel.org, 
- linux-sound@vger.kernel.org, patches@opensource.cirrus.com, 
- linux-kernel@vger.kernel.org
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
 
-ep93xx_pmx_probe() calls device_set_node() to copy the parent device's
-firmware node onto the auxiliary device so
-get_pinctrl_dev_from_fwnode() can match it.
+As discussed on v1, drivers/reset/core.c should not call
+gpio_device_get_chip() or chip->of_xlate() to parse reset-gpios
+phandles.
 
-Drop device_set_node() and supply the parent device's firmware node
-directly via pinctrl_desc.fwnode instead of mutating the registered
-auxiliary device during probe.
+This series moves fwnode GPIO specifier lookup and translation into
+gpiolib:
 
-Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
----
- drivers/pinctrl/pinctrl-ep93xx.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Patch 1 adds gpio_device_find_by_fwnode_args() for OF and software
+  nodes, translating specifiers and flags in gpiolib.
+- Patch 2 makes swnode_find_gpio() match a consumer's parent
+  gpio_device when its fwnode matches, so multi-bank controllers sharing
+  one fwnode resolve the bank selected by of_xlate().
+- Patch 3 updates gpio_shared_dev_is_reset_gpio() to match the
+  reset-gpio software node offset against entry->offset.
+- Patch 4 makes reset-gpio read fwnode_reset_n_cells from platform_data.
+- Patch 5 converts __reset_add_reset_gpio_device() to use
+  gpio_device_find_by_fwnode_args(), removing the #gpio-cells == 2
+  restriction for devicetree providers and the flag check in
+  drivers/reset/core.c.
 
-diff --git a/drivers/pinctrl/pinctrl-ep93xx.c b/drivers/pinctrl/pinctrl-ep93xx.c
-index b357aa2c138e..d21ae47bc857 100644
---- a/drivers/pinctrl/pinctrl-ep93xx.c
-+++ b/drivers/pinctrl/pinctrl-ep93xx.c
-@@ -1401,8 +1401,8 @@ static int ep93xx_pmx_probe(struct auxiliary_device *adev,
- 		return dev_err_probe(dev, -EINVAL, "unknown pin control model: %u\n", pmx->model);
- 	}
- 
--	/* using parent of_node to match in get_pinctrl_dev_from_of_node() */
--	device_set_node(dev, dev_fwnode(adev->dev.parent));
-+	/* Use parent fwnode to match in get_pinctrl_dev_from_fwnode() */
-+	ep93xx_pmx_desc.fwnode = dev_fwnode(dev->parent);
- 	pmx->pctl = devm_pinctrl_register(dev, &ep93xx_pmx_desc, pmx);
- 	if (IS_ERR(pmx->pctl))
- 		return dev_err_probe(dev, PTR_ERR(pmx->pctl), "could not register pinmux driver\n");
+Changes since v1:
+- Moved specifier translation from drivers/reset/core.c into gpiolib.
+- Added support for non-2-cell devicetree GPIO bindings, multi-bank
+  single-fwnode controllers, and OF flag conversion.
+- Updated gpiolib-shared reset-gpio matching to use entry->offset.
+- Derived fwnode_reset_n_cells from platform_data in reset-gpio.c.
+
+Tested on NVIDIA Jetson TX2 with tegra186-gpio and BCM4354 Wi-Fi
+reset-gpios, resolving to PN.00 / offset 85 with ACTIVE_LOW, and with
+KUnit covering 2-cell of_xlate, multi-bank 3-cell reset-gpio,
+invalid specifiers, and software node lookups.
+
+Pufan Jin (5):
+  gpiolib: add gpio_device_find_by_fwnode_args()
+  gpiolib: swnode: prefer matching parent gpio_device
+  gpiolib: shared: match reset-gpio against translated entry offset
+  reset: gpio: derive fwnode_reset_n_cells from platform data
+  reset: core: translate GPIO specifier via
+    gpio_device_find_by_fwnode_args()
+
+ drivers/gpio/gpiolib-of.c     | 93 +++++++++++++++++++++++++++++++++--
+ drivers/gpio/gpiolib-of.h     | 10 ++++
+ drivers/gpio/gpiolib-shared.c | 70 ++++++--------------------
+ drivers/gpio/gpiolib-swnode.c | 39 +++++++++++++--
+ drivers/gpio/gpiolib-swnode.h | 10 +++-
+ drivers/gpio/gpiolib.c        | 80 +++++++++++++++++++++++++++---
+ drivers/gpio/gpiolib.h        |  5 ++
+ drivers/reset/core.c          | 37 ++------------
+ drivers/reset/reset-gpio.c    |  6 ++-
+ include/linux/gpio/driver.h   | 12 +++++
+ 10 files changed, 258 insertions(+), 104 deletions(-)
 
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.56.1
 
