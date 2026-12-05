@@ -1,55 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796475561;
-	b=gCdZLvvLBhxwB3QuNWrQneTQ0YejvOwvFPOqXE+WrgXLohVVBQGWJch9unT9pjVLhqvP
-	 rXd5JZyMH4B/nlWNQlY5PNhpDrHLKoU4E41nm/9sIbmu/kWX1g47o6k/WR8ucFjhDN00m
-	 nssGQuML7mxWHU1HLu1c7Cuaj+5CwGUnQScD2mc9aR7892sVBzu8Y281A5YvQf3rSwtz6
-	 olJ9ElT1LE6KR8CakhBRcIVT6/yCDOyqGLf2DMHbKnL79vbYlSjJGHTZ1F5xdUyEkHOUB
-	 b0/9J9eOqKaxOwMEXTcqgN1NB/EDbTO2H4B0Krj6sUkhum0O1Om+38BDW8WvJ4lyCLQ==
+	t=1796476768;
+	b=GXacq94+yjpBbVpyvmBPAPy3zfyY5+ujEHdmxlsUIfmF4vx9MzCrXJQAJwSdEehiflVo
+	 QonE5gUk5+T50DHcnk/JGrc8Wz55q2hjJujei1sH7NPjOUH+bmVnER0C6aT7VXRWmy+NE
+	 2ikBTIXPT41MRD6v2HZLzcCo5VS96RmqQAoAMTn8k4ZLyXQ7t2/5tT7QayJqO5UsDB1YL
+	 AYnVlcwJgLrjfKLSXCbum4NCXVFaZO9F43kQUMKLDVPAfBMAS5M3xvdaphXnml+aVO5Fg
+	 bsVjM/hmTY910vzrBWwtwONCb/70T94atOAMigHAEvZec2Mmln+NG2SWcnkQ9X3ptIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796475561;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=6tMETTtcbU1X6awiUPxXKb9aDbwACsFIZWR+uYnYF3U=;
-	b=cXw+qIFfDSzpLZW5Y43ZaR5wMLYxPRM23Ie8dai2b5Sox+0GqIlnSZZkJ5mE4sALh51K
-	 uHCV3Wtg41aZbUuHs1Pn2tsxm+jhPmARH3Y2NapTudgajsmyeuckYDyszkQBIq3FdlYJ7
-	 RYFG6aCzPlqmu2ya6TGJmjXW9J27do/8ONNe/fZ82TvqbPAv/OzBxGPnA57+SLHr948Ox
-	 LLlxmeDOIbxrEvU+mUYflti7u4HjQL5om8KSHkEaVTxR1Bzg1Cp8cHJR8gsxDq2rVpy5Y
-	 p4eFZWR6xZaCJVaeHO0twdreUTSd0ykQtqRt3RnHJnXGzQ3nH7lHItQeI+jYnJB6fCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796476768;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=lNNPes912AJ3Bfa3/mm3FFAEcAU6s46iqMp64Kc4Y1c=;
+	b=Ezo4v+SCTONlyAKyOjA4LGoK1QPTuC4MEBkmGRAiT7kGhsvTNnfg75CZSNLkXE+z9A1f
+	 93I5NcRY5VmMVKEsGNvFrBFByXSXKBZL+H1qKCq1pEcuE3uGZWMhKycei5T2Js9JqBqU7
+	 99k9lNoEAPv+PdKLVT6M7KyLYCFZ3IBfU2cC3fur4GIgzOwDo/7dz1o9IeYHQTQlmRXnr
+	 XpU0e5MH8m6kSutMIiHOffaobibM7fk5C5PUuQtYnouUT3pFpLq1MjE0bk/dIe1UdJ41J
+	 sEUUdM0XG/eBsBRXqlUZ8siKO2HMiLPHD4EhGhM6ZNqLRscx5KfYzxsyRlKBFWKyOQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eJrgbm2+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D+401NqH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AEB6606A322
-	for <linux-gpio@vger.kernel.org>; Sat,  5 Dec 2026 12:59:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CCB8606A322;
+	Sat,  5 Dec 2026 13:19:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eJrgbm2+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 118C91F00A07;
-	Sat,  5 Dec 2026 12:59:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D+401NqH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C28D1F0092B;
+	Sat,  5 Dec 2026 13:19:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796475561;
-	bh=6tMETTtcbU1X6awiUPxXKb9aDbwACsFIZWR+uYnYF3U=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eJrgbm2+AQVTv7XodvxxI2Ob+Ujc4cGvZQr7H2xOrUoJOFigW4OuDP+uI5No0XaFg
-	 MIHi4sSgF4pU18UnxXfjknRYKqiElZVeFNjY595lPgSy7l8lvXzEEiGMBIE/cBFjEE
-	 cIxopZi8T7Xfg+edvSYUvEacQ5RDVdRd4p5dujHIGGgqDX21vJ3A0+34bBjN9ZknZZ
-	 dD74ifjHk5N6Qp5hSEuIItH4mgCL0BlUpebmXo2VAdehh3T+WZsNOoBueTfOiRxYrC
-	 1noonm2C1vuJFtCq/ZYYgum54XASukJgBq7UlDUDluUVlNWOig46uMG7C+1zSHXB2n
-	 2OGGXNybMKMWg==
-Message-ID: <sashiko-outbox-251513@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] pinctrl: qcom: lpass-lpi: Don't touch reserved pins
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andrey Derkach" <gabin278@gmail.com>
-Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261205123913.1063058-1-gabin278@gmail.com>
-References: <20261205123913.1063058-1-gabin278@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 12:59:20 +0000
+	s=k20260515; t=1796476768;
+	bh=lNNPes912AJ3Bfa3/mm3FFAEcAU6s46iqMp64Kc4Y1c=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=D+401NqHusn1/rmj6olCQDJUG8I91BGSNwkrC1UiXTG7MideTLoA9+dnoRAvAl1/E
+	 bWYpT3ajWFO69MV7SMPMEWEhLK0LhmzWyPjaqp3xS96W9Q4Eq+vCgcE9Sd8+GfBQ9X
+	 2o8+ppl69x8kBJpE3Il6KUhBfLffZzr/Vcm1MWqM9YMLBENtCdYv5rFK3QMj3VN0IF
+	 pRs45B6YVyZ4f8tgEC+R6RhQ5XdZyzRUfIbLicwtmJyxT2WWO1qRPeHf1Idfn8OK3T
+	 ddPDKVvpQB4v9fmeu8dfUxa+wco1UzW8KuADUcuS/dQvGJj1y/7AP/8WFkQXryGoo+
+	 zL1SXSsSSCcbQ==
+Message-ID: <00ce2e7a-b411-46a8-91fe-b65f272e0a40@kernel.org>
+Date: Sat, 5 Dec 2026 14:19:23 +0100
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -58,146 +50,94 @@ List-Subscribe: <mailto:linux-gpio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] dt-bindings: pinctrl: qcom: Add SM7250 TLMM
+To: Petr Vorel <petr.vorel@gmail.com>, linux-arm-msm@vger.kernel.org
+Cc: Bjorn Andersson <andersson@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij <linusw@kernel.org>,
+ linux-gpio@vger.kernel.org, Sreeshankar K <sreeshankar0910@gmail.com>
+References: <20261204141059.90918-1-petr.vorel@gmail.com>
+ <20261204141059.90918-2-petr.vorel@gmail.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261204141059.90918-2-petr.vorel@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] pinctrl: qcom: lpass-lpi: UAF of chip.gpiodev on unbind or
-  probe failure
-- [Medium] pinctrl: qcom: lpass-lpi: probe race before gpiochip
-  valid_mask init
-- [Low] pinctrl: qcom: lpass-lpi: missing Fixes trailer on bug-fix
-  commit
---
+On 04/12/2026 15:10, Petr Vorel wrote:
+> Add device tree bindings for the Top Level Mode Multiplexer (TLMM) block
+> found on the Qualcomm SM7250 platform.
+> 
+> Assisted-by: LLM
+> Signed-off-by: Petr Vorel <petr.vorel@gmail.com>
 
-commit ef26c5c45ab94e6f1eff8368010383e7945b02b7
-Author: Andrey Derkach <gabin278@gmail.com>
+Please run scripts/checkpatch.pl on the patches and fix reported
+warnings. After that, run also 'scripts/checkpatch.pl --strict' on the
+patches and (probably) fix more warnings. Some warnings can be ignored,
+especially from --strict run, but the code here looks like it needs a
+fix. Feel free to get in touch if the warning is not clear.
 
-> pinctrl: qcom: lpass-lpi: Don't touch reserved pins
->
-> Since commit a22d2598a563 ("dt-bindings: qcom: lpass-lpi-common: add
-> reserved GPIOs property") an LPI pin controller can have
-> gpio-reserved-ranges. On SDM670 phones such as the Pixel 3a these are
-> the sensor pins, which the firmware protects: reading their registers
-> hangs the bus and freezes the SoC. gpiolib leaves reserved lines alone,
-> but the LPI driver still reads them from the GPIO debugfs dump and from
-> the pinconf-groups debugfs file, and pinmux does not refuse to mux
-> them.
->
-> Do what pinctrl-msm does since commit 691bf5d5a7bf ("pinctrl: qcom:
-> Don't allow protected pins to be requested") and
-> commit 27030ff78772 ("pinctrl: qcom: fail to retrieve configuration
-> from invalid pin groups"): refuse pinmux requests for reserved pins,
-> fail pinconf reads of them and leave them out of the GPIO debugfs dump.
->
-> Tested on the Xiaomi Mi 9 SE (SDM712), which reserves <0 18>, <26 6>:
-> without this change reading /sys/kernel/debug/gpio freezes the SoC;
-> with it the dump lists only GPIOs 18-25, and pinconf-groups shows the
-> reserved groups without configs.
->
-> Signed-off-by: Andrey Derkach <gabin278@gmail.com>
+Please use scripts/get_maintainers.pl to get a list of necessary people
+and lists to CC. It might happen, that command when run on an older
+kernel, gives you outdated entries. Therefore please be sure you base
+your patches on recent Linux kernel.
 
-[Severity: Low]
-This fixes a bus hang when accessing reserved pins.  Should this include:
+Tools like b4 or scripts/get_maintainer.pl provide you proper list of
+people, so fix your workflow. Tools might also fail if you work on some
+ancient tree (don't, instead use mainline) or work on fork of kernel
+(don't, instead use mainline). Just use b4 and everything should be
+fine, although remember about `b4 prep --auto-to-cc` if you added new
+patches to the patchset.
 
-  Fixes: 6e261d1090d6 ("pinctrl: qcom: Add sm8250 lpass lpi pinctrl driver")
+You missed at least devicetree list (maybe more), so this won't be
+tested by automated tooling. Performing review on untested code might be
+a waste of time.
 
-> diff --git a/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c b/drivers/pinctrl/q=
-com/pinctrl-lpass-lpi.c
-> index f693e5101a7bc..de5bab0d28ecd 100644
-> --- a/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
-> +++ b/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
-> @@ -171,7 +171,15 @@ static int lpi_gpio_set_mux(struct pinctrl_dev *pctl=
-dev, unsigned int function,
->  	return 0;
->  }
-> =20
-> +static int lpi_gpio_request(struct pinctrl_dev *pctldev, unsigned int of=
-fset)
-> +{
-> +	struct lpi_pinctrl *pctrl =3D pinctrl_dev_get_drvdata(pctldev);
-> +
-> +	return gpiochip_line_is_valid(&pctrl->chip, offset) ? 0 : -EINVAL;
-> +}
-> +
->  static const struct pinmux_ops lpi_gpio_pinmux_ops =3D {
-> +	.request		=3D lpi_gpio_request,
->  	.get_functions_count	=3D lpi_gpio_get_functions_count,
->  	.get_function_name	=3D lpi_gpio_get_function_name,
->  	.get_function_groups	=3D lpi_gpio_get_function_groups,
+Please kindly resend and include all necessary To/Cc entries.
 
-[Severity: Medium]
-Can lpi_gpio_request() allow access to a reserved pin during probe before
-pctrl->chip has initialized its valid_mask?
-
-In lpi_pinctrl_probe(), devm_pinctrl_register() and
-lpi_build_pin_desc_groups() expose the pin controller and its groups before
-devm_gpiochip_add_data() runs:
-
-CPU0                                CPU1
-lpi_pinctrl_probe()
-  devm_pinctrl_register()
-  lpi_build_pin_desc_groups()
-                                    pin_request()
-                                      lpi_gpio_request()
-                                        gpiochip_line_is_valid()
-                                          !gc->gpiodev -> true  <-- bypass
-  devm_gpiochip_add_data()
-    gpiochip_init_valid_mask()
-
-Even after gpiodev is assigned, gpiochip_init_valid_mask() publishes an
-all-1s valid_mask via gpiochip_allocate_mask() before
-gpiochip_apply_reserved_ranges() clears the reserved bits.  A concurrent
-pin_request() or debugfs read via lpi_config_get() in this window can read
-or write firmware-protected pin registers and hang the bus.
-
-> @@ -189,6 +197,10 @@ static int lpi_config_get(struct pinctrl_dev *pctlde=
-v,
->  	int pull;
->  	int ret;
-> =20
-> +	/* Reserved pins may be protected, reading them can hang the bus */
-> +	if (!gpiochip_line_is_valid(&state->chip, pin))
-> +		return -EINVAL;
-> +
->  	ret =3D lpi_gpio_read(state, pin, LPI_GPIO_CFG_REG, &ctl_reg);
->  	if (ret)
->  		return ret;
-
-[Severity: Medium]
-Can gpiochip_line_is_valid() dereference a freed state->chip.gpiodev on
-unbind or probe failure?
-
-Because lpi_pinctrl_probe() calls devm_pinctrl_register() before
-devm_gpiochip_add_data(), devres tears them down in reverse order and runs
-gpiochip_remove() before pinctrl_unregister().  gpiochip_remove() frees
-valid_mask and drops the last reference to gdev without clearing
-gc->gpiodev:
-
-CPU0                              CPU1
-                                  pin_config_group_get()
-                                    mutex_lock(&pctldev->mutex)
-devres_release_all()
-  gpiochip_remove()
-    gpiochip_free_valid_mask()
-    gpio_device_put(gdev)
-      kfree(gdev)
-  pinctrl_unregister()
-    mutex_lock(&pctldev->mutex)
-                                    lpi_config_get()
-                                      gpiochip_line_is_valid()
-                                        gdev->valid_mask  <-- use-after-free
-
-If an open gpiochip fd keeps gdev alive after gpiochip_free_valid_mask()
-clears valid_mask to NULL, gpiochip_line_is_valid() instead returns true
-and accesses the protected register, hanging the bus.  The same lifetime
-mismatch applies to lpi_gpio_request(), and to a failing
-devm_gpiochip_add_data() that frees gdev without clearing gc->gpiodev while
-pctrl->ctrl is still registered.
-
-Storing a driver-owned reserved-pin bitmap parsed before
-devm_pinctrl_register() would avoid both this lifetime mismatch and the
-probe race above.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205123913.1063=
-058-1-gabin278@gmail.com?part=3D1
+Best regards,
+Krzysztof
