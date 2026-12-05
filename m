@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796440282;
-	b=VepCBdVj57oBd1P7/j8krE3JSloHkxcCM6GZtTiG/dPt/KA0UHYzTTC4KKRE8EAxhaWO
-	 Ta91q9HgmlUdYV+L/1oglmpG9HVBuoX6snZi5WyOxm7UV8CRaMa65+6cLzGYFIlgdM1f9
-	 ZQrwHQVIxoyPPQsvKqVqkmJesYrRU02FQ/EbOx8rjqwV4Tl38IKAiwZDKQbt0DNejMrdA
-	 GrP4hL9HM7UIR6N2988yXaSCrgiz5sTGDkrMwUxnL8uM5pt9LzQf+E6GD/RAqszSZFCDt
-	 YjhZzsgpqbwN6u0oFlZ0KfZ6jBh2xAEkNtgml7ZybdG8xeEX5p4mLBLsx0is4cw12vA==
+	t=1796440285;
+	b=P0TXCbLQtpw31JFS2lxy6gkHoJwyPZ2eMk8o6OnWJEM/QIwdFqLbgCXbzojYSf37Js4j
+	 UNK5xJqv82G5J8OhcFV3DPH9+Dsnf9lahFD+gSmeHzU/0J7R9RMIDC63TUfcz3DJAVCg7
+	 0rr/ENasXQ77LbrkU0bcDzkM/svY85Kk33iashGXfjD8FJDuao7DpQhquj44f+x0R45ln
+	 XxnqNdI5I9yZKDlA1kVDm/bEk70wFbMngw05atL6dcqneLI0D664cWn5E8vr++c9CAzvE
+	 B4XD7hTLmnUFudt27TyZ2ZUVZqZHe3Tik2VH3uO1fvOWpz7xHA+pVOpN7yxtDfFFSiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796440282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796440285;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bVRJqWDkgjxjWqI+ioxtlLMIn54EdFvSW8bVh42FRlc=;
-	b=Jn0lFxiY3C51LBn9098N4Kx7LZGb0M9Fq3jzWvQ7yWeRqtDPdrGLzR821eUEDSwGm+i5
-	 RCiVsDY5zDQFAf/ENPgZqtMpo1brsCiUKXsiSN2phiwviLFb94Y8JB8s4EzVmHLjh5D27
-	 /pTzlxOMyN1Lhuv5PS0JFgXPA7DGW8iJ+12H1cL747ubowka0XlivCCqLEGw1LviYRz1p
-	 JhKpQreT6OShQC9u70M0Mmd4+KF3ib24YqglDaYtmq3IG9X5Rr+AQo8afgmsNK/YIIlBU
-	 YC1IiHPlFRQxR8lQE6wVXgtcpYqpt7noahpqBUEc76Q3Uj5dCydz00mB5drxRG4tk0Q==
+	bh=tRy09ixxaioFM9G4SHn+SkiGGMYn6mzEGlvpBFvTM8k=;
+	b=yAfXB7xofS14j2NWMc9OU+/LMQTWd6Sc29qmcYi3QzO41pDRpmpXN3oNuIFCQTeizy68
+	 28y7Nl2aNS8cOF2hCY9Axdh4wMTHLH4c/rsBw58hBJEvymxMLMFNSgmxLU/fOdepu/Aq/
+	 RUcCc6h3U3fsgC6pSWe8whn+6SmSfdHQlaCA52UJmfF07jf/bR76FgLbj4SUOU4EX7vjY
+	 Ocp0p2jbcfYAsNhb7tkTrMMrg0M4muqR8O6LaF+LzFdNhuBuiA9SHY7kFf2CPpgg3qfIy
+	 b3cJmu/7A33oQNMEOrBs58wpHWy/awK+KW/YWRDQg0XeFRCF6JfKCN4DijuQiKJnuNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aGWZF5tZ;
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0aNs8rUk;
+	arc=none smtp.remote-ip=209.85.210.172
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E215606A330
-	for <linux-gpio@vger.kernel.org>; Sat,  5 Dec 2026 03:11:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E215606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C78C5606A332
+	for <linux-gpio@vger.kernel.org>; Sat,  5 Dec 2026 03:11:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C78C5606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aGWZF5tZ
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f02f04a426so12158375ad.1
-        for <linux-gpio@vger.kernel.org>; Fri, 04 Dec 2026 19:11:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0aNs8rUk
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8c20d68c83fso1591825b3a.0
+        for <linux-gpio@vger.kernel.org>; Fri, 04 Dec 2026 19:11:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796440282; x=1797045082; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796440284; x=1797045084; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=bVRJqWDkgjxjWqI+ioxtlLMIn54EdFvSW8bVh42FRlc=;
-        b=aGWZF5tZMGxwDmTQEKeauTq03bdIe35c7qj1On/KGElbgNG802UqDPs2ZvqgDG/VZQ
-         oj29elseVKqHvIdPmBWtagBnZ3IV1ZW3fATbI+didBzu3cYMhjPJhi8Qr0/oJJlHWuor
-         w0gf0nON0N7X2pDBFiBir7xp9GuFxoJNY74hcxFF81EM+VvRuNw982ALT7sqkaGQ5o4s
-         ZcE63wM8txadqUF09bIqsRpUGd2burKP1ddpYXKG7QPQtcVjSN+Rh0mYxD0k+qNOCMNW
-         2EEMOAkWlI9u3Blqzrlu2w9er6i9iXYMKnUpYN3bGui4adZ+GgHnb5av/eSG8KjxFc77
-         Lywg==
+        bh=tRy09ixxaioFM9G4SHn+SkiGGMYn6mzEGlvpBFvTM8k=;
+        b=0aNs8rUkLDpU088Nc9dJJdOVkQGYtFugQXcDwD8sKm7OAx+3CxdQqz5TvosYquoAcl
+         ip8fzJOoqj2JykUMc61JeJdq7lt979naM+1KEdBWKH61ny0IHwN5CA+KZQF/ugd0Qy0P
+         ayq0EhF2BQWYGypOByVsLdusY52a1M+FFXXSR7RaLMFlV+fdw5+pUNJdMJQE034T43XQ
+         VnFjfgmBQhM9+Ge/8yJsx2Hu0+cQ6IL1bgjl3NqXCQrHf+MqjlLEUQ9QZW5Wzbq9ktY5
+         ZlkSNG7HazWbp+hMrwfAQOKv+AxfXxEY+ZninPwN9gPdjgKS/AZ758CdLroA4qqFCjsH
+         +8NA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796440282; x=1797045082;
+        d=1e100.net; s=20260707; t=1796440284; x=1797045084;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bVRJqWDkgjxjWqI+ioxtlLMIn54EdFvSW8bVh42FRlc=;
-        b=IHkpbs8Kt0E+qyGhdSm5aL7gYk7zGUt4N5sZKvwLYEu0vfJjghcWmLLxuIkGi+PxpF
-         3Qs86FshdDb7Tk2uwAl6BAJ2uxmOKBWfhzEarKkzSn1QL+Igpi5kf1pVsVeEAgLPhd20
-         dsMpCsZYJjApRzKG6UkTp0PGmqZjuBTVWjRWfmzJuU8aMjlSKht0ZaOAKaLW6VuBTzw2
-         58/sRVApULdZJznDmjtCHtayrzMV9WZiHJvHnEt1EgRPWZZtm90y7yQyNIFezF9pQWeP
-         izNNHdqK6sHwdpnSjXBMIncTglSBWJutU52BfyBgbJjNn+yz32L/lc3EQ6vtrBeYyXw6
-         kKKQ==
-X-Forwarded-Encrypted: i=1; AL+hErFEezbCppUik8Z+AhRjuSKz0BNxM3479FBSegQRwtPeJhqxEyOj8Xo5ZWWou3ekRwiKNbEAJVMOhb56@vger.kernel.org
-X-Gm-Message-State: AB4q+uGePHNxkl3xnfpod9I96UwYKgr2G0t2Y2/Tk3erv0bnCtsG3OKB
-	vvCdYoLmes2OcLHnkRmD0HewQgP3d6L6DvkazDXW6tG/Ty02AC/SlEoQ
-X-Gm-Gg: AZFdTZdojJLQfv9bgdRXh/SkNUBjpmou1XtS9nlUXKkr0Sx5PtaDPvgL0Oboy2E/2P7
-	K3Ebfe2kmqS7+tly46UTIO3hPAeZEiqEfs9GEoTbye4/GglvTc1hivkoCg49yAhbmpNaZI62/64
-	jZ+HbhS4HZF3JEw2sX/3X9Uo5OqKFq62NCVdR2X67Efk8dwDkCetoRXnD3YdlZ/J8bX/yjcr+iQ
-	zkb+PvSmOziZ7gbiFLOvWlAlLN94In5HVIoivuSP1yZyAGj5oqqjWHOc80R1NIfE5gMaGhLwky7
-	BjsD0lUZEIRHZ43iXGqRLUp1CMEMZjnVdCZm4PaBJUz0SzhUm2r2XHqTtVQpbdW7lN+4wXgRAkW
-	tYRj3OoEq4KTw/pV8eeGPHr+99vLONW5yqMQb/e54aUpXvB8TPO35qXG9hu5AwdDuLrHxUmk5rA
-	HpvZ9fUDkoUy2wwDq1uhEqVSv3YkWUvsMMvAEL5bZcE9wkFe4gHsw1r0C5ZoonRXVF7uo/Z0R84
-	TqSerdWUrNoNNOySdU/omSc65RLpTJaDdvInecSjPeMtvJvPVu6qGYFZdyd9euiiIG27Qo7gATf
-	htRqpYMRZ6EJ7KS9/eHtzkC8iFl1Cs0HiUEFwoKHLlqBQqIjJPkm9jfoe/8Guk8GDgmiLmnHu3B
-	y+guXHuMuM1bxMm0LCAtwGqDNXfrQ0+QVG3/ZrJ86Oyg4iKogBKTNJTRxhfc1+1vBUrPG+OEUzq
-	QPy0fPmBG4Pb+wGwJFJ4WUwWgZ
-X-Received: by 2002:a17:90b:4987:b0:3b0:ab34:afc8 with SMTP id 98e67ed59e1d1-3b5e0649e55mr3144910a91.20.1796440281622;
-        Fri, 04 Dec 2026 19:11:21 -0800 (PST)
+        bh=tRy09ixxaioFM9G4SHn+SkiGGMYn6mzEGlvpBFvTM8k=;
+        b=DuhN7Z5dl4J2I1fUpH0dSVAWZ/dEGqdNpHBMSRtZc6wZO4yCh3mDlVgzl3vVWDOSmg
+         iZ7gd6Tp8drL2ZJ92TGiMykXUNkf1NtMP09cvruiY5SiA6PzPJN+2RENwAYBtPXjrKuw
+         ZldH4Sq1JvTXwhiueel/2jZSA9V3MJ63GzH/Ga5uarg3N2FnJKC1utkcKoIkNMQc/Mfv
+         TGPsJlfqsYj9oLP4XWIoMC/tZh05W79k36mZjF+ddSDIEduEKhUO5FJeFOPb6PSnjzIr
+         k33fdjfUk3HbdGf4W2Qipiu9zU6hBTqtT9H6Q4HWiZfnA8AoaX1sxvcFx55TGaUGWGCi
+         ZzSw==
+X-Forwarded-Encrypted: i=1; AL+hErFyjtwg+jqzFfYa0V59pQjxX57XSjtgXxECOB6s5raZXazcjvIpsUwmxgxdiVpcZRbqPv29x8DJXpM4@vger.kernel.org
+X-Gm-Message-State: AB4q+uH4QuEyIot2DMpoxr4wjhmaF2XyR7IuKLgrDmtc5+/ZM5HlrXFG
+	FMpPnIJRt8HODUVrwfnZRPy0SKEl8OmY3dKaXKfYjjdJDPYf4oyiQDbO
+X-Gm-Gg: AZFdTZefNuNOOrshYy9dKpYidCTAtfi9ODPm5zC3wR1Pr62anlmfY/cyMWKcaot1wQ/
+	yDrMQyJbEUzAnPU3ErZz7Y5fg15h3DBTW32u5B2K5/hS/m2f8alC5vMO1Z07L0LNAqiqe+4JfC6
+	vDg09TidkjnDwJ79Uo6yUtNfkL4ntQJqet6bjp4DX8ViZ4W07rWbpQ7wR7gCy2WO279RKY4X3Gq
+	h3+HYk0W3u7ce67/VhP5a61QzWn8Njj5zlKzIj6aMo+7wPSZDQWg8lJVw+eT/SoR66ioP+800hG
+	QKPap8Ao053f47Kulfvh/a/MFunZueijsWg040uaKG1n5uK2MFW2ZB9qdALhodm2JoXtWd/Qa9I
+	JoVJjkIXMTUUU25Vht7+fNxhXpN2HJDUhDYA8ddDgjOJUb8UobFGV0Uv1FGtUvDct4BR/E8GP75
+	A+FDdTjl7V1ygpVoSfjod00PWilVzu36YhfCkjz94c+iAAx2IXP4v/sFWGckAFxvvXKIjgw/qKb
+	wgqr0PLhSJrhGP2fCd6fmeU2jgJq/0mq/ug8F2vPjCrNTsVW/D464IG30OM9vlR5AWcUy5Wkuty
+	PUW90IYvohPzQFkFBXrKc1UBe/nEqw169Cac/UQh2USKM0EhTKc78/yo9nfM1K2qpXvDXOZppNK
+	+rFFjGohQcwIytUXX5hIAkHmI3WRrscQthi42DCUNFqUwtBk0wFPPQe3QnFu73ZPr+rDbRKO6BR
+	a1tA==
+X-Received: by 2002:a17:90b:534b:b0:3b3:c6b1:2277 with SMTP id 98e67ed59e1d1-3b5e066acf3mr2334072a91.32.1796440284024;
+        Fri, 04 Dec 2026 19:11:24 -0800 (PST)
 Received: from ryzen.lan ([2601:644:8000:37f::e35])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10d11sm12273663a91.6.2026.12.04.19.11.20
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10d11sm12273663a91.6.2026.12.04.19.11.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 19:11:21 -0800 (PST)
+        Fri, 04 Dec 2026 19:11:22 -0800 (PST)
 From: Rosen Penev <rosenp@gmail.com>
 To: Linus Walleij <linusw@kernel.org>,
 	Bartosz Golaszewski <brgl@kernel.org>,
@@ -95,9 +95,9 @@ To: Linus Walleij <linusw@kernel.org>,
 Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	linux-gpio@vger.kernel.org,
 	linux-rt-devel@lists.linux.dev
-Subject: [PATCH v2 3/5] gpio: mvebu: don't re-mask irqs unmasked during early resume
-Date: Fri,  4 Dec 2026 19:11:09 -0800
-Message-ID: <20261205031111.12306-4-rosenp@gmail.com>
+Subject: [PATCH v2 4/5] gpio: mvebu: don't request the PWM GPIO under a spinlock
+Date: Fri,  4 Dec 2026 19:11:10 -0800
+Message-ID: <20261205031111.12306-5-rosenp@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261205031111.12306-1-rosenp@gmail.com>
 References: <20261205031111.12306-1-rosenp@gmail.com>
@@ -112,112 +112,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mvebu_gpio_resume() writes back the mask registers saved at suspend
-time, ANDed with the irqchip mask cache.  A line that was masked at
-suspend time and unmasked before mvebu_gpio_resume() runs, for example
-by enable_irq() in another driver's resume_noirq callback, is set in
-both the cache and the hardware, but not in the saved value.  The
-restore then masks it again behind genirq's back and its interrupts
-are lost.
+mvebu_pwm_request() calls gpiochip_request_own_desc() with mvpwm->lock
+held and interrupts disabled, and mvebu_pwm_free() does the same with
+gpiochip_free_own_desc().  Both can sleep: requesting the line goes
+through gpiochip_generic_request() and sets the direction through
+pinctrl, which takes the pinctrl mutex.
 
-Include the current register value when restoring: keep a line
-unmasked if it was unmasked at suspend time or is unmasked now, and
-only while the cache still has it unmasked.  After a power loss the
-mask registers come back as zero, so this changes nothing there.
+The PWM core already calls .request and .free with pwm_lock held, so
+the spinlock adds nothing there.  Drop it from both callbacks.
 
-Fixes: 02af7eac17bc ("gpio: mvebu: keep resume masks within the irqchip cache")
+Fixes: 757642f9a584 ("gpio: mvebu: Add limited PWM support")
 Signed-off-by: Rosen Penev <rosenp@gmail.com>
 ---
- drivers/gpio/gpio-mvebu.c | 55 +++++++++++++++++++++++++++------------
- 1 file changed, 38 insertions(+), 17 deletions(-)
+ drivers/gpio/gpio-mvebu.c | 36 ++++++++++++++----------------------
+ 1 file changed, 14 insertions(+), 22 deletions(-)
 
 diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
-index a2974515b408..eda52cfaa145 100644
+index eda52cfaa145..0672528e97dc 100644
 --- a/drivers/gpio/gpio-mvebu.c
 +++ b/drivers/gpio/gpio-mvebu.c
-@@ -996,6 +996,20 @@ static const struct of_device_id mvebu_gpio_of_match[] = {
- 	},
- };
+@@ -662,39 +662,31 @@ static int mvebu_pwm_request(struct pwm_chip *chip, struct pwm_device *pwm)
+ 	struct mvebu_pwm *mvpwm = to_mvebu_pwm(chip);
+ 	struct mvebu_gpio_chip *mvchip = mvpwm->mvchip;
+ 	struct gpio_desc *desc;
+-	unsigned long flags;
+-	int ret = 0;
  
-+/*
-+ * Keep a line unmasked if it was unmasked at suspend time or has been unmasked
-+ * since, for example by enable_irq() from another driver's resume_noirq
-+ * callback, and only while the irqchip cache still has it unmasked.
-+ */
-+static void mvebu_gpio_restore_mask(struct regmap *map, unsigned int reg,
-+				    u32 saved, u32 cache)
-+{
-+	u32 cur;
+-	spin_lock_irqsave(&mvpwm->lock, flags);
++	/*
++	 * The PWM core calls .request and .free with pwm_lock held, which
++	 * serialises them; gpiochip_request_own_desc() may sleep, so it must
++	 * not run under mvpwm->lock.
++	 */
++	if (mvpwm->gpiod)
++		return -EBUSY;
+ 
+-	if (mvpwm->gpiod) {
+-		ret = -EBUSY;
+-	} else {
+-		desc = gpiochip_request_own_desc(&mvchip->chip,
+-						 pwm->hwpwm, "mvebu-pwm",
+-						 GPIO_ACTIVE_HIGH,
+-						 GPIOD_OUT_LOW);
+-		if (IS_ERR(desc)) {
+-			ret = PTR_ERR(desc);
+-			goto out;
+-		}
++	desc = gpiochip_request_own_desc(&mvchip->chip, pwm->hwpwm, "mvebu-pwm",
++					 GPIO_ACTIVE_HIGH, GPIOD_OUT_LOW);
++	if (IS_ERR(desc))
++		return PTR_ERR(desc);
+ 
+-		mvpwm->gpiod = desc;
+-	}
+-out:
+-	spin_unlock_irqrestore(&mvpwm->lock, flags);
+-	return ret;
++	mvpwm->gpiod = desc;
 +
-+	regmap_read(map, reg, &cur);
-+	regmap_write(map, reg, (saved | cur) & cache);
-+}
-+
- static void
- mvebu_gpio_restore_irq_masks(struct mvebu_gpio_chip *mvchip, u32 level_cache,
- 			     u32 edge_cache)
-@@ -1005,29 +1019,35 @@ mvebu_gpio_restore_irq_masks(struct mvebu_gpio_chip *mvchip, u32 level_cache,
- 	switch (mvchip->soc_variant) {
- 	case MVEBU_GPIO_SOC_VARIANT_ORION:
- 	case MVEBU_GPIO_SOC_VARIANT_A8K:
--		regmap_write(mvchip->regs, GPIO_EDGE_MASK_OFF + mvchip->offset,
--			     mvchip->edge_mask_regs[0] & edge_cache);
--		regmap_write(mvchip->regs, GPIO_LEVEL_MASK_OFF + mvchip->offset,
--			     mvchip->level_mask_regs[0] & level_cache);
-+		mvebu_gpio_restore_mask(mvchip->regs,
-+					GPIO_EDGE_MASK_OFF + mvchip->offset,
-+					mvchip->edge_mask_regs[0], edge_cache);
-+		mvebu_gpio_restore_mask(mvchip->regs,
-+					GPIO_LEVEL_MASK_OFF + mvchip->offset,
-+					mvchip->level_mask_regs[0], level_cache);
- 		break;
- 	case MVEBU_GPIO_SOC_VARIANT_MV78200:
- 		for (i = 0; i < 2; i++) {
--			regmap_write(mvchip->regs,
--				     GPIO_EDGE_MASK_MV78200_OFF(i),
--				     mvchip->edge_mask_regs[i] & edge_cache);
--			regmap_write(mvchip->regs,
--				     GPIO_LEVEL_MASK_MV78200_OFF(i),
--				     mvchip->level_mask_regs[i] & level_cache);
-+			mvebu_gpio_restore_mask(mvchip->regs,
-+						GPIO_EDGE_MASK_MV78200_OFF(i),
-+						mvchip->edge_mask_regs[i],
-+						edge_cache);
-+			mvebu_gpio_restore_mask(mvchip->regs,
-+						GPIO_LEVEL_MASK_MV78200_OFF(i),
-+						mvchip->level_mask_regs[i],
-+						level_cache);
- 		}
- 		break;
- 	case MVEBU_GPIO_SOC_VARIANT_ARMADAXP:
- 		for (i = 0; i < 4; i++) {
--			regmap_write(mvchip->percpu_regs,
--				     GPIO_EDGE_MASK_ARMADAXP_OFF(i),
--				     mvchip->edge_mask_regs[i] & edge_cache);
--			regmap_write(mvchip->percpu_regs,
--				     GPIO_LEVEL_MASK_ARMADAXP_OFF(i),
--				     mvchip->level_mask_regs[i] & level_cache);
-+			mvebu_gpio_restore_mask(mvchip->percpu_regs,
-+						GPIO_EDGE_MASK_ARMADAXP_OFF(i),
-+						mvchip->edge_mask_regs[i],
-+						edge_cache);
-+			mvebu_gpio_restore_mask(mvchip->percpu_regs,
-+						GPIO_LEVEL_MASK_ARMADAXP_OFF(i),
-+						mvchip->level_mask_regs[i],
-+						level_cache);
- 		}
- 		break;
- 	default:
-@@ -1103,7 +1123,8 @@ static int mvebu_gpio_resume(struct platform_device *pdev)
- 	/*
- 	 * genirq skips mask_irq() for a line it already considers masked, so
- 	 * unmasking one behind its back leaves an asserted level line that
--	 * nobody masks. Restore only bits the irqchip cache still has set.
-+	 * nobody masks. Restore only bits the irqchip cache still has set; see
-+	 * mvebu_gpio_restore_mask().
- 	 *
- 	 * Hold gc->lock across the writes so the restore cannot race the
- 	 * mask/unmask handlers, which update the cache and write the mask
++	return 0;
+ }
+ 
+ static void mvebu_pwm_free(struct pwm_chip *chip, struct pwm_device *pwm)
+ {
+ 	struct mvebu_pwm *mvpwm = to_mvebu_pwm(chip);
+-	unsigned long flags;
+ 
+-	spin_lock_irqsave(&mvpwm->lock, flags);
+ 	gpiochip_free_own_desc(mvpwm->gpiod);
+ 	mvpwm->gpiod = NULL;
+-	spin_unlock_irqrestore(&mvpwm->lock, flags);
+ }
+ 
+ static int mvebu_pwm_get_state(struct pwm_chip *chip,
 -- 
 2.56.1
 
