@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796508517;
-	b=37YxF/Rh8KWGy59HaAeo5/9P6gXxnStxT96vywUCGobi4C5xuYGrzIhxj8EgAodmxHjs
-	 BD9VazT5U2DWrdxBfKlCWAwL6tVmd4+dphqZiMfIUlrUb6q4OPTBpW7VtApqmCRiC8Nwf
-	 V4MiK+uyf/lc1eJEjzA+zS5QpRmCwxoy1IdhJ24DEH+zPUh3GaZYYm/mLx1xzyCe+LE/l
-	 tw+k9Zx69zNysNAGm3DlhCaDG1RahYE/NptEU94frRoGINbRKIXd0kSuc8tT4FfGIJN0E
-	 CUfHbkI1LRoIWjBe70yAazkMjQP5GG0lFzFrXx3OM4Mj8N6imXaDDh4meR5rz3vN3yA==
+	t=1796508728;
+	b=BRHohXY/LN5M/gA1HWstJDTqeoHRJifSgTHZxboE8eO8hYZMBGFQ/zxUT6kvVNxE4v3G
+	 Gw4jl1EqyatrWlJFIdgwXw1kwPfu+9rNSJvZAkokVhiTKRetfGN0C6g8Btxq9VZy3AC6p
+	 7csnd5mcaUbJcnP7ifccsJo0pql6+ajLE7nXIKqSXfrpnRxT2jLjB7hkqwPySr8lxB6JC
+	 Q4usg/C6Jo+rvqSMl28+L+2dcAvM7BYPa9HNphQ87EerXuxR7tt9iU5nvkNSCp7trHKLV
+	 8xlkDF0wE7JbMGNh/wYUPf4o7XBi/XLoC+kOnQbIF3ADKWvdz9PngiOJ4yp0Xzt3vOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796508517;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796508728;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=+zFYt6hHq3vhi5cr8Q2AZ5jTepdC3+T4gJl0p2aGm84=;
-	b=TKCqen1sv5JJp9CtuU7JlIRBxShg+IVtG7B2/K9ua95S9zAz8I+2TtMZTgxGCD3EbEe+
-	 /yY6J9pEfhUI8zLqZkA1ZV+WGHdVCBkM7PDmv8gv1WWgatWtg2ACTdg52iXHPJuKq2Gpp
-	 RqrM/aNw6Lr+C6GO3LT+A7hWGuoC4lxicl65oEraXyp8fTr2/5TogfSdzl7MvC2qXHKSQ
-	 A89uSLcsOTFQ3rzTg0yffQ6jMIgKFRYfuct5hTS+bobxsszTEMnBiBYuEfxUMh0jiytAR
-	 QGHODrl9GlU8zkpV+wMeotoWrNKoMxM/4dIP96Zqv5ETsr1h5qNKzDipmgZ0+CoXsXg==
+	bh=IstnoRHserOWcVsZnb68+U+r4TdEOxFiW9H1rXeVYqs=;
+	b=MepvgCXBM2b+vM75HKnDhi+1WHLbWjTEtHPIjw7utYe1V8wf8r6lQsxL/twTnf23zPEa
+	 wht4tsQ/gcCeQJq04iLrELS0ueAy6SxPsdH7JBw0MsegMlwGfu3C5PvBhQLvZCupcQ9wK
+	 +pZDJwCapRNCPHZOvFVsccE0rsx8AbMMnCB9YMC8jCBAQBwJ4KaK+8Zn7JrPrqjvlWvYU
+	 LNNlQeGoFaU267UKc6bwE9lkGWl6HcVpdIkWj3mA8062k0vEWb4jC40HTLHgKhNdN2yTG
+	 IbDtc6JZuNbky2eaNmjy2MCBw06OcNipaJFYXSomo7r7ddkiOUjKVVGXC/aHpYMpyNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IR+Lfo29;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Od3s36bm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8818606A32F
-	for <linux-gpio@vger.kernel.org>; Sat,  5 Dec 2026 22:08:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E741606A31F
+	for <linux-gpio@vger.kernel.org>; Sat,  5 Dec 2026 22:12:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IR+Lfo29
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 559E41F00A15
-	for <linux-gpio@vger.kernel.org>; Sat,  5 Dec 2026 22:08:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Od3s36bm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BA341F00A07
+	for <linux-gpio@vger.kernel.org>; Sat,  5 Dec 2026 22:12:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796508517;
-	bh=+zFYt6hHq3vhi5cr8Q2AZ5jTepdC3+T4gJl0p2aGm84=;
+	s=k20260515; t=1796508728;
+	bh=IstnoRHserOWcVsZnb68+U+r4TdEOxFiW9H1rXeVYqs=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=IR+Lfo29+Ef7GDCKdhXW0pGJANCpWFwg1d5L6bjTJpraUrcn6i9xW5328U9XpnWCS
-	 zvmLTeWQJ39p9ZnNsC53b0xPkXNx8etkoVnT3AVn8iC+cZFxHBZ988PNqtmTyrqlkO
-	 ic6Upo4/6S+3B1ODj6mw5Q1RDQqK0UNgtAVU2P5zTJnrBEOORcM7iHhKUVam3DodKn
-	 2Cy+QwNbme/TSfxNmhuNl9oSAFCMjy84iXx7ZYhmsmXbdhRhIC2hr+aBemZVH/07uP
-	 iFOTei12SKm6ERg1s8odZZZcWd8KKK4i4j2Ec7Meti7uUArRrdVdkl8PU3H2EG3hda
-	 Q4SIXNbzU8hdQ==
-Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c158c4c15fso2193801e87.1
-        for <linux-gpio@vger.kernel.org>; Sat, 05 Dec 2026 14:08:37 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFou6KLT29ZY4c4XXu4sELmkKsYQDFWaGrGEat4t0IZwSiMTuygivmW0nArCjxkLkLDBpTcAiKWkgn2@vger.kernel.org
-X-Gm-Message-State: AB4q+uE1xxHE4YrRc4WZQfFh9C9fAs9revNKC3QlcbseU6Hy4nQbLPVG
-	/IznMgBICFk31HE44FfwFmEYAqX9I744jeInkreLbXpWpx0u+YYvLM3KBZ+8+MSvu+bS0X7rbHY
-	rWKtRVcFffh9Ja3Ozy0lpkNZVO3wj2ts=
-X-Received: by 2002:a05:6512:2309:b0:5c1:c234:4eba with SMTP id
- 2adb3069b0e04-5c38616be96mr1223494e87.4.1796508516130; Sat, 05 Dec 2026
- 14:08:36 -0800 (PST)
+	b=Od3s36bmdAOeC/t8CslfsUu4WiVNoAXEQGXA25rg6GFROpfhdWI/aCLdAXJG8BOj2
+	 2akhcOUhxaOY9/WqITYNjcpQMh510o/2sdFW7hugZCS/lY0/6DWFt5jwlgZ3qKqIb8
+	 YmM96q6A74a6FHyvxU6GiyMGpEx4b1kul0HiW/60a4mdrzT/LYhzqNT4Wv4cBMwyH+
+	 ZSmCIYYnzSXUwLCU4mOoy+qO+KvXGV6B9plQ7exep1Iyj8CVCs2XAemO7xgZJ0p3DP
+	 WwWnS6mdc6vm06z2xMPfBbV6PqkXtGwyWL6xWfZ9IVlRSSRibCr1r718Q9r18zpATs
+	 pmHSmd+WW3Kcg==
+Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c365b3a5f2so1308224e87.0
+        for <linux-gpio@vger.kernel.org>; Sat, 05 Dec 2026 14:12:08 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErERdyWhzWw/IUn+4lB90dIB2QQtZOb37UdtomxcMl7GkXzTdkyAlJgGqWlFAKrz52xUp1BB91R7nIcW@vger.kernel.org
+X-Gm-Message-State: AB4q+uGjKmzU5x6Bt0+BoP+ZyPPc8ijp0x1zsba1UrPQxUWKeoqq4zGx
+	mTl5sFD/sBXlyM3tVPcuAifjwx3VqKHUdmGFxlFrDHuaC5HmeQPTeHR7Xt5YG6z1hoXbs8bYe6y
+	0uZiNpchms4ZWU84cN84FDSiaUraLzec=
+X-Received: by 2002:a05:6512:3994:b0:5c1:ac34:5c26 with SMTP id
+ 2adb3069b0e04-5c3861ca3b8mr1298096e87.59.1796508726921; Sat, 05 Dec 2026
+ 14:12:06 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,57 +59,34 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125-a733-pinctrl-v4@gmail.com>
-In-Reply-To: <20261125-a733-pinctrl-v4@gmail.com>
+References: <20261126-upboard-pinctrl-add-intc1057-intc105e-support-v3-0-81d35c9ba246@gmail.com>
+ <20261126-upboard-pinctrl-add-intc1057-intc105e-support-v3-5-81d35c9ba246@gmail.com>
+In-Reply-To: <20261126-upboard-pinctrl-add-intc1057-intc105e-support-v3-5-81d35c9ba246@gmail.com>
 From: Linus Walleij <linusw@kernel.org>
-Date: Sat, 5 Dec 2026 23:08:24 +0100
-X-Gmail-Original-Message-ID: <CAD++jLmETcjqf7aofYUdvhGFaYQenQp-q5Nev5OawCYL2fjGLQ@mail.gmail.com>
-X-Gm-Features: Aa3M54r24WGJM7lE4IXAx0xjTW1yNhz-XBRQOnyraMUtCpoKpVxfThae-LKBuDA
-Message-ID: <CAD++jLmETcjqf7aofYUdvhGFaYQenQp-q5Nev5OawCYL2fjGLQ@mail.gmail.com>
-Subject: Re: [PATCH v4] pinctrl: sunxi: use automatic voltage detection on A733
-To: Enzo Adriano <enzo.adriano.code@gmail.com>
-Cc: wens@kernel.org, jernej.skrabec@gmail.com, samuel@sholland.org, 
-	Andre Przywara <andre.przywara@arm.com>, 
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, linux-gpio@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, "Alastair D'Silva" <alastair@d-silva.org>, 
-	Norman Herms <dockseed@proton.me>
+Date: Sat, 5 Dec 2026 23:11:52 +0100
+X-Gmail-Original-Message-ID: <CAD++jL=C7qZhWJRsdDiPWGKJms=x4jr-D2P4boNUdyuu75J7Ng@mail.gmail.com>
+X-Gm-Features: Aa3M54pLOnj0vIRwxdkYnsuI-VZFCs5I-sWsRb2jFXif8WXzE4v-8VIerKKryiM
+Message-ID: <CAD++jL=C7qZhWJRsdDiPWGKJms=x4jr-D2P4boNUdyuu75J7Ng@mail.gmail.com>
+Subject: Re: [PATCH v3 5/5] pinctrl: upboard: add device id INTC1055 &
+ INTC1057 & INTC105E based UP boards support
+To: Gary Wang <is0124@gmail.com>
+Cc: Andy Shevchenko <andy@kernel.org>, Thomas Richard <thomas.richard@bootlin.com>, 
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Daniele Cleri <danielecleri@aaeon.eu>, 
+	JunYingLai <junyinglai@aaeon.com.tw>, Louis Chen <louischen@aaeon.com.tw>, 
+	BillyChou <BillyChou@aaeon.com.tw>, linux-gpio@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Nov 26, 2026 at 9:33=E2=80=AFPM Enzo Adriano
-<enzo.adriano.code@gmail.com> wrote:
+On Thu, Nov 26, 2026 at 4:10=E2=80=AFPM Gary Wang <is0124@gmail.com> wrote:
 
-> A733 uses two-bit voltage-mode fields, but the handlers selected when
-> v7.4-rc1 added A733 support program them as one-bit fields. The R-PIO
-> handler also writes an A523 control register absent on A733.
+> Add support "UP Xtreme ARL","UP Xtreme i14","UP Squared Pro 7000",
+> "UP Squared i12","UP 7000" and I2C/PWM/UART/SPI pins mapping data.
 >
-> Add BIAS_VOLTAGE_PIO_POW_AUTO to select auto (01) in every field of
-> POW_MOD_SEL at controller init and skip per-pin voltage setup. Use it
-> for both A733 controllers: the A733 User Manual v1.00 documents 01 as
-> auto in sections 18.14.6.1 and 18.14.7.20. Give A733-R a separate
-> descriptor so A523-R keeps its existing voltage handling.
->
-> On Orange Pi 4 Pro, the one-bit handler leaves bank H in 1.8 V mode
-> while supplied at 3.3 V, breaking RGMII Gigabit TX. Alastair D'Silva
-> reported that selecting auto mode restores TX.
->
-> Fixes: 0535bfbfa97b ("pinctrl: sunxi: add support for the Allwinner A733"=
-)
-> Fixes: 31d68e10381c ("pinctrl: sunxi: a523-r: add a733-r compatible strin=
-g")
-> Link: https://lore.kernel.org/r/20261107000135.6b684277@ryzen.lan
-> Reported-by: Alastair D'Silva <alastair@d-silva.org>
-> Closes: https://lore.kernel.org/r/20261125115703.3724690-1-alastair@d-sil=
-va.org
-> Suggested-by: Andre Przywara <andre.przywara@arm.com>
-> Suggested-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-> Tested-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com> # Radxa =
-Cubie A7Z
-> Tested-by: Norman Herms <dockseed@proton.me> # Radxa Cubie A7S (A733)
-> Signed-off-by: Enzo Adriano <enzo.adriano.code@gmail.com>
+> Signed-off-by: Gary Wang <is0124@gmail.com>
 
-Patch applied for fixes!
+This is in series with Intel patches so I hope Andy can pick this one
+too.
 
 Yours,
 Linus Walleij
