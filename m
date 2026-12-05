@@ -1,54 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796489580;
-	b=zRidAIynFhxqqzjPY8hZDecANLbXOCzzylK3Uy4B4lD8GlzXl3+lPbeM6fXbhAw7VZp/
-	 THIoCJk0FkYsjNRvpvrSf0+L6pLFZP1BR/v0xPe2Poa7BoO/NpHSHC4oVTaYmqNp5gxmq
-	 8KT+U1K77S2zTbxDyqAe4uoCqPtaGDU+QQwz0lpQLN0j/gX6pgtrgMbfMtjjQ88iwFLBy
-	 Diyw7xC8hIlKFh0O7mOpWV17+iSYFZGwMgFLBcY8sB5Yk+5mrDm3NJIETHFcZcz/FucXX
-	 7pTYYd/mIUmA5b0Oghh3KpZnqWFphrUKRP/q2V002j+9JLe84Rs7GCa70E6AoU1tHWA==
+	t=1796489920;
+	b=fCSPjGuMcSvF5ckAcWYlr+okXdywPQzRzCOSFzDUL8p0ipOvS+cXz2kl6VTnw4tpmeqh
+	 uTRTeGOp8FmrP4FKP3aiT1UXvPblWf6nxI2KMJJlxAMAvgn09VM58BAKyibBehJkm4SCA
+	 ANzDC3ISlRffo7goB64tiaTvU9pmzo6Bmhtqe/SnwSWnybbMLevSGJ24xjbqMptg9kYHF
+	 KUPxAAX5SAS1WcdpvCr26AvpkQ/0kFv4VC1frvTUrG9dWXVMIXTc77hw2JAxihr9UADc1
+	 P0B1qWurzt6HUtGdXnKKlWTCONADrOhcicLm1AtWoRvI27Zq3u6+tm2aDw2sbRsew4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796489580;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=c1Iqv3MKee2I7anhQ0H3g2I4qVgGh17XAyDDU57Nsgc=;
-	b=FOD4KUEeutp3biCb8gi5PPNDdlQGr3T+1mSsGQXXeVAZPcy2MwSDvsQ7Isf+vHkoanKA
-	 CutiWs31PO4+Oo/8qAfAKnY11aIKb3eFgzxaDra1tbxJmoeORytZUz2QaZyAniQbuff+O
-	 QQfE8AJb4nxaJ3Fb2d5GDpzRythipTohTGV2qsQ6nUmw3n63Xxq7blU+GNDF0Sia5fTRh
-	 +zvX7Qo5cO01MgkZRAeRlmblfv4oRbdrOvw8C98U3ESjKfJNhS6FSnwP1RGq5XHmdpB/X
-	 x9YUfAT1GS68rLDqMBDhwOs5WBHFbmJJQnXVDN7NsvvBJaeJbXupMZtVikMDZDb5n1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796489920;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=+rElb67USr82vNqxcqw7sfhArm0NAcq5+4AwSBRZyLs=;
+	b=DOmBkpjOeGRu3L6DzWZLiqp9ipzVvCCwiUFexLRewP0544Y9vS2nvoxs4Wu1zzXjbYOk
+	 TanW2BGUhlwWEwrBboif5BPVBfSt3O9UCBydsVERfLMy4+8ZdalgoXIAmDmWBPLx87FW3
+	 s2x9xm1d5eUlSqOObjJhP2frFeuhNM2KMhVcfamAAG3JneEA3XkAa25WzkDZub8qypMmv
+	 GgaZ5JTj+mEsZruovS16F95W0R3W7vLhxhg7eFOi4Rfdh2ME9MJGPKXuqbloRSBntGb0G
+	 jn1RkqJG1mVlF1Jvb+MnIxA+wfYkHibpT7nrcq/6jk/jhruUeKFvieTiQLbTpKMLz1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2A3A3606A31F;
-	Sat,  5 Dec 2026 16:52:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A3A3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=c1Iqv3MKee
-	2I7anhQ0H3g2I4qVgGh17XAyDDU57Nsgc=; b=CfV5xVAip+ApMKqhbve55WLV3W
-	aeUYvDUN82FO4bOaYHtxP7Zc5YGs64xdZy8myQcdycw34JK/O8bQijGZrw2UgKnR
-	Y2YnYnPASpZPd9XhzxK5vfWN+KrvspBOvYjGRLMXBhezhmIjbt57ZCpZJ471oXyc
-	5IVHou9w3euhynAXg=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkAGBfhmQRRrm3GUAg--.20527S2;
-	Sun, 06 Dec 2026 00:52:55 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>
-Cc: linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH] gpio: viperboard: implement .get_direction()
-Date: Sun,  6 Dec 2026 00:52:53 +0800
-Message-Id: <20261205165253.4264-1-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuyQzBgB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16449606A31F
+	for <linux-gpio@vger.kernel.org>; Sat,  5 Dec 2026 16:58:39 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuyQzBgB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83E9B1F0092B;
+	Sat,  5 Dec 2026 16:58:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796489919;
+	bh=+rElb67USr82vNqxcqw7sfhArm0NAcq5+4AwSBRZyLs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=OuyQzBgBE8lyBq4ZJxaeqimrbEvKgDsAkt8Pri6qpDVymOAx7DTxKpvZZfzDbAzGv
+	 sNvBmbjTnIzmTV63UdnxfGmet4RKjhRGc0JydipgIBNyDIhaeYqR5u8qTGP5GKYFiw
+	 rMBCePHhwugucaCjKrPFC7zGBYIlqIumldKVD28oJVs9jGTOWCT5Xf832vSgO1Yxbz
+	 QC2pQB4C20CVpr9mynS4767TBp1bVz2p00Z9WZjbViAluSo8W8v9vYKwR8wT7wVaCV
+	 nbkc4SISlPlpORq/lcJLaMGD7NxoOSez2SVDoaqBZhXCE2y5H+uVnWsb4dcbnJy5Us
+	 Vj+XtTEqo5gpQ==
+Message-ID: <sashiko-outbox-251750@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] gpio: mpsse: return -ENODEV when the USB interface is
+ gone
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "YuanZhe Liu" <25031212351@stu.xidian.edu.cn>
+Cc: linux-gpio@vger.kernel.org
+In-Reply-To: <20261205164613.3860-1-25031212351@stu.xidian.edu.cn>
+References: <20261205164613.3860-1-25031212351@stu.xidian.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 05 Dec 2026 16:58:39 +0000
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -57,109 +59,113 @@ List-Subscribe: <mailto:linux-gpio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BbQMCkAGBfhmQRRrm3GUAg--.20527S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxGrW3trWUAF4UWFWrZFyftFb_yoW5uF1Upr
-	43XryxGr15Aw47twnxA3ZxAry3Cw1jgFW5JF1Ikry8Aa1avrn7tFyqvr1rXry5Kr98Arn8
-	XF48JF18GF48AFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9Ib7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
-	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r1DMc
-	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
-	c7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r1l42xK82IYc2Ij64vIr41l4I8I3I0E4I
-	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
-	WwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JF
-	I_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
-	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
-	IYCTnIWIevJa73UjIFyTuYvjxUV1CJUUUUU
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUSD2sUKNsJSAAAsU
 
-The GPIO core warns in gpiochip_get_direction() when a user reads the
-direction of an exported line and the chip does not provide the
-.get_direction() callback:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] gpio: mpsse: unsynchronized disconnect checks leave TOCTOU and
+  post-disconnect I/O
+--
 
-  WARNING: CPU: 0 PID: 3996 at drivers/gpio/gpiolib.c:431
-  gpiochip_get_direction
-  gpiod_get_direction
-  direction_show
-  dev_attr_show
-  sysfs_kf_seq_show
+commit f254763b85bf36f0d8bf91ec142bc3d8a202bced
+Author: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 
-Reading the direction of an exported line is a normal operation, so it
-must not emit a warning.
+gpio: mpsse: return -ENODEV when the USB interface is gone
 
-The viperboard driver already tracks the direction of every line in the
-gpioa_out and gpiob_out bitmaps and its get() callbacks use them to tell
-input from output lines. Report the tracked direction through
-.get_direction() for both chips.
+This commit adds NULL checks for the USB interface and its driver data in
+mpsse_bulk_xfer() and mpsse_read() so they return -ENODEV instead of
+dereferencing a cleared interface pointer after disconnect.
 
-Fixes: 471e998c0e31 ("gpiolib: remove redundant callback check")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
----
- drivers/gpio/gpio-viperboard.c | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+> diff --git a/drivers/gpio/gpio-mpsse.c b/drivers/gpio/gpio-mpsse.c
+> index 61c5ca96314b7..ae1a976452143 100644
+> --- a/drivers/gpio/gpio-mpsse.c
+> +++ b/drivers/gpio/gpio-mpsse.c
+> @@ -105,11 +105,20 @@ static DEFINE_IDA(gpio_mpsse_ida);
+> =20
+>  static int mpsse_bulk_xfer(struct usb_interface *intf, struct bulk_desc =
+*desc)
+>  {
+> -	struct mpsse_priv *priv =3D usb_get_intfdata(intf);
+> -	struct usb_device *udev =3D priv->udev;
+> +	struct mpsse_priv *priv;
+> +	struct usb_device *udev;
+>  	unsigned int pipe;
+>  	int ret;
+> =20
+> +	if (!intf)
+> +		return -ENODEV;
+> +
+> +	priv =3D usb_get_intfdata(intf);
+> +	if (!priv)
+> +		return -ENODEV;
+> +
+> +	udev =3D priv->udev;
+> +
+>  	if (desc->tx)
+>  		pipe =3D usb_sndbulkpipe(udev, priv->bulk_out->bEndpointAddress);
+>  	else
+> @@ -144,7 +153,14 @@ static int mpsse_read(struct usb_interface *intf, u8=
+ *buf, size_t len)
+>  {
+>  	int ret;
+>  	struct bulk_desc desc;
+> -	struct mpsse_priv *priv =3D usb_get_intfdata(intf);
+> +	struct mpsse_priv *priv;
+> +
+> +	if (!intf)
+> +		return -ENODEV;
+> +
+> +	priv =3D usb_get_intfdata(intf);
+> +	if (!priv)
+> +		return -ENODEV;
+> =20
+>  	desc.len_actual =3D 0;
+>  	desc.tx =3D false;
 
-diff --git a/drivers/gpio/gpio-viperboard.c b/drivers/gpio/gpio-viperboard.c
-index b8d6dff5b663..432071a25383 100644
---- a/drivers/gpio/gpio-viperboard.c
-+++ b/drivers/gpio/gpio-viperboard.c
-@@ -252,6 +252,15 @@ static int vprbrd_gpioa_direction_output(struct gpio_chip *chip,
- 	return 0;
- }
- 
-+static int vprbrd_gpioa_get_direction(struct gpio_chip *chip,
-+				      unsigned int offset)
-+{
-+	struct vprbrd_gpio *gpio = gpiochip_get_data(chip);
-+
-+	return (gpio->gpioa_out & (1 << offset)) ? GPIO_LINE_DIRECTION_OUT :
-+						 GPIO_LINE_DIRECTION_IN;
-+}
-+
- /* ----- end of gpio a chip ---------------------------------------------- */
- 
- /* ----- begin of gipo b chip -------------------------------------------- */
-@@ -388,6 +397,15 @@ static int vprbrd_gpiob_direction_output(struct gpio_chip *chip,
- 	return vprbrd_gpiob_set(chip, offset, value);
- }
- 
-+static int vprbrd_gpiob_get_direction(struct gpio_chip *chip,
-+				      unsigned int offset)
-+{
-+	struct vprbrd_gpio *gpio = gpiochip_get_data(chip);
-+
-+	return (gpio->gpiob_out & (1 << offset)) ? GPIO_LINE_DIRECTION_OUT :
-+						 GPIO_LINE_DIRECTION_IN;
-+}
-+
- /* ----- end of gpio b chip ---------------------------------------------- */
- 
- static int vprbrd_gpio_probe(struct platform_device *pdev)
-@@ -412,6 +430,7 @@ static int vprbrd_gpio_probe(struct platform_device *pdev)
- 	vb_gpio->gpioa.get = vprbrd_gpioa_get;
- 	vb_gpio->gpioa.direction_input = vprbrd_gpioa_direction_input;
- 	vb_gpio->gpioa.direction_output = vprbrd_gpioa_direction_output;
-+	vb_gpio->gpioa.get_direction = vprbrd_gpioa_get_direction;
- 
- 	ret = devm_gpiochip_add_data(&pdev->dev, &vb_gpio->gpioa, vb_gpio);
- 	if (ret < 0)
-@@ -428,6 +447,7 @@ static int vprbrd_gpio_probe(struct platform_device *pdev)
- 	vb_gpio->gpiob.get = vprbrd_gpiob_get;
- 	vb_gpio->gpiob.direction_input = vprbrd_gpiob_direction_input;
- 	vb_gpio->gpiob.direction_output = vprbrd_gpiob_direction_output;
-+	vb_gpio->gpiob.get_direction = vprbrd_gpiob_get_direction;
- 
- 	return devm_gpiochip_add_data(&pdev->dev, &vb_gpio->gpiob, vb_gpio);
- }
--- 
-2.34.1
+[Severity: High]
+Can these checks in mpsse_bulk_xfer() and mpsse_read() still race with
+gpio_mpsse_disconnect() and allow usb_bulk_msg() to run after disconnect
+returns?
 
+CPU0                                CPU1
+gpio_mpsse_set_bank()
+  ...
+  mpsse_bulk_xfer(priv->intf, ...)
+    if (!intf)  /* non-NULL */
+    priv =3D usb_get_intfdata(intf)
+    if (!priv)  /* non-NULL */
+                                    usb_unbind_interface()
+                                      gpio_mpsse_disconnect()
+                                        priv->intf =3D NULL;
+                                        usb_set_intfdata(intf, NULL);
+                                      usb_enable_interface(..., false)
+    usb_bulk_msg(udev, ...)  <-- I/O on unbound interface
+
+gpio_mpsse_disconnect() clears priv->intf and calls
+usb_set_intfdata(intf, NULL) without holding priv->io_mutex, even though
+the GPIO callbacks hold priv->io_mutex while reading priv->intf.
+
+In addition, gpio_mpsse_probe() uses devm_gpiochip_add_data(), so
+gpiochip_remove() and its synchronize_srcu() barrier only run later in
+device_unbind_cleanup() -> devres_release_all(), after
+usb_unbind_interface() has already returned.
+
+This violates the usb_bulk_msg() contract that disconnect() wait for
+in-flight transfers to complete.  On driver unbind or module unload while
+the device stays attached, a racing thread can submit a bulk transfer to
+an unbound interface while stalling gpiochip_remove() under device_lock.
+
+Because priv->intf is accessed without locks or READ_ONCE()/WRITE_ONCE(),
+inlining these static helpers can also reload priv->intf between the NULL
+check and usb_get_intfdata(intf), leaving a NULL pointer dereference.
+
+Callbacks that skip USB I/O, such as gpio_mpsse_get_direction(), also
+continue to succeed after disconnect instead of returning -ENODEV.
+
+Registering the chip with gpiochip_add_data() (with priv->gpio.parent set
+to dev) and calling gpiochip_remove(&priv->gpio) synchronously in
+gpio_mpsse_disconnect() before clearing priv->intf and intfdata would
+drain in-flight callbacks and transfers before disconnect returns.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205164613.3860=
+-1-25031212351@stu.xidian.edu.cn?part=3D1
