@@ -1,58 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796471230;
-	b=mBKqUTXWImVKAfICvUnpd2AASzNxa6m8uN2Md5M59MzzPi65ELqJoQvNtIMKkyvr3I3F
-	 jNHnGt+561e/yGZwaW4tYxtErKRT081sUHeEaTOEgPBByh+5xC3bF9fQm2ui3ZnDnIHEd
-	 R+3+YLDwnKhU/tvoHlKTFH/UcFggndAnHf60aJpT9euXoQXaxT/c8kNKVLNPjpqohT5DU
-	 GiNB82Kuhyod0psepeVn/BCRyJnc7oWUf8s6YaVaqrOLX6JRIbTz1QaAJeGYM3uZsP+zE
-	 ZkFzKaANrhjSLmAHxKEqakowf6pjsP3wxS8JWw6yXcq8TGVZpqzzlrYVIgW0kBC7lsA==
+	t=1796472080;
+	b=VCA2oW3gWWTk50nzbtTINjKl41Aq5Lyf+mGT3n74RDToiINTc7cIFeTqndn8wEjX3sE8
+	 BqmEyULmCFifI9fXBH4xPxbIIcoN452YrcLetHqURTTV8gVBDdWAbFgr+35WUKCbupuNS
+	 xUG7fkgsYYCcM3kks6vbDUcNY5yMhWn2QR7Ar/+2Bf7BB7zbd4ImxFAR3R/cFyKnWcNZA
+	 /t3SsWNPsZmXg4uSxPgww63VIozvI9B18ENNVBNLEXqMSBVFTeTsSDNmd/O2DJ9mHL65Y
+	 2Lkn8LrFb8NE/k71klkLKrOrkEUjvgDJa/mQerLuUITEg2oU5wxMlEMgwa8jP1fmx+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796471230;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=eO1j2FtWSCVbD9NJCdTxj79Mo+/MV9LxO2+zNqPpEDc=;
-	b=xxtKUnT5/uC7IN7Am3bmhOrHYHfRoHcu901Zx0IZeWUikPZnmjdKqWmP9vTu8L/tO9YD
-	 8r/6wh/02RsUOdQwTH/OsPqBJKgzej1rUY9ivBZ88R50slfdDfC+Lkj6yrhBHdf+7j0I9
-	 SssWyifcXYFQhgSQLxxkGKSN3JO/782ig8CTbnNYQC0TXoNGutSz87A2hO4xB8yA2Y3cj
-	 /3GGDmzuKeRAOcFbgDbD2OIloHWXmgfVrmIdyRxLQNj0hwzpgL31V39VMnhhKec7KAD86
-	 Zc0chHs2BXrNpItz+JDLWqjBGer1G59My6jncbwm/matQDa5zKb8K06d4HvJ7K0EKNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796472080;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=fRLZzBcSpdz/yQ7CwEKgYt03oyitFfvpjdVS2qc8scs=;
+	b=uo5/oT218S9vAtH5lRHDWMIUtiPJ2mX/3mdmgJoMDCwU25k1K0xW5leNDndH1+2epIzK
+	 QRqbZQ2iMQvNk6K066+WYR8HBSEMcQFEWrhOS8qZ7j1YKEY+Lp1FBW2MLP3a3A5AvLKxZ
+	 xPk9cY2zHhH7pblIiK6oCVQN4/5gm6dVw/WVEKaVAXoQYL6Ut7NFlQR3yxmCyJrbim4jF
+	 x5xiLgfkt3Is5YDJFiieHhY8jU+fYM9zu5z5WvpBbyiGhHcULY1tgTCPIcs8oXn3tqCIW
+	 kRrVseXeObsE6gQvR+ftZz/4wteC0R4Sej8K4gGcynX8h4hRNDluAnjg+hQF25DnUJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KOGTESgi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ed3GWRNB;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A83CA606A322;
-	Sat,  5 Dec 2026 11:47:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20610606A681;
+	Sat,  5 Dec 2026 12:01:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20610606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KOGTESgi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 723E21F00936;
-	Sat,  5 Dec 2026 11:47:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796471230;
-	bh=eO1j2FtWSCVbD9NJCdTxj79Mo+/MV9LxO2+zNqPpEDc=;
-	h=From:To:Cc:Subject:Date;
-	b=KOGTESgi+rhOFor3NbNlW/UDhnUqno2Gy6gPprCsZONhrwvueb3T/C4D+VHiXSQBv
-	 DPIQi8yi4xsWJssbOyLWl3MvzEkBRLOgNLH0UuLvWWa0A8D9mmaGqiuOmrcOht2k0v
-	 Jn33oMXMxZAuy0HJaWchlSECyrxgQhRLiWjqkRoyCy7aWuYzJ/FhetZMxDehKlQj5b
-	 7yLLZcZ+baHIaxNSSSnZj6H279J1LDWbUwpH18D7p4pAxq9a80ivF7fpJxvenjKoaY
-	 b+jotEmn6Go9ZpptOn8MYB43+M5HM6NEb0rQ/v0iLQXAzn5xCnMQ7EVt3dHkrZgQMw
-	 OVPlkvtlBsjwg==
-From: Chen-Yu Tsai <wens@kernel.org>
-To: Linus Walleij <linusw@kernel.org>
-Cc: Paul Kocialkowski <paulk@sys-base.io>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej@kernel.org>,
-	Samuel Holland <samuel@sholland.org>,
-	linux-sunxi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-gpio@vger.kernel.org,
-	Andre Przywara <andre.przywara@arm.com>
-Subject: [PATCH v2] pinctrl: sunxi: Implement function_is_gpio
-Date: Sat,  5 Dec 2026 19:46:58 +0800
-Message-ID: <20261205114659.1111076-1-wens@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ed3GWRNB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796472080; x=1828008080;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=fRLZzBcSpdz/yQ7CwEKgYt03oyitFfvpjdVS2qc8scs=;
+  b=ed3GWRNBAKEDrNUeQEMFKbCF/IfUg/TYT0PgbJaA+U7YOB+m2K1FPwxI
+   zq4SQ6HYp2PdncMNNh0+pbOsDpM0tLVxZuJMbubFlf8Pov7eVCC8Fi7SS
+   CTvXN8Pg7b5h1wqyxq7Tig6vwqfCSgwRtfXADvhuHfx9zRvK2U3iik2b7
+   lqpfOoE/htQtM4kes8CJkE9DgmBKsosGxxNEcR9jUvJxudnbjlvH4N03y
+   dyatlUOYx3epzHWSleVgMdjKZX3m0jsNDITAPQIdU/ZwI36stXW+2AEx+
+   vttPtDLnBkd7a92CMAfHg10ggLlAaAJ8dlA+aALYcbYSRppMZoWTrz1k/
+   g==;
+X-CSE-ConnectionGUID: T1TsBkpERHK0PRjxCLEoiw==
+X-CSE-MsgGUID: fGd/bFdqSRSH/zrmXn1y6g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11987"; a="5328095"
+X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
+   d="scan'208";a="5328095"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 04:01:19 -0800
+X-CSE-ConnectionGUID: pDIj4wTcSNW0sSs4EXwNkw==
+X-CSE-MsgGUID: IHp9S+2+SienM6zNjrjREA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
+   d="scan'208";a="14182737"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.126])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 04:01:15 -0800
+Date: Sat, 5 Dec 2026 14:01:12 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Support Opensource <support.opensource@diasemi.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Charles Keepax <ckeepax@opensource.cirrus.com>,
+	Laxman Dewangan <ldewangan@nvidia.com>,
+	Richard Fitzgerald <rf@opensource.cirrus.com>,
+	Lee Jones <lee@kernel.org>, Joseph Chen <chenjh@rock-chips.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Herve Codina <herve.codina@bootlin.com>,
+	Christophe Leroy <chleroy@kernel.org>,
+	David Rhodes <david.rhodes@cirrus.com>,
+	Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>,
+	Nikita Shubin <nikita.shubin@maquefel.me>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Haotian Zhang <vulab@iscas.ac.cn>, linux-gpio@vger.kernel.org,
+	linux-sound@vger.kernel.org, patches@opensource.cirrus.com,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 01/12] pinctrl: devicetree: Factor out
+ dt_find_controller() helper
+Message-ID: <axP9CAK_0k6GAOye@ashevche-desk.local>
+References: <20261204-pinctrl-fwnode-fix-v1-0-8589cbd35fb2@gmail.com>
+ <20261204-pinctrl-fwnode-fix-v1-1-8589cbd35fb2@gmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -62,60 +94,49 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204-pinctrl-fwnode-fix-v1-1-8589cbd35fb2@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-From: Paul Kocialkowski <paulk@sys-base.io>
+On Fri, Dec 04, 2026 at 10:38:29PM -0800, Dmitry Torokhov wrote:
+> Move the ancestor walk that locates the pin controller for a DT
+> configuration node out of dt_to_map_one_config() into a new
+> dt_find_controller() helper using __free(device_node) to manage the
+> device node reference across all exit paths. Return an ERR_PTR() on
+> lookup failure, NULL when skipping a self-referenced hog, or the matched
+> controller pointer, eliminating the magic return value of 1 between
+> dt_to_map_one_config() and pinctrl_dt_to_map().
+> 
+> No functional change intended.
 
-The function_is_gpio pinmux op allows the core to find out whether a
-GPIO can be safely requested from a pinctrl property and requested as a
-GPIO at the same time.
+Is it just for keeping exit paths unified in terms of device node references?
+I think the commit message needs more elaboration on "why?".
 
-This is especially useful to request a GPIO with a particular drive
-strength, which would otherwise not be possible on strict sunxi pin
-controllers.
+...
 
-Match the "gpio_in" and "gpio_out" function names explicitly.
+> +static int dt_to_map_one_config(struct pinctrl *p,
+> +				struct pinctrl_dev *hog_pctldev,
+> +				const char *statename,
+> +				struct device_node *np_config)
+> +{
+> +	struct pinctrl_dev *pctldev;
+> +	const struct pinctrl_ops *ops;
+> +	int ret;
+> +	struct pinctrl_map *map;
+> +	unsigned int num_maps;
 
-Signed-off-by: Paul Kocialkowski <paulk@sys-base.io>
-[wens@kernel.org: Match explicit function names]
-Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
----
-Changes since v1:
-- Match explicit function names
-- Link to v1:
-  https://lore.kernel.org/r/20260517171405.3697469-1-paulk@sys-base.io
----
- drivers/pinctrl/sunxi/pinctrl-sunxi.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Make it reversed xmas tree order, please.
 
-diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi.c b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
-index bf4ec4665e2b..4c37769d4226 100644
---- a/drivers/pinctrl/sunxi/pinctrl-sunxi.c
-+++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
-@@ -828,6 +828,15 @@ static int sunxi_pmx_get_func_groups(struct pinctrl_dev *pctldev,
- 	return 0;
- }
- 
-+static bool sunxi_pmx_function_is_gpio(struct pinctrl_dev *pctldev,
-+				       unsigned int function)
-+{
-+	struct sunxi_pinctrl *pctl = pinctrl_dev_get_drvdata(pctldev);
-+	const char *name = pctl->functions[function].name;
-+
-+	return !strcmp(name, "gpio_in") || !strcmp(name, "gpio_out");
-+}
-+
- static void sunxi_pmx_set(struct pinctrl_dev *pctldev,
- 				 unsigned pin,
- 				 u8 config)
-@@ -974,6 +983,7 @@ static const struct pinmux_ops sunxi_pmx_ops = {
- 	.get_functions_count	= sunxi_pmx_get_funcs_cnt,
- 	.get_function_name	= sunxi_pmx_get_func_name,
- 	.get_function_groups	= sunxi_pmx_get_func_groups,
-+	.function_is_gpio	= sunxi_pmx_function_is_gpio,
- 	.set_mux		= sunxi_pmx_set_mux,
- 	.gpio_set_direction	= sunxi_pmx_gpio_set_direction,
- 	.request		= sunxi_pmx_request,
+> +	pctldev = dt_find_controller(p, hog_pctldev, np_config);
+> +	if (IS_ERR(pctldev))
+> +		return PTR_ERR(pctldev);
+> +	if (!pctldev)
+> +		return 0;
+
 -- 
-2.53.0
+With Best Regards,
+Andy Shevchenko
+
 
