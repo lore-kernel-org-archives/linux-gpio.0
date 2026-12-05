@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796453052;
-	b=H1Ob1eoBJtYrQveXLVnb0tHjCMOvN4XNj5Pc4jvmS2ibvwxxgNB61ymGsKwrBHyv/Unq
-	 b7vKzSsJWRAWgg3wzyB71kog02xhhInWpFG5gD7pKs+pIqm/O5IYk8fzhFSdzIprB9zV2
-	 Cx6p61ojOIvoiOY0gkLMe+0pohd0ar5fGe33kAd/xqINvWeiSQUKMYu2ZbIZmICjLptG5
-	 71MtWP4oc4nYDfmlr9gdYn/YsMcJWdWRc1hXtLFDRkbe57+LfhvNXOqTacadMVNEJsz/R
-	 G6TEiyUpFQlt/cpytDdKGWTL5wyHaL6shHGCLVW5gxGYfX5WoEGKPnqZ2jieJNiWu4A==
+	t=1796453056;
+	b=SdGbyQ3VUFuyfmlWIjaIyNo6M1uvnpKVIRzaNEQvhcgP1tsiWxtuqqKPiVk2KwDT10ra
+	 wecsK2c/ON4E2+0v29WFgOqRtEHFLXqFPpJ9vLooIp2LOUwRQ39mvYcJxJNIKwRfYTm1k
+	 TuL8u+TX9SJliQfDmqe5wEGOh+69JSE82q9Pef3euEuoB52OKFIee0phFaNkCRlISt+q8
+	 8+rzSB46kANntLUTpVFgwcQtmyM/ihmeck7DZfGCpDdhF25S4RZfLkzCNpDTPMHX/dIEf
+	 yerHUhu962hd/QqXwoJbEQH9o/oWSCHtR6ZxuFphzLqZnQgKSPPI4acPctbSvNZUa1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796453052;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796453056;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2apu8klDdUcN2r6dODYc1k9h9U2ofRTtoQaKrq1hv7I=;
-	b=ZIhKreTki9pst8ZoAt/dO+dP7vDi37pGx18yjJy/4hGmolXO6ixxcG8OHZGqeL9YmL1Y
-	 EVwCWSEltM8b6DANLam3dJGJqitjlYf1X7Fj07WEzSH7O4h0wYNkfS9kvCZw9lchU6brq
-	 VzPARdf5bt/PObMg2cWAyq2yO4hvGE11V5uT3C72y0n4uXbjLHKAzJv+sf/sgQPNqBqM7
-	 Qh7IuPAlzZlBcmj+jZkHrtckZhOujl5ozajX4IgAFAYmUza78Gh6KdLSR3MjvvspkACPT
-	 9BohcQXiZ79DlUTZC4vMqH9gbMleqmV1970Xo36FjWUdwwLQq0VRZiYtU/eS1vW7j+g==
+	bh=E+4F9ROt/Zp1yBBJN1Kl8RoxhRQzyWivR6HVNROYkp0=;
+	b=Lhz9cz8vbaQNQFSTv7CBYE3CONG2FmgmvLL451BdOTQF4VLYA4GFMkplx3kRQBptJYUD
+	 aoEkhi5mGI5OiFXawRbdZrrdgUEBalmNMb+3RgF67g1X1zWqsUoykx3LO1ZRm8dhJP8X9
+	 i7TNQWGuyrlB00HT3cdCE8TaP6V5y+uVdJEbBy+4quZyYE5XikQVbX0Umwd0GYn+inEqa
+	 mZQafGOTb8TiDVysYuju3qiIIQ0afxuYD3JecID1WwTjFiNdf0jM1IkUzVKT9YH9Hn7cz
+	 Tvf8Sd7OVvr+Y4ArRZ3l5V9gpg3gHzBzZVxg6r9gL9t0/8PetTFd/bTwKy2BWpnS94g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bf8foEnb;
-	arc=none smtp.remote-ip=74.125.227.133
-Received: from mail-pj2-f5.google.com (mail-pj2-f5.google.com [74.125.227.133])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w4EgCrRL;
+	arc=none smtp.remote-ip=74.125.227.137
+Received: from mail-pj2-f9.google.com (mail-pj2-f9.google.com [74.125.227.137])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D577606A32F
-	for <linux-gpio@vger.kernel.org>; Sat,  5 Dec 2026 06:44:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D577606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE17D606A332
+	for <linux-gpio@vger.kernel.org>; Sat,  5 Dec 2026 06:44:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE17D606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bf8foEnb
-Received: by mail-pj2-f5.google.com with SMTP id d9443c01a7336-2f03335ec43so5549285ad.0
-        for <linux-gpio@vger.kernel.org>; Fri, 04 Dec 2026 22:44:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w4EgCrRL
+Received: by mail-pj2-f9.google.com with SMTP id d9443c01a7336-2f1ae9cd0a2so12668185ad.1
+        for <linux-gpio@vger.kernel.org>; Fri, 04 Dec 2026 22:44:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796453051; x=1797057851; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796453055; x=1797057855; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2apu8klDdUcN2r6dODYc1k9h9U2ofRTtoQaKrq1hv7I=;
-        b=Bf8foEnbHalNuthy2fhN3AH6jgd9LCWo7udWlw4Hgi0mB0GHHjSgHNZn+7zGTW6e8R
-         /DiOUJfvHQ779drfCp4EFoZadEEVCukrwIPxhJCVWgIifT+QB7LiSpXOUR1q5FUdiZUF
-         JJbWZG/dROTbySa4Py14kaLVL2CpPRGztA41tNthIdwiuVL9Xhmze9tvllKPNEkq86xa
-         Hap/o20hXIW/J6FKiwwVliLQiEzynUiKaQlAHuztH4dqjdZErcC9hSwB7oEyJVdk+/Lk
-         ACwuHgfV3BNS+NTks89CWg/j2JfVFf7f8W1GSjGRj43eaE5J9P57uO1B3hE29UmM1Nbh
-         eAFA==
+        bh=E+4F9ROt/Zp1yBBJN1Kl8RoxhRQzyWivR6HVNROYkp0=;
+        b=w4EgCrRLoaxued5zRxjWIKXlKwnNesXfLCzhbEZ1Q/K5QLzesaBxaOndfR2nL43bWA
+         Uz9PqNUvcmZASNKBbBGVdpB2Mp9b/O5j+4MY7NVrDayNhnZpZ4eh1PaLGpX3yFt/jksx
+         Uz3YmE2Rz+Z1K624hEErIM+TFEMQE7OduNFh0WrZw1EptHEH8KRZaCKcHQAlXNaQgyZo
+         SBUaGvpOBiFXsp4eVLbiwbdUthhw04aGKP/2SrOzoLY1ox5MVsaXIvvv5y70eun4gT8m
+         joVuhrvbIXycZlNPQlQug8F5VSiesW0nCWPyoU/eKv8sUs+B9RcpjKtk146oDXNodOJx
+         ngcQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796453051; x=1797057851;
+        d=1e100.net; s=20260707; t=1796453055; x=1797057855;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2apu8klDdUcN2r6dODYc1k9h9U2ofRTtoQaKrq1hv7I=;
-        b=nAOzqs0+FK1hsHIx8uSM281gFdvofbDnXYn7nQQt9Xd7WOB4K/iDqy9PvmzY+eF2if
-         TUrWmBdxn+1E9w1Ue0/pKFl0SCAFdv0uDsbsriUM6m6bIurXFT60u9JTPGbsFx68wBw3
-         lFkvK3BE2gnO0UzCRrLuEPo1vohk/+7gY8zGqkYajJ74giv5qw8TyUb70U6MzmhM+Q+g
-         wX+F9xMg2G2AOpGo6jq5KUhrzjitNDKxw5NqhV8TLSf8LgeVQMhPEeQJHagId0Bid+h0
-         OEmNa87ZCbeORnY/mhjS2GdmobMFDEVnIwVJf26VGq5twnzX9UvN/+fud/6ivAi6xUFe
-         cAIw==
-X-Forwarded-Encrypted: i=1; AL+hErFKlHp8c/QwIjitNR4ahafcNXrtm+WNzXrWLrvnvBbwr6MGrt777HoE3e1PP9SseR7PguVGQCU5QjLu@vger.kernel.org
-X-Gm-Message-State: AB4q+uEA33h0Zt3wAQZLo4e02Nt3VAkflsG6DBvRseM5itvoPKAgC4zm
-	o+OhJguB9EeJXl8UJ1wqF/JSJSo1oCEt2+7r5WLNOkVVA2wQfX8ezJpd
-X-Gm-Gg: AZFdTZfV0ZTeD0BmiAuwgUGMYK4Q80CloX/v0FTQSqhS4RwWuyBVd16YknfBDVxpFvy
-	IUhDOZEXHD1Tys61P8Ql4On6AxLZjk35VMymR4q2tvYXh3iZ2bQ70PTds1lz6KQVPP2CQF2os4i
-	ZtUulV+BfuCc0nYaC4LW8tfjYZFWOgoDOAI7gOy1OzPZt5HWwF7z19jZ9Hg5aYRUoZXiXp4Yu/L
-	sOzLvhVdMpJk7Zadgq8w//UIB182IwZ/xHJ6ntBMbBu1THAPngXFzMJGawM21zjlVVa+sRZFBK5
-	borZbTahFY3+JHuY5GgFbBm4YAoVUpfnflNa19WG/FwUSPokqqm3jpapk0aZidWG5ssOCduPajk
-	WyAFZWH9km7tWTwlGE4w33fwlryw1kAGDBxioWFxFaZy4bEo/aLDXOTc+Mw2SjCaZ79lWJ36M8p
-	kFK1yX/GCEGSK+uG/rwm8aubmgYpnia5YggUiqZSE2oLY1+QEAP1s8Ohww0WU7ZzlNeQ7ZQ3Yg6
-	1dnJhLfXWavxeawDwn+OuWx3Fj1fqTaOviHhEZVsZmhUMzwNN8yXvYH23oYC+T14ISVbIXRujc1
-	NhIXnRUzR0vgclkeqJPJQvrhIZA0sA==
-X-Received: by 2002:a17:903:3c2f:b0:2e9:9263:a6b with SMTP id d9443c01a7336-2f1ba1ded05mr41109015ad.40.1796453050783;
-        Fri, 04 Dec 2026 22:44:10 -0800 (PST)
+        bh=E+4F9ROt/Zp1yBBJN1Kl8RoxhRQzyWivR6HVNROYkp0=;
+        b=isyH4+DlWYVrzJPabATbkghUR/1+kZv3kSqqLAc+pyzyCxQj2pKl/qjCrkvEXbRMIn
+         hoc+U3pkhXCxhYtA+F5U7g05BSL54+fdHMuE+bllKAadBU5OpcitxirfInm6/IrBWW6t
+         34LLkpOYwOKmdooQxptkCtDeWs62omxERwPraPgD1CB3qS8V1fH5MR0PZkTKKCzvY1BC
+         pSGVSDJnb3Isd30vRpMG69M8e68gwJ6ASUJ3ulCZuF+y2GcKRxLSvaQEC6+BhiSk2w6W
+         WGeXDMwHbe/xDlyfOlHqVjjarZ0dDIcDeKgtPdc+ESdCBbam2mYvh8Nl5Tdn14vBWk17
+         0IDA==
+X-Forwarded-Encrypted: i=1; AL+hErG9laf/+4I1a07n35wg5KZxKgydh8HcRA+2WKjntbA85tFK6LxqF7N9Zk/UcEcK2h5tJtkCO5hpdwUT@vger.kernel.org
+X-Gm-Message-State: AB4q+uHwXMsHxljbkownK1ZAslu+QseHI4zHR5sHGkNSRxLCetsFEsRq
+	DQb6HPKDyIftv2A6eRuY9BBkXig0TojQzO9OIVOWeCeQMy+iz48uWaeZ/Qv4a7vhRFaAXbKfKBE
+	=
+X-Gm-Gg: AZFdTZckTstv0v/F/aLGTaVWO/dsE92Mo0VVbFH5Mv1b8UTZLL7fS2qgk0Qoby6Z6i6
+	N70ao83su6vQactNZD0WMvBa0dOzdFRsDfDOZd9v5YJ2mXPIitrtSkCIxnAv+izyjdaSqe/iI/0
+	BBt934tleYrK5LvH8sdJCMSdyxVCFn5HcHaqhhUhXFbJPmcOVWvNxtJl47GQnJG0k09TbtWfOyy
+	CiC9is+qLasVGA1jT6it62G5r5rmpT5oFVU6/wOabwiNGlBzXkeF7aAt998QVWtWnzxtJpPwLKF
+	RjkAodzujn2aZanqIHBv1VR4ycs9mvcQedJzsT1n2rNZyha/lVZHd2fXMww1vmdWUjREP59TZaa
+	t00ohPkLlJF9uau1Y/FOPv5q3zjqzoI3SrM5UYzP+sr6aVQTx+84cK/J/b8lkSNlaPyD6FpeKeE
+	YnVgPUXZvOmn1KMnB9BfX60Ia5CwN7Z2sIHRonbXxA18JLnecs7WolE1RhoTiOcjxtM2BgU8Uwh
+	2IEQRBK2H63or0sCDSDFgb4/uJzK1QVbIIdZuBtf9jkav9yW9mxZyqmvnQce4WPAFprnJierenH
+	TcvY/bhTa6Okgwj/GCaDLqdt7o7BIQ==
+X-Received: by 2002:a17:903:2286:b0:2cc:6018:f030 with SMTP id d9443c01a7336-2f1ba139d5fmr47733375ad.14.1796453055114;
+        Fri, 04 Dec 2026 22:44:15 -0800 (PST)
 Received: from AERO17.orionisli.com ([2001:49f0:d142:0:1fa4::])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78f9d99sm23235125ad.16.2026.12.04.22.44.07
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78f9d99sm23235125ad.16.2026.12.04.22.44.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 22:44:10 -0800 (PST)
+        Fri, 04 Dec 2026 22:44:14 -0800 (PST)
 From: Pufan Jin <cyan2254650260@gmail.com>
 To: Bartosz Golaszewski <brgl@kernel.org>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
@@ -86,9 +87,9 @@ To: Bartosz Golaszewski <brgl@kernel.org>,
 Cc: Krzysztof Kozlowski <krzk@kernel.org>,
 	linux-gpio@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 2/5] gpiolib: swnode: prefer matching parent gpio_device
-Date: Sat,  5 Dec 2026 14:43:52 +0800
-Message-ID: <20261205064355.137581-3-cyan2254650260@gmail.com>
+Subject: [PATCH v2 3/5] gpiolib: shared: match reset-gpio against translated entry offset
+Date: Sat,  5 Dec 2026 14:43:53 +0800
+Message-ID: <20261205064355.137581-4-cyan2254650260@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261205064355.137581-1-cyan2254650260@gmail.com>
 References: <20261205064355.137581-1-cyan2254650260@gmail.com>
@@ -103,200 +104,123 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Multi-bank GPIO controllers such as gpio-spacemit-k1 register multiple
-gpio_device instances sharing one fwnode, distinguished by 3-cell
-bindings and of_node_instance_match().
+gpiochip_setup_shared() translates entry->offset via gc->of_xlate() when
+an OF GPIO chip is registered.
 
-When a child device such as reset-gpio is parented to a resolved
-gpio_device and references that fwnode via PROPERTY_ENTRY_GPIO,
-swnode_find_gpio() calls gpio_device_find_by_fwnode() and matches the
-first registered bank instead of the parent bank.
+gpio_shared_dev_is_reset_gpio() parses the consumer's devicetree
+reset-gpios specifier and compares ref_args.args[0] with
+aux_args.args[0] from the reset-gpio software node. When reset-gpio
+stores the of_xlate()-translated hardware offset in its software node,
+this comparison mismatches on controllers with custom of_xlate()
+callbacks such as tegra186-gpio, and gpio_shared_add_proxy_lookup()
+hits WARN_ON(1) and returns -ENOENT.
 
-Pass the consumer device into swnode_find_gpio(). When its parent is a
-gpio_device matching the referenced fwnode, look up that parent
-gpio_device instance and return -ENODEV if it is no longer registered.
+Check ref->is_reset_gpio and compare aux_args.args[0] against
+entry->offset under entry->lock.
 
 Signed-off-by: Pufan Jin <cyan2254650260@gmail.com>
 ---
- drivers/gpio/gpiolib-swnode.c | 17 ++++++++++---
- drivers/gpio/gpiolib-swnode.h |  4 ++-
- drivers/gpio/gpiolib.c        | 48 ++++++++++++++++++++++++++++++-----
- drivers/gpio/gpiolib.h        |  5 ++++
- 4 files changed, 62 insertions(+), 12 deletions(-)
+ drivers/gpio/gpiolib-shared.c | 70 ++++++++---------------------------
+ 1 file changed, 16 insertions(+), 54 deletions(-)
 
-diff --git a/drivers/gpio/gpiolib-swnode.c b/drivers/gpio/gpiolib-swnode.c
-index c9b5b74fdd..80ac7d85e7 100644
---- a/drivers/gpio/gpiolib-swnode.c
-+++ b/drivers/gpio/gpiolib-swnode.c
-@@ -7,6 +7,7 @@
- 
- #define pr_fmt(fmt) "gpiolib: swnode: " fmt
- 
-+#include <linux/device.h>
- #include <linux/err.h>
- #include <linux/errno.h>
- #include <linux/export.h>
-@@ -23,7 +24,9 @@
- #include "gpiolib.h"
- #include "gpiolib-swnode.h"
- 
--static struct gpio_device *swnode_get_gpio_device(struct fwnode_handle *fwnode)
-+static struct gpio_device *
-+swnode_get_gpio_device(struct device *consumer,
-+		       const struct fwnode_handle *fwnode)
+diff --git a/drivers/gpio/gpiolib-shared.c b/drivers/gpio/gpiolib-shared.c
+index f34315a205..1753524544 100644
+--- a/drivers/gpio/gpiolib-shared.c
++++ b/drivers/gpio/gpiolib-shared.c
+@@ -361,14 +361,16 @@ static bool gpio_shared_dev_is_reset_gpio(struct device *consumer,
+ 					  struct gpio_shared_ref *ref)
  {
- 	const struct software_node *gdev_node;
+ 	struct fwnode_handle *reset_fwnode = dev_fwnode(consumer);
+-	struct fwnode_reference_args ref_args, aux_args;
++	struct fwnode_reference_args aux_args;
+ 	struct device *parent = consumer->parent;
+-	struct gpio_shared_ref *real_ref;
+ 	bool match;
+ 	int ret;
  
-@@ -40,6 +43,11 @@ static struct gpio_device *swnode_get_gpio_device(struct fwnode_handle *fwnode)
- 		return ERR_PTR(-ENOENT);
+ 	lockdep_assert_held(&ref->lock);
  
- fwnode_lookup:
-+	/* Prefer the parent gpio_device if it matches fwnode. */
-+	if (consumer && gpio_device_matches_fwnode(consumer->parent, fwnode))
-+		return gpio_device_find_by_dev_and_fwnode(consumer->parent, fwnode) ?:
-+		       ERR_PTR(-ENODEV);
++	if (!ref->is_reset_gpio)
++		return false;
 +
- 	return gpio_device_find_by_fwnode(fwnode) ?: ERR_PTR(-EPROBE_DEFER);
- }
+ 	/* The reset-gpio device must have a parent AND a firmware node. */
+ 	if (!parent || !reset_fwnode)
+ 		return false;
+@@ -380,62 +382,22 @@ static bool gpio_shared_dev_is_reset_gpio(struct device *consumer,
+ 	if (!device_match_fwnode(parent, entry->fwnode))
+ 		return false;
  
-@@ -54,7 +62,8 @@ static int swnode_gpio_get_reference(const struct fwnode_handle *fwnode,
- 	return fwnode_property_get_reference_args(fwnode, propname, NULL, 2, idx, args);
- }
- 
--struct gpio_desc *swnode_find_gpio(struct fwnode_handle *fwnode,
-+struct gpio_desc *swnode_find_gpio(struct device *consumer,
-+				   struct fwnode_handle *fwnode,
- 				   const char *con_id, unsigned int idx,
- 				   unsigned long *flags)
- {
-@@ -88,7 +97,7 @@ struct gpio_desc *swnode_find_gpio(struct fwnode_handle *fwnode,
- 	}
- 
- 	struct gpio_device *gdev __free(gpio_device_put) =
--					swnode_get_gpio_device(args.fwnode);
-+					swnode_get_gpio_device(consumer, args.fwnode);
- 	fwnode_handle_put(args.fwnode);
- 	if (IS_ERR(gdev))
- 		return ERR_CAST(gdev);
-@@ -144,7 +153,7 @@ swnode_gpio_device_find_by_fwnode_args(const struct fwnode_reference_args *args,
- 		return ERR_PTR(-EINVAL);
- 
- 	struct gpio_device *gdev __free(gpio_device_put) =
--		swnode_get_gpio_device(args->fwnode);
-+		swnode_get_gpio_device(NULL, args->fwnode);
- 	if (IS_ERR(gdev))
- 		return ERR_CAST(gdev);
- 
-diff --git a/drivers/gpio/gpiolib-swnode.h b/drivers/gpio/gpiolib-swnode.h
-index 0e0c5f6217..1167bc6ad5 100644
---- a/drivers/gpio/gpiolib-swnode.h
-+++ b/drivers/gpio/gpiolib-swnode.h
-@@ -3,12 +3,14 @@
- #ifndef GPIOLIB_SWNODE_H
- #define GPIOLIB_SWNODE_H
- 
-+struct device;
- struct fwnode_handle;
- struct fwnode_reference_args;
- struct gpio_desc;
- struct gpio_device;
- 
--struct gpio_desc *swnode_find_gpio(struct fwnode_handle *fwnode,
-+struct gpio_desc *swnode_find_gpio(struct device *consumer,
-+				   struct fwnode_handle *fwnode,
- 				   const char *con_id, unsigned int idx,
- 				   unsigned long *flags);
- int swnode_gpio_count(const struct fwnode_handle *fwnode, const char *con_id);
-diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
-index a1da937fab..eba1e2601f 100644
---- a/drivers/gpio/gpiolib.c
-+++ b/drivers/gpio/gpiolib.c
-@@ -1558,20 +1558,54 @@ struct gpio_device *gpio_device_find_by_label(const char *label)
- }
- EXPORT_SYMBOL_GPL(gpio_device_find_by_label);
- 
--static int gpio_chip_match_by_fwnode(struct gpio_chip *gc, const void *fwnode)
-+bool gpio_device_matches_fwnode(struct device *dev,
-+				const struct fwnode_handle *fwnode)
- {
--	struct device *dev = &gc->gpiodev->dev;
--	struct fwnode_handle *node = dev_fwnode(dev);
-+	struct fwnode_handle *node;
- 
--	if (IS_ERR(fwnode))
--		return 0;
-+	if (!dev || dev->type != &gpio_dev_type || IS_ERR_OR_NULL(fwnode))
+-	/*
+-	 * Now we need to find the actual pin we want to assign to this
+-	 * reset-gpio device. To that end: iterate over the list of references
+-	 * of this entry and see if there's one, whose reset-gpios property's
+-	 * arguments match the ones from this consumer's node.
+-	 */
+-	list_for_each_entry(real_ref, &entry->refs, list) {
+-		if (real_ref == ref)
+-			continue;
+-
+-		guard(mutex)(&real_ref->lock);
+-
+-		if (!real_ref->fwnode)
+-			continue;
+-
+-		/*
+-		 * The device associated with the shared reference's firmware
+-		 * node is the consumer of the reset control exposed by the
+-		 * reset-gpio device. It must have a "reset-gpios" property
+-		 * that's referencing the entry's firmware node.
+-		 *
+-		 * The reference args must agree between the real consumer and
+-		 * the auxiliary reset-gpio device.
+-		 */
+-		ret = fwnode_property_get_reference_args(real_ref->fwnode,
+-							 "reset-gpios",
+-							 NULL, 2, 0, &ref_args);
+-		if (ret)
+-			continue;
+-
+-		ret = fwnode_property_get_reference_args(reset_fwnode, "reset-gpios",
+-							 NULL, 2, 0, &aux_args);
+-		if (ret) {
+-			fwnode_handle_put(ref_args.fwnode);
+-			continue;
+-		}
+-
+-		match = ((ref_args.fwnode == entry->fwnode) &&
+-			 (aux_args.fwnode == entry->fwnode) &&
+-			 (ref_args.args[0] == aux_args.args[0]));
++	ret = fwnode_property_get_reference_args(reset_fwnode, "reset-gpios",
++						 NULL, 2, 0, &aux_args);
++	if (ret)
 +		return false;
  
- 	if (device_match_fwnode(dev, fwnode))
--		return 1;
-+		return true;
+-		fwnode_handle_put(ref_args.fwnode);
+-		fwnode_handle_put(aux_args.fwnode);
++	scoped_guard(mutex, &entry->lock)
++		match = (aux_args.fwnode == entry->fwnode) &&
++			(aux_args.args[0] == entry->offset);
  
-+	node = dev_fwnode(dev);
- 	return node && node->secondary == fwnode;
+-		if (!match)
+-			continue;
++	fwnode_handle_put(aux_args.fwnode);
+ 
+-		/*
+-		 * Reuse the fwnode of the real device, next time we'll use it
+-		 * in the normal path.
+-		 */
+-		ref->fwnode = fwnode_handle_get(reset_fwnode);
+-		return true;
+-	}
++	if (!match)
++		return false;
+ 
+-	return false;
++	ref->fwnode = fwnode_handle_get(reset_fwnode);
++	return true;
  }
- 
-+static int gpio_chip_match_by_fwnode(struct gpio_chip *gc, const void *fwnode)
-+{
-+	return gpio_device_matches_fwnode(&gc->gpiodev->dev, fwnode);
-+}
-+
-+struct gpio_dev_fwnode_match {
-+	struct device *dev;
-+	const struct fwnode_handle *fwnode;
-+};
-+
-+static int gpio_chip_match_by_dev_and_fwnode(struct gpio_chip *gc,
-+					     const void *data)
-+{
-+	const struct gpio_dev_fwnode_match *m = data;
-+
-+	if (&gc->gpiodev->dev != m->dev)
-+		return 0;
-+
-+	return gpio_device_matches_fwnode(m->dev, m->fwnode);
-+}
-+
-+struct gpio_device *
-+gpio_device_find_by_dev_and_fwnode(struct device *dev,
-+				   const struct fwnode_handle *fwnode)
-+{
-+	struct gpio_dev_fwnode_match match = {
-+		.dev = dev,
-+		.fwnode = fwnode,
-+	};
-+
-+	return gpio_device_find(&match, gpio_chip_match_by_dev_and_fwnode);
-+}
-+
- /**
-  * gpio_device_find_by_fwnode() - wrapper around gpio_device_find() finding
-  *                                the GPIO device by its fwnode
-@@ -4869,7 +4903,7 @@ static struct gpio_desc *gpiod_find_by_fwnode(struct fwnode_handle *fwnode,
- 		desc = acpi_find_gpio(fwnode, con_id, idx, flags, lookupflags);
- 	} else if (is_software_node(fwnode)) {
- 		dev_dbg(consumer, "using swnode '%pfw' for '%s' GPIO lookup\n", fwnode, name);
--		desc = swnode_find_gpio(fwnode, con_id, idx, lookupflags);
-+		desc = swnode_find_gpio(consumer, fwnode, con_id, idx, lookupflags);
- 	}
- 
- 	return desc;
-diff --git a/drivers/gpio/gpiolib.h b/drivers/gpio/gpiolib.h
-index 8dd8ea747f..f001914f4b 100644
---- a/drivers/gpio/gpiolib.h
-+++ b/drivers/gpio/gpiolib.h
-@@ -282,6 +282,11 @@ int gpiochip_add_hog(struct gpio_chip *gc, struct fwnode_handle *fwnode);
- int gpiochip_get_ngpios(struct gpio_chip *gc, struct device *dev);
- struct gpio_desc *gpiochip_get_desc(struct gpio_chip *gc, unsigned int hwnum);
- const char *gpiod_get_label(struct gpio_desc *desc);
-+bool gpio_device_matches_fwnode(struct device *dev,
-+				const struct fwnode_handle *fwnode);
-+struct gpio_device *
-+gpio_device_find_by_dev_and_fwnode(struct device *dev,
-+				   const struct fwnode_handle *fwnode);
- 
- /* With descriptor prefix */
- 
+ #else
+ static bool gpio_shared_dev_is_reset_gpio(struct device *consumer,
 -- 
 2.56.1
 
