@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796440285;
-	b=P0TXCbLQtpw31JFS2lxy6gkHoJwyPZ2eMk8o6OnWJEM/QIwdFqLbgCXbzojYSf37Js4j
-	 UNK5xJqv82G5J8OhcFV3DPH9+Dsnf9lahFD+gSmeHzU/0J7R9RMIDC63TUfcz3DJAVCg7
-	 0rr/ENasXQ77LbrkU0bcDzkM/svY85Kk33iashGXfjD8FJDuao7DpQhquj44f+x0R45ln
-	 XxnqNdI5I9yZKDlA1kVDm/bEk70wFbMngw05atL6dcqneLI0D664cWn5E8vr++c9CAzvE
-	 B4XD7hTLmnUFudt27TyZ2ZUVZqZHe3Tik2VH3uO1fvOWpz7xHA+pVOpN7yxtDfFFSiQ==
+	t=1796440286;
+	b=k6rJ0rJ/FfZTsOhaTCihM9wSbpu8QKIs39WHz2h4UM4tM5XD+NaAuncH21aJZ568KqiE
+	 cHokRA+brtZQfqu48L4hzXOign/NPrFbUU9AuegS8XlGFjtqKuTDeGLo/pv+HpxLgq/fc
+	 lVUO3OK+XLxXmM0nvT7ekPMelh2yRJoeUBQgvyIXZdBezeZuVIEJztNxnYFrqFQyI+8Ie
+	 Y2okyAgZScbqTBZL42OH3Tz0ElatvfbVVJ2XzXCR05N7TB5ugqgkqYXk7+nGp+Tqecqy4
+	 uvVKntdeIF/WL7Cy8fpXrHrLB2r2bSPfOXm/JLsRn7tp7nOl5QwpQkmLX3P70KqINQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796440285;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796440286;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tRy09ixxaioFM9G4SHn+SkiGGMYn6mzEGlvpBFvTM8k=;
-	b=yAfXB7xofS14j2NWMc9OU+/LMQTWd6Sc29qmcYi3QzO41pDRpmpXN3oNuIFCQTeizy68
-	 28y7Nl2aNS8cOF2hCY9Axdh4wMTHLH4c/rsBw58hBJEvymxMLMFNSgmxLU/fOdepu/Aq/
-	 RUcCc6h3U3fsgC6pSWe8whn+6SmSfdHQlaCA52UJmfF07jf/bR76FgLbj4SUOU4EX7vjY
-	 Ocp0p2jbcfYAsNhb7tkTrMMrg0M4muqR8O6LaF+LzFdNhuBuiA9SHY7kFf2CPpgg3qfIy
-	 b3cJmu/7A33oQNMEOrBs58wpHWy/awK+KW/YWRDQg0XeFRCF6JfKCN4DijuQiKJnuNg==
+	bh=qcGDK9S8F8zwPEVuLze+P3MlrhL6N/rOCMcgC+UNLtI=;
+	b=HR4zm7plvC1DVr9c14UCHSNl5YiduC+T9OBDCVK4Yv/WdZh7eLcD2+qF441ioGPIk6y7
+	 9zB6HEa6by+yAZVCUxas14fdBEZi0jEktmXHyE1/2mMSwn7LAqFHPX4rSPJ01+1E7PCDH
+	 x11BX1OQyIX4z45okVq335px4LpCgIQRZ4G0Xzr6RjbGfLmNNkWLbeA8DfhxOuXZE5Egz
+	 DrymJV5dNsTauTDkh684m9HMle/EJKQoZ4aqFUmVDGfrDiuUt7GkqM+4gNIfE1cCz8jmg
+	 6hnwWmo0sbhgMkfS3a4IjP3v2gHrjlExhvOlImpgcA3/OkCy9HdXyyFSjdngI2uUHIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0aNs8rUk;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wD18Voge;
+	arc=none smtp.remote-ip=209.85.216.45
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C78C5606A332
-	for <linux-gpio@vger.kernel.org>; Sat,  5 Dec 2026 03:11:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C78C5606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CA2C606A330
+	for <linux-gpio@vger.kernel.org>; Sat,  5 Dec 2026 03:11:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CA2C606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0aNs8rUk
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8c20d68c83fso1591825b3a.0
-        for <linux-gpio@vger.kernel.org>; Fri, 04 Dec 2026 19:11:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wD18Voge
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so1121589a91.1
+        for <linux-gpio@vger.kernel.org>; Fri, 04 Dec 2026 19:11:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796440284; x=1797045084; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796440285; x=1797045085; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tRy09ixxaioFM9G4SHn+SkiGGMYn6mzEGlvpBFvTM8k=;
-        b=0aNs8rUkLDpU088Nc9dJJdOVkQGYtFugQXcDwD8sKm7OAx+3CxdQqz5TvosYquoAcl
-         ip8fzJOoqj2JykUMc61JeJdq7lt979naM+1KEdBWKH61ny0IHwN5CA+KZQF/ugd0Qy0P
-         ayq0EhF2BQWYGypOByVsLdusY52a1M+FFXXSR7RaLMFlV+fdw5+pUNJdMJQE034T43XQ
-         VnFjfgmBQhM9+Ge/8yJsx2Hu0+cQ6IL1bgjl3NqXCQrHf+MqjlLEUQ9QZW5Wzbq9ktY5
-         ZlkSNG7HazWbp+hMrwfAQOKv+AxfXxEY+ZninPwN9gPdjgKS/AZ758CdLroA4qqFCjsH
-         +8NA==
+        bh=qcGDK9S8F8zwPEVuLze+P3MlrhL6N/rOCMcgC+UNLtI=;
+        b=wD18VogeEiMUaY6gEMRzQvubXwHK720ZIiSUnQwABBSXNLT82DMYdpblu7A6PWX0ZO
+         xfi+XazcJEmG09EGi5gwhkeHabYYwoiyY5ghp+pxijCmXzTYUL5O5UEWULbR94x3xEYA
+         MT6vIHr8fWa1VxX8gMXZNMJ8H8FcnGtpdP9Ocrc0pnFYxDpukZxbqdCVlZFkm4mcbQyl
+         6ep7sN9FEvr3dbbaZcxO7xpIdBFX5+3qos8iZfmcOpYiM9YH8BVotlvEs5UIFjTvHcfD
+         vTT3nyAU/+fMlcLsHc7rwuK6VwYDifZ4Gh3KBjTeOw7weNXLSEvgRWR1aJi5Wpk4N+ND
+         1s9w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796440284; x=1797045084;
+        d=1e100.net; s=20260707; t=1796440285; x=1797045085;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tRy09ixxaioFM9G4SHn+SkiGGMYn6mzEGlvpBFvTM8k=;
-        b=DuhN7Z5dl4J2I1fUpH0dSVAWZ/dEGqdNpHBMSRtZc6wZO4yCh3mDlVgzl3vVWDOSmg
-         iZ7gd6Tp8drL2ZJ92TGiMykXUNkf1NtMP09cvruiY5SiA6PzPJN+2RENwAYBtPXjrKuw
-         ZldH4Sq1JvTXwhiueel/2jZSA9V3MJ63GzH/Ga5uarg3N2FnJKC1utkcKoIkNMQc/Mfv
-         TGPsJlfqsYj9oLP4XWIoMC/tZh05W79k36mZjF+ddSDIEduEKhUO5FJeFOPb6PSnjzIr
-         k33fdjfUk3HbdGf4W2Qipiu9zU6hBTqtT9H6Q4HWiZfnA8AoaX1sxvcFx55TGaUGWGCi
-         ZzSw==
-X-Forwarded-Encrypted: i=1; AL+hErFyjtwg+jqzFfYa0V59pQjxX57XSjtgXxECOB6s5raZXazcjvIpsUwmxgxdiVpcZRbqPv29x8DJXpM4@vger.kernel.org
-X-Gm-Message-State: AB4q+uH4QuEyIot2DMpoxr4wjhmaF2XyR7IuKLgrDmtc5+/ZM5HlrXFG
-	FMpPnIJRt8HODUVrwfnZRPy0SKEl8OmY3dKaXKfYjjdJDPYf4oyiQDbO
-X-Gm-Gg: AZFdTZefNuNOOrshYy9dKpYidCTAtfi9ODPm5zC3wR1Pr62anlmfY/cyMWKcaot1wQ/
-	yDrMQyJbEUzAnPU3ErZz7Y5fg15h3DBTW32u5B2K5/hS/m2f8alC5vMO1Z07L0LNAqiqe+4JfC6
-	vDg09TidkjnDwJ79Uo6yUtNfkL4ntQJqet6bjp4DX8ViZ4W07rWbpQ7wR7gCy2WO279RKY4X3Gq
-	h3+HYk0W3u7ce67/VhP5a61QzWn8Njj5zlKzIj6aMo+7wPSZDQWg8lJVw+eT/SoR66ioP+800hG
-	QKPap8Ao053f47Kulfvh/a/MFunZueijsWg040uaKG1n5uK2MFW2ZB9qdALhodm2JoXtWd/Qa9I
-	JoVJjkIXMTUUU25Vht7+fNxhXpN2HJDUhDYA8ddDgjOJUb8UobFGV0Uv1FGtUvDct4BR/E8GP75
-	A+FDdTjl7V1ygpVoSfjod00PWilVzu36YhfCkjz94c+iAAx2IXP4v/sFWGckAFxvvXKIjgw/qKb
-	wgqr0PLhSJrhGP2fCd6fmeU2jgJq/0mq/ug8F2vPjCrNTsVW/D464IG30OM9vlR5AWcUy5Wkuty
-	PUW90IYvohPzQFkFBXrKc1UBe/nEqw169Cac/UQh2USKM0EhTKc78/yo9nfM1K2qpXvDXOZppNK
-	+rFFjGohQcwIytUXX5hIAkHmI3WRrscQthi42DCUNFqUwtBk0wFPPQe3QnFu73ZPr+rDbRKO6BR
-	a1tA==
-X-Received: by 2002:a17:90b:534b:b0:3b3:c6b1:2277 with SMTP id 98e67ed59e1d1-3b5e066acf3mr2334072a91.32.1796440284024;
-        Fri, 04 Dec 2026 19:11:24 -0800 (PST)
+        bh=qcGDK9S8F8zwPEVuLze+P3MlrhL6N/rOCMcgC+UNLtI=;
+        b=kkPntIFX+UZ/fwhmiysA/gLftRXsC7G5keWtboTBz1c1rxeLOovMxrRM5+40oOTMrb
+         0OAdPrQyaTBOR9LaXK/FouWRx3jleXaJ0KYLHXONEdIhNt68Ce91ocy4JX8tVUWO7wf7
+         yxwy0tt/Yv+9U9+JhXeNZA/JLiJTjlPiOX1FAaoWTIS3Hnb+zkeozm80eKYNesHhbvdh
+         fj+zPXftD5ngJRuKk+d28LEt+4Dt23hTR+RMGSmFO80tl7fvJEvCIw3kACU1f48g2Akg
+         Ec/UeGHlSbB9O8lkWkiMZIad39KzrbntXCPkRIVUK78lme6AI88Tzr7fYsTFh6AP/ZzL
+         zc6Q==
+X-Forwarded-Encrypted: i=1; AL+hErGMiae3K8lP3uCyKMUb5eKMFe7P13uU7388KOFxn6VXZODGmElKl3wANjjO7iaSzMk+uC6uKC2eYpaY@vger.kernel.org
+X-Gm-Message-State: AB4q+uGOTARDSyyDipoe3rLzMq4TgFdC+MHjhCfiC9F931jWPeo1PIJs
+	iMlv6vyY9yraLP5h0G2n4VK+soUecrUeCG99pOD4Ag+E76fzivX2OfeB
+X-Gm-Gg: AZFdTZcaZ6y83N+TOi4knE60UX0G2ePfKWBoqycpjoIeC6UT05iGpuN7JJX3XW7yQyQ
+	bbasWSOwCTEXgJS88Iue8akoD11RlxWvD3DQGeDzJ3zJkxzCBgdXN3+4R9nUbGWgd89dBIqkBu9
+	g0+pWs/PqywOMRTPDXnN1AMvWlcWRz6zJOoMMJG+8LVCUBAnXeK0YJzBeLhFvW41XOumT8ilgke
+	rPB8CTny8cUk4Zm8RmpwbYqknf6wgeyrtP1N0Kn2FkM9UvDq/PAv3+VjDZGifrfUjruLyj7T1ud
+	tvMfPpWw1yxa45eFJCuCM8wXTZqv1SjNAlSbYouWFxn0KSlRH2A8/j40586+1hYMGm/YBZVNmVu
+	Rf6aZEMFkVOEK5g4tD3KfWkH45P9AD+3RXoY4ZF3XftqTNx6TpY5sTVl+mFw8lrf/z8UJBD/owM
+	xF5BEWM7rdM65JzZX8p/gbQ9Qlo0i4bvzmFidjDAJRUyUFbDjn7amrYUu8h3VaYq5+QaKZFgorU
+	DfxWB4nipHlRWTP38HDiZ5YJ+7vJwJ8PZxTU5Nfm1UhgEQ630YoQt4g4jVXOr44WJ9CoWhv5zRg
+	7xNpwIk42dLDZ/jSmJhIskNZpoORry37EM8X28FEB8KBwCJc80x/aXhz6s8o3+TeOu6HDv42GgK
+	O8LXpJ2EZFso7QvoRqUZwALAjdQFhaJ8NIVT5xmJpHXJ4MZ9fMdF6bsZxcPJLXEYpwc+mCOW7gP
+	IaWQ==
+X-Received: by 2002:a17:90b:5306:b0:3a4:7195:ecba with SMTP id 98e67ed59e1d1-3b5e063169cmr2164214a91.20.1796440285407;
+        Fri, 04 Dec 2026 19:11:25 -0800 (PST)
 Received: from ryzen.lan ([2601:644:8000:37f::e35])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10d11sm12273663a91.6.2026.12.04.19.11.21
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10d11sm12273663a91.6.2026.12.04.19.11.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 19:11:22 -0800 (PST)
+        Fri, 04 Dec 2026 19:11:24 -0800 (PST)
 From: Rosen Penev <rosenp@gmail.com>
 To: Linus Walleij <linusw@kernel.org>,
 	Bartosz Golaszewski <brgl@kernel.org>,
@@ -95,9 +95,9 @@ To: Linus Walleij <linusw@kernel.org>,
 Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	linux-gpio@vger.kernel.org,
 	linux-rt-devel@lists.linux.dev
-Subject: [PATCH v2 4/5] gpio: mvebu: don't request the PWM GPIO under a spinlock
-Date: Fri,  4 Dec 2026 19:11:10 -0800
-Message-ID: <20261205031111.12306-5-rosenp@gmail.com>
+Subject: [PATCH v2 5/5] gpio: mvebu: report the PWM line's own enable bit
+Date: Fri,  4 Dec 2026 19:11:11 -0800
+Message-ID: <20261205031111.12306-6-rosenp@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261205031111.12306-1-rosenp@gmail.com>
 References: <20261205031111.12306-1-rosenp@gmail.com>
@@ -112,79 +112,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mvebu_pwm_request() calls gpiochip_request_own_desc() with mvpwm->lock
-held and interrupts disabled, and mvebu_pwm_free() does the same with
-gpiochip_free_own_desc().  Both can sleep: requesting the line goes
-through gpiochip_generic_request() and sets the direction through
-pinctrl, which takes the pinctrl mutex.
+mvebu_pwm_get_state() reads GPIO_BLINK_EN and reports the PWM as
+enabled if any bit in it is set.  The register has one bit per line,
+so any blink bit on another line of the bank, for example one left set
+by the boot loader, makes a disabled PWM read back as enabled.  The PWM
+core uses get_state() to read the initial state of the PWM, so a
+consumer then starts from the wrong state.
 
-The PWM core already calls .request and .free with pwm_lock held, so
-the spinlock adds nothing there.  Drop it from both callbacks.
+Check only the bit for this PWM's line.
 
 Fixes: 757642f9a584 ("gpio: mvebu: Add limited PWM support")
 Signed-off-by: Rosen Penev <rosenp@gmail.com>
 ---
- drivers/gpio/gpio-mvebu.c | 36 ++++++++++++++----------------------
- 1 file changed, 14 insertions(+), 22 deletions(-)
+ drivers/gpio/gpio-mvebu.c | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
 diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
-index eda52cfaa145..0672528e97dc 100644
+index 0672528e97dc..bfe4721eaa9a 100644
 --- a/drivers/gpio/gpio-mvebu.c
 +++ b/drivers/gpio/gpio-mvebu.c
-@@ -662,39 +662,31 @@ static int mvebu_pwm_request(struct pwm_chip *chip, struct pwm_device *pwm)
- 	struct mvebu_pwm *mvpwm = to_mvebu_pwm(chip);
- 	struct mvebu_gpio_chip *mvchip = mvpwm->mvchip;
- 	struct gpio_desc *desc;
--	unsigned long flags;
--	int ret = 0;
+@@ -720,10 +720,7 @@ static int mvebu_pwm_get_state(struct pwm_chip *chip,
+ 	state->period = DIV_ROUND_UP_ULL(val * NSEC_PER_SEC, mvpwm->clk_rate);
  
--	spin_lock_irqsave(&mvpwm->lock, flags);
-+	/*
-+	 * The PWM core calls .request and .free with pwm_lock held, which
-+	 * serialises them; gpiochip_request_own_desc() may sleep, so it must
-+	 * not run under mvpwm->lock.
-+	 */
-+	if (mvpwm->gpiod)
-+		return -EBUSY;
+ 	regmap_read(mvchip->regs, GPIO_BLINK_EN_OFF + mvchip->offset, &u);
+-	if (u)
+-		state->enabled = true;
+-	else
+-		state->enabled = false;
++	state->enabled = !!(u & BIT(pwm->hwpwm));
  
--	if (mvpwm->gpiod) {
--		ret = -EBUSY;
--	} else {
--		desc = gpiochip_request_own_desc(&mvchip->chip,
--						 pwm->hwpwm, "mvebu-pwm",
--						 GPIO_ACTIVE_HIGH,
--						 GPIOD_OUT_LOW);
--		if (IS_ERR(desc)) {
--			ret = PTR_ERR(desc);
--			goto out;
--		}
-+	desc = gpiochip_request_own_desc(&mvchip->chip, pwm->hwpwm, "mvebu-pwm",
-+					 GPIO_ACTIVE_HIGH, GPIOD_OUT_LOW);
-+	if (IS_ERR(desc))
-+		return PTR_ERR(desc);
+ 	spin_unlock_irqrestore(&mvpwm->lock, flags);
  
--		mvpwm->gpiod = desc;
--	}
--out:
--	spin_unlock_irqrestore(&mvpwm->lock, flags);
--	return ret;
-+	mvpwm->gpiod = desc;
-+
-+	return 0;
- }
- 
- static void mvebu_pwm_free(struct pwm_chip *chip, struct pwm_device *pwm)
- {
- 	struct mvebu_pwm *mvpwm = to_mvebu_pwm(chip);
--	unsigned long flags;
- 
--	spin_lock_irqsave(&mvpwm->lock, flags);
- 	gpiochip_free_own_desc(mvpwm->gpiod);
- 	mvpwm->gpiod = NULL;
--	spin_unlock_irqrestore(&mvpwm->lock, flags);
- }
- 
- static int mvebu_pwm_get_state(struct pwm_chip *chip,
 -- 
 2.56.1
 
