@@ -1,97 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.196
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796453064;
-	b=rRk+Lgz9SyU+J56DyQI7+ZiCxzmAX4wmSdnViYeRDiMshlSoi9bHeY1x+OV8xmEgMFdZ
-	 er3n1A6wp0VPQoH5wqWnWzxENOir48lbvfhr5/f2lbr6gkgh0JWo07rioUb+8Q2OGHEWz
-	 bWGviVKvfswnHjaZ+lYufFMBjFkrRYhBJ08iZhdifDB/H5Im1xDbi97N/Yj14eY7pfxUZ
-	 Fd7t/Nz9mC3SEY5Ja6qJgQmuxXru0CB1h5BWW8EQgRuch9B4ifYe1b8JCdby7r5b3iUrE
-	 ecfhM1MhhJFr+gtPnbK/kZrqjf8cncN58WaQ+8lAoggjgrOI7Pwk6jHWs7rwXW2i8Nw==
+	t=1796453614;
+	b=N38TAA7B7zlGWnoZQFWVRcIrSeuF7s+/KrJ5Kf6QTZwtYrtkjCcH9p3cRAZh4KuMNESe
+	 HAR1Q2U3B+V4A4wr+ZB5lxWQDjBASFg9JoHz5iTBW1XfMASG6eGVUNb3nYWODA8n/GbGM
+	 gyDIexGqFNa9ZcBsYT8YqiBhmTWQCO1R6JvdcSoEVW4qGeWk+rt6XFXSWV+nUglm+WtBN
+	 LVC+r1aH6n2jqXQH7jNos1j+9LPMmF4iZ2Mu645YFhyyU4WnszUsepBkWbJFL1CNBg9Nr
+	 RDJgGMjh/A66SFQKzJevglJwWQw87lW7+utU7MrcfnmXZWgx/ptu3i6hkluMjQerd0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796453064;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=DgNN7ABhDTwNcOFZoFqtPDRaAES6H78QdSw7h57mMQw=;
-	b=JcMCqpSEA8YD3ko/RLZ1PHPSS7jJem6T7KlCHMqB2QBe8sIkLYyYvLe7kds1H5Zj1KOC
-	 6deSFQD5J2JEE88RcHZuB8/dTPPEZjLhOEklw4LM9oIxSmAei8Qeq8YWMai34Eks+6K8p
-	 0uxaHACc/ZNFyzXa6sYfkFxUBuAQgaKFnTpRXqP8qPWUisNGPzHpROKrUtO7Fwq9N56xo
-	 CZcI0xkc1h6IkrTx8QrtSBCl+gXZq20NqSRsOIryaePY1xz/hdhtsrA9es0Gl79aaezhU
-	 nMYN87T7LkAjSSg0stf8x8GH8wM9C7upq4QM6yD2JBz19n2nQcSRO05gS+29FqyDMSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796453614;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=dyL2ISgHjhN5rU5fIeYO/Dz+CPktnZrtf2t71Jf8PZo=;
+	b=wTq0t/r4vDWUG2t53vrsXbrLy+dEm+oLMlcyl3W3sH9FK7xWB7tyqCjL7Ig+3fEoMXyT
+	 XfJVjh5gxjB1AlmkW2jNjXgii9tEhWOUkJ5dx8nLgl+0sZtOEHSUQYoSl/3D6w5oPoPon
+	 F8k59rQRsCZN/u3jTrhVOurEuOLB/6x/3q3ruGYCTDeNZK70kmAdovvOfsnZOwuEfB4/q
+	 fulUuJb5YufN+zFpW+Om0KL6rw7VPtLEGLeHx+vQ6Rg5AjqlZpTU0rHyyn4/Q4WB2ZpJm
+	 OYx6sHw2O+rnrA6SRw3qU31PqQAM3211NsFEoiJI3LKOO1PaZHRbhltd8+y7qEWrTRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uyU0pZoa;
-	arc=none smtp.remote-ip=209.85.214.196
-Received: from mail-pl1-f196.google.com (mail-pl1-f196.google.com [209.85.214.196])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=braZsPO4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 385C3606A322
-	for <linux-gpio@vger.kernel.org>; Sat,  5 Dec 2026 06:44:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 385C3606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B28F8606A322;
+	Sat,  5 Dec 2026 06:53:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uyU0pZoa
-Received: by mail-pl1-f196.google.com with SMTP id d9443c01a7336-2e9ae391a05so12201025ad.1
-        for <linux-gpio@vger.kernel.org>; Fri, 04 Dec 2026 22:44:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796453062; x=1797057862; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DgNN7ABhDTwNcOFZoFqtPDRaAES6H78QdSw7h57mMQw=;
-        b=uyU0pZoa3i5cqoVVfTMko007bRVWE3mAuwJYPi8n7wbL366Gem1OI9PuevUAoNwnsn
-         A5FugFcceGY4BNEMc87lUBFiJHDLNrDtZLVCanrllApcIEYvgW6AM2VDkDIuk1nmjafE
-         RyZWmrEnD35jJRXxeqEqcIDRbOyRkp4d1NxkUrJEEO1gCTwQVtyOO1zWcrmD51AIzb4z
-         ++dwBSIG6k14By1MVcOGJZLArb3xMvI5X8uShhjbYR8j8xaClqOwocslrRQsvshdmmoW
-         D/EFubi15G/IFGlu7L6x9rQwNCMdgXQ1M+Hi2PKuZmOsGNuxJlgXZ8zKK/zCgF32v1mY
-         LJfg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796453062; x=1797057862;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DgNN7ABhDTwNcOFZoFqtPDRaAES6H78QdSw7h57mMQw=;
-        b=Q2HuElhyfzWXI3SLynL4IMn9mdx1V8089KaJQ0MfQeAE3L4PcXm5ZFLZ8nfbP83JnY
-         vH28NOBEH1nF0izEvcnyWGSc1YVndtEO3u2RAhyxypv7xbYG7+X/Vrr7KwAg9xkDWFLc
-         JYCpNTue4rLdH0buPcqD1l7GHJIjDhxLTR3J/cwYXAaSq4dusoaB5YRQST338NkxWDhb
-         3hxT5KK0dtZtW4pxSG7jTYGwFRZ+5IumIDmsNGu6cs0u7Xt+dG6fcM7M37sIYRN2SUA4
-         PurTkFz/46I8THSa9ZR15TDeTRmvmBRC2MZVFy8rC8u7bggAl3jDrmJML78fsE2EgPPg
-         1Bsw==
-X-Forwarded-Encrypted: i=1; AL+hErEpX8pRE+Gick2wJvvhmmfxv4V7XtuBpKbKvXwuKD/dXFM1EizsI131PKrq1TaV34+BcDCfPOJIDM7b@vger.kernel.org
-X-Gm-Message-State: APuU4Z9HANHP8WzvU4EZcALxI7EkfE9vVw94iL1hYnxfL9wW2D/GUfVN
-	njGUoKHdD3cQLiRQBWsAhdYHHlA9M1aRYaE6i9MOfxsTOB6ENT96X2CS
-X-Gm-Gg: AZFdTZfbsJGxTgexRnGWAuqNTkin/rrsDjqYJoVK2jKalfjvrOa3P6v2nqKfbLjjh9P
-	TNK1uBMQNtydxAW2R+uMwMo0oKVgesPAZTVaHad3Sq4hSN/p7YX9U+iJ8rukGykTAAmymhXt7S+
-	3mKrJchJIcaGW3dSSjlFkzW77FRquQULB22Hs/+ENfvursdcqnTr8xwKLpoIjD+qBooeWPZ5u8e
-	4syXBXAyCUMR20RqmAmSZvz97v9p00lSSRGRoa+QqYJNUs+jVL26Kr+XItXX5v9o5X5s9Dl8WZH
-	fjwNksX9Qvw1LPjP/OcZkIPNmV9V1iy2+oSwBMrgeCZ++r4asIm63P6M3mYR8HGUhQa3IvykJW3
-	Wnb/wp1qJYz0+0YQ8FiSdOCro14MI888mcLbe7+GBfSG6t6DJrtgoMRMjo/UjmjwAshAByd0GvO
-	tucPQR0rEWWdSn5uP1AWZzoDS384NaG/hZi4Lz0TEE11FQTZETfJCouZkPF72NChEmSqHlPXh+x
-	X1mA4mq2VuIEQwKE8gMLKaJnBMiTk3Zrc14MWntr+TSEozsO5KmFT1nPtEaT4IFF6CPE4/HZdLi
-	0ep9lCCQfBepkYE/Q+iPs1RZ9Xr8yiw697V7I4Z3DqFIFOgHrqc=
-X-Received: by 2002:a17:903:4b30:b0:2f0:eea8:bc05 with SMTP id d9443c01a7336-2f1971ba255mr46734705ad.41.1796453062412;
-        Fri, 04 Dec 2026 22:44:22 -0800 (PST)
-Received: from AERO17.orionisli.com ([2001:49f0:d142:0:1fa4::])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78f9d99sm23235125ad.16.2026.12.04.22.44.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 22:44:22 -0800 (PST)
-From: Pufan Jin <cyan2254650260@gmail.com>
-To: Bartosz Golaszewski <brgl@kernel.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>,
-	linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 5/5] reset: core: translate GPIO specifier via gpio_device_find_by_fwnode_args()
-Date: Sat,  5 Dec 2026 14:43:55 +0800
-Message-ID: <20261205064355.137581-6-cyan2254650260@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261205064355.137581-1-cyan2254650260@gmail.com>
-References: <20261205064355.137581-1-cyan2254650260@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=braZsPO4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70CD71F0092B;
+	Sat,  5 Dec 2026 06:53:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796453614;
+	bh=dyL2ISgHjhN5rU5fIeYO/Dz+CPktnZrtf2t71Jf8PZo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=braZsPO4dGj7fN1EPDhFd4wyr/oicrJisTjfu5TED/iv/AjnDOw1RD9Jz4g5kkHH8
+	 rvZ9PkmzhpXVEzEXUfkdD64I3pEMc7Dk8q3clkSWKLrW9Izgpy4mLylTIHGZjBf63N
+	 DwUbpwW1UuC4eqDe+e7HKZTqR/+I9ntIkAbGGJ/GADWHywFwyHIldeRcVcYDk/ldhE
+	 E6rh2rOFcYhO8jNzWiVWxdR1IbRmbCBeLtbuU90TLAEC2RFfYe6z/iiBcM7PZuDlA5
+	 Ekxz3/e99yqlHSFKNm9tU/rrJWBE5QHPailXJLg7mHnaQeAmb+8/SQm5nJC710MljE
+	 uBXqBU0UZhziw==
+Message-ID: <sashiko-outbox-251157@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 06/12] pinctrl: max77620: Fix firmware node reference
+ count underflow
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Dmitry Torokhov" <dmitry.torokhov@gmail.com>
+Cc: linux-gpio@vger.kernel.org, linux-sound@vger.kernel.org
+In-Reply-To: <20261204-pinctrl-fwnode-fix-v1-6-8589cbd35fb2@gmail.com>
+References: <20261204-pinctrl-fwnode-fix-v1-0-8589cbd35fb2@gmail.com>
+ <20261204-pinctrl-fwnode-fix-v1-6-8589cbd35fb2@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 05 Dec 2026 06:53:34 +0000
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -100,105 +60,60 @@ List-Subscribe: <mailto:linux-gpio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-__reset_add_reset_gpio_device() reads the GPIO offset and flags from
-args->args[0] and args->args[1], rejecting args->nargs != 2 and
-flags > GPIO_ACTIVE_LOW.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] pinctrl: max77620: race on shared
+  max77620_pinctrl_desc.fwnode in probe
+--
 
-This fails on devicetree GPIO controllers with a custom of_xlate()
-callback such as tegra186-gpio. It also rejects devicetree controllers
-with #gpio-cells != 2 and does not translate other devicetree GPIO
-flags such as open-drain or transitory.
+commit 8034ada881c8b38819a53fada36d048098ce2cf3
+Author: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 
-Use gpio_device_find_by_fwnode_args() to resolve the gpio_device,
-hardware offset, and lookup flags. This removes the #gpio-cells == 2
-restriction for devicetree providers and the flag check in
-drivers/reset/core.c. Software node references remain 2-cell per
-swnode_gpio_get_reference() and return -EINVAL instead of -ENOENT when
-nargs != 2.
+pinctrl: max77620: Fix firmware node reference count underflow
 
-Fixes: c721f189e89c ("reset: Instantiate reset GPIO controller for shared reset-gpios")
-Signed-off-by: Pufan Jin <cyan2254650260@gmail.com>
----
- drivers/reset/core.c | 37 +++++--------------------------------
- 1 file changed, 5 insertions(+), 32 deletions(-)
+This patch drops device_set_node() from max77620_pinctrl_probe() and
+instead passes the parent device's firmware node via
+max77620_pinctrl_desc.fwnode.
 
-diff --git a/drivers/reset/core.c b/drivers/reset/core.c
-index 1ae7ca1e85..35e0050f7e 100644
---- a/drivers/reset/core.c
-+++ b/drivers/reset/core.c
-@@ -14,7 +14,6 @@
- #include <linux/export.h>
- #include <linux/fwnode.h>
- #include <linux/gpio/driver.h>
--#include <linux/gpio/machine.h>
- #include <linux/gpio/property.h>
- #include <linux/idr.h>
- #include <linux/kernel.h>
-@@ -1048,20 +1047,12 @@ static int __reset_add_reset_gpio_device(struct fwnode_handle *fwnode,
- 					 const struct fwnode_reference_args *args)
- {
- 	struct property_entry properties[3] = { };
--	unsigned int offset, flags, lflags;
- 	struct reset_gpio_lookup *rgpio_dev;
-+	unsigned long lflags;
- 	struct device *parent;
-+	unsigned int offset;
- 	int ret, prop = 0;
- 
--	/*
--	 * Currently only #gpio-cells=2 is supported with the meaning of:
--	 * args[0]: GPIO number
--	 * args[1]: GPIO flags
--	 * TODO: Handle other cases.
--	 */
--	if (args->nargs != 2)
--		return -ENOENT;
--
- 	/*
- 	 * Registering reset-gpio device might cause immediate
- 	 * bind, resulting in its probe() registering new reset controller thus
-@@ -1069,27 +1060,10 @@ static int __reset_add_reset_gpio_device(struct fwnode_handle *fwnode,
- 	 */
- 	lockdep_assert_not_held(&reset_list_mutex);
- 
--	offset = args->args[0];
--	flags = args->args[1];
--
--	/*
--	 * Later we map GPIO flags between OF and Linux, however not all
--	 * constants from include/dt-bindings/gpio/gpio.h and
--	 * include/linux/gpio/machine.h match each other.
--	 *
--	 * FIXME: Find a better way of translating OF flags to GPIO lookup
--	 * flags.
--	 */
--	if (flags > GPIO_ACTIVE_LOW) {
--		pr_err("reset-gpio code does not support GPIO flags %u for GPIO %u\n",
--		       flags, offset);
--		return -EINVAL;
--	}
--
- 	struct gpio_device *gdev __free(gpio_device_put) =
--			gpio_device_find_by_fwnode(args->fwnode);
--	if (!gdev)
--		return -EPROBE_DEFER;
-+		gpio_device_find_by_fwnode_args(args, &offset, &lflags);
-+	if (IS_ERR(gdev))
-+		return PTR_ERR(gdev);
- 
- 	guard(mutex)(&reset_gpio_lookup_mutex);
- 
-@@ -1104,7 +1078,6 @@ static int __reset_add_reset_gpio_device(struct fwnode_handle *fwnode,
- 		}
- 	}
- 
--	lflags = GPIO_PERSISTENT | (flags & GPIO_ACTIVE_LOW);
- 	parent = gpio_device_to_device(gdev);
- 	properties[prop++] = PROPERTY_ENTRY_STRING("compatible", "reset-gpio");
- 	properties[prop++] = PROPERTY_ENTRY_GPIO("reset-gpios", parent->fwnode, offset, lflags);
--- 
-2.56.1
+> diff --git a/drivers/pinctrl/pinctrl-max77620.c b/drivers/pinctrl/pinctrl=
+-max77620.c
+> index b181cde6d7c5e..27e0fe9adcc92 100644
+> --- a/drivers/pinctrl/pinctrl-max77620.c
+> +++ b/drivers/pinctrl/pinctrl-max77620.c
 
+[ ... ]
+
+> @@ -572,6 +570,7 @@ static int max77620_pinctrl_probe(struct platform_dev=
+ice *pdev)
+>  	platform_set_drvdata(pdev, mpci);
+> =20
+>  	max77620_pinctrl_desc.name =3D dev_name(&pdev->dev);
+> +	max77620_pinctrl_desc.fwnode =3D dev_fwnode(pdev->dev.parent);
+
+[Severity: Medium]
+Can concurrent probes race on max77620_pinctrl_desc.fwnode?
+
+max77620_pinctrl_desc is a single file-scope static struct shared by all
+instances bound to max77620_pinctrl_driver.  Since both max77620-pinctrl
+and max20024-pinctrl match this driver, two devices can probe in parallel
+because the driver core only takes per-device locks:
+
+CPU0                                 CPU1
+max77620_pinctrl_probe(devA)
+  max77620_pinctrl_desc.fwnode =3D ...
+  devm_pinctrl_register()
+    pinctrl_init_controller()
+      kzalloc_obj(*pctldev)
+                                     max77620_pinctrl_probe(devB)
+                                       max77620_pinctrl_desc.fwnode =3D ...
+      fwnode_handle_get(...)  <-- gets devB's parent fwnode
+
+This causes devA's pin controller to bind devB's parent firmware node, or
+trigger a use-after-free in fwnode_handle_get() if devB's parent is torn
+down concurrently.  Copying a const template into a per-instance
+struct pinctrl_desc in struct max77620_pctrl_info would avoid this race.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-pinctrl-fw=
+node-fix-v1-0-8589cbd35fb2@gmail.com?part=3D6
