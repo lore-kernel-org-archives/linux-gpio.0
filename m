@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796454439;
-	b=KwBX/OeHcsGs0YzCG4CWolZdfNyV6XaQwU/mVkJUYAAXd1mCoS5Ifi48j1iEze16/NGZ
-	 k+p7M53B4u5zjlfFJHjkEOeIgmYylhbKUUj0cN5VUBPjDGZgo9M0hwW9HQ8SifQ6vq5Rr
-	 Wl6FRodZmXtmsbtyLhloxlRom03Ylmz5agl5qGXc5TwxwxH88ny1ROvi2JyBusEORUL4u
-	 RgtjPrLhtA4qGCY//pJ7t796OF6z/jRpXNhcvXa9mVjtRI9YSvqqf1qMaggfuRMLnhdFS
-	 d4hR0L2k8npR5BYx5NQqoLWHkyNetGSrJnDF4UrLvYIwLOMnQQcF+2aohPi2YYbzefQ==
+	t=1796455119;
+	b=xA2/e4VPSTXQHkUnPROkqkpK/r6cZdHifHwhQHHYq2rEb/0WjWc6mcquslE04mj5wrnj
+	 cS3c+FPHbI16fU2PSYZRP94ER5bF5Qv3Bf1528Qafhdb4OnO4J1tgDWsrY1+gy6M3H4OF
+	 sLFn1sTmuyCABM5jdgYvSA/EbjC3cKJhQwg1FlpKf7IHN2t+6dBqW+noE7uKrf+ReSqs9
+	 m5JJYDo+5z5uI7jxz3CnoYfAtv/Jbu34ITs6y7+yAhARgU+wn94pc3TACSdm2Ulq3flIy
+	 wd5VHHEHvWDUt7L8F83bhkKAuyRuEJkp0M4ky4vJHgkf1Jy5dqOmfejlY6gE1mFzyRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796454439;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796455119;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Q2XNELdYOR4Gz0/mv2FSxmQ+fsGtQiRG52t+oFM8BX4=;
-	b=5G37QLbTTPc9cszsCUWYsiQUiJMzKXQVL2AUuki4YpdU3l+Yws0yIBeTRj4OVO23RTXB
-	 gH/Rrc7GhSkAhNYh2ulUEBSUFEBiYLiMAI1kfmJ24W5+/Aoec9UzEb/+OOYkXKARuGM/x
-	 G45pCs/c3Vy8M/jVxfZzoeG1Nfz8oaJEadsjF9toioas/Uq//2OyIHF57jK+i9SfVwHPh
-	 AYTzC5KkEaoHcZdrWi1vKh7Adpn3/hi0H3IDN7Gmr8fe22A8h4UW//b1Rc49vzyLLFu9S
-	 NtaIOPXELbuVApPk5WEcetX7K1fZKH4CAza0NTqhbte7Olq4UKBSm8ljNFznyh9yljQ==
+	bh=K1OkEHOLSyJqL1lBBmdc8gs0E9OyT7dSmcwnpJpoJsU=;
+	b=F975UycIXELi3Qjp6dl/ytnid/GLaYsLNLzLhpkDW3lQ6M0NhCKZPAmd7/bBWeVwJCf6
+	 D+8f/S42MEKxr1bfrWguwztaPKd9XLZ23D5czzkfPdMP0caZJ/Dnz5R9LqNYITwlMwBZ2
+	 8TT/WJFBbNSESirUJBrDJbQ0aQeDqCUqD+iPalhaJ8zaDGDecPcj4uWHoKKQvlFdni0Yp
+	 xGmR++UD2tGzWoQjAsjgkUHNH2dGSquAM1w7bPMUGFk9HrAVL5iaDOjBJELj/Pml5Rkh/
+	 abNIVanvPw+ow/M8BnwX2DIC/DSOrO6P9oZ6oLVNS5fJhxr4l3aJgog1EiXoqGHzdQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oCN+qnat;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dTCriHjc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F41A606A322
-	for <linux-gpio@vger.kernel.org>; Sat,  5 Dec 2026 07:07:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0FBE606A681
+	for <linux-gpio@vger.kernel.org>; Sat,  5 Dec 2026 07:18:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oCN+qnat
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A6661F0092B;
-	Sat,  5 Dec 2026 07:07:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dTCriHjc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60E841F00936;
+	Sat,  5 Dec 2026 07:18:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796454439;
-	bh=Q2XNELdYOR4Gz0/mv2FSxmQ+fsGtQiRG52t+oFM8BX4=;
+	s=k20260515; t=1796455119;
+	bh=K1OkEHOLSyJqL1lBBmdc8gs0E9OyT7dSmcwnpJpoJsU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oCN+qnatIucnyCZKQxTz0Ix3Qm58dX++g76OpsHaTT6WCKGzEEz8WofFNlWgex+XQ
-	 PjJh71MC5Z7mvhg5GlW/bXj64ZA3XuJwsOE02slWuvnjKJ0maiWIG9QAxH132llzIs
-	 HAe3xSTahMz+TuAL6jbacjYX18hJHT67abISvsb5823CMZHY/Y1srJqsNK8s10TItq
-	 KV4GHeyzI0aZr1auMspx9VKH6MWa1zNc911vg0Dh9ekuuHsI9axVLbEMO3mfpEWElF
-	 N5DvPWqRNkNb0r8gros1D36kQ0ETshKZ397gLnaE0PZvGSY2q0vBBbGH7EwOK7jgQQ
-	 Gjp6cjqo5WjRg==
-Message-ID: <sashiko-outbox-251189@kernel.org>
+	b=dTCriHjchRYxrn+Er9c7TvqJYKO9ymzklpq895ZGACO6utOCQmAkOy8tY7Vi8QjO3
+	 j7BF1E3HZNkKKuPaHvaEXChnBIiDJ6HUvsedrvEOIRnFbs4v2RN9lb/xDTHXLV5vcj
+	 d+6ndu692bQQeHaSqCHDATFNW1/35D46ptoh7JtwPoMIDz+uvidQ86IVFearcd+vdW
+	 VCRxBGELwAVYM7oVsI8AnZVFUUVFH+j8X9wYJhIILgziu0vN12rMgdmtninrgJPGVS
+	 I10Car8IWmyfiYbndqEiKnahSsXD/ht95U5lDlDbIIingsR+YyWSA4gUkWc9T5LDKB
+	 EvUtLxDjhqE9w==
+Message-ID: <sashiko-outbox-251218@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/5] gpiolib: add gpio_device_find_by_fwnode_args()
+Subject: Re: [PATCH v2 3/5] gpiolib: shared: match reset-gpio against
+ translated entry offset
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Pufan Jin" <cyan2254650260@gmail.com>
 Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261205064355.137581-2-cyan2254650260@gmail.com>
+In-Reply-To: <20261205064355.137581-4-cyan2254650260@gmail.com>
 References: <20261205064355.137581-1-cyan2254650260@gmail.com>
- <20261205064355.137581-2-cyan2254650260@gmail.com>
+ <20261205064355.137581-4-cyan2254650260@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 07:07:18 +0000
+Date: Sat, 05 Dec 2026 07:18:39 +0000
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -60,134 +61,31 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] gpiolib: of_gpiochip_match_and_xlate() masks -EPROBE_DEFER
-  with -EINVAL
-- [Medium] gpiolib: gpio_device_find_by_fwnode_args() dispatches on
-  provider fwnode
-- [Low] gpiolib: of_gpiochip_match_and_xlate() casts away const on find
-  data
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] gpiolib: commit message cites removed
+  gpio_shared_add_proxy_lookup()
 --
 
-commit e01202920088285e29b396ea7dcc2688a01bf0d4
+commit 2ae929cf5298a7702e57546d8873ebd3b05784d8
 Author: Pufan Jin <cyan2254650260@gmail.com>
 
-gpiolib: add gpio_device_find_by_fwnode_args()
+gpiolib: shared: match reset-gpio against translated entry offset
 
-This commit adds gpio_device_find_by_fwnode_args() to resolve parsed
-fwnode_reference_args into a struct gpio_device, chip-relative hardware
-offset, and Linux lookup flags for OF and software nodes.
+This commit updates gpio_shared_dev_is_reset_gpio() to check
+ref->is_reset_gpio and match the reset-gpio software node's pin offset
+against the of_xlate()-translated entry->offset under entry->lock.
 
-> diff --git a/drivers/gpio/gpiolib-of.c b/drivers/gpio/gpiolib-of.c
-> index 9fc4eb7aee8ec..dd8a4b4e0508f 100644
-> --- a/drivers/gpio/gpiolib-of.c
-> +++ b/drivers/gpio/gpiolib-of.c
-
-[ ... ]
-
-> @@ -779,6 +797,71 @@ struct gpio_desc *of_gpiochip_get_hog_desc(struct gp=
-io_chip *chip,
->  	return desc;
->  }
-> =20
-> +struct of_gpio_xlate_ctx {
-> +	const struct of_phandle_args *gpiospec;
-> +	unsigned int offset;
-> +	enum of_gpio_flags of_flags;
-> +	int err;
-> +};
-> +
-> +static int of_gpiochip_match_and_xlate(struct gpio_chip *gc, const void =
-*data)
-> +{
-> +	struct of_gpio_xlate_ctx *ctx =3D (void *)data;
+> callbacks such as tegra186-gpio, and gpio_shared_add_proxy_lookup()
+> hits WARN_ON(1) and returns -ENOENT.
 
 [Severity: Low]
-Should of_gpiochip_match_and_xlate() cast away const on data to pass
-results out of gpio_device_find()?
-
-Commit faf6efd2e5e2 ("gpio: constify opaque pointer in gpio_device_find()
-match function") constified that parameter to keep match callbacks
-side-effect free, following 762c2e46c059 ("gpio: of: remove
-of_gpiochip_and_xlate() and struct gg_data").
-
-Reusing of_find_gpio_device_by_xlate() and translating under gdev->srcu
-would keep matching pure and avoid duplicating the OF matching logic.
-
-[ ... ]
-
-> +	ret =3D gc->of_xlate(gc, ctx->gpiospec, &of_flags);
-> +	if (ret < 0) {
-> +		ctx->err =3D ret;
-> +		return 0;
-> +	}
-
-[ ... ]
-
-> +	gdev =3D gpio_device_find(&ctx, of_gpiochip_match_and_xlate);
-> +	if (!gdev)
-> +		return ERR_PTR(ctx.err);
-
-[Severity: Medium]
-Can overwriting ctx->err here mask -EPROBE_DEFER with -EINVAL on
-multi-bank OF GPIO controllers?
-
-Drivers like spacemit_gpio_probe() register multiple gpio_chips against one
-OF node in a loop, and of_gpio_threecell_xlate() returns -EINVAL for pins
-on another bank.
-
-If a consumer probes after bank 0 registers but before the target bank
-does, bank 0 overwrites ctx.err with -EINVAL and the consumer fails
-permanently instead of deferring.  of_get_named_gpiod_flags() avoids this
-by returning -EPROBE_DEFER whenever of_find_gpio_device_by_xlate() fails.
-
-[ ... ]
-
-> diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
-> index fe2d67c5f8a47..aeed9322ef88f 100644
-> --- a/drivers/gpio/gpiolib.c
-> +++ b/drivers/gpio/gpiolib.c
-> @@ -1586,6 +1586,38 @@ struct gpio_device *gpio_device_find_by_fwnode(con=
-st struct fwnode_handle *fwnod
->  }
->  EXPORT_SYMBOL_GPL(gpio_device_find_by_fwnode);
-
-[ ... ]
-
-> +struct gpio_device *
-> +gpio_device_find_by_fwnode_args(const struct fwnode_reference_args *args,
-> +				unsigned int *offset, unsigned long *lflags)
-> +{
-> +	if (!args || !args->fwnode)
-> +		return ERR_PTR(-EINVAL);
-> +
-> +	if (is_of_node(args->fwnode))
-> +		return of_gpio_device_find_by_fwnode_args(args, offset, lflags);
-> +
-> +	if (is_software_node(args->fwnode))
-> +		return swnode_gpio_device_find_by_fwnode_args(args, offset, lflags);
-> +
-> +	return ERR_PTR(-ENOENT);
-> +}
-
-[Severity: Medium]
-Should gpio_device_find_by_fwnode_args() dispatch on the consumer fwnode
-rather than the provider node args->fwnode?
-
-Software-node GPIO references can target OF or ACPI GPIO controllers (as
-supported by software_node_get_reference_args() and
-swnode_get_gpio_device()) while still encoding Linux enum gpio_lookup_flags.
-
-Dispatching on args->fwnode misroutes a software-node reference to an OF
-controller into of_gpio_device_find_by_fwnode_args(), where
-of_convert_gpio_flags() turns GPIO_OPEN_DRAIN (0x2, matching
-OF_GPIO_SINGLE_ENDED) into GPIO_OPEN_SOURCE and drops GPIO_OPEN_SOURCE.
-
-It also returns -ENOENT for software-node references targeting an ACPI
-controller.  Matching gpiod_find_by_fwnode() by passing the consumer fwnode
-to this exported API would select the right translator.
+gpio_shared_add_proxy_lookup() was replaced by gpio_shared_get_proxy() in
+commit 23cfadf96e14 ("gpio: shared: convert to using software nodes for
+GPIO shared proxy lookup").  The caller of gpio_shared_dev_is_reset_gpio()
+is now gpio_shared_get_proxy(), which hits WARN_ON(1) and returns
+ERR_PTR(-ENOENT) on mismatch.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205064355.1375=
-81-1-cyan2254650260@gmail.com?part=3D1
+81-1-cyan2254650260@gmail.com?part=3D3
