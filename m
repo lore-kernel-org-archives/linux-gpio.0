@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796509131;
-	b=hEoZ67j9bSCLdSwT+8Ja4iJ6jJ0MuYVOofcfYSPEYiT22v6Qk4iNCArIiGqaxeDAbIoV
-	 kaD6pAQ1iJGnEb3IH3ValDRo0CYUXrMSrQLZwB3QJIamFJ0IAuB/4pDLHFpWEcmz7e5Om
-	 vrnp+XHGISPfJzE7b8UxV/nA0VEIBuWo99meTR2k/+QaDQpptxh6WwxDX6VP9z6Is0t4J
-	 PBK3bImvdww2/hr3jW4pCEQHrn+D5ovBIX9k/sB+79V0wY+3WR8YpkjTUBr2dEuPgf3bm
-	 576u7qfC6uPPyBtk9o4VrdKMNMnLMTs4ZArM9gDvBt92y/oFLNs4zzQ2eJInT2tZQuQ==
+	t=1796509491;
+	b=PmrpA42pKUn5Nqke3CRcDZW55/hPxAsDFUOp5aLNSgWbyYV7Kg+bNeImhsFRaIbZTg6c
+	 4aauVKhdoVj3V0c8r/aH9Kg55ArlM1yF2x/WgGZpQY9RuFjGB2grqiAbRpHvSY5ndcyfF
+	 BEWjpVvemJdEUj2BEA51CzPq7d8IX5EJozeIbh+9nru3tHFLCM+8opUcocVg4Mb/YxNN9
+	 MeVichnn1nApnPMySLj5x3U59QoPOvQpI86P/c2dHpsPeXEbRCdgotQ1517ZZtyCcPCiL
+	 Kc/yMp2cfm0599cpuGcSh87lyoOWtvWX2OdqHraMgTFh2hTrf70ArTf2ihEcrk35ITQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796509131;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796509491;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=iZYaQZ9DWgfzoYnKn21muzRGpZEoIAG18tNWQ0k+Jak=;
-	b=d1+N2XSlW8lQ6NgB4OrT2ujNJcL8TGRKfzBL1HW2bQxgN9JAemxTmO7rsknKs2uaJsGr
-	 9GkVGYUotvUKNtguGjHsbDfSr1shtWQ1YNBR7/f4RyXk/gqaCvLxXW7fPFQ+ASp/zIF4D
-	 dJ4NeZs5fG5d5qEeM8QqXcszzb9oCBK6+vbQcYBKGQc907kc0ZQ7OVo0vZwE8yNL1nza8
-	 aGubcfmkYXdjHufww1W7dXRXYu/igoSi2a4UuO//JR6oxfxM2VA93zDofMorQQp7+c4Ty
-	 49Pb+lDgYalKNomPonp9ybiWljJ+Xfzm0St2iuFc28xcNYz95q0GJoqOdqfstXccP3Q==
+	bh=04sXqCRbGR7cX9++Jhjrw39uGstyPYTZCMm+kGARgT8=;
+	b=HqAGmceNSgWXjANVKTgB8XJklKDXq7/fAUQYH6YTMPNNJ//45obBG/HuvvLWkMYxDpAA
+	 QqhPpDZP1YyDnxgaH9On2z0ZeAfH9OGCnu1tZweKkSEoNHNIvynVOcKQg6y4Nr3ZDfgXF
+	 OSjYk31nnXisKjHqKbfuQr8KSDZV0U83LsceDtGFfzJm1oMIGtl/N+VDqO4r8POJ8eDrv
+	 po3pwU74kADuRLmZmuzke5t4jXQ46VRxlOfe0Q+tDIihvY8HbJnWV2Cc/i4LNCtU3ZHJk
+	 6f0JBloLebUuAkQl+Cw+cg6h8NnTj7jrPLUQhp8vtSj3DUJxkYkmeKIj/+DSQNTNmdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dq9hLEzV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HDvPvCSG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B22DA606A322
-	for <linux-gpio@vger.kernel.org>; Sat,  5 Dec 2026 22:18:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCF97606A32F
+	for <linux-gpio@vger.kernel.org>; Sat,  5 Dec 2026 22:24:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dq9hLEzV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 883991F00A07
-	for <linux-gpio@vger.kernel.org>; Sat,  5 Dec 2026 22:18:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HDvPvCSG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA7A71F0092B
+	for <linux-gpio@vger.kernel.org>; Sat,  5 Dec 2026 22:24:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796509131;
-	bh=iZYaQZ9DWgfzoYnKn21muzRGpZEoIAG18tNWQ0k+Jak=;
+	s=k20260515; t=1796509491;
+	bh=04sXqCRbGR7cX9++Jhjrw39uGstyPYTZCMm+kGARgT8=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=dq9hLEzVBw+5stIIdaR71YIKl0OEaPc66HKGJlY12nBfNMFR8/NGH0pcAkaEEN+pf
-	 HRRnRBI8twwwfn/JRAdKBa+FFKQyt2XWds+4f+xYYAXhp0AXXrJK+VQ4JiCIlSEHh8
-	 tNa0Q7+CUD8pbAmWrrL2AIXtxvxLdZIqj3jdwucBdsaXrwSnIYRUy7mOLURab/6Kfa
-	 FHTgTtI0osX2EMEyfeK/ydcpj48stEobcpGdO9L+/h0WumSISznfLjyoFPNiJcIjqd
-	 3K0e0QqV7qJXG/4pyRpvy6WHju8ouhSCerGUfZMQturpT9p+jdbG4yAQKyF9bw9e0r
-	 rTbm7049rLiGQ==
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c1c0c8d61aso1618164e87.1
-        for <linux-gpio@vger.kernel.org>; Sat, 05 Dec 2026 14:18:51 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHo0LPPPm+aSN0RQ+EWxkJEGO7w/Qm6nj55PpB1Nmy1epkrw4ia2cRUV4igFLNAQhkh7DYEKH6n7W80@vger.kernel.org
-X-Gm-Message-State: AB4q+uHrIyXzz/7sa4741HeYyQYaLF1BytXvFlj10EWGVBEbb+B0pO2y
-	Y7wqN0izty+X+iZz7FMYhi8IaaEV9NC8jrBkb9/+nqAVfUq0kndbG58O3WVXCmmQ9xYckiwHTfi
-	MPzvLNjp67Q4PZQlGczMKUX27eDs0lL4=
-X-Received: by 2002:a05:6512:252a:b0:5c3:3af7:6d86 with SMTP id
- 2adb3069b0e04-5c386166ab5mr1492804e87.11.1796509130352; Sat, 05 Dec 2026
- 14:18:50 -0800 (PST)
+	b=HDvPvCSGvpgAYjPG0McHq6BRT3+waDTQM8kktlgWHGoosfIxlsFkClLQiXCMisVVz
+	 rc6hjuLq9BQIAmtyNWGHFO/iSZt9eWfLbJavgNJ4q+hetOPr3U2RbCcK8EF0wWSEp+
+	 KEU+dX40dONrnFQlzcNN2CRsksZMuGmU/tX9JwqvDcjXU+rSaEGMRWJZ8L7wio6o3q
+	 x0zR+4C+Eluvywnvlr5N9KxdC5HMi0kPIqPDYIrWihtDg7lYuOMvRgZoM+YNvvazgP
+	 HBemHr1BvxKG/xheObulpj0xIg6Wfagp+z7j/uEO60ThkANw7oA7WSUJO0aMAE6RAg
+	 +3Jrh03HIh6Qw==
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5be3d5927ceso1701252e87.3
+        for <linux-gpio@vger.kernel.org>; Sat, 05 Dec 2026 14:24:51 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEi81/cKTDU0DkWK2tgoMJVagLB+jqyi1XYP6Y9zwTE/DfAetO+cNbvDNgP9gaLdRG8yVv97UEjhVM0@vger.kernel.org
+X-Gm-Message-State: AB4q+uGAF2TnMQFDRCkJ0pJmoXpN7ZLtJ6dKhOkBmhP+b39m27tq8o4U
+	jQM0XTXMmChDg3M7AyYfefX/NxYiz9HKGLZ/NAIE6z0kJe+rtHG7NioOmWolcoikFZqN/QVSvZx
+	ewh/ZCLwAUWDLWFqaaEd/zetucGfajQQ=
+X-Received: by 2002:a05:6512:3d8a:b0:5c0:a57:1d3b with SMTP id
+ 2adb3069b0e04-5c386189d05mr1368383e87.43.1796509490115; Sat, 05 Dec 2026
+ 14:24:50 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,41 +59,59 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127113329.390439-1-202300460064@mail.sdu.edu.cn>
-In-Reply-To: <20261127113329.390439-1-202300460064@mail.sdu.edu.cn>
+References: <20261130063013.830741-1-rongh7426@gmail.com>
+In-Reply-To: <20261130063013.830741-1-rongh7426@gmail.com>
 From: Linus Walleij <linusw@kernel.org>
-Date: Sat, 5 Dec 2026 23:18:37 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkHzzQ-KrVndGNSaKHkn8hUx10UALD5Pk5PPnSm31j1Gw@mail.gmail.com>
-X-Gm-Features: Aa3M54qQ57_1R8PyVChQatvyvH-YZCyEnYwgYrqQM894R1STNahir1TZEobDZPE
-Message-ID: <CAD++jLkHzzQ-KrVndGNSaKHkn8hUx10UALD5Pk5PPnSm31j1Gw@mail.gmail.com>
-Subject: Re: [PATCH] pinctrl: bcm2835: Use managed GPIO chip registration
-To: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-Cc: florian.fainelli@broadcom.com, rjui@broadcom.com, sbranden@broadcom.com, 
-	nsaenz@kernel.org, bcm-kernel-feedback-list@broadcom.com, 
-	linux-gpio@vger.kernel.org, linux-rpi-kernel@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org
+Date: Sat, 5 Dec 2026 23:24:37 +0100
+X-Gmail-Original-Message-ID: <CAD++jLn2TCi7P0pYryhemdj-=C70p6y05G8nGZU=v6Tekf6xvQ@mail.gmail.com>
+X-Gm-Features: Aa3M54o3oYzfMYwCB-KhV7mjBXIua99c26Vz8q8N_Vetvb4apdOfCNEjv_hONsY
+Message-ID: <CAD++jLn2TCi7P0pYryhemdj-=C70p6y05G8nGZU=v6Tekf6xvQ@mail.gmail.com>
+Subject: Re: [PATCH] pinctrl: rp1: Return -EINVAL for pin settings that are
+ not enabled
+To: Lin Tzu Yang <rongh7426@gmail.com>
+Cc: Andrea della Porta <andrea.porta@suse.com>, linux-gpio@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Nov 27, 2026 at 12:33=E2=80=AFPM Tian Xuechen
-<202300460064@mail.sdu.edu.cn> wrote:
+On Mon, Nov 30, 2026 at 7:30=E2=80=AFAM Lin Tzu Yang <rongh7426@gmail.com> =
+wrote:
 
-> From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+> struct pinconf_ops says that pin_config_get() should return -EINVAL for
+> a setting that is supported but not enabled. rp1_pinconf_get() returns
+> 0 with an argument of 0 instead, so callers can't tell an enabled
+> setting from a disabled one.
 >
-> Module removal releases the managed pinctrl context but leaves its
-> GPIO chip registered. The chip and its IRQ callbacks can then reference
-> freed storage.
+> This shows up in debugfs, where the generic pinconf dump lists every
+> bias setting for every pin. With a pull-up set on GPIO17 of a Raspberry
+> Pi 5, pinconf-pins shows:
 >
-> Manage GPIO registration so the chip is removed before its resources
-> are released.
+>   pin 17 (gpio17): input bias disabled, input bias pull down (0 ohms),
+>   input bias pull up (1 ohms), output drive strength (4 mA), input
+>   enabled, input schmitt enabled, output enabled, slew rate (0x0)
 >
-> This issue was found by our static analysis tool under development.
+> Return -EINVAL when a boolean setting is not enabled. The slew rate is
+> reported as a value, and 0 (slow) is a valid one, so leave it as is.
 >
-> Fixes: 4434f4c50345 ("pinctrl: bcm2835: Allow building driver as a module=
-")
-> Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+> Tested on a Raspberry Pi 5 with the Raspberry Pi OS 6.18.39 kernel,
+> whose rp1_pinconf_get() has the same structure, by setting each bias on
+> GPIO17 through gpiolib and reading pinconf-pins:
+> - before: all 54 pins list all three bias settings, and all list both
+>   input and output enabled
+> - after: GPIO17 lists only the bias that was set, no pin lists more
+>   than one bias, and the 26 pins that list both input and output
+>   enabled really have both enabled
+> The mainline change is build tested.
+>
+> The bug was found and the patch written with the help of an AI coding
+> assistant (Claude). I tested it on hardware and reviewed the change.
+>
+> Fixes: e3ce7b897388 ("pinctrl: rp1: Implement RaspberryPi RP1 pinmux/pinc=
+onf support")
+> Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
 
-Patch applied!
+Patch applied as nonurgent fix.
+Thanks!
 
 Yours,
 Linus Walleij
