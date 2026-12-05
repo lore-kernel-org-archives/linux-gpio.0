@@ -1,57 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796456014;
-	b=GXByOqcUo9ihMiUhdqN/UEVtisInW3Za6GI7WDDTFNfpoEOzaKKO1w6B0EVy0HzRwpMp
-	 RfK0IHRZmfmKBYKNEiIZvQXe/2Q3IbpvrSVRaN/HwAgI3cIxVJgDn67d0gldLNdCuqB/v
-	 8odKzc0W0qWX9xkgnEs1P89P9Wp/pzhs2HxzxRdZPPrhWjtQLaT0bESTEAJQdyeVHg08w
-	 ru0RXXyG7zAfSY5hojiQIE8kj+MDMBTBiOp3i9r3ZAzKPCaW8ldF42guVzt+d8q9wmzJx
-	 1Lm095w5GqnmTyvksKb4ErXXMUGkVKjliguSASIAjm3lhvrPzhQCGToidoWld+SL6yw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796456014;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=CMV/+DdlJ/VYR2T/PZRCl83LYFSheQdyxfgazHpbg5E=;
-	b=jJ/B2ZfnJgIUQtFwE2FnuEfKpz0IWsfdydTPV0T1mGKDtwPVCU+MvxMDsERpYiWM7gvO
-	 Vvhsetw5uPwB3qhgEwkqyXrmTwD2928RaolVrAzd9DvnewCND0yDuApWcYVv8Lw/l4aBq
-	 qeFPTIlbE/oi4q9ISaL5vLdFUePA5x7k75gjc543PagqQQwYsFbb8ClR/AvRdVo4y7HGU
-	 EW9XjBwp6xWHFPYcq2yQYzk/7DKfiaf+CFfhPPLtU7wkBiVGAujKzxX44CsvEYZ1BXYCg
-	 xU1MXYwZ7tt0NI1GH2ac+PtXC2DfHQlFvOpIYxZZFqfCxKmVAe2skMnV4UBeoSNQjaw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OWtNwsMo;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796468178;
+	b=XQaZKCNPj8DZw+layxh3V5IZcu+eGnQvbtWEbJKmXvW9ouBnzc4MScpMwTK0hB7Py11N
+	 lhaWIWf0kTLw0jkCz3jRE6Brg0uuuEVe2qtlJpx+ErnjB7Rtp4yIidfHRTywo7H7buMft
+	 icjM44rCbtfyVFkH1xjolMM1lTFTsai0oZO/sosnXpUjaPwbsWWNqqgn+pPLE4Ea9C3JO
+	 I5ALcB9Et9WQwWWTXLX6cUUA1N70fJGqkUR2DHVaaTcMQWsguI6+XgQmhnqovqPT03bMg
+	 QkfhCOUfeglKwQhhWExZ9vpFcxxL6eSA3AndpUDWRmpIALvfIrYljMMC72ltoZUM8lg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796468178;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=kxlrAQeaWDQKJvIMxpWC+m5LED1roxig9+jHOCRI/Ig=;
+	b=GYeGgHTdBEtr7TStK5NAFAFIjP0pbQUaAkuyYobpWPZz066xVYivb1yI6//L46mD2IL/
+	 SLw4C4hA+RSzjL7sxNSwGxz97HnPFtSVi+/CoWm67HCRPBqjJA2vyycsU9R+GnWuI972h
+	 aIlD+zLLc6OHAWJLbCJBbGvXmdL6PiV8vDD0z2k8v49viLH/OA/PCqwGFwFu6tOYkXZL+
+	 QjSVuXxwhx1cmyY/hFo+YLy5zTZDIa+gDXCD5Kn5eLXWF81/uP6hnslwBa/CSJp3uls6u
+	 w2yjzEJvdAGdeZlYMK3FZJGOMSjTJbSpxCoixLdUtaqsVYqJprRvJ30dICaI1hqqrVw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OlUoPITr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 386B7606A322
-	for <linux-gpio@vger.kernel.org>; Sat,  5 Dec 2026 07:33:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 311EA606A32F;
+	Sat,  5 Dec 2026 10:56:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OWtNwsMo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC0541F00936;
-	Sat,  5 Dec 2026 07:33:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OlUoPITr
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796468177;
+	b=p3LPyd7QJfAWZSWjZihIDt8QsksHCkapX/SouvxcwpkqXzIklMLkpMHir3H3XjCcPtYJ
+	 62sLLcZVAgYHHRcyz5J7gWxkIQLaDRXQzaxFXTWHJ2OOAJFwZALaYuvVEtWc1AapDqTlu
+	 b9ocGvsRzz52RfYz4ncXWXrsVFvDC2HI6ybGvtuV3+dLbydlUPwSIBuUSbqdUI0SKgp1F
+	 WiOsi3OtlBKyeTbgWu5hNVl4GGzMT0eVwcVL1rt2Et97l8YdOyu2wbRQRI960hR/Rz4GQ
+	 95PC48/IUPkhdEJaf23epjRLMUrLONeEMR77w3FRfxmmYv4FVQQZEaNT5CXEVEx8E4g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796468177;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=kxlrAQeaWDQKJvIMxpWC+m5LED1roxig9+jHOCRI/Ig=;
+	b=yWWL2zon0MAROe/1/i09Vdt+Yb894wUabYVeSDMrW2lVAiz8fLtyRqpWcXaYsTU9+M8P
+	 yg9WxJdDzf8XsVCgfbXqImXrcS8AXwsTEBobDEAjHTib3q4rWpqQU9opEhUNpE8un+TsX
+	 JttTxwvXQFgtvoMTHmLr29M95qH4CfWGgHEGtu6XpZbcx5e66W46m3Lu5zKetX3VCwjxv
+	 XWBgvo195nFQJ+tNjpxO4Pvp/XbdnMQuXO47fZ8XuCDzq6ThYxYjKISqbON/vXaemPfo0
+	 DyeAzGN22+9dA+B6fDpWQ+PjFmVZx+yiyxor8/t9MgbbYyKnK3Yy2ogVAWAr8wIMjQw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4D0791F0092B;
+	Sat,  5 Dec 2026 10:56:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796456013;
-	bh=CMV/+DdlJ/VYR2T/PZRCl83LYFSheQdyxfgazHpbg5E=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OWtNwsMokvTwOQQN/eDqeGqyySEv/eHomtNrJE0zyg/VUa26cCW5zJEMHE0Wr2+hs
-	 32kwmwzZ58+7KFl31wLcazGJDrbolHoOyu0ZEYWtLoynSz0kXevewP0b7+s2srj+Xu
-	 3IV7Exz2lSChHt0AKmDDLchXOjPNltfmaC/rwkLU0piAPALR/YbwTpEtimzCuGLWis
-	 qKLACbuxc5Ej7u3GLy09W/JJ34zg178P7R1eypxbqKAwCjv0cthTN5gqW0oTAe+fXF
-	 zVb/eUKWZQ49SowFo9se5x9r03nQioWNvxEl7++X2Vj0ibYSHPIcTpbrU0SXArWpUj
-	 dhCFHaXXPRwAg==
-Message-ID: <sashiko-outbox-251224@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 5/5] reset: core: translate GPIO specifier via
- gpio_device_find_by_fwnode_args()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Pufan Jin" <cyan2254650260@gmail.com>
-Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261205064355.137581-6-cyan2254650260@gmail.com>
-References: <20261205064355.137581-1-cyan2254650260@gmail.com>
- <20261205064355.137581-6-cyan2254650260@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 07:33:33 +0000
+	s=k20260515; t=1796468177;
+	bh=kxlrAQeaWDQKJvIMxpWC+m5LED1roxig9+jHOCRI/Ig=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=OlUoPITrUS+qTHgqU57BdqZNYbfpaX62eDJb3CTMSkTacvCnfTqz+xRVhIruauxZd
+	 IQE5Z2xWYiApuHWQ9O/VDWF82wcTaCjcejkSRv22exOsurUavbO8IcM/Fa8PYoeuFs
+	 GteogI4aVJb+MS2WBGfMXwsBW7SUsGjvoniogCziDUt3m6i3uCeTtRL7ahfKjyxBou
+	 M7PmdlOEJL/CVoJ8Dj/g1dCVcG2DzbzNA7rP3V28wpAqewAven0I3zh3NZO92jsiOX
+	 XBu/ZwEXO6yE8luTXM32YpWsYR3ywp7gfVPx/OF9Ut6Zcin2zbgH9d2xyz/pRN9q19
+	 s/UCiydiZENvA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D483B502B2;
+	Sat,  5 Dec 2026 10:56:16 +0000 (UTC)
+From: Zhendong Liu via B4 Relay <devnull+yzddmr6.gmail.com@kernel.org>
+Date: Sat, 05 Dec 2026 18:56:16 +0800
+Subject: [PATCH] pinctrl: qcom: sm8750: add the I2C strong pull-up bit
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -60,116 +81,93 @@ List-Subscribe: <mailto:linux-gpio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261205-upstream3-pinctrl-sm8750-i2c-pull-v1-1-38077e9a2d42@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAM/tE2sC/z2NQQ6CMBBFr0K6dmKpUI1XMS7aMsiYUptOMSaEu
+ 0shunwzP+/NgjERsrhWs0j4JqZXWKE+VMINJjwQqFtZKKl0rWQLU+Sc0IwniBRcTh54vJxbCaQ
+ cxMl7ULLRfW914zotVk9M2NNna9zuO/Nkn+hyEZeFNYxgkwluKKd/4rg9fp1dsixfpkrFQ7QAA
+ AA=
+X-Change-ID: 20261205-upstream3-pinctrl-sm8750-i2c-pull-2046ffb64cd6
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij <linusw@kernel.org>
+Cc: Melody Olvera <melody.olvera@oss.qualcomm.com>, 
+ Konrad Dybcio <konradybcio@kernel.org>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, linux-arm-msm@vger.kernel.org, 
+ linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Zhendong Liu <yzddmr6@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796468176; l=2570;
+ i=yzddmr6@gmail.com; s=20261028; h=from:subject:message-id;
+ bh=ty40Djzwir6YYQgXWvnznnpKPlbIk6+0aiSnpf2LwGM=;
+ b=p72Odly5zbqSdHC5Q54uTGKIYAdzGdUGsTWPTxjall2yGDIQJ7PU8uuiyDPnDqG3qA5f1ciGu
+ tRIerS4mVqFCMHbjkynPLJ7jQgak7LIV8g9J4I/PCvYk4pQ4BnRrmFg
+X-Developer-Key: i=yzddmr6@gmail.com; a=ed25519;
+ pk=QLT2mwairk4R38oU379hkHynqjoLrlqd0Cl1ERUqIqY=
+X-Endpoint-Received: by B4 Relay for yzddmr6@gmail.com/20261028 with
+ auth_id=1489
+X-Original-From: Zhendong Liu <yzddmr6@gmail.com>
+Reply-To: yzddmr6@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] reset: __reset_add_reset_gpio_device() breaks multi-bank OF
-  deferral
-- [Low] reset: reset_gpio_fwnode_xlate() narrows raw args[0] to signed
-  int
---
+From: Zhendong Liu <yzddmr6@gmail.com>
 
-commit d70530f0cba9c1ef9268f09aea4abc3962e72330
-Author: Pufan Jin <cyan2254650260@gmail.com>
+The SM8750 TLMM has the I2C strong pull-up control in bit 13 of the pin
+config register, like SM8550, SM8650, X1E80100, Milos and Kaanapali,
+but the driver does not describe it, so "bias-pull-up = <2200>" silently
+falls back to the normal pull-up. sm8750-mtp.dts already asks for it on
+the QUP1 SE3 pins (gpio44/45).
 
-reset: core: translate GPIO specifier via gpio_device_find_by_fwnode_args()
+The downstream SM8750 kernel writes the same bit for its "qcom,i2c_pull"
+pin property, and sets it on the SDA/SCL pins of the I2C-capable serial
+engines, gpio44/45 included.
 
-This commit replaces manual parsing of reset-gpios arguments in
-__reset_add_reset_gpio_device() with gpio_device_find_by_fwnode_args(),
-removing the #gpio-cells =3D=3D 2 and flag checks from the reset core.
+With the bit described, a plain "bias-pull-up" also clears bit 13
+instead of leaving it as the boot firmware set it, as on the SoCs above.
 
-> diff --git a/drivers/reset/core.c b/drivers/reset/core.c
-> index 0bff49d9b5586..7281eb8b527d8 100644
-> --- a/drivers/reset/core.c
-> +++ b/drivers/reset/core.c
+Tested on a Xiaomi Pad 8 Pro with "bias-pull-up = <2200>" on gpio0/1
+(QUP2 SE0): pinconf-groups reads back "input bias pull up (2200 ohms)",
+so the bit is implemented and holds its value, and the devices on that
+bus and on two other buses set up the same way work. The electrical
+effect of the bit was not measured.
 
-[ ... ]
+The missing field was found with the help of an AI coding assistant.
 
-> @@ -1126,27 +1117,10 @@ static int __reset_add_reset_gpio_device(struct f=
-wnode_handle *fwnode,
-[ ... ]
->  	struct gpio_device *gdev __free(gpio_device_put) =3D
-> -			gpio_device_find_by_fwnode(args->fwnode);
-> -	if (!gdev)
-> -		return -EPROBE_DEFER;
-> +		gpio_device_find_by_fwnode_args(args, &offset, &lflags);
-> +	if (IS_ERR(gdev))
-> +		return PTR_ERR(gdev);
+Fixes: afe9803e3b82 ("pinctrl: qcom: Add sm8750 pinctrl driver")
+Signed-off-by: Zhendong Liu <yzddmr6@gmail.com>
+---
+The readback was taken on our downstream SM8750 tablet kernel with this
+patch applied. Like mainline, its pinctrl-msm.c reports 2200 ohms only
+when bit 13 reads back set. Built with W=1 (arm64 defconfig) on the
+base commit below, no new warnings.
 
-[Severity: Medium]
-Can returning PTR_ERR(gdev) here turn a probe deferral into a permanent
--EINVAL failure on multi-bank OF GPIO controllers?
+I used an AI coding assistant for this work. It compared the TLMM
+description with the downstream kernel and the sibling drivers, and
+drafted this patch and changelog. I have reviewed the change and the
+test results.
+---
+ drivers/pinctrl/qcom/pinctrl-sm8750.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Controllers that share one device_node across multiple gpio_chip instances,
-such as spacemit_gpio_probe() in drivers/gpio/gpio-spacemit-k1.c, register
-each bank sequentially via devm_gpiochip_add_data().
+diff --git a/drivers/pinctrl/qcom/pinctrl-sm8750.c b/drivers/pinctrl/qcom/pinctrl-sm8750.c
+index f27e55c088d5..129a32a408d8 100644
+--- a/drivers/pinctrl/qcom/pinctrl-sm8750.c
++++ b/drivers/pinctrl/qcom/pinctrl-sm8750.c
+@@ -38,6 +38,7 @@
+ 		.mux_bit = 2,                                         \
+ 		.pull_bit = 0,                                        \
+ 		.drv_bit = 6,                                         \
++		.i2c_pull_bit = 13,                                   \
+ 		.egpio_enable = 12,                                   \
+ 		.egpio_present = 11,                                  \
+ 		.oe_bit = 9,                                          \
 
-CPU0 (GPIO controller probe)      CPU1 (consumer probe)
-spacemit_gpio_probe()
-  spacemit_gpio_add_bank(..., 0)
-    devm_gpiochip_add_data()
-                                  __reset_add_reset_gpio_device()
-                                    gpio_device_find_by_fwnode_args()
-                                      of_gpio_device_find_by_fwnode_args()
-                                        of_gpiochip_match_and_xlate()
-                                          bank 0 of_xlate() -> -EINVAL
-                                          ctx->err =3D -EINVAL
-                                    return -EINVAL  <-- probe fails
-  spacemit_gpio_add_bank(..., 1)
+---
+base-commit: 2a670cba36ef501faef8357b4648192cc37d417b
+change-id: 20261205-upstream3-pinctrl-sm8750-i2c-pull-2046ffb64cd6
 
-In of_gpio_device_find_by_fwnode_args(), ctx.err starts as -EPROBE_DEFER,
-but of_gpiochip_match_and_xlate() overwrites ctx->err with ret whenever a
-registered bank matching the device_node rejects the specifier.  When a
-consumer targeting bank 1 probes before bank 1 finishes registering, it
-receives -EINVAL instead of -EPROBE_DEFER and fails permanently.
+Best regards,
+--  
+Zhendong Liu <yzddmr6@gmail.com>
 
-By contrast, of_get_named_gpiod_flags() always returns -EPROBE_DEFER when
-of_find_gpio_device_by_xlate() finds no matching bank.  Preserving
--EPROBE_DEFER in of_gpio_device_find_by_fwnode_args() when no registered
-bank matches would avoid this probe-ordering regression.
 
-[ ... ]
-
-> @@ -1161,7 +1135,6 @@ static int __reset_add_reset_gpio_device(struct fwn=
-ode_handle *fwnode,
->  		}
->  	}
-> =20
-> -	lflags =3D GPIO_PERSISTENT | (flags & GPIO_ACTIVE_LOW);
->  	parent =3D gpio_device_to_device(gdev);
->  	properties[prop++] =3D PROPERTY_ENTRY_STRING("compatible", "reset-gpio"=
-);
->  	properties[prop++] =3D PROPERTY_ENTRY_GPIO("reset-gpios", parent->fwnod=
-e, offset, lflags);
-
-[Severity: Low]
-Can decoupling the translated offset from raw args[0] cause
-reset_gpio_fwnode_xlate() to return an invalid ERR_PTR()?
-
-Previously, __reset_add_reset_gpio_device() required args->nargs =3D=3D 2 a=
-nd
-passed raw args->args[0] as the GPIO offset, so reset_gpio_probe() bounded
-args[0] against gdev->ngpio.  Now 3-cell controllers with custom of_xlate()
-callbacks are accepted and only the translated offset is validated, while
-reset_gpio_fwnode_xlate() still narrows raw u64 args[0] to a signed int:
-
-drivers/reset/reset-gpio.c:reset_gpio_fwnode_xlate() {
-	return reset_spec->nargs ? reset_spec->args[0] : 0;
-}
-
-In sunxi_pinctrl_gpio_of_xlate(), PINS_PER_BANK * gpiospec->args[0] wraps
-modulo 2^32 for a malformed specifier with bit 31 set (such as
-args[0] =3D 0x80000000), translating to pin 0 so reset_gpio_probe() succeed=
-s.
-reset_gpio_fwnode_xlate() then returns -2147483648, and
-__fwnode_reset_control_get() converts any rstc_id < 0 directly into
-ERR_PTR(rstc_id), producing a non-IS_ERR() invalid pointer that causes
-callers to oops.
-
-Since each reset-gpio device has nr_resets =3D 1 and ignores the id in its
-ops, returning 0 unconditionally from reset_gpio_fwnode_xlate() avoids
-the truncation.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205064355.1375=
-81-1-cyan2254650260@gmail.com?part=3D5
