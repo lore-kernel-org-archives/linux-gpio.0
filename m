@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796505388;
-	b=aVu8ZQfrLcwbvwBGTYCyMr1LS3+K5aNeuIUHVQ9oLPmqYI/Ig0d/DKvbdK5gXnMUfkca
-	 ++sDY/Yjmy6Yj6RONUB1zwWcyQc94E8FfQU5bfRHWlsgfKimL30PWXJAB+ICjAD3Fs/5l
-	 CDsWc+1rSGm/Ll6l3OcKdmICj7MbICon0WUBeMun1Sj5daiml8TPYa+tG17jUc4JWY0qE
-	 4u8+XutxhZk/FnHpJERssLQJ8h7ALrZVsoRJLj4rMmhkwzIq9+ouVXD/NVDQ0MzAc14c3
-	 okOcMWla+DeL8JZESnwvGcCXVH5KcIX2LagLrmJrAYoGXSAiCrFI6qMYAu22EvmSsLg==
+	t=1796508254;
+	b=5a+5sMkDinlaqZ9kMbFxB6E5dx3Tor+Ls/poJQXlJLnaC+SG/Q01zVAx3GE81veDbWsr
+	 WRwCDZKAYCqkXG1spJH9WBta1h/I9oHOet6vSS4at1PPfnu4Iy/H/prFEu8oEUOHQ66IH
+	 WWJOUBrJk1MnjKa+OQm+Wbyo75lrGqw0gAhWpLXU1HSBlpwh+gYRon4huu2k9X7j6RG5P
+	 LqbX5dS0vkJbf+Pq9i8w61smIkYfARnmUEAkuhTUIbj7w3g1lVq7ZtYXYPzDs0RBrq1hY
+	 BiFl9UmLt8WmbOGJ18G8n3LdEk/dPsHT1zTN/OXnzx/Z80JdmCuuRAvGRhqe/A7LSEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796505388;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796508254;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=0TyxOAIwMBG2kIQc6uzEWXRVCZnxSk3+5GdYGbNAF5Q=;
-	b=eF27ry5i3/XeMWkfFhSTLO1qO9W3KBrixO636937myZRpDv0LsghI1Es4s/80utDp+OG
-	 byo0qFSiy7piVszJzvmVaFSe8Eu1m3ODurfMY0SbJXAjsAeAKis6ww6kzSQUNO9TTNhWC
-	 VhKkGFVCV9d4By1F9ZPGgD4Gu5Tk1aodAlrvGKfTdJ1jGJvAKm13WayBndJMzdGYBlHZJ
-	 B69yDgJGSbU3B4VK2VXIceu4uuJI0e/SbJ9AQpdzqazIfh1qFi5985PVppMWHbxABPnLz
-	 4ususaiGelAUPli5cZLLL23Pc4jY/w6wY2FwltVrXPw2sqAPk+LNzHD78T4OrxF4mUg==
+	bh=NvIzIy3zO01C89ApXQe/Xz4tCZRdGegdB+XzsyPcVUs=;
+	b=sbYMPsn+PBIbcHSJU7Vd9giziFPh0g1TTKyAXk8bq858vdR5Gnx2nuNKag46TsWsIDYe
+	 jAPWa2QA9tq37E0n2EMIypFUc0iGcEkkG+6Uu47ZG88/bA4anmuyxS3LY0y6WZR83IvwX
+	 7MFpztrGqFZlj2uhiFk+k7UxNa6B0BvIJMgtaBW4KdXTdnaQVxBF80oFhNNOHZ5e28qqf
+	 ylErKixzqegQlqSv/o+hDb3Y8zUQ+x+OnrUsDseeLKPqawK3R+Mig2+MnhjcE1GHi0Xag
+	 fm2oVOGSuUCndoAa2ZyNZRld7S/AfGk82NMlUwAuUnwkbp06jhcHmleA5PnIHJpB6YA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="R/dIVHqM";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jnRRLsCU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56009606A31F
-	for <linux-gpio@vger.kernel.org>; Sat,  5 Dec 2026 21:16:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBE8A606A33B
+	for <linux-gpio@vger.kernel.org>; Sat,  5 Dec 2026 22:04:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R/dIVHqM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32CFB1F00936
-	for <linux-gpio@vger.kernel.org>; Sat,  5 Dec 2026 21:16:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jnRRLsCU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA0271F00A22
+	for <linux-gpio@vger.kernel.org>; Sat,  5 Dec 2026 22:04:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796505388;
-	bh=0TyxOAIwMBG2kIQc6uzEWXRVCZnxSk3+5GdYGbNAF5Q=;
+	s=k20260515; t=1796508254;
+	bh=NvIzIy3zO01C89ApXQe/Xz4tCZRdGegdB+XzsyPcVUs=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=R/dIVHqM8XiKmOa5QX+KU4Vezf5UrtuUqkuX7tuwjlz5GqRySihpRZJS3ACEOcgSh
-	 A+eq7GlxYSI1st9CRNDOjfWb7p34OeeR2Q2BSm+SUKzemnWCc4lyTqPjdBC0scSa4D
-	 CnWcuQe8wIDE3IP8CT8UcfqtkPnRUm6NJo+VRhdxh2jHuzUaMM9TujwMVIQ6DA+Qlp
-	 v8BHypUvUcQ8je/MyVEp4DXpJXWVbjcOC4Eztg0AbBrtz2H63eQrJbWnphhQdXUoCv
-	 l+qr9ehC/2UM8E1WmhatYgMgbn7R612Grac4dI8J20Jxl5Fi3woVl1OMFB2Y5XuLBp
-	 vW6JmxelKYiTw==
-Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3aff83e1c17so18190191fa.1
-        for <linux-gpio@vger.kernel.org>; Sat, 05 Dec 2026 13:16:28 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFVsFXNUSmmsPhMm/aLeTVzhzxg+UR03X2NfdZIaOcFQODkPZGit/Khet/qdyEz/650+5Y+sbbzt9FB@vger.kernel.org
-X-Gm-Message-State: AB4q+uFuxizyhV1nBz7MBCXyWFJOT4RIj1/tvfDqbvQuqzTsGXb6XH1A
-	knJtzn+N89EGJsRLcDofFX4bxQOBQZ0/svmaDYXUgxLCx4fzVIsFGxUJU5yvHagg8HWTTakn93U
-	IcDiT3s2c7hYMTzMmiIhlsnrFJUCrC+s=
-X-Received: by 2002:a05:6512:ad5:b0:5c3:80e3:b31b with SMTP id
- 2adb3069b0e04-5c386220a82mr1268199e87.65.1796505387012; Sat, 05 Dec 2026
- 13:16:27 -0800 (PST)
+	b=jnRRLsCUMQV3p+cUHIBKqvBb32nqe304FPb5Y0ApIOjB5obcm2wJGfr9FH83dRLIR
+	 uGVexAaxLlX84bsWbI5EI7UTMoSwQlsvKkNERyjwtbTLHLJQZ8mEnyj/W2VGLziQsL
+	 xaoA4hboDmE7ijZi4Vmc3SwHhETp/QjvKw+RBqSblLqvVO+F8q5dzX/fVAFYuUiMNJ
+	 x0/ZcsgXVW8v6qXW2sPrajBa33sVLnfButwB2Se4kbovQRAx2YxJyVQvuE+2KqDVva
+	 5cdPQN6ZBivxXlugNxy+esWQ0LYw7xcgOX2jDyQLhmOFErljlm2hkmCbvESOzlUHpV
+	 y1geEm9O1g40A==
+Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3ad0102edd4so19671411fa.1
+        for <linux-gpio@vger.kernel.org>; Sat, 05 Dec 2026 14:04:14 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFABo33+VzooXmmvo+IokgyrRkQXVdMdf80FKoPRemP/mEjT6gtxbNzKMj8YvlninihCVMox1/x1kdK@vger.kernel.org
+X-Gm-Message-State: AB4q+uGz0VxXHSKt4l3VALMRwX5cythAzetpVSG5uaVEGKwEAfTcGQ6P
+	TP5jHP15cCSSR6ISXdM5RvwPuKMbJ8wE2c5VAkomxc2sebnhmpSopxqVdvVktY/fIAdCOLu1zA5
+	83B0eSKx4PsennKw2hPNYNdPyChYo/jA=
+X-Received: by 2002:a05:6512:2352:b0:5c1:4fda:a97a with SMTP id
+ 2adb3069b0e04-5c3861768bbmr1568038e87.24.1796508253488; Sat, 05 Dec 2026
+ 14:04:13 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,40 +59,40 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205031111.12306-1-rosenp@gmail.com> <20261205031111.12306-6-rosenp@gmail.com>
-In-Reply-To: <20261205031111.12306-6-rosenp@gmail.com>
+References: <20261126132800.4091071-1-202300460064@mail.sdu.edu.cn>
+In-Reply-To: <20261126132800.4091071-1-202300460064@mail.sdu.edu.cn>
 From: Linus Walleij <linusw@kernel.org>
-Date: Sat, 5 Dec 2026 22:16:14 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkrPS732fnxGSgLGx7BkAYKwPWHEaqs+1YQWx60m8Sb1w@mail.gmail.com>
-X-Gm-Features: Aa3M54pVhbGquE5j7g4MdZ6ZhQLFn9Yul1-w3s1H9ybXZdD9V9MoyGfdgZL4bSk
-Message-ID: <CAD++jLkrPS732fnxGSgLGx7BkAYKwPWHEaqs+1YQWx60m8Sb1w@mail.gmail.com>
-Subject: Re: [PATCH v2 5/5] gpio: mvebu: report the PWM line's own enable bit
-To: Rosen Penev <rosenp@gmail.com>
-Cc: Bartosz Golaszewski <brgl@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Gregory CLEMENT <gregory.clement@bootlin.com>, Rob Herring <robh@kernel.org>, 
-	Thierry Reding <thierry.reding@gmail.com>, Ralph Sennhauser <ralph.sennhauser@gmail.com>, 
-	Andrew Lunn <andrew@lunn.ch>, Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
-	linux-gpio@vger.kernel.org, linux-rt-devel@lists.linux.dev
+Date: Sat, 5 Dec 2026 23:04:00 +0100
+X-Gmail-Original-Message-ID: <CAD++jLnfsup0gLzXDrmz7xTjV6n_u2gmkRx-hj5tm=pZUvgTzw@mail.gmail.com>
+X-Gm-Features: Aa3M54rNdrAOARRVJAbjO0NU-ukcvmwP7hGYVJFu5PlZlWaCpy082sR2KkeiGMg
+Message-ID: <CAD++jLnfsup0gLzXDrmz7xTjV6n_u2gmkRx-hj5tm=pZUvgTzw@mail.gmail.com>
+Subject: Re: [PATCH] pinctrl: amlogic-a4: Fix potential use-after-free on cleanup
+To: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+Cc: xianwei.zhao@amlogic.com, neil.armstrong@linaro.org, khilman@baylibre.com, 
+	jbrunet@baylibre.com, martin.blumenstingl@googlemail.com, 
+	linux-amlogic@lists.infradead.org, linux-gpio@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, liguangshuo@mail.sdu.edu.cn
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Sat, Dec 5, 2026 at 4:11=E2=80=AFAM Rosen Penev <rosenp@gmail.com> wrote=
-:
+On Thu, Nov 26, 2026 at 2:28=E2=80=AFPM Tian Xuechen
+<202300460064@mail.sdu.edu.cn> wrote:
 
-> mvebu_pwm_get_state() reads GPIO_BLINK_EN and reports the PWM as
-> enabled if any bit in it is set.  The register has one bit per line,
-> so any blink bit on another line of the bank, for example one left set
-> by the boot loader, makes a disabled PWM read back as enabled.  The PWM
-> core uses get_state() to read the initial state of the PWM, so a
-> consumer then starts from the wrong state.
+> From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 >
-> Check only the bit for this PWM's line.
+> A later bank registration failure leaves the earlier GPIO chips
+> registered while devres releases their backing storage. Successful
+> unbind also leaves the chips registered.
 >
-> Fixes: 757642f9a584 ("gpio: mvebu: Add limited PWM support")
-> Signed-off-by: Rosen Penev <rosenp@gmail.com>
+> Use managed registration to remove the chips before releasing their
+> banks on both paths.
+>
+> This issue was found by our static analysis tool under development.
+>
+> Fixes: 6e9be3abb78c ("pinctrl: Add driver support for Amlogic SoCs")
+> Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 
-Reviewed-by: Linus Walleij <linusw@kernel.org>
+Thanks Tian! Patch applied as nonurgent fix.
 
 Yours,
 Linus Walleij
