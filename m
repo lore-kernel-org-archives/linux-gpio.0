@@ -1,64 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796571870;
-	b=a18xHTQ2yuM+Nnqr5ok3HrfTQyXXxFw3lIpai6h5wrQyZeRlnPnjoLZoREhdAbRBoETU
-	 8yOiddFIu5We8st/1CTpEn8tHcxc8/3+dFr2cXYOypBH9hSnduJKKF9Pu1fVbbzn+wn0w
-	 +/h3boONtDwKaRnJ8sgCntPNspNDQ5sL9eJhlxprffy6PesuXTYulmeln8Zb6YM/cFjqo
-	 PPUcn1SXW17dKPmOEO1pCsJ+vdAA5BcttBEQkXNAhO+hrnIFJdB/fcpSxxX1Vg1wy8VI2
-	 sBY2M+FJbkSibEJVHZZUfG1Wwxg9HEOx5dHUWbkuWsQ63yZX/MsHnd7ekaQccRQeXvQ==
+	t=1796574716;
+	b=Z/vmVnKsOmUOw1bFY/TwIuOD0rEViykd64xi3PpmMNDtkSzW8Wx5AskDSzFclnzH8MOj
+	 SbMXFyEw45vepF6A7rGH/lnLCYc3uWUewugFMwG3eUn1Mfv6YPLn/mepQ+uOHqf/Wn0ZN
+	 06Qq1swlr9OPjXMYZkZLi7iT9tPlSUVRnj+Tv1V1MshuJ5F5WTNDNzAO1GpPfGfJqRgLZ
+	 PzyHs9/35ebsIA/wYtuDFat64tF1onxSjo27pRU1/VqBIKstCWhGDOhqQXSptBPVFvuzg
+	 GzbCazFZEZ2EIuTiv9CLAQHpmDm89HGA7ZtH+oKpQOFmIgrwi1tqUGUavOqLfeXKx1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796571870;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dvCw+5V7QB8j1o5KRa/eTIyvq0BuYpWPXjm4ZpYUE/U=;
-	b=vFnrDxceb9gyI7nn4Z0XQ5+h6izDS1iHwW7u374vcNSgiDDjQzbutKtY2/qz13Og0RA5
-	 DQr5UxQDvbEMcUR8oqnwl7CGrfdIox+Dpj4qsTn4oq6omUkWpbgu4bMgvA4Vw9hPYg02N
-	 6Q/+s3jjte5Cu6LoKo12GJM8LJ27QAJ4JMBCzh5nAOBeYI3WFeq3VA2LqXBp1TowCKilH
-	 5VmoMGBeKzoT+mwO4FpsYX3D7MRQOm/ibstXt5P40lxVK+hdPbJs21XLQA/Fmyw4cmIbD
-	 0RmCU0/0G2I6SlWF9T7a0P2RMxATB+pKRHAmjA+mS/mvkisEdb+VjvpS2GIP+tfXn4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796574716;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=n8HXrrOifH4poLG0evnIHsRWP8+WgauNVxztKofAMdI=;
+	b=kTv6gf7NbBYi3dqps+j4OTtyWQHoEUjzgZaVyB9sTvXyPpYATqK24c+C8uE8T1G2r3hu
+	 VQMKJxSsHBzHCrUzIjFE3i2QRSABJwWCDXRhvRKh9AHb9aMC2wFGbyAVMpc0YwTg5aHBS
+	 7CFcA9jhp6sqcmdrR6EDwc+wyJi8z/LbpOnWhjayXKdqfWFswgrOWbj8Xh7sRG8q6388/
+	 jBaJH7A4BUjiJ8n7pBEPvBpTd06+P6jGhnAXOwstkWAMtQWtCjYQnP5MqHfmYyeyOaFDS
+	 d0KZPfJ+/Xtl9JeLzC9dw38Jb1GWcLyiCLwB68TpAp2+DfzCgB91buYHSWtnWMuaqJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZlxruFbo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBADD606A31F;
-	Sun,  6 Dec 2026 15:44:30 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZlxruFbo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF56B1F0092B;
-	Sun,  6 Dec 2026 15:44:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796571870;
-	bh=dvCw+5V7QB8j1o5KRa/eTIyvq0BuYpWPXjm4ZpYUE/U=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZlxruFbocOkPpdtPV8HdinveEq5rbvT71yAh09vB5MtlKn8YsDfsX9tQunKov7L3b
-	 Y3ytIHw5Mr8pLKWFbKkp8rglGO9S6ZADXVgL/JQFYO+K60wZUJs53i+tEaZ5ROTtCc
-	 aiDqOKALnaGizb1kzKc3YB7ZNjlGcwI87rG2bsjNatN2zwmk4XwYVPjkVao1azgft9
-	 ixJoXUoMXcSPqh+q8uMhAOGVzL1H6PbP2DoQNYb3CT1aF7ZPATUecX/3N775cM2LRD
-	 pkLyDIK+QxB5Qmm2xveC8Vnme7N4brDdhNMYN3nI/ZFrpkGDCLby7MSZulqVWwI+1a
-	 2dyhWbghH8MQw==
-Date: Sun, 6 Dec 2026 23:44:25 +0800
-From: Tzung-Bi Shih <tzungbi@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
-	tzungbi@kernel.org
-Subject: Re: [PATCH v16 4/4] reset: Leverage revocable for accessing struct
- reset_controller_dev
-Message-ID: <axWC2agcFUrD573E@tzungbi-laptop>
-References: <20261201130303.14530-1-tzungbi@kernel.org>
- <20261201130303.14530-5-tzungbi@kernel.org>
- <sashiko-outbox-243364@kernel.org>
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B6E7C606A31F;
+	Sun,  6 Dec 2026 16:31:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6E7C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=n8HXrrOifH
+	4poLG0evnIHsRWP8+WgauNVxztKofAMdI=; b=UV5A1wtFf0fJNqUZE8MGULQCja
+	dOlJ5V9KxB21EgJCArt2+leVszaPTnKP+ssNFRmzEGsxykCnwYT1geZarWyEhsNM
+	7/n8G4wcd99701uii0PjvBDuiv0hMt6JnHCkb0BGT9BYq541REJlX4yHBWe1zLS4
+	1mLu89m4lxVcOTNuo=
+Received: from user-virtual-machine.localdomain (unknown [113.200.174.72])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkDGjMb3jRVrBHEAAA--.450S2;
+	Mon, 07 Dec 2026 00:31:51 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>
+Cc: Mary Strodl <mstrodl@csh.rit.edu>,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: [PATCH v2] gpio: mpsse: return -ENODEV when the USB interface is gone
+Date: Mon,  7 Dec 2026 00:31:50 +0800
+Message-Id: <20261206163150.3310-1-25031212351@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -68,74 +59,121 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-243364@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BrQMCkDGjMb3jRVrBHEAAA--.450S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxGw1rWF4DWw4UAw1rtw48Xrb_yoW5ur1rpF
+	WUC3yrKr4DJrWS9FsIyFWxZr1Syws3AFy7CFy2k3yFvr1akryrAFy0yryYyF4jkFWrAw1a
+	kas8Kr47WF4rCrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9Ib7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
+	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r1DMc
+	Ij6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
+	c7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r1l42xK82IYc2Ij64vIr41l4I8I3I0E4I
+	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
+	WwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JF
+	I_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
+	JVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
+	IYCTnIWIevJa73UjIFyTuYvjxUVK9aDUUUU
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgUTD2sVd14JfQAAs4
 
-On Tue, Dec 01, 2026 at 01:15:05PM +0000, sashiko-bot@kernel.org wrote:
-> > diff --git a/drivers/reset/core.c b/drivers/reset/core.c
-> > index 0bff49d9b5586..afc17a3c698af 100644
-> > --- a/drivers/reset/core.c
-> > +++ b/drivers/reset/core.c
-> [ ... ]
-> > @@ -197,27 +197,29 @@ void reset_controller_unregister(struct reset_controller_dev *rcdev)
-> >  		 * Numb but don't free the remaining reset control handles that are
-> >  		 * still held by consumers.
-> >  		 *
-> > -		 * Hold a temporary reference on rstc before clearing rstc->rcdev:
-> > -		 * once rstc->rcdev is NULL, a concurrent reset_control_put_internal()
-> > -		 * will not acquire rcdev->lock and could otherwise free rstc.
-> > +		 * Hold a temporary reference on rstc before revocable_revoke():
-> > +		 * once revocable_revoke() clears the resource pointer, a concurrent
-> > +		 * reset_control_put_internal() will not acquire rcdev->lock and
-> > +		 * could otherwise free rstc.
-> >  		 */
-> >  		list_for_each_entry_safe(rstc, pos, &rcdev->reset_control_head, list) {
-> >  			kref_get(&rstc->refcnt);
-> > -			rcu_assign_pointer(rstc->rcdev, NULL);
-> >  			list_move(&rstc->list, &reset_control_head);
-> >  		}
-> >  	}
-> >  
-> >  	/*
-> > -	 * Run synchronize_srcu() outside rcdev->lock to avoid a circular
-> > +	 * Run revocable_revoke() outside rcdev->lock to avoid a circular
-> >  	 * locking dependency with paths that acquire rcdev->lock inside
-> > -	 * the rstc->srcu read-side critical section.
-> > +	 * the revocable access critical section.
-> >  	 */
-> > +	revocable_revoke(rcdev->revocable);
-> > +	revocable_put(rcdev->revocable);
-> 
-> [Severity: Medium]
-> Can moving all handles off rcdev->reset_control_head before
-> revocable_revoke() allow a concurrent reset_control_acquire() to succeed
-> on an already-acquired exclusive reset line?
-> 
-> Previously, rcu_assign_pointer(rstc->rcdev, NULL) was executed under
-> rcdev->lock alongside list_move().  Now the resource pointer is not
-> cleared until revocable_revoke() runs after rcdev->lock is dropped:
-> 
-> CPU0                                  CPU1
-> reset_controller_unregister()         reset_control_acquire(rstc)
->                                         revocable_try_access_or_return()
->                                           // gets valid rcdev
->   lock(&rcdev->lock)
->   list_move(&rstc->list, ...)
->   unlock(&rcdev->lock)
->                                         lock(&rcdev->lock)
->                                         // rcdev->reset_control_head is empty
->                                         rstc->acquired = true;  <-- bypasses check
->                                         unlock(&rcdev->lock)
->   revocable_revoke(rcdev->revocable)
-> 
-> Because rcdev->reset_control_head has already been emptied,
-> reset_control_acquire() does not see the other exclusive handle with
-> rc->acquired == true and returns 0 instead of -EBUSY.  If the second
-> consumer then calls reset_control_reset(), reset_control_assert(), or
-> reset_control_deassert() before revocable_revoke() clears the pointer, it
-> can also manipulate the reset line while the first consumer still holds
-> exclusive control.
+gpio_mpsse_disconnect() clears priv->intf and the interface drvdata,
+but the GPIO callbacks keep dereferencing priv->intf.  A line request
+issued while the device is being unplugged reaches
+gpio_mpsse_set_bank() after priv->intf has been cleared, and
+mpsse_bulk_xfer() calls usb_get_intfdata(NULL), which faults on
+&intf->dev.driver_data.
 
-Verified that this is a valid point.  Will fix it in the next version if
-there is one.
+Return -ENODEV when the interface or its drvdata is gone, and check
+the same before mpsse_read() dereferences the private data.  This
+covers both the direction input and direction output paths.
+
+The checks on their own are not enough: a callback that has just read
+a non-NULL priv->intf can still submit a transfer after disconnect()
+returns.  Take io_mutex, which the callbacks already hold around all
+bulk I/O, while clearing priv->intf and the interface drvdata, so an
+in-flight transfer completes first and later callbacks observe the
+cleared state.
+
+Fixes: c46a74ff05c0 ("gpio: add support for FTDI's MPSSE as GPIO")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+---
+ drivers/gpio/gpio-mpsse.c | 33 ++++++++++++++++++++++++++++-----
+ 1 file changed, 28 insertions(+), 5 deletions(-)
+
+v2:
+ - Take io_mutex around clearing priv->intf and the interface drvdata,
+   so a transfer that already passed the NULL check cannot outlive
+   disconnect().
+
+diff --git a/drivers/gpio/gpio-mpsse.c b/drivers/gpio/gpio-mpsse.c
+index 61c5ca96314b..8a74dc5de7eb 100644
+--- a/drivers/gpio/gpio-mpsse.c
++++ b/drivers/gpio/gpio-mpsse.c
+@@ -105,11 +105,20 @@ static DEFINE_IDA(gpio_mpsse_ida);
+ 
+ static int mpsse_bulk_xfer(struct usb_interface *intf, struct bulk_desc *desc)
+ {
+-	struct mpsse_priv *priv = usb_get_intfdata(intf);
+-	struct usb_device *udev = priv->udev;
++	struct mpsse_priv *priv;
++	struct usb_device *udev;
+ 	unsigned int pipe;
+ 	int ret;
+ 
++	if (!intf)
++		return -ENODEV;
++
++	priv = usb_get_intfdata(intf);
++	if (!priv)
++		return -ENODEV;
++
++	udev = priv->udev;
++
+ 	if (desc->tx)
+ 		pipe = usb_sndbulkpipe(udev, priv->bulk_out->bEndpointAddress);
+ 	else
+@@ -144,7 +153,14 @@ static int mpsse_read(struct usb_interface *intf, u8 *buf, size_t len)
+ {
+ 	int ret;
+ 	struct bulk_desc desc;
+-	struct mpsse_priv *priv = usb_get_intfdata(intf);
++	struct mpsse_priv *priv;
++
++	if (!intf)
++		return -ENODEV;
++
++	priv = usb_get_intfdata(intf);
++	if (!priv)
++		return -ENODEV;
+ 
+ 	desc.len_actual = 0;
+ 	desc.tx = false;
+@@ -731,8 +747,15 @@ static void gpio_mpsse_disconnect(struct usb_interface *intf)
+ 	scoped_guard(mutex, &priv->irq_race)
+ 		gpio_mpsse_stop_all_except(priv, NULL);
+ 
+-	priv->intf = NULL;
+-	usb_set_intfdata(intf, NULL);
++	/*
++	 * The GPIO callbacks hold io_mutex around all bulk I/O, so taking
++	 * it here waits for a transfer that already passed the NULL check
++	 * and keeps new ones from submitting once the device is going away.
++	 */
++	scoped_guard(mutex, &priv->io_mutex) {
++		priv->intf = NULL;
++		usb_set_intfdata(intf, NULL);
++	}
+ }
+ 
+ static struct usb_driver gpio_mpsse_driver = {
+-- 
+2.34.1
+
