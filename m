@@ -1,94 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796593615;
-	b=f+GKv+rcU5V0Nns5r0cRF2Oay3AipK7TYfctLN2ih2B/BP7MYbUyIDZVM/eHGZc8ld3z
-	 ToJ0ge6p7+qYyOvEd8kQdwJKl9klHYFGKKiBRveOBWhP54hGKdac2HWuUkE6c2OU9t1aM
-	 XGVflEm72GprMzDp+2N/gz9vxd098ELxOtAm+Eh6fLUoIpjzLaiem7doONdFWgjCzZGRi
-	 RnZ6U4hweM2MHZBhC3O5tK4QfT4yR2fWhmJ3hh+TSp374nsbDZD1ayRP92uLd1A0chPk4
-	 JIN4jx5G0DnAqVWjflDqtPnNMk1BkleO6yJmPZ+kyechTU2+23Gr9Gpzys0rKoxOOzw==
+	t=1796593792;
+	b=sdqkcH98VLe44tlLt8hUGnSDuJL86ObSIACI/tzpFcpVkEaaWFgkBZ00hVLyoAU3dfLE
+	 OmvCdPZArcD+J3bRT5s/Mg6MhrNtiPQx7AUZY+aR4ptZ/Ukvo3nx+5jS+HuZM80YtPS3+
+	 /dJGKEGhl0WLp2tijVfn+YynVNoSTnmgfLBAfnnLBxVfBaRVl+4rywTuTpXfaDpSaGDR5
+	 BSyGVSfeK2e5XH+u4zGe0iNPj5xZUsz6k1f6+wrdQS0T/UDbEQgcsdQo4aY+rf0QSIsOS
+	 rR5P/kDE4rzZOSG+zTV740TXnEkK1aEQUDfOEnqED34/1YF4iv6aAgrb2TF9oRn6TAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796593615;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796593792;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=UXxN/HszkbFhotOftOmSacMmz+l8w2x8nWFN4tIRl9A=;
-	b=cBQyuc3rFGIvRVzOX1jTrMgzRwfOEnzEIFvyNpaj/zRdzx+nuBnP3EOZEKtvtCjut+LB
-	 n01evyceCw19JUGGvXL/HiSsz8ccMZSPYUYXwargJD0kT5aKtibDPeJXOsPOZGN2r+3zo
-	 44L6U82arGd8fPAhtDNe6HmGhyMZdfhC0uJJG12Mo4R2oZV0efAKB0g86yMtYcALOqEIJ
-	 jrH4nozlPduXIfAs488K5WUFSLxvd6pwtN9FVIcIucCEyZtJbc2KF0FGOsDgi/A77ADuJ
-	 xTnTv6kWtmoN0lpmZXkg7n42fVNAuIb4l1izw+xUmzbHjzuF+PPFD8ubEztU3LPH8hg==
+	bh=pFioeMri1pSYlSWVif7xRE4StKFkhWhj9VfiQ0+s3Bc=;
+	b=Q/IuuQq5agxUY4uJydsSis4frJqPv9ZUlC3IsSNNpEWN+FksOIdG1UtROnxVhN9ghZpt
+	 xqsv/JSSEwhgo6EoPyCWfZcL94ZWeR5WCjV+BmsVs3gerMzcqz2p/jQTS5vmYtlIHuaMv
+	 I8/1jrb2ObspyyUXn77fpb5FkCC0Ayf7WACPersddqXLm0zZSsKvx0uOH16OhJsvpzzTZ
+	 24vC7FgZ3Hde9ABzPKyon+VkZEPG2+jdmzfSxuyWIF9KDIHBtQ1U/fZeFwe08zleKn/Tk
+	 RaOAZsMvrmLJ9OSuXrqaxNIU0rktKoqbQe+gv8OkDRp2lD9/Hv77pV1a5O2cMtExIQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WpiqYEGS;
-	arc=none smtp.remote-ip=74.125.229.4
-Received: from mail-dy2-f4.google.com (mail-dy2-f4.google.com [74.125.229.4])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KyHfK+26;
+	arc=none smtp.remote-ip=74.125.229.7
+Received: from mail-dy2-f7.google.com (mail-dy2-f7.google.com [74.125.229.7])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B6E3606A31F
-	for <linux-gpio@vger.kernel.org>; Sun,  6 Dec 2026 21:46:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B6E3606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A5C4606A321
+	for <linux-gpio@vger.kernel.org>; Sun,  6 Dec 2026 21:49:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A5C4606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WpiqYEGS
-Received: by mail-dy2-f4.google.com with SMTP id 5a478bee46e88-387362aa672so1127726eec.0
-        for <linux-gpio@vger.kernel.org>; Sun, 06 Dec 2026 13:46:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KyHfK+26
+Received: by mail-dy2-f7.google.com with SMTP id 5a478bee46e88-386e226acaaso1229084eec.0
+        for <linux-gpio@vger.kernel.org>; Sun, 06 Dec 2026 13:49:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796593614; x=1797198414; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796593791; x=1797198591; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UXxN/HszkbFhotOftOmSacMmz+l8w2x8nWFN4tIRl9A=;
-        b=WpiqYEGSKn0K8Oit9KF0AMvax6riW/lNGgQ9Fil4Gq+UcFXQxnfP8IUA+HTQZmxUHJ
-         oX2vs5Vs2QOQjNK8Sp8MkzUeUJiXKe0LH4gLTfC5bOKnmpsy+LdLBuf94NeDLVcnD5uV
-         j4hiDaxS8UcVRmgVMTpIUZCJ7XefUhj4ZXK8Jz+OMUEMaIZyodXsz2O8lo93VszJQFTM
-         iNGYMz567IMo8pJE1xvJb6EZgI9FAKOICyomSccBjIxzT1mGRdLJG1oF3lxnovJzNfEd
-         wTLcc+0duolK9eP1K0j//99iV34HhmWFKapGehIpDt+rw7IRTybcvJr4hivrBBPB2gbo
-         c6oA==
+        bh=pFioeMri1pSYlSWVif7xRE4StKFkhWhj9VfiQ0+s3Bc=;
+        b=KyHfK+26UnGNNh9iNYw6AqosjONTn+nxKsGuUpQEQsV+Fd8AZB9yLpYlWkDWunZ//M
+         IRCyl9feoznFbXvG0oHnKoS/hkw1E7mWW9IYG8d3a4ahTkt/jD0SFke8fMTetXDUbqaB
+         DkIWdzezbm2OUHLiVDCQalcNQ7mwHzXwy977EavgkryMx3LdZmex++ZYXiwIDMFKgFYm
+         KG44xPU7J+Qb9/YmYLx3LHlQ18v6+N8Ds43hjjn2nte81g4pefadm6MLeUpT4bSDyY9b
+         42IJeMn46eyuB2K3FtX8DoQXNS/7s+damYvuFUmcnxCEk8O4bq5kwOo8XNp2heOMpMv2
+         JodQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796593614; x=1797198414;
+        d=1e100.net; s=20260707; t=1796593791; x=1797198591;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UXxN/HszkbFhotOftOmSacMmz+l8w2x8nWFN4tIRl9A=;
-        b=dp6cSQ0rbRG7OtsmuNY9YMMQ1jRxxeg1xK2FsBRXwIF/5KycinAgW4myCcSJ56KkeX
-         wah9FmBQGg/q82Sq+9+AGh0Rn5bFf5mM801tf8xHwV3U1PUEGwpFYyBYpS1PYWFFuBVy
-         OjVPYsSOxqGmkmWCqYHieQ9MgQPxVRZhtAYix/dXoYvZ8jNU3N0fzSFluPnQmMcphcJ0
-         EiyuC4xMyTLxJJPuXK5Iw5mKvXkICCTAFNegsfoGx0F9QYM++8TnZtiYSXLzGap4+VCx
-         UbD6d/E/gWLbR8iP61tnzN/UaDWKgoYIntvPBP3zoUtHsT5v8B0X/J2larbDUotP6kQP
-         T3yA==
-X-Forwarded-Encrypted: i=1; AL+hErEpOKw2oo0aqpKI2HU97NcegJZbG+bLHB4ZDn+gByqvDvd/HF1yDxipCX5/+eRk7grcq8E/vSTX2NlT@vger.kernel.org
-X-Gm-Message-State: AB4q+uFzLUt6uMG7a+ZQsyP+uJnKDixpTACrsM+eY66MFf8M59lABq9L
-	FNDggm1LcoS4PFiJSOxn2qbh8/fUqNNQKl+zk/iH0uXGELNmXzdriQ/s
-X-Gm-Gg: AZFdTZdRoowm8Y8STHzfH/07/A3I9CK6/1xau1Wl4jwB1m66P7+9hu8Kawuc0ksA3Fm
-	QmMW7AVaLlnbj+073eZwEiEalG6dMP8iDOLEgD57EfCtToMEAVpqpNcpcYpZbN/Jq5H+5DIaGRH
-	n58BU8HsK9gaFAEzhJLNtXt7jGjQ40qJvDz5OpmKroWqujzXyb7wUcjCKOoWARY8Sg0mhXKxDpB
-	AU09F03kl0GlcUPRD/yH+cBt/D5DeqYd06efxO9nlybhe2KcQZEEA600H1Zfj7Mm0rWKUDH8npd
-	2LkVf1VZdygt3MZ4Pe+Jis3YGhziZNymMezvfvf5eDR3zh102oWs8nzFbzLYPl1ccxbhi+q/GJE
-	Mwd8bycARKT2E+wJBJapx/j7hMHBKunFNeYSvYX2EQ2yhhOo+i2WT39zFW+n5MODT9H05Nzfrtr
-	t2Prn/JgGldRNiYOOWUGj98KKy2UOHo1kLw+xm/pgxmou3AjhEBUAvy46YxSrRMbXeku9J7bqFl
-	PtZp/c+EqAAyKAz9pHmalTyHLhrYui0GCtQrqR04+fK2pPOGvRu+yVC/6JkXjuJxIXCtruAUNex
-	ha9yXva0Ubp1Rdn+D0tABoROqbgsJX7V80dPUpwchdqITcUo7rBorSgq5QXNAuJSsY8Os6hbgxD
-	52OFebQKMBUybcB5LwNkGbo9KjQrkT55XTgpi0x4Vd1qBar5UmzYx/E3CZD/B7TgTYT0HGxWLGm
-	g4ikjUIqPkGxUFekWdKs4CdPl9EyZHGi+N4XdEgbm/
-X-Received: by 2002:a05:7300:104:b0:385:3595:5e87 with SMTP id 5a478bee46e88-38752154100mr8705940eec.16.1796593614160;
-        Sun, 06 Dec 2026 13:46:54 -0800 (PST)
+        bh=pFioeMri1pSYlSWVif7xRE4StKFkhWhj9VfiQ0+s3Bc=;
+        b=JejA3f5cDZW+uCaM++HnvvONWEo1tH4qPO4svYXqM057zUqBAMUXLAxXawPWv65jqW
+         QfDlRSV/fOKSuet+4YnGoxGrN2ivVLTeh0L+wg88PKX+EJoh8UD/dSl/G6AVEewd44pF
+         6Txi1c8/sIxZnGG3dH7fDwkOxQeEUdvs/s33t0H7lxl0STlKMuNHxD5m/kxzeJJsJYiO
+         XdP0EuEk++tU4JgATGrFd/2D9lR/2Z3MUUyRG6fPqMRjWcJq6GBvKjNHne6MD17YI8b1
+         ZRtXDJC9by0lpLOZD6ygJnU1/ScuL6ZBbPvt/syxKkadsHAH2xK+z6q2p0P9EAK5oZsx
+         S7ZQ==
+X-Forwarded-Encrypted: i=1; AL+hErEh5zRGP0tT8Kp4sPjtXgr5iR7DDQIlWABvgzGPc+eNwen3oeqe/OS2a7rR3k95WKsfCgXULHCAZZEz@vger.kernel.org
+X-Gm-Message-State: APuU4Z/G6yL2a6LrYVxLgmDqIM+JDOPWNl076/ih29O1ZqbsQPnYv7Ad
+	wQh2Cce5Nm3vw1R/Der69cc2pluJFaPxIZzy9unXf3sLIEwWWDDJZFXD
+X-Gm-Gg: AZFdTZf+zbsEseC1jcHvqsjh+FohNwvsgIfFg/YLp5y/uRr1M7N4O72kPcafc50EKcZ
+	kjWUY7HarfxJSnVCS2+Pr88jWpUXrJ+N/ob1uO9KS0dWjinzCVsavLFIThb9hZPY91g4fk0DmYF
+	5wQvj/UMzab2wXp95jYQR+CMwEYVDLStAUxE822ldWw/VFOh4BlJ5LiUa9RkDWf07wq9qI+xTPL
+	IJWmbbt0Bm6ipA+dac2MAk6OMH5KjeDRpuV/kFP5rEeSy1/PROAZjvRpusVtxCzzyrRASTnSitw
+	BdznUJwsSVZMuCso3ocPBdKT/ox520TThcxOA9lj1Y65vIDNAVdsQjLQLLcC50SdlPjsowqjGc6
+	axa4ETpHrS5oZc5jSsNjoDt0FUh2rNdgT26Ik7pUtGj3LV5xpVdbhBGk4F7tMchHLg5LnT0aB/q
+	kGBZY/LrE4348uCPar4h3gVSfSuqxBuFLjFpNCtUIBVCEm4kCqYW9EiTnBhcKsFC2l7Puyg1jSU
+	arLz4P2JUjX4Cx8DB9uY9u0iKsu04W7TEvmg0qanmM90kwnLs/qLEi6IplZHYyUxq/QmV3rGo4V
+	cIMhsoYg9E3Iget1nijsFZVilAGkgYuA3ZLlGVwkeTdAdL9iFEL4Xd6yY1sD4wza0PDAk8RaGVF
+	lKWheT4tAiHeScbzMVn8hrzkWwSFdWOhz41nkVgG7Dd245vLn/pLkkBLF7Y+hIlU+JdMIyqnQyV
+	NVwbM+9xJRiFAn62RpaKs=
+X-Received: by 2002:a05:7022:5f14:b0:1b5:a243:198a with SMTP id a92af1059eb24-1b5e0bb9fd6mr5088341c88.18.1796593790928;
+        Sun, 06 Dec 2026 13:49:50 -0800 (PST)
 Received: from ethan-latitude5420.. (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bd23sm35597431eec.8.2026.12.06.13.46.53
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6323d8esm32287642c88.0.2026.12.06.13.49.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 13:46:53 -0800 (PST)
+        Sun, 06 Dec 2026 13:49:50 -0800 (PST)
 From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-To: linux-arm-kernel@lists.infradead.org,
-	soc@lists.linux.dev,
-	linux-gpio@vger.kernel.org
+To: Kees Cook <kees+treewide@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-gpio@vger.kernel.org,
+	linux-arm-kernel@axis.com,
+	linux-omap@vger.kernel.org
 Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
-	Viresh Kumar <vireshk@kernel.org>,
-	Linus Walleij <linusw@kernel.org>
-Subject: [PATCH] pinctrl: spear: replace GPLv2 license headers with SPDX-License-Identifier
-Date: Sun,  6 Dec 2026 13:46:46 -0800
-Message-ID: <20261206214649.216303-1-enelsonmoore@gmail.com>
+	Andrew Lunn <andrew@lunn.ch>,
+	Gregory Clement <gregory.clement@bootlin.com>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Jesper Nilsson <jesper.nilsson@axis.com>,
+	Lars Persson <lars.persson@axis.com>,
+	Vladimir Zapolskiy <vz@mleia.com>,
+	Tony Lindgren <tony@atomide.com>,
+	Haojian Zhuang <haojian.zhuang@linaro.org>
+Subject: [PATCH] pinctrl: replace remaining GPLv2 license headers with SPDX-License-Identifier
+Date: Sun,  6 Dec 2026 13:49:39 -0800
+Message-ID: <20261206214944.225180-1-enelsonmoore@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
@@ -101,7 +110,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Many files in drivers/pinctrl/spear contain GPLv2 boilerplate text in
+A few remaining pinctrl drivers contain GPLv2 boilerplate text in
 their header comments. Replace this text with SPDX-License-Identifier
 comments.
 
@@ -109,49 +118,95 @@ These changes were largely scripted.
 
 Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 ---
- drivers/pinctrl/spear/pinctrl-plgpio.c    | 5 +----
- drivers/pinctrl/spear/pinctrl-spear.c     | 5 +----
- drivers/pinctrl/spear/pinctrl-spear.h     | 5 +----
- drivers/pinctrl/spear/pinctrl-spear1310.c | 5 +----
- drivers/pinctrl/spear/pinctrl-spear1340.c | 5 +----
- drivers/pinctrl/spear/pinctrl-spear300.c  | 5 +----
- drivers/pinctrl/spear/pinctrl-spear310.c  | 5 +----
- drivers/pinctrl/spear/pinctrl-spear320.c  | 5 +----
- drivers/pinctrl/spear/pinctrl-spear3xx.c  | 5 +----
- drivers/pinctrl/spear/pinctrl-spear3xx.h  | 5 +----
- 10 files changed, 10 insertions(+), 40 deletions(-)
+ drivers/pinctrl/mvebu/pinctrl-armada-37xx.c | 5 +----
+ drivers/pinctrl/pinctrl-artpec6.c           | 5 +----
+ drivers/pinctrl/pinctrl-lpc18xx.c           | 5 +----
+ drivers/pinctrl/pinctrl-single.c            | 5 +----
+ drivers/pinctrl/ti/pinctrl-ti-iodelay.c     | 5 +----
+ 5 files changed, 5 insertions(+), 20 deletions(-)
 
-diff --git a/drivers/pinctrl/spear/pinctrl-plgpio.c b/drivers/pinctrl/spear/pinctrl-plgpio.c
-index b5fc76e114be..a83e2afc5702 100644
---- a/drivers/pinctrl/spear/pinctrl-plgpio.c
-+++ b/drivers/pinctrl/spear/pinctrl-plgpio.c
-@@ -1,12 +1,9 @@
+diff --git a/drivers/pinctrl/mvebu/pinctrl-armada-37xx.c b/drivers/pinctrl/mvebu/pinctrl-armada-37xx.c
+index 074b2c626f6f..95550361cfe8 100644
+--- a/drivers/pinctrl/mvebu/pinctrl-armada-37xx.c
++++ b/drivers/pinctrl/mvebu/pinctrl-armada-37xx.c
+@@ -1,13 +1,10 @@
++// SPDX-License-Identifier: GPL-2.0+
+ /*
+  * Marvell 37xx SoC pinctrl driver
+  *
+  * Copyright (C) 2017 Marvell
+  *
+  * Gregory CLEMENT <gregory.clement@free-electrons.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2 or later. This program is licensed "as is"
+- * without any warranty of any kind, whether express or implied.
+  */
+ 
+ #include <linux/gpio/driver.h>
+diff --git a/drivers/pinctrl/pinctrl-artpec6.c b/drivers/pinctrl/pinctrl-artpec6.c
+index 8c06dc73bd4f..10533340f136 100644
+--- a/drivers/pinctrl/pinctrl-artpec6.c
++++ b/drivers/pinctrl/pinctrl-artpec6.c
+@@ -1,11 +1,8 @@
 +// SPDX-License-Identifier: GPL-2.0-only
  /*
-  * SPEAr platform PLGPIO driver
+  * Driver for the Axis ARTPEC-6 pin controller
   *
-  * Copyright (C) 2012 ST Microelectronics
-  * Viresh Kumar <viresh.kumar@linaro.org>
+  * Author: Chris Paterson <chris.paterson@linux.pieboy.co.uk>
 - *
 - * This file is licensed under the terms of the GNU General Public
 - * License version 2. This program is licensed "as is" without any
 - * warranty of any kind, whether express or implied.
   */
  
- #include <linux/clk.h>
-diff --git a/drivers/pinctrl/spear/pinctrl-spear.c b/drivers/pinctrl/spear/pinctrl-spear.c
-index b1c3080de75f..6a7eed65c49e 100644
---- a/drivers/pinctrl/spear/pinctrl-spear.c
-+++ b/drivers/pinctrl/spear/pinctrl-spear.c
-@@ -1,3 +1,4 @@
+ #include <linux/device.h>
+diff --git a/drivers/pinctrl/pinctrl-lpc18xx.c b/drivers/pinctrl/pinctrl-lpc18xx.c
+index b154cd22aaef..cc5a031eeaac 100644
+--- a/drivers/pinctrl/pinctrl-lpc18xx.c
++++ b/drivers/pinctrl/pinctrl-lpc18xx.c
+@@ -1,11 +1,8 @@
 +// SPDX-License-Identifier: GPL-2.0-only
  /*
-  * Driver for the ST Microelectronics SPEAr pinmux
+  * Pinctrl driver for NXP LPC18xx/LPC43xx System Control Unit (SCU)
   *
-@@ -7,10 +8,6 @@
-  * Inspired from:
-  * - U300 Pinctl drivers
-  * - Tegra Pinctl drivers
+  * Copyright (C) 2015 Joachim Eastwood <manabian@gmail.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2. This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #include <linux/bitops.h>
+diff --git a/drivers/pinctrl/pinctrl-single.c b/drivers/pinctrl/pinctrl-single.c
+index 10f52a7a52c1..338e33da88ce 100644
+--- a/drivers/pinctrl/pinctrl-single.c
++++ b/drivers/pinctrl/pinctrl-single.c
+@@ -1,12 +1,9 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Generic device tree based pinctrl driver for one register per pin
+  * type pinmux controllers
+  *
+  * Copyright (C) 2012 Texas Instruments, Inc.
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2. This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #include <linux/init.h>
+diff --git a/drivers/pinctrl/ti/pinctrl-ti-iodelay.c b/drivers/pinctrl/ti/pinctrl-ti-iodelay.c
+index 28c893bcad2b..40991a946be6 100644
+--- a/drivers/pinctrl/ti/pinctrl-ti-iodelay.c
++++ b/drivers/pinctrl/ti/pinctrl-ti-iodelay.c
+@@ -1,12 +1,9 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Support for configuration of IO Delay module found on Texas Instruments SoCs
+  * such as DRA7
+  *
+  * Copyright (C) 2015-2017 Texas Instruments Incorporated - https://www.ti.com/
 - *
 - * This file is licensed under the terms of the GNU General Public
 - * License version 2. This program is licensed "as is" without any
@@ -159,150 +214,6 @@ index b1c3080de75f..6a7eed65c49e 100644
   */
  
  #include <linux/err.h>
-diff --git a/drivers/pinctrl/spear/pinctrl-spear.h b/drivers/pinctrl/spear/pinctrl-spear.h
-index 63a0b5ea56ef..51aa11965981 100644
---- a/drivers/pinctrl/spear/pinctrl-spear.h
-+++ b/drivers/pinctrl/spear/pinctrl-spear.h
-@@ -1,12 +1,9 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
- /*
-  * Driver header file for the ST Microelectronics SPEAr pinmux
-  *
-  * Copyright (C) 2012 ST Microelectronics
-  * Viresh Kumar <vireshk@kernel.org>
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2. This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
- 
- #ifndef __PINMUX_SPEAR_H__
-diff --git a/drivers/pinctrl/spear/pinctrl-spear1310.c b/drivers/pinctrl/spear/pinctrl-spear1310.c
-index 4885648050bf..161c12aecc95 100644
---- a/drivers/pinctrl/spear/pinctrl-spear1310.c
-+++ b/drivers/pinctrl/spear/pinctrl-spear1310.c
-@@ -1,12 +1,9 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Driver for the ST Microelectronics SPEAr1310 pinmux
-  *
-  * Copyright (C) 2012 ST Microelectronics
-  * Viresh Kumar <vireshk@kernel.org>
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2. This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
- 
- #include <linux/err.h>
-diff --git a/drivers/pinctrl/spear/pinctrl-spear1340.c b/drivers/pinctrl/spear/pinctrl-spear1340.c
-index f6b681cfe9e8..246a467696aa 100644
---- a/drivers/pinctrl/spear/pinctrl-spear1340.c
-+++ b/drivers/pinctrl/spear/pinctrl-spear1340.c
-@@ -1,12 +1,9 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Driver for the ST Microelectronics SPEAr1340 pinmux
-  *
-  * Copyright (C) 2012 ST Microelectronics
-  * Viresh Kumar <vireshk@kernel.org>
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2. This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
- 
- #include <linux/err.h>
-diff --git a/drivers/pinctrl/spear/pinctrl-spear300.c b/drivers/pinctrl/spear/pinctrl-spear300.c
-index 4391185d1e46..8288bad1f3dd 100644
---- a/drivers/pinctrl/spear/pinctrl-spear300.c
-+++ b/drivers/pinctrl/spear/pinctrl-spear300.c
-@@ -1,12 +1,9 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Driver for the ST Microelectronics SPEAr300 pinmux
-  *
-  * Copyright (C) 2012 ST Microelectronics
-  * Viresh Kumar <vireshk@kernel.org>
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2. This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
- 
- #include <linux/err.h>
-diff --git a/drivers/pinctrl/spear/pinctrl-spear310.c b/drivers/pinctrl/spear/pinctrl-spear310.c
-index 6418bb666bfb..8d119e9f4c78 100644
---- a/drivers/pinctrl/spear/pinctrl-spear310.c
-+++ b/drivers/pinctrl/spear/pinctrl-spear310.c
-@@ -1,12 +1,9 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Driver for the ST Microelectronics SPEAr310 pinmux
-  *
-  * Copyright (C) 2012 ST Microelectronics
-  * Viresh Kumar <vireshk@kernel.org>
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2. This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
- 
- #include <linux/err.h>
-diff --git a/drivers/pinctrl/spear/pinctrl-spear320.c b/drivers/pinctrl/spear/pinctrl-spear320.c
-index 73a208977600..f9f592fc4ab3 100644
---- a/drivers/pinctrl/spear/pinctrl-spear320.c
-+++ b/drivers/pinctrl/spear/pinctrl-spear320.c
-@@ -1,12 +1,9 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Driver for the ST Microelectronics SPEAr320 pinmux
-  *
-  * Copyright (C) 2012 ST Microelectronics
-  * Viresh Kumar <vireshk@kernel.org>
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2. This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
- 
- #include <linux/err.h>
-diff --git a/drivers/pinctrl/spear/pinctrl-spear3xx.c b/drivers/pinctrl/spear/pinctrl-spear3xx.c
-index d3119aafe709..29bdca528056 100644
---- a/drivers/pinctrl/spear/pinctrl-spear3xx.c
-+++ b/drivers/pinctrl/spear/pinctrl-spear3xx.c
-@@ -1,12 +1,9 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Driver for the ST Microelectronics SPEAr3xx pinmux
-  *
-  * Copyright (C) 2012 ST Microelectronics
-  * Viresh Kumar <vireshk@kernel.org>
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2. This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
- 
- #include <linux/pinctrl/pinctrl.h>
-diff --git a/drivers/pinctrl/spear/pinctrl-spear3xx.h b/drivers/pinctrl/spear/pinctrl-spear3xx.h
-index ce19dcf8f08b..c4437a7ed6a4 100644
---- a/drivers/pinctrl/spear/pinctrl-spear3xx.h
-+++ b/drivers/pinctrl/spear/pinctrl-spear3xx.h
-@@ -1,12 +1,9 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
- /*
-  * Header file for the ST Microelectronics SPEAr3xx pinmux
-  *
-  * Copyright (C) 2012 ST Microelectronics
-  * Viresh Kumar <vireshk@kernel.org>
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2. This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
- 
- #ifndef __PINMUX_SPEAR3XX_H__
 -- 
 2.43.0
 
