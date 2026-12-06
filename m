@@ -1,89 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796527623;
-	b=eqhir/zkb84XBLdi8aQJZ4oj6/36vbT0yb7Oyx0/fwEpkixgDmbRMTpjYZl/rfXueNGg
-	 nyxhaBy1hoCmMHdaBrjuFiFmWsPXUs4w++nz0IHwmrhO68OOA1csrSijFZAL6KL8e1+zb
-	 gBPh0LVD8QGUkUYwH5wT6I+dGY+lvbIsXfKg2VVRE3fY7hjR5/V0iRcak1+O+aEQy82qy
-	 kX3akVq6SAyiOCniYYg3GmiAKsrnF8VJ990xuQvXwPIHxaU7b1z0biSbIw/V3x3QUyF1b
-	 ZljyqS5rbVJO1sBtdo0gIMOntq4/XwqaaA8anm/AuYSaqsiEjWRzAhjsESj3K7W6w6g==
+	t=1796549029;
+	b=FhGCGiag0CBXPbu7knzRoIuBOPgMHguQibTHRLoQqUaJSevkcrQOJTazNXkvKTveGot6
+	 NtzYIeKSZnI/yswFkJs34SA13nCB+sZXnQHpetVDK7OFOBet2Z3IA3kdo5ftpipTRf+7C
+	 EK2ohy6pr5ACbd5+1FURpPplX3Dt9fBIbY2Aw06/CjCaK1mKoQAcEymAkgmduGadeEQ1a
+	 gWbYJJVdaJZFli9BDKYa5TNMRn2W3keF6EH7GbUnTJ32QrrYdMhH5l9LliEoPddMop/Lc
+	 EqiAYG8L1MxN5DFTKLUcakz4x9fhS7KpDwTR2+iOkGaS3XQMUyTARgpeLefSbSwIhqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796527623;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796549029;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Rpb3+H4KpmrlHjJaSc8MrZ51I8i6i+NMDK4ADdSsmMU=;
-	b=5RtTJEYIeN0KRf5MkiE6+3bqasl3gQOTlf164G0RUfsm5qS/rnGPPEBECUyezDS7Nouj
-	 2ieDw9IcDy6RtpGBmssS1rUF3MouZahtjMbSdtxprelxq3VGplpeJ4/sP4plK/dxUHhZe
-	 BXVPf9Rgcv7rMQEI7BH09zeJbwJXs5yC+WKhE7/kI0xP80D9DwJnIG+qBPhuLg+kwdGB+
-	 DHlaWlzhGYlpSoOSBL6a0LOrneIeHfQHvYi/nN3pLzfTGPuJVILfZ5D7XsD/AvPd4nGvp
-	 Yb49lPXE9kpJffrN9eazOZ+h06JQIcltWw4fbP3WDTT1BkY+reSPkzb6Hr8W3t2U7zg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=q0zlHM8uTs4DlzEmG3c5PizBI4mww0puRugCkBHvIBQ=;
+	b=iK6d3A5aLTuRszf4xt9M75V9esSmB6qXJUV4u6NsrLSDS+p2k+FKwm2QlY9cSy3Viw8u
+	 9Pumh2xFSgBxJnDqezN4idqFRA2FwYo1wl18vrmaNsJDw3h8g+9y2gG3VkxIt1Ya5qxip
+	 pz40ZVXqT26STiJb8lfR2v1wo3pLpMfXgy2W9L3Tu1EZj7mAla4ndjKvfVpJfe07Q5V3b
+	 6lKZUex6n6TRv2d2iW+CWF0IbzFQJQXq+0ekGDf54aveZQzo/ESx+0x0MWmy1hnNwvVTy
+	 C+eud93AHCp6LK/u68kMSCYnZiAJu2nlH66YDFCLv8F+67qfTVocs+eKxPNFf43gUbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OWl8QG1G;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y4uUwm1j;
+	arc=none smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35588606A33C
-	for <linux-gpio@vger.kernel.org>; Sun,  6 Dec 2026 03:27:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35588606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7A78606A33B
+	for <linux-gpio@vger.kernel.org>; Sun,  6 Dec 2026 09:23:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7A78606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OWl8QG1G
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-33fb4680717so1252348eec.1
-        for <linux-gpio@vger.kernel.org>; Sat, 05 Dec 2026 19:27:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y4uUwm1j
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b405d8f1cfso1282613a91.3
+        for <linux-gpio@vger.kernel.org>; Sun, 06 Dec 2026 01:23:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796527622; x=1797132422; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Rpb3+H4KpmrlHjJaSc8MrZ51I8i6i+NMDK4ADdSsmMU=;
-        b=OWl8QG1Gw1rjClqYoOewYINJuZbKUDtTmvEBrT1cm5m0LCpY2wLaUxS2y2q1+qk3/9
-         Ukh+h7NZUx6USOWBS4nwIzNiU/KNw8yOas1pDsGgWcu86UUlXR+5afuB+PYHqVRXVvxM
-         Ted5YmgegVnKAXjBVjvuTbTNrrS6i8sd1z//kBZ3q03vdQWIgq+vWYdUrZCeaoa+/XOL
-         1bXPtectSFAazHKUYkWBMib/VE1bQZ5XrcNXDOEG0Q+LE6mfg+wDJwC+KQO6tVIwfFOa
-         wzqCDHDyOh3WV3VxQbvwkgHdHf1ukbmf2UqOKfpqAPgRbni3NHSaKnRYS/CJKUU8dkn8
-         C1dg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796527622; x=1797132422;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796549028; x=1797153828; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Rpb3+H4KpmrlHjJaSc8MrZ51I8i6i+NMDK4ADdSsmMU=;
-        b=nnu9hvHkqFZh+c0lPTKF4S80bAP3xyd0bvAlZlhccb8rriDSv731tr27TzxSzzc3g6
-         /hKZcs1dq340JlZI4uR09GqgO8Ju7QIZIc2tbe0M+oKpFJULFwC8V6u5Pa0SMIaB5EwI
-         60l+EvfMD4uR6kW5LsgSYJJmHcxxCHm3S2dgjx5OQqi1DJcFIYPp1nJ4l+TFn4ASu72j
-         5+sm6eYarYPt4PCjh5tTiWMG+UhQZYn3dqWSv8m3uqJ4E0WPlFjucCuXxTGj6YnMNgP2
-         V3af56o3IDuQhwK7gPLMKUnRQHQLop1adhNW7BlIMYYzQ9cuY2oLUoQ22UamOu1cEtDV
-         T+QQ==
-X-Gm-Message-State: AB4q+uGi96wyJsE1GvCavNMGD9LkR1mF8JUyNqhnhJv6wc2IvwNKIbCp
-	9jIlg+WdPouMMOVmFhT2u42/X++kydgSgBpsnNIGKsjeNunPO7K3ayvs
-X-Gm-Gg: AZFdTZf34Yr4sqQVDrH4fdqT372zepSlykrm97W62PV1RUCIPSWJjxqdZEKur/fhZFm
-	MjJw2uoO15PaEGwcbDjYCungD/nNaXJhUhSdrMGAQp0p5a0WnWo2tqfnkvqUgDbsl89fCpgImyA
-	d9KAxyDH2G2mpLLxMdcjUOUBSIMYaodPJazxbPkQugjQtvvjl/b7HcxkcbaZiQ7dlTxUV8tgoLF
-	YsS6A+D06BarmwnDfjOugm5KaOVDrg+mrfYOqodBLmt6wPmlusLENi6ukmA6gZjy35ObWMraNIY
-	bBO2+hi8Xu7+agy6M0lzvQm+bJrVl4B2sgyrFTIQZFigAk7FT50BEq/rF5PgOLZrGEylC8OiDn7
-	wSS6jRBwEzVThCakUdTigizJkiGOKNA/nhgqZZl0Fiq/Q1lhVd+Nw/bDhAFf7+dPiS5YRRg8JsR
-	cWFaegd6cFpdpRe4KZfJPFMB0PTRuKVleWb5ekufejXO40Y7HCcdSVvjgASB6w6r7O3hU7ArFUe
-	zJoer78/Cif4+T7G67QqIa3bqHNpQKOjE19Il1XPFEKvl3uiiouXIPf5H1528fHO2ZaUezq96r9
-	c2hcS2k7rnSxWwN9BhZv9vPG2eUhQjYuaujySPa+vWA7JveowHDz9AI=
-X-Received: by 2002:a05:7301:d806:b0:386:a0cc:b97d with SMTP id 5a478bee46e88-38751fc5a8amr6755514eec.4.1796527622112;
-        Sat, 05 Dec 2026 19:27:02 -0800 (PST)
-Received: from kurosuda.i.sslab.ics.keio.ac.jp ([131.113.100.7])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875220c35asm26631125eec.22.2026.12.05.19.27.00
+        bh=q0zlHM8uTs4DlzEmG3c5PizBI4mww0puRugCkBHvIBQ=;
+        b=Y4uUwm1jOfN5K21+Yp4ZfhRVj3/SIC+xLs6exYETDwlp7lFsv0XHlaiLZqNItJGJOc
+         RZrJjI47rD/6wDkNq7bpv6ujOQQ3ZLRWiB45ze0vGTk0/1EbKSuQu5BtGT4mAJLi2efz
+         fvoAVQXk3iS2AHrTVNzUcLpUVR9OFXw8bD+a4w5oEEoU/RRAci6UJQTOQXOhN1qDzmxJ
+         4GtwcmN2QNvtAG6LQZib0DK5wHh/X2Dx7QQ+w6PQBrPV0lgUGZa0pjGUbA4kCvQrK19M
+         3WRHgp8LnerTquOM/C88a8EGmfFFGeatDW1hiy2AHhZCeIkVp+xna+DnHg380LyctdPs
+         Hj9g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796549028; x=1797153828;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=q0zlHM8uTs4DlzEmG3c5PizBI4mww0puRugCkBHvIBQ=;
+        b=jgRqz6LKNhXx7rMBBIBJP7o5CzJ/TZLzMrypusoCkugZNlLN1sLGknG/tNpRZALW6S
+         Ou+n88vS8+vxtlAGtkds0evrgw35D698rz0G/GBt4GfPE8z8HQJl6doZyr7jNbxex9fP
+         496CIxzd+oaXlg+YMbuZ1TB5u4c+ZRHN1KFW9fKUEIA/hT473h2jaZMpZZEb1D9sfh7U
+         +o9h2zUF2h9PHTN9UeRnAY/UMyBx4GQ7xdgUC0/zUihLxXdNMI5d5XXM1YTmlxfNaPyR
+         3WF9Cj8axGPSIgYLUhKy157l4QLnV/bRS/McuLiHbKZxGDtnA46HutUxXPCKzrghqhNY
+         sU9Q==
+X-Forwarded-Encrypted: i=1; AL+hErEOjnHNo3W+FD1tbcKHmhUx5uQ9lr+rPIXZsoSyDexqyW5YSAjJKVAx37T+4pxiubJLwTSeEdT51u0u@vger.kernel.org
+X-Gm-Message-State: AB4q+uF6tnEN3rdXHD14dwWddPb7382tsuGV/Ccj+AEe94usxPlYhz65
+	KhhjYmU+ARP552vBRum/URnAgzaiZbeLkdf55PFKgHa6lT8ouL2qwTiT
+X-Gm-Gg: AZFdTZfTsRXKNjmiQ0vbS2821d/bDKVY2jIATLLm0LtgIfidu31AqQ8K391y1anktcz
+	W4uzg0uFzML7V1EJJYga5ulQpBsKaK80aS/Jx5K0fFRIwyMWPV/OrCeIlIztl95Wg2gtzelemGe
+	X789jRIeayHENXxv1Q5DQADeoT0+S67G4NhkjBjp+H+4/HbSRtne8w1WcWTAVGcoJ+jA9/uwGFV
+	aCYlLlILmDOz9xGE6A1niyYZW70bByu8mQONryEmJ4dsuNYc8qbJuiSWVTDGzCZYAuNPU3+aOU/
+	bC8AzOz/oEvdsE/s2datP3xLLJeHGrW98wyR9bF5JOL93QrdTAHXHIPWUA4gJGxciHS3HlpFpUe
+	g8mZF6k1OfFi3N+fSnRTXXpkrYd4UE77F+BGDSVr8GgvVbvldGp6DAg1rS4MSDDeJbCoEVl2tNd
+	inBOCngyCDhzwPClHiv5as+vIzAiOXFvEb/y5Of9L3RBrgbvVR3veFc5FKt+UFtWxS1n3+Bn33S
+	K7S2hhFy4WtLQPnSvb5wGCBl/Isf4YjuDy4A3cPjUT8I7b9P72ovcJxIeRqb8cG14bgA8dGzgTf
+	plCjyX2Myl2O8VHLmei8QspukgLi7kvf42sOi01P4iLYqCdiOXXT/IMHNTBo4luWSvEnSTWueu8
+	yLS6cI17wGw505wdUDsLC3BjxGK3kWuRI4lT+65Kn9b43Zs7MYU8vljcyhD+XAUOQuNoxbOsKAD
+	d+rw==
+X-Received: by 2002:a17:90b:53c3:b0:3b0:9a1b:b709 with SMTP id 98e67ed59e1d1-3b5e06de08bmr6729898a91.54.1796549028272;
+        Sun, 06 Dec 2026 01:23:48 -0800 (PST)
+Received: from ryzen.lan ([2601:644:8000:37f::e34])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b6166c7c72sm4475512a91.3.2026.12.06.01.23.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 19:27:01 -0800 (PST)
-From: Hiroki Nakajima <3na7nanana@gmail.com>
+        Sun, 06 Dec 2026 01:23:47 -0800 (PST)
+From: Rosen Penev <rosenp@gmail.com>
 To: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>
-Cc: linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] gpio: cadence: Restore irqsave locking for the generic chip lock
-Date: Sun,  6 Dec 2026 12:26:08 +0900
-Message-Id: <20261206032608.4004905-1-3na7nanana@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Gregory CLEMENT <gregory.clement@bootlin.com>,
+	Rosen Penev <rosenp@gmail.com>,
+	Thomas Petazzoni <thomas.petazzoni@free-electrons.com>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Rob Herring <robh@kernel.org>,
+	Thierry Reding <thierry.reding@gmail.com>,
+	Ralph Sennhauser <ralph.sennhauser@gmail.com>
+Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	linux-gpio@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev
+Subject: [PATCH v3 1/5] gpio: mvebu: use a raw-locked regmap on Armada 7K/8K too
+Date: Sun,  6 Dec 2026 01:23:37 -0800
+Message-ID: <20261206092341.951083-2-rosenp@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261206092341.951083-1-rosenp@gmail.com>
+References: <20261206092341.951083-1-rosenp@gmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -95,74 +114,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit 76045e90400b ("gpio: cadence: use lock guards") replaced
-raw_spin_lock_irqsave() with guard(raw_spinlock), and commit
-47ecff3839ca ("gpio: cadence: use new generic GPIO chip API") carried
-this over as guard(gpio_generic_lock). The plain guard leaves local
-interrupts unchanged while cdns_gpio_request() and cdns_gpio_free()
-hold the generic GPIO chip lock.
+Commit 42269cdb3d3b ("gpio: mvebu: fix sleeping-while-atomic in
+mvebu_gpio_level_irq_mask()") made the driver's MMIO regmaps use raw
+spinlocks, because the irq_chip mask/unmask callbacks write the mask
+registers while holding the generic chip's raw gc->lock.  That only
+covers the regmaps the driver creates itself.  On Armada 7K/8K
+("marvell,armada-8k-gpio") the GPIO block sits inside a system
+controller and the driver uses the parent's syscon regmap, which syscon
+creates with an ordinary spinlock.  On PREEMPT_RT that lock sleeps, so
+masking or unmasking a GPIO interrupt there still sleeps in atomic
+context.
 
-cdns_gpio_irq_set_type() takes the same lock, and the IRQ core calls it
-with the interrupt descriptor lock held. The GPIO interrupt flow handler
-(handle_level_irq()) takes the descriptor lock in hard interrupt
-context. If a GPIO interrupt arrives on a CPU that holds the chip lock
-in cdns_gpio_request() or cdns_gpio_free(), while another CPU holds the
-descriptor lock of that interrupt in irq_set_irq_type() and waits for
-the chip lock, the two CPUs deadlock:
+The syscon regmap's lock cannot be changed from here, and nothing else
+accesses the GPIO bank's registers at its offset, so the shared lock is
+not protecting anything this driver needs.  Map the parent's register
+range again and create a regmap of our own with the raw-locked
+mvebu_gpio_regmap_config, as the non-syscon path already does.  The
+mapping is not requested, as syscon does not request it either.
 
-  CPU0                              CPU1
-  ----                              ----
-  lock(&chip->lock)                 lock(&desc->lock)
-  <GPIO interrupt>                  lock(&chip->lock)
-    lock(&desc->lock)
-
-Use guard(gpio_generic_lock_irqsave) to restore the original locking.
-cdns_gpio_irq_set_type() already runs with interrupts disabled, but it
-is converted as well for consistency.
-
-Found by static analysis; compile-tested only (not tested on hardware).
-
-Fixes: 76045e90400b ("gpio: cadence: use lock guards")
-Cc: stable@vger.kernel.org
-Assisted-by: Gemini, Claude and OpenAI Codex
-Signed-off-by: Hiroki Nakajima <3na7nanana@gmail.com>
+Fixes: b6730b20837e ("gpio: mvebu: Add support for the Armada 7K/8K SoCs")
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 ---
- drivers/gpio/gpio-cadence.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/gpio/gpio-mvebu.c | 26 ++++++++++++++++++++++++--
+ 1 file changed, 24 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpio/gpio-cadence.c b/drivers/gpio/gpio-cadence.c
-index 6baa5d6cd167..e8b5ebd8d294 100644
---- a/drivers/gpio/gpio-cadence.c
-+++ b/drivers/gpio/gpio-cadence.c
-@@ -55,7 +55,7 @@ static int cdns_gpio_request(struct gpio_chip *chip, unsigned int offset)
+diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
+index 6c2bcc5d749c..ab350c8686e3 100644
+--- a/drivers/gpio/gpio-mvebu.c
++++ b/drivers/gpio/gpio-mvebu.c
+@@ -42,8 +42,8 @@
+ #include <linux/irq.h>
+ #include <linux/irqchip/chained_irq.h>
+ #include <linux/irqdomain.h>
+-#include <linux/mfd/syscon.h>
+ #include <linux/of.h>
++#include <linux/of_address.h>
+ #include <linux/pinctrl/consumer.h>
+ #include <linux/platform_device.h>
+ #include <linux/property.h>
+@@ -1163,7 +1163,29 @@ static int mvebu_gpio_probe_raw(struct platform_device *pdev,
+ static int mvebu_gpio_probe_syscon(struct platform_device *pdev,
+ 				   struct mvebu_gpio_chip *mvchip)
  {
- 	struct cdns_gpio_chip *cgpio = gpiochip_get_data(chip);
+-	mvchip->regs = syscon_node_to_regmap(pdev->dev.parent->of_node);
++	struct device_node *np = pdev->dev.parent->of_node;
++	void __iomem *base;
++	struct resource res;
++	int ret;
++
++	/*
++	 * The GPIO registers live inside the parent system controller, but
++	 * don't use its syscon regmap: that one is created with a normal
++	 * spinlock, which sleeps on PREEMPT_RT, and the irq_chip callbacks
++	 * write the mask registers under the raw gc->lock. This driver is
++	 * the only user of the registers at its offset, so map the parent's
++	 * range again and access it through a raw-locked regmap of our own.
++	 */
++	ret = of_address_to_resource(np, 0, &res);
++	if (ret)
++		return ret;
++
++	base = devm_ioremap(&pdev->dev, res.start, resource_size(&res));
++	if (!base)
++		return -ENOMEM;
++
++	mvchip->regs = devm_regmap_init_mmio(&pdev->dev, base,
++					     &mvebu_gpio_regmap_config);
+ 	if (IS_ERR(mvchip->regs))
+ 		return PTR_ERR(mvchip->regs);
  
--	guard(gpio_generic_lock)(&cgpio->gen_gc);
-+	guard(gpio_generic_lock_irqsave)(&cgpio->gen_gc);
- 
- 	iowrite32(ioread32(cgpio->regs + CDNS_GPIO_BYPASS_MODE) & ~BIT(offset),
- 		  cgpio->regs + CDNS_GPIO_BYPASS_MODE);
-@@ -67,7 +67,7 @@ static void cdns_gpio_free(struct gpio_chip *chip, unsigned int offset)
- {
- 	struct cdns_gpio_chip *cgpio = gpiochip_get_data(chip);
- 
--	guard(gpio_generic_lock)(&cgpio->gen_gc);
-+	guard(gpio_generic_lock_irqsave)(&cgpio->gen_gc);
- 
- 	iowrite32(ioread32(cgpio->regs + CDNS_GPIO_BYPASS_MODE) |
- 		  (BIT(offset) & cgpio->bypass_orig),
-@@ -102,7 +102,7 @@ static int cdns_gpio_irq_set_type(struct irq_data *d, unsigned int type)
- 	u32 mask = BIT(d->hwirq);
- 	int ret = 0;
- 
--	guard(gpio_generic_lock)(&cgpio->gen_gc);
-+	guard(gpio_generic_lock_irqsave)(&cgpio->gen_gc);
- 
- 	int_value = ioread32(cgpio->regs + CDNS_GPIO_IRQ_VALUE) & ~mask;
- 	int_type = ioread32(cgpio->regs + CDNS_GPIO_IRQ_TYPE) & ~mask;
-
-base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
 -- 
-2.43.0
+2.56.1
 
