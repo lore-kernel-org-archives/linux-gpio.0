@@ -1,56 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796668190;
-	b=Bh3eJmLW4Wt1ig1WdDmuPZMS+p5w0LelSQbY7LD18B+crcHVkkieemqKrfYh1gm/kqX9
-	 B3ST9rF8wE24EJtqVPTwpOLN/sUBdLVeFiNbX09FLfKOxsGzJl5Vj34JoZBgnLKP5NWpX
-	 K5EuaEM85pYKz/JxMSoT4iaTARfbaRfCyNuLAQZE4450frYiBjvj/w3h/IrLgmP38d0Ii
-	 OwNVmLDdTz/TU10cUZ3RNYi/hah54A4xAOIAr0Xk4u3unoK8HHhc+J4rhlFWsJQEsr6kY
-	 cQF972LQG/g4EzATxlDQyMFiWI3lDMhT6xCWfX0sMSzcJd4/+JONznhOlNqO9vw1yeg==
+	t=1796669069;
+	b=GKmFQmfbrpqkPxIZGdSlDXryg1KQOMlSKeaWHYDGLJx89JZHhp9QZ4VyLM9Drwso6U/P
+	 rOSenqRkvZy9Gb3pK35X8l5FZ3JlcGQ0KUefccS4j8ilkOOvnEagYxLFkRquGgPsVMXSU
+	 0N34Bdqm/KGrmKUOAqeqPNRIwYY3XIzkwQGw/Nr4LdawOLSY77EvP1IE3BokBgdlFua5d
+	 +zk6xoTFX8kRPXjvL/VuI1QhsjAMc+uSp+U7nH3rH/6+OCmCRaMK9AKZjTkxCUY3m8L9T
+	 SvHf9ouEZDP2lNv1GB4RscfWC4JutNBVxxmYqNdjZrjev/b67shzegmKUeOV9mHC9ZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796668190;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=OUw6KkchK/DY0qf/nxSAoNLDGQUKvBev6NS2NfhzSdU=;
-	b=U/sNTyEZyoXUkgChwcCOsrpk7+DeTgtBnrRTy68+Zu20Y+3PyLvaR7IKErBTSaIl4qif
-	 QPhsX78OobVd+TMzejloruJY5U0zZlzOn0uvzZDv83FvkD6Jc8J0UHLssP9pvg7+timzj
-	 eE7sbK/jvhXBALkY33aU6GAkW7oD4A6ZtzbhwwToEyuz5beDvEfk0tboFQQpI7SzKFNIJ
-	 nhI8ZkRmqq12CgGwV/klp5g2yuwADAx2IYgh+YNuKSR/3IgRm2qeeN0KvHvCqJQv2NK7I
-	 0IK4uful12H7y5qFy57x3wiaThAUyzaDB4NzA0euM/V7Z0ML80eTDq2lquiKOQQwiwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669069;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=Rs246mszJ++CczOgTG/F9Q9h34BdcYk1kuX36Q1dcr4=;
+	b=jAgHz9aDHpLBlCcglaPe7xuJ1dHXVCLzGm3xjygf+mxgL4VoNI78L9piI/I/GyCANrk/
+	 +3rAsh32Q1cq781qdabNrDy4nyHOpgWSUDARde308cgCAT9I+tUzDSJgFAcpdXyx8Ngy1
+	 PjTAH7uPIzfJnvX7pIrETwqovANCGRgU7bNcz1q7ZYEc6nJN4FFLuBPhBHFINjlisXZI5
+	 dgt3TGfeCxF4IUpWfhWPfhx4AoNHrhG774xqBExTv9rcJ+tih+QYgfQfSAlqaRfmexX5c
+	 +oisWv5bUpnZQ5PUDRWGxY5xs1x/bOYXYUy/JKRzbEZagDDqOOwLoX4yTbvci6aCalA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3cAuZxo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DQGcE642;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Mox9mlTS;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57EDC606A686;
-	Mon,  7 Dec 2026 18:29:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 336F6606A339
+	for <linux-gpio@vger.kernel.org>; Mon,  7 Dec 2026 18:44:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 336F6606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3cAuZxo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B8981F00936;
-	Mon,  7 Dec 2026 18:29:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796668189;
-	bh=OUw6KkchK/DY0qf/nxSAoNLDGQUKvBev6NS2NfhzSdU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=j3cAuZxoio5E7DNMoKdi4QUaSxkUjaSivDClhW6qJNPyuo1sAnR6v8037tGMH3zyA
-	 iSidIar9Iyg4GlSQ1NoY5l92WWkujaJTeM+Hm9N19rs9bDr9RxdStMUfNGEk7ijCFA
-	 Yj05kOXFGgqb9hSFig+5Y7nL3BbvwO4ciMiPNncZV/Z19jtbAEXXjlrVCyWS6tConu
-	 f1zpjUjRJ5P9E1xrn9C6z9jM9UPOOoBec+LUcbVEhlDZIf+H1v40cQSoQj9Tp5s1MG
-	 N24RZV6IOSMm7slcNBQrG2lJYR17iwL8zLB5rH5IDTLnaFfWM90jciep/ptyW6eBd+
-	 FJ0cOBaCe+7zA==
-Message-ID: <sashiko-outbox-254735@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/6] hwmon: add Advantech EIO Hardware Monitor driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ramiro Oliveira" <ramiro.oliveira@advantech.com>
-Cc: mfd@lists.linux.dev, linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-watchdog@vger.kernel.org, lee@kernel.org
-In-Reply-To: <20261207-upstream-v3-v3-3-edf087ac8ae3@advantech.com>
-References: <20261207-upstream-v3-v3-0-edf087ac8ae3@advantech.com>
- <20261207-upstream-v3-v3-3-edf087ac8ae3@advantech.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 18:29:48 +0000
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DQGcE642;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Mox9mlTS
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7GVAs13864631
+	for <linux-gpio@vger.kernel.org>; Mon, 7 Dec 2026 18:44:28 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	Rs246mszJ++CczOgTG/F9Q9h34BdcYk1kuX36Q1dcr4=; b=DQGcE642x5ielnhh
+	QFcQ9aZsxBytqJ6qmhHrifW3mp9Rusx5eRXwFeO3WAWvZWW7oAri3qC4zgNUNEIF
+	zetHukC9ddYex77mOk15LoDHcVyPHtRPSrNTt7+Kh+Pvo/ZaVfUBqsLKeB/VS3BU
+	ySYq9yJlGw/tIf3KY0zXUn1pyCQcIJz2tjFsuak+epzzYDQM4ovIH4fdGSXT/tFA
+	tBjxUCFLhYkb9e78PSYZmzNvttHoZkFSr/mpy3xW1mK3Fua2rT6bo7eLjbGco4su
+	/9iZdUlyKuQ7XkaLagGdTHNaVlf5uO45CL2IM1L0qct6JkrEyonV6hVdjD1BdOaR
+	d5dWSg==
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jduayj4m4-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-gpio@vger.kernel.org>; Mon, 07 Dec 2026 18:44:27 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-93f3969a2a7so521243585a.2
+        for <linux-gpio@vger.kernel.org>; Mon, 07 Dec 2026 10:44:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796669067; x=1797273867; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Rs246mszJ++CczOgTG/F9Q9h34BdcYk1kuX36Q1dcr4=;
+        b=Mox9mlTSaGGlqdDY2eR5G5LaffgsPQK3SBh2424bMJyRtXwRJwyNEBsSRbz4VwG3pE
+         YhwPRrFarH4K3IYLJXnN8WVaDY4w6v4E9qg/7QyZS6+d+zhni+ZIV719aGTlHk/x0WzW
+         683uoaYiaqR7b8s7T5Ycikr0En7hVbLkqD/zLzTjQgln1ZVpQkSjV1m/ufWeXAAuqzqq
+         IUYpQaIZ730SDYLos84SHQ91Fnnu1aD4FKr7cIqHZnPyENKZSQGqyD/MYjUbMV249nW4
+         KBhJgqemVGEnOZzLm0D2X0H0Yg6WHxB/U3IFf9Jk2D1CBEP+DrytqkPsVLYFIJ8/iDx5
+         xyXQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796669067; x=1797273867;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Rs246mszJ++CczOgTG/F9Q9h34BdcYk1kuX36Q1dcr4=;
+        b=l1h6hPrKDmtFVG91wbe1N0UBzLxHj/Aqtk2mPMNAjuSamdwE41S5mlc0NdroUnsx5k
+         LyHWhY1iJqF38NFVo9oJ5RTogaLJz4ENH7Hs8wfJPgT1msGWmhpWKRZowzbTx4Gv2Dc8
+         x8tJ40G9Ug1D3WNIofNYV8jh2HMi/kMZ4km1U5d2LFw+ISkImHTlWX/Gpy86AM820Hkr
+         HARR+U9pMZQsAP1X+kRBoSyS68jYSWSrsdXf1xztaUL07F27V6vnBDW/ZiJpv7wHTiIB
+         NVqQdf5v9w4eUME8z/1COkn3vrZY4Msree4kksUZw07pSz36khSO9etQb2GKTnerYfS/
+         U0kw==
+X-Forwarded-Encrypted: i=1; AL+hErH2tXpHoWzC9VZSI6Pns89aLxU0tdufZjAxzHtu1tIN66GN3IAv46HUAXx2F6smzlcGkcif6gu7qDNT@vger.kernel.org
+X-Gm-Message-State: APuU4Z9+DsVNVQaoDEyIUxHjJz/3/LkwRy1j9cc7iX6ZyGtYjbgs+wom
+	B0xOUhpfJr29U5rQ6A9ZMV+4x6FbEysLrSNo8VXdSBhQ+CGDJzFK8dg2o2JjPC6Z4gS3oIcK/R1
+	CAGHMFcoaN8cQAaF9Hs4xfr7f8zLBTWIpG1ynNe4Z0Kp7iN/kZ1APSTigWJ8nI3fl
+X-Gm-Gg: AZFdTZcKNYQu6kYUpUZZZimsT9HHgVm1dtu60ofWS3sQJkJMXdQpvwHdDWN4pS9Sd26
+	hNFuYs5GwjolaE8fslPLwe7RbbLSxhKqOFdfrobjvv7fWRwzl6id3yfCNMu0JF54Di0nqcj5d1Q
+	nyrQd7eXRsnTZ0SmyrDAmQRFVCu5luH9u/XG9dX85n2UNAf/OudKeG6lDPhA9iexjDf7/ZSt7j+
+	AGOBAF5V0xAZVGET0QtPpVfOxkt+sac5Q1gkNGcoO6aCmj0dS88vmY1O/zmqS4E/jIJDRpS5vx3
+	f7FjoGbt0CoXVq7XJ5wBDRT39S7bV8beE9rcvVdWTY+FBCaU0vnQB+JhSi/BqF4kt1kdHljh+95
+	aQQuZwIXURzaMHXy+L0R4jBwtzOj+F7FUjlbkqoo+89O48UW1q0t0PVZjZzC99L/jKx25x1m0su
+	PqiD0+lfUOBH3ETgfJTjJAkD/61K/VKCkw614xKbQSjX7M1qA6xZpPrmKstKgxPThzj31nR4uqU
+	th/8MZFnRq9FQgrWapyss01F/e5o6GpgReNB2yrvg==
+X-Received: by 2002:a05:620a:261b:b0:93f:2d10:ea49 with SMTP id af79cd13be357-94a82dee1e0mr1690789085a.45.1796669067348;
+        Mon, 07 Dec 2026 10:44:27 -0800 (PST)
+X-Received: by 2002:a05:620a:261b:b0:93f:2d10:ea49 with SMTP id af79cd13be357-94a82dee1e0mr1690780585a.45.1796669066747;
+        Mon, 07 Dec 2026 10:44:26 -0800 (PST)
+Received: from ?IPV6:2001:1c00:c1f:2c00:fa97:33f5:8404:56d6? (2001-1c00-0c1f-2c00-fa97-33f5-8404-56d6.cable.dynamic.v6.ziggo.nl. [2001:1c00:c1f:2c00:fa97:33f5:8404:56d6])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5560a98be1sm111023866b.7.2026.12.07.10.44.24
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 10:44:25 -0800 (PST)
+Message-ID: <2df09fd4-179f-405c-b3fd-6471978ee0b9@oss.qualcomm.com>
+Date: Mon, 7 Dec 2026 19:44:24 +0100
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,481 +114,126 @@ List-Subscribe: <mailto:linux-gpio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+From: johannes.goede@oss.qualcomm.com
+Subject: Re: [PATCH RFT 01/19] ACPI: LPSS: Pass struct device * in clock
+ registration
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+        Konrad Dybcio <konradybcio@kernel.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
+        Ryan Chen <ryan_chen@aspeedtech.com>, Joel Stanley <joel@jms.id.au>,
+        Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Andrew Jeffery <andrew@codeconstruct.com.au>,
+        Billy Tsai <billy_tsai@aspeedtech.com>,
+        Tan Siewert <tan.siewert@9elements.com>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+        Matthias Brugger <matthias.bgg@gmail.com>,
+        Taichi Sugaya <sugaya.taichi@socionext.com>,
+        Takao Orito <orito.takao@socionext.com>,
+        =?UTF-8?Q?Duje_Mihanovi=C4=87?= <duje@dujemihanovic.xyz>,
+        Andrew Lunn <andrew@lunn.ch>,
+        Gregory Clement <gregory.clement@bootlin.com>,
+        Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+        Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>,
+        Abel Vesa <abelvesa@kernel.org>, Peng Fan <peng.fan@nxp.com>,
+        Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+        Pengutronix Kernel Team <kernel@pengutronix.de>,
+        Fabio Estevam <festevam@gmail.com>,
+        Santosh Shilimkar <ssantosh@kernel.org>,
+        Martin Tuma <martin.tuma@digiteqautomotive.com>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>, Lee Jones <lee@kernel.org>,
+        Jiawen Wu <jiawenwu@trustnetic.com>,
+        Mengyuan Lou
+ <mengyuanlou@net-swift.com>,
+        Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, Linus Walleij <linusw@kernel.org>,
+        Thierry Reding
+ <thierry.reding@kernel.org>,
+        Jonathan Hunter <jonathanh@nvidia.com>,
+        Geert Uytterhoeven <geert+renesas@glider.be>,
+        Magnus Damm <magnus.damm@gmail.com>,
+        Krzysztof Kozlowski <krzk@kernel.org>,
+        Sylwester Nawrocki <s.nawrocki@samsung.com>,
+        Chanwoo Choi <cw00.choi@samsung.com>,
+        Peter Griffin <peter.griffin@linaro.org>,
+        Alim Akhtar <alim.akhtar@samsung.com>, Nishanth Menon <nm@ti.com>,
+        linux-acpi@vger.kernel.org, linux-clk@vger.kernel.org,
+        linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org,
+        linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
+        imx@lists.linux.dev, linux-media@vger.kernel.org, mfd@lists.linux.dev,
+        netdev@vger.kernel.org, linux-gpio@vger.kernel.org,
+        linux-tegra@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+        linux-samsung-soc@vger.kernel.org,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
+ <20261207-topic-clk_chore_nulldev-v1-1-c6e928b44ea4@oss.qualcomm.com>
+ <axbjbUXrdCii_0qs@ashevche-desk.local>
+Content-Language: en-US, nl
+In-Reply-To: <axbjbUXrdCii_0qs@ashevche-desk.local>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA2NCBTYWx0ZWRfX9SsUhPq5OSQ9
+ aaB0lS1sV1D0uyeOJhnq8mqKF8PVEIEdy8ECZ9XpBgfw8S89qWxgmJfC38XmMUbLfcjLB8RLs0G
+ nO66XU2bsueZM6rYuwWVyMF2zrHxKegPnFORu1zkvkoMjZAhUqqpnp6ugVANETtt8hkaFt4Jggc
+ XkjEgMwIxGWWf8fZbFq3WK9WLozBYuProQsFw7jucB9sJqIFOlPwXPPsXDEoVdGCmS7+OzRJqoe
+ 5qzbU75vnGuVpls8sRxFFtsV3ww/41g/fDQM0UQsjfHh5ukHT2v/KPFXSRnJoL7kdvrsSci9v4A
+ 4JD4QQxtjPWG+F+qiHoOwJFpgBpTr53pqe3qNUHYmoCMexy+nFwa1ynqNUhf/AeimyYKSxcmUxV
+ pAxC2vWYHqS5ecb+H1pxpoQzBUz0ZOWMvrkH0BNJUyOMEfB+3A1GqNK7T2zK9mTD3AHADKZx0GB
+ ahbdKHWeWo8HOmLnPhQ==
+X-Proofpoint-GUID: LlBPpQKgDbpJpyfvA8wvaeG0ftp9-VSP
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA2NCBTYWx0ZWRfXwhTcmOYltlfL
+ xxtN7OEwz+CkYVzKrZa/oKXa0Tii1aNGXMFym7H8TmI4TFVR5+ICZZtis7S+isFkNDk2Mbr6qVZ
+ PfL3Bf0rg+3SCHTK9tpQT9QwTER4fw0=
+X-Proofpoint-ORIG-GUID: LlBPpQKgDbpJpyfvA8wvaeG0ftp9-VSP
+X-Authority-Analysis: v=2.4 cv=HtbjiETS c=1 sm=1 tr=0 ts=6b16fe8b cx=c_pps
+ a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=cVjT5PipJKXvpAtJYvsA:9
+ a=QEXdDO2ut3YA:10 a=PEH46H7Ffwr30OY-TuGO:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_03,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 bulkscore=0 lowpriorityscore=0 adultscore=0 clxscore=1011
+ phishscore=0 malwarescore=0 suspectscore=0 priorityscore=1501 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070064
+
+Hi,
+
+On 7-Dec-26 17:48, Andy Shevchenko wrote:
+> On Mon, Dec 07, 2026 at 05:40:38PM +0100, Konrad Dybcio wrote:
+>>
+>> Clock registration functions allow the clocks to be associated with
+>> their provider, e.g. to track their runtime PM state. Pass the nearby
+>> struct device ptr to enable that.
+> 
+> ...
+> 
+>> static int register_device_clock(struct acpi_device *adev,
+> 
+>>  	prv_base = pdata->mmio_base + dev_desc->prv_offset;
+>>  
+>>  	if (pdata->fixed_clk_rate) {
+>> -		clk = clk_register_fixed_rate(NULL, devname, parent, 0,
+>> +		clk = clk_register_fixed_rate(&adev->dev, devname, parent, 0,
+>>  					      pdata->fixed_clk_rate);
+>>  		goto out;
+> 
+> I'm not sure about this. I think for pure ACPI device we must have a platform
+> device as physical representation. ACPI device per se nowadays has to be
+> considered only as a virtual companion. Rafael will correct me, if I'm wrong.
+
+I believe you are correct. acpi_device-s really are firmware nodes which are
+also a device for mostly historical reasons, but acpi_device-s should not
+be used as parent-devices since they are really firmware nodes only.
+
+Regards,
+
+Hans
 
-Thank you for your contribution! Sashiko AI review found 20 potential
-issues to consider:
-- [High] hwmon: thermal zones in eio-hwmon are never unregistered on
-  removal
-- [Medium] hwmon: double-unregister UAF of devm cooling device in
-  fan_thermal_init()
-- [Medium] hwmon: stale ERR_PTR and freed pointers left in eio thermal
-  arrays on error
-- [Medium] hwmon: eio_fan_should_bind() cross-binds fan zones to
-  unrelated fan cdevs
-- [Medium] hwmon: wrong-width and host-endian pointers passed to PMC
-  byte transfers
-- [Medium] hwmon: eio-hwmon lacks MODULE_ALIAS or id_table for module
-  autoloading
-- [Medium] hwmon: thermal_zone_init() overwrites 60C throttle limit and
-  mishandles setup
-- [Medium] hwmon: eio-hwmon: hwmon_probe() runs thermal init when
-  CONFIG_THERMAL=3Dn
-- [Medium] hwmon: eio-hwmon: unchecked PMC transfers in
-  thermal_zone_init()
-- [Medium] hwmon: eio-hwmon: thermal_zone_device_disable() call is a
-  no-op
-- [Medium] hwmon: eio-hwmon: unlocked multi-step fan PMC ops race across
-  callbacks
-- [Medium] hwmon: eio-hwmon: eio_is_visible() exposes unsupported temp
-  trips and labels
-- [Medium] hwmon: (eio) cross-bound fan cdevs and duplicate thermal zone
-  names
-- [Medium] hwmon: (eio) undocumented racy fan_mode sysfs ABI and loose
-  input parsing
-- [Medium] hwmon: eio: thermal callbacks scan pointer arrays before
-  assignment
-- [Medium] hwmon: eio-hwmon: fan_thermal_init() adds undocumented
-  fan_mode attr post-add
-- [Low] hwmon: eio-hwmon: pmc_write() ignores inconsistent write flags
-- [Low] hwmon: eio-hwmon: label typo, unused PMC reads, missing docs and
-  changelog
-- [Low] hwmon: (eio) MFD layering overlap, missing docs, and incomplete
-  changelog
-- [Low] hwmon: eio-hwmon: fan_mode_store() prefix match accepts trailing
-  garbage
---
-
-commit 9a78c93a159fdf08119c8a6c338e5f9c1838dbaf
-Author: Ramiro Oliveira <ramiro.oliveira@advantech.com>
-
-hwmon: add Advantech EIO Hardware Monitor driver
-
-This commit adds the eio-hwmon platform driver for Advantech EIO embedded
-controllers, exposing voltage, current, temperature, fan, and intrusion
-sensors over PMC alongside temperature and fan thermal zones and fan
-cooling devices.
-
-> Add a hardware monitoring driver for Advantech EIO embedded controllers.
-> It communicates with the embedded controller through PMC using the eio_co=
-re
-> framework. Sensor values are accessed through dedicated PMC commands.
->
-> Designed as a child driver of the eio_core MFD driver and is automatically
-> probed when the core driver is loaded.
-
-[Severity: Low]
-Should this driver bundle thermal zones and fan cooling devices when
-drivers/mfd/eio_core.c already instantiates separate eio_thermal and eio_fan
-MFD cells?
-
-The commit message also omits the thermal zones, cooling devices, fan
-control, and custom fan_mode sysfs attribute added by this patch, and
-Documentation/hwmon/eio-hwmon.rst is missing as required by
-Documentation/hwmon/submitting-patches.rst.
-
-> diff --git a/drivers/hwmon/eio-hwmon.c b/drivers/hwmon/eio-hwmon.c
-> new file mode 100644
-> index 0000000000000..ca7518045a7ef
-> --- /dev/null
-> +++ b/drivers/hwmon/eio-hwmon.c
-> @@ -0,0 +1,1056 @@
-
-[ ... ]
-
-> +		  "oem0", "oem1", "oem", "oem3" },
-
-[Severity: Low]
-Is "oem" a typo for "oem2" in sen_info[TEMP].labels?
-
-Separately, fan_thermal_init() reads CTRL_PWM_HIGH and CTRL_PWM_LOW into
-unused pwm_hi/pwm_lo variables (failing init with -EIO if either read
-fails), sen_info[].name, sen_info[].item[], and thermal_trip.priv are never
-read, and hwmon_init() duplicates its sensor enumeration loop for FAN.  The
-missing Documentation/hwmon/eio-hwmon.rst and incomplete commit message
-also need updating.
-
-[ ... ]
-
-> +	{ TEMP,     0x20, 2, false }, { TEMP,	  0x21, 2, false },
-> +	{ TEMP,     0x30, 2, false }, { TEMP,	  0x31, 2, false },
-> +	{ TEMP,     0x40, 2, false }, { TEMP,	  0x41, 2, false },
-> +
-> +	{ FAN,      0x00, 1, false }, { FAN,      0x01, 1, false },
-> +	{ FAN,      0x02, 1, true  }, { FAN,      0x03, 1, true  },
-> +	{ FAN,      0x10, 1, false }, { FAN,      0x11, 1, true  },
-
-[Severity: Low]
-Why are TEMP controls 0x20..0x41 and FAN 0x10 (CTRL_VALUE) marked with
-write =3D false when eio_tz_change_mode(), eio_tz_set_trip_temp(),
-thermal_zone_init(), and eio_fan_cdev_set_cur_state() all pass them to
-pmc_write()?
-
-pmc_write() never checks eio_hwmon_ctrl_param[idx].write (nor WARN_ON(!data)
-as pmc_read() does), leaving the table metadata contradicting actual writes.
-
-[ ... ]
-
-> +	return pmc_write(eio->mfd, TEMP, i, ctrl, &val);
-> +}
-> +
-> +static int eio_tz_change_mode(struct thermal_zone_device *tzd,
-> +			      enum thermal_device_mode mode)
-> +{
-> +	struct eio_hwmon_dev *eio =3D thermal_zone_device_priv(tzd);
-> +	int trip, ret, i;
-> +
-> +	for (i =3D 0; i < EIO_MAX_TEMP; i++) {
-> +		if (eio->tzd[i] =3D=3D tzd)
-> +			break;
-> +	}
-> +	if (i >=3D EIO_MAX_TEMP)
-> +		return -ENODEV;
-> +
-> +	for (trip =3D 0; trip < TRIP_NUM; trip++) {
-> +		ret =3D pmc_write(eio->mfd, TEMP, i, ctrl_sts_map[trip], &mode);
-> +		if (ret)
-> +			return ret;
-> +	}
-
-[Severity: Medium]
-Can passing host-endian and wrong-width integer pointers to pmc_read() and
-pmc_write() corrupt values on big-endian hosts?
-
-The PMC wire format is little-endian, yet all 2-byte thermal accesses pass
-host-endian &u16 directly without cpu_to_le16()/le16_to_cpu().  In
-addition, eio_tz_change_mode() passes a 4-byte enum (&mode) and
-thermal_zone_init() passes a 4-byte int (&throttle_temp) to 2-byte writes
-(sending 0x00, 0x00 on big-endian), while thermal_zone_init() reads 1-byte
-CTRL_TYPE into 2-byte u16 name_idx (shifting non-zero indices into the MSB
-and failing the bounds check with -EINVAL).
-
-[ ... ]
-
-> +static bool eio_fan_should_bind(struct thermal_zone_device *tzd,
-> +				const struct thermal_trip *trip,
-> +				struct thermal_cooling_device *cdev,
-> +				struct cooling_spec *spec)
-> +{
-> +	struct eio_hwmon_dev *eio =3D thermal_zone_device_priv(tzd);
-> +
-> +	if (!eio)
-> +		return false;
-> +
-> +	for (int i =3D 0; i < EIO_MAX_FAN; i++) {
-> +		if (eio->fan_cdev[i] =3D=3D cdev)
-> +			return true;
-> +	}
-> +
-> +	return false;
-> +}
-
-[Severity: Medium]
-Does eio_fan_should_bind() bind each fan thermal zone to every previously
-registered fan cooling device instead of only its matching channel?
-
-Because tzd is never matched against the same index i, on boards with
-multiple fans fan_tzd[k] binds to fan_cdev[0..k].  Higher-indexed fan zones
-then drive lower-indexed fans' cooling devices and multiply periodic PMC
-polling traffic under the shared MFD eio->mutex.
-
-[ ... ]
-
-> +	for (mode_idx =3D 0; mode_idx < ARRAY_SIZE(names); mode_idx++) {
-> +		if (strncasecmp(buf, names[mode_idx], strlen(names[mode_idx])))
-> +			continue;
-
-[Severity: Low]
-Will this prefix match silently accept trailing garbage such as
-"StopGarbage" instead of returning -EINVAL?
-
-Using sysfs_match_string() (or verifying a NUL/newline terminator) would
-reject malformed inputs.
-
-> +		ret =3D pmc_read(eio->mfd, FAN, i, CTRL_CTRL, &ctrl);
-> +		if (ret)
-> +			return -EIO;
-> +
-> +		newc  =3D ctrl & FAN_SRC_MASK;
-
-[ ... ]
-
-> +		ret =3D pmc_write(eio->mfd, FAN, i, CTRL_CTRL, &newc);
-> +		return ret ? ret : count;
-> +	}
-
-[Severity: Medium]
-Can fan_mode_store() race with eio_fan_cdev_set_cur_state() and concurrent
-fan_mode_store() calls?
-
-eio_core_pmc_operation() only holds eio->mutex for one PMC command at a
-time, so multi-step sequences across fan_mode_store(),
-eio_fan_cdev_set_cur_state(), and eio_fan_cdev_get_cur_state() have no
-shared lock:
-
-CPU0                                  CPU1
-eio_fan_cdev_set_cur_state()
-  pmc_read(..., CTRL_CTRL, &ctrl)
-  /* mode =3D=3D CTRLMODE_MANUAL */
-                                      fan_mode_store("Stop")
-                                        pmc_read(..., CTRL_CTRL, &ctrl)
-                                        pmc_write(..., CTRL_CTRL, &newc)
-  pmc_write(..., CTRL_VALUE, &duty)   <-- writes duty in non-manual mode
-
-Concurrent fan_mode_store() calls also perform an unlocked read-modify-write
-on CTRL_CTRL, and eio_fan_cdev_get_cur_state() can read inconsistent mode
-and duty values.
-
-[ ... ]
-
-> +static DEVICE_ATTR_RW(fan_mode);
-
-[Severity: Medium]
-Should fan_mode be a custom sysfs attribute on the thermal cooling device at
-all when hwmon already defines pwm[1-*] and pwm[1-*]_enable?
-
-Documentation/hwmon/submitting-patches.rst prohibits undocumented
-non-standard attributes, fan_thermal_init() creates fan_mode via
-device_create_file() after device_register() (racing with udev) while
-overwriting driver_data on a thermal-core-owned struct device, and
-fan_mode_store() uses a prefix-only strncasecmp() that accepts trailing
-characters.
-
-> +static umode_t eio_is_visible(const void *drvdata, enum hwmon_sensor_typ=
-es type,
-> +			      u32 attr, int channel)
-> +{
-> +	const struct eio_hwmon_dev *eio =3D drvdata;
-> +
-> +	switch (type) {
-> +	case hwmon_in:
-> +		return (channel < EIO_MAX_IN && eio->in[channel].available) ? 0444 : 0;
-> +	case hwmon_curr:
-> +		return (channel < EIO_MAX_CURR && eio->curr[channel].available) ? 0444=
- : 0;
-> +	case hwmon_temp:
-> +		return (channel < EIO_MAX_TEMP && eio->temp[channel].available) ? 0444=
- : 0;
-> +	case hwmon_fan:
-> +		return (channel < EIO_MAX_FAN && eio->fan[channel].available) ? 0444 :=
- 0;
-> +	case hwmon_intrusion:
-> +		return (channel < EIO_MAX_INTRUSION && eio->intrusion.available) ? 044=
-4 : 0;
-> +	default:
-> +		return 0;
-> +	}
-> +}
-
-[Severity: Medium]
-Does eio_is_visible() expose tempX_crit, tempX_emergency, and *_label even
-when the channel lacks those trips or a valid label?
-
-eio_is_visible() ignores attr completely.  When a temperature channel lacks
-throttle or shutdown support and the EC returns 0 deci-Kelvin, eio_read()
-reports -273100 mC (-273.1 C) to userspace, and invalid or empty label_idx
-slots expose *_label files that fail with -EOPNOTSUPP or return empty
-strings.
-
-[ ... ]
-
-> +	throttle_temp =3D MILLI_CELSIUS_TO_DECI_KELVIN(60000);
-> +	pmc_write(mfd, TEMP, ch, CTRL_THROTTLE_HI, &throttle_temp);
-
-[Severity: Medium]
-Should thermal_zone_init() unconditionally overwrite CTRL_THROTTLE_HI to
-60 C during probe?
-
-This clobbers BIOS/firmware-configured throttle limits without checking
-THERM_STS_THROTTLE_AVAIL or CONFIG_THERMAL.  In addition, the subsequent
-trip reads ignore per-trip THERM_STS_*_AVAIL bits (as does
-eio_tz_change_mode() when writing all three ctrl_sts_map[] registers),
-thermal_zone_device_disable() is a no-op on a newly registered zone,
-hwmon_probe() calls thermal init even with CONFIG_THERMAL=3Dn, and the
-registered zone names collide with fan thermal zones.
-
-> +	pmc_read(mfd, TEMP, ch, CTRL_SHUTDOWN_HI, &hi_shutdown);
-> +	pmc_read(mfd, TEMP, ch, CTRL_POWEROFF_HI, &hi_poweroff);
-> +	pmc_read(mfd, TEMP, ch, CTRL_THROTTLE_HI, &hi_throttle);
-
-[Severity: Medium]
-What happens if one of these 2-byte pmc_read() calls fails after reading
-only the first byte?
-
-eio_core_pmc_operation() reads payload bytes one at a time and stops on
-error.  Because the return values are ignored and hi_shutdown, hi_poweroff,
-and hi_throttle are zero-initialized on the stack, a partial read leaves a
-non-zero low byte (1..255 deci-Kelvin) that gets registered as a bogus
-sub-zero Celsius trip point.
-
-[ ... ]
-
-> +	if (IS_ERR(eio->tzd[ch]))
-> +		return PTR_ERR(eio->tzd[ch]);
-> +
-> +	ret =3D thermal_zone_device_disable(eio->tzd[ch]);
-> +	if (ret)
-> +		goto err_zone;
-
-[Severity: Medium]
-Is this thermal_zone_device_disable() call a no-op?
-
-thermal_zone_device_register_with_trips() allocates the thermal zone with
-tz->mode =3D=3D 0 (THERMAL_DEVICE_DISABLED), so thermal_zone_device_set_mod=
-e()
-returns 0 early without calling eio_tz_change_mode().  The EC hardware trip
-enable registers are therefore never synchronized to the disabled state.
-
-[ ... ]
-
-> +err_zone:
-> +	thermal_zone_device_unregister(eio->tzd[ch]);
-> +	return ret;
-> +}
-
-[Severity: Medium]
-Do thermal_zone_init() and fan_thermal_init() leave ERR_PTR values and
-freed pointers stored in eio->tzd[], eio->fan_cdev[], and eio->fan_tzd[]
-when an error occurs?
-
-hwmon_probe() logs a warning and continues probing later channels.  Because
-the callbacks scan those arrays from index 0 and stop at the first pointer
-match, slab reuse of a freed thermal zone or cooling device for a later
-channel can match the failed earlier slot and route PMC commands to the
-wrong hardware channel or falsely bind an unrelated cooling device.
-
-[ ... ]
-
-> +	eio->fan_cdev[fan_id] =3D devm_thermal_cooling_device_register(eio->hwm=
-on,
-> +			sen_info[FAN].labels[name_idx], eio, &eio_fan_cdev_ops);
-> +	if (IS_ERR(eio->fan_cdev[fan_id]))
-> +		return PTR_ERR(eio->fan_cdev[fan_id]);
-
-[Severity: Medium]
-Will eio_fan_cdev_get_cur_state() deterministically fail with -ENODEV
-during registration because eio->fan_cdev[fan_id] is assigned only after
-devm_thermal_cooling_device_register() returns?
-
-devm_thermal_cooling_device_register() -> thermal_cooling_device_add()
-synchronously calls cdev->ops->get_cur_state() before returning, when
-eio->fan_cdev[fan_id] is still NULL, causing thermal_debug_cdev_add() to be
-skipped and eio_fan_should_bind() to miss cdev during
-thermal_cooling_device_init_complete().  Similarly,
-thermal_zone_device_register_with_trips() publishes sysfs and netlink
-notifications before eio->tzd[ch] or eio->fan_tzd[fan_id] is assigned,
-racing with callbacks.
-
-Passing a per-channel private struct containing the channel index and eio
-pointer as devdata avoids scanning the pointer arrays altogether.
-
-> +	dev_set_drvdata(&eio->fan_cdev[fan_id]->device, eio->fan_cdev[fan_id]);
-> +	ret =3D device_create_file(&eio->fan_cdev[fan_id]->device, &dev_attr_fa=
-n_mode);
-> +	if (ret)
-> +		goto cdev_err;
-
-[Severity: Medium]
-Does calling device_create_file() here race with udev on the newly
-registered cooling device?
-
-devm_thermal_cooling_device_register() calls device_add(&cdev->device) and
-emits KOBJ_ADD before returning, so userspace can see cooling_deviceX
-before fan_mode exists.  This also introduces an undocumented non-standard
-sysfs ABI on a thermal-core-owned device, overwrites its driver_data, and
-attaches the devm cooling device to eio->hwmon rather than &pdev->dev.
-
-> +	eio->fan_tzd[fan_id] =3D thermal_zone_device_register_with_trips(
-> +			sen_info[FAN].labels[name_idx],
-> +			trips, ntrips, eio, &eio_fan_tz_ops, &eio_thermal_params,
-> +			THERMAL_PASSIVE_DELAY, THERMAL_POLLING_DELAY);
-
-[Severity: Medium]
-Can registering fan and temperature thermal zones with raw overlapping
-labels ("cpu0", "sys0", "oem0", etc.) cause duplicate thermal zone names?
-
-When both a temperature sensor and a fan share a label,
-thermal_zone_get_zone_by_name() fails with -EEXIST.  Combined with
-eio_fan_should_bind() matching any fan_cdev[] without checking tzd,
-multi-fan and temp+fan configurations also cross-bind cooling devices across
-unrelated fan zones.
-
-[ ... ]
-
-> +thermal_err:
-> +	thermal_zone_device_unregister(eio->fan_tzd[fan_id]);
-> +cdev_err:
-> +	thermal_cooling_device_unregister(eio->fan_cdev[fan_id]);
-> +	return ret;
-> +}
-
-[Severity: Medium]
-Does cdev_err cause a double-unregister use-after-free of
-eio->fan_cdev[fan_id]?
-
-eio->fan_cdev[fan_id] is registered with
-devm_thermal_cooling_device_register(eio->hwmon, ...), so manually calling
-thermal_cooling_device_unregister() here frees cdev while leaving the
-devres release action armed on eio->hwmon.  Because hwmon_probe() ignores
-the error from fan_thermal_init() and succeeds, unbinding the driver later
-runs thermal_cooling_device_unregister() a second time on freed memory.
-
-[ ... ]
-
-> +	for (int i =3D 0 ; i < sen_info[TEMP].max ; i++) {
-> +		if (eio->temp[i].available) {
-> +			ret =3D thermal_zone_init(eio->mfd, eio, i);
-> +			if (ret)
-> +				dev_warn(eio->hwmon, "Failed to init thermal zone for channel %d: %d=
-\n", i, ret);
-> +		}
-> +	}
-> +	for (int i =3D 0; i < sen_info[FAN].max; i++) {
-> +		if (eio->fan[i].available) {
-> +			ret =3D fan_thermal_init(eio->mfd, eio, i);
-> +			if (ret)
-> +				dev_warn(eio->hwmon, "Failed to init fan thermal %d: %d\n", i, ret);
-> +	}
-> +}
-
-[Severity: Medium]
-Should these thermal init loops be guarded with IS_ENABLED(CONFIG_THERMAL)?
-
-Kconfig allows CONFIG_THERMAL=3Dn via "depends on THERMAL || THERMAL=3Dn", =
-in
-which case hwmon_probe() still writes CTRL_THROTTLE_HI to 60 C and performs
-PMC reads before the stub thermal registration functions return -ENODEV and
-emit dev_warn() for every channel.
-
-[ ... ]
-
-> +static struct platform_driver eio_hwmon_driver =3D {
-> +	.probe  =3D hwmon_probe,
-> +	.driver =3D {
-> +		.name =3D "eio_hwmon",
-> +	},
-> +};
-
-[Severity: High]
-Are the thermal zones registered in eio->tzd[] and eio->fan_tzd[] ever
-unregistered when the driver is unbound or unloaded?
-
-thermal_zone_init() and fan_thermal_init() use the non-devm
-thermal_zone_device_register_with_trips() with eio as devdata, and
-eio_hwmon_driver has no .remove callback nor any devm cleanup action.  On
-unbind or rmmod, devres frees eio and unmaps the module text while the
-thermal zones remain live with 2-second polling active, causing a
-use-after-free and crash on the next poll tick or sysfs read.
-
-> +module_platform_driver(eio_hwmon_driver);
-
-[Severity: Medium]
-Will eio-hwmon.ko autoload when built as a module without a
-MODULE_ALIAS("platform:eio_hwmon") or a platform_device_id table?
-
-drivers/mfd/eio_core.c instantiates the child with
-MFD_CELL_NAME("eio_hwmon"), so userspace module autoloading needs a matching
-platform modalias.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-upstream-v=
-3-v3-0-edf087ac8ae3@advantech.com?part=3D3
