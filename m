@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649223;
-	b=U2UZ5m6CMepdqA97z0MkFy3DH6WAM6T6KP3Mjn/f9aUw9qKwa4e7kfLMUyfOJlO6ozkj
-	 vcBh+LYt93dOgioziNboJsymGwUwEAcfhmFYjiJqfFs2RL2yTKXhxiwUSCqcbLJpzGZN+
-	 LArvNhFuoWNqLzI7iQsb+ycQ79lY8S0XBREPpjbLomJnFFJODDefRzQt13QZVY7+miUpG
-	 Kftu/RF0HdIbQS9wLSO3wT0tt+aed4oQB84M3PnAc5Q8KHzZaPemumGRgkov/uu3xaIeY
-	 nFxFjPFk63njwSk3i2I4jH0eH5AosjzYLCvoWn18Tp0chNzmoWe8VvbYU+f/awENZow==
+	t=1796649254;
+	b=4wY8+R0emtzNbCUpKBr6+oSsj1KN4LxX64fi/xe/6s9crKgf5xb3bFivcIO+Vg5BmKG/
+	 g09XG34EUcspSm9KwifRNPAEpQshNPAl6qHExZpEoGGMkpLE+NhFu0MFm0G5fMVasM3oo
+	 x+fg06fO5CkCyKPP4aXe41sp3OYonVQ+Wj3/1vEz146W44EPQtNakspswioY+JLba+h9o
+	 ToNWTSN8Z8mssNtrNVGcb9M5jTiM/1iig2KJOM/Y+5uJgCVckd5c/M/4OfwYQwzQUyMyE
+	 wWlkNLl3qtEy0REr3FfwJSa7b6O0iLwxb75Cta4g6uqGPwyRZKcFt217hLFltjzHVjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649223;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649254;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=XKihCKxvi7/sRad1bSN+Imfh27qKIEa14Z7ebXN+oEs=;
-	b=e3jZMy/oFVIz6iedugpbTKEIssaD+ogprrQxr0/2hFnEgNHU/EoqzOBjNHulHznBP365
-	 948JfDDIuLH/q5e2qWwn3DOMO53zL5Nh17XQakqK4kUntmbHcA0C+iTwNIMQ1dofjVtJq
-	 ttZhHG6ytYxi/szCqTmWHdnqzxPAaNSNYUXycHJE01UFhhDG4u+x58aU2esacnVsSwCny
-	 kgTemefby9D/rRV9ztWLJSyZPUe+a8ScJ6UcOYDYH4NygPsNwBMLLzeEdRmTdvIytUH5b
-	 LdMQ3rzEh/2QOuB5/lFk2rkZbL407oBd+T9EK6j8h1Wn5xHs5JBeENQnrJV+KqADYtQ==
+	bh=vPz9MKw751pin3bTvvzUnoMPJYu3KXkIToUNAhqYncw=;
+	b=5PkjLdG8JBfrkEuFFnOsZObdumEW5koX7tIl4N7nfZbtx5GTIoE/kJkGK6qkPP1UmyEB
+	 Aeg35l6co5UPGOX4rHQoR4maZEYD/ckLaGDPM0EHFKNdr7vGg11VLfLMKVSIEEiJxflTW
+	 phaOL1xwS1HkoxZgzXLJ4y25p48ouLIs/ivf73NEz5bFQe2LN/Nw9XI2PqU8oomge5cRR
+	 hLe/NA3tt2LD7oolqR3X9vZDBUHDKenQJc5NW6+e+VFc9QBXPgTy7xVbNpui7linDCiTx
+	 YaWnqQGSVH5aYpEV7e7YKcOTJjy2bN31WC9qXK/Xht/Ylg5HEH7pf7AyI0iK7CWa9Rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="C/n1TU+s";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FubQAjS6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7B4D606A31D;
-	Mon,  7 Dec 2026 13:13:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8919C606A31D;
+	Mon,  7 Dec 2026 13:14:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C/n1TU+s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B41E91F0093B;
-	Mon,  7 Dec 2026 13:13:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FubQAjS6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CA521F00936;
+	Mon,  7 Dec 2026 13:14:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796649223;
-	bh=XKihCKxvi7/sRad1bSN+Imfh27qKIEa14Z7ebXN+oEs=;
+	s=k20260515; t=1796649254;
+	bh=vPz9MKw751pin3bTvvzUnoMPJYu3KXkIToUNAhqYncw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=C/n1TU+sITedyQJKAcXRsGtpYp0EgsKR+3aqrVyHOQl/vQUCJ/QOeHVlHFBdHlf13
-	 Mopl0v9oyed2u5vNDR6zZlGooGPQ6GC0/J91iIPqIBKlHm9p4gUV+e6lNPTzL0LSIm
-	 u58RnC2Kt23oEBZRheTNTHILEAWj0DgaGuipKpS9AD6wRkcEaxTD13dbgwGfQ4x4WP
-	 u182spI9Hhnga/YBm50tmbuwBBeivijga2S8n5LdpoCiMFaG79QCw1DYxvHGqsFnBx
-	 HxsRcA9Gv0OZGsBNBWnF2TKtd+aGQY7Kd4VBSa+s26XeCWfXGxdUXPFjj21KbjXBjr
-	 1jJyAEv+ZsMtQ==
-Date: Mon, 7 Dec 2026 21:13:39 +0800
+	b=FubQAjS6FNdUrVodg2bcej00JqL6HZApOBeVee6RYZ7tA/O332BiCQCQoJLODfTVc
+	 VWs5yeJ8ntpJEHbpTdjWIzwATSNXNjp8M2FltqXCqQSHI415D/Jf6jrJSdLAZs7FVL
+	 2o4CfiEKKTLhyfMFZOSIaxh5SjzyWuvOTOLk15GaprGaH3rnHpgRMZmJ170ItJcECi
+	 Xoy18KPgvZEdjXzOHYSChBv9QzZVffkxqVji8VGfAQPnepjD9niuferOnlyOO8pqZv
+	 V8PvW3s3Kx0dISwfZhql7BgcaZBX8f4cC4cfAduhqUnR3q2JFzQdUMivhk/iid6/F5
+	 V4GLjW9mTxZKw==
+Date: Mon, 7 Dec 2026 21:14:10 +0800
 From: Tzung-Bi Shih <tzungbi@kernel.org>
 To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Cc: Linus Walleij <linusw@kernel.org>,
@@ -50,11 +50,11 @@ Cc: Linus Walleij <linusw@kernel.org>,
 	Stephen Boyd <swboyd@chromium.org>, patches@opensource.cirrus.com,
 	linux-gpio@vger.kernel.org, chrome-platform@lists.linux.dev,
 	stable@vger.kernel.org
-Subject: Re: [PATCH 3/6] gpio: tps65910: Fix firmware node reference count
+Subject: Re: [PATCH 4/6] gpio: twl6040: Fix firmware node reference count
  underflow
-Message-ID: <axaxAxpDQ0TwvbBc@tzungbi-laptop>
+Message-ID: <axaxIrR14lUs5028@tzungbi-laptop>
 References: <20261202-gpio-arizona-fwnode-fix-v1-0-3899179bf9d1@gmail.com>
- <20261202-gpio-arizona-fwnode-fix-v1-3-3899179bf9d1@gmail.com>
+ <20261202-gpio-arizona-fwnode-fix-v1-4-3899179bf9d1@gmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -66,10 +66,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202-gpio-arizona-fwnode-fix-v1-3-3899179bf9d1@gmail.com>
+In-Reply-To: <20261202-gpio-arizona-fwnode-fix-v1-4-3899179bf9d1@gmail.com>
 
-On Wed, Dec 02, 2026 at 10:45:48PM -0800, Dmitry Torokhov wrote:
-> tps65910_gpio_probe() attaches the parent MFD device's firmware node to
+On Wed, Dec 02, 2026 at 10:45:49PM -0800, Dmitry Torokhov wrote:
+> gpo_twl6040_probe() attaches the parent MFD device's firmware node to
 > the child platform device using device_set_node() without taking a
 > reference. On teardown, platform_device_release() drops a firmware node
 > reference and removes any attached software node, underflowing the
