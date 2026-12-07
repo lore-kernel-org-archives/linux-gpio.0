@@ -1,61 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796670080;
-	b=YPMu1+QqWsTIdVD7yilrUWSzR/vO/o0Q5svqymajSK7PaNF+u3hfPECvdCg28uxH1P5T
-	 GANHAZMEhVjjb079TMM4ie1+UJGj7eBPQg9fcSnmeG1iiKBHw9OQ9W0HnVKwRTukvxNKU
-	 wTPQ4Mwl0+Mi+QsNyYyMuLZzKjY/2NrEleGJIMqEi5MRaClzfZeWxXQiN8OzaATVAJMz7
-	 jh8Aof7QTfigBbk/38rOpFVzx+1e9LaTtmacvgIb6wxbt8hH2VKL1WwV1UTI38HdFWLL+
-	 f4qLjk2uNK2sVJD+kPkGyu+m3yeFhtEgt4D/WhfhdSYMspIp8Gq5LH6syjID20fSvHg==
+	t=1796670290;
+	b=Qp9XZzxcXRXapQ4O3DrHvcTWAJer6Jy1RKpZ67kjdTXE3muuoArICdFZjukimWYhTsjs
+	 H46cKOp+RJTuhqMevFqvoiERbudB4wTjEyY2kGftjbK4C3cQ2BCM8NIr7/DiyjxZBo+vM
+	 VOoJHn5yXIfYxn6R3Km1ocf2blkle5sWUzW7iMnJjv7DmQkKrIqsv32gBRNjT7QOluILM
+	 PFOdxi6P77BmjSIFLCyL37AV2h/PK0czSt6eAXoG4pPfN0ubYuEoI33dDSWYLvZ4lSQKR
+	 etUPxdQtIM9Y20zTuVHv+wpPBXC0ekd0EdzRAY2pdfi6meINTM9qbEGtEu/lxl2pOXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670080;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Fb3ZT5speJ3gH2RkV02c3GTlbUdM4oTgpbWYdqd975Q=;
-	b=rLYVIwWyKeaSz/LotLxPTfahiF8SzXK8uvRnkm2I1lCCz1bgbH0qniun1TQ1qnLqtwm/
-	 fkdG6dv//jWlVRxkk1bg+h0giSiZOxTCIKE0uHcfkhqXX5SBI0BDMX499i+n7BYuytOC9
-	 t56O94iYdPoWGOtWgYtlOAuu+tLJNgbTGnfsmNFZgibbduKtE4l2568ZO5SAQQ2ZqZf8c
-	 k48APwXR/tF5d9z3/P2Cinv2C+vcrhSKEjPhRrSU1+t6CUMOtHy2OeiWs82zmXXxefhqr
-	 Fm+WyDVk/XC3eo3Q6JkgHgkHeU/IKasU8fvZCXto9UqxgdsguhRjtgilR6Sf6GdFvoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796670290;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=hQRlN46iBdfbDEAoOQ1cyxl9EvEaYmZuwiHzPjTyQsA=;
+	b=bOOHYYUkuvuxr78oXwRidg0doh8Z15LPEJUyzLUBsh+R53e9iYKfKBzKLqoqthiOk3Io
+	 /dMqVmFIx6dyVRXmnF7djQph7oL6pL3qKMyJiLempdrLw7X+iah7PgS7pUzVYJjGPm0kS
+	 Llo/yF3yGOBBKk+WWoXVSYluCKn9kh46N4XsCSswUKJ2B4VEBu3z4YOFmP1yUv+cZQKkx
+	 As0eod1fibxKY0FZPYnx6S+wJGveH2nuXShNp+KDZsbYwDGn+P/Ni7LuOWciWwnvjyN1V
+	 sdOBr4xjJSwKOBYzYp38MAkaoPgi7fkcApL/AGm97dR5Z6Tc5BXiRJKhrrjsOf4i/aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=byfO1ZY8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lAVkg5WJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D92D606A338;
-	Mon,  7 Dec 2026 19:01:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7327B606A339;
+	Mon,  7 Dec 2026 19:04:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=byfO1ZY8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 049111F00A04;
-	Mon,  7 Dec 2026 19:01:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lAVkg5WJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CEFB1F00A11;
+	Mon,  7 Dec 2026 19:04:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796670080;
-	bh=Fb3ZT5speJ3gH2RkV02c3GTlbUdM4oTgpbWYdqd975Q=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=byfO1ZY8v4rdw5tbmwAuIcbNlPhJhuChz4IL+Uu8JEzIqreIOIrMviz4f1WiX8TDV
-	 +V9ouo0QrteTwgbBIL5U7hWf7OIk5R9b0CElOQdbY+lglKWsdgT3Y0rcSfIdA2aQQ6
-	 ccfrHe6uFOdcBuHx78zeWEcqMkHJpZRZGoHcF+4fWDRmcRN6zdBRHn2yIwzo2U+PC0
-	 SOv5ZQ3iapk9+GzMaMHMZHywV3jEDUXnfu3xCn53cclTeqrhmCIlLOpYd1NPNNvwlM
-	 VkhiDM7pVoBkHaYFJpbUnKxXyOK/QYfUqdv6wh6X7TVIGzSQjGwQzvv+J8OtvhBgvW
-	 rg6jlvongUK8g==
-Date: Mon, 7 Dec 2026 13:01:18 -0600
-From: Rob Herring <robh@kernel.org>
-To: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Cc: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Emanuele Ghidoli <emanuele.ghidoli@toradex.com>,
-	Andy Shevchenko <andy.shevchenko@gmail.com>,
-	Francesco Dolcini <francesco.dolcini@toradex.com>,
-	linux-gpio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/5] dt-bindings: gpio: Split fcs,fxl6408 from
- trivial-gpio and add diodes,pi4ioe5v6408
-Message-ID: <20261207190118.GA2455568-robh@kernel.org>
-References: <20261126180315.98034-1-gianfranco.mariotti94@gmail.com>
- <20261126180315.98034-3-gianfranco.mariotti94@gmail.com>
+	s=k20260515; t=1796670290;
+	bh=hQRlN46iBdfbDEAoOQ1cyxl9EvEaYmZuwiHzPjTyQsA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=lAVkg5WJX6dVYGlLWdO1qktHdjcUlLYrCUGzS9dRPP/0h9J//3TjzheVyb7xexoL5
+	 63jGSezvkDP6KtW1MSSzLU9ILwWebnygCiyG2yKPEepPQGTN1emY++VMrJ50+2Sfwr
+	 Mp/ZPR8NT8E2nLqpliq2eiXwje9aaVYAiFPzEvbIl9fOa7fA7zK9BULpMS+Ne7BnJk
+	 hLeO0+i5SkyNdZSo2P/OWDKJwHhqgREm0aRywxUvmGT05EFyahMEr8XeEqg+EN1tdk
+	 G6L2as3HGHBB8bfksqcfOD8jrKWcVFSGPKazOnyNVt/d7s4UhTytxR3GOkyHsuNOdT
+	 obcZ3syiiwCrA==
+Message-ID: <sashiko-outbox-254816@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 5/6] backlight: add Advantech EIO Backlight driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ramiro Oliveira" <ramiro.oliveira@advantech.com>
+Cc: mfd@lists.linux.dev, linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-watchdog@vger.kernel.org, lee@kernel.org
+In-Reply-To: <20261207-upstream-v3-v3-5-edf087ac8ae3@advantech.com>
+References: <20261207-upstream-v3-v3-0-edf087ac8ae3@advantech.com>
+ <20261207-upstream-v3-v3-5-edf087ac8ae3@advantech.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 19:04:49 +0000
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -64,151 +59,205 @@ List-Subscribe: <mailto:linux-gpio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261126180315.98034-3-gianfranco.mariotti94@gmail.com>
 
-On Thu, Nov 26, 2026 at 07:03:12PM +0100, Gianfranco Mariotti wrote:
-> The Fairchild FXL6408 and its pin- and register-compatible second source
-> Diodes Incorporated PI4IOE5V6408 provide an active-low hardware reset
-> input, dual power rails (I2C bus and GPIO port bank), and an open-drain
-> interrupt output.
-> 
-> Move fcs,fxl6408 out of trivial-gpio.yaml back into a dedicated schema
-> to document reset-gpios, power supplies, and interrupt controller
-> properties, and add the diodes,pi4ioe5v6408 compatible with fallback to
-> fcs,fxl6408.
-> 
-> Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-> ---
->  .../devicetree/bindings/gpio/fcs,fxl6408.yaml | 97 +++++++++++++++++++
->  .../bindings/gpio/trivial-gpio.yaml           |  1 -
->  2 files changed, 97 insertions(+), 1 deletion(-)
->  create mode 100644 Documentation/devicetree/bindings/gpio/fcs,fxl6408.yaml
-> 
-> diff --git a/Documentation/devicetree/bindings/gpio/fcs,fxl6408.yaml b/Documentation/devicetree/bindings/gpio/fcs,fxl6408.yaml
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] backlight: eio_bl: 1-byte PMC read into int props->brightness
+  in bl_init()
+- [Medium] mfd: eio_core: pmc_clear() checks IBF instead of OBF before
+  draining data
+- [Medium] backlight: eio_bl missing platform module alias for
+  autoloading
+- [Medium] backlight: eio_bl bl_probe() returns 0 on failure and leaks
+  devm memory
+- [Low] backlight: eio_bl bl_init() performs unused PMC reads into
+  write-only fields
+--
+
+commit 65660d8d4e76ee3f41e442c21d9faf2c0c03ec23
+Author: Ramiro Oliveira <ramiro.oliveira@advantech.com>
+
+backlight: add Advantech EIO Backlight driver
+
+This commit adds a backlight controller driver for Advantech EIO embedded
+controllers, communicating through PMC operations provided by the eio_core
+MFD driver.
+
+> diff --git a/drivers/video/backlight/eio_bl.c b/drivers/video/backlight/e=
+io_bl.c
 > new file mode 100644
-> index 0000000000000..5977aa026ec14
+> index 0000000000000..95bd963d7a219
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/gpio/fcs,fxl6408.yaml
-> @@ -0,0 +1,97 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/gpio/fcs,fxl6408.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Fairchild FXL6408 I2C GPIO Expander
-> +
-> +maintainers:
-> +  - Emanuele Ghidoli <emanuele.ghidoli@toradex.com>
-> +
-> +properties:
-> +  compatible:
-> +    oneOf:
-> +      - items:
-> +          - const: diodes,pi4ioe5v6408
-> +          - const: fcs,fxl6408
-> +      - const: fcs,fxl6408
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  "#gpio-cells":
-> +    const: 2
-> +
-> +  gpio-controller: true
-> +
-> +  gpio-line-names:
-> +    minItems: 1
-> +    maxItems: 8
-> +
-> +  interrupts:
-> +    maxItems: 1
-> +
-> +  interrupt-controller: true
-> +
-> +  "#interrupt-cells":
-> +    const: 2
-> +
-> +  reset-gpios:
-> +    maxItems: 1
-> +    description: Active-low GPIO connected to the RESET pin.
-> +
-> +  vcc-supply:
-> +    description: I2C-bus interface power supply (VCC / VDD(I2C_bus)).
-> +
-> +  vddio-supply:
-> +    description: GPIO port power supply (VDDIO / VDD(P)).
-> +
-> +  wakeup-source: true
-> +
-> +dependencies:
-> +  interrupt-controller: [ interrupts ]
-> +  "#interrupt-cells": [ interrupt-controller ]
+> +++ b/drivers/video/backlight/eio_bl.c
+> @@ -0,0 +1,214 @@
 
-The core schema enforces this. Drop.
+[ ... ]
 
-> +  wakeup-source: [ interrupts ]
+> +static int pmc_read(struct device *mfd, u8 ctrl, u8 dev_id, void *data)
+> +{
+> +	struct pmc_op op =3D {
+> +		.cmd       =3D PMC_BL_READ,
+> +		.control   =3D ctrl,
+> +		.device_id =3D dev_id,
+> +		.payload   =3D (u8 *)data,
+> +		.size      =3D (ctrl =3D=3D BL_CTRL_FREQ) ? 4 : 1,
+> +	};
 > +
-> +patternProperties:
-> +  "^(hog-[0-9]+|.+-hog(-[0-9]+)?)$":
+> +	return eio_core_pmc_operation(mfd, &op);
+> +}
 
-Please pick 1 of the 2 naming conventions. The 1st one would be my 
-preference.
+[Severity: Medium]
+Does pmc_clear() in the parent MFD driver check the wrong status bit before
+draining stale EC output?
 
-> +    type: object
-> +    required:
-> +      - gpio-hog
+Every pmc_read() and pmc_write() calls eio_core_pmc_operation(), which calls
+pmc_clear() from commit "mfd: add Advantech EIO driver":
+
+drivers/mfd/eio_core.c:pmc_clear() {
+	...
+	/* Check if input buffer blocked */
+	if ((pmc_read_status(dev, id) & EIO_PMC_STATUS_IBF) =3D=3D 0)
+		return;
+
+	/* Read out previous garbage */
+	if (regmap_read(eio->map, eio->pmc[id].data, &val))
+	...
+}
+
+When a previous EC transaction times out or leaves an unread byte waiting in
+the output buffer (OBF set, IBF clear), pmc_clear() returns early without
+reading pmc[id].data.  The next backlight read then immediately sees OBF set
+and consumes the stale byte instead of the new command's response.  It looks
+like pmc_clear() should test EIO_PMC_STATUS_OBF instead of EIO_PMC_STATUS_I=
+BF.
+
+[ ... ]
+
+> +	ret =3D pmc_read(dev, BL_CTRL_DUTY, id, &props->brightness);
+> +	if (ret)
+> +		return ret;
+
+[Severity: Medium]
+Can this 1-byte PMC read corrupt props->brightness?
+
+props->brightness is a 4-byte int initialized to THERMAL_MAX (100) in
+bl_probe(), and pmc_read() writes only a single byte to
+((u8 *)&props->brightness)[0].  Because neither MFD_EIO nor BACKLIGHT_EIO
+restricts builds to little-endian architectures, on big-endian hosts this
+overwrites the most significant byte while leaving 0x64 in the low byte,
+corrupting the initial brightness.
+
+Even on little-endian hosts, skipping a local u8 temporary and not clamping
+to THERMAL_MAX allows an EC value above 100 to leave props->brightness above
+props->max_brightness.  Separately, the BL_CTRL_FREQ read below writes a
+4-byte little-endian EC payload directly into host-endian u32
+eio_bl->bri_freq without le32_to_cpu().  Reading BL_CTRL_DUTY into a local
+u8 and clamping it to THERMAL_MAX would avoid the endianness and bounds bug=
+s.
+
 > +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - gpio-controller
-> +  - "#gpio-cells"
+> +	ret =3D pmc_read(dev, BL_CTRL_INVERT, id, &eio_bl->bri_invert);
+> +	if (ret)
+> +		return ret;
 > +
-> +additionalProperties: false
+> +	ret =3D pmc_read(dev, BL_CTRL_FREQ, id, &eio_bl->bri_freq);
+> +	if (ret)
+> +		return ret;
 > +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/gpio/gpio.h>
-> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +	ret =3D pmc_read(dev, BL_CTRL_ENABLE_INVERT, id, &eio_bl->bl_power_inve=
+rt);
+> +	if (ret)
+> +		return ret;
+
+[Severity: Low]
+Are these three PMC reads needed if bri_invert, bri_freq, and bl_power_inve=
+rt
+are never read anywhere in the driver?
+
+Each pmc_read() holds the parent MFD's shared eio->mutex across polled byte
+transfers, and an EC error on any of these unused controls aborts backlight
+registration.  Dropping these reads and the write-only fields (along with
+status and enabled, which are only used locally in bl_init()) would also let
+pmc_read() and pmc_write() take a fixed 1-byte u8 * instead of void *.
+
+As minor cleanups, BACKLIGHT_EIO in drivers/video/backlight/Kconfig
+redundantly depends on BACKLIGHT_CLASS_DEVICE inside an existing
+if BACKLIGHT_CLASS_DEVICE block, linux/uaccess.h, linux/mfd/core.h, and the
+BL_ENABLE_* macros are unused, and THERMAL_MAX is a misleading name for the
+maximum backlight duty.
+
+[ ... ]
+
+> +		eio_bl =3D devm_kzalloc(dev, sizeof(*eio_bl), GFP_KERNEL);
+> +		if (!eio_bl)
+> +			return -ENOMEM;
 > +
-> +    i2c {
-> +        #address-cells = <1>;
-> +        #size-cells = <0>;
+> +		eio_bl->mfd =3D dev->parent;
+> +		eio_bl->id  =3D id;
 > +
-> +        gpio@43 {
-> +            compatible = "diodes,pi4ioe5v6408", "fcs,fxl6408";
-> +            reg = <0x43>;
-> +            gpio-controller;
-> +            #gpio-cells = <2>;
-> +            interrupt-parent = <&gpio1>;
-> +            interrupts = <5 IRQ_TYPE_LEVEL_LOW>;
-> +            interrupt-controller;
-> +            #interrupt-cells = <2>;
-> +            reset-gpios = <&gpio1 6 GPIO_ACTIVE_LOW>;
-> +            vcc-supply = <&reg_1v8>;
-> +            vddio-supply = <&reg_3v3>;
-> +            gpio-line-names = "Wi-Fi_W_DISABLE", "Wi-Fi_WKUP_WLAN",
-> +                              "PWR_EN_+V3.3_WiFi_N", "PCIe_REF_CLK_EN",
-> +                              "USB_RESET_N", "USB_BYPASS_N", "Wi-Fi_PDn",
-> +                              "Wi-Fi_WKUP_BT";
-> +        };
-> +    };
-> diff --git a/Documentation/devicetree/bindings/gpio/trivial-gpio.yaml b/Documentation/devicetree/bindings/gpio/trivial-gpio.yaml
-> index fe9b14a72d698..aca42dd1ad20a 100644
-> --- a/Documentation/devicetree/bindings/gpio/trivial-gpio.yaml
-> +++ b/Documentation/devicetree/bindings/gpio/trivial-gpio.yaml
-> @@ -21,7 +21,6 @@ properties:
->            - cirrus,ep7209-gpio
->            - cznic,moxtet-gpio
->            - dlg,slg7xl45106
-> -          - fcs,fxl6408
->            - fsl,ls1046aqds-fpga-gpio-stat-pres2
->            - fsl,lx2160ardb-fpga-gpio-sfp
->            - gateworks,pld-gpio
-> -- 
-> 2.25.1
-> 
+> +		ret =3D bl_init(eio_bl, id, &props);
+> +		if (ret) {
+> +			dev_dbg(dev, "%d No Backlight %u enabled!\n", ret, id);
+> +			continue;
+> +		}
+> +
+> +		snprintf(name, sizeof(name), "%s%u", pdev->name, id);
+> +
+> +		bl =3D devm_backlight_device_register(dev, name, dev, eio_bl, &bl_ops,=
+ &props);
+> +		if (IS_ERR(bl)) {
+> +			ret =3D PTR_ERR(bl);
+> +			if (ret =3D=3D -EPROBE_DEFER)
+> +				return ret;
+> +
+> +			dev_err(dev, "register %s failed: %d\n", name, ret);
+> +			continue;
+> +		}
+> +	}
+> +
+> +	return 0;
+
+[Severity: Medium]
+Should bl_probe() return an error when no backlight channel is registered,
+and free unused eio_bl allocations?
+
+If bl_init() fails or devm_backlight_device_register() returns an error oth=
+er
+than -EPROBE_DEFER, the loop continues without calling devm_kfree(dev, eio_=
+bl)
+and bl_probe() still returns 0.  On boards with no enabled backlight channe=
+ls
+or on registration failures, bl_driver stays bound with zero backlight
+devices registered and the abandoned eio_bl allocations remain pinned in
+devres until unbind.  Freeing eio_bl on skip (or allocating after bl_init())
+and returning an error when no backlight was registered would fix both.
+
+[ ... ]
+
+> +static struct platform_driver bl_driver =3D {
+> +	.probe  =3D bl_probe,
+> +	.driver =3D {
+> +		.name =3D "eio_bl",
+> +	},
+> +};
+> +
+> +module_platform_driver(bl_driver);
+> +
+> +MODULE_AUTHOR("Wenkai Chung <wenkai.chung@advantech.com.tw>");
+> +MODULE_AUTHOR("Ramiro Oliveira <ramiro.oliveira@advantech.com>");
+> +MODULE_DESCRIPTION("Backlight driver for Advantech EIO embedded controll=
+er");
+> +MODULE_LICENSE("GPL");
+
+[Severity: Medium]
+Will eio_bl autoload when CONFIG_BACKLIGHT_EIO is built as a module?
+
+eio_core registers this child via MFD_CELL_NAME("eio_bl"), which emits a
+MODALIAS=3Dplatform:eio_bl uevent, but bl_driver has neither
+MODULE_ALIAS("platform:eio_bl") nor a platform_device_id table with
+MODULE_DEVICE_TABLE(platform, ...).  Without one, udev/kmod cannot load
+eio_bl.ko automatically when eio_core probes.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-upstream-v=
+3-v3-0-edf087ac8ae3@advantech.com?part=3D5
