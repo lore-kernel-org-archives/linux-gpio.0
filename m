@@ -1,94 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=98.137.65.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796682040;
-	b=IWPKKwROsYskq+41x4AbUKehAVT9iHlF/PNti7cTvoZjq+sSXpKCxYIcyI56+Q6hC5gm
-	 jXmP6qERjTh3X8jIalrtdO+Uij72Sp/6gEP6ommAMrk3uoTG0+zgxz7NHNYgffxZFN4Jm
-	 +Ak1bVscbnJ9P18W0b6H3nYDZYWuyFbMMMiGNCOOVid9/CD0rBMziMSVjP8CvLk9IzWja
-	 d4n6pfQuN3uxGQvdbp1vTBKew/m/BmwCo5mhZX4MEzbIEkxgfDCvnw4gOsJpMKErCNgZD
-	 qD76zVlR3uo3eAID0rjlY51n09aHIUKKT4u5P4pDhOZFr+sd0ADn1hAwZIBWEHBFqZg==
+	t=1796683380;
+	b=gai8QyuybUAbjDxgucbQo1x1quv0/4cEJdQW7d4wLl8MjQVfI2x+o0LXqE6bWrR4tkgi
+	 vSzmGjzR7DKbe2H8ysy5hMPU5S4hUeWhRkVv+G8dfZo2wLqRbrM2IKHy2X3cPvEgW7aRB
+	 qtj/BmMaltWzb7ykxoI3erXpmFcGGJ7ceVGJsux5y38n6d9XqrP59zbn6u59NkjLeJqA2
+	 vCviA/WgPcE7GJLWVYR8cvLHUiZRfxlEEtEFO+kM1ZQavzzleFSjGRVC/9tFmGpoOK11D
+	 CWAy7M/pyPNkyarVowTU3/ZfaBWl96Ncq9stBRQ1lDvo6afJtxS7+I9ge3AzWRSolNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796682040;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:Content-Type:Message-ID:Date:
-	 MIME-Version:User-Agent:From:Subject:To:Cc:Content-Language:
-	 References:X-Mailer;
-	bh=8vIcS/W+vrDSyM8FKO71yoRXjelG0KK2eLPAo2N1uAs=;
-	b=W5bXZIRJXlRT2VnKZFjSVAj6jqxwKJcaksG7SvA92TwNu10o3qx8Ee7SzHerxk3ByRv5
-	 uLSADLt2y3qVckMbZfWP84xp/3WEG/ntLIcYjX11JI2q5SmdjR0kHSQuVHdlC44v1KT+p
-	 rs2vAdq017i0lJQTo7N8FWEDTLiuu0k4mW+wDu2CejcDWSaswe/hUGPp6JuX8iA4rRVhA
-	 e7HhzJyNXvsb3VgLp9VgDFfWdz4yQtCrsqOp4Vnqkgh5ntyxvWR1UXphcIMVX5Sw7UVWt
-	 d6qKfg2Bh/DafmdPtQEQLANDSnsRzDMvdm0m050VUvu2ffYTZy34iiq+HnP4O12fodg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796683380;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=xGntNIHGy/lwDdTOWOGiAxS9FqdkTACUOW1fkAQQ9pM=;
+	b=cSc6ugnxkDe2paFNWdCqoGMMntMBExwBachD+vrf/TRdXCWFyqc5roLZPMjMepouzzBq
+	 rXHcDZI6ztITnuSNaQF03pYktu/Ng1uJd14Lg0JzYGWOzCM2pmPX+LhNW1xKcdTQF/WDJ
+	 +BvLYOXR9vLNxcTHpGjf23ITSYyN7g0y63DCkcioJmF569+fFMmVtvYUC0/t3jVOfR5/o
+	 ZG/3CZ4D1qs2xW2eNdKt2tj9BELiua2QCBR7voLXzNHi3FKvaCiU9/+/hUJ16aW1CHa+U
+	 0TnY45M0715G76glDjkMYx35YKM64t4ZM3HsAjHYd68RvUDczz7QdfNLQEZ6AaTmVqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=aol.com;
-	spf=pass smtp.mailfrom=aol.com;
-	dkim=pass header.d=aol.com header.i=@aol.com header.a=rsa-sha256 header.s=a2048 header.b="QUwT/0ne";
-	arc=none smtp.remote-ip=98.137.65.147
-Received: from sonic309-21.consmr.mail.gq1.yahoo.com (sonic309-21.consmr.mail.gq1.yahoo.com [98.137.65.147])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCRgvtb8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E8A2606A33E
-	for <linux-gpio@vger.kernel.org>; Mon,  7 Dec 2026 22:20:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E8A2606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=aol.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aol.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F7AF606A31D;
+	Mon,  7 Dec 2026 22:43:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=aol.com header.i=@aol.com header.a=rsa-sha256 header.s=a2048 header.b=QUwT/0ne
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aol.com; s=a2048;
- t=1796682038; bh=8vIcS/W+vrDSyM8FKO71yoRXjelG0KK2eLPAo2N1uAs=;
- h=Content-Type:Date:From:Subject:To:Cc:References:From:Subject:Reply-To:Content-Type;
- b=QUwT/0neq5cK+keJf6yqjzcDVQ/MyUR7v/uhiCIzb+/O0fiG3SDpXTpYkZSdUtIALlkJqVMrlHT
- BOzltBt2PYIK0osJqggS7tgSDUI0JM3HyV6nDv9qLynv8PtppUzL85qgYLMev9T43tVvRQJYpn3E8
- jkyuVmgnaMsLkCUmI2uuBfmTYGw0rJcz7nKnKXPelQ+0NCcDLhGes8gpu68TXhZ/TjyFF2AtaRnDt
- taYztJCrBA0dHyQ9Fr0VO/PSCweJXcMj9amdg9mRDrH3X9BAJOs2Ih2CocX+xudaH4JGAtvWyTJ00
- /OmpbLwbW5iijrp8BZjCAp2cSX23LAg8Pvrw==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1796682038; bh=QBe6cR2SMim3PvU9Qz9obhZgspBkprjpVLdehAXVhge=;
- h=X-Sonic-MF:Date:From:Subject:To:From:Subject; b=gjBMTEBCGtznWFZ12twK0Jt7qvh
- vL4dWn0Izpe2tJC3X1Q9HAjeXIRs0BFgSFzfvS7f4oOjSmrYHvlfQpuRJ6uwLpcAZhQuQhAWsRJs4
- WLAUTmmmS1PS16pJ38DO/ClnM6iidHC9NH02DPoO5u/AE+kKm16uexlwyNgdgNYh30torFehpeArc
- 17svETA2kWw0qlpTAi0F78k7AnyZOrM5aqpHKz3mEC4uYJWe5zlz92F/sahuZa6BOq9b38FQ+m8qE
- BpWxj74lJfH5BtiUyG5VKqoezFIe75xzE5X2CJKKqTwrKdt3hLfrquKRmaZYuBsklcp5J9dp8AQaw
- YnTyl0Q==
-X-YMail-OSG: deOyaCcVM1kfiyxeJJPeBuokZCyjjvjzIHh4iV_wWH1wjqZ_mpLUrK6d2Ydrbuu
- wTNQKqMeY5o2vk4UREcp4cwX3ZThjPO4bJTyHAkP6np4Iiwu5LxAT88QpenPPJc1sXQNSdW4XOMJ
- ZKkuse_5vScqDjrHDvHRL661B7L.TL8drNiPwj7CV8c_GGoWdutNy6ombl5S159V4B9NRCqq048P
- apZq.qWIxSZotrbX.XEWavMWFzSBMKgrtWeG2rjYp6SnNAImv1OjIuPL.6IZRL3L1njoFViPrVaj
- VaJ2rVgPn3UbKIt9_7OtHzi4aXsCbJmVRiyU98Fz_eTc0BhNKMQpFMnEOsuBY5nvSuAsHW8__ivz
- 7XX8sIMZUqFnd0kFAd7qWXCAI4.MDqewyTrnv_CNmn_Vm2Qn3S1kqKkqC7pWO9HbgXOHZZxfcxjf
- SsKCisE8rPHZMkw2ItMDQNCIGUsy4AKFGTX9eUOUDPU94bo9c2F2WnHbqK.eq4KNtpqCalI.qxtz
- qrRAu73D0Kt8TdfAuSZOmL.RuYahK20He_t7g54Jv9zW0dxLNAG2GD3.pzgRZ8eFij1QdpUgBDca
- 5VLVL8j35jOH0oKOeAztSighD1RrTV5ZcC7_nhB_1y0GXdyRlcsPN_nlQoI6OdXZX.qcCqREdBFE
- P0Ba_ApzorNOLl_PLfErWCX4Bz8NS1FiU4elCG0Es2yqQrgzHuFLyyFYzVGKI_hCpOz6Zx6aN607
- HL6F3QlHRTeh26r6EtbAz0VIMBxGkB0kMULa4MXdtYouKzyWcrLFH.z5heBKUefWJtl55Q0JR6z2
- 5NilH4OVGALKzTbMRiBr6QA38UXeIQvgoV4satuOYVmozA6RExLZ9lRFs1EIfoj6HkEUMyOuNv5i
- CEqYEYVbB_uj_Jd3zV4AsvKTktfKPJXRKxCyaPxdJb3ub74QVUlc1lLHuRa7CQaxLSFTCRWJvIUv
- n.vZKHyjIw2.UyVYbYLXvLuhcCZDbant8KjARvnBP_9IMnOB9ZvusdV.T8pmV8JjQef34JbX5A95
- FBiafLF1idfNDskaDRmVB3IteutMyCnzAaK.X.csKsIMNR6OMEkQta3tX70Ef5vXMdJn29VkpUWb
- QH2mJwPhUDu__L5ZK_PclbdZonbDlvQaDejKdNfh81wV9lBitLBpPfYVgWxlJDoq.GrHJ4raxcbg
- RkQFWfXEVcm8uHJ0mtHvitpexGx_nskpNrHRw5zdH2m3Z9ugbnwE2__0TcCkivwpQ.7P77KdWETj
- wM12W9xpfx1tppw4YpxT33jFI1OYiuLQPW5MOM2Yej.kcuhcZEFkYhRJoE0s1u6DOUKTJbct2.uS
- NZVnq7EaI.ncnopaIPpgI.adAnpbCQZM4q5NjbuIGlCbkUe.cnmw4jvAPPaVcvUxdFb17dWsAKh1
- bYeVxOu08i3ishgr7hUs.YDDmkLLdXL2W5Dv.Y8MGypDXBD.7e8qrXRSPH5Dawkixr8Jmw_x.Yrh
- m8CPgY56KSOwGQreb4vqhdTwEcFxflQdRiHeXAhiC4CXIS6e6gxeZtoQqyScE.7ZRrEIlN9Etp9b
- Za2H142aaWAPp_uAjcAG9zkT75CxBXImlGVnTg5ZEK9r.ql8W5ShLM0gFJw2vNMEi7b05YR9pbqq
- JYAAB9rKWKAHlr116SwoJ1gpe8hA.hZ4r62A0NgUqgrXZf37xUh2P03HLFMA0UFzamVsQmAgE60j
- wMnLJlXrSymgf_ZC8iFmqR8Mo2841L8vKI547qY.CTq5TUyIanJShE2SPSRE1q6DcqJN9uwm8hd5
- 4j2pabxmvZCc9eYidzZN1qV6ZVo3e4iDwOqi8SjnEX_OWSkvwWhfUbqgVhekKq_wYEKCnkwCmDR5
- MYQnfHjQf3yCv9RXJHGnawO0r9oyjSIkvirxuFPnWF4uADJb5OrOM2QWAiTGXWcCUuyTEQFKfzb0
- R.u_hc0FT8oU1oO1HZKG2KrwI9mFXkf5o0u3XEHg8ZM5S96SpjtQQBsyQY5SS_hxBPEtp7RzKn0H
- glkgBSlRu7E7krt0746tQrY1om0P6fLgRM5pqgmwlLVpp_u0K7Gxpo7DohUSZDiPLJdJhBc7DECi
- VRYj8WIm2PfGKxVEM6_VREMzGw3dOm8Bz.mRzA6BqiH2RbETNIkFdlpSXQzi51HzuRSVCtd6IQKc
- uEUWqF1d7NzpT2GfntozNfm1gO6G5T9LESIxchm6em8wuhOKSiBp.vbDfphceqrClHx1_QSRPq1Y
- mslmFnFn1WaB3O6UhzOAtelguUWTpieLtmwLL_VR9lV.ud8LlNOia4vY-
-X-Sonic-MF: <matthiaspeterw@aol.com>
-X-Sonic-ID: 099c5464-469f-4391-b5fb-31e93822e052
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic309.consmr.mail.gq1.yahoo.com with HTTP; Mon, 7 Dec 2026 22:20:38 +0000
-Received: by hermes--production-ir2-7c4859dc89-4mhg8 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 673b774663245d476e55b383a07533fe;
-          Mon, 07 Dec 2026 22:20:36 +0000 (UTC)
-Content-Type: multipart/mixed; boundary="------------zgrO7RQ9svErnc7xkRmNbsRF"
-Message-ID: <5b55cc9b-bbe3-425d-9eae-18f6274bfeae@aol.com>
-Date: Mon, 7 Dec 2026 23:20:35 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCRgvtb8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A64E21F00936;
+	Mon,  7 Dec 2026 22:42:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796683380;
+	bh=xGntNIHGy/lwDdTOWOGiAxS9FqdkTACUOW1fkAQQ9pM=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=BCRgvtb84IUNsUAqHu5Jq0nkl5jk83QdvOB5OCB0jNGZI/147QMPfx135WFfZNHES
+	 k0bpL9LAjqKs4zwaaMBnr0VLKMUt6mWkGSUwRNag/K5tFRktsFWkhcy/5eYOy928+w
+	 gl6aHdDzFsOxn99xuTtYFTKReumgjH2m4qug3hWbrEQ6yL7/Fg5KVCREzNgWdVp3qm
+	 vuZY9wXF7MexVlmDTsS7XyWbDStCaVHXgpIzi+jKg0a1pydzCAlMHluudwU5wrl4pE
+	 8ntVryPoD9bsAYG91H2xB1mrA4ucFmQL5lKu0Zp3iM4uMMIL/cJk96Ra4VLrKFqsea
+	 s50dCXzE7Tlqg==
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -98,132 +49,260 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: AOL <matthiaspeterw@aol.com>
-Subject: [PATCH 0/2] pinctrl: xway: add xRX200 TDM pin groups
-To: Linus Walleij <linusw@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, John Crispin <john@phrozen.org>,
- linux-gpio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Content-Language: en-US
-References: <5b55cc9b-bbe3-425d-9eae-18f6274bfeae.ref@aol.com>
-X-Mailer: WebService/1.1.27159 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.aol
-
-This is a multi-part message in MIME format.
---------------zgrO7RQ9svErnc7xkRmNbsRF
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v6 3/6] clk: Add Cortina Systems CS7542 clocks
+From: Brian Masney <masneyb@kernel.org>
+To: Fil Dunsky <filipp.dunsky@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>, 
+ Bartosz Golaszewski <brgl@kernel.org>, linux-arm-kernel@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, 
+ Brian Masney <masneyb@kernel.org>
+In-Reply-To: <20261129-cs7542-syscon-v6-3-553dc4c01460@gmail.com>
+References: <20261129-cs7542-syscon-v6-0-553dc4c01460@gmail.com>
+ <20261129-cs7542-syscon-v6-3-553dc4c01460@gmail.com>
+Date: Mon, 07 Dec 2026 17:42:53 -0500
+Message-Id: <179668337328.43109.6911296838204536087.b4-review@b4>
+X-Mailer: b4 0.17-dev-d2b70
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7021; i=masneyb@kernel.org;
+ s=20250903; h=from:subject:message-id;
+ bh=a9ajQGVeAYX5WGTNIGCepgb034njl8eTRX9Ap8/BIDU=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLFzfJufnid6Ksl8vXN3D+5zaUvj8yefuaI9YG1qRejm
+ o/2Ll93pKOUhUGMi0FWTJFlSa5RQUTqKtt7dzRZYOawMoEMYeDiFICJ9MxgZJgU35l79IffV2fV
+ KqmCI467nhr72HPt/eUiFc5dtXOeYBcjw/zVFjp3mDf1b/U5xmpau9dT2X9mZtqWC6/0tnkvMvm
+ lxw0A
+X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
+ fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 
-The xRX200 pin table has the TDM alternate function, but no group
-selects it. Add the groups and document them.
+Hi Fil,
 
-The user is a driver for the analog phone port of the AVM FRITZ!Box
-Fon WLAN 7360 SL, currently proposed to OpenWrt:
-https://github.com/openwrt/openwrt/pull/27176
-The groups are tested there on a 6.18 kernel.
+> Register the APB, CPU and AXI clocks from the boot strap and the three
+> PCIe gates through one provider on the global syscon. Timers require
+> the APB rate before platform device registration.
+> 
+> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+> ---
+>  drivers/clk/Kconfig      |   9 +++
+>  drivers/clk/Makefile     |   1 +
+>  drivers/clk/clk-cs7542.c | 161 +++++++++++++++++++++++++++++++++++++++++++++++
+>  3 files changed, 171 insertions(+)
+>
+> diff --git a/drivers/clk/Kconfig b/drivers/clk/Kconfig
+> index 97db129f184e..1922c91e4b3e 100644
+> --- a/drivers/clk/Kconfig
+> +++ b/drivers/clk/Kconfig
+> @@ -58,6 +58,15 @@ config LMK04832
+>  	  Say yes here to build support for Texas Instruments' LMK04832 Ultra
+>  	  Low-Noise JESD204B Compliant Clock Jitter Cleaner With Dual Loop PLLs
+>  
+> +config COMMON_CLK_CS7542
+> +	bool "Cortina Systems CS7542 clocks"
+> +	depends on OF && HAS_IOMEM
 
-Matthias P. Walther (2):
-dt-bindings: pinctrl: lantiq: add xRX200 TDM groups
-pinctrl: xway: add xRX200 TDM pin groups
+Which platform is this on? Is there an existing corresponding ARCH_XXX
+defined? Please please add COMPILE_TEST like so:
 
-.../bindings/pinctrl/lantiq,pinctrl-xway.txt | 5 +++--
-drivers/pinctrl/pinctrl-xway.c | 12 ++++++++++++
-2 files changed, 15 insertions(+), 2 deletions(-)
---------------zgrO7RQ9svErnc7xkRmNbsRF
-Content-Type: text/x-patch; charset=UTF-8;
- name="0001-dt-bindings-pinctrl-lantiq-add-xRX200-TDM-groups.patch"
-Content-Disposition: attachment;
- filename*0="0001-dt-bindings-pinctrl-lantiq-add-xRX200-TDM-groups.patch"
-Content-Transfer-Encoding: base64
+    depends on <ARCH_XXX> || COMPILE_TEST
 
-RnJvbSA2Y2IzMDA0NjcwNDY0N2M3Y2Y1ZTJjODNjZjExMzhmOTQyZmQxZTQ1IE1vbiBTZXAg
-MTcgMDA6MDA6MDAgMjAwMQpGcm9tOiAiTWF0dGhpYXMgUC4gV2FsdGhlciIgPG1hdHRoaWFz
-cGV0ZXJ3QGFvbC5jb20+CkRhdGU6IEZyaSwgNCBEZWMgMjAyNiAxODo1MDo1NyArMDEwMApT
-dWJqZWN0OiBbUEFUQ0ggMS8yXSBkdC1iaW5kaW5nczogcGluY3RybDogbGFudGlxOiBhZGQg
-eFJYMjAwIFRETSBncm91cHMKCkRvY3VtZW50IHRoZSAidGRtIiBmdW5jdGlvbiBhbmQgaXRz
-IHBpbiBncm91cHMgb24geFJYMjAwLCBvbmUgZ3JvdXAKcGVyIHNpZ25hbCBvZiB0aGUgUENN
-L1RETSBpbnRlcmZhY2UuCgpTaWduZWQtb2ZmLWJ5OiBNYXR0aGlhcyBQLiBXYWx0aGVyIDxt
-YXR0aGlhc3BldGVyd0Bhb2wuY29tPgotLS0KIC4uLi9kZXZpY2V0cmVlL2JpbmRpbmdzL3Bp
-bmN0cmwvbGFudGlxLHBpbmN0cmwteHdheS50eHQgICAgICB8IDUgKysrLS0KIDEgZmlsZSBj
-aGFuZ2VkLCAzIGluc2VydGlvbnMoKyksIDIgZGVsZXRpb25zKC0pCgpkaWZmIC0tZ2l0IGEv
-RG9jdW1lbnRhdGlvbi9kZXZpY2V0cmVlL2JpbmRpbmdzL3BpbmN0cmwvbGFudGlxLHBpbmN0
-cmwteHdheS50eHQgYi9Eb2N1bWVudGF0aW9uL2RldmljZXRyZWUvYmluZGluZ3MvcGluY3Ry
-bC9sYW50aXEscGluY3RybC14d2F5LnR4dAppbmRleCA2YmQ5YmM2MWIuLjhkNWE3Nzc0OCAx
-MDA2NDQKLS0tIGEvRG9jdW1lbnRhdGlvbi9kZXZpY2V0cmVlL2JpbmRpbmdzL3BpbmN0cmwv
-bGFudGlxLHBpbmN0cmwteHdheS50eHQKKysrIGIvRG9jdW1lbnRhdGlvbi9kZXZpY2V0cmVl
-L2JpbmRpbmdzL3BpbmN0cmwvbGFudGlxLHBpbmN0cmwteHdheS50eHQKQEAgLTgzLDEwICs4
-MywxMSBAQCB4UlgyMDA6CiAgICAgdXNpZiBzcGlfZG8sIHVzaWYgc3BpX2NsaywgdXNpZiBz
-cGlfY3MwLCB1c2lmIHNwaV9jczEsIHVzaWYgc3BpX2NzMiwKICAgICBzdHAsIG5taSwgZ3B0
-MSwgZ3B0MiwgZ3B0MywgY2xrb3V0MCwgY2xrb3V0MSwgY2xrb3V0MiwgY2xrb3V0MywgZ250
-MSwKICAgICBnbnQyLCBnbnQzLCBnbnQ0LCByZXExLCByZXEyLCByZXEzLCByZXE0LCBtZGlv
-LCBkZmUgbGVkMCwgZGZlIGxlZDEsCi0gICAgZ3BoeTAgbGVkMCwgZ3BoeTAgbGVkMSwgZ3Bo
-eTAgbGVkMiwgZ3BoeTEgbGVkMCwgZ3BoeTEgbGVkMSwgZ3BoeTEgbGVkMgorICAgIGdwaHkw
-IGxlZDAsIGdwaHkwIGxlZDEsIGdwaHkwIGxlZDIsIGdwaHkxIGxlZDAsIGdwaHkxIGxlZDEs
-IGdwaHkxIGxlZDIsCisgICAgdGRtIGZzYywgdGRtIGRvLCB0ZG0gZGNsLCB0ZG0gZGkKIAog
-ICBmdW5jdGlvbnM6Ci0gICAgc3BpLCB1c2lmLCBjZ3UsIGV4aW4sIHN0cCwgZ3B0LCBubWks
-IHBjaSwgZWJ1LCBtZGlvLCBkZmUsIGdwaHkKKyAgICBzcGksIHVzaWYsIGNndSwgZXhpbiwg
-c3RwLCBncHQsIG5taSwgcGNpLCBlYnUsIG1kaW8sIGRmZSwgZ3BoeSwgdGRtCiAKIHhSWDMw
-MDoKICAgbXV4IGdyb3VwczoKLS0gCjIuNTYuMQoK
---------------zgrO7RQ9svErnc7xkRmNbsRF
-Content-Type: text/x-patch; charset=UTF-8;
- name="0002-pinctrl-xway-add-xRX200-TDM-pin-groups.patch"
-Content-Disposition: attachment;
- filename="0002-pinctrl-xway-add-xRX200-TDM-pin-groups.patch"
-Content-Transfer-Encoding: base64
+Also I see APPLE_NCO below, so this doesn't appear to be sorted.
 
-RnJvbSAxZWNhN2RhMzVlNjdiNmY2MzdmOGI3MDUxOGFkMzAzNGU3M2M4ZWY4IE1vbiBTZXAg
-MTcgMDA6MDA6MDAgMjAwMQpGcm9tOiAiTWF0dGhpYXMgUC4gV2FsdGhlciIgPG1hdHRoaWFz
-cGV0ZXJ3QGFvbC5jb20+CkRhdGU6IEZyaSwgNCBEZWMgMjAyNiAxODo1MDo1NyArMDEwMApT
-dWJqZWN0OiBbUEFUQ0ggMi8yXSBwaW5jdHJsOiB4d2F5OiBhZGQgeFJYMjAwIFRETSBwaW4g
-Z3JvdXBzCgpUaGUgeFJYMjAwIHBpbiB0YWJsZSBhbHJlYWR5IGxpc3RzIHRoZSBURE0gYWx0
-ZXJuYXRlIGZ1bmN0aW9uLCBidXQKdGhlcmUgaXMgbmVpdGhlciBhICJ0ZG0iIGZ1bmN0aW9u
-IG5vciBhIGdyb3VwIHNlbGVjdGluZyBpdCwgc28gdGhlClBDTS9URE0gaW50ZXJmYWNlIGNh
-bm5vdCBiZSBtdXhlZCBmcm9tIHRoZSBkZXZpY2UgdHJlZS4KCkFkZCBhICJ0ZG0iIGZ1bmN0
-aW9uIHdpdGggb25lIGdyb3VwIHBlciBzaWduYWw6IGZyYW1lIHN5bmMgKEdQSU8wKSwKZGF0
-YSBvdXQgKEdQSU8yNSksIGRhdGEgY2xvY2sgKEdQSU80MCkgYW5kIGRhdGEgaW4gKEdQSU80
-MSkuIE9uZSBncm91cApwZXIgcGluIGZvbGxvd3MgdGhlICJ1c2lmIHVhcnRfKiIgZ3JvdXBz
-IGFuZCBsZXRzIGEgYm9hcmQgcGljayB0aGUKc2lnbmFscyBpdCBuZWVkcy4KClRlc3RlZCBv
-biBhbiBBVk0gRlJJVFohQm94IEZvbiBXTEFOIDczNjAgU0wuCgpTaWduZWQtb2ZmLWJ5OiBN
-YXR0aGlhcyBQLiBXYWx0aGVyIDxtYXR0aGlhc3BldGVyd0Bhb2wuY29tPgotLS0KIGRyaXZl
-cnMvcGluY3RybC9waW5jdHJsLXh3YXkuYyB8IDEyICsrKysrKysrKysrKwogMSBmaWxlIGNo
-YW5nZWQsIDEyIGluc2VydGlvbnMoKykKCmRpZmYgLS1naXQgYS9kcml2ZXJzL3BpbmN0cmwv
-cGluY3RybC14d2F5LmMgYi9kcml2ZXJzL3BpbmN0cmwvcGluY3RybC14d2F5LmMKaW5kZXgg
-ZmI4ZWY5NjIzLi5hOTk3ZDU3ZTYgMTAwNjQ0Ci0tLSBhL2RyaXZlcnMvcGluY3RybC9waW5j
-dHJsLXh3YXkuYworKysgYi9kcml2ZXJzL3BpbmN0cmwvcGluY3RybC14d2F5LmMKQEAgLTc2
-MCw2ICs3NjAsMTEgQEAgc3RhdGljIGNvbnN0IHVuc2lnbmVkIHhyeDIwMF9waW5zX3BjaV9y
-ZXEyW10gPSB7R1BJTzMxfTsKIHN0YXRpYyBjb25zdCB1bnNpZ25lZCB4cngyMDBfcGluc19w
-Y2lfcmVxM1tdID0ge0dQSU8zfTsKIHN0YXRpYyBjb25zdCB1bnNpZ25lZCB4cngyMDBfcGlu
-c19wY2lfcmVxNFtdID0ge0dQSU8zN307CiAKK3N0YXRpYyBjb25zdCB1bnNpZ25lZCBpbnQg
-eHJ4MjAwX3BpbnNfdGRtX2ZzY1tdID0ge0dQSU8wfTsKK3N0YXRpYyBjb25zdCB1bnNpZ25l
-ZCBpbnQgeHJ4MjAwX3BpbnNfdGRtX2RvW10gPSB7R1BJTzI1fTsKK3N0YXRpYyBjb25zdCB1
-bnNpZ25lZCBpbnQgeHJ4MjAwX3BpbnNfdGRtX2RjbFtdID0ge0dQSU80MH07CitzdGF0aWMg
-Y29uc3QgdW5zaWduZWQgaW50IHhyeDIwMF9waW5zX3RkbV9kaVtdID0ge0dQSU80MX07CisK
-IHN0YXRpYyBjb25zdCBzdHJ1Y3QgbHRxX3Bpbl9ncm91cCB4cngyMDBfZ3Jwc1tdID0gewog
-CUdSUF9NVVgoImV4aW4wIiwgRVhJTiwgeHJ4MjAwX3BpbnNfZXhpbjApLAogCUdSUF9NVVgo
-ImV4aW4xIiwgRVhJTiwgeHJ4MjAwX3BpbnNfZXhpbjEpLApAQCAtODI3LDYgKzgzMiwxMCBA
-QCBzdGF0aWMgY29uc3Qgc3RydWN0IGx0cV9waW5fZ3JvdXAgeHJ4MjAwX2dycHNbXSA9IHsK
-IAlHUlBfTVVYKCJncGh5MSBsZWQwIiwgR1BIWSwgeHJ4MjAwX3BpbnNfZ3BoeTFfbGVkMCks
-CiAJR1JQX01VWCgiZ3BoeTEgbGVkMSIsIEdQSFksIHhyeDIwMF9waW5zX2dwaHkxX2xlZDEp
-LAogCUdSUF9NVVgoImdwaHkxIGxlZDIiLCBHUEhZLCB4cngyMDBfcGluc19ncGh5MV9sZWQy
-KSwKKwlHUlBfTVVYKCJ0ZG0gZnNjIiwgVERNLCB4cngyMDBfcGluc190ZG1fZnNjKSwKKwlH
-UlBfTVVYKCJ0ZG0gZG8iLCBURE0sIHhyeDIwMF9waW5zX3RkbV9kbyksCisJR1JQX01VWCgi
-dGRtIGRjbCIsIFRETSwgeHJ4MjAwX3BpbnNfdGRtX2RjbCksCisJR1JQX01VWCgidGRtIGRp
-IiwgVERNLCB4cngyMDBfcGluc190ZG1fZGkpLAogfTsKIAogc3RhdGljIGNvbnN0IGNoYXIg
-KiBjb25zdCB4cngyMDBfcGNpX2dycHNbXSA9IHsiZ250MSIsICJnbnQyIiwKQEAgLTg2Myw2
-ICs4NzIsOCBAQCBzdGF0aWMgY29uc3QgY2hhciAqIGNvbnN0IHhyeDIwMF9kZmVfZ3Jwc1td
-ID0geyJkZmUgbGVkMCIsICJkZmUgbGVkMSJ9Owogc3RhdGljIGNvbnN0IGNoYXIgKiBjb25z
-dCB4cngyMDBfZ3BoeV9ncnBzW10gPSB7ImdwaHkwIGxlZDAiLCAiZ3BoeTAgbGVkMSIsCiAJ
-CQkJCQkiZ3BoeTAgbGVkMiIsICJncGh5MSBsZWQwIiwKIAkJCQkJCSJncGh5MSBsZWQxIiwg
-ImdwaHkxIGxlZDIifTsKK3N0YXRpYyBjb25zdCBjaGFyICogY29uc3QgeHJ4MjAwX3RkbV9n
-cnBzW10gPSB7InRkbSBmc2MiLCAidGRtIGRvIiwKKwkJCQkJCSJ0ZG0gZGNsIiwgInRkbSBk
-aSJ9OwogCiBzdGF0aWMgY29uc3Qgc3RydWN0IGx0cV9wbXhfZnVuYyB4cngyMDBfZnVuY3Nb
-XSA9IHsKIAl7InNwaSIsCQlBUlJBWV9BTkRfU0laRSh4cngyMDBfc3BpX2dycHMpfSwKQEAg
-LTg3Nyw2ICs4ODgsNyBAQCBzdGF0aWMgY29uc3Qgc3RydWN0IGx0cV9wbXhfZnVuYyB4cngy
-MDBfZnVuY3NbXSA9IHsKIAl7Im1kaW8iLAlBUlJBWV9BTkRfU0laRSh4cngyMDBfbWRpb19n
-cnBzKX0sCiAJeyJkZmUiLAkJQVJSQVlfQU5EX1NJWkUoeHJ4MjAwX2RmZV9ncnBzKX0sCiAJ
-eyJncGh5IiwJQVJSQVlfQU5EX1NJWkUoeHJ4MjAwX2dwaHlfZ3Jwcyl9LAorCXsidGRtIiwJ
-CUFSUkFZX0FORF9TSVpFKHhyeDIwMF90ZG1fZ3Jwcyl9LAogfTsKIAogLyogLS0tLS0tLS0t
-ICB4cngzMDAgcmVsYXRlZCBjb2RlIC0tLS0tLS0tLSAqLwotLSAKMi41Ni4xCgo=
+> +	select MFD_SYSCON
+> +	help
+> +	  Read the boot straps to provide the APB, CPU and AXI clocks.
+> +	  Also provide the three PCIe clock gates. The APB clock is needed
+> +	  by the timers before platform devices probe.
+> +
+>  config COMMON_CLK_APPLE_NCO
+>  	tristate "Clock driver for Apple SoC NCOs"
+>  	depends on ARCH_APPLE || COMPILE_TEST
+> diff --git a/drivers/clk/Makefile b/drivers/clk/Makefile
+> index 99377a13ebc5..06bc2589338b 100644
+> --- a/drivers/clk/Makefile
+> +++ b/drivers/clk/Makefile
+> @@ -63,6 +63,7 @@ obj-$(CONFIG_ARCH_AXXIA)		+= clk-axm5516.o
+>  obj-$(CONFIG_COMMON_CLK_BD718XX)	+= clk-bd718x7.o
+>  obj-$(CONFIG_COMMON_CLK_BM1880)		+= clk-bm1880.o
+>  obj-$(CONFIG_COMMON_CLK_CDCE706)	+= clk-cdce706.o
+> +obj-$(CONFIG_COMMON_CLK_CS7542)		+= clk-cs7542.o
 
---------------zgrO7RQ9svErnc7xkRmNbsRF--
+Please keep the list sorted.
+
+>  obj-$(CONFIG_COMMON_CLK_CDCE925)	+= clk-cdce925.o
+>  obj-$(CONFIG_ARCH_CLPS711X)		+= clk-clps711x.o
+>  obj-$(CONFIG_COMMON_CLK_CS2000_CP)	+= clk-cs2000-cp.o
+> diff --git a/drivers/clk/clk-cs7542.c b/drivers/clk/clk-cs7542.c
+> new file mode 100644
+> index 000000000000..643bfaf8456f
+> --- /dev/null
+> +++ b/drivers/clk/clk-cs7542.c
+> @@ -0,0 +1,161 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/* Cortina Systems CS7542 global clocks. */
+> +
+> +#include <linux/bitfield.h>
+> +#include <linux/clk-provider.h>
+> +#include <linux/err.h>
+> +#include <linux/init.h>
+> +#include <linux/mfd/syscon.h>
+> +#include <linux/of.h>
+> +#include <linux/printk.h>
+> +#include <linux/regmap.h>
+> +#include <linux/slab.h>
+> +
+> +#include <dt-bindings/clock/cortina,cs7542-clock.h>
+> +
+> +#define CS7542_GLOBAL_STRAP	0x0c
+> +#define CS7542_STRAP_SPEED	GENMASK(3, 1)
+> +#define CS7542_NUM_FIXED_CLKS	3
+> +#define CS7542_NUM_CLKS		6
+> +
+> +/* Rates from the GPL vendor kernel's get_platform_clk(). */
+> +static const unsigned long cs7542_rates[][CS7542_NUM_FIXED_CLKS] = {
+> +	/* APB, CPU, AXI */
+> +	{ 100000000, 400000000, 133333333 },
+> +	{ 100000000, 600000000, 150000000 },
+> +	{ 100000000, 700000000, 140000000 },
+> +	{ 100000000, 800000000, 160000000 },
+> +	{ 100000000, 900000000, 150000000 },
+> +	{ 150000000, 750000000, 150000000 },
+> +	{ 170000000, 850000000, 141666667 },
+> +};
+
+Please model these clocks as an actual tree, rather than having a
+hardcoded rate table. More on this below.
+
+> +
+> +static const char * const cs7542_clock_names[] = {
+> +	[CS7542_CLK_APB] = "cs7542-apb",
+> +	[CS7542_CLK_CPU] = "cs7542-cpu",
+> +	[CS7542_CLK_AXI] = "cs7542-axi",
+> +	[CS7542_CLK_PCIE0] = "cs7542-pcie0",
+> +	[CS7542_CLK_PCIE1] = "cs7542-pcie1",
+> +	[CS7542_CLK_PCIE2] = "cs7542-pcie2",
+> +};
+> +
+> +#define CS7542_PORTS	3
+> +#define GLOBAL_CONFIG	0x10
+
+Prefix with CS7542_
+
+> +
+> +struct cs7542_gate {
+> +	struct clk_hw hw;
+> +	struct regmap *map;
+> +	u32 mask;
+> +};
+> +
+> +struct cs7542_clocks {
+> +	struct cs7542_gate gates[CS7542_PORTS];
+> +	struct clk_hw_onecell_data *clks;
+> +};
+> +
+> +static int cs7542_gate_prepare(struct clk_hw *hw)
+> +{
+> +	struct cs7542_gate *gate = container_of(hw, struct cs7542_gate, hw);
+> +
+> +	return regmap_update_bits(gate->map, GLOBAL_CONFIG, gate->mask, gate->mask);
+> +}
+> +
+> +static void cs7542_gate_unprepare(struct clk_hw *hw)
+> +{
+> +	struct cs7542_gate *gate = container_of(hw, struct cs7542_gate, hw);
+> +
+> +	regmap_update_bits(gate->map, GLOBAL_CONFIG, gate->mask, 0);
+> +}
+> +
+> +static int cs7542_gate_is_prepared(struct clk_hw *hw)
+> +{
+> +	struct cs7542_gate *gate = container_of(hw, struct cs7542_gate, hw);
+> +
+> +	return regmap_test_bits(gate->map, GLOBAL_CONFIG, gate->mask) > 0;
+> +}
+> +
+> +static const struct clk_ops cs7542_gate_ops = {
+> +	.prepare = cs7542_gate_prepare,
+> +	.unprepare = cs7542_gate_unprepare,
+> +	.is_prepared = cs7542_gate_is_prepared,
+
+Since this is MMIO-based, you should use enable instead of prepare.
+
+> +};
+> +
+> +static void __init cs7542_clk_init(struct device_node *np)
+> +{
+> +	struct cs7542_clocks *ctl;
+> +	struct regmap *map;
+> +	unsigned int strap, speed;
+> +	int i, j, ret;
+
+Reverse Christmas tree.
+
+> +
+> +	map = syscon_node_to_regmap(np);
+> +	if (IS_ERR(map)) {
+> +		pr_err("%pOF: cannot get global regmap: %ld\n", np, PTR_ERR(map));
+> +		return;
+> +	}
+> +
+> +	ret = regmap_read(map, CS7542_GLOBAL_STRAP, &strap);
+> +	if (ret) {
+> +		pr_err("%pOF: cannot read clock strap: %d\n", np, ret);
+> +		return;
+> +	}
+> +
+> +	speed = FIELD_GET(CS7542_STRAP_SPEED, strap);
+> +	if (speed >= ARRAY_SIZE(cs7542_rates)) {
+> +		pr_err("%pOF: unsupported clock strap %u\n", np, speed);
+> +		return;
+> +	}
+> +
+> +	ctl = kzalloc(sizeof(*ctl), GFP_KERNEL);
+> +	if (!ctl)
+> +		return;
+> +	ctl->clks = kzalloc_flex(*ctl->clks, hws, CS7542_NUM_CLKS);
+> +	if (!ctl->clks) {
+> +		kfree(ctl);
+> +		return;
+> +	}
+> +	ctl->clks->num = CS7542_NUM_CLKS;
+> +
+> +	for (i = 0; i < CS7542_NUM_FIXED_CLKS; i++) {
+> +		ctl->clks->hws[i] = clk_hw_register_fixed_rate(NULL,
+> +							       cs7542_clock_names[i], NULL,
+> +							       0, cs7542_rates[speed][i]);
+> +		if (IS_ERR(ctl->clks->hws[i])) {
+> +			ret = PTR_ERR(ctl->clks->hws[i]);
+> +			goto err_unregister_fixed;
+> +		}
+> +	}
+> +
+> +	for (j = 0; j < CS7542_PORTS; j++) {
+> +		struct cs7542_gate *gate = &ctl->gates[j];
+> +		struct clk_init_data init = {
+> +			.name = cs7542_clock_names[CS7542_CLK_PCIE0 + j],
+> +			.ops = &cs7542_gate_ops,
+
+Where's the parents?
+
+> +		};
+> +
+> +		/* Gate-only controls: no source frequency is assumed. */
+
+Because there is no parent.
+
+> +		gate->map = map;
+> +		gate->mask = BIT(10 + 2 * j);
+> +		gate->hw.init = &init;
+> +		ret = clk_hw_register(NULL, &gate->hw);
+
+Only register the system timer from __init, and do the rest from a
+platform device.
+
+Brian
+
+-- 
+Brian Masney <masneyb@kernel.org>
