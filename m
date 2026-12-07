@@ -1,56 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796616010;
-	b=1rH0f5HSuFnB4I2W7jKNzo6eu7Wv64N9oWCqhMBtxIZIVL8io8M4vZWFB72Am3eVONmh
-	 s6DLw7HMNcpqIPQYLTt6RNnPKuQKwR8QiVwasHxJvaEuoYffdHQnySuBw2bTZOEUUjZ24
-	 NGoDEZ79Dr/ILm/UPd8WIwN5M7QdDHE1/+IPjJoJEAdz4xWqmJtk62x1j02J2RLoEeMne
-	 V8jMUi6Uwesp3wNA+KkNnjUJIq7O8wXNifChmvho0nj0Q67xxk354br1RcebKGOTqBuvu
-	 454EP0OT+dL9bKNP5Qnhc0xvF5jLF/Ef1Kf7Y/5NtSmawp8CzPVhPQGhY5YYg6TDW9Q==
+	t=1796618096;
+	b=gJc8SFVEncEdItYYX6/GctVwXj7mXfZrgKXeM3YlfmOFDAMMjUTZIV7/TVe/nXtpFwIS
+	 J2RBCdU7nuYtTPAwC56M64QwvmugKYrjlYzvtZ1z+GR80KRFF4gepurayUN8geyLnmU2k
+	 D0jhM/PeF2S7Ly61PHa0/pkRvh7Kku7QMeobbBDEon9iNW0Xwt1lvzZ5BRXJpxw76KX6v
+	 VWajWX1aS2tFWJscdY5NAcjF2AMqTvHjrN2uZIA9fZ5UjVzJwsWoA31+7wchDNSDxaLn2
+	 2ANOr5sI5afg1O68IpnenzRpuGin3m6zo0Rx9ureO7t+dvyWt+bEZlgavXgxCkRef4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796616010;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=5vSQWoAiMjXxKx1a+wrN7Anqt8wImAoafaijmWddeh8=;
-	b=LEeRZogrVGtss4yBfpL9dFBBQIDy+qFwQtAXAB7+rhaZWc+YEe7FjacL27PUgVt1poC6
-	 wQYVRJIW9oA1rENjAOKoUlHsR0Ji7Gvb0VZ4l0ukRBROhPovzbMS3vUxg/B0OCWnUEP07
-	 dk2a+b11R+bGl7VneI6+vuuWiSFJEXI8WDcWRzlZdUU3cU9bF+CCG0rXwUYiRMWqkAt0J
-	 s2AZwoQA1Z8mRlSzZ1fNUwxF5GpzPt2/o2YWC+0xvxY5US+8PTbXnyPUM9B2M9rb15BMQ
-	 eXd5oMO/Rp+11N8x6C+25onZE4JRj8XjKiCi8HxmxaAnlBCkSVzoL3wBeT7Z33tmg5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618096;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:X-Priority:
+	 X-Mailer:In-Reply-To:References:X-NTES-SC:Content-Transfer-Encoding:
+	 Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=xONokDVqyevzfnSSC8jbdjoNr1rUehkSXVj4HRa3RTQ=;
+	b=yJT+YxuUq4E6Cj6b/7RsN66H0uzcftb/xzofg/d7i+UjEo4nyr722m2kcN5mFtpzcVp4
+	 ZViw/G896sgsHhJjJ32xRwy2Rn3thmPSauiPrwLMRrIBQBXI/NVLXgql0b2GBwVqmgL5F
+	 qxfPR2XYyyXYOSw0PeRIwpkdjMiicFP4fOJl4fcBofrIhX9b7M3OjitkH/s2ZxwSmNiHK
+	 zUuDE66SllB1rueVtp6E3rO+MlkwKzYfcNEOSiyPyPOxlRyN5cF8x++jyUTvqcu8AAsMr
+	 gKjhuieX3Ykb2u9AQJ9dBp/WwAA1mzGoxVogIu6e6nA291NxoN8hVJ1WTZrC373+pjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TkOL3zAA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="DbujI/aE";
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14F77606A330
-	for <linux-gpio@vger.kernel.org>; Mon,  7 Dec 2026 04:00:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACA3B606A31F;
+	Mon,  7 Dec 2026 04:34:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACA3B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TkOL3zAA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B47A91F0093B;
-	Mon,  7 Dec 2026 04:00:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796616009;
-	bh=5vSQWoAiMjXxKx1a+wrN7Anqt8wImAoafaijmWddeh8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TkOL3zAAAnv9PYOUyO2UEMCl5101ak0G4T0Suaoy0Tu3Hqc3lFhILNMUbrfVw82HQ
-	 kWhO2DujCnlK/SYTuENtj+WNMalgA/5xsfQBIccWYDE5a3iS7wPZPTmAb1gmo8xiCQ
-	 aeLUYfQ1VCVRvFhomOEI6y2QN4D+uzLJuvB3Vw5jcJQANnShEgUwnjAur9YlCOxQow
-	 RvaH2UTfVMNktz/1BhXx3URxarOBLBotTL3qqhb1+d4yTpQ1FXiwQg3Gg2lxISzb9R
-	 io+c72//F7CWHbjs5DibK7CFWb3/ZDiY0iInstsgH6RjAPCJRY8duZRNQ4ymWh02uv
-	 7PVFEnAWJRxKg==
-Message-ID: <sashiko-outbox-253253@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 6.6.y] pinctrl: provide new GPIO-to-pinctrl glue
- helpers
-Reply-To: sashiko-reviews@lists.linux.dev
-To: pg.radadia@gmail.com
-Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261207035220.15620-1-pg.radadia@gmail.com>
-References: <20261207035220.15620-1-pg.radadia@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 04:00:09 +0000
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DbujI/aE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Date:From:To:Subject:Content-Type:MIME-Version:
+	Message-ID; bh=xONokDVqyevzfnSSC8jbdjoNr1rUehkSXVj4HRa3RTQ=; b=D
+	bujI/aE+P6FSzFs14yGOAiABEIGhJdlsw3xSwLznrlji7V1ZBn0MCsVMJa7oHhaS
+	Y4gLsVmkdXhndkViPhLpdbzqe4K2NHlnAh3fd4tMmSdGZYvywnasUJuafy7jShGq
+	nIwxHL5Zo75ItRo9WZVlX2aWEDIi2oH4zFZkLdyXKM=
+Date: Mon, 7 Dec 2026 12:33:30 +0800 (CST)
+From: zl020895  <zl020895@163.com>
+To: "Andy Shevchenko" <andriy.shevchenko@linux.intel.com>
+Cc: "Michael Walle" <mwalle@kernel.org>, longzhao@ambarella.com,
+	"Bartosz Golaszewski" <brgl@kernel.org>, linux-gpio@vger.kernel.org,
+	"Linus Walleij" <linusw@kernel.org>, "Rob Herring" <robh@kernel.org>,
+	"Krzysztof Kozlowski" <krzk@kernel.org>,
+	"Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+	"Krzysztof Kozlowski" <krzysztof.kozlowski@oss.qualcomm.com>,
+	"Conor Dooley" <conor+dt@kernel.org>,
+	"Mika Westerberg" <westeri@kernel.org>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re:Re: [PATCH v15 03/14] gpio: regmap: remove gpiochip before
+ tearing down irqchip
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2023.4-cmXT build
+ 20260511(2e539873) Copyright (c) 2002-2026 www.mailtech.cn 163com
+In-Reply-To: <axKnbV-Uew_7pRgX@ashevche-desk.local>
+References: <20261118-cv75-gpio-v15-0-e3c563673fe1@ambarella.com>
+ <20261118-cv75-gpio-v15-3-e3c563673fe1@ambarella.com>
+ <av6n3oNVl2pyeLBK@ashevche-desk.local>
+ <58bc2391.8c7d.1a2178371d0.Coremail.zl020895@163.com>
+ <DN54QQWONZY2.188GEUWLPOSOS@kernel.org>
+ <axKnbV-Uew_7pRgX@ashevche-desk.local>
+X-NTES-SC: AL_Qu2SBPqat0gq5iiZYOkdnUoTj+Y/XMK0uvwk1YdVc8AFoB/P+jEiXl9MGXDr3N60ByC1ohORQgRk5P1ER6VBTLVczXbUbBAonU9XLywShw==
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=GBK
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,73 +75,44 @@ List-Subscribe: <mailto:linux-gpio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Message-ID: <778fc2ff.4103.1a24ec740c6.Coremail.zl020895@163.com>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:hSgvCgDn9+8aNxZrkTR9AA--.8070W
+X-CM-SenderInfo: d2oqjiqyzvqiywtou0bp/xtbC7ho0pWsWNxrp+QAA3l
+X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] pinctrl: commit subject and upstream tag mismatch 1-line 6.6.y
-  include fix
---
-
-commit 64ebb57bfb6d38f2a58aceca70ac4ff270d71546
-Author: Bartosz Golaszewski <brgl@kernel.org>
-
-> pinctrl: provide new GPIO-to-pinctrl glue helpers
->
-> commit ec963d04ca8651cc3738bc8e013b3ab7fdb95e3d ("pinctrl: provide new GP=
-IO-to-pinctrl glue helpers") upstream.
->
-> The 6.6.y backport of commit 45d2055b0067 ("pinctrl: remove
-> pinctrl_gpio_direction_output()") changed pinctrl_gpio_direction_input()
-> and pinctrl_gpio_direction_output() to take a struct gpio_chip and
-> access gc->base.  Unlike mainline, it did not include
-> <linux/gpio/driver.h>, which is where struct gpio_chip is defined.
->
-> drivers/pinctrl/core.c only includes ../gpio/gpiolib.h when
-> CONFIG_GPIOLIB is enabled.  With CONFIG_PINCTRL=3Dy and CONFIG_GPIOLIB=3Dn
-> the build fails:
->
->   drivers/pinctrl/core.c: In function 'pinctrl_gpio_direction_input':
->   drivers/pinctrl/core.c:886:41: error: invalid use of undefined type 'st=
-ruct gpio_chip'
->     886 |         return pinctrl_gpio_direction(gc->base + offset, true);
->         |                                         ^~
->   drivers/pinctrl/core.c: In function 'pinctrl_gpio_direction_output':
->   drivers/pinctrl/core.c:901:41: error: invalid use of undefined type 'st=
-ruct gpio_chip'
->     901 |         return pinctrl_gpio_direction(gc->base + offset, false);
->         |                                         ^~
->
-> Mainline commit ec963d04ca86 ("pinctrl: provide new GPIO-to-pinctrl
-> glue helpers") added this include as part of a larger rework.  6.6.y
-> only needs this hunk to fix the build.
->
-> Fixes: f53dd26462b8 ("pinctrl: remove pinctrl_gpio_direction_output()")
-> Closes: https://bugzilla.kernel.org/show_bug.cgi?id=3D222122
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@linaro.org>
-> Acked-by: Linus Walleij <linus.walleij@linaro.org>
-> [pragnesh: pick only the missing include hunk]
-> Signed-off-by: pragnesh <pg.radadia@gmail.com>
-
-[Severity: Low]
-Should this be submitted as a standalone 6.6.y fix instead of an upstream
-backport of ec963d04ca86 ("pinctrl: provide new GPIO-to-pinctrl glue
-helpers")?
-
-The diff only adds #include <linux/gpio/driver.h> and introduces no new glue
-helpers.  Tagging it as that upstream commit misleads git history readers
-and automated stable tracking tools into treating the full rework as present
-in 6.6.y.
-
-The inline subject in the upstream tag also does not match the "commit
-<sha1> upstream." format in Documentation/process/stable-kernel-rules.rst.
-Copying authorship, Signed-off-by, and Acked-by from the upstream rework
-also misrepresents a 6.6.y-only change.
-
-Consider submitting this under the submitter's authorship with a matching
-subject such as "pinctrl: core: include <linux/gpio/driver.h>", keeping the
-Fixes: tag and mentioning the upstream commit only in the body.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207035220.1562=
-0-1-pg.radadia@gmail.com?part=3D1
+QXQgMjAyNi0xMi0wNCAxOTo0Mzo0MSwgIkFuZHkgU2hldmNoZW5rbyIgPGFuZHJpeS5zaGV2Y2hl
+bmtvQGxpbnV4LmludGVsLmNvbT4gd3JvdGU6Cj5PbiBUaHUsIE5vdiAyNiwgMjAyNiBhdCAwMTow
+OTozNFBNICswMTAwLCBNaWNoYWVsIFdhbGxlIHdyb3RlOgo+PiBPbiBUaHUgTm92IDI2LCAyMDI2
+IGF0IDEyOjAwIFBNIENFVCwgemwwMjA4OTUgd3JvdGU6Cj4+ID4gQXQgMjAyNi0xMS0xOSAxNTo0
+MDoxNCwgIkFuZHkgU2hldmNoZW5rbyIgPGFuZHJpeS5zaGV2Y2hlbmtvQGxpbnV4LmludGVsLmNv
+bT4gd3JvdGU6Cj4+ID4+U28sIEFGQUlSIE1pY2hhZWwgcm9zZSB0aGUgcXVlc3Rpb24gdGhhdCB0
+aGlzIHBhdGNoIG1ha2VzIHRoZSB1bnJlZ2lzdGVyIGZsb3cKPj4gPj5ub3QgcmV2ZXJzZSBzeW1t
+ZXRyaWNhbCB0byB0aGUgcmVnaXN0ZXIgb25lLiBJIHRvb2sgYSBsb29rIGF0IHRoaXMgYW5kIEkg
+Y2FuCj4+ID4+c2F5IHRoYXQgdGhpcyBpcyBhIGJpdCB0d2lzdGVkLiBUaGUgcHVyZSBjcmVhdGlv
+biBwYXJ0IGlzIGluZGVwZW5kZW50LCBidXQKPj4gPj50byBmdW5jdGlvbiBpdCByZXF1aXJlcyBH
+UElPIGNoaXAgdG8gYmUgaW5zdGFudGlhdGVkLiBTbywgeWVhaCwgdGhpcyBwYXRjaAo+PiA+Pmlz
+IGEgYml0IGNvbnRyb3ZlcnNpYWwuIExldCBtZSBzZWUgd2hhdCB3ZSBjYW4gZG8gaGVyZS4KPj4g
+PiBIaSBBbmR5LAo+PiA+Cj4+ID4gQW55IGNvbmNsdXNpb24gb24gdGhlIHVucmVnaXN0ZXIgb3Jk
+ZXJpbmcgaW4gMDMvMTQ/IEkgaGF2ZSBhIHYxNiByZWFkeQo+PiA+IChTYXNoaWtvIElSUS1kZWZl
+ciBmaXgpLiBPSyB0byBzZW5kIHYxNiBhcy1pcywgb3Igc2hvdWxkIEkgd2FpdCBmb3IgeW91ciBw
+cm9wb3NhbAo+PiA+IG9uIHRoZSB0ZWFyZG93biBvcmRlcj8KPj4gCj4+IEZXSVcsIEknbSB3b3Jr
+aW5nIG9uIGEgY2xlYW51cCBhbmQgYSBmaXggZm9yCj4+IGh0dHBzOi8vbG9yZS5rZXJuZWwub3Jn
+L3IvMjAyNjExMjMwNDAxNDIuNDg4ODAtMS1qb3NlcGhAdGVsYWFrLmRldgo+PiAKPj4gVGhpcyBt
+aWdodCBhbHNvIGhlbHAgd2l0aCB5b3VyIGNhc2UuCj4+IAo+PiBJIGhvcGUgSSdsbCBoYXZlIHNv
+bWV0aGluZyByZWFkeSBsYXRlciB0b2RheS4KPgo+VGhhbmtzISBJbmRlZWQsIHRoYXQgbG9va3Mg
+YXdlc29tZS4gSSBzdWdnZXN0IEFtYmFyZWxsYSBwZW9wbGUgdG8gaW5jb3Jwb3JhdGUKPndoYXQg
+TWljaGFlbCBkb2VzIGludG8geW91ciB0cmVlIGFuZCBnaXZlIGEgZ29vZCB0ZXN0LiBBbmQgaWYg
+d29ya3MgYXMKPmV4cGVjdGVkLCByZWJhc2UgcGF0Y2hlcyBiYXNlZCBvbiBNaWNoYWVsJ3Mgc2Vy
+aWVzLgoKSGkgQW5keSwgTWljaGFlbCwKClRoYW5rcyBmb3IgdGhlIG5pY2Ugc29sdXRpb24uCgpJ
+IGFscmVhZHkgdGVzdGVkIE1pY2hhZWwncyB2MiBvbiBBbWJhcmVsbGEgQ1Y3NSB3aXRoIGdwaW8t
+cGwwNjEKY29udmVydGVkIHRvIHRoZSBuZXcgY3JlYXRlL3JlbW92ZV9pcnFfZG9tYWluIGNvbnRy
+YWN0OiB1bmJpbmQvYmluZApzdHJlc3MgYW5kIGdwaW8taGFtbWVyIGJvdGggbG9vayBmaW5lLiBJ
+IHdpbGwgcmViYXNlIG91ciBHUElPIHNlcmllcwpvbiB0b3Agb2YgaGlzIG9uY2UgaXQgc2V0dGxl
+cy4KCkkgaGFkIHBsYW5uZWQgdG8gcmVwbHkgd2l0aCBhIFRlc3RlZC1ieSwgYnV0IG15IEBhbWJh
+cmVsbGEuY29tCmFkZHJlc3MgYXBwZW5kcyBhIGNvbmZpZGVudGlhbGl0eSBmb290ZXIgYnkgZGVm
+YXVsdCwgc28gaXQgaXMgbm90CnN1aXRhYmxlIGZvciBsaXN0IG1haWwuIFRoYXQgaXMgd2h5IEkg
+YWx3YXlzIHVzZSB0aGlzIEAxNjMuY29tCmFkZHJlc3MgZm9yIHJlcGxpZXMuIEkgYW0gY2hlY2tp
+bmcgd2l0aCBJVCB3aGV0aGVyIHRoYXQgY2FuIGJlCnJlbW92ZWQuCgpCZXN0IHJlZ2FyZHMsCkxv
+bmcgWmhhbwo=
