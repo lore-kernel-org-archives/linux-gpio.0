@@ -1,56 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796670290;
-	b=Qp9XZzxcXRXapQ4O3DrHvcTWAJer6Jy1RKpZ67kjdTXE3muuoArICdFZjukimWYhTsjs
-	 H46cKOp+RJTuhqMevFqvoiERbudB4wTjEyY2kGftjbK4C3cQ2BCM8NIr7/DiyjxZBo+vM
-	 VOoJHn5yXIfYxn6R3Km1ocf2blkle5sWUzW7iMnJjv7DmQkKrIqsv32gBRNjT7QOluILM
-	 PFOdxi6P77BmjSIFLCyL37AV2h/PK0czSt6eAXoG4pPfN0ubYuEoI33dDSWYLvZ4lSQKR
-	 etUPxdQtIM9Y20zTuVHv+wpPBXC0ekd0EdzRAY2pdfi6meINTM9qbEGtEu/lxl2pOXw==
+	t=1796670441;
+	b=rR73N29/4GOcIKWCx+qZL55H4qSK2YxEfjioOHu5/0E6N7KVpy4EreXEWTnq5HK+790Y
+	 KdjfLq9TY/863celYQBfTzDupqoW+fD5Dctho+6Z2lnB4CnUF5weMnUxEkLbE4pJ8wTIc
+	 I694dyPb28godTTRzii6XQMdEiDe/c24C+FDDd2/xVtDVqeQDeOFF1Zmv2/BhXhtPTaB9
+	 G7xXBb+Yu9bHzNfCNZTGCLtSWbERY4noFmab4dN7OyPpZ/xs39xaAoCiGSEW+TSi+Zd+3
+	 pybatBxnitguOP/r3C+Tb7bSPVlzplUYpbc9DI3GazBx7qysSwdYNINl7KAfzVZ29iA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670290;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=hQRlN46iBdfbDEAoOQ1cyxl9EvEaYmZuwiHzPjTyQsA=;
-	b=bOOHYYUkuvuxr78oXwRidg0doh8Z15LPEJUyzLUBsh+R53e9iYKfKBzKLqoqthiOk3Io
-	 /dMqVmFIx6dyVRXmnF7djQph7oL6pL3qKMyJiLempdrLw7X+iah7PgS7pUzVYJjGPm0kS
-	 Llo/yF3yGOBBKk+WWoXVSYluCKn9kh46N4XsCSswUKJ2B4VEBu3z4YOFmP1yUv+cZQKkx
-	 As0eod1fibxKY0FZPYnx6S+wJGveH2nuXShNp+KDZsbYwDGn+P/Ni7LuOWciWwnvjyN1V
-	 sdOBr4xjJSwKOBYzYp38MAkaoPgi7fkcApL/AGm97dR5Z6Tc5BXiRJKhrrjsOf4i/aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796670441;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=T3loG2JlykOMX7+fqkKP4IkSIv4jsr2opY2xsF0e/WI=;
+	b=EbKjpNhbyiRj4Dsie1CIlFanLuvjq3TC+DeHU+voZcPo70iLQPxYCP3O5KKzPowszoRb
+	 ix2FWhmAGHtgi+NnxG76wUqIOndrR9cfXjE3OZbugU+FPrbWwGcsWfD167U1uENordFSI
+	 MlW9mCuvNsnqtXkh6WvHW2KyPdFFA8uVLEaZkT2x9YFIhEwxfrISHY0m5M+Mckv/glkv5
+	 UHi69C5TFrwwD074lGryGBMgm2MAmM39yUxKqTYIJoqBh4rmkkAM0acamZVkAa86isgLZ
+	 B/ZYRsqW2Q9EL/Vxtl2w6pnh4eY4y4A3gP15Jb0GBNYCTlQFFTUmVYs1Gy+4yMXc4HQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lAVkg5WJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GOvXHPva;
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7327B606A339;
-	Mon,  7 Dec 2026 19:04:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D608B606A31D
+	for <linux-gpio@vger.kernel.org>; Mon,  7 Dec 2026 19:07:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D608B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lAVkg5WJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CEFB1F00A11;
-	Mon,  7 Dec 2026 19:04:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796670290;
-	bh=hQRlN46iBdfbDEAoOQ1cyxl9EvEaYmZuwiHzPjTyQsA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lAVkg5WJX6dVYGlLWdO1qktHdjcUlLYrCUGzS9dRPP/0h9J//3TjzheVyb7xexoL5
-	 63jGSezvkDP6KtW1MSSzLU9ILwWebnygCiyG2yKPEepPQGTN1emY++VMrJ50+2Sfwr
-	 Mp/ZPR8NT8E2nLqpliq2eiXwje9aaVYAiFPzEvbIl9fOa7fA7zK9BULpMS+Ne7BnJk
-	 hLeO0+i5SkyNdZSo2P/OWDKJwHhqgREm0aRywxUvmGT05EFyahMEr8XeEqg+EN1tdk
-	 G6L2as3HGHBB8bfksqcfOD8jrKWcVFSGPKazOnyNVt/d7s4UhTytxR3GOkyHsuNOdT
-	 obcZ3syiiwCrA==
-Message-ID: <sashiko-outbox-254816@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 5/6] backlight: add Advantech EIO Backlight driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ramiro Oliveira" <ramiro.oliveira@advantech.com>
-Cc: mfd@lists.linux.dev, linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-watchdog@vger.kernel.org, lee@kernel.org
-In-Reply-To: <20261207-upstream-v3-v3-5-edf087ac8ae3@advantech.com>
-References: <20261207-upstream-v3-v3-0-edf087ac8ae3@advantech.com>
- <20261207-upstream-v3-v3-5-edf087ac8ae3@advantech.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 19:04:49 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GOvXHPva
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796670440; x=1828206440;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=Gu9xgDWENt0Mle6y9SpiOdkwuDriSVMyCwrYaTSMsuU=;
+  b=GOvXHPvaj64rLK5aC/NguFaA9EE4rd/+KRmv5eEsk++cnhrwlvAOKaoj
+   IKUZ8L6p5McmcGTsbNLxV28Z7ydhw3szBNoMR3Jcs3nXwa4GU9WoHaIo+
+   1H6/NyVFeCV0gE/ge4GOVjpwL0GnE8H5uTL2Qh7xiSwnURgLq8JQP9OKv
+   IxyAkuCFEzJNt7voguB/lfHp+4OMcPvn6iRLjNDprkGjqyQ9cIlSId+sF
+   dKNWLJ+RVEYRY+mTOu8r3PZVBFXGD44rgHcbNF+wd6cYo2S9my0lziREj
+   bpeZF99cZvFX792Ex2zs3kdT5wpB89PIbXOvKBDTWhFwWYQM58ZsBSZ3V
+   A==;
+X-CSE-ConnectionGUID: zG497a78RhODHO1d9L348Q==
+X-CSE-MsgGUID: jysKeC2WTdqguP3DAZjNKQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="203870"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="203870"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 11:07:19 -0800
+X-CSE-ConnectionGUID: yZKJwq5fT5uAFLgMc+GKMg==
+X-CSE-MsgGUID: 2jOqvJJbTUi7sScCQfdb9w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="16419480"
+Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.95])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 11:07:18 -0800
+Date: Mon, 7 Dec 2026 21:07:15 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: BillyChou =?utf-8?B?5ZGo5Y2a5YCr?= <BillyChou@aaeon.com.tw>
+Cc: Thomas Richard <thomas.richard@bootlin.com>,
+	GaryWang <is0124@gmail.com>,
+	JunYingLai =?utf-8?B?6LO05L+K56mO?= <JunYingLai@aaeon.com.tw>,
+	"linux-gpio@vger.kernel.org" <linux-gpio@vger.kernel.org>,
+	JasonHuang =?utf-8?B?6buD5LuB5p2w?= <JasonHuang@aaeon.com.tw>
+Subject: Re: Up Squared Pro 7000 (UPN-ADLN01) broken BIOS?
+Message-ID: <axcDx5s-EBzDcTNm@ashevche-desk.local>
+References: <KL1PR02MB723976B817F54AEB9785B51D9FDE2@KL1PR02MB7239.apcprd02.prod.outlook.com>
+ <anl8TtJweGgob1kp@ashevche-desk.local>
+ <KL1PR02MB7239DF2E12270CC4B58F55429FA42@KL1PR02MB7239.apcprd02.prod.outlook.com>
+ <aoadazG84iGSWCuI@ashevche-desk.local>
+ <aoadmbnFae8C4y3q@ashevche-desk.local>
+ <KL1PR02MB7239A0882DE535296B4ED5249FA42@KL1PR02MB7239.apcprd02.prod.outlook.com>
+ <aqRF9CrO42-_nwMO@ashevche-desk.local>
+ <034a8506-f158-4fe1-af61-ff821744a63c@bootlin.com>
+ <KL1PR02MB72391D5102537DE71532B1A79F832@KL1PR02MB7239.apcprd02.prod.outlook.com>
+ <KL1PR02MB7239585570C627FDA1BDAA7C9F572@KL1PR02MB7239.apcprd02.prod.outlook.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,205 +90,99 @@ List-Subscribe: <mailto:linux-gpio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <KL1PR02MB7239585570C627FDA1BDAA7C9F572@KL1PR02MB7239.apcprd02.prod.outlook.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] backlight: eio_bl: 1-byte PMC read into int props->brightness
-  in bl_init()
-- [Medium] mfd: eio_core: pmc_clear() checks IBF instead of OBF before
-  draining data
-- [Medium] backlight: eio_bl missing platform module alias for
-  autoloading
-- [Medium] backlight: eio_bl bl_probe() returns 0 on failure and leaks
-  devm memory
-- [Low] backlight: eio_bl bl_init() performs unused PMC reads into
-  write-only fields
---
+On Mon, Dec 07, 2026 at 11:27:50AM +0000, BillyChou 周博倫 wrote:
+> > -----Original Message-----
+> > From: BillyChou 周博倫
+> > Sent: Tuesday, September 22, 2026 11:30 PM
+> > > -----Original Message-----
+> > > From: Thomas Richard <thomas.richard@bootlin.com>
+> > > Sent: Monday, September 14, 2026 4:01 PM
+> > > On 9/11/26 8:18 PM, Andy Shevchenko wrote:
+> > > > On Thu, Aug 20, 2026 at 10:04:13AM +0000, BillyChou 周博倫 wrote:
+> > > >>> On Thu, Aug 20, 2026 at 09:23:43AM +0300, Andy Shevchenko wrote:
+> > > >>>> On Thu, Aug 20, 2026 at 05:19:06AM +0000, BillyChou 周博倫 wrote:
+> > > >>>>>> On Mon, Aug 10, 2026 at 04:17:43AM +0000, BillyChou 周博倫
+> > > wrote:
+> > > >>>>>>>
+> > > >>>>>>> Thank you for your feedback, and we sincerely apologize for
+> > > >>>>>>> the
+> > > delay.
+> > > >>>>>>>
+> > > >>>>>>> We are currently updating the BIOS to configure the HAT
+> > > >>>>>>> connector pins to GPIO/GPO mode, which will ensure interrupt
+> > > >>>>>>> support
+> > > >>> on the OS side.
+> > > >>>>>>> We will update the BIOS as soon as possible and share it with
+> > > >>>>>>> you for
+> > > >>> testing.
+> > > >>>>>>>
+> > > >>>>>>> Thanks again for your patience and support.
+> > > >>>>>>
+> > > >>>>>> Thanks for the good news, I'm looking forward to test it!
+> > > >>>>>>
+> > > >>>>> The updated BIOS for the UPN-ADLN01 project with the HAT
+> > > >>>>> connector pin
+> > > >>> configurations is ready. Kindly download it here for testing:
+> > >
+> > > >>>> Hmm... I can't login there with my @intel.com account. I suppose
+> > > >>>> that share is only for your company. Maybe MS Teams will work better?
+> > > >>>
+> > > >>> Or just sent an archive privately to my @intel.com address?
+> > > >>>
+> > > >> Sorry about that! I’ve updated the download link and fixed the
+> > > permissions. Could you please give it another try? Thanks!
 
-commit 65660d8d4e76ee3f41e442c21d9faf2c0c03ec23
-Author: Ramiro Oliveira <ramiro.oliveira@advantech.com>
+> > > > Thank you!
+> > > >
+> > > > Sorry for the delayed reply (for the record I have updated BIOS more
+> > > > than two weeks ago, but haven't had time actually perform any tests).
+> > > > Today I tried to use so called GPIO 11 and GPIO 12 (on 40-pin HAT
+> > > > connector) as input for the event generation. It works nicely. Also
+> > > > I have briefly looked at the 'pins' file for the pins 205 and 208
+> > > > (Is that correct mapping? I took it from the _CRS of the respective
+> > > > Device object
+> > > in DSDT), and also checked the whole list at a glance.
+> > > > All seems much better now — no [ACPI], no [LOCKED *] flags were set,
+> > > > which is the goal. TL;DR: I can confirm it works for me! Would this
+> > > > be an official one or should I wait for the official release and re-test?
+> > > >
+> > > I have a Up Squared Pro 7000, so I'm also interested by this fix.
+> > > Please let me know once the official release is available.
 
-backlight: add Advantech EIO Backlight driver
+> > Andy,
+> > Thanks for the update and for re-testing.
+> > The BIOS you tested is a pre-release/engineering version.
+> > We will provide the official BIOS release as soon as possible.
+> > Thomas,
+> > Thanks for your interest. The same BIOS fix will also be applied to the UP
+> > Squared Pro 7000.
+> > We will provide the official BIOS release as soon as possible.
+> > Thanks again for the testing and confirmation.
 
-This commit adds a backlight controller driver for Advantech EIO embedded
-controllers, communicating through PMC operations provided by the eio_core
-MFD driver.
+> The official BIOS release for UP SQUARED PRO 7000 is now available.
+> Please note that this BIOS supports both Intel Alder Lake-N (ADL-N) and Twin Lake (TWL) platforms.
+> BIOS Version: UNTWAM15
+> Download:
+> https://newdata.aaeon.com.tw/DOWNLOAD/BIOS/UPN-TWL01(UP%20Squared%20Pro%20TWL)/UNTWAM15.zip
+> Please give it a try and let us know if you encounter any issues.
 
-> diff --git a/drivers/video/backlight/eio_bl.c b/drivers/video/backlight/e=
-io_bl.c
-> new file mode 100644
-> index 0000000000000..95bd963d7a219
-> --- /dev/null
-> +++ b/drivers/video/backlight/eio_bl.c
-> @@ -0,0 +1,214 @@
+Yes I encounter an issue. It may not be flashed, it complains "ROM file ROMID
+is not compatible with the existing BIOS ROMID". Note, I have previously flashed
+your tested BIOS. Maybe you haven't tested an update from it to this version?
+Or is there any other steps I need to follow in order to make this flashable?
 
-[ ... ]
+> Thanks again for your patience and support.
 
-> +static int pmc_read(struct device *mfd, u8 ctrl, u8 dev_id, void *data)
-> +{
-> +	struct pmc_op op =3D {
-> +		.cmd       =3D PMC_BL_READ,
-> +		.control   =3D ctrl,
-> +		.device_id =3D dev_id,
-> +		.payload   =3D (u8 *)data,
-> +		.size      =3D (ctrl =3D=3D BL_CTRL_FREQ) ? 4 : 1,
-> +	};
-> +
-> +	return eio_core_pmc_operation(mfd, &op);
-> +}
+-- 
+With Best Regards,
+Andy Shevchenko
 
-[Severity: Medium]
-Does pmc_clear() in the parent MFD driver check the wrong status bit before
-draining stale EC output?
 
-Every pmc_read() and pmc_write() calls eio_core_pmc_operation(), which calls
-pmc_clear() from commit "mfd: add Advantech EIO driver":
-
-drivers/mfd/eio_core.c:pmc_clear() {
-	...
-	/* Check if input buffer blocked */
-	if ((pmc_read_status(dev, id) & EIO_PMC_STATUS_IBF) =3D=3D 0)
-		return;
-
-	/* Read out previous garbage */
-	if (regmap_read(eio->map, eio->pmc[id].data, &val))
-	...
-}
-
-When a previous EC transaction times out or leaves an unread byte waiting in
-the output buffer (OBF set, IBF clear), pmc_clear() returns early without
-reading pmc[id].data.  The next backlight read then immediately sees OBF set
-and consumes the stale byte instead of the new command's response.  It looks
-like pmc_clear() should test EIO_PMC_STATUS_OBF instead of EIO_PMC_STATUS_I=
-BF.
-
-[ ... ]
-
-> +	ret =3D pmc_read(dev, BL_CTRL_DUTY, id, &props->brightness);
-> +	if (ret)
-> +		return ret;
-
-[Severity: Medium]
-Can this 1-byte PMC read corrupt props->brightness?
-
-props->brightness is a 4-byte int initialized to THERMAL_MAX (100) in
-bl_probe(), and pmc_read() writes only a single byte to
-((u8 *)&props->brightness)[0].  Because neither MFD_EIO nor BACKLIGHT_EIO
-restricts builds to little-endian architectures, on big-endian hosts this
-overwrites the most significant byte while leaving 0x64 in the low byte,
-corrupting the initial brightness.
-
-Even on little-endian hosts, skipping a local u8 temporary and not clamping
-to THERMAL_MAX allows an EC value above 100 to leave props->brightness above
-props->max_brightness.  Separately, the BL_CTRL_FREQ read below writes a
-4-byte little-endian EC payload directly into host-endian u32
-eio_bl->bri_freq without le32_to_cpu().  Reading BL_CTRL_DUTY into a local
-u8 and clamping it to THERMAL_MAX would avoid the endianness and bounds bug=
-s.
-
-> +
-> +	ret =3D pmc_read(dev, BL_CTRL_INVERT, id, &eio_bl->bri_invert);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D pmc_read(dev, BL_CTRL_FREQ, id, &eio_bl->bri_freq);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D pmc_read(dev, BL_CTRL_ENABLE_INVERT, id, &eio_bl->bl_power_inve=
-rt);
-> +	if (ret)
-> +		return ret;
-
-[Severity: Low]
-Are these three PMC reads needed if bri_invert, bri_freq, and bl_power_inve=
-rt
-are never read anywhere in the driver?
-
-Each pmc_read() holds the parent MFD's shared eio->mutex across polled byte
-transfers, and an EC error on any of these unused controls aborts backlight
-registration.  Dropping these reads and the write-only fields (along with
-status and enabled, which are only used locally in bl_init()) would also let
-pmc_read() and pmc_write() take a fixed 1-byte u8 * instead of void *.
-
-As minor cleanups, BACKLIGHT_EIO in drivers/video/backlight/Kconfig
-redundantly depends on BACKLIGHT_CLASS_DEVICE inside an existing
-if BACKLIGHT_CLASS_DEVICE block, linux/uaccess.h, linux/mfd/core.h, and the
-BL_ENABLE_* macros are unused, and THERMAL_MAX is a misleading name for the
-maximum backlight duty.
-
-[ ... ]
-
-> +		eio_bl =3D devm_kzalloc(dev, sizeof(*eio_bl), GFP_KERNEL);
-> +		if (!eio_bl)
-> +			return -ENOMEM;
-> +
-> +		eio_bl->mfd =3D dev->parent;
-> +		eio_bl->id  =3D id;
-> +
-> +		ret =3D bl_init(eio_bl, id, &props);
-> +		if (ret) {
-> +			dev_dbg(dev, "%d No Backlight %u enabled!\n", ret, id);
-> +			continue;
-> +		}
-> +
-> +		snprintf(name, sizeof(name), "%s%u", pdev->name, id);
-> +
-> +		bl =3D devm_backlight_device_register(dev, name, dev, eio_bl, &bl_ops,=
- &props);
-> +		if (IS_ERR(bl)) {
-> +			ret =3D PTR_ERR(bl);
-> +			if (ret =3D=3D -EPROBE_DEFER)
-> +				return ret;
-> +
-> +			dev_err(dev, "register %s failed: %d\n", name, ret);
-> +			continue;
-> +		}
-> +	}
-> +
-> +	return 0;
-
-[Severity: Medium]
-Should bl_probe() return an error when no backlight channel is registered,
-and free unused eio_bl allocations?
-
-If bl_init() fails or devm_backlight_device_register() returns an error oth=
-er
-than -EPROBE_DEFER, the loop continues without calling devm_kfree(dev, eio_=
-bl)
-and bl_probe() still returns 0.  On boards with no enabled backlight channe=
-ls
-or on registration failures, bl_driver stays bound with zero backlight
-devices registered and the abandoned eio_bl allocations remain pinned in
-devres until unbind.  Freeing eio_bl on skip (or allocating after bl_init())
-and returning an error when no backlight was registered would fix both.
-
-[ ... ]
-
-> +static struct platform_driver bl_driver =3D {
-> +	.probe  =3D bl_probe,
-> +	.driver =3D {
-> +		.name =3D "eio_bl",
-> +	},
-> +};
-> +
-> +module_platform_driver(bl_driver);
-> +
-> +MODULE_AUTHOR("Wenkai Chung <wenkai.chung@advantech.com.tw>");
-> +MODULE_AUTHOR("Ramiro Oliveira <ramiro.oliveira@advantech.com>");
-> +MODULE_DESCRIPTION("Backlight driver for Advantech EIO embedded controll=
-er");
-> +MODULE_LICENSE("GPL");
-
-[Severity: Medium]
-Will eio_bl autoload when CONFIG_BACKLIGHT_EIO is built as a module?
-
-eio_core registers this child via MFD_CELL_NAME("eio_bl"), which emits a
-MODALIAS=3Dplatform:eio_bl uevent, but bl_driver has neither
-MODULE_ALIAS("platform:eio_bl") nor a platform_device_id table with
-MODULE_DEVICE_TABLE(platform, ...).  Without one, udev/kmod cannot load
-eio_bl.ko automatically when eio_core probes.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-upstream-v=
-3-v3-0-edf087ac8ae3@advantech.com?part=3D5
