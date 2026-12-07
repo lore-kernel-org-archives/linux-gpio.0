@@ -1,60 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655461;
-	b=Zp3zKBHRMP1MqaWFR9khzk2BtThMMfb1o2AxTGqmgz2BnwHTIc9CuKX2AgP3xzC/MzeZ
-	 iWDcmlSSP/WkOt6AqA2vAR4QnrVLlYSitTdqpF+aGMWZyM7rSl1GjAh2VcIhU9nXY1fQs
-	 0TcOyejUdsCu8nIXYNXN0LhYN5knFup62tkyVhldDEYTfs3QmGgGZJkNQIoXm3GGiNFlm
-	 iwWom2WdPvLcftDk9Vq8BEJSp2Pr3rox1iewLldDkwMW1wY8DYejjlI/WENr1t0Qrn2ux
-	 nzbs3t1MsP3E64pSqR9OFHx5kY62d7QvnpVgjM39bZvG7gi1NCvg3a8gm3W6xd/r6kQ==
+	t=1796655553;
+	b=LkbEwh0b7N1g7pS/Mr2eqtq+dkD7uUfODPyYp8Lmt3xKxVO+royXuWsWAkZbBKqAo5SF
+	 d1Ruic3sU2HP7Jk56iUKnGR4rahNt5RrNiYalt3EQmnLJESJjuW2GMNNU5jbtCBee2v7w
+	 ug62n/Zr7Wn2f0a6kJTC+ii34aRqxToD+tfct88LIV1eKt+yCFLaU+l2lf2UgqWhVTHtK
+	 4NDoyIK0M9glO9OZXFHsAbrfzAbUqFEWVlYofTYOsRYTtErr3c6sH8dzAkmxcmETx4HlK
+	 /4AYnqjvlwmsx6jzfDBRI75X22oik4qs/Yjz1qK3fxokvfdaQ6Hkcq6/M/qMISCVWbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655461;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ld1v0f94SGQjUUxW2YzRej/OgE/6JgjQrxFT6erXz6s=;
-	b=qmcaRQeyC/vFA5u1OKfTb9FTQEXaGVjV9HhuEFh4qGIeOXc3ldsrNFY6nEbNRUid5JMN
-	 7ltDVQkG0oP2l/8d8a+YXungG1rdBmRMxvkfVxihdtXGgcpK8wmgzzQ0/7T/uX6BeX2bG
-	 alTgqE663K+aRqBLnU2S5I2fCxMoyDGiiOGpgahd3Z1pVHYW1fmh3OJ4fl0DCTbNF++o1
-	 0/Mlne83/QzaBeU+NN1sMr/tKL+97Yna+TKPC4su9t61ZbCvqTVvUlxw0nSlGjhomgKVi
-	 c7GIExEajT1RBRJ6t9n2shViw5LP0qCIveFnBxu7Qc3bIt14zw2UWP3XIntwhnb0fvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655553;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=pG6HWiVM1OBl1FW1VwD+Hcd66qygRBxck77+jRK4GWQ=;
+	b=oEQ4okphHzCh14Jj+H3Re0MSZUG0XPpB+A+xni1UichsXy6jf8zzjHZHnIiOkLb0+8Ni
+	 NZaeMAnnX+vwEr9BwnSyUPchjKcDb3hoWhtM9Wb8Sg4MPoEdCqgmyZeeww4unfqCAd13B
+	 cAHZPaXCbjqb0W2/7VDCNyp+0JFD8b853IbXEuIVLF5phmKdMEhEhV1kDQgt1lhapKmpm
+	 sCFBrdw0Yal8gr6MgIfcsQTOMV8NZ4w//8p/uK0EUa0AtiQcB3x3e+4sQEJnObvRhtIAi
+	 7lyNswJtN3NaA1vCXuQgAJ9dwdw1h+X+q98ExiEva4Tq815ID2QY19TwWBFRN4BcXxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T+7gO8eM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZB35bElt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2F19606A690;
-	Mon,  7 Dec 2026 14:57:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 847EA606A33C;
+	Mon,  7 Dec 2026 14:59:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T+7gO8eM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB76D1F00A15;
-	Mon,  7 Dec 2026 14:57:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZB35bElt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E7321F00936;
+	Mon,  7 Dec 2026 14:59:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796655461;
-	bh=ld1v0f94SGQjUUxW2YzRej/OgE/6JgjQrxFT6erXz6s=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=T+7gO8eMhmQOc6+MUr43zvF85P3GVuur2ppN53LPJsf6I3IDpAw1Py4KicYfaXzR4
-	 d9NtbkRrvAeCGj24QaN5/pBIcB5WoI41IvaSkynR4qbTj3+36jocThKHmW4ckTgV6k
-	 KVHXhmWLh6G3X6tpKXdTXpZZ8YnxfNza6yUlpR0IU2065/Huq/QWu9w2C9oM5sI+yZ
-	 i8042OwP4tLjnUWEmLWtiOoCCw6HE/rI6Yzvhw1OnUz34LMvle5pE/KLTVRsZU0GeZ
-	 LAaEk8TbZHP5l1lpIVbSShiMBZxBuELq3ufSLUirgpJ2I69uUFBhFIVZcinVLrVCwb
-	 l3vTqOOMvYEVw==
-Date: Mon, 7 Dec 2026 08:57:39 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: John Crispin <john@phrozen.org>
-Cc: Lorenzo Bianconi <lorenzo@kernel.org>, linux-kernel@vger.kernel.org,
-	Linus Walleij <linusw@kernel.org>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	linux-mediatek@lists.infradead.org, linux-gpio@vger.kernel.org,
-	Linqi.zhang@airoha.com, upstream@airoha.com, Weifeng.xu@airoha.com,
-	Conor Dooley <conor+dt@kernel.org>,
-	Christian Marangi <ansuelsmth@gmail.com>, lei.dong@airoha.com,
-	devicetree@vger.kernel.org, zhengping.zhang@airoha.com,
-	Rajeev.kumar@airoha.com, Krzysztof Kozlowski <krzk+dt@kernel.org>
-Subject: Re: [PATCH] dt-bindings: pinctrl: airoha: limit the conf pins to the
- largest pin group
-Message-ID: <179665545861.4059333.10840026354012781294.robh@kernel.org>
-References: <20261124100746.3887616-1-john@phrozen.org>
+	s=k20260515; t=1796655553;
+	bh=pG6HWiVM1OBl1FW1VwD+Hcd66qygRBxck77+jRK4GWQ=;
+	h=From:To:Cc:Subject:Date;
+	b=ZB35bEltD5/vDvvXKXESUzfo7oYw9TDSCBlEdVT6OrP3SqCinYkrB0ipGLlYOCNM5
+	 D8J2W9N+aVD6DvkN3QGgibwzE6QudnaW4TxNXfT4ylq0qmtUflifSQhsG3eEQx1yZo
+	 MIv9adhsbw/tXAgmMCxoTqJhR6YJWeXF+pigFLXPD+6CMTRCZ92wkg/WffhhSVMspC
+	 jlNlI+llk8ClQRrdLgbLmN8oUVDXQAh42tY1zV/uvpT/P2s32bqO23GseCaEQVhA8F
+	 RYTZ5rxp0HusXO++O3X2Kh7AWf2cMsPhOx7rw0/3MpZ/3WMFLSg+dqNYFXGzqpKfap
+	 pEUPFdS1MvjiQ==
+From: Geert Uytterhoeven <geert@kernel.org>
+To: Linus Walleij <linusw@kernel.org>
+Cc: linux-gpio@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	Geert Uytterhoeven <geert+renesas@glider.be>
+Subject: [GIT PULL] pinctrl: renesas: Updates for v7.5 (take two)
+Date: Mon,  7 Dec 2026 15:59:09 +0100
+Message-ID: <cover.1796654955.git.geert+renesas@glider.be>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -64,35 +57,49 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261124100746.3887616-1-john@phrozen.org>
+Content-Transfer-Encoding: 8bit
 
+From: Geert Uytterhoeven <geert+renesas@glider.be>
 
-On Tue, 24 Nov 2026 11:07:46 +0100, John Crispin wrote:
-> A conf node holds the pins of one peripheral. The bindings allow as
-> many pins as the SoC has, so a node can name pins that do not belong
-> to its peripheral.
-> 
-> Use the size of the largest pin group of each SoC as the limit: the 17
-> pins of pnand on the AN7563, AN7583 and EN7581, and the 8 pins of
-> pcm_spi on the EN7523.
-> 
-> Suggested-by: Conor Dooley <conor.dooley@microchip.com>
-> Signed-off-by: John Crispin <john@phrozen.org>
-> ---
-> Follow up to the review of the AN7589 binding [1], as offered in [2].
-> The numbers are counted from the pin group tables of the drivers.
-> 
-> [1] https://lore.kernel.org/r/20261116-resolved-riot-c6a310bb2d8c@spud
-> [2] https://lore.kernel.org/r/e20f708f-ebfe-4dc0-a64c-1590fdf608f3@phrozen.org
-> 
->  .../devicetree/bindings/pinctrl/airoha,an7563-pinctrl.yaml      | 2 +-
->  .../devicetree/bindings/pinctrl/airoha,an7583-pinctrl.yaml      | 2 +-
->  .../devicetree/bindings/pinctrl/airoha,en7523-pinctrl.yaml      | 2 +-
->  .../devicetree/bindings/pinctrl/airoha,en7581-pinctrl.yaml      | 2 +-
->  4 files changed, 4 insertions(+), 4 deletions(-)
-> 
+	Hi Linus,
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+The following changes since commit b2a4ca3e3d4af9a3a1e02acdc934b3702ff8ffde:
 
+  pinctrl: renesas: rza1: Put fwnode after parsing gpio-ranges (2026-11-16 09:39:17 +0100)
+
+are available in the Git repository at:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/geert/renesas-drivers.git tags/renesas-pinctrl-for-v7.5-tag2
+
+for you to fetch changes up to 370881a01b26ab5939f3e328d21953c5f4cb0a5c:
+
+  pinctrl: renesas: rzn1: Use devm_clk_get_enabled() in rzn1_pinctrl_probe() (2026-11-30 10:00:38 +0100)
+
+----------------------------------------------------------------
+pinctrl: renesas: Updates for v7.5 (take two)
+
+  - Miscellaneous fixes and improvements.
+
+Thanks for pulling!
+
+----------------------------------------------------------------
+Artem Novak (1):
+      pinctrl: renesas: rza1: Fix typo in driver description
+
+Markus Elfring (1):
+      pinctrl: renesas: rzn1: Use devm_clk_get_enabled() in rzn1_pinctrl_probe()
+
+ drivers/pinctrl/renesas/pinctrl-rza1.c |  2 +-
+ drivers/pinctrl/renesas/pinctrl-rzn1.c | 32 +++++++-------------------------
+ 2 files changed, 8 insertions(+), 26 deletions(-)
+
+Gr{oetje,eeting}s,
+
+						Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+							    -- Linus Torvalds
