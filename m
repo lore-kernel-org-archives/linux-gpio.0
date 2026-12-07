@@ -1,59 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796620516;
-	b=l9/fUqHzUyGg+vnFiAltweSMFUUML1nQD9D2zayesB7hvrP3tNJfI/MQmOTP9LDoiRIW
-	 Y/PgsiMZ9BiVljNMK6W/4Pq7GXVSudR+cITAcfD63ydi6soGxVygkyjGneL6nD7KuQ+y0
-	 J0PFnj8O0V8xDZwrsKHkFlxpp9ddehto928mOLCQ8voX+Zy6r65mx4Zkp/kggWV6FfiIE
-	 hHqVQNrVoUA/+ppQxefBW9p8pX+4aj3zHOL7i0/TB/ZkSq7ubnUQmoc0z5PGJNEUFN8M8
-	 LEusgkhQzK5l3WzQaefO8YYkPxHX4yKKS/R/lRIXHiD3XQCUmEu/76qb0U4H3yWOp9Q==
+	t=1796623010;
+	b=w4XVYuqQLAS6j+rrNOQUqN7QPZzix4aO8HUi/0PauBv4eOqgMEd4BjGhvxH0QPXcbsow
+	 uUOQrpfMJ9xAt/48ox7t+ot15w/XWh4V0GH7M82n1f8CEQvuT4mhSPw2KY6iERtaTn2Dy
+	 51bPhpkqQtVhj2zvWLZ8k5PZVeiyC9TsaLvWsMvjKN/gjauX+nWoCXNf417+oAxAcwVHg
+	 /cIyp4vey9cx8JuePzwDHDW0pddQIoxLV84gODW1TdNzVJgnZ7dOJQFV6d8ppydMnPI+m
+	 eWhm4+RF8xOP5tT893lIVGJrV5vcIa4jmV5Z8bUxYfgg2kvUGPjCzQQyUc81arKfjSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796620516;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:X-Developer-Signature:X-Developer-Key:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=REnMsFVPg7OIz2LrKz1U1MbBdlfzkfyqyjAmsl93DUo=;
-	b=DVeF5ZP0wBe9IvhLzj7CapdvetnmZMPQv1nX3A+HJ1AuRT33H520v3XhGPzblzr7iHPZ
-	 jY0q3JjQXYtYwlVh+i9Diw3Qb6pqBpGfbcKMmrnwwYZm1SwCqTscQ19mVsotcxxR+pFns
-	 G7OXB/fs2o1IZcLWMiC510xjrrD1uJTes5lvDGrNEs1PDqa1CZGkQCClXciww+UJp8fs2
-	 5ZMj59REgasGZWgl3r9Cn9+JpbvfLOgFlnhkMm8WNOUjziMiL+lF2cyWiQsxWP4lmchEx
-	 wKNUZjEJb0gHQM1Qh7U3oII4ncvh6YrRgcw6+fG7pZwRFQK8Iz/blJRpK9ULppQPXQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796623010;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=JfeoLwq8iLUI/rXNnlXv/IWP/p8L67FMpxcITHJPRHo=;
+	b=X95liRv62IvRkrfBqfpi45NGR3TFZjD2infhwbGHRr3lp71KEAtFVkCi9aBvKerWQVLc
+	 /dhqtF0tZp56p4I7TUWFUOXp+7FCHovAbYKzLY4AXBSgWspQGLVc/3i195T3UzB64Brgc
+	 xhfHFyeNlBEp2qp/UULMMwUsYLUsmNOMl+HsMn9CqyFnQuHNKTTO++PmQTPrAhRhtYv2V
+	 U8gCozs4jt2XKsmXO+V2tGoy/OSMkRQByrvvHQqhu4eKSv0kVO96xKcjXi4cpnZD7eeOk
+	 tLWpxWrExCko8AX0iQe8G6m3pHjq/+48qBkd8Blv138sc7ECUmoErSILM/W8pLme5aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MRrClk+d;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=SVWzRexm;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F12F0606A324;
-	Mon,  7 Dec 2026 05:15:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CB83606A31D
+	for <linux-gpio@vger.kernel.org>; Mon,  7 Dec 2026 05:56:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CB83606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MRrClk+d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94F8F1F00A11;
-	Mon,  7 Dec 2026 05:15:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796620515;
-	bh=REnMsFVPg7OIz2LrKz1U1MbBdlfzkfyqyjAmsl93DUo=;
-	h=From:To:Cc:Subject:Date;
-	b=MRrClk+dES0phcQ0sczCrbT/MOUoDdoAUHvcRfiCEFm8r0Hi3K6PCaDeR8HiTzAxG
-	 BOsVhJnEwH1So3g24sFrqdSKDwSK5y5BeItf0OkEwlW7sUMr0COdNI5vAdmV1a2mqD
-	 kcdsKMfFH6W54C9aIzOR39ZFFF4IPSKnuVqwqcdJyGHbuc97HMrc2GYYaQB4rzQVw3
-	 iHLWbMeKBLs5jlz3TZUT3Ik6PBdrg+ceTPjwGxCPAq+NMofxzozjYcUO1NpEn5ivPQ
-	 5hWsOVbchTbfKjsX8UTtgnriPRXHQkzVD48oz80Q2EGtuYEhX2wOo4X1G5CR2FlJNl
-	 uVliV8lAjYP9g==
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Linus Walleij <linusw@kernel.org>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>,
-	Sylwester Nawrocki <snawrocki@kernel.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-gpio@vger.kernel.org
-Subject: [GIT PULL] pinctrl: samsung: drivers for v7.5
-Date: Mon,  7 Dec 2026 06:14:57 +0100
-Message-ID: <20261207051459.576858-2-krzk@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=SVWzRexm
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b589050416so2957576c88.0
+        for <linux-gpio@vger.kernel.org>; Sun, 06 Dec 2026 21:56:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796623009; x=1797227809; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=JfeoLwq8iLUI/rXNnlXv/IWP/p8L67FMpxcITHJPRHo=;
+        b=SVWzRexmn8lNXFS9AHcaS+i8zIPnibCFZLfjAu2pJkJTYiz8w+752ygA3mftrAh33S
+         qxT98m7rBQpKOgCcsNCcPlunHzg5VpyYKiOjBdYAuJH/+f5W+oR50/BJYo7Bbt5wBxzz
+         T4NBi9ooqRnProdWnE7yJFqSpDG8GThw8gvhoeWdvet7H0Jjd5bZS/ICMlutVZuvCnFL
+         2TBgyfz0rbk9ooQ0lBTLAzX2ysacZhAn4O5D6P8eUN3zKVkiHYy9asRtZLnvujKTjLCF
+         1xqdWSMJ7m//mf28MpD32jbBvgO3xgvd+JlNG4Kz/+HenDXaUWeanaXxCNbWcnmka1/U
+         wJRw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796623009; x=1797227809;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JfeoLwq8iLUI/rXNnlXv/IWP/p8L67FMpxcITHJPRHo=;
+        b=si9pXzn8Y4kpRsYrLlRXbjmNX5a++oCz9cD///0x4OfdX7ozVLULQ9YW3vLgE6Td18
+         0sy46e5GhRXITs568ygUyRfjhyo9snKC9s9S9S5PMIxRB+UAVIwIpjpRV95zXcer9j5h
+         JBDjvxazH/KZzo536DL8ptbQtdeWpxZ2l3DI7Spn/Q0oz/yu4AV7A6aN9MUlZJqMxzBr
+         37K/tlDGiUEMucqToYv6Nai7O8p75659i0VlgPhEWMMrh0wfM09CYtfuIwTMuXRUM+Ir
+         ypPS4J3Ntg43i9gUR4RfQAAIBJ1bgst4yq2G9UAzyQJXFnOEUcma+sh93geSAuS0/pIR
+         VtJQ==
+X-Forwarded-Encrypted: i=1; AL+hErE9Q9oXhkyutyTgTg4SXTUONOXdqfpwjsZnBXUFxxbsD36X654jUG49c/wXxxRHR/LfD+m6C30kfJFY@vger.kernel.org
+X-Gm-Message-State: APuU4Z8cktIChilfbmG8UaB1p5faydDHSOoQtGJXXVgjn/uYT+4zqLLe
+	cU9lZTuDGPsSnUocN+RY8IpZyt7aAFHtFLyNxDCDbARHCQx9Ccz9AOQnnfZfK3k+Ik4=
+X-Gm-Gg: AZFdTZednoWonC35znwyDu2LG3bCmTNn4C762uLRMWA8A1IVriepsa6Vo0slO8azImy
+	6hHZ2FdDu5xelIeZT45Lc91tK8su2nt04bGC848iOY9DDIlIcgWPXtxFybLAZlWxSNEq51mwpEg
+	O6Mgv2UaoAJCsM0IzIH6yPx9sZqY+4nqTx3wo99fuqEUOW5IOSwZQP+MMXVhlNYPUmfHVRKDwfl
+	du4GU8ZZ13J7TKWWe0pqGwWnmP5h2fUkt/VGqMso1IXMVvyJtCU4B8/qxXtEiP1Ky/Dt/1FmnhR
+	hZC5iWHv/ZiyEHb54hkeUVubc/cjttROE6bgEnWJf4f5mpOwQVeGfTm0LR5oRmocKQgVRAvErxX
+	KmdUnFuCjXk08a4X1TUpXWWK4aPH0fPj42watl56rkm/520taW6eQIuz9XummD58DOFH6NP93Yz
+	E9zNrEgQF59t9lVjqcq1Tc1E8BOOt8pja3exCfrE26qxZZVyY7eOxAkwEAsXrsKewwJH6nLxc79
+	nCrBR8N8d2SSNTgRWsCgR0iymEc4UMj6+M6p9hSONJlRyjtAuPM6pJ+6oX4qn0FMEPGPKlNTJz6
+	b8BBxhdBf9OWSJommvyKjfkUaGNN
+X-Received: by 2002:a05:701b:2704:b0:185:b157:f271 with SMTP id a92af1059eb24-1b5d70f698dmr8850843c88.23.1796623008366;
+        Sun, 06 Dec 2026 21:56:48 -0800 (PST)
+Received: from localhost ([122.172.83.31])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d64706d3sm31701272c88.13.2026.12.06.21.56.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 21:56:47 -0800 (PST)
+Date: Mon, 7 Dec 2026 11:26:45 +0530
+From: Viresh Kumar <viresh.kumar@linaro.org>
+To: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org, soc@lists.linux.dev,
+	linux-gpio@vger.kernel.org, Viresh Kumar <vireshk@kernel.org>,
+	Linus Walleij <linusw@kernel.org>
+Subject: Re: [PATCH] pinctrl: spear: replace GPLv2 license headers with
+ SPDX-License-Identifier
+Message-ID: <axZKnccvZVpDKFZ_@vireshk-B250M-D3H>
+References: <20261206214649.216303-1-enelsonmoore@gmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -63,50 +98,32 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1878; i=krzk@kernel.org; h=from:subject; bh=EWc2nC9rSUAfB8tpV81Px2PBztV8+EcnQ6F7Fa4yVvM=; b=owEBbQKS/ZANAwAKAcE3ZuaGi4PXAcsmYgBrFkDT3WBGlJWoz2UqQCwod72XmqKiMysCUNglq AKqeeST3d6JAjMEAAEKAB0WIQTd0mIoPREbIztuuKjBN2bmhouD1wUCaxZA0wAKCRDBN2bmhouD 196OD/9dt3qadD5Wiiw20n0Mo56VgSdWrmyIjVy6p7XgfanIgzyWJCPH62fsUrmf7NjkN5af6w4 ntf9xU6nHKLvLUXiZjZ21NgX8dKVR2bBUgi+KkoSRJ2Fpt5ZCmTzGzfzW1HvqmJVPGonWB/FS7M 7ShKyhaszIlDmxrJg75xU4zKwg7ciuvnxLAmu7+1YSI/pFUF27+x4LOPhay3P7Gn9Zra9PM2NRi yhYc4+p4ZvWHgjYTUUlycDz1PecQ8Xo3gGieUwa/hGm6bNckrnToBtr8gwfsBVE13MjG8i2RQeq vd2n9/Ofh8WcpITPkNfCK/RVpat3XyaLiulJ6BQVeBc2t8pKCWwYqSSfCDrL0SLqdBnCUp3giZW B6X0CLbCY6vHxJ0S0nfhZaMXEo165Mu9QlXbu5uqiTDcMMP5yy7Zp37JaDzlwOmZ0t6xvC7cvBz UyFqXQQRgIzdBIvSJoCG3rX9evNHR8CW08DFNpdnhKfr8zeLIfjaOctrJoFm62maPwawuSs30Hs HdcklBOFPGgtZdP3mc1rvl3IF+r+js0UYPok+Me+NqRntY/OHlO/X+zxG7f6NlqJbKu18yYIfcf smzsrEs3C21KRd3KyoDaHBF3DiISoSMvssPvwSD2+BLQjhfNpKZqwhlN9dJILr3dzOvlncQvzmw nhAYutogUSQM6qQ==
-X-Developer-Key: i=krzk@kernel.org; a=openpgp; fpr=9BD07E0E0C51F8D59677B7541B93437D3B41629B
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261206214649.216303-1-enelsonmoore@gmail.com>
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+On 06-12-26, 13:46, Ethan Nelson-Moore wrote:
+> Many files in drivers/pinctrl/spear contain GPLv2 boilerplate text in
+> their header comments. Replace this text with SPDX-License-Identifier
+> comments.
+> 
+> These changes were largely scripted.
+> 
+> Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+> ---
+>  drivers/pinctrl/spear/pinctrl-plgpio.c    | 5 +----
+>  drivers/pinctrl/spear/pinctrl-spear.c     | 5 +----
+>  drivers/pinctrl/spear/pinctrl-spear.h     | 5 +----
+>  drivers/pinctrl/spear/pinctrl-spear1310.c | 5 +----
+>  drivers/pinctrl/spear/pinctrl-spear1340.c | 5 +----
+>  drivers/pinctrl/spear/pinctrl-spear300.c  | 5 +----
+>  drivers/pinctrl/spear/pinctrl-spear310.c  | 5 +----
+>  drivers/pinctrl/spear/pinctrl-spear320.c  | 5 +----
+>  drivers/pinctrl/spear/pinctrl-spear3xx.c  | 5 +----
+>  drivers/pinctrl/spear/pinctrl-spear3xx.h  | 5 +----
+>  10 files changed, 10 insertions(+), 40 deletions(-)
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
 
-are available in the Git repository at:
-
-  https://git.kernel.org/pub/scm/linux/kernel/git/pinctrl/samsung.git tags/samsung-pinctrl-7.5
-
-for you to fetch changes up to d795f062a8d693600b8bda45ad820ac39ef2b9e9:
-
-  pinctrl: samsung: keep bus clock enabled (2026-12-01 06:00:04 +0100)
-
-----------------------------------------------------------------
-Samsung pinctrl drivers changes for v7.5
-
-1. Add support for Exynos5515 SoC pin controllers.
-2. Use safer snprintf().
-3. Google GS101: Do not toggle the bus clock on each register access,
-   because it does not work well with PREEMPT_RT.  This was probably
-   also too granular approach with overhead for each pin handling (like
-   acking IRQ).  Instead just keep the clock enabled after probe.
-
-----------------------------------------------------------------
-Aiden Isik (3):
-      dt-bindings: pinctrl: samsung: Add compatible for Exynos5515
-      dt-bindings: pinctrl: samsung: add exynos5515-wakeup-eint compatible
-      pinctrl: samsung: Add Exynos5515 pinctrl configuration
-
-André Draszik (1):
-      pinctrl: samsung: keep bus clock enabled
-
-Bill Wendling (1):
-      pinctrl: samsung: Use snprintf() to construct pin bank names
-
- .../pinctrl/samsung,pinctrl-wakeup-interrupt.yaml  |   1 +
- .../bindings/pinctrl/samsung,pinctrl.yaml          |   1 +
- drivers/pinctrl/samsung/pinctrl-exynos-arm64.c     | 119 +++++++++++++++++++++
- drivers/pinctrl/samsung/pinctrl-exynos.c           |  80 --------------
- drivers/pinctrl/samsung/pinctrl-exynos.h           |  20 ++++
- drivers/pinctrl/samsung/pinctrl-samsung.c          | 111 +++----------------
- drivers/pinctrl/samsung/pinctrl-samsung.h          |   3 +-
- 7 files changed, 154 insertions(+), 181 deletions(-)
+-- 
+viresh
