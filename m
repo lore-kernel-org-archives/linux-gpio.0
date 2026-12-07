@@ -1,80 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655384;
-	b=GuFS1TocwZC7GJn1L+P/gRUbC/9hbWa0g9pPqwDxNVqD6Ip+nWy1r5SyAIYDg91XBMZD
-	 OLr5rOqsgii8uMBhaQDoRZnADOI+jjGqOUIrEeKMMQ4VSt1/dvJeqGwjsLlI302+aVymp
-	 PQJIGq2xDnJM2TX5fZ30TwfUpFauN7Of0uvu4PlP6gKX/YyGclS1tnju0OcGLsLDYdqay
-	 DDICUH1YaxhkzkzaMx8HrcY1UDtprEvJ4uhl28V1nFVsJUzGU+nRAvxl39dAefFckMX1q
-	 VtrlVfpRUdMMzsvKX+i1Zpi6nXslWABPkjwlIvFNaDkURgWwrC8yHC1O4iohZWmmL3Q==
+	t=1796655461;
+	b=Zp3zKBHRMP1MqaWFR9khzk2BtThMMfb1o2AxTGqmgz2BnwHTIc9CuKX2AgP3xzC/MzeZ
+	 iWDcmlSSP/WkOt6AqA2vAR4QnrVLlYSitTdqpF+aGMWZyM7rSl1GjAh2VcIhU9nXY1fQs
+	 0TcOyejUdsCu8nIXYNXN0LhYN5knFup62tkyVhldDEYTfs3QmGgGZJkNQIoXm3GGiNFlm
+	 iwWom2WdPvLcftDk9Vq8BEJSp2Pr3rox1iewLldDkwMW1wY8DYejjlI/WENr1t0Qrn2ux
+	 nzbs3t1MsP3E64pSqR9OFHx5kY62d7QvnpVgjM39bZvG7gi1NCvg3a8gm3W6xd/r6kQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655384;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655461;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=gkaBr7Q8R1yEN7cPrcNeR/Wj4MPl6LtYv+J/36OGbQc=;
-	b=nrGNpTLzJcgjpuDqiAu8+A6Pzief3Dbs5Jty8AVkr6unR+rt/Yotb01XxmekdIHoKWb5
-	 DaKNyen1RQa1e5I3fYFDmmqMF6O/HLxs6IQtxooqltJsrK92rE/ctTGbjcpWYJh7ZdR3b
-	 TLT8mHpxpy1oqNC3c9akbu5nSDPwkTtD2dHWqmhNc39fqJqGvv9X5YnjVahZdA/7mCgPG
-	 cAPv3Yi/PlZS14wpSmuIKGQ0LGNrAl8qlXpXe8tt5DQjk2FoWruUIJPqyFpLY8YZnbkgv
-	 BkmE4uzCDC3EM70eQ8wCiNJhG/PVVpmd7ravea5Lz+Agr7c3Azng78KooA7s4S+N89A==
+	bh=ld1v0f94SGQjUUxW2YzRej/OgE/6JgjQrxFT6erXz6s=;
+	b=qmcaRQeyC/vFA5u1OKfTb9FTQEXaGVjV9HhuEFh4qGIeOXc3ldsrNFY6nEbNRUid5JMN
+	 7ltDVQkG0oP2l/8d8a+YXungG1rdBmRMxvkfVxihdtXGgcpK8wmgzzQ0/7T/uX6BeX2bG
+	 alTgqE663K+aRqBLnU2S5I2fCxMoyDGiiOGpgahd3Z1pVHYW1fmh3OJ4fl0DCTbNF++o1
+	 0/Mlne83/QzaBeU+NN1sMr/tKL+97Yna+TKPC4su9t61ZbCvqTVvUlxw0nSlGjhomgKVi
+	 c7GIExEajT1RBRJ6t9n2shViw5LP0qCIveFnBxu7Qc3bIt14zw2UWP3XIntwhnb0fvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VXrd1y0j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T+7gO8eM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98EED606A69A;
-	Mon,  7 Dec 2026 14:56:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2F19606A690;
+	Mon,  7 Dec 2026 14:57:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VXrd1y0j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C6BB1F00A11;
-	Mon,  7 Dec 2026 14:56:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T+7gO8eM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB76D1F00A15;
+	Mon,  7 Dec 2026 14:57:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796655384;
-	bh=gkaBr7Q8R1yEN7cPrcNeR/Wj4MPl6LtYv+J/36OGbQc=;
+	s=k20260515; t=1796655461;
+	bh=ld1v0f94SGQjUUxW2YzRej/OgE/6JgjQrxFT6erXz6s=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VXrd1y0jSEv3zPGAKKe0OSnvc4QGN191QiF/faRfBMlYpdV8vU4YrkOk4VdzKjd2h
-	 88fj+iJoEDmDDxk0XSZPWqtiiM1AfAVd/3kfHBQf2AloVhSx/nP5evQycXv+EnFX1T
-	 C2kWUln3pG5Gjp4dceiFuWwwHcpWi0ZYl4XmdVfN3DRySzGNPTn66lnCivGwK0epkl
-	 3RBwaMgNWed2vglJ1WJmeehiT7ciQixznJNEy5emum04miuNPWfeduvqE8yPVX/SJ/
-	 Hw9+YsV+QFWCSJWWCCgCzIu5Fb/X5I8OcqtNHMeFwbYDA6TvXI0M+Y0VT69umt0Efy
-	 Jr9zYbGHl3OKQ==
-Date: Mon, 7 Dec 2026 08:56:22 -0600
+	b=T+7gO8eMhmQOc6+MUr43zvF85P3GVuur2ppN53LPJsf6I3IDpAw1Py4KicYfaXzR4
+	 d9NtbkRrvAeCGj24QaN5/pBIcB5WoI41IvaSkynR4qbTj3+36jocThKHmW4ckTgV6k
+	 KVHXhmWLh6G3X6tpKXdTXpZZ8YnxfNza6yUlpR0IU2065/Huq/QWu9w2C9oM5sI+yZ
+	 i8042OwP4tLjnUWEmLWtiOoCCw6HE/rI6Yzvhw1OnUz34LMvle5pE/KLTVRsZU0GeZ
+	 LAaEk8TbZHP5l1lpIVbSShiMBZxBuELq3ufSLUirgpJ2I69uUFBhFIVZcinVLrVCwb
+	 l3vTqOOMvYEVw==
+Date: Mon, 7 Dec 2026 08:57:39 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
-To: "H. Nikolaus Schaller" <hns@goldelico.com>
-Cc: linux-leds@vger.kernel.org, Russell King <linux@armlinux.org.uk>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Takashi Iwai <tiwai@suse.com>, Lee Jones <lee@kernel.org>,
-	Kevin Hilman <khilman@baylibre.com>, Helge Deller <deller@gmx.de>,
-	Jarkko Nikula <jarkko.nikula@bitmer.com>,
-	Roger Quadros <rogerq@kernel.org>,
-	Maxime Ripard <mripard@kernel.org>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>,
-	letux-kernel@openphoenux.org,
-	Andreas Kemnade <andreas@kemnade.info>,
-	Aaro Koskinen <aaro.koskinen@iki.fi>, linux-pwm@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-omap@vger.kernel.org,
-	kernel@pyra-handheld.com, linux-arm-kernel@lists.infradead.org,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Linus Walleij <linus.walleij@linaro.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	dri-devel@lists.freedesktop.org,
-	Daniel Thompson <danielt@kernel.org>, linux-sound@vger.kernel.org,
-	Conor Dooley <conor+dt@kernel.org>, Pavel Machek <pavel@kernel.org>,
-	David Airlie <airlied@gmail.com>,
-	Jessica Zhang <jessica.zhang@oss.qualcomm.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Simona Vetter <simona@ffwll.ch>, linux-fbdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Liam Girdwood <lgirdwood@gmail.com>,
-	Jingoo Han <jingoohan1@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
-	Tony Lindgren <tony@atomide.com>, linux-gpio@vger.kernel.org,
-	Peter Ujfalusi <peter.ujfalusi@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>
-Subject: Re: [PATCH v2 04/20] dt-bindings: sound: pcm1754: Describe PCM1773
-Message-ID: <179665538211.4057124.15037905143912863929.robh@kernel.org>
-References: <cover.1795505160.git.hns@goldelico.com>
- <a92d44c4ba920358003d475d4cac7541af037f41.1795505160.git.hns@goldelico.com>
+To: John Crispin <john@phrozen.org>
+Cc: Lorenzo Bianconi <lorenzo@kernel.org>, linux-kernel@vger.kernel.org,
+	Linus Walleij <linusw@kernel.org>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	linux-mediatek@lists.infradead.org, linux-gpio@vger.kernel.org,
+	Linqi.zhang@airoha.com, upstream@airoha.com, Weifeng.xu@airoha.com,
+	Conor Dooley <conor+dt@kernel.org>,
+	Christian Marangi <ansuelsmth@gmail.com>, lei.dong@airoha.com,
+	devicetree@vger.kernel.org, zhengping.zhang@airoha.com,
+	Rajeev.kumar@airoha.com, Krzysztof Kozlowski <krzk+dt@kernel.org>
+Subject: Re: [PATCH] dt-bindings: pinctrl: airoha: limit the conf pins to the
+ largest pin group
+Message-ID: <179665545861.4059333.10840026354012781294.robh@kernel.org>
+References: <20261124100746.3887616-1-john@phrozen.org>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -86,34 +66,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <a92d44c4ba920358003d475d4cac7541af037f41.1795505160.git.hns@goldelico.com>
+In-Reply-To: <20261124100746.3887616-1-john@phrozen.org>
 
 
-On Tue, 24 Nov 2026 08:25:44 +0100, H. Nikolaus Schaller wrote:
-> Extend the PCM1754 device tree binding to describe the related
-> PCM1773 stereo DAC.
+On Tue, 24 Nov 2026 11:07:46 +0100, John Crispin wrote:
+> A conf node holds the pins of one peripheral. The bindings allow as
+> many pins as the SoC has, so a node can name pins that do not belong
+> to its peripheral.
 > 
-> Add the ti,pcm1773 compatible string and an optional enable-gpios
-> property for the PCM1773 power-down input. The format-gpios property
-> selects the hardware audio format.
+> Use the size of the largest pin group of each SoC as the limit: the 17
+> pins of pnand on the AN7563, AN7583 and EN7581, and the 8 pins of
+> pcm_spi on the EN7523.
 > 
-> Signed-off-by: H. Nikolaus Schaller <hns@goldelico.com>
+> Suggested-by: Conor Dooley <conor.dooley@microchip.com>
+> Signed-off-by: John Crispin <john@phrozen.org>
 > ---
+> Follow up to the review of the AN7589 binding [1], as offered in [2].
+> The numbers are counted from the pin group tables of the drivers.
 > 
-> Notes:
->     Changes against V1:
->     - The standalone PCM1773 binding from V1 was replaced by an
->       extension of the existing PCM1754 binding. Address Krzysztof
->       Kozlowski's request to use current bindings and validate the
->       schema, as well as the DT validation failures reported by
->       Rob Herring's bot.
->     - Add the rationale for the compatible and optional enable GPIO to
->       the commit message.
->     - Commit-message review assisted by ChatGPT.
+> [1] https://lore.kernel.org/r/20261116-resolved-riot-c6a310bb2d8c@spud
+> [2] https://lore.kernel.org/r/e20f708f-ebfe-4dc0-a64c-1590fdf608f3@phrozen.org
 > 
->  .../devicetree/bindings/sound/ti,pcm1754.yaml          | 10 ++++++++--
->  1 file changed, 8 insertions(+), 2 deletions(-)
+>  .../devicetree/bindings/pinctrl/airoha,an7563-pinctrl.yaml      | 2 +-
+>  .../devicetree/bindings/pinctrl/airoha,an7583-pinctrl.yaml      | 2 +-
+>  .../devicetree/bindings/pinctrl/airoha,en7523-pinctrl.yaml      | 2 +-
+>  .../devicetree/bindings/pinctrl/airoha,en7581-pinctrl.yaml      | 2 +-
+>  4 files changed, 4 insertions(+), 4 deletions(-)
 > 
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
