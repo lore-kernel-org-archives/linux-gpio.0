@@ -1,59 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796608421;
-	b=hO/xLD+1HUK5roBssLKdzEb1IxB26E1Rf8scm4G7G1V41s5XKSmrGztnHexLTHGbGF8I
-	 zxTnb6RbDf8/Jvp85MeKlIWPREf4POIMByb4zKRFVPg0Yabu7amJOpRrJH+Jeo/ZnXBWD
-	 IuS2VLOzTFTb3QNqksnu74ihS9jHropW8r40uyAS8eCnR/YEEwG4qTzai2XPymN/tzbv5
-	 YSf7EOph5GzsW6SF+nzTQqz7KiY6dKIkKLobv3gbINEMgwG5rYDotH/GxRSdxp5vzGMzM
-	 QuP82NEHiCv5EMGl35NP7OUF+M9/4Mzyj7+a4emSZqo1KvRmG+HokhT2EUft0O7WIgA==
+	t=1796608923;
+	b=NsyV8AZjZ5b2/0POZ2Gy8VlGO5OoLj5eYiTOKK8KgYn49HA7U0LKFCrkxyI2mCZwmCZL
+	 koucLXhPzP/1ouHkvEE19rViwrS/KwLBTvErqdqMlernsetiWdw8JAjc5YuqhIKzSx2YY
+	 pfBV2aflGHvXHobHKDgSwugY3zY9grBG4ET1DZTL5vPAFeFrNgYLcR66z2XcCViLo0cTQ
+	 BeyOVzC8xhgetuNIMfW4n3/gAm5bvgIVn+1zMReyAsWe8oVOa5oPZFzBE3NB7w492TD17
+	 IxFqYD1na74FNyOEbO4fouJOtEc3eEzbq6R3zSpQrUs/0Zqi1Eb6jjnZlT/oTO0D0hQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796608421;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=O8v8uVci5SkRx42/W6GLABB4yPpxnuNiWcohyw38OtI=;
-	b=5dy7/WuGJVp1QJGKKul3NW5QSmCMqZg84xkn6NlEAJia5QbQGyuRNGTeziZ8zluzcKaz
-	 65RDaQTbsYlGAEGYjSC/FysJsbAoaqI+d4yweOkym9zc6cNZG6lO/VzIz9fMxgx1RinyP
-	 lr45p3zGaA1BGtgx37/XzT8KJQMzZxBEzyGpujIuOPfcbPov0zMhJ2LGygtH+C7wHFSzk
-	 m2tu8wMG8hU9fpX6gzAfzha3BUEqC5cBkRiB+4q13g4IX9uMpi9c+FkSg3AxBsuWZ1H5l
-	 AhFQuDYC2uh26SL50Qag68mgKArMIkM9aJ5/WeviD+ANlF9NMPO3a0z8zhft9Z1Wntw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796608923;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=sCLNFkjW487Ewc4MDbOHlGu8tcZDPvZ//GrfOQtd4qY=;
+	b=JHGZ5EbS2CjGqmPnPr4fSs37goQ8OvXDuPIxToI9tcOHoEyNsaYuZrBFViLPmOlRw0r8
+	 nxN2m1YVMHx9i8RZOX446Uo16tgT/bEJEtkxHO4NFGm2AqFnpsdc+JJod4+iub96XoC1t
+	 mWLPhrZrUu7vYW9jyZZ9MDE0aWrwPY8p1zfXGaxKis2skJsLZbMKQXp3YYRg+ljWrI6rO
+	 T1KXem1GGfsmsuR5c+SbSHu7RKOsvW8Ro6SejQIFZGXmDrRa8//qgbwSnulQPa2SNMBrj
+	 78X2XqMJsi1xYQlsVqJnmZKX3R2ANywa9OXP6HKD4/qFAL37VD/p89c8wusCZ4lJ8Vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1312B606A69A;
-	Mon,  7 Dec 2026 01:53:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1312B606A69A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=O8v8uVci5SkRx42/W6GLABB4yPpxnuNiWc
-	ohyw38OtI=; b=mxC8tqbTzwRv5pz9ZiDG3xJFtOBG3xoT0YbBkZ0iugbGB+jyFn
-	fXDp6vcKMGzPL1Ib7UxaggpNLhBlG2cCjZv63yAAbPOHxepXqctVd2oKm6ShTAIl
-	0WDAG16vg05+CZ/oMAfpzTm+04bKMjNpTcShwOYXVMHB08d/0ZqpwGDds=
-Received: from LAPTOP-ECE3GPS9 (unknown [2408:8670:ae1:0:5fc1:d9bc:99cd:b36a])
-	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkBmLMaaERZrM2oDAA--.3350S2;
-	Mon, 07 Dec 2026 09:53:31 +0800 (CST)
-From: Shuo Qin <23159100078@stu.xidian.edu.cn>
-To: "Vaibhaav Ram T.L" <vaibhaavram.tl@microchip.com>,
-	Kumaravel Thiagarajan <kumaravel.thiagarajan@microchip.com>
-Cc: Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>,
-	XinCheng Wang <26031212453@stu.xidian.edu.cn>
-Subject: Re: [PATCH] misc: microchip: pci1xxxx: use a raw spinlock for GPIO IRQs
-Date: Mon,  7 Dec 2026 09:53:29 +0800
-Message-ID: <20261207015330.2041-1-23159100078@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.56.0.windows.4
-In-Reply-To: <20261119023624.689-1-23159100078@stu.xidian.edu.cn>
-References: <20261119023624.689-1-23159100078@stu.xidian.edu.cn>
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VxobKuhV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38942606A31F;
+	Mon,  7 Dec 2026 02:02:03 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VxobKuhV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C37521F00A07;
+	Mon,  7 Dec 2026 02:02:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796608923;
+	bh=sCLNFkjW487Ewc4MDbOHlGu8tcZDPvZ//GrfOQtd4qY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=VxobKuhVkb/KDUzVKkxxdIPhmfZ22fmtlNIz3TdkAkmCNYkw5gkp1TIYM+am8xtzB
+	 cboE57uelQAuzHnjxSeP/8VDJNz16UUBk0LYEPSQviE7RXNylbg3G61objDQVgrq+X
+	 5LZI9KEmMMBLr1AUNB6K7yssMxOnl384gvttk4ndNiSsRAVnOclkUy3j2nCGMkjKh1
+	 05AZVj5rdyW1xGwYTB5m0fcH+OgHOdmucUNkbg1AGE6eC4A1LcBqx8gp4Q4rI5RYKM
+	 7PmSxGjdWzY9s6S4d6zCGqqfRzIJatuCVNH/HTJNrAKiDHGkA6fo1p5dtZ97I/orNR
+	 /LrLeHQaFw+jA==
+Message-ID: <7afa52b1-93e3-489d-abbc-1ee7cbd105b7@kernel.org>
+Date: Mon, 7 Dec 2026 03:01:58 +0100
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -63,33 +51,125 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BrQMCkBmLMaaERZrM2oDAA--.3350S2
-X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYH7k0a2IF6F4UM7kC6x804xWl14x267AK
-	xVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
-	A2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r1j
-	6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_Gr
-	0_Cr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWl
-	e2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI
-	8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwAC
-	jcxG0xvY0x0EwIxGrwCY02Avz4vEOx0_KwCF04k20xvY0x0EwIxGrwCF54CYxVCY1x0262
-	kKe7AKxVWUtVW8ZwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18
-	MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr4
-	1lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1l
-	IxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4
-	A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU8IdgtUUUUU==
-X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAgUACWsVd14wxwAAsu
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] dt-bindings: pinctrl: qcom: Add SM7250 TLMM
+To: Petr Vorel <petr.vorel@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org, Bjorn Andersson <andersson@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij <linusw@kernel.org>,
+ linux-gpio@vger.kernel.org, Sreeshankar K <sreeshankar0910@gmail.com>
+References: <20261204141059.90918-1-petr.vorel@gmail.com>
+ <20261204141059.90918-2-petr.vorel@gmail.com>
+ <00ce2e7a-b411-46a8-91fe-b65f272e0a40@kernel.org>
+ <20261207000546.GA132320@pevik>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261207000546.GA132320@pevik>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Vaibhaav and Kumaravel,
+On 07/12/2026 01:05, Petr Vorel wrote:
+> Hi Krzysztof,
+> 
+> First, thank you for your time and comments.
+> 
+>> On 04/12/2026 15:10, Petr Vorel wrote:
+>>> Add device tree bindings for the Top Level Mode Multiplexer (TLMM) block
+>>> found on the Qualcomm SM7250 platform.
+> 
+>>> Assisted-by: LLM
+>>> Signed-off-by: Petr Vorel <petr.vorel@gmail.com>
+> 
+>> Please run scripts/checkpatch.pl on the patches and fix reported
+>> warnings. After that, run also 'scripts/checkpatch.pl --strict' on the
+>> patches and (probably) fix more warnings. Some warnings can be ignored,
+>> especially from --strict run, but the code here looks like it needs a
+>> fix. Feel free to get in touch if the warning is not clear.
+> 
+> I actually did before sending (I do use it for kernel patches, I even recently
+> contributed to it). And I verified that the ones reported are only strict ones:
+> 
+> $ ./scripts/checkpatch.pl --strict -f --terse drivers/pinctrl/qcom/pinctrl-sm7250.c
 
-A gentle ping on the PCI1XXXX GPIO IRQ locking patch I sent on
-November 19. It switches the driver's register lock to raw_spinlock_t
-to address the lockdep warning in the GPIO IRQ callbacks.
+That's not how you run checkpatch. Checkpatch is executed with patch as
+an argument.
 
-Could you take a look when you have a chance? Please let me know if
-any changes are needed.
+> drivers/pinctrl/qcom/pinctrl-sm7250.c:27: CHECK: Macro argument reuse 'id' - possible side-effects?
+> drivers/pinctrl/qcom/pinctrl-sm7250.c:27: CHECK: Macro argument 'id' may be better as '(id)' to avoid precedence issues
+> drivers/pinctrl/qcom/pinctrl-sm7250.c:91: CHECK: Macro argument reuse 'offset' - possible side-effects?
+> 
+> which are also in many others, including a recently added one:
+> 
+> $ ./scripts/checkpatch.pl --strict -f --terse drivers/pinctrl/qcom/pinctrl-molokai.c
+> drivers/pinctrl/qcom/pinctrl-molokai.c:14: CHECK: Macro argument reuse 'id' - possible side-effects?
+> drivers/pinctrl/qcom/pinctrl-molokai.c:14: CHECK: Macro argument 'id' may be better as '(id)' to avoid precedence issues
+> 
+> Sure I could use brackets for i: (i):
+> 
+> -		.ctl_reg = REG_SIZE * id,		\
+> -		.io_reg = 0x4 + REG_SIZE * id,		\
+> -		.intr_cfg_reg = 0x8 + REG_SIZE * id,	\
+> -		.intr_status_reg = 0xc + REG_SIZE * id,	\
+> +		.ctl_reg = REG_SIZE * (id),		\
+> +		.io_reg = 0x4 + REG_SIZE * (id),		\
+> +		.intr_cfg_reg = 0x8 + REG_SIZE * (id),	\
+> +		.intr_status_reg = 0xc + REG_SIZE * (id),	\
+> 
+> which would silence MACRO_ARG_PRECEDENCE. I have no idea (yet) how to silence
+> MACRO_ARG_REUSE. I wonder if it's correct or false positive.
+> 
+>> Please use scripts/get_maintainers.pl to get a list of necessary people
+>> and lists to CC. It might happen, that command when run on an older
+>> kernel, gives you outdated entries. Therefore please be sure you base
+>> your patches on recent Linux kernel.
+> 
+> FYI I do use scripts/get_maintainers.pl for kernel patches.
 
-Thanks,
-Shuo Qin
+Then I do not understand why you decided to ignore certain adresses
+which are required.
 
+
+Best regards,
+Krzysztof
