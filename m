@@ -1,88 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796658159;
-	b=1ajrjEaJ2jI3Ip5tyuY0utdU0fAYcNrBjTMFGTsJVpbHcGoNzbOk5T8nXDpHX8RQBNXk
-	 eHXY/j+we4F+geHupvVCLIsApfd2GPeL904QvUmemKNK1V2LRsCZiqfJpHk4ahrPD4ZQP
-	 qi96UfpsKtfa6kbdU//G/jhpXLCEJJLqWGDDeaf6mGHQXFQBsBn3kjN8RNmvGkaMeZxOS
-	 cPLBGe/DOBgf8p44cNuubHsqVxybLlmwpV5R9p528Qi5uTI32C7O+HmWAPW3Bj2Pixz3B
-	 eE02av6hvZ1mFoa2djqRHRYsZ9s05RVilrE6SDwYDUfrCldG+4kx1j9gRnQInuUrwNw==
+	t=1796659967;
+	b=og26ucx3BSSvlH1mI+a/7DSrfZAcvlhxTOC9HprjPbPxPsvBtccU2DaWBM2TIZM1/2Ms
+	 iqjCbYuSQzLWM9YrlrWueXBQmb9OUYoHstTTPSJnfzmpBHCdkQCqLucyBzEbjXGje0zlT
+	 S2BuMmtHB9ZY0gqbayXgSRTOlk14dgo8bZo00+/EjXY1kFIfCChU7BPAHdczGwznCexkR
+	 E+c+P8n8FZN2DPDGXAgeAsMtpKtTZPh0RRbP+v4QDlw3v6kldN1E8moJHxhFoM5NCpGWT
+	 5HE7u1cWnJgqlVI/OG1L7chEn/V0IaZvCE1De5kk98fMYHIkM4YP2fRSEuxi+S62xOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796658159;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Subject:From:To:Cc:Date:Message-ID;
-	bh=pQHAPgvqi94dbOyG6GAA6C/XjKORnXbJrtb4SK2+XfM=;
-	b=qO605gXpI5StsyiIzamGgqTH6im/01fYjlscDgNYCCC0FgqFOWhvVTg5uB05v9tobgeX
-	 Ptu6lZJbZK/WI/YqDnaJ+MeNfbgBAqVXKv4HC2DoyZgzeFobojeqTu7XRs0k71VgH3Phz
-	 HFVH7RASQvJFjHm+eEpo9+N2PJGh71jfunyAXwSW+q9gonQKXeWr270ZXYReT0aIqCs//
-	 hO+D6UCCe6bdnE2tsaxYPCFM5VOrPh9cZzrJrPSjAo/3+vLJ+OZLczWLyWN5ZXUV7QYvh
-	 4JySowCI8R0eR90Bdl3SykRbvcw5RBozBzrg2hppIx47xo+118leRVqw9hxYSs7tB3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796659967;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=+IOz/E524znOywMjg1AcPNmLT6T56POsi0wiRtZDy8w=;
+	b=P7I7B3gKtDjyRD+K2CXrkzlvvE+Q3KtlRXduGqgueIry0EI2Ondp4b7DJMWvnwKRd1nh
+	 KVxETI2urEgEtKJCuA81mqSNxw5nV9l+msZhkSlWdt/Wzbq05VDS2akxcVOdykjoUqgC4
+	 28gw2wzgPRJ8LrxnEQknlJ109jSSwaflIr0oB8uuNyU2BHVRUfDULRjBB6rrvBqnyPjoy
+	 wtXqgzl4WOTircjoLVXJjkDJmGspx8HZnkOch3cTNPwrriE7f6P3kGlzzjy9kqVNOGhL/
+	 FV3W7fUIxN3KsS3oVUDCXEKvHjLuXRYPd+ZwQsWQTtqVsRIE1xQLNcPOKxF/ExwVETw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FYJqbX7E;
-	arc=none smtp.remote-ip=209.85.215.173
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EYGewzhm;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 864BD606A322
-	for <linux-gpio@vger.kernel.org>; Mon,  7 Dec 2026 15:42:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 864BD606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 225A1606A337
+	for <linux-gpio@vger.kernel.org>; Mon,  7 Dec 2026 16:12:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 225A1606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FYJqbX7E
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ce150734d53so487878a12.0
-        for <linux-gpio@vger.kernel.org>; Mon, 07 Dec 2026 07:42:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EYGewzhm
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796658158; x=1797262958; darn=vger.kernel.org;
-        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pQHAPgvqi94dbOyG6GAA6C/XjKORnXbJrtb4SK2+XfM=;
-        b=FYJqbX7EFKrprdDwy9kqPmNKuH6M60n1wP0kW8mHcFwuM4lTtLSrEUDeNERNKVtx89
-         Joo63O8s16E/WMjV21b/QMFatYQm42+agD2mH6gsysVpEeJk6BBCKB2SgVbKmqCfBSlg
-         WsM1/CyMKdg788IwUq/PUfarC/RrPcw/z/9NYq1P4NDFIKdthbs4r2VnnEWpwE8M8kUH
-         dUrtbSYW29jiBJQab9RTgYrhMGos6olfbFiBSSyjtHLMhZoTTPHFW02dK3DTEl9VkNj8
-         hnQoBGC7UH9v9xdzhATR3T3WUR9DeUwaGFzJ25+zn/8qdnJJi8wko2fzsp30QFAUmv6p
-         N+Ow==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796658158; x=1797262958;
-        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pQHAPgvqi94dbOyG6GAA6C/XjKORnXbJrtb4SK2+XfM=;
-        b=NcE9JSRhrOryoYLdazmmPFVpwmNeky+0i7N8XtFNTqF+R4JOaoSFWl44v1BAlWj6pr
-         S+C8iRBRQA0HgspqX55qtkxh8R7wGOCpa/j67szgeKb8+zQhYHJT0Y0Cj2pqiivnMVhB
-         0KHa5Ena2wW21Ldes+4TaH88l5lEJWFi+PSzsllSAK1Qmw966B4g3NT5307FLOdMde8s
-         7MWeoTz/0dW2WaZaRKExKHbjvrGmGQ+N956PMFRIXTSFFHpQf1Po+yVxDnPRYK7tiJXR
-         Wr+oqp82J1DDeKBykhFiz0/I3u8swWs/Kkdfhv0yG6+ZxXofd8QlpkmUc3tqWTOSOJ0j
-         GaKw==
-X-Forwarded-Encrypted: i=1; AL+hErFZM6HSSuHOqXVNAgCRoGPFR6cWxH2MEeIAOOVCCJUyiQIM5bID7MUp86waphVgt3+iFlHP2NJacaHR@vger.kernel.org
-X-Gm-Message-State: AB4q+uHT9j+vnbt8+gY6/5v0Fofsy92LdS4FqTX9i2fVH9aQfGAs6atu
-	cf+QxJlnn7znvZIEvEarF0iXXoEbGIz2TpAWLw1dXQHHUFpq1XLT0Bdi
-X-Gm-Gg: AZFdTZcYgllFwtBdKtdr36WaI4YmbngGjdw0wIAGvKTgA+vgExOItzc/Y1F5MNgzfXi
-	4GpcGoD/IqW5xdrQvVFM5YowjiIUvPdcR9gBW3wHZWL/HZgqYCH89IyjHs7gMvgUlWFVVtYyMWE
-	ytlD/ne9CZQB4sJVjSEO6dzdLRAX5/O5Fx24rZUZ9dlTcFDHgalvRIwZhjIcc1M35xzygtP9mUs
-	CBiE9UNkKhFfz159zdCooin814QUajM3FvJumVNRnJOsHwFm7mmm9deKj1rF+oY3C5/3cSDhSaR
-	xcAlnGmfDdM3DKdoGFV7AXnn88VWA75akc5yRA0dgyhNWQlNG1TOrgVaTmZyFzEkLIH8/icW2ko
-	PJXmO9LXFaHGv4jRs5FL+vgEzLPz9MGnxwouCczFaZH8EsTDuJ+ZFhISaPA52G/S/MYZAS6CNOD
-	ezeVxY+/KPLOMWEnar/Hq0qE+0Tf7VyYvbtIJdZMQfBdFeyU06EgF9/BshuZ/wU0A8QyB9JCB4T
-	3blWOzWrxOIC8ZtDsTYu+rMPB/ikL2qdMvXkrAiaiWO1oFFPobpfySjb82UwQKtt3PTJSTsFMi2
-	WY3mSM/aWjeRZzfdG7XyCu0zStZOrA9DyX1yOwFX
-X-Received: by 2002:a17:90b:1d45:b0:3b3:ff66:4097 with SMTP id 98e67ed59e1d1-3b5e0652b31mr9811474a91.26.1796658157591;
-        Mon, 07 Dec 2026 07:42:37 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d9c004sm23058918a91.17.2026.12.07.07.42.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 07:42:37 -0800 (PST)
-Subject: [PATCH] pinctrl: renesas: checker: Fix OF node reference leak
-From: Alex Guo <alexguo1023@gmail.com>
-To: Geert Uytterhoeven <geert+renesas@glider.be>,
- Linus Walleij <linusw@kernel.org>
-Cc: linux-renesas-soc@vger.kernel.org, linux-gpio@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Mon, 07 Dec 2026 15:42:32 +0000
-Message-ID: <179665815240.1185095.1617059190294491019@gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796659968; x=1828195968;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=+IOz/E524znOywMjg1AcPNmLT6T56POsi0wiRtZDy8w=;
+  b=EYGewzhmmwJ3NtobtMG29QSkH53uOnUFncjBXnGwqnxjmqLLOv5TDq1l
+   ZEVaVjeiPsaEzopE6g9U0BJFPdxJ6c4REAe5Yhl0aA13O/3uXFZjOuItj
+   kxxzIPTSnLCntY3qxucdvvlc0ru9PNHTQ5sZrY87HwBQujyc9l3sSAKf9
+   YV30DBKC/t9tDDIdOkzqxLaKuyzlW0OZXOj2Tl6hm0aeIo6fq4qqM1OmK
+   mlTrj02PPgQDAqWTmI7Hhfx95OWS29jNU1IZZeevpnyH5MV1s5SjrkCmh
+   rR3g2EczFgM0uipFboGtcF9fAps+n4IPocMkxrsR+xdFSt52zryXqP7nt
+   A==;
+X-CSE-ConnectionGUID: SDqKCi1qRMKJhVOoivvnAA==
+X-CSE-MsgGUID: 6zaANgtMS2GPgXXXkrAIgA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5500570"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5500570"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:12:47 -0800
+X-CSE-ConnectionGUID: ARY65d4pSgi7vrv+eKZITg==
+X-CSE-MsgGUID: GjpHy0cxQICF2eoPW5nHkg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="6195399"
+Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:12:44 -0800
+Date: Mon, 7 Dec 2026 18:12:40 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Michael Walle <mwalle@kernel.org>
+Cc: William Breathitt Gray <wbg@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Petar Stepanovic <pstepanovic@axiado.com>,
+	SriNavmani A <srinavmani@axiado.com>,
+	Prasad Bolisetty <pbolisetty@axiado.com>,
+	Tzu-Hao Wei <twei@axiado.com>,
+	Karthikeyan Mitran <kmitran@axiado.com>,
+	Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>,
+	Lee Jones <lee@kernel.org>, Long Zhao <longzhao@ambarella.com>,
+	Joseph Telaak <joseph@telaak.dev>, linux-gpio@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [RFT PATCH v2 04/14] gpio: rtd1625: create the IRQ domain from
+ the gpio-regmap callback
+Message-ID: <axba-GGrfZHvro3O@ashevche-desk.local>
+References: <20261127145232.814492-1-mwalle@kernel.org>
+ <20261127145232.814492-5-mwalle@kernel.org>
+ <awnMYpXTtH7scMet@ashevche-desk.local>
+ <DN8ME0YWUW7K.OMN0VMKO6B8M@kernel.org>
+ <axFCcOIS02In2zCR@ashevche-desk.local>
+ <DNEFSOKH63QT.2VS9DJXMR210X@kernel.org>
+ <axaZhpxuiXzOyaOj@ashevche-desk.local>
+ <DNEJ5T1O7ZQM.2VXSH46YQ8YCQ@kernel.org>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -91,61 +95,92 @@ List-Subscribe: <mailto:linux-gpio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNEJ5T1O7ZQM.2VXSH46YQ8YCQ@kernel.org>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-sh_pfc_check_driver() uses of_find_matching_node() only to test
-whether the system has a Renesas PFC node. of_find_matching_node()
-returns the node with its reference count incremented, but the result
-is discarded without of_node_put().
+On Mon, Dec 07, 2026 at 02:21:29PM +0100, Michael Walle wrote:
+> On Mon Dec 7, 2026 at 12:33 PM CET, Andy Shevchenko wrote:
+> > On Mon, Dec 07, 2026 at 11:43:17AM +0100, Michael Walle wrote:
+> >> On Thu Dec 3, 2026 at 11:20 AM CET, Andy Shevchenko wrote:
+> >> > On Mon, Nov 30, 2026 at 03:37:17PM +0100, Michael Walle wrote:
 
-The checker is built when DEBUG is defined, e.g. with
-CONFIG_DEBUG_PINCTRL=y, and runs once at postcore init, so on every
-Renesas DT platform with that option one reference on the PFC node
-is leaked at boot.
+...
 
-Drop the reference after the test, as done in commit f2642d97f210
-("ARM: versatile: fix OF node leak in CPUs prepare").
+> >> >> >> +static void rtd1625_gpio_remove_irq_domain(struct gpio_regmap *gpio_reg)
+> >> >> >> +{
+> >> >> >> +	struct rtd1625_gpio *data = gpio_regmap_get_drvdata(gpio_reg);
+> >> >> >> +
+> >> >> >> +	for (unsigned int i = 0; i < RTD1625_MAX_IRQS; i++) {
+> >> >> >
+> >> >> >> +		if (data->irqs[i])
+> >> >> >
+> >> >> > Do you need this? It seems to me that irq_to_desc() returns NULL
+> >> >> > and scoped_irqdesc_get_and_buslock() does nothing. Yes, I know
+> >> >> > it's a tricky code.
+> >> >> 
+> >> >> Maybe, but I couldn't find any code already relying on that. So do
+> >> >> we really want to do that here?
+> >> >
+> >> > Because nobody before really went via the macro jungle to understand
+> >> > the behaviour? It took me half an hour to hour to get it, actually.
+> >> >
+> >> >> Alternatively, we could add num_irqs to struct rtd1625_gpio and just
+> >> >> end the for loop at that boundary. But I'm not sure that's worth it.
+> >> >> 
+> >> >> I don't care too much. I'm fine either way, but I haven't looked too
+> >> >> closely if passing 0 as irq is fine.
+> >> >
+> >> > This depends on the IRQ == 0 valid or invalid. In Linux we consider IRQ == 0
+> >> > as NOIRQ.  Do we have some specific code that break this?
+> >> 
+> >> It boils down to can irq_to_desc(0) return a non-NULL value, correct?
+> >
+> > Yes. And only weird cases might lead to that.
+> >
+> >> I think on arm32 with SPARSE_IRQ enabled, there is an irq #0, see
+> >> [1].
+> >> 
+> >> We are using irq==0 as an indicator to say "this slot is unused" if
+> >> num_irqs < RTD1625_MAX_IRQS. So if the above is true, we'd actually
+> >> call the disconnect with a valid irq_desc.
+> >> 
+> >> This being an arm64 driver, it's not affected, but it might be a bad
+> >> precedent example.
+> >> 
+> >> If you say drop it, I'll drop in v3 :)
+> >
+> > data->irqs[X] either *all* 0 or all non-zero as far as I can read in
+> > the code.  So the check, if you still wish to have it can be done only once
+> > (data->irqs[0] == 0, or memchr_inv() against entire array to be sure) and
+> > guarantee that this is the case for the optional IRQs.
+> 
+> rtd1625_gpio_get_irqs() either set num_irqs to 2 or 3. So only the
+> last slot might be 0, too.
 
-Fixes: 6dd169fc201d ("pinctrl: renesas: checker: Restrict checks to Renesas platforms")
-Signed-off-by: Alex Guo <alexguo1023@gmail.com>
----
-    
-Similar fixes:
-  f2642d97f210 ARM: versatile: fix OF node leak in CPUs prepare
-    - of_find_matching_node() reference not dropped; fixed with a plain
-      of_node_put().
-  27b98d331f1d ARM: vexpress: fix device_node refcount leak in vexpress_smp_dt_prepare_cpus()
-    - same API, node only used briefly at init and never put.
-  7c6daeaf0a72 pinctrl: nomadik: fix possible object reference leak
-    - same subsystem, reference from an OF lookup not released.
-  core.c does not use the cleanup helpers, so an explicit of_node_put()
-  is used rather than __free(device_node).
+Okay, so num_irqs should be kept in the private data structure and for-loop
+here to go up to that number. With that being done the inner check (or outer
+check) won't be needed at all.
 
- drivers/pinctrl/renesas/core.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+> > But maybe we can leave with this mostly redundant check in a loop, it's not
+> > a hot-path after all.
+> >
+> >> [1] https://elixir.bootlin.com/linux/v7.3.4/source/kernel/irq/irqdesc.c#L552
+> >> 
+> >> >> >> +			irq_set_chained_handler_and_data(data->irqs[i], NULL, NULL);
+> >> >> >> +	}
+> >> >> >> +
+> >> >> >> +	for (irq_hw_number_t hwirq = 0; hwirq < data->info->num_gpios; hwirq++)
+> >> >> >> +		irq_dispose_mapping(irq_find_mapping(data->domain, hwirq));
+> >> >> >> +
+> >> >> >> +	irq_domain_remove(data->domain);
+> >> >> >> +}
 
-diff --git a/drivers/pinctrl/renesas/core.c b/drivers/pinctrl/renesas/core.c
-index bc735422971e..44f8b435d4c8 100644
---- a/drivers/pinctrl/renesas/core.c
-+++ b/drivers/pinctrl/renesas/core.c
-@@ -1261,11 +1261,15 @@ static void __init sh_pfc_check_info(const struct sh_pfc_soc_info *info)
- 
- static void __init sh_pfc_check_driver(const struct platform_driver *pdrv)
- {
-+	struct device_node *np;
- 	unsigned int i;
- 
--	if (!IS_ENABLED(CONFIG_SUPERH) &&
--	    !of_find_matching_node(NULL, pdrv->driver.of_match_table))
--		return;
-+	if (!IS_ENABLED(CONFIG_SUPERH)) {
-+		np = of_find_matching_node(NULL, pdrv->driver.of_match_table);
-+		if (!np)
-+			return;
-+		of_node_put(np);
-+	}
- 
- 	sh_pfc_regs = kzalloc_objs(*sh_pfc_regs, SH_PFC_MAX_REGS);
- 	if (!sh_pfc_regs)
 -- 
-2.43.0
+With Best Regards,
+Andy Shevchenko
+
 
