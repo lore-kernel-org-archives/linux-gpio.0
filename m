@@ -1,54 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741102;
-	b=jvW0TaQ89hVKcVoQ0eA4AwXYAXpHR+uFPe7+QOfIRkqMw4w3tox1qZJ4NpxDPqblwXaG
-	 TCMc+lJ1RNJNJyvFQ8pmFBDvT+bUqkhKdUxtWif4EU2gdD00Cs9JYTt1OrUfxDnfjmJFc
-	 yuZ6dWlYuXgZ1tp2oLBH/cXflOvANGmSNM4RfUIoXFMaaed4JwAGEdAGoGnV1VJOCK0X5
-	 JfxKPa7Ll1fHkYC6qu3Cz3TZCDOl6nmLw55JFmJ+mPH1mYn8y7EdJzQgOmdUwuZgNaLeU
-	 WuD1qzI2hgxJ7uajgDh9D7B6c2V2ggmVSCazO1H+o+1iN4mFd53ndyyL4SssBb75mDg==
+	t=1796741787;
+	b=Gg+3iWJCwH3XY64htGfZBaOjnsHL1Pf/DIVh7DT5esIVveXecyTVBYX2ETVddY/sqB63
+	 tLIuzYidmgYKat2bCOl7S2hhkUtlGofR65qikKNnr0j+vfk28dKWVQSvx3YWdIZXfmDSg
+	 2Qti674rGQ50tdWx0axPNIFLXvQEbtn2EOsTzg8d/n8JISLawsKB/pvxohMFHJvKYOfzV
+	 K8yN5Y1XtVw8deLIaUxm8d2mmmthnLwpRkXT/t7ZnfMcqevOJjfR+zBY7JKBPq5rqcSmw
+	 hwTqbA6t2jFoC1W51Hqg9amF/CXSxadfKeMQZW57wdTELNFPjBbYyoX1TvA7jr7WZFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741102;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=BCJQ3dlNlsil8V+FWdgPRUZSl8AfUDngb16XSsSAhDw=;
-	b=4aa0xEe+261i6VMmKSkC457eGwipkw2AasDktfJPIX8voBDbtPDR4IQCa95EouyMSeh+
-	 Zy7fwhVeYhpNDnQJh+hfH/mdZ8z61ILBHh8TYZWZX6RVTvAfQmyAVizohtwUIoB7Ult61
-	 ipsAAsIgPQ7dxQ2+WxgvzJrRKJF1neKYjrRLAQ/LxQ2bWgE0MzHttwePM/g28uBE1DrF8
-	 nPur43KTAPEHSZ4GlefN6dgFHb19/DdPbMaiNFDZLMoDKT2cn3T+JONrSX//lB6kAv7DL
-	 Jn870wzuyjBbfRoSbLcGf0nXwrfhSYPpF0wBRK65HwTYMKkSczb4US+uZY/HWrKhnmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741787;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:Date:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=NSGq3O1mbD7/UXuD0AS/yMYcPOqe4l8ul9QTppGEbA4=;
+	b=hpoXBE5xXC8sXUBavG0zcbj9m+Pk+5OdlB3hVGVsJ//oxXKw3AKivu4PrBdaCZ5S2FT/
+	 8cL2CJnyjK6lvZ/nJ2d64e/MhHpQdxelLuL+tMreK2RSlPX/gkLN6WcJWh3xSLIZxdTWJ
+	 quLNTVLdPDJvnO2HLtcay8/yasSBPgEB7TvQBqBWlNSMbJc+EmY5UDJhO7MEs3tcsQhNY
+	 swx830p8Wv+yKj6XgNgITW7Hxs47/+XY07v0wAVDlbIl5Z2zrhp2VCmXqXaGo4Gryy/EK
+	 7Ab1YdzQcQUO98R90wDVcWHJhhraHyr/2Hia1vzJzYaqKPPO/i7qTIkS72XP707OGvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aZg4Q5Qt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=qvKW26Vd;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0C3DD606A334;
-	Tue,  8 Dec 2026 14:45:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE5DB606A31D;
+	Tue,  8 Dec 2026 14:56:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE5DB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aZg4Q5Qt
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1146E1F0092B;
-	Tue,  8 Dec 2026 14:45:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741101;
-	bh=BCJQ3dlNlsil8V+FWdgPRUZSl8AfUDngb16XSsSAhDw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=aZg4Q5QtBLBrO4mboj5zISBCFBUYygCf+v5TAz8Pj7GzyrQWC31ITjGr5sfd/YuDi
-	 CVIvmm55EGYYSqqhW8ZwZgMNV7AFkJ5O0uBUbHdtTnrp6Zf2LKaWLPBzCk9aDt7bqA
-	 Pmum+T5tUg4f+/cJVSrB6uyFY+LnQypAMmHUDQPfe39A7kdnC+CwPaoJr+9s0lLy9f
-	 jgDx03cGZLDgxanMOh9Y4fpFhNdLKPzHd4UI3xEGia3ePL04iDaAtia6uYgkbrsM8k
-	 3oyL+w1Nw0kZhqssToXCEjrmwFW5eoCtC6s0FJgHT+vdktoOt44XGrlg5kad9Aw7Bc
-	 qq+xLyKVCZygg==
-Date: Tue, 8 Dec 2026 15:44:57 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: YuanZhe Liu <25031212351@stu.xidian.edu.cn>, 
-	linux-gpio@vger.kernel.org
-Subject: Re: [PATCH v2] gpio: mpsse: return -ENODEV when the USB interface is
- gone
-Message-ID: <6flgpiebybh4vajff6jzxit6vvt26x3pnxdmrenqvtsoizdqva@23h3fzx3eyg2>
-References: <20261206163150.3310-1-25031212351@stu.xidian.edu.cn>
- <sashiko-outbox-252555@kernel.org>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=qvKW26Vd
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id ECF144E41866;
+	Tue,  8 Dec 2026 14:56:23 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id BFEC460259;
+	Tue,  8 Dec 2026 14:56:23 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B1E2311EA0861;
+	Tue, 08 Dec 2026 15:56:18 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796741783; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=NSGq3O1mbD7/UXuD0AS/yMYcPOqe4l8ul9QTppGEbA4=;
+	b=qvKW26VdkLqY4bnDkmy9hGjapF0piwjICuiUiE98QZ3tcwPSOH9x04wRapw6aJN0G47VvE
+	zx7f9Pfoqd/IN+C/R7TKtzuwnrgFdct+7dU7axZXTCZTFtEuAM89ybqZQhAxGOYpbOr+lw
+	mm3IeYJ0f1aEgIjsnCSBn3cMVthvgR9gFGei1f/rNaL2BgYoXeil4Z3S6Izet2/REqtf2y
+	BporGfPfHzjxyZwPeifWqRo5Yh5WPbzI7AjnZZvFZZJ5Lw66mLFH2Skq60jKMUMeYd81zs
+	RJBEYO00NGO37gisgxUxd+Wfw3jXMQeJvqBtRYz45dN4wE7LIj81jvcbSR/nsQ==
+From: Gregory CLEMENT <gregory.clement@bootlin.com>
+To: Ethan Nelson-Moore <enelsonmoore@gmail.com>, Kees Cook
+ <kees+treewide@kernel.org>, linux-arm-kernel@lists.infradead.org,
+ linux-gpio@vger.kernel.org, linux-arm-kernel@axis.com,
+ linux-omap@vger.kernel.org
+Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>, Andrew Lunn
+ <andrew@lunn.ch>, Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+ Linus Walleij <linusw@kernel.org>, Jesper Nilsson
+ <jesper.nilsson@axis.com>, Lars Persson <lars.persson@axis.com>, Vladimir
+ Zapolskiy <vz@mleia.com>, Tony Lindgren <tony@atomide.com>, Haojian Zhuang
+ <haojian.zhuang@linaro.org>
+Subject: Re: [PATCH] pinctrl: replace remaining GPLv2 license headers with
+ SPDX-License-Identifier
+In-Reply-To: <20261206214944.225180-1-enelsonmoore@gmail.com>
+References: <20261206214944.225180-1-enelsonmoore@gmail.com>
+Date: Tue, 08 Dec 2026 15:56:17 +0100
+Message-ID: <87tskn3jou.fsf@BLaptop.bootlin.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -58,67 +76,138 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-252555@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Sun, Dec 06, 2026 at 04:45:52PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] gpio: mpsse: disconnect() works around devm_gpiochip_add_data()
->   lifetime
-> --
-> 
-> commit 850ff0bfb453a13705a9398ef5b30d88496e9460
-> Author: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-> 
-> gpio: mpsse: return -ENODEV when the USB interface is gone
-> 
-> This commit adds NULL checks for the USB interface and its drvdata in
-> mpsse_bulk_xfer() and mpsse_read(), and takes priv->io_mutex in
-> gpio_mpsse_disconnect() while clearing priv->intf and the interface
-> drvdata.
-> 
-> > diff --git a/drivers/gpio/gpio-mpsse.c b/drivers/gpio/gpio-mpsse.c
-> > index 61c5ca96314b7..8a74dc5de7eb8 100644
-> > --- a/drivers/gpio/gpio-mpsse.c
-> > +++ b/drivers/gpio/gpio-mpsse.c
-> 
-> [ ... ]
-> 
-> > @@ -731,8 +747,15 @@ static void gpio_mpsse_disconnect(struct usb_interface *intf)
-> >  	scoped_guard(mutex, &priv->irq_race)
-> >  		gpio_mpsse_stop_all_except(priv, NULL);
-> >  
-> > -	priv->intf = NULL;
-> > -	usb_set_intfdata(intf, NULL);
-> > +	/*
-> > +	 * The GPIO callbacks hold io_mutex around all bulk I/O, so taking
-> > +	 * it here waits for a transfer that already passed the NULL check
-> > +	 * and keeps new ones from submitting once the device is going away.
-> > +	 */
-> > +	scoped_guard(mutex, &priv->io_mutex) {
-> > +		priv->intf = NULL;
-> > +		usb_set_intfdata(intf, NULL);
-> > +	}
-> >  }
-> 
-> [Severity: Low]
-> Would tearing down the gpio_chip synchronously in gpio_mpsse_disconnect()
-> address the root cause more cleanly than guarding priv->intf with io_mutex?
-> 
-> Because gpio_mpsse_probe() uses devm_gpiochip_add_data(),
-> __device_release_driver() runs gpio_mpsse_disconnect() before
-> device_unbind_cleanup() calls gpiochip_remove().  Until then, callbacks can
-> still mutate cached gpio_dir/gpio_outputs before failing with -ENODEV.
-> 
-> Using gpiochip_add_data() in gpio_mpsse_probe() (with priv->gpio.parent set
-> to dev) and calling gpiochip_remove(&priv->gpio) in gpio_mpsse_disconnect()
-> would drain in-flight callbacks via SRCU and drop the workaround locking and
-> duplicated NULL checks in mpsse_bulk_xfer() and mpsse_read().
+Ethan Nelson-Moore <enelsonmoore@gmail.com> writes:
+
+> A few remaining pinctrl drivers contain GPLv2 boilerplate text in
+> their header comments. Replace this text with SPDX-License-Identifier
+> comments.
+>
+> These changes were largely scripted.
+>
+> Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+> ---
+>  drivers/pinctrl/mvebu/pinctrl-armada-37xx.c | 5 +----
+
+For this driver:
+Acked-by: Gregory CLEMENT <gregory.clement@bootlin.com>
+
+Thanks,
+
+Gregory
+
+
+
+>  drivers/pinctrl/pinctrl-artpec6.c           | 5 +----
+>  drivers/pinctrl/pinctrl-lpc18xx.c           | 5 +----
+>  drivers/pinctrl/pinctrl-single.c            | 5 +----
+>  drivers/pinctrl/ti/pinctrl-ti-iodelay.c     | 5 +----
+>  5 files changed, 5 insertions(+), 20 deletions(-)
+>
+> diff --git a/drivers/pinctrl/mvebu/pinctrl-armada-37xx.c b/drivers/pinctr=
+l/mvebu/pinctrl-armada-37xx.c
+> index 074b2c626f6f..95550361cfe8 100644
+> --- a/drivers/pinctrl/mvebu/pinctrl-armada-37xx.c
+> +++ b/drivers/pinctrl/mvebu/pinctrl-armada-37xx.c
+> @@ -1,13 +1,10 @@
+> +// SPDX-License-Identifier: GPL-2.0+
+>  /*
+>   * Marvell 37xx SoC pinctrl driver
+>   *
+>   * Copyright (C) 2017 Marvell
+>   *
+>   * Gregory CLEMENT <gregory.clement@free-electrons.com>
+> - *
+> - * This file is licensed under the terms of the GNU General Public
+> - * License version 2 or later. This program is licensed "as is"
+> - * without any warranty of any kind, whether express or implied.
+>   */
+>=20=20
+>  #include <linux/gpio/driver.h>
+> diff --git a/drivers/pinctrl/pinctrl-artpec6.c b/drivers/pinctrl/pinctrl-=
+artpec6.c
+> index 8c06dc73bd4f..10533340f136 100644
+> --- a/drivers/pinctrl/pinctrl-artpec6.c
+> +++ b/drivers/pinctrl/pinctrl-artpec6.c
+> @@ -1,11 +1,8 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+>  /*
+>   * Driver for the Axis ARTPEC-6 pin controller
+>   *
+>   * Author: Chris Paterson <chris.paterson@linux.pieboy.co.uk>
+> - *
+> - * This file is licensed under the terms of the GNU General Public
+> - * License version 2. This program is licensed "as is" without any
+> - * warranty of any kind, whether express or implied.
+>   */
+>=20=20
+>  #include <linux/device.h>
+> diff --git a/drivers/pinctrl/pinctrl-lpc18xx.c b/drivers/pinctrl/pinctrl-=
+lpc18xx.c
+> index b154cd22aaef..cc5a031eeaac 100644
+> --- a/drivers/pinctrl/pinctrl-lpc18xx.c
+> +++ b/drivers/pinctrl/pinctrl-lpc18xx.c
+> @@ -1,11 +1,8 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+>  /*
+>   * Pinctrl driver for NXP LPC18xx/LPC43xx System Control Unit (SCU)
+>   *
+>   * Copyright (C) 2015 Joachim Eastwood <manabian@gmail.com>
+> - *
+> - * This file is licensed under the terms of the GNU General Public
+> - * License version 2. This program is licensed "as is" without any
+> - * warranty of any kind, whether express or implied.
+>   */
+>=20=20
+>  #include <linux/bitops.h>
+> diff --git a/drivers/pinctrl/pinctrl-single.c b/drivers/pinctrl/pinctrl-s=
+ingle.c
+> index 10f52a7a52c1..338e33da88ce 100644
+> --- a/drivers/pinctrl/pinctrl-single.c
+> +++ b/drivers/pinctrl/pinctrl-single.c
+> @@ -1,12 +1,9 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+>  /*
+>   * Generic device tree based pinctrl driver for one register per pin
+>   * type pinmux controllers
+>   *
+>   * Copyright (C) 2012 Texas Instruments, Inc.
+> - *
+> - * This file is licensed under the terms of the GNU General Public
+> - * License version 2. This program is licensed "as is" without any
+> - * warranty of any kind, whether express or implied.
+>   */
+>=20=20
+>  #include <linux/init.h>
+> diff --git a/drivers/pinctrl/ti/pinctrl-ti-iodelay.c b/drivers/pinctrl/ti=
+/pinctrl-ti-iodelay.c
+> index 28c893bcad2b..40991a946be6 100644
+> --- a/drivers/pinctrl/ti/pinctrl-ti-iodelay.c
+> +++ b/drivers/pinctrl/ti/pinctrl-ti-iodelay.c
+> @@ -1,12 +1,9 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+>  /*
+>   * Support for configuration of IO Delay module found on Texas Instrumen=
+ts SoCs
+>   * such as DRA7
+>   *
+>   * Copyright (C) 2015-2017 Texas Instruments Incorporated - https://www.=
+ti.com/
+> - *
+> - * This file is licensed under the terms of the GNU General Public
+> - * License version 2. This program is licensed "as is" without any
+> - * warranty of any kind, whether express or implied.
+>   */
+>=20=20
+>  #include <linux/err.h>
+> --=20
+> 2.43.0
 >
 
-I don't mind either way. YuanZhe: do you want to address it or do you
-prfer your version?
-
-Bart
+--=20
+Gr=C3=A9gory CLEMENT, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
