@@ -1,73 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.3.216
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796721291;
-	b=yjXfpSo1R0fw532qRjwyELvIGfqpKipGkn9ifpX5B5/fvSywSG8C2Tcw5QkERsTEtXgz
-	 W3/x1yD9QDN1P7rBZScyZGDACPBv0LbS5Okw8bkfdAi9Jl7FfbyhPaLIr1PVOwOh7Sw5n
-	 /QI7xurH8TRQUwFNAi1sF75mDrwfCa/R+FP7jHenEMSoXwicF6Oy6VoUMv6TooGMTDNYp
-	 aSquwPh4i2MbhXHwzSCec8dCBIJ3J9pz2518nMX+HiDx0uX6eo35bpgMeTURA2N0ohQs9
-	 Ad69YFi+0KD4/GKEpb6zammesd6duuqlMzNxiajvTfdnJ4YWRyXs6Gka03EyWCXmqXw==
+	t=1796721352;
+	b=nVsEalxnYbO9eFzFVuP5INajkXyJ78bothKKEk+82EWqw9xLpcFSGucXlZlY6vi7glME
+	 b/mwomOxa6RAC6raIK+CVeHqLvwUHNFbO1NBzgU0gJtrB9EQMqqbaV1Gy6+UzaGT6XL5p
+	 rxz8m65lzKTCmpE4riBA/Yx+45HwH/L2uFAwuybHzSJykBrwbkeEcxBeK0YesRz6SpS+6
+	 aPT91HBJAImW8TmwKZ7Omdq9a3PirDENUnKAGG/T39A0JgyehOPguYDlH1/eX5cxjDEgG
+	 bKdNxgttz6X6Hm4FICwYMY1ftu1G5HcJSfEeqMb+z8I13NO7boKH2ltBUzBa0ytg8Rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796721291;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Organization:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Virus-Scanned;
-	bh=C5Z8zPA70+d6c6+n8LBnIXy2ZP4wJwRIqse0vPHYTnE=;
-	b=HaLXUwn7ozc6ZbgZZwj6ETRP9sA9wnMcIK0HNyLauN8N4vYxS2qHKq8pRkgq496QT1q/
-	 9ctKtCbpMMyEAsyPIKr47/yMuSdAatR1MRzrL/dM4XjUvM4BVByJEUEGGtgbV7k3/njT9
-	 wUaTy1jWg5tSgB0ucPBVhI4g7Xq3pYMFG+N/Ngr6Tyqc7HvR5O/xSGWeSemwCyPfRIWbF
-	 oiKtHkPSDQnsA6HrOWgwHB8+e6PKyWVxVUrzXFSspOEfklepfRoHedzbmFw+ACTHX8xsN
-	 aZ8PdGdOMI43nosjiLQY/bnswjZnYamVwOIjN/xsvnmde0jYQHnXT/wLJWFEAutlFvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796721352;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=K1GTf89SoXJI176CMLaf9poxypeHVHadnp6xR4dK/1s=;
+	b=wroH//JpMiOda56xjUmIhESs0ngMUJwNLPZGyYMa1RG/pe8ERKlsBoO9rT89WCdX0rDC
+	 sKNALT0KM46Gp2DyzmP34CcUhRydX9MQG/o1hnmPPPhmOyB3qEKA6ZXm5UNYOFauET1Ao
+	 uMX5e7XTQyEpFVQ97KfgLRdeb/06X708HeV5B1eybv1pJ9zqMcujnpgTNRBrGAMk/IOLF
+	 ophfEVKgO2nyHbl+2L+R1u2Q2DPYLxRJnCAq4hxtBWEBlLgSG6VqqsId2E1rCpWkozDEZ
+	 IAymxSbnreRNWcwvcqRc6qB1v9yGAKLnjx5gaIDqsUffPdf1mDPfIKMthw8gk9wabhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ew.tq-group.com;
-	spf=pass smtp.mailfrom=ew.tq-group.com;
-	dkim=pass header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=d6tsyNNm;
-	arc=none smtp.remote-ip=188.40.3.216
-Received: from www537.your-server.de (www537.your-server.de [188.40.3.216])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pVdr7TWb;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A487606A31D;
-	Tue,  8 Dec 2026 09:14:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A487606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ew.tq-group.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ew.tq-group.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CA25606A32D
+	for <linux-gpio@vger.kernel.org>; Tue,  8 Dec 2026 09:15:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CA25606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=d6tsyNNm
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=ew.tq-group.com; s=default2602; h=Content-Type:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID;
-	bh=C5Z8zPA70+d6c6+n8LBnIXy2ZP4wJwRIqse0vPHYTnE=; b=d6tsyNNmX6l3PA1g5r2uQ6oB75
-	wGv0nW48N8eGNMpnH6QDw7c2fyswUo9Sfs5r4ZPBhsu1rGoT17CjzPK7YVXnL1dSJgBbzLgDETUYl
-	92utSiO4J/ufs7/+NrkNPF3kpasmnNTQoSJ/1G+AOmReM8Xtugg4cWQZubtTcYMRDHVy2acXCzEqM
-	fCJ0DEuRQhxHI+NwILGjh6V66juCxH/Qn1+irTYQs/qNyNwlN5zJLPEDeCEqsFElSq0k3bYPxeJH/
-	Skx8+pOvilhs6aueY+k/6TBPeyNI8ZpeWKTM75sbFBWDx7+h86sGdxE60XEMhwAvaQaSjKYIugxqZ
-	zCxJxZjA==;
-Received: from sslproxy07.your-server.de ([78.47.199.104])
-	by www537.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96.2)
-	(envelope-from <alexander.stein@ew.tq-group.com>)
-	id 1xarHd-000DPv-20;
-	Tue, 08 Dec 2026 10:14:49 +0100
-Received: from localhost ([127.0.0.1])
-	by sslproxy07.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <alexander.stein@ew.tq-group.com>)
-	id 1xarHd-000H3c-0r;
-	Tue, 08 Dec 2026 10:14:49 +0100
-From: Alexander Stein <alexander.stein@ew.tq-group.com>
-To: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>, linux-gpio@vger.kernel.org,
- devicetree@vger.kernel.org
-Subject: Re: [PATCH 0/3] USB5734 support
-Date: Tue, 08 Dec 2026 10:14:47 +0100
-Message-ID: <4167873.mvXUDI8C0e@steina-w>
-Organization: TQ-Systems GmbH
-In-Reply-To: <20261208090345.1441317-1-alexander.stein@ew.tq-group.com>
-References: <20261208090345.1441317-1-alexander.stein@ew.tq-group.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pVdr7TWb
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38692f62b22so8944040eec.0
+        for <linux-gpio@vger.kernel.org>; Tue, 08 Dec 2026 01:15:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796721352; x=1797326152; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=K1GTf89SoXJI176CMLaf9poxypeHVHadnp6xR4dK/1s=;
+        b=pVdr7TWbtWXQqI2/muoe/hC1NmBDrtcX6N3w8WbkoVuGEHhXXHAfODuMnr7LS+c4kg
+         rI02arrb9u8BOVmMMiehcfRoVPqrQgCfp3BzQmXsxV2NWEckaehemdexgf7eXTOUgFak
+         6M0eh4RGmqFsK7dS3y0RkaQZndCmT+zUQaJSMl93yyNXH5kuGtS/tSFDxD85dxPUJr14
+         CG7CBBWB/G/8LRoSyOqB2EKsKk0d7kYtxZonRfdLbnAQW2zxmj2HNCSn7MxsD7/y/NP4
+         iXQcmtYYYTnqmlA976vEpjuL4cSUENbmMfnVkw4soEVuRFyTY67IkOsBinSIN23XlXlX
+         xA4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796721352; x=1797326152;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=K1GTf89SoXJI176CMLaf9poxypeHVHadnp6xR4dK/1s=;
+        b=ZaYS1Db8tMCvK6SHfkq/JvctfNh0g5UHpfBlMPZ8wgrqWgGmcgRQ+lHVGHU8rg4Pj4
+         8RNlOGpLIyD9unBpoo0giEPInUrqu0VunYkhTr1/UwZyTdf1w/UGpial8E5nKCvwcwyR
+         43l0Ci6mv7ul+peHqlbj0Nn4aKALWYpkvBLjMkAqI+nuZPzqVV3OG+8MYXb5Usqr+tL0
+         MofSxe5O+tsifA+QOs9DvKftsh5ITdbJ4UIhOw5cub7ehRY3oygLJqjWi8Q5ZIUIx3Qe
+         O/O5R6aHu0IhOIR+pcs2w3sg1GZEo5ZyUDU5k1gRPf1Ekpr9nvG93KCTtBHqhHLMVjG8
+         pk+g==
+X-Forwarded-Encrypted: i=1; AL+hErF4kZkG9QQbLeiMJfIyZu5v3MteOc/YvWk86RRyYyGasicrhV1amVODx/XbKfuudDM94qAgKAgVXZ3q@vger.kernel.org
+X-Gm-Message-State: AB4q+uGZU+B/zNOJhVtJXMnB7DrezkWa6z3dqvM2wdKpHi+rRHsCbg90
+	xp12My90rBZxwYIyPwnzEcwBWy0FVAp8pIWE36s4oGAsNMY5sG1UyKM=
+X-Gm-Gg: AZFdTZemzgRnoQxPIlbXSmZNui9AToMPYsuwK1Ab2nucnzrSmJvVJ0cm8sjz8L539kR
+	Qj3LYpTSYvzVpcmJtnwEF7YvSFjPM/3gV+9zDwXtLSpe4lwA1mVhDN9C6tG69f/iYBtL0Q+TTcu
+	kK2h/U0Wzsrh0aCDySVlzbPyMzoeSxm3WHgXdhlsUvzxkz0ch8o5yhPrNa7/kELlEtzcwvUg6++
+	w4o+ZFJf/EW1Nebgws6sfjhfAmhIuLMRrOobxgyKiqMdmRrDmM/Tc93mGXXReKOZJjlJP12IF1C
+	RvchYClcpIngfKutTe30yl5AqQ1M30v6EcNjKZdRWLwTTMe/U2BqumT2AVga/+2Aq5UENMAD8Bd
+	4F9lHg4QgndpEg11lmmRWvFKdxAJyYAMCe/BHEW3//WUCse+1CbBwzmbK1adbIg0yUZwQ4hWnrr
+	YDy0hpVS0an9QrTTB+GDasPuSxa447kQsyxaHE4eQqn+sg3W4BD8C0HolqlE5/A2GWz6Is0j8A2
+	qg9s1D6sCoj5D0ShT4KTtuBcH0F8Rb7VslhztnMnHKh0cLkO57FMvyT/Sg75JAIqilD9JyPaY3x
+	okT7c9eYWiNqCw15Lldxyxc0lsAMil2scJnK9nU0TARz2aha9CmOizDHviXz9Bn/SGk8xnJ0aX4
+	hsgGrIqKJ9W0=
+X-Received: by 2002:a05:7300:430b:b0:384:988d:6ec2 with SMTP id 5a478bee46e88-387521f68dfmr21539392eec.33.1796721351362;
+        Tue, 08 Dec 2026 01:15:51 -0800 (PST)
+Received: from at-Standard-PC-Q35-ICH9-2009 ([106.221.69.127])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387522491dasm54172712eec.28.2026.12.08.01.15.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 01:15:50 -0800 (PST)
+From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+To: jic23@kernel.org
+Cc: andy@kernel.org,
+	antoniu.miclaus@analog.com,
+	asahi@lists.linux.dev,
+	atharvatiwarilinuxdev@gmail.com,
+	bp@alien8.de,
+	brgl@kernel.org,
+	dave.hansen@linux.intel.com,
+	dlechner@baylibre.com,
+	j@jannau.net,
+	lenb@kernel.org,
+	linusw@kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-gpio@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-rtc@vger.kernel.org,
+	linux@roeck-us.net,
+	mfd@lists.linux.dev,
+	neal@gompa.dev,
+	nuno.sa@analog.com,
+	pv4k@odayny.com,
+	rafael@kernel.org,
+	sven@kernel.org,
+	x86@kernel.org
+Subject: Re: [PATCH 05/14] iio/accel: add driver for apple SMS
+Date: Tue,  8 Dec 2026 04:15:38 -0500
+Message-ID: <20261208091538.5389-1-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261206230741.12ba0f93@jic23-hlaptop>
+References: <20261206230741.12ba0f93@jic23-hlaptop>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -77,28 +121,42 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Virus-Scanned: Clear (ClamAV 1.4.7/28205/Tue Dec  8 07:27:31 2026)
+Content-Transfer-Encoding: 8bit
 
-Am Dienstag, 8. Dezember 2026, 10:03:38 Mitteleurop=C3=A4ische Normalzeit s=
-chrieb Alexander Stein:
-> Hi,
->=20
-> this series adds support for USB5734 which is almost identical to USB5744.
-> The feature FlexConnect is hardware-defined for now.
-> Also increase the reset time to 10=C2=B5s as the minimum is 5=C2=B5s.
+> Orientation is a less obvious fit.
+       case SMC_INT_SMS_ORIENTATION:
+               code = IIO_MOD_EVENT_CODE(IIO_ACCEL, 0, IIO_MOD_X_OR_Y_OR_Z,
+                                         IIO_EV_TYPE_CHANGE, IIO_EV_DIR_NONE);
+               break;
 
-Sorry, I messed up creating the series. Please ignore.
+> Normally that's just a course threshold on a specific accelerometer axis and
+> so has a clean mapping.  Might as simple as whatever axis is normally down when
+> laptop is on the desk has a reduction in magnitude to the point that some other
+> axis must be 'more down'.
+> 
+> Do we have any info on what triggers it in this case?  A bit of experimentation
+> on moving the laptop through various orientation changes might allow it
+> to be figured out and perhaps we can map it to something simpler!
+> 
+> A directionless change event on 'something' is rather non obvious.
+> 
+> There are a few events that are really non obvious mappings due to complex
+> maths (double tap for example) for those we have no way to describe them
+> generically.
+> 
+> Here if we were to have an ORIENTATION event, it could mean radically different
+> things on different devices, hence we need a more precise definition if possible.
+> 
+> Jonathan
 
-Thanks
-Alexander
-=2D-=20
-TQ-Systems GmbH | M=C3=BChlstra=C3=9Fe 2, Gut Delling | 82229 Seefeld, Germ=
-any
-Amtsgericht M=C3=BCnchen, HRB 105018
-Gesch=C3=A4ftsf=C3=BChrer: Detlef Schneider, R=C3=BCdiger Stahl, Stefan Sch=
-neider
-http://www.tq-group.com/
+I did not get any orientation interrupt at all, i am just as clueless as you are.
+It might be that the interrupt is only available on even older macs, But I can't really
+confirm, As I have no way to know.
+On macOS Any SMS interrupt just notifies the AHCI driver and prints the interrupt's name as debug info
 
+I have tried:
+	- Setting the mac upside down
+	- Setting the mac sideways
+	- Dropping it (Created a lot of DROP interrupts and a SHOCK interrupt)
 
+If you have any other idea's i can test that aswell.
