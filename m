@@ -1,63 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796743930;
-	b=Uh59k2DPt8AHpymPxeZJr5hNbn+615m7M3oMTDfCRgQzWWBn3DaDxKcsm/a9S+BkXoeI
-	 8b3qSpNlYDsGbF7FbB0GE78A6PBnmuL6Ow/RJI8i4hKhBaQ2pm95cSHJhb7ammvkVDaRb
-	 THEcqJrGPA9vJq5ecn2XI+J6F5jr6Q3b2b0t2Dp4CzfUUpx9I/x9SmezTDxYdDBB+WFoE
-	 vhyIGmxTUJnbrDQZ0IM+yx5C5WHxrJ4ps6Jx+pSKs5V8Eb7cUD3ivdYrUXx/piWK5hOk/
-	 LcomNDDdi85+0VDyUi3e++ZVGM9joH/V8uNdnnK/9qoZqegmO02XR2ApLIFcS1Pn8cw==
+	t=1796743938;
+	b=Sccnr4yX6D/blVm0xmYFUMym1Ze3dS1Fe5Bdz1U5UnockLbBUTGfcYipnMg2jQXOVmtQ
+	 0xKCSoS1xUPZzy5Fb43+mQiyEbdmQFL9HukJJfjmC/fwQQennbLdgMKWkk6Jui1s5UWmJ
+	 uyKyC+6IFE6HPoAkxjlWIqCVUT2CVCYPGiCfF+R8QAjUEqaG/cqt5tvExS0fZdtKMkkB1
+	 n+ltkwaG6459r98VhZIj7riYvixIjZEUusbqKBtTQR/HZVjDupna9vMU8+YGzeHjChfzt
+	 +Z5tPT8ykxevgyI1MBbmKuw6CXt4K50TN0lEUnw2WN1xj4Awln1JcvXP0SiXaxQurYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743930;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743938;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=4P/eqy5ID4aUhboudp6Ot1a0nl35Fmp5Ey0EPnMfhr8=;
-	b=DWX9AfpSrShpIZDyAiVUR0NQl2GWIirL+5qa11M+JHUz7ypIKzXw1n2VhNL97ThDPoci
-	 9ePxp93Rt3RC5y49LTQAlZr7D4rXoGDuER8UB3hScFqQ9cAHBbSc1o08E3jmydRrPt9PE
-	 9w88JLOJxp475qTGTrW4xMjjT1QP9TB9gfJu4Z8pYex3Q3O0KKkEEFs3nndsKB64wMPuQ
-	 j/9h+2PFfU3em1m4z55MNZVi8OVYQsWZ9NEWRIilB4ORLAK/CqswNZB6IEb8UjmDIThNj
-	 Fk+KlsCCcnNTY8ibVARMdpv0GQVhIOfytefx5vma93bPEP+5p4Azs92/18Az/Amerug==
+	bh=ga4lFHe5/rsufBr3VJvxwdvV+rnMgtwrUc2+Tw9zhPw=;
+	b=TzC23zBvnGqGk9b12cboXckgmOXrQxE4t5+TOZ9M1HIlcJEegj5JaNWlGX2VbTBG3qOd
+	 vi+UoKBn0fwF9z+zn6FR+L1JYnV+obczF22osQdXKlt4tsiRXJbvMYk/EwSu5ESiv5FdL
+	 PBU4ggElih/BnsQdSHngu3dkFnsDTsUR0wBaVZ6Upx6vOtiF4KicWzeJdpZ+o+CAK2T2v
+	 F/7Ud89WMFe8gzr4r8LqAFE5FaTVPlq6Ci+ZOhldPBWV8K0Z+sjjI84QSrf1AmhdCYzPd
+	 nEOJTMsG5JdoQsnWJk52kQRZ7nlL4A3aPjZDPmlyybWiVZNPhlSN30yl251wN/mQXAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QIsbFU8N;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YdzJJr7T;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8835B606A32D;
-	Tue,  8 Dec 2026 15:32:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 835E7606A31D;
+	Tue,  8 Dec 2026 15:32:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QIsbFU8N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D9DA1F00936;
-	Tue,  8 Dec 2026 15:32:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YdzJJr7T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E0D81F0092B;
+	Tue,  8 Dec 2026 15:32:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796743930;
-	bh=4P/eqy5ID4aUhboudp6Ot1a0nl35Fmp5Ey0EPnMfhr8=;
+	s=k20260515; t=1796743938;
+	bh=ga4lFHe5/rsufBr3VJvxwdvV+rnMgtwrUc2+Tw9zhPw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QIsbFU8NRHB7LoKTYvzPmfF9Z78mBq8mcvbj7mYg1NqpEokzgKC0KBI6CmeBDSzzL
-	 CPlSu0CVvqRxATa9ovWiqr/5G4RPZwx22xXPPkv+Aj+WaQFyJTEw4bZl+KOQ9IZM8A
-	 GJpiYBtwCyPNZ3Hjo3h/G1llX3KOm4jrM5P1C9I8hqFmG5kYEe8Vtd30JA5TSnUhqZ
-	 7HO8A7nltVbWccAJmShlQPFy4KjRpB+96bAEJoDCZ2rgzktYun/A0whQuI54S633nE
-	 bv2/7Wq5CgexmyHkAM4R3WnvgcipZ+D3noTUvyoW6GtaAhwOa3xf6/KDaKqo4PHoki
-	 ymeaMNSuqDTnQ==
+	b=YdzJJr7TUdpByYGNUBrY1//uFmvjawSP+bpjgPOZjf51s3+L0EdTywPnZzgAbmcfe
+	 O1uxvN/3Es8UriYoFKKTzvsqS1kDX6Zh4efsFDR03iIvqpekcjQD2hvDircHD3RpOw
+	 MLm0ALvDSK5cm/CCmmOdmJ6m6atGZ0vy+d+WxnSgCwQHdTdV7pEarZnreti7w0XRHR
+	 iRpurk9xnfY5WX+4izKe2Md/NDRuigJ5JONP31BA1qb75fR7sp8lOnadmJ406xHQOY
+	 zL/DFefhdibFPKC4AiLs30P/tfffhpjSvSNLd2bBlMr7dSzBR5vkyGTwDoxFCOgmOt
+	 EdmuJSc+XwJzQ==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Dong Aisheng <aisheng.dong@nxp.com>,
-	Fabio Estevam <festevam@gmail.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Jacky Bai <ping.bai@nxp.com>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	NXP S32 Linux Team <s32@nxp.com>,
+	Tony Lindgren <tony@atomide.com>,
+	Haojian Zhuang <haojian.zhuang@linaro.org>,
+	Alexander Sverdlin <alex@sverdlin.org>,
 	Linus Walleij <linusw@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Shawn Guo <shawn.guo@linaro.org>,
-	linux-gpio@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
+	Andy Shevchenko <andy.shevchenko@gmail.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-omap@vger.kernel.org,
+	linux-gpio@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 02/11] pinctrl: imx: Validate pin_id in imx_pinctrl_parse_pin_mmio()
-Date: Tue,  8 Dec 2026 15:30:16 +0000
-Message-ID: <20261208153145.1241156-3-lee@kernel.org>
+	stable@vger.kernel.org,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: [PATCH v2 03/11] pinctrl: single: Protect group and function updates with pctldev->mutex
+Date: Tue,  8 Dec 2026 15:30:17 +0000
+Message-ID: <20261208153145.1241156-4-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261208153145.1241156-1-lee@kernel.org>
 References: <20261208153145.1241156-1-lee@kernel.org>
@@ -72,100 +69,89 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-imx_pinctrl_parse_pin_mmio() derives *pin_id from mux_reg / 4 or
-conf_reg / 4 and uses it directly to index ipctl->pin_regs[*pin_id] and
-info->pins[*pin_id] without bounds checking against info->npins.  If a
-device tree entry specifies an out-of-range register offset or sets both
-mux_reg and conf_reg to 0 on a SoC without ZERO_OFFSET_VALID (making
-conf_reg == -1 and *pin_id == 0x3fffffff), this results in an
-out-of-bounds memory access.
+pcs_parse_one_pinctrl_entry() and pcs_parse_bits_in_pinctrl_entry()
+mutate pcs->pctl->pin_function_tree and pcs->pctl->pin_group_tree via
+pcs_add_function(), pinctrl_generic_add_group(), and their removal
+helpers while holding only the driver-private pcs->mutex.  However, the
+pinctrl core debugfs readers and teardown paths traverse and modify
+those radix trees under pctldev->mutex, leaving concurrent readers and
+writers racing without a shared lock.
 
-Validate that *pin_id is less than info->npins and return -EINVAL on
-invalid entries.
+Acquire pcs->pctl->mutex instead of pcs->mutex in both parsing
+functions so all generic group and function tree operations are
+serialised against the pinctrl core.
 
-Fixes: e16415313c9b ("pinctrl: imx: move hard-coding data into device tree")
-Closes: https://sashiko.dev/#/bug/linux-b67db85c-1fa1-4c97-9932-88c575b568f2
+Fixes: a4ab10860723 ("pinctrl: single: Fix group and function selector use")
+Closes: https://sashiko.dev/#/bug/linux-e32b7426-4575-4354-a2fe-409cde3480ce
 Cc: stable@vger.kernel.org
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
 v1 => v2:
- - Collect Reviewed-by tag from Frank Li
+ - Collect Reviewed-by tag from Bartosz Golaszewski
 
- drivers/pinctrl/freescale/pinctrl-imx.c | 32 ++++++++++++++++++-------
- 1 file changed, 24 insertions(+), 8 deletions(-)
+ drivers/pinctrl/pinctrl-single.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/pinctrl/freescale/pinctrl-imx.c b/drivers/pinctrl/freescale/pinctrl-imx.c
-index ebcce9aeac8c..0a825f58448f 100644
---- a/drivers/pinctrl/freescale/pinctrl-imx.c
-+++ b/drivers/pinctrl/freescale/pinctrl-imx.c
-@@ -502,15 +502,16 @@ static const struct pinconf_ops imx_pinconf_ops = {
- #define FSL_PIN_SHARE_SIZE 20
- #define FSL_SCU_PIN_SIZE 12
- 
--static void imx_pinctrl_parse_pin_mmio(struct imx_pinctrl *ipctl,
--				       unsigned int *pin_id, struct imx_pin *pin,
--				       const __be32 **list_p,
--				       struct device_node *np)
-+static int imx_pinctrl_parse_pin_mmio(struct imx_pinctrl *ipctl,
-+				      unsigned int *pin_id, struct imx_pin *pin,
-+				      const __be32 **list_p,
-+				      struct device_node *np)
- {
- 	const struct imx_pinctrl_soc_info *info = ipctl->info;
- 	struct imx_pin_mmio *pin_mmio = &pin->conf.mmio;
- 	struct imx_pin_reg *pin_reg;
- 	const __be32 *list = *list_p;
-+	unsigned int id;
- 	u32 mux_reg, conf_reg;
- 	u32 config;
- 
-@@ -527,7 +528,14 @@ static void imx_pinctrl_parse_pin_mmio(struct imx_pinctrl *ipctl,
- 			conf_reg = -1;
+diff --git a/drivers/pinctrl/pinctrl-single.c b/drivers/pinctrl/pinctrl-single.c
+index e351cdf50669..618f8fc6ee6c 100644
+--- a/drivers/pinctrl/pinctrl-single.c
++++ b/drivers/pinctrl/pinctrl-single.c
+@@ -1059,7 +1059,7 @@ static int pcs_parse_one_pinctrl_entry(struct pcs_device *pcs,
  	}
  
--	*pin_id = (mux_reg != -1) ? mux_reg / 4 : conf_reg / 4;
-+	id = (mux_reg != -1) ? mux_reg / 4 : conf_reg / 4;
-+	if (id >= info->npins) {
-+		dev_err(ipctl->dev, "Invalid pin id %u in node %pOF\n",
-+			id, np);
-+		return -EINVAL;
-+	}
-+
-+	*pin_id = id;
- 	pin_reg = &ipctl->pin_regs[*pin_id];
- 	pin->pin = *pin_id;
- 	pin_reg->mux_reg = mux_reg;
-@@ -547,6 +555,8 @@ static void imx_pinctrl_parse_pin_mmio(struct imx_pinctrl *ipctl,
- 
- 	dev_dbg(ipctl->dev, "%s: 0x%x 0x%08lx", info->pins[*pin_id].name,
- 			     pin_mmio->mux_mode, pin_mmio->config);
-+
-+	return 0;
- }
- 
- static int imx_pinctrl_parse_groups(struct device_node *np,
-@@ -611,10 +621,16 @@ static int imx_pinctrl_parse_groups(struct device_node *np,
- 
- 	for (i = 0; i < grp->grp.npins; i++) {
- 		pin = &((struct imx_pin *)(grp->data))[i];
--		if (info->flags & IMX_USE_SCU)
-+		if (info->flags & IMX_USE_SCU) {
- 			info->imx_pinctrl_parse_pin(ipctl, &pins[i], pin, &list);
--		else
--			imx_pinctrl_parse_pin_mmio(ipctl, &pins[i], pin, &list, np);
-+		} else {
-+			int ret;
-+
-+			ret = imx_pinctrl_parse_pin_mmio(ipctl, &pins[i], pin,
-+							 &list, np);
-+			if (ret)
-+				return ret;
-+		}
+ 	pgnames[0] = np->name;
+-	mutex_lock(&pcs->mutex);
++	mutex_lock(&pcs->pctl->mutex);
+ 	fsel = pcs_add_function(pcs, &function, np->name, vals, found,
+ 				pgnames, 1);
+ 	if (fsel < 0) {
+@@ -1102,7 +1102,7 @@ static int pcs_parse_one_pinctrl_entry(struct pcs_device *pcs,
+ 		devm_kfree(pcs->dev, function);
+ 		devm_kfree(pcs->dev, pgnames);
  	}
+-	mutex_unlock(&pcs->mutex);
++	mutex_unlock(&pcs->pctl->mutex);
  
  	return 0;
+ 
+@@ -1118,7 +1118,7 @@ static int pcs_parse_one_pinctrl_entry(struct pcs_device *pcs,
+ 	if (pinmux_generic_get_function(pcs->pctl, fsel)->data == function)
+ 		pinmux_generic_remove_function(pcs->pctl, fsel);
+ free_pins:
+-	mutex_unlock(&pcs->mutex);
++	mutex_unlock(&pcs->pctl->mutex);
+ 	devm_kfree(pcs->dev, pins);
+ 
+ free_vals:
+@@ -1229,7 +1229,7 @@ static int pcs_parse_bits_in_pinctrl_entry(struct pcs_device *pcs,
+ 	}
+ 
+ 	pgnames[0] = np->name;
+-	mutex_lock(&pcs->mutex);
++	mutex_lock(&pcs->pctl->mutex);
+ 	fsel = pcs_add_function(pcs, &function, np->name, vals, found,
+ 				pgnames, 1);
+ 	if (fsel < 0) {
+@@ -1254,7 +1254,7 @@ static int pcs_parse_bits_in_pinctrl_entry(struct pcs_device *pcs,
+ 		devm_kfree(pcs->dev, function);
+ 		devm_kfree(pcs->dev, pgnames);
+ 	}
+-	mutex_unlock(&pcs->mutex);
++	mutex_unlock(&pcs->pctl->mutex);
+ 
+ 	return 0;
+ 
+@@ -1263,7 +1263,7 @@ static int pcs_parse_bits_in_pinctrl_entry(struct pcs_device *pcs,
+ 	if (pinmux_generic_get_function(pcs->pctl, fsel)->data == function)
+ 		pinmux_generic_remove_function(pcs->pctl, fsel);
+ free_pins:
+-	mutex_unlock(&pcs->mutex);
++	mutex_unlock(&pcs->pctl->mutex);
+ 	devm_kfree(pcs->dev, pins);
+ 
+ free_vals:
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
