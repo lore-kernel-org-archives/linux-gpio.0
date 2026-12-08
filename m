@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.29
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756919;
-	b=vcmVcxABI3gK//Gy4sOZ9PQoutUWF1/PwtQzc7fW5vwKT/UjdtZMruyaPUVI67zzYcOv
-	 fYbdbjrkjTw1N/Fo1Szq4O8Vhku43X9krt6Na4ozS4i/SHxZ1vfqR8ADzB1qt5NNybmwQ
-	 u2BoDvIOBMIgwEBv/x2ih7KPB/sCcIrw23pdZO8AUONd+NAMjNUoUdHZAv9WOohCJBOVP
-	 AHBbuV10le9jVYfHpQ2gHFhcofZWCo/Wkq134WWtBzzcMr+7034zyjzXHoUrMKSUpPsb0
-	 cmmSOTcfbF8v20jAlLbRrRzyx9g7tKL4nBP0E1E7B4FICRDPMDBIcM/B0fN0A0PE+JA==
+	t=1796757447;
+	b=F8iGVGTi4Au3cAB1eKVdMRM2PK1du4y9z9Wc8qj7+WaPSMhIoRQboH7y6Lo0tNOEOTDg
+	 GSiCXj+khz0aVqBbYn/CktJGLRkGdHqi3EWWHsOHZ1scFWrLVsL3ZR0jjvy/qYzz18Ool
+	 Xfm8YofI/+VXck8Pihkofh2gUtiYps/efIrOEPJaTg09Zrc9Qa5GwNjwZlVK2BPkL/42H
+	 POZx45/S9LZ7A7HkIGlXz4r2Hr2Lt5dZ3GtcqUdWA12ceg5NTOPvjOqv3QdqjYspIucqD
+	 88TiGP8zqRvfcUUDmd5jKhoTx2vJG8FWP1P7xpXJeIPAhS3wSFMq7oGmFjykaEPTW7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756919;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=PTlivMxowdjnLbw+/wpKil5wnMGatzONiubA/b+TMpo=;
-	b=m0yciiE0ClzIgL/nyMAMHq//pJTyGaSKKy8b+552ZC5D0a72Iv+Mjg79u7rp/iCPZ+zi
-	 CLTg0MGDTwsAP7eDquN1a7/bH1wrSJifngY1GtsEaIuQjwZ/sCQehGCJ7WA6HFakqPJSO
-	 38RORKpel8zjdUjSesW3CFFEVtZYFrlP4rQ5FMzMsgeihDeC9tUQY/eMeRv/2uJq9yFDZ
-	 zEUaxX10yNktolCX7C0o6uQSBcCIzyKDaw/LgkNTrqd3IdnKM3LCyzTzfP1SEw2Hjg//S
-	 RiUvOrWb5PvP1odiDWnn2XqR7DiDhPhl53BHszZfC/VCf88pQvHiix6QrZWOLVdA1pg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796757447;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=BNayRkGiFEJSkazkZOK0gAnh1UcP+xH0xJ/NH/lbw3Q=;
+	b=VXC+/1KMr9acmXzXJWOusKTEAJ0s1p3bHp633tpICdAAITA1RdicB5CD6JtJMgcI/BEm
+	 kecVdT9CxgeHwMwIh4tZ6OEq2Y4h9oRmDx1eSVUxCzyzM1rxeB6uPV2Fiiom2g7wIVkG2
+	 hlx+H9NnoSVVmAXLOu5/0pvt8t99j9qB1AYtFonu/99bvLZ67UY2oL3+BfK1FK5IYD+FM
+	 OOWn9ATMpTViKLRj6i+UI0mlA+RjG/vxVph4CXqEuRDTAwm1/YYB7w+zT7Jxx159fzMa3
+	 NnkFIK0WxiOxtBnrWmhCD7qKuQ0Absfxj8T6QjrK+wWrO0tVA6jtBNT1ZwtyZVg0z4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HnLE7zkw;
-	arc=none smtp.remote-ip=95.215.58.29
-Received: from mta1.migadu.com (out-29.mta1.migadu.com [95.215.58.29])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oLLdWNz5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AB1D606A6A0
-	for <linux-gpio@vger.kernel.org>; Tue,  8 Dec 2026 19:08:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AB1D606A6A0
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5E12606A31D;
+	Tue,  8 Dec 2026 19:17:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HnLE7zkw
-X-Envelope-To: linux-gpio@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=7F6m0wqSUfeATbCUzzPaNLbcKO/VCHY5Ia+ayb1IeHo=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796756916; v=1; x=1797361716;
- b=HnLE7zkwjxE6BS3E14snJHIiKzVpfMjAPYEawZlNnSQav2hXxn+2DrwlkWCmJi+gOZWwfU0n
- boLU+PaT/tgBNMNqriU4RqiKkDSDIxTXyf1203xKIs3WjTCrlBr8I7rQHW22KvoZH/qz3Ad2dl7
- upgIA8sBYyPM3mO0r0TmZuU8=
-X-Envelope-To: linux-gpio@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 62373a41448d70ff;
-	Tue, 08 Dec 2026 19:08:36 +0000
-X-Mizu-Trace-ID: 62373a41448d70ff
-X-Migadu-Flow: FLOW_OUT
-From: Ze Huang <huang.ze@linux.dev>
-Date: Wed, 09 Dec 2026 03:07:40 +0800
-Subject: [PATCH 3/3] riscv: dts: canaan: Enable gpio for CanMV-K230 board
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oLLdWNz5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37D6E1F0092B;
+	Tue,  8 Dec 2026 19:17:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796757447;
+	bh=BNayRkGiFEJSkazkZOK0gAnh1UcP+xH0xJ/NH/lbw3Q=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=oLLdWNz5csK26/UhLEG0g4SDPOpblEMg++uMWejNxktFhdYWtM9vnDS9ZRxekvWoB
+	 /zRxQrdPqUGP/Byw47VZsLPZ2VCdDyK5z8EwNg1PwU223cV9/AYWtWuXKaiWtI8/PV
+	 XhciDyDuJ3Ov6QfsJUsTEKssNQQ9c05Em15rIIgb5UP+abKWPcLQOwdbni0zKQXlEK
+	 JqRfdlUR2fmWfsL9E7uLCtW9ddnk3wA27L6IdYOfF2wf1HzuvSKZNYqFgE3uIL9xGN
+	 olYgGNQicCGQRdHSsSxQaXgXm+U9rOKM/4Af0f3aCJniocWI+Apykqh/P/VpJa3TPL
+	 6mX50NDlx1mgg==
+Message-ID: <sashiko-outbox-257307@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/4] riscv: dts: canaan: Supply the K230 IOMUX APB clock
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ze Huang" <huang.ze@linux.dev>
+Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261209-zehuang-k230-b4-pinctrl-iomux-clk-v1-3-1412e6c93649@linux.dev>
+References: <20261209-zehuang-k230-b4-pinctrl-iomux-clk-v1-0-1412e6c93649@linux.dev>
+ <20261209-zehuang-k230-b4-pinctrl-iomux-clk-v1-3-1412e6c93649@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,55 +60,34 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-zehuang-k230-b4-gpio-v1-3-f9689c56d2f2@linux.dev>
-References: <20261209-zehuang-k230-b4-gpio-v1-0-f9689c56d2f2@linux.dev>
-In-Reply-To: <20261209-zehuang-k230-b4-gpio-v1-0-f9689c56d2f2@linux.dev>
-To: Linus Walleij <linusw@kernel.org>, 
- Bartosz Golaszewski <brgl@kernel.org>, Conor Dooley <conor@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>
-Cc: linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-riscv@lists.infradead.org, devicetree@vger.kernel.org, 
- Ze Huang <huang.ze@linux.dev>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796756879; l=633;
- i=huang.ze@linux.dev; s=20260704; h=from:subject:message-id;
- bh=7F6m0wqSUfeATbCUzzPaNLbcKO/VCHY5Ia+ayb1IeHo=;
- b=IDK+8aFkvTWAIX+6ksjokv/sbM+k+SXPDfOW0qz7Fz1Mdlk/u1mz+YCN39XvWBy9VyRysuay+
- T8KXV46TzwLAIJek6WiWLrOseAH6uAujj50a6FCnW7U2rawHOkPEdzJ
-X-Developer-Key: i=huang.ze@linux.dev; a=ed25519;
- pk=pSsISLZF2ubEjJRmslsa6Ps4W3yAuPY7yaircQTlQQU=
+Date: Tue, 08 Dec 2026 19:17:26 +0000
 
-Enable both GPIO controllers on CanMV K230 board.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] riscv: dts: canaan: missing Fixes trailer for K230 IOMUX APB
+  clock fix
+--
 
-Signed-off-by: Ze Huang <huang.ze@linux.dev>
----
- arch/riscv/boot/dts/canaan/k230-canmv.dts | 8 ++++++++
- 1 file changed, 8 insertions(+)
+commit 42d1393d20d25694f0b2eaeb826fdf741c91dc08
+Author: Ze Huang <huang.ze@linux.dev>
 
-diff --git a/arch/riscv/boot/dts/canaan/k230-canmv.dts b/arch/riscv/boot/dts/canaan/k230-canmv.dts
-index 2ba555f6de13..8b9c30ca2846 100644
---- a/arch/riscv/boot/dts/canaan/k230-canmv.dts
-+++ b/arch/riscv/boot/dts/canaan/k230-canmv.dts
-@@ -29,6 +29,14 @@ timerx_pulse_in: clock-50000000 {
- 	};
- };
- 
-+&gpio0 {
-+	status = "okay";
-+};
-+
-+&gpio1 {
-+	status = "okay";
-+};
-+
- &uart0 {
- 	status = "okay";
- };
+> riscv: dts: canaan: Supply the K230 IOMUX APB clock
+>
+> Connect the IOMUX to its APB gate so the pinctrl driver can keep
+> registers accessible after unused-clock cleanup.
+>
+> Signed-off-by: Ze Huang <huang.ze@linux.dev>
 
--- 
-2.56.1
+[Severity: Low]
+Commit 8f0a393b7d91 ("riscv: dts: canaan: Add clock definition for K230")
+added sysclk without supplying K230_SYSCTL_IOMUX_APB_GATE to pinctrl@911050=
+00,
+allowing clk_disable_unused() to gate off IOMUX register access.  Should th=
+is
+include:
 
+  Fixes: 8f0a393b7d91 ("riscv: dts: canaan: Add clock definition for K230")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-zehuang-k2=
+30-b4-pinctrl-iomux-clk-v1-0-1412e6c93649@linux.dev?part=3D3
