@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796754792;
-	b=YLzEoCl6FC4C7Gl31AdZQIluiK0/zcRhD7/9vzN++xQM5PzNmkJsVQyu2ULhMw7dZUuN
-	 Hm8YyxoNHHpjI6yEGRIOzL8vUi85f33o+mx5fijX85RzY+cvVKNUXeTFYMVse77OnmKwx
-	 qyd2Jtz9MzmXd3w6kyQhmV5di7e9HAVKOT4I2NhYaV+vmKTr9XyNCg/iZH1fAPsTIDhd5
-	 DVm0z4Saxr5f4z3Eij1xY9Anzs2xIR7XVRkSVmfDG0JnoXh6xTCNOdsoPpCO5f8ZxzQ9Z
-	 R+s0K2NgPoDqXOBzYxKvpajFyIT6IhweHiNpD64SMrSjEWbkcrwRQoPK8PyowPL3xzg==
+	t=1796754793;
+	b=hXBIQhIZx4NUBLX7DVe0d7vMa7Ea3XQOmkb9IxEqmsoGvOZaJAdSxa4WhqQzk08KJ70O
+	 MYpkE2kmk/TP4KL9odeJ+BOD0+oJH49cH5/vteSJikIERazNUc8xjdMfYiQRx4+jwHTJC
+	 Wam9CCdlOmnoxmDgITGswRW/2jY8YKMMMYJaliYe81/dgE3zEEmn9n8WYEChQ6g2bmM3K
+	 dvMRZl24W7PEnzS5ruueRO6rYGGoHZGzSdB/Ps60wVjQ3g5GwyrdG2ueHMaV8RoHR+anS
+	 llb7vNVUkUbtRDrMSHQw9BxY/Hv7638gU9fS6fCgQciL1xh8z+wCTlc+9GPCDruKeWA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796754792;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796754793;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=05RuNKuQnRXJBc6m4Dq4scnVxcyKZMewcz3xwUU0sWM=;
-	b=DwPtw9e8IJkvD8W2LasRQdGYqs20wexNtA/UNaLHPCSpK6jbzUKV7nF0NuFUR3aPulzv
-	 vSlO81yhsyZXqg8dHvDjps+Pya4rj5bEJD4fUw07AbHDESAPFckFgVU8yMPF4dLj3h/3z
-	 Ap5Z+0rrLp/tbHzwXMOCkVBAUti+b8MAKdj8JVul1nwPHD4WC4BBL5ybhi9ogl8TKfWk9
-	 eq8Krn3YXucHPMB7DxajKMjyXeKqDBhM5+twNbU6Jrdftw2NNJWCZe50oFjKgmsUOkLpW
-	 ce+6FHgwqMdHvQECGmPZs3QyNx29WV+QZs7br6JRXeSaFPHnkrxHkOCmRvLeykCPFoQ==
+	bh=AS6n1Kn/F3SRK/t6qQqTA4tpHFUNM6WgffNNuXX9wqU=;
+	b=aw4M2PeWg4P1FhqfNpE9F3xHnQaTD2aunRee71MJUKOuxPnO5lMRUlnC+svo/WAzhnuz
+	 x3aAtjTIm/cJLXRX3sLM6ywxP8Lgmql8o4eUiMlmDUMrATvUog0Z578OO1kUscQizW6rQ
+	 iayjzOBwJwnj7c66L05h7XHZ552To20rhDE7EJg/jGbakCpWRuQUXijFxNfFEQBPHhncM
+	 Tcrv8hNaGFXg4eejUdhm3oq6h1JkkpdCNZkWczCC/VvZ2CUDlqvs1NMI4CLdYDSmwwFSP
+	 D2SplWGquKaS6fn7On8jFVXesSwOu8gPztHJpPWaLNNyvi8+6IixQIhy6EenSfZtGkw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EHcrxOkP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fiNpkS2/";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A548606A335;
-	Tue,  8 Dec 2026 18:33:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BC40606A692;
+	Tue,  8 Dec 2026 18:33:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EHcrxOkP
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fiNpkS2/
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796754791;
-	b=oNaGE/nPBgG/+HZSbfhNGFTS2PotbwW7vwQhrlMMhQWDbCGYy6nC8oeAuB8LUW37HzjL
-	 OR5FqjaaL0ELe7u068EVd585FFKzYpsCYnDUdI97kiDppT9rWmo+Ud61O/Va9pFowdtZX
-	 Wc1nVKTywiBbwiCmakW4MCgYdMb6gJvNwvR6o60t6NVCjzYic0kk2JE4eTsURMMYeacg3
-	 SjZRG9iHzZcGe/J5C3/2nslZVQq7/J1mJWOUTczHGK4rG+ckAueQM/MF5W/zMeKtchVHq
-	 3XTl56Y5B1Ov5OwzcsjRmBbHUhN7dIzCEtYkuXrRQi3Qr57dTscmZuNuzfpUpwmd5CA==
+	t=1796754793;
+	b=z/5v72zjcc6+JzgluS+R3r2/ikmfigWyTeJVui8Hh15XznG1El3Xlb153u8g/yGqfVqh
+	 CnqLpNBpibxcbJrDxTU6Uh8J3/rEl6yqwWO8n7uXRTWkWpEPXHqes3dY/MKlimPQga4GY
+	 8ydUMRdKjUQ+LQjpdN9/rGWu8J1AELdLrwY88ahNepI4KzLhCQetQT25sdVdSx/h3wrVv
+	 6euf1ibkOIkBJD6oH1X5UTwilcEEyICp3RlhDiEjZdk7NBij3/Pv2snGu7gqNWhT8Bwd0
+	 ASmWbMAeHv03NZrtdeszo0mahjX38ag1XwBcCr6NK41nAubXHByDyXo7G4yCUMjLZyw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796754791;
+	c=relaxed/relaxed; t=1796754793;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=05RuNKuQnRXJBc6m4Dq4scnVxcyKZMewcz3xwUU0sWM=;
-	b=X2fpTvZU5fAPNIldhyKFlh/7UL8pE7D1ENCTvwCkTqsfZSnax8AEtRcYI/Tn25uxkALg
-	 cNx0S2tHR26rdxhhMGpEaNypEVS0nP/CKVR5Bpg+fKxg994bvDkG6zo+Cv2ek9IZnZ71x
-	 vQVVqVx7S5Er+ljyfGdLU2XTIwLA7TLH007aG97iLzX2HYaX2Ob8VjgVjSEDxtLcwcReA
-	 LuzCDKFw2jMd57wweW4e20+sM1t2jSCyXN3zhxw6vH9Gniq5PjqBnizc5tukat41CC0Dj
-	 7TRE4Sqg1C9U3dMc18OdNnkqqVWuXhN9iOrgY8fEVe/P5DxkX7V5MYFy9BrZW2mSn/w==
+	bh=AS6n1Kn/F3SRK/t6qQqTA4tpHFUNM6WgffNNuXX9wqU=;
+	b=qqiOymd6TtVKNQ9YfwEQWT14BTHomQXg2Yo23prUGzjeLLv+s/3anDm57+Ls3u+e/Zxx
+	 OQ5GvQIFbyg5b9NbiY8DyXND5BsSaYtnuzOIwux0ic4sRqIbq+zMP/SsTQjg0OX3AEzd4
+	 WfGKGApR8l7qjpgMaxy/FOpMsYkrdafqhOTJFBXuvmgxP2sjVapflYTiZy/CGVeglpXwy
+	 zt5w2MvWjcc+irIOse0YTZRC6RVTmsAkWBNYu7v+N0Ig2FE2wzFTz3I+a38589J/GVQvP
+	 OQA+WbsSnCGQ49GvEgEVJu/LbkAIKPZG0I+kSDyY1uw0kIcRrlEu/CQyLn8N7D/Vw8g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 438DA1F00936;
+	by smtp.kernel.org (Postfix) with ESMTPS id C72C01F00A06;
 	Tue,  8 Dec 2026 18:33:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796754791;
-	bh=05RuNKuQnRXJBc6m4Dq4scnVxcyKZMewcz3xwUU0sWM=;
+	s=k20260515; t=1796754793;
+	bh=AS6n1Kn/F3SRK/t6qQqTA4tpHFUNM6WgffNNuXX9wqU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=EHcrxOkPGdWkRJgureuLm8Fa6TymBYOEvR0fkjUuI7hzZI3ZPgo6TQcGLb8N+U7Um
-	 Qm/htEbj9c1nmqlsMpzNdl04TkUNW/J7E/kvPHJnJG1f/hJ+GE/JoPAiiSJQLDHh4n
-	 BvU463+X676FYl0wi3qVsFSSeACbJfz3kd5gZM9sSSbk9ezjkUT3lIKebOTT1vY2aG
-	 sonBDOR9OoBP9qFbRCKTwSkUuv8KFdvN4QBnbuV4kH/oW+L4RTkwe+LSli38BrUzvV
-	 wRmP1f/6Km80F63v8U7mQRaB/BhjI0SDYp8ye5aVv10P5JK5R2OzLVj+nEAd5hSKr+
-	 0UTLJ7/xTQqbw==
+	b=fiNpkS2/6oPPDCtHjBNv7woXFrsnY9/P678H6eX73w9X883Kw3copx6FhAmt+d0bX
+	 aW46f9FN/1bGKQxWXgY5E8LVBBQSmPIojqXpEVa4Ucq4jVZ0yAJYyw6ZUSL2dwNv+i
+	 bKPgck2CtrCkVzpXCQd9YLj4Vzl36XWX62ZCHF44f3X3kQ6XbVEx+te31ou2WWevrd
+	 KJY02Cw7Ph1R261cpU0Xg03YvIltgidn+yxAHxgbCFdjbvGyCkkyM7fNJjtj5zlQfA
+	 JLr8aVPOVfTY9TCwQqL1pNRFQf2xC+wNfK2szvrX2FPzr0lk9cDJIP5kapbw4DkE7P
+	 XFa0i9GUyDpVw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BE9C85147D;
-	Tue,  8 Dec 2026 18:33:10 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 4DEEF51495;
+	Tue,  8 Dec 2026 18:33:11 +0000 (UTC)
 From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Tue, 08 Dec 2026 21:33:09 +0300
-Subject: [PATCH v7 1/6] dt-bindings: pinctrl: Add Cortina Systems CS7542
- pin mux
+Date: Tue, 08 Dec 2026 21:33:12 +0300
+Subject: [PATCH v7 4/6] reset: Add Cortina Systems CS7542 global reset
+ controller
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-cs7542-syscon-v7-1-94bc3b586968@gmail.com>
+Message-Id: <20261208-cs7542-syscon-v7-4-94bc3b586968@gmail.com>
 References: <20261208-cs7542-syscon-v7-0-94bc3b586968@gmail.com>
 In-Reply-To: <20261208-cs7542-syscon-v7-0-94bc3b586968@gmail.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -96,11 +96,11 @@ Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org, 
  linux-gpio@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796754789; l=2301;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796754789; l=5781;
  i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=5SYIFdd2pLHiLQmK7WtaD5MGkXFfa90Eg9aOA7txA+o=;
- b=3rWNYqaS3Z6nIe3EWZ/h2Y0G0j86RnGKsZc5pX3GNPqyx/6cB7SDleOvBpQwthfkB+kx/WPlj
- Ltx6AXcrYaQCugC5XMThowDm/n9d7k++YGGPhgLZOQaO0qT2rmJcmoH
+ bh=Y/ZozP5yZ1BH1FK/acED2gBxerQQAR3/+JwusGWn36Q=;
+ b=Jy6VqMUyhn5/QBDwYArBDUUDpTEdPTOgScl7bLMVUq/7+OODUom3savvtRHyU/RbhcGTM2xS2
+ X2SqQOvL9BlA4Dwf/8/Jw2APSBZna1muBZ2vpQIkl6b7qfrr3GgffhH
 X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
  pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
 X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
@@ -111,83 +111,179 @@ Content-Transfer-Encoding: 7bit
 
 From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-Describe the GPIO and UART mux functions of the pin controller inside
-the CS7542 global register block. The parent binding provides the
-complete example.
+Use the shared syscon regmap to control three PCIe and seven network
+engine reset signals. PCIe consumers supply their own assert and
+recovery timing. Verify level transitions of the network resets before
+the consumer releases DMA buffers. Expose the flash reset on its
+own line and use the reset core translation for contiguous IDs.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+The clock provider registers early for timers. Match the platform
+device for the same syscon when reset consumers can probe.
+
 Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 ---
- .../bindings/pinctrl/cortina,cs7542-pinctrl.yaml   | 61 ++++++++++++++++++++++
- 1 file changed, 61 insertions(+)
+ drivers/reset/Kconfig        |  10 ++++
+ drivers/reset/Makefile       |   1 +
+ drivers/reset/reset-cs7542.c | 118 +++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 129 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/pinctrl/cortina,cs7542-pinctrl.yaml b/Documentation/devicetree/bindings/pinctrl/cortina,cs7542-pinctrl.yaml
+diff --git a/drivers/reset/Kconfig b/drivers/reset/Kconfig
+index eda9c698a95f..544cb79fac33 100644
+--- a/drivers/reset/Kconfig
++++ b/drivers/reset/Kconfig
+@@ -73,6 +73,16 @@ config RESET_BRCMSTB_RESCAL
+ 	  This enables the RESCAL reset controller for SATA, PCIe0, or PCIe1 on
+ 	  BCM7216 or the BCM2712.
+ 
++config RESET_CS7542
++	tristate "Cortina Systems CS7542 reset controller"
++	depends on OF && HAS_IOMEM
++	select MFD_SYSCON
++	help
++	  Control the individual PCIe and network engine reset signals in
++	  the CS7542 global register block.
++	  The PCIe controllers have independent level resets. The network
++	  engine uses seven reset lines, including the shared DMA block.
++
+ config RESET_DR1V90
+ 	tristate "Anlogic DR1V90 reset controller"
+ 	depends on ARCH_ANLOGIC || COMPILE_TEST
+diff --git a/drivers/reset/Makefile b/drivers/reset/Makefile
+index 489fafd6bbe3..df183fc0a0f8 100644
+--- a/drivers/reset/Makefile
++++ b/drivers/reset/Makefile
+@@ -14,6 +14,7 @@ obj-$(CONFIG_RESET_BCM6345) += reset-bcm6345.o
+ obj-$(CONFIG_RESET_BERLIN) += reset-berlin.o
+ obj-$(CONFIG_RESET_BRCMSTB) += reset-brcmstb.o
+ obj-$(CONFIG_RESET_BRCMSTB_RESCAL) += reset-brcmstb-rescal.o
++obj-$(CONFIG_RESET_CS7542) += reset-cs7542.o
+ obj-$(CONFIG_RESET_DR1V90) += reset-dr1v90.o
+ obj-$(CONFIG_RESET_EIC7700) += reset-eic7700.o
+ obj-$(CONFIG_RESET_EIC7700_HSP) += reset-eic7700-hsp.o
+diff --git a/drivers/reset/reset-cs7542.c b/drivers/reset/reset-cs7542.c
 new file mode 100644
-index 000000000000..90bf0ce6bc1d
+index 000000000000..ed7a2c69eaf1
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/pinctrl/cortina,cs7542-pinctrl.yaml
-@@ -0,0 +1,61 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/pinctrl/cortina,cs7542-pinctrl.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
++++ b/drivers/reset/reset-cs7542.c
+@@ -0,0 +1,118 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/* Cortina Systems CS7542 global reset controller */
 +
-+title: Cortina Systems CS7542 pin multiplexer
++#include <linux/bits.h>
++#include <linux/mfd/syscon.h>
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/platform_device.h>
++#include <linux/regmap.h>
++#include <linux/reset-controller.h>
++#include <linux/slab.h>
 +
-+maintainers:
-+  - Fil Dunsky <filipp.dunsky@gmail.com>
++#include <dt-bindings/reset/cortina,cs7542-reset.h>
 +
-+description:
-+  The pin multiplexer is a child of the CS7542 global control syscon.
-+  Five 32-bit registers select GPIO mode when a pin's bit is set, or the
-+  peripheral signal when it is clear. Pin numbers match the five GPIO
-+  banks, from gpio0 to gpio159. Initially only GPIO mode and the UART
-+  signals on gpio72 through gpio77 are supported. Other peripheral
-+  routes and electrical configuration are not described here.
++#define CS7542_GLOBAL_RESET	0x04
 +
-+allOf:
-+  - $ref: pinctrl.yaml#
++static const u32 cs7542_reset_masks[] = {
++	[CS7542_RESET_PCIE0] = BIT(6),
++	[CS7542_RESET_PCIE1] = BIT(7),
++	[CS7542_RESET_PCIE2] = BIT(8),
++	[CS7542_RESET_NI] = BIT(0),
++	[CS7542_RESET_FE] = BIT(1),
++	[CS7542_RESET_TM] = BIT(2),
++	[CS7542_RESET_SCH] = BIT(3),
++	[CS7542_RESET_QM] = BIT(5),
++	[CS7542_RESET_DMA] = BIT(16),
++	[CS7542_RESET_NI_XRAM] = BIT(17),
++	[CS7542_RESET_FLASH] = BIT(14),
++};
 +
-+properties:
-+  compatible:
-+    const: cortina,cs7542-pinctrl
++struct cs7542_reset {
++	struct reset_controller_dev rcdev;
++	struct regmap *map;
++};
 +
-+patternProperties:
-+  '-pins$':
-+    type: object
-+    $ref: pinmux-node.yaml#
-+    additionalProperties: false
++static int cs7542_reset_update(struct reset_controller_dev *rcdev,
++			       unsigned long id, bool assert)
++{
++	struct cs7542_reset *rst = container_of(rcdev, struct cs7542_reset, rcdev);
++	u32 mask = cs7542_reset_masks[id];
++	u32 target = assert ? mask : 0;
++	unsigned int value;
++	int ret;
 +
-+    properties:
-+      function:
-+        enum: [gpio, uart]
++	ret = regmap_update_bits(rst->map, CS7542_GLOBAL_RESET, mask, target);
++	if (ret || id < CS7542_RESET_NI)
++		return ret;
 +
-+      pins:
-+        items:
-+          pattern: '^gpio([0-9]|[1-9][0-9]|1[0-5][0-9])$'
-+        minItems: 1
-+        maxItems: 160
++	return regmap_read_poll_timeout(rst->map, CS7542_GLOBAL_RESET, value,
++					(value & mask) == target, 1, 1000);
++}
 +
-+    required:
-+      - function
-+      - pins
++static int cs7542_reset_assert(struct reset_controller_dev *rcdev,
++			       unsigned long id)
++{
++	return cs7542_reset_update(rcdev, id, true);
++}
 +
-+    allOf:
-+      - if:
-+          properties:
-+            function:
-+              const: uart
-+        then:
-+          properties:
-+            pins:
-+              items:
-+                enum: [gpio72, gpio73, gpio74, gpio75, gpio76, gpio77]
++static int cs7542_reset_deassert(struct reset_controller_dev *rcdev,
++				 unsigned long id)
++{
++	return cs7542_reset_update(rcdev, id, false);
++}
 +
-+required:
-+  - compatible
++static int cs7542_reset_status(struct reset_controller_dev *rcdev,
++			       unsigned long id)
++{
++	struct cs7542_reset *rst = container_of(rcdev, struct cs7542_reset, rcdev);
 +
-+additionalProperties: false
++	return regmap_test_bits(rst->map, CS7542_GLOBAL_RESET, cs7542_reset_masks[id]);
++}
++
++static const struct reset_control_ops cs7542_reset_ops = {
++	.assert = cs7542_reset_assert,
++	.deassert = cs7542_reset_deassert,
++	.status = cs7542_reset_status,
++};
++
++static int cs7542_reset_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct cs7542_reset *rst;
++
++	rst = devm_kzalloc_obj(dev, *rst);
++	if (!rst)
++		return -ENOMEM;
++
++	rst->map = syscon_node_to_regmap(dev->of_node);
++	if (IS_ERR(rst->map))
++		return dev_err_probe(dev, PTR_ERR(rst->map), "cannot get global regmap\n");
++
++	rst->rcdev.owner = THIS_MODULE;
++	rst->rcdev.dev = dev;
++	rst->rcdev.of_node = dev->of_node;
++	rst->rcdev.ops = &cs7542_reset_ops;
++	rst->rcdev.nr_resets = ARRAY_SIZE(cs7542_reset_masks);
++
++	return devm_reset_controller_register(dev, &rst->rcdev);
++}
++
++static const struct of_device_id cs7542_reset_of_match[] = {
++	{ .compatible = "cortina,cs7542-syscon" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, cs7542_reset_of_match);
++
++static struct platform_driver cs7542_reset_driver = {
++	.probe = cs7542_reset_probe,
++	.driver = {
++		.name = "cs7542-reset",
++		.of_match_table = cs7542_reset_of_match,
++		.suppress_bind_attrs = true,
++	},
++};
++module_platform_driver(cs7542_reset_driver);
++
++MODULE_DESCRIPTION("Cortina Systems CS7542 global reset controller");
++MODULE_LICENSE("GPL");
 
 -- 
 2.53.0
