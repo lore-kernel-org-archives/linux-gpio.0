@@ -1,52 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796700611;
-	b=eF4AA/+hd1r+w8S08gt+VAKWRXdskyKuMxVlhys2HVDwTGCjJ/9zKouKM1T/zSxqd4WB
-	 6qdQvz6puAJQmHbvbhdGAg1+PTDRiqI6DIKUX8xBO1bHLcP7K4z+ZDjpL1/lb8UxLU0ZR
-	 hLNZ4YWKL8jF4nnvPTd2L2vjxE7Prqgtisl8N9sqE9q/xr0ACZSq/H2QH9/dX3aIiw8Ki
-	 rTn812QH9DWKS+R7iipAkJ/MoDowrz2/YGNbjDIIXX0UtjB9Du+zhuHayoq9I/4KwiYPT
-	 NJrmqOKSyack7ZaI5a2FXZTvkAnwzfYL3iqj+6e4l6MYCwnIazcGnSK33BLBzYhsRJQ==
+	t=1796709230;
+	b=XourbS1L2xY0BmnyKxmrmbGebshXUW8/hi0583eZaHJiANnwGIVBNgloqnm3JczTyQMs
+	 u3WCz7fzT7t934mRcFoQLEdgb44rtqSI2FfrOceOb5cDIxMtQUX9UfhWp8MRRojaRg4Sy
+	 4ZncP/uE7rOmy9VdRyFkfrV78Qi+weFMjkVFPAgM1KTBjatyOF/9ykCKlDpdCzwI4tSTk
+	 XSUChG3FQumNsqJE8/5pDp/2Ta3KzDl1nylj6B//iUBWVRd/mek0C0bRHh0nrqKXNFydL
+	 KRQxbd/POA/WL+3IGIUI4KzjIaC6hXDSoT8GerP2Q0uB9xX4CDG3YBwCq4Q3Z0qG4Sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796700611;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:References:
-	 Content-Type:To:Message-Id:Cc:Subject:Mime-Version:In-Reply-To:
-	 X-Lms-Return-Path:Content-Transfer-Encoding:Date;
-	bh=FBl3//pzWyXdCKgWDfO0UENvI8rnXs61txzyns1RxJs=;
-	b=XMVXvbE0CTaRZb7/3soz7s2u4os4Q20vVwqeDiCvwVOBrbn+EeoO0oV1JhTI3awm/PQ6
-	 xjToBLryQoQ1M8lBHoKinDizt1zJbxkcMun5AgBVeFrOOEpnb1xUlWzSK9YYcXZKOqaWw
-	 SItCsGaw42IyPLPeV/GUZKJ7Shd0EBMgcXRSmuLykAYKaLqVLHPejiR51XGkUSDtdhEnI
-	 wIS3szIiKt0GYCg/h3Q/xa+J+KmpWbqhN5zbKfvPmE8kqDX35lK0E97hh8khI/n/f/h8S
-	 FVeMJXmOukraSmiuZT+FbYNJnWZaGW7BWZoSLMqVBxVUEzQINk4rN2kc4Y8jRou2IaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796709230;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:In-Reply-To:References:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=GL+DD62Ll2wM5Ex8I+8G5ARw8afTtWDikVhM36cvtlw=;
+	b=Pv40p976XKypeQNRlqEyYB4jDwxaGud69LP7rikmCofFmJNE5MIVU0E+QCv03wm8GKps
+	 oYt53SeKUtO1F4vuwb6jo/0f4rWhFHKwb6JGtlt1i2+Etlr9jdJxI8SE0Ob6TH/wheTRg
+	 mNCSAZXoO2nfuyap1QhYpw1EUCeeIGIG8+4iLOWRZCaITxnSc6SzfAjE5OLSt9vp0YibZ
+	 MaeVPW7G9BGZGyvEsWzKnKrilkLfUQyC65otPc2o8ZA40VGXGJc2ELho5YrHt7dzOGavE
+	 zmm5T+lz/96AzBxHKlE+u65L1sK6rCXn1ime+0N1mIFxDgoKw1veE5tvLUbKWSQ1kaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kaihong.com;
-	spf=pass smtp.mailfrom=kaihong.com;
-	arc=none smtp.remote-ip=115.124.28.98
-Received: from out28-98.mail.aliyun.com (out28-98.mail.aliyun.com [115.124.28.98])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YIHdLsft;
+	arc=none smtp.remote-ip=209.85.167.44
+Received: from mail-lf1-f44.google.com (mail-lf1-f44.google.com [209.85.167.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31B4B606A32D;
-	Tue,  8 Dec 2026 03:30:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31B4B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kaihong.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kaihong.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07628839|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.0224452-0.000431395-0.977123;FP=12554799593666110581|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam011083006203;MF=wangxiaolei01@kaihong.com;NM=1;PH=DS;RN=12;RT=12;SR=0;TI=SMTPD_---.kIv56l2_1796700598;
-Received: from localhost(mailfrom:wangxiaolei01@kaihong.com fp:SMTPD_---.kIv56l2_1796700598 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Tue, 08 Dec 2026 11:29:59 +0800
-From: "Xiaolei Wang" <wangxiaolei01@kaihong.com>
-References: <20261201090717.2470936-1-wangxiaolei01@kaihong.com> <20261201090717.2470936-2-wangxiaolei01@kaihong.com>
-	<axacgvjxg6M6vZZk@apocalypse>
-Content-Type: text/plain; charset=UTF-8
-To: "Andrea della Porta" <andrea.porta@suse.com>
-Message-Id: <e457d7c64cc913174affb10b272225cc3cbe88a3.2b100a3c.5808.40e5.92bc.07c7fd743b31@feishu.cn>
-Cc: <linusw@kernel.org>, <florian.fainelli@broadcom.com>, 
-	<bcm-kernel-feedback-list@broadcom.com>, <daniel@dragonzap.com>, 
-	<iivanov@suse.de>, <andrea.porta@suse.com>, <phil@raspberrypi.com>, 
-	<linux-gpio@vger.kernel.org>, <linux-rpi-kernel@lists.infradead.org>, 
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>, 
-	<stable@vger.kernel.org>
-Subject: Re: [PATCH v2 1/2] pinctrl: rp1: use raw spinlock for gpio regmap
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70831606A330
+	for <linux-gpio@vger.kernel.org>; Tue,  8 Dec 2026 05:53:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70831606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YIHdLsft
+Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5c3a79f3793so879870e87.3
+        for <linux-gpio@vger.kernel.org>; Mon, 07 Dec 2026 21:53:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796709228; x=1797314028; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id
+         :references:in-reply-to:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=GL+DD62Ll2wM5Ex8I+8G5ARw8afTtWDikVhM36cvtlw=;
+        b=YIHdLsft/Wlxw3Kv8yt4EQEjLOBxNPLobiD33QVDdKRrPiVOBvccH+y0cpdGqUUrUU
+         Ji1+9Rp+v2Nx/cCo2zXaS/vtBprqVwRzg9oc0Zr00McND34Z9QwBIlt9kPVNn6oNE4wD
+         JmpxZB1kAO27Xj8E55QIAnw+8ZVvUfIIkOU95SLuwUMG63KSgYjubqV+MxB2hkHFBhIq
+         HiROl9/wNuWL+DXvc34Csk7Mui/itILWPu4D7oNNXnW/+ttEuYqp1KaMxpfuRxBHpXNM
+         pNrYgFaGJYbbbdWD2zACYxSb2NdbXUj3S6aQmVr/OY6vDnqbfMk4EuG6fZqZeDG0Hyyw
+         ivgA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796709228; x=1797314028;
+        h=mime-version:content-transfer-encoding:content-type:message-id
+         :references:in-reply-to:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GL+DD62Ll2wM5Ex8I+8G5ARw8afTtWDikVhM36cvtlw=;
+        b=EYmOEy7u0kojAMPvndnBeA1MqP489hJkVEM/znPnsnuUGe9KAI0gsPeO7qMp2enJgx
+         66JdOF2yCUFcRg//8hVvtwRWsgNidAl81NXazIvgOW93tvX4ibv6mEIO6IW4sqbMK8ZB
+         NjhUPY5ehWhvxMux4Oo9crVxaaJSOiC7mCtR6o6ljT3YOLqfUpigk9gQu4EQpzF59C4E
+         So4NL+BdPFLdWFG2Xza+fr/cj4aTs1fmh9+TT4asWirvDEGUXqYHEyNKPuvYBxeP5wg0
+         5gptHeGZTlTm0EW3ObIB9zn/tDsPAU8NJ7MZtJgqabXHqZ1FU55bU97EzH3r+ANSRD7m
+         0Z9w==
+X-Forwarded-Encrypted: i=1; AL+hErGrPPExN63P3XE+zF55ekEMgGpwJgsHR03KNu+WdrXvUwvDjd2tcJpRuP7fbIxLP3sAXIJcE1DFqP7J@vger.kernel.org
+X-Gm-Message-State: AB4q+uGB2RFIcnIXjLrX58ELnIPcJQr8p1jwm8GvfAjNOHTsLEGUkw/e
+	UOQmJeBRnYdnkB9WY4e3kC7Ouw1DdkGSkIRxLMVcoJ1vM6g9LZ9q/tEc
+X-Gm-Gg: AZFdTZfgkf3bNlUhVH34C9kqGlH4i2b2IblgjpsCx4wnqRW2o78E2zeQbM2f9MEInkJ
+	A7myFIZxjAFD8s9RZGg2NpoFp2r2G4LnCkMXCUd/s+Vz8ISmo/9xzaYM6bXePNbC0V2E6iEAVIM
+	vXAkUzFuuHGAAWCSaP3v787T/7ustv5JYPsm8a/SDcJNeNgReZKWg2dq3ywu244AUy4Ip5RrPl6
+	orSI2D2VowjKC5AmDXf/SOraBSDHgTutPbVPua+NhY5sb9nfRC7+OWy0n9VseIEclzKUDjhKVdR
+	60B1Jp4Ewl0Ggq0AuyqLk61VDPsls/mMJ0xp3I6BJ4ewtshHoNUtjb6REceV6juob/TcLDb3taT
+	4YJR5V09wZ7/7d36QzO2na14QXoJH/ld9cWiBSApEtNn6dx9FEHsPbsf0tpOTe4+fM2tneIhG9s
+	mfrR1s528mGMB7jCozSuF6y2Vd61vqC/+KpmS9bvWK/aN/IHPz/lQ2oH62aMgEjpIf0o+Ngxk4t
+	kJ9VJbjeJtqLvbQl9WrFHEi5fAgeQNMAhD36iWBb8exka3eR4MHA+iD4P4RPi0Ho6ILXzA8Nfoc
+	NS8XewUzUiDIBT2CSezgTf83+Yv1HhwnvXo/gJDc8dffxnn5Z3deDfs=
+X-Received: by 2002:a05:6512:12cd:b0:5c1:445e:280a with SMTP id 2adb3069b0e04-5c3861669a0mr3006487e87.14.1796709228442;
+        Mon, 07 Dec 2026 21:53:48 -0800 (PST)
+Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c391b01c3dsm2304881e87.36.2026.12.07.21.53.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 21:53:48 -0800 (PST)
+From: Fil Dunsky <filipp.dunsky@gmail.com>
+To: Brian Masney <masneyb@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, linux-arm-kernel@lists.infradead.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org
+Subject: Re: [PATCH v6 3/6] clk: Add Cortina Systems CS7542 clocks
+Date: Tue, 08 Dec 2026 08:53:35 +0300
+In-Reply-To:
+ <179669055753.4.13751204587311899583.cs7542-clock-review@gmail.com>
+References: <20261129-cs7542-syscon-v6-0-553dc4c01460@gmail.com>
+ <20261129-cs7542-syscon-v6-3-553dc4c01460@gmail.com>
+ <179668337328.43109.6911296838204536087.b4-review@b4>
+ <179669055753.4.13751204587311899583.cs7542-clock-review@gmail.com>
+Message-ID:
+ <179670921536.5.7727062866260949945.cs7542-clock-hardware@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -55,97 +108,33 @@ List-Subscribe: <mailto:linux-gpio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-In-Reply-To: <axacgvjxg6M6vZZk@apocalypse>
-X-Lms-Return-Path: <lba+16b1779b4+b7d56b+suse.com+wangxiaolei01@kaihong.com>
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 08 Dec 2026 11:29:55 +0800
+MIME-Version: 1.0
 
-Hi Andrea,
-Thanks for the review,
-> From: "Andrea della Porta"<andrea.porta@suse.com>
-> Date:=C2=A0 Mon, Dec 7, 2026, 19:42
-> Subject:=C2=A0 Re: [PATCH v2 1/2] pinctrl: rp1: use raw spinlock for gpio=
- regmap
-> To: "Xiaolei Wang"<wangxiaolei01@kaihong.com>
-> Cc: <linusw@kernel.org>, <florian.fainelli@broadcom.com>, <bcm-kernel-fee=
-dback-list@broadcom.com>, <daniel@dragonzap.com>, <iivanov@suse.de>, <andre=
-a.porta@suse.com>, <phil@raspberrypi.com>, <linux-gpio@vger.kernel.org>, <l=
-inux-rpi-kernel@lists.infradead.org>, <linux-arm-kernel@lists.infradead.org=
->, <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-> Hi Xiaolei,
->=C2=A0
-> On 09:07 Tue 01 Dec =C2=A0 =C2=A0 , Xiaolei Wang wrote:
-> > The rp1 gpio irq_chip callbacks run in atomic context: irq_set_type()
-> > is called with the irq descriptor's raw spinlock held, and the driver
-> > itself also disables preemption/interrupts while accessing the GPIO
-> > registers. =C2=A0On PREEMPT_RT, however, the gpio regmap is created wit=
-h the
-> > default spinlock_t, which becomes a sleepable rt_spin_lock. =C2=A0Writi=
-ng a
-> > register field from that atomic context therefore attempts to sleep and
-> > triggers a "sleeping function called from invalid context" BUG.
-> >=C2=A0
-> > This is reachable from ordinary userspace: requesting a GPIO line with
-> > an edge trigger through the GPIO cdev ioctl ends up in irq_set_type(),
-> > so any application using edge-detected GPIO lines hits it on an RT
-> > kernel.
-> >=C2=A0
-> > =C2=A0 Call trace:
-> > =C2=A0 =C2=A0__might_resched
-> > =C2=A0 =C2=A0rt_spin_lock
-> > =C2=A0 =C2=A0regmap_lock_spinlock
-> > =C2=A0 =C2=A0regmap_field_update_bits_base
-> > =C2=A0 =C2=A0rp1_gpio_irq_set_type
-> > =C2=A0 =C2=A0__irq_set_trigger
-> > =C2=A0 =C2=A0__setup_irq
-> > =C2=A0 =C2=A0request_threaded_irq
-> > =C2=A0 =C2=A0edge_detector_setup
-> > =C2=A0 =C2=A0linereq_create
-> > =C2=A0 =C2=A0gpio_ioctl
-> >=C2=A0
-> > Make the gpio regmap use a raw spinlock so its lock matches the atomic
-> > contexts the registers are accessed from.
-> >=C2=A0
-> > Fixes: 4732f079cd19 ("pinctrl: rp1: Implement RaspberryPi RP1 gpio supp=
-ort")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
-> > ---
-> > =C2=A0drivers/pinctrl/pinctrl-rp1.c | 1 +
-> > =C2=A01 file changed, 1 insertion(+)
-> >=C2=A0
-> > diff --git a/drivers/pinctrl/pinctrl-rp1.c b/drivers/pinctrl/pinctrl-rp=
-1.c
-> > index dd0e85c2ca33..99566a25ecb4 100644
-> > --- a/drivers/pinctrl/pinctrl-rp1.c
-> > +++ b/drivers/pinctrl/pinctrl-rp1.c
-> > @@ -1693,6 +1693,7 @@ static const struct regmap_config rp1_pinctrl_gpi=
-o_regmap_cfg =3D {
-> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0.rd_table =3D &rp1_gpio_reg_table,
-> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0.name =3D "rp1-gpio",
-> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0.max_register =3D 0xb11c,
-> > + =C2=A0 =C2=A0 =C2=A0 =C2=A0.use_raw_spinlock =3D true,
->=C2=A0
-> Shouldn't we use .use_raw_spinlock =3D true on rp1_pinctrl_rio_regmap_cfg=
- as well?
-The rp1 gpio_chip declares .can_sleep =3D false, which promises gpiolib tha=
-t
-the .get()/.set() callbacks may be called from atomic context (hardirq).
+Hi Brian,
 
-I'll add .use_raw_spinlock =3D true to rp1_pinctrl_rio_regmap_cfg in v3.
-Thanks
-Xiaolei
+I tried the split provider on the Almond+ with Linux 7.4-rc5. The
+Cortex-A9 global timer came up with the early APB clock, and the
+clock-controller child bound later and registered all three PCIe gates
+using the MMIO enable operations. Both Wi-Fi endpoints and the xHCI
+controller enumerated. A direct read of the USB disk raised the xHCI
+MSI counter from 195 to 202.
 
->=C2=A0
-> Regards,
-> Andrea
->=C2=A0
-> > =C2=A0};
-> > =C2=A0
-> > =C2=A0static const struct regmap_config rp1_pinctrl_rio_regmap_cfg =3D =
-{
-> > --=C2=A0
-> > 2.34.1
-> >
->=C2=A0
+The shipping Almond+ U-Boot reads GLOBAL_STRAP[3:1] at 0xf000000c and
+indexes seven CPU/APB/AXI rate triplets, as does the vendor kernel.
+The board reports strap mode 5 (750/150/150 MHz). The global timer
+counted 299,942,167 ticks over two RTC seconds, consistent with the
+150 MHz APB rate. This did not measure the AXI rate independently.
+The registers confirm that bits 10, 12 and 14 enable the three PCIe
+clocks. The 24 MHz SerDes PHY reference is separate. I have not found
+which inputs feed those gates or the PLL/divider topology behind the
+strap-selected rates.
+
+Would you prefer a first revision that exposes only the verified
+strap-selected outputs, with the three CCF gates deferred until their
+parents are known? The PCIe series currently consumes those gate IDs.
+If a gate-only representation is acceptable in the interim, I can
+keep that dependency in the combined series without assigning a
+speculative parent.
+
+Thanks,
+Fil
