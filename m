@@ -1,62 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756494;
-	b=LcldSIChbqLGZ8XrVthvOzJmD+KsqDUiZ3mYeNMWAp+N71gHyh4ddZW3VgqHOqeoHiqx
-	 mfvQhZOhTU5I6Wb4pAQAVC05NcwuGYOSUOkBMS7LfD65yaFtMhu/9GnMuLIruyndN3YX/
-	 3hrE+qfDGvSGraDBiVSbPTXsy6FSogdmI/r1eraOQ4IKiFDskX68tZPdBaAKr2FuY5MoP
-	 W6z4ytITJ3L436g3aJBeCrMKVLvgLIiHVfEknyiGt6UOInWsipQn3b0r9Out2P3LSOu5L
-	 qQb/EN7CYf8bp6yrmmS4ylggxqe4JQV3CHMo4cmXzhRXJRPYPQNO5Z7iHnl/gdse3cg==
+	t=1796756696;
+	b=5htT++pev1CqIOiKlGsF95gLQBgZO8xds71p2DdCX92Y4nSm4bSZ+YRHhnRNvcaMDZiE
+	 y3F8DNS8qQCtP2FrLloyQUEgO1W/tqN0lVgZGrw2vOhMJikoSggGbcAMLNpL2zwNYOirv
+	 Y0B5+NDGr2Nxg78CTGG5o41TGcDMTR9CrUMAZePxrHqmRx0N1WN9IZKpHn+CnVMfP+RKG
+	 4af1T35N446kaa4xbU5YO4+B1uPuFfmh4y9EaRBfONN+xas1sC0gN/sU27Hxn/Jmy2pQs
+	 GePpkUfIfaWB5Afv59RbUKCEMhPvFKLnxZ+/kz0sNCC6HlD6N6TTvnhMmIgiqE0TCGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756494;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=zTpPTpT1O6OXLcH+PosczbKWNPKwX13VabWNRXILFjo=;
-	b=nUNefmPC+xqMaLqd1pSwbPdWb039jAnVcNYtSRavsJ7MgNqSvM0fnK9bcmYFVMiXSKeQ
-	 IgemQHcMYuBAY6bEiZb5hfrRoRUk+PrT1wqxeS4Lzme9McQJ6UvZKDDZQjvPAsuDo1bbC
-	 HL6ThswhzpKkSBTGL8cK1xqDRYai+H/bGaE66so5AC12WtxPzjpGtm8u5vaXvSe1ncU4n
-	 6WDaaCA/xt9LkGGj2cQlVx9FNAZ/ZKuhq6ouE0ZmsVyrA/jzd+Dx3aYNCGr8aJ/zAufe6
-	 RDBJN6IypX/6OFwv00KomSQbaUB1uuE8E5KPiEzKFwowcko5pQLaOEpwa2Cw7xuLC/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756696;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=8c3tMNaD9K2fLkaoYpbDDbyOpaYrygNGYAEtCypVHzA=;
+	b=CFmNSW8EQpTK4/f/yxGStvDP2ky6k7OrxNXQwM9/weuVWlwrdocJENxG295+ICd1QYDF
+	 ksTIV9Kz60O6rNcB3BK4UGFZiv6ubi5idSk8eEaVwgr/JwbGCley3+UVd2Mq4BhKUB6wu
+	 Z4093KxN+fiQ8MZi5+0iDqjh20L/S1Cw8IjymRuuEFrpSEBaZFMRxKExvKY/O8RLNd5YD
+	 MgiCFQUviJkO80TQoWI+LBWbLm0utkhSZNem6ndKFaXdK2WII+zBoRsbZGFRrNZ6rNWji
+	 rkSfn2T75p7zXIBSDKqOZzt/jGLVykzzpSyaGU4WN95PCNMcwPr9TgW11TiyIn7/Q3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjPm0HgL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UKULJ9VA;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 193E8606A32D;
-	Tue,  8 Dec 2026 19:01:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D4D2606A32F;
+	Tue,  8 Dec 2026 19:04:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D4D2606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjPm0HgL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B25DD1F00A04;
-	Tue,  8 Dec 2026 19:01:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796756494;
-	bh=zTpPTpT1O6OXLcH+PosczbKWNPKwX13VabWNRXILFjo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hjPm0HgLNiWXSaQmMgL5kE/hiwASKTTvCtENRA0Tew66uKA69cmCsSk1oCkAB9FrC
-	 WwGVtgT6HqHJ/HIiB2JaZx8zjm26P28fPhY9k/YvtEGVF9tbTG5OHrRXkifW2KBcYW
-	 4fifoimgb6UJO0G8ATsVsb4ygHXpz6OjEOKhUpCrrjypyffSJVc4G7XgBmGbmldMgW
-	 San24BdRI+QFYANnPFfSc7OF9scif/nNzLWF0afr7SxP0K7dsV9htv76K8z0CSAlJH
-	 aUX0LlTYNUmKLtZK432IuR/Ij02OIHZ4wNgn8ueVRdO+4VoNTrRXLmcxC0a/CvRD1K
-	 QxTeZg+8TjSvg==
-Date: Tue, 8 Dec 2026 13:01:31 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Ben Grisdale <bengris32@protonmail.ch>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>,
-	Andy Teng <andy.teng@mediatek.com>,
-	linux-mediatek@lists.infradead.org, linux-gpio@vger.kernel.org,
-	devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	Linus Walleij <linusw@kernel.org>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Yassine Oudjana <y.oudjana@protonmail.com>,
-	Sean Wang <sean.wang@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>
-Subject: Re: [PATCH 3/4] dt-bindings: pinctrl: mediatek,mt6779-pinctrl: Add
- EINT registers
-Message-ID: <179675649156.1885547.818985435378787519.robh@kernel.org>
-References: <20261202-mt6797-pinctrl-improvements-v1-0-86e87235fcb8@protonmail.ch>
- <20261202-mt6797-pinctrl-improvements-v1-3-86e87235fcb8@protonmail.ch>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UKULJ9VA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796756696; x=1828292696;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=8c3tMNaD9K2fLkaoYpbDDbyOpaYrygNGYAEtCypVHzA=;
+  b=UKULJ9VAzS8nhS5EUgH1XnNfgLHrBHRqCSnjLgMGLclpNl9VhVWjIiPh
+   X+xf2sBekEl/JfcSqKAJS8izwdBUVw2daal9ExT+Q49IdExrZCw03NZ7h
+   xXkRUXxsTSTwre10Ma1MmbQc/AVqdu/eq2wGLMvox+LURVEfKO/sVdBHN
+   MRPvMyHHNJZ/UJETCVuYhuuSHcO4IVm6Il/6N1yDVmqLCzL+o6OAT0VP9
+   Aqu2oioG1CtvDc5i5loNVmc2BhAACX1MjEwK6HuNVzDhpNNrMOa6BUCkX
+   PpffIUoNe2x+InuYmyWZ9lSyD07A5LauYcgXnEmhpqFM9nWqyUCXTxk5s
+   A==;
+X-CSE-ConnectionGUID: bjh9XFC6TuqJqEXD/d1xig==
+X-CSE-MsgGUID: AJzAqe5WRUy1UQd6ZDusPQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5722074"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5722074"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 11:04:55 -0800
+X-CSE-ConnectionGUID: z346gPPFTaGSlGIAJ84weA==
+X-CSE-MsgGUID: KBgCX5fORC2CHe8L7MLkHA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="15005757"
+Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.244.199])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 11:04:51 -0800
+Date: Tue, 8 Dec 2026 21:04:50 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Javier MV <javiermv@gmail.com>
+Cc: correctmost <cmlists@sent.com>,
+	Mika Westerberg <mika.westerberg@linux.intel.com>,
+	dmaengine@vger.kernel.org, regressions@lists.linux.dev,
+	vkoul@kernel.org, linux-i2c@vger.kernel.org,
+	linux-gpio@vger.kernel.org
+Subject: Re: [REGRESSION][BISECTED] Lenovo IdeaPad touchpad does not work
+ when idma64 is present in initramfs
+Message-ID: <axhU0upicWj833pC@ashevche-desk.local>
+References: <aYNHeqYYa9ixrksM@smile.fi.intel.com>
+ <e7a0d992-ed5c-4435-b567-e0b873360a48@app.fastmail.com>
+ <72c71247-8b54-4820-b25d-34f659e7f957@app.fastmail.com>
+ <20260204153402.GR2275908@black.igk.intel.com>
+ <0d13a547-5f4c-4d5b-83e2-3530469d36c1@app.fastmail.com>
+ <20260205103129.GT2275908@black.igk.intel.com>
+ <1654dd48-c86b-4756-82cf-d1fec5732d60@app.fastmail.com>
+ <179648820320.14288.1822100622136732138@gmail.com>
+ <axZ9L7RaWLgN6yt8@ashevche-desk.local>
+ <179675379010.7778.4448134525128150564@gmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -68,19 +93,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202-mt6797-pinctrl-improvements-v1-3-86e87235fcb8@protonmail.ch>
+In-Reply-To: <179675379010.7778.4448134525128150564@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-
-On Wed, 02 Dec 2026 16:47:01 +0000, Ben Grisdale wrote:
-> The MT6797 pin controller has an external interrupt controller (EINT),
-> like the other SoCs covered by this binding. Allow its register range to
-> be described as an optional sixth reg entry.
+On Tue, Dec 08, 2026 at 03:16:30PM -0300, Javier MV wrote:
+> On Mon, Dec 07, 2026 at 11:32:31AM +0200, Andy Shevchenko wrote:
+> > On Sat, Dec 05, 2026 at 01:30:03PM -0300, Javier MV wrote:
+> > > Two things I couldn't verify, in case someone knows or can find out:
+> > > whether the ITSS inverts IRQ 27, which would make the idle line read
+> > > as asserted, and whether the firmware routes pad 82 to the IO-APIC on
+> > > purpose.
+> >
+> > You can add apic=debug to the kernel command line and check the flags.
 > 
-> Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
-> ---
->  .../devicetree/bindings/pinctrl/mediatek,mt6779-pinctrl.yaml          | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
+> Thanks, I did:
 > 
+>   IOAPIC[0]: Preconfigured routing entry (2-27 -> IRQ 27 Level:1 ActiveLow:1)
+> 
+> The IO-APIC treats a low line 27 as asserted. With RXINV = 0 on pad 82
+> and the touchpad's line idle high, the line can only read as asserted
+> if the ITSS inverts it, so that step is consistent, even though I still
+> can't read the ITSS bit itself.
+> 
+> > A missed one:
+> >
+> >  - Push OEM to fix the BIOS (unrealistic, I think)
+> 
+> I gave it a try anyway. So far I know of three Lenovo product lines
+> with this storm on IRQ 27, each with its own BIOS:
+> 
+>   - ThinkBook 14 G4 IAP (21DH), BIOS JFCN51WW, Alder Lake-P, FocalTech
+>   - IdeaPad Slim 5 16IRU9 (83FW), BIOS PFCN14WW, Raptor Lake, ELAN
+>     (correctmost's)
+>   - XiaoXin 14 IAH8 (83BF), BIOS LACN42WW, Alder Lake-P, ELAN
+>     (runzi.wang's report in this thread, 2026-06-27)
+> 
+> The changelogs of the later releases (up to JFCN51WW, PFCN19WW and
+> LACN44WW) don't mention the touchpad, I2C or GPIO. I asked Lenovo on
+> their forum to clear GPIROUTIOXAPIC on the touchpad's interrupt pad,
+> and asked affected users to post their model and BIOS version there:
+> 
+> https://forums.lenovo.com/t5/Other-Linux-Discussions/I2C-touchpad-fails-on-Linux-irq-27-nobody-cared/m-p/10056794
+> 
+> runzi.wang reported that acpi_osi=Linux fixes it on the XiaoXin. On
+> the ThinkBook it changes nothing: pad 82 still reads 0x80100102 at boot
+> and IRQ 27 is still disabled.
+> 
+> > >   - The same, limited by DMI to affected models, if a general change is
+> > >     too risky.
+> >
+> > Maybe. But it's already quite a long list of the machines and in some
+> > cases the IOxAPIC RTE is not #27.
+> 
+> If Lenovo doesn't act, would a DMI quirk be acceptable as a stopgap? If
+> so, where would you want it, and what data per machine should I collect
+> from the people who report?
+> 
+> One caveat on any fix in pinctrl-intel at probe time: on Arch-based
+> distributions pinctrl_tigerlake is a module loaded from disk. In my
+> failing boot it probed at 2.917 s and IRQ 27 was disabled at 2.980 s,
+> so the routing would be cleared only ~60 ms before the line is
+> disabled. It would only beat the storm reliably with the pinctrl driver
+> in the initramfs or built in.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Hmm... This doesn't sound like a nice solution, but it might be the last resort.
+Nevertheless, I have one idea to test. Would you able to build a custom kernel
+with some patches I cook and give a try in different scenarios?
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
 
