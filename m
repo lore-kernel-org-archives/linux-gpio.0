@@ -1,105 +1,137 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796709230;
-	b=XourbS1L2xY0BmnyKxmrmbGebshXUW8/hi0583eZaHJiANnwGIVBNgloqnm3JczTyQMs
-	 u3WCz7fzT7t934mRcFoQLEdgb44rtqSI2FfrOceOb5cDIxMtQUX9UfhWp8MRRojaRg4Sy
-	 4ZncP/uE7rOmy9VdRyFkfrV78Qi+weFMjkVFPAgM1KTBjatyOF/9ykCKlDpdCzwI4tSTk
-	 XSUChG3FQumNsqJE8/5pDp/2Ta3KzDl1nylj6B//iUBWVRd/mek0C0bRHh0nrqKXNFydL
-	 KRQxbd/POA/WL+3IGIUI4KzjIaC6hXDSoT8GerP2Q0uB9xX4CDG3YBwCq4Q3Z0qG4Sw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796709230;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:In-Reply-To:References:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=GL+DD62Ll2wM5Ex8I+8G5ARw8afTtWDikVhM36cvtlw=;
-	b=Pv40p976XKypeQNRlqEyYB4jDwxaGud69LP7rikmCofFmJNE5MIVU0E+QCv03wm8GKps
-	 oYt53SeKUtO1F4vuwb6jo/0f4rWhFHKwb6JGtlt1i2+Etlr9jdJxI8SE0Ob6TH/wheTRg
-	 mNCSAZXoO2nfuyap1QhYpw1EUCeeIGIG8+4iLOWRZCaITxnSc6SzfAjE5OLSt9vp0YibZ
-	 MaeVPW7G9BGZGyvEsWzKnKrilkLfUQyC65otPc2o8ZA40VGXGJc2ELho5YrHt7dzOGavE
-	 zmm5T+lz/96AzBxHKlE+u65L1sK6rCXn1ime+0N1mIFxDgoKw1veE5tvLUbKWSQ1kaA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YIHdLsft;
-	arc=none smtp.remote-ip=209.85.167.44
-Received: from mail-lf1-f44.google.com (mail-lf1-f44.google.com [209.85.167.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.146.123
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796713133;
+	b=M28bL+NBqGtcrNFmnMlGVNFAllzSFLIeN6Bg5PrhZ2m13ijhasVaATKMUHrFCqDG87mP
+	 nTOIvix43C9Ge+R7tEcncHJd34QxEWHr7oFf7Jj0FH3ZxBcJXr5lcZogNleO2M0yen/Ew
+	 UOcq2698QjfGF68yas2qyjDOIeH80Q+ycY6ARvDlyNlIKhVob96zbZqqocD2/GHNQzTXm
+	 nVYZk3q3LprGHLuzLIkxztbptmEy329MaLlNhSesF72pcU8XoKMNIOSWGBg7cTpInWKCE
+	 VokenLnehQ8/EblQiQr841+ar9l5FHU87QVAZC+vNv/pwwV/b6gZBm8QbpSzbUWk+Mg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796713133;
+	h=DMARC-Filter:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=FuhXSZFASCMk+MefgCoRzS6SGgxjmqvJ1o6IaY4wgXo=;
+	b=kWWM2hEci5ojL4zfFpKfX5hD46Qe0tiotWTTIZ7QZPOJP5DSLg4cNo7fWSEDKFftSJ/T
+	 c/pDDDu4YPXunyNXBzFrCbtO9osRqveIXaF04do2UfDGNeC39R2p3fXv0KkEmRTHU1082
+	 eV5aQoN5TIaGh+/IHb4iGvO7/IE5+tGo6EI5bxT0kSkKbnZpY95Lws/Q3ZQ2UFKvtuNOS
+	 lBZnoRw4Ghhd1H9ApLvboHDRn7/87PJbSN20gQ26MC8n4YO2UKOpthfAf6+Uzk+XQN0q+
+	 f3zzUyShbXcBqnC2bgoTz21Vyi9jifvw883q8QLFVkvMxN+pY/FsMD6kq2NawWTacAw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=starfivetech.com;
+	spf=pass smtp.mailfrom=starfivetech.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.146.123
+Received: from CHN02-SH0-obe.outbound.protection.partner.outlook.cn (mail-sh0chn02on2123.outbound.protection.partner.outlook.cn [139.219.146.123])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70831606A330
-	for <linux-gpio@vger.kernel.org>; Tue,  8 Dec 2026 05:53:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70831606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YIHdLsft
-Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5c3a79f3793so879870e87.3
-        for <linux-gpio@vger.kernel.org>; Mon, 07 Dec 2026 21:53:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796709228; x=1797314028; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id
-         :references:in-reply-to:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=GL+DD62Ll2wM5Ex8I+8G5ARw8afTtWDikVhM36cvtlw=;
-        b=YIHdLsft/Wlxw3Kv8yt4EQEjLOBxNPLobiD33QVDdKRrPiVOBvccH+y0cpdGqUUrUU
-         Ji1+9Rp+v2Nx/cCo2zXaS/vtBprqVwRzg9oc0Zr00McND34Z9QwBIlt9kPVNn6oNE4wD
-         JmpxZB1kAO27Xj8E55QIAnw+8ZVvUfIIkOU95SLuwUMG63KSgYjubqV+MxB2hkHFBhIq
-         HiROl9/wNuWL+DXvc34Csk7Mui/itILWPu4D7oNNXnW/+ttEuYqp1KaMxpfuRxBHpXNM
-         pNrYgFaGJYbbbdWD2zACYxSb2NdbXUj3S6aQmVr/OY6vDnqbfMk4EuG6fZqZeDG0Hyyw
-         ivgA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796709228; x=1797314028;
-        h=mime-version:content-transfer-encoding:content-type:message-id
-         :references:in-reply-to:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GL+DD62Ll2wM5Ex8I+8G5ARw8afTtWDikVhM36cvtlw=;
-        b=EYmOEy7u0kojAMPvndnBeA1MqP489hJkVEM/znPnsnuUGe9KAI0gsPeO7qMp2enJgx
-         66JdOF2yCUFcRg//8hVvtwRWsgNidAl81NXazIvgOW93tvX4ibv6mEIO6IW4sqbMK8ZB
-         NjhUPY5ehWhvxMux4Oo9crVxaaJSOiC7mCtR6o6ljT3YOLqfUpigk9gQu4EQpzF59C4E
-         So4NL+BdPFLdWFG2Xza+fr/cj4aTs1fmh9+TT4asWirvDEGUXqYHEyNKPuvYBxeP5wg0
-         5gptHeGZTlTm0EW3ObIB9zn/tDsPAU8NJ7MZtJgqabXHqZ1FU55bU97EzH3r+ANSRD7m
-         0Z9w==
-X-Forwarded-Encrypted: i=1; AL+hErGrPPExN63P3XE+zF55ekEMgGpwJgsHR03KNu+WdrXvUwvDjd2tcJpRuP7fbIxLP3sAXIJcE1DFqP7J@vger.kernel.org
-X-Gm-Message-State: AB4q+uGB2RFIcnIXjLrX58ELnIPcJQr8p1jwm8GvfAjNOHTsLEGUkw/e
-	UOQmJeBRnYdnkB9WY4e3kC7Ouw1DdkGSkIRxLMVcoJ1vM6g9LZ9q/tEc
-X-Gm-Gg: AZFdTZfgkf3bNlUhVH34C9kqGlH4i2b2IblgjpsCx4wnqRW2o78E2zeQbM2f9MEInkJ
-	A7myFIZxjAFD8s9RZGg2NpoFp2r2G4LnCkMXCUd/s+Vz8ISmo/9xzaYM6bXePNbC0V2E6iEAVIM
-	vXAkUzFuuHGAAWCSaP3v787T/7ustv5JYPsm8a/SDcJNeNgReZKWg2dq3ywu244AUy4Ip5RrPl6
-	orSI2D2VowjKC5AmDXf/SOraBSDHgTutPbVPua+NhY5sb9nfRC7+OWy0n9VseIEclzKUDjhKVdR
-	60B1Jp4Ewl0Ggq0AuyqLk61VDPsls/mMJ0xp3I6BJ4ewtshHoNUtjb6REceV6juob/TcLDb3taT
-	4YJR5V09wZ7/7d36QzO2na14QXoJH/ld9cWiBSApEtNn6dx9FEHsPbsf0tpOTe4+fM2tneIhG9s
-	mfrR1s528mGMB7jCozSuF6y2Vd61vqC/+KpmS9bvWK/aN/IHPz/lQ2oH62aMgEjpIf0o+Ngxk4t
-	kJ9VJbjeJtqLvbQl9WrFHEi5fAgeQNMAhD36iWBb8exka3eR4MHA+iD4P4RPi0Ho6ILXzA8Nfoc
-	NS8XewUzUiDIBT2CSezgTf83+Yv1HhwnvXo/gJDc8dffxnn5Z3deDfs=
-X-Received: by 2002:a05:6512:12cd:b0:5c1:445e:280a with SMTP id 2adb3069b0e04-5c3861669a0mr3006487e87.14.1796709228442;
-        Mon, 07 Dec 2026 21:53:48 -0800 (PST)
-Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c391b01c3dsm2304881e87.36.2026.12.07.21.53.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 21:53:48 -0800 (PST)
-From: Fil Dunsky <filipp.dunsky@gmail.com>
-To: Brian Masney <masneyb@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>, linux-arm-kernel@lists.infradead.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org
-Subject: Re: [PATCH v6 3/6] clk: Add Cortina Systems CS7542 clocks
-Date: Tue, 08 Dec 2026 08:53:35 +0300
-In-Reply-To:
- <179669055753.4.13751204587311899583.cs7542-clock-review@gmail.com>
-References: <20261129-cs7542-syscon-v6-0-553dc4c01460@gmail.com>
- <20261129-cs7542-syscon-v6-3-553dc4c01460@gmail.com>
- <179668337328.43109.6911296838204536087.b4-review@b4>
- <179669055753.4.13751204587311899583.cs7542-clock-review@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F484606A31D;
+	Tue,  8 Dec 2026 06:58:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F484606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=Iv6p3M91Xvy7SeMla6au/CqAeWhjURbvCOSGZKhih/5emSkTHgABMePozOizaIU4Hp7yAfexVCf94Ddsbo+0xQWFj0SEVvlE9qU6fyJESITjWR+cWu5YYa2O4Bn7Oj0EF/aYXXyn148phK9pHFPRQhSYk03aFoVzwVqxA35qkl4shD2Ir03P+siSi8QY0PGdWbSeg6drQXo4gbL3GbhAgzXH5V5Z5qf6o/B8gzGytdKl8Z8/6kyo6J76AGnWEGQCsgv0Eh3ZUAafLtkmvTMkAw3Y2JOhkaCboSq3nKMLlAiUCMDURQVCyoBblWFHgdNJh4kEw2rzdY5jm2VfFmtrpg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=FuhXSZFASCMk+MefgCoRzS6SGgxjmqvJ1o6IaY4wgXo=;
+ b=O7X3woSQK/ifYVhPdbaS9wrdLStqsvNPW/lSbPscZL9W8YEr9wGY9XL9wvRdncTLfDNwBpj5ME1b7l0JL3tYakGZfJMpbcf/MQVJ7MkgkZhkkjPSI5bzSFxxkdfToQnh6LChTAeHUutBAGGaP9xGDUhHR7HxVJrBJTbVEDcylf1kY1JrNeIMAxgKfEh25IrWpgeVgXmtnYBxccrDy3uafMWVhJfzJhaAimK/nqFlnhM/2eKAk6dJp9onKwK4/53B1KJ8Pw2UeSkSxbbFhqm0AP+vwFaJqJzKlwoaj+VpZK5icHMCQ33rQPqNEECDknYKR8WAwUm0Rp469jYqn7B78Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=starfivetech.com; dmarc=pass action=none
+ header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
+Received: from NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c510:7::10) by NT0PR01MB1136.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c510:d::7) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.639.19; Tue, 8 Dec
+ 2026 06:58:34 +0000
+Received: from NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn
+ ([fe80::be4a:d29e:5188:b37e]) by
+ NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn ([fe80::be4a:d29e:5188:b37e%6])
+ with mapi id 15.21.0639.018; Tue, 8 Dec 2026 06:58:34 +0000
+From: Hal Feng <hal.feng@starfivetech.com>
+To: Zhiqi Zhang <zhiqizhangg@gmail.com>, Linus Walleij <linusw@kernel.org>,
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+CC: Emil Renner Berthing <kernel@esmil.dk>, Drew Fustini
+	<drew@beagleboard.org>, "linux-gpio@vger.kernel.org"
+	<linux-gpio@vger.kernel.org>, "devicetree@vger.kernel.org"
+	<devicetree@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH v3 1/2] dt-bindings: pinctrl: starfive,jh7100: Require
+ pins or pinmux
+Thread-Topic: [PATCH v3 1/2] dt-bindings: pinctrl: starfive,jh7100: Require
+ pins or pinmux
+Thread-Index: AQHdhSnSmyhmBhnPsEuRf9E9FF2eDbdSuAlg
+Date: Tue, 8 Dec 2026 06:58:34 +0000
 Message-ID:
- <179670921536.5.7727062866260949945.cs7542-clock-hardware@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+ <NT0PR01MB11021A7F6E5A72D54FB57B84E6562@NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn>
+References: <20261206023035.36598-1-zhiqizhangg@gmail.com>
+ <20261206023035.36598-2-zhiqizhangg@gmail.com>
+In-Reply-To: <20261206023035.36598-2-zhiqizhangg@gmail.com>
+Accept-Language: zh-CN, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=starfivetech.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: NT0PR01MB1102:EE_|NT0PR01MB1136:EE_
+x-ms-office365-filtering-correlation-id: 8ed06358-28f0-494e-26f0-08df54f8ad5e
+x-ms-exchange-senderadcheck: 1
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|22082099003|18002099003|38070700021|10067099003|56012099006|261021121427099003|261102123227099003|261026121527099003|261009223027099003|4143699003|3023799007;
+x-microsoft-antispam-message-info:
+ n4jvvWmg+mEEjjl7RKS6bMepVZRz9ppwz0NVoQq3xjBCQ7IVgr8MJlMquIxpS7JwOXT5Im0AQsnEDx7eihLfHcLUR74bOWQLL67E5uHFs5NwJuOwZxkKk9aEkfEAc9YLGtE3wie3pKsHidMSmXCAwbNezCrrN061+uZMama0Oj3LUQhdmJfdI7qBuZQZcSpfyFEAR52yI8ndzQfLy03vnLWZTWPiCdet10XosctBykRU9zuoJh7RUgzyYJZzgZj7tjwkxxwZqMtJovL2+YcGGRL59l4p/y9UHgso04ZiHqCf1J02mHOAYN2XlJyadZdHXFjK0+NFl6VU70DClSwAIzoq5Mt01AfOIR8KVU1i4Lr/QfvsL36ELe2v3DDsFHTt/+GpRxS4cVjnV6rPLoBNpIXjF1hUxVQcqUf4x8psrbrPxX3+NVh5A33mUxqv84LN8PyDMNW4iM4tS7iDD5FRO4+I7Zz6pDobbc7ISClHcQ2G/exSwMK5cMEFyl3WRn/M8czuTKf2GY1ZdL96b6UtSShEq5OT/HkeMLYFJDDGVaI4m/EqrIis1s7Rt3JN4NhD
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(22082099003)(18002099003)(38070700021)(10067099003)(56012099006)(261021121427099003)(261102123227099003)(261026121527099003)(261009223027099003)(4143699003)(3023799007);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?kfV4FgVGg3N84eA44Imb69hmPtMq3uBo0J5ESPBvwTYjdb2sjm3bEsU7jv7L?=
+ =?us-ascii?Q?NZQxd9dTMRekGD8LMdmYp9LVsGfXWFKxLxUhAJUjKQIk4gU62nR70ygiTY/w?=
+ =?us-ascii?Q?WtrE/vxi1b6HIVA3F6ynLuwc7cwrhIlFMCp46pr0zSAYwVqoT6H13qnkeDbf?=
+ =?us-ascii?Q?+ZGufq05HDHnw1dRnOhDydYgCpKaTTa6JqG/CYUdX3pGZCjLtY+44JzAwAJc?=
+ =?us-ascii?Q?m4NYqtPeIVuVQfy51qzvpFE4G19sIiAt1x23ERT/jx8OIhdhnPoG11dfbUz1?=
+ =?us-ascii?Q?MwO+I9AaVm1s6EUdyP55agoz4eoWN0MCu2aFCaVUy7SHkf9Ts51cd85WHtCM?=
+ =?us-ascii?Q?r+YKAzqa9s9O/JR/pQYjK85Eokp/vwgHOO8JltUdFC/OqDJMisKp2fyRfzGB?=
+ =?us-ascii?Q?dLioB5701tZ9z2P9sJpcwxi5xF8h6HH/qsefvIYa16Od12TJtsbfC70sAqvb?=
+ =?us-ascii?Q?1l+l+rtlAesw3KzmP9DFcFjB/PJTzjREYOnvAACc1xW9N+DGVjgocvMB//VX?=
+ =?us-ascii?Q?kDYgWm9GKzvbQ7LcVZl2ranySP/RWpWvWLpST7WQoV9bjSVV7AgCHbTIFPlN?=
+ =?us-ascii?Q?D5p0Vch56tor4WWtPsEftMU+NvbvMFfAQWhzcB3O2YwrsF0eDsfMZewjxsCQ?=
+ =?us-ascii?Q?qF1uD9vvtSA6gLUGUrvqwPotjDNrgXOLxVg9IAWHx6ZlIwE6d7LiQzQ0rEOt?=
+ =?us-ascii?Q?OArwMR72uBwuc5rODf/Z81knvogPZdtsRI9ipS92Eh4LMQlqtwTMWEqpmC5G?=
+ =?us-ascii?Q?tgSGXZvvRRYvO/ttIbc1EACHX6VzJlsC2Q56/HB88fVTDnbKbNfhQCS6JLL4?=
+ =?us-ascii?Q?RHf+h2M5Zx39Sr2dnOjvOkkLLHaLt2gXGUO/pk4yqwTc2nVGnQQLK5wTGO4c?=
+ =?us-ascii?Q?SBYsdN4MLWbTEHmKKQSKcA2qyet1O/QSrer+1TgXJvqvDjV4h2EWMOqjk3KI?=
+ =?us-ascii?Q?j/zoTA2q8mfQkGlcIhgiI2lhrQD1f9Nltbn2YQrNimH3drcu/pxHj3HYrwhi?=
+ =?us-ascii?Q?zs/pWHWNaiO9v7tzFi5T1ssV4fcG6LvJYKR5gjNzaU9xg3yiuJapH2T8kbMV?=
+ =?us-ascii?Q?XCFbyfXRpGbFdd5vJjsx41dLGZuhhblmK6LiFaBlkw1wKnIsZDLKnJMhNYlK?=
+ =?us-ascii?Q?jVf/mg+aO8FHKSgqNwMKUTXyLdJ57xEyR0PbwWrZ7x/QGUXAyCAhuT2JfZYY?=
+ =?us-ascii?Q?vdpH0BfPMIQY259yYSoa4o8Rwbd7BUjQAp3xSQC103rupEQ/2/a+73NBfa6q?=
+ =?us-ascii?Q?g6SllCBbNcuPFPxBbxZg+2WWP3AP0Q1OkmCEaBFM6kvysetYxNdAQPzt7+de?=
+ =?us-ascii?Q?v+Kjqt2+RsyDl9icfAxZALNNl1OLJEjN6uQpU9vhqHkkS0HriErw4sBFuMOX?=
+ =?us-ascii?Q?wV/cBZqy4xiX/vcNl33HowK+SqLvINcvqarfKx/xgTVTxxnd/xLAE/Pz71hA?=
+ =?us-ascii?Q?S6jym79Gw7iuv98oaCBi1wxbuzl5l0l8HKm2EgZvgpN+nXs4wXa6lrqr0Mqu?=
+ =?us-ascii?Q?Kl3os6i2fMaVCg27769Z2rGi//T/FjChR5Uw0mn8TZYUx2mDbpW0CckgQDLV?=
+ =?us-ascii?Q?s69Gazo2ayGwpkbyh5KxXe5bXG0iToP9oWjwMFfpgvIyOljna+ULD9Zbo+sr?=
+ =?us-ascii?Q?hWGUITkBmYwxfBlg0uoTr3nmBuVuROo91LhS6H7Dentl85/dTqWUNNPnoRwz?=
+ =?us-ascii?Q?ch3kztU/qWkoJ4Di1htpG4Or05JskrS48VaWUKHz5/djh72I8cdxVpVybFRO?=
+ =?us-ascii?Q?22621vY6Pg=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -109,32 +141,58 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-OriginatorOrg: starfivetech.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8ed06358-28f0-494e-26f0-08df54f8ad5e
+X-MS-Exchange-CrossTenant-originalarrivaltime: 08 Dec 2026 06:58:34.6566
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: sC7oEf3DdwTZpksR1m8z0qo7CGt9DNCbeFZlk3HHs+i8Wja85JW+nq2ewSFDyfy0q2KzBPCrqSxbuUxCdMoekb3UoTEXrbfbkTYqgQktsC0=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: NT0PR01MB1136
 
-Hi Brian,
+> On 26.12.06 10:31, Zhiqi Zhang wrote:
+> Each JH7100 pin group is documented as using either "pins" or "pinmux",
+> but the schema only described that rule in prose.
+>=20
+> Encode the rule with oneOf so binding validation rejects groups that prov=
+ide
+> both properties or neither property.
+>=20
+> Fixes: 7431b391df95 ("dt-bindings: pinctrl: Add StarFive JH7100 bindings"=
+)
+> Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
+> ---
+>  .../bindings/pinctrl/starfive,jh7100-pinctrl.yaml           | 6 ++++++
+>  1 file changed, 6 insertions(+)
+>=20
+> diff --git
+> a/Documentation/devicetree/bindings/pinctrl/starfive,jh7100-pinctrl.yaml
+> b/Documentation/devicetree/bindings/pinctrl/starfive,jh7100-pinctrl.yaml
+> index 3f14eab01c..f70e2e5fbd 100644
+> --- a/Documentation/devicetree/bindings/pinctrl/starfive,jh7100-pinctrl.y=
+aml
+> +++ b/Documentation/devicetree/bindings/pinctrl/starfive,jh7100-pinctrl.
+> +++ yaml
+> @@ -154,6 +154,12 @@ patternProperties:
+>              description: enable strong pull-up.
+>              type: boolean
+>=20
+> +        oneOf:
+> +          - required:
+> +              - pins
+> +          - required:
+> +              - pinmux
+> +
+>          additionalProperties: false
+>=20
+>      additionalProperties: false
+> --
+> 2.54.0 (Apple Git-157)
 
-I tried the split provider on the Almond+ with Linux 7.4-rc5. The
-Cortex-A9 global timer came up with the early APB clock, and the
-clock-controller child bound later and registered all three PCIe gates
-using the MMIO enable operations. Both Wi-Fi endpoints and the xHCI
-controller enumerated. A direct read of the USB disk raised the xHCI
-MSI counter from 195 to 202.
+Acked-by: Hal Feng <hal.feng@starfivetech.com>
 
-The shipping Almond+ U-Boot reads GLOBAL_STRAP[3:1] at 0xf000000c and
-indexes seven CPU/APB/AXI rate triplets, as does the vendor kernel.
-The board reports strap mode 5 (750/150/150 MHz). The global timer
-counted 299,942,167 ticks over two RTC seconds, consistent with the
-150 MHz APB rate. This did not measure the AXI rate independently.
-The registers confirm that bits 10, 12 and 14 enable the three PCIe
-clocks. The 24 MHz SerDes PHY reference is separate. I have not found
-which inputs feed those gates or the PLL/divider topology behind the
-strap-selected rates.
-
-Would you prefer a first revision that exposes only the verified
-strap-selected outputs, with the three CCF gates deferred until their
-parents are known? The PCIe series currently consumes those gate IDs.
-If a gate-only representation is acceptable in the interim, I can
-keep that dependency in the combined series without assigning a
-speculative parent.
-
-Thanks,
-Fil
+Best regards,
+Hal
