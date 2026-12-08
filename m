@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744511;
-	b=k06BQ8a+eVnnUEx0HKaCjf3GZTYM/KUimkFQJm8pbEI16IH0qlxGOCXtSDgQcMEZFcZw
-	 dqBGCq0W5FgNIvZ5syyXk4Z9ja/wicIvuf7Q93xVjYDydKphdgFOzI8bRR9WThMO4yYY4
-	 kTfYOhU8TwSdyRTlHA9eYD1ToWoee7VbMXNcLggnU2QTpUnCy1pRnd5D3gCw+MWw0kKca
-	 1khstjQAk7i2nolQJPgCqycqFZI46xBD4+9RhImdPXsQd/vnDSkB+uSUj35KUdBskdX4W
-	 /qxy40ibbOKtI+E/j/zxDC56/hxbWBHA0/97POMREaKfm95qtAta4MZYuG9uV0+K25w==
+	t=1796744918;
+	b=UyL1nb726lUDuSKjweo4ApOGhHFOE2f8Z5GeI7PQK3TMZ/WOokk9OxHK19Xpq16uxjlx
+	 2JtsLRsNNdoiFQ3CkfR821iS0AY2GVkX7CkvzTQnNK6MrccSEB6dQh95TVnpEy6tcCYR7
+	 oEbqiBFeNQUss4K2+DT/+CbnH9QtbUo5GDt0VSIvA/vLRS6XFEmW06RPblR2abB8ZNs4A
+	 ti2N6wgO0jhcyXCnZK/9CrBwqelHDDGKMESZTjiCzl3ehWsGGgswlY6L5VmgtyYHlk7ST
+	 AVXeSYKABeoh4CX6GWyYJbM3vnteM6zH365OsgRiuRRBCRozlNf33a9z80NWyaDZ4mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744511;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=SkcLf7iIfe+eGyipVIUVA038M7w6yXGs19V4+B+s56I=;
-	b=p1yVOcYJPfRjY0qG9Fk54eG4aviMwCqNkt6eIY18isu5STu2k6NNPEFTl9HC7lxP0xNK
-	 5uvCFiP5xbhIX2adqJL0vdIk1HugdPQ9i5pa10GLXzJI8hnFmS6Ob7Slp2HcBvgK0TtIC
-	 rdeVuYapYYnyZfxCLjshbXvDAWWlmH5+ieEa/+dPONaGLGAJLqAjcBDr47Yr0FfyS1E7I
-	 KFTpHVH7eASbzJaUaeLhcbi6boY1XnglSaMnxIm77ar+IYudaGyWHjC2QhhDg8ReItjtC
-	 e6wacZTngJrXX1rf3JfjwPR+sd/ce82wLPtfWaHvXc2WNRxJXVz8ScxIDo9QGG2V2Qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744918;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=0quh83l+FzVo9gii08ewKFIxHn963ngnqyOk4w9uCKg=;
+	b=YICwNaHJTvM1q5px1/H43GS2qsZ+wnhdcScQ/ogQH1hGOPR39H++I2iGLpRbkkujEAuL
+	 0oWUsHoZ8Qe35i4UKgyEs7RV7MRKKyXAzSRcNwjXCL/IkCHyyUDnVQmvnozgGVb/ZHWdr
+	 VOX3PmqBb18W4fKQvE4ZoR/6db1TDF+wMlI+8E/kwWlZfpc+lXr3e+Z2oUMx7LKt8sYBW
+	 4y6UbeZDsTLJr/cPVfjAKPofUHqDPKc3yOoSYX54urTx9y/5UxSCf+9xXmfIiV0LWLbPg
+	 NmvmVcGMBdDeSBThuTcnKwKuyc+07OhgpE1ScrBqn+GK+zyKx7DGbDV5qkjVHkXdEXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kYSDWGgR;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJDoK4Y4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1EC3606A32D;
-	Tue,  8 Dec 2026 15:41:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1EC3606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DC27606A31D;
+	Tue,  8 Dec 2026 15:48:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kYSDWGgR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796744511; x=1828280511;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=SkcLf7iIfe+eGyipVIUVA038M7w6yXGs19V4+B+s56I=;
-  b=kYSDWGgR3cMsXDn8YPl9OiOuEozKbItZrA20bPLR8zGd3iG4XCPPOEEW
-   btl01b4rCtKyb8/PIRhVjob/vuYRUP8GWCjd5WZ5CgQ7xZ07a+AVyT/6V
-   cjUWA8wRNCCCd0o0TghASfThq6n4EH0jWi3Y+T7OVtbH37LfvXGroEzI6
-   ZHSiHM53yp94go8d9F/+pyNgjB3l651gm4omSajzqbVoDixB7LC8XBT6c
-   XYKuQMDkNLQIaVJTJg8hzqAWJoEYNHncfMnqMJ2Zvw/SfmZbHm7Jr5A8p
-   GK9T24eI8virYdz3X3+3Fkqxe1ouu5DPQ+9HqozqiFSFqeuEesYyk6tDG
-   g==;
-X-CSE-ConnectionGUID: 8VKD4MrKS0+h2SOm38C3Aw==
-X-CSE-MsgGUID: OLA3uMfmSdC3U3GG+UnA0w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5670407"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5670407"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 07:41:50 -0800
-X-CSE-ConnectionGUID: uBF6u7zBSzKhuEbp1weaCQ==
-X-CSE-MsgGUID: ynK6CcGqSWWLcDqOchVytg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15619174"
-Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.244.199])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 07:41:48 -0800
-Date: Tue, 8 Dec 2026 17:41:45 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Mika Westerberg <westeri@kernel.org>, Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>,
-	linux-gpio@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2 2/9] gpiolib: acpi: Hold gpio_device reference in
- acpi_dev_gpio_irq_wake_get_by()
-Message-ID: <axglOcjj3OVFMJNV@ashevche-desk.local>
-References: <20261208143729.732005-1-lee@kernel.org>
- <20261208143729.732005-3-lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJDoK4Y4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3FB51F0092B;
+	Tue,  8 Dec 2026 15:48:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796744918;
+	bh=0quh83l+FzVo9gii08ewKFIxHn963ngnqyOk4w9uCKg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=EJDoK4Y4pBBcJB2ZGe0Ff9lLWrpS9bKzWRudRl9VA9SI3GOvKW2liJTYKRK6kixF2
+	 sZXZkoNnBOnqbqlAvP3dFP77/0A1okGkf6dI1uOCujU7Rl32A+zuWiFCki7/ZUfq3h
+	 BXZbpfWuLtbAvYQg3VAn9OKVM+fB/8T2AbsGixYMBnps86iUQc1XbzCE0JjoWCm9Sl
+	 d57QdC4L0hKX+dBOdxhWYc7fnK7DdvGS7cJhITq4l20sFdzD+aFi5+OzoWTccHbq6S
+	 F9nnb+kuOz/Dc2ADYAE8q79b5EeE1USVatyqcTpm+MQLsS42OWPzb+WhdaRnY5c6gg
+	 Hng8/v0nYfgrg==
+Message-ID: <sashiko-outbox-256938@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 04/11] pinctrl: imx: Avoid inserting uninitialised
+ pin groups on parse error
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Lee Jones" <lee@kernel.org>, linux-gpio@vger.kernel.org, imx@lists.linux.dev
+Cc: Frank.Li@kernel.org
+In-Reply-To: <20261208153145.1241156-5-lee@kernel.org>
+References: <20261208153145.1241156-1-lee@kernel.org>
+ <20261208153145.1241156-5-lee@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -83,29 +61,47 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208143729.732005-3-lee@kernel.org>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Date: Tue, 08 Dec 2026 15:48:37 +0000
 
-On Tue, Dec 08, 2026 at 02:36:22PM +0000, Lee Jones wrote:
-> acpi_dev_gpio_irq_wake_get_by() obtains a descriptor from
-> __acpi_find_gpio() without holding gpio_devices_srcu or acquiring a
-> reference to desc->gdev.  Because acpi_get_gpiod() releases its
-> gpio_device reference before returning, a concurrent GPIO controller
-> unbind can free gdev and gdev->descs before gpiod_to_irq() and the
-> subsequent descriptor configuration helpers run.
-> 
-> Expose gpio_devices_srcu internally within gpiolib, guard the
-> __acpi_find_gpio() lookup with gpio_devices_srcu, and acquire a scoped
-> gpio_device reference via gpio_device_get() before leaving the SRCU
-> read-side critical section.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] pinctrl: imx: missing devm_kfree() in
+  imx_pinctrl_parse_functions()
+--
 
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+commit 218a664bf317ebe8ad43546fa56baff6e96064c7
+Author: Lee Jones <lee@kernel.org>
 
--- 
-With Best Regards,
-Andy Shevchenko
+pinctrl: imx: Avoid inserting uninitialised pin groups on parse error
 
+This commit parses each pin group before inserting it into
+pctl->pin_group_tree and only registers a pin function with the groups that
+parsed cleanly, freeing failed per-group allocations on malformed DT entries
+while propagating -ENOMEM to abort probe.
 
+> diff --git a/drivers/pinctrl/freescale/pinctrl-imx.c b/drivers/pinctrl/fr=
+eescale/pinctrl-imx.c
+> index 0a825f58448f9..1f127b1b91d36 100644
+> --- a/drivers/pinctrl/freescale/pinctrl-imx.c
+> +++ b/drivers/pinctrl/freescale/pinctrl-imx.c
+> @@ -664,14 +664,6 @@ static int imx_pinctrl_parse_functions(struct device=
+_node *np,
+>  	group_names =3D devm_kzalloc_objs(ipctl->dev, *group_names, func->ngrou=
+ps);
+>  	if (!group_names)
+>  		return -ENOMEM;
+
+[ ... ]
+
+> +	if (!i)
+> +		return -EINVAL;
+
+[Severity: Low]
+Does this early return leak group_names and func?  When all child groups in
+a function node fail parsing with a non-ENOMEM error, imx_pinctrl_probe_dt()
+ignores -EINVAL and lets probe succeed, leaving both devm allocations pinned
+on ipctl->dev for the lifetime of the pinctrl device.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208153145.1241=
+156-1-lee@kernel.org?part=3D4
