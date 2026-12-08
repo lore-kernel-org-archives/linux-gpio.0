@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796714143;
-	b=l8crCHy4MvS4Nt4ChMQ92hg/j7tst6f6IFxTMDT48NALBT9ZgKM+Uwv1qN2sPKIiOgeE
-	 h6QzPxfnFO8YgCIAOPPcOACP3x2BtJ2mJOY3JZ9G6q5xDaOk9m/Tjf+E1sTcHg4vvLlrG
-	 MGU/2n2JM0xg+FeiYZVi8BIdszEQATVP6qYTe14Lm5sLfR9WKNcpeVFzc1tLABCaygn0A
-	 ZSpNoNITn1+juaYWHZTMjyk15UQ2OwoTzvChOTwLmJozj/6F9rk8MneqKTqNpoESbrSD1
-	 tk+7dPVvOCQfhKBYr5OL18o9jZtYy+YHCeIrFwnY9i1CeEcez8cJyzIL3JiWAw8KyUA==
+	t=1796717323;
+	b=rhBBhk7ff2vEp0vC/BK3d6lz0eZbrpW/OV/RSKtXatxGZgzaNE9tZJT1qSH/Yt4r5sGK
+	 KGvaGnHO4Xay5+ksuTrNqWJciMbkBf5qwmi3jNC6Imuk+ANirJNcpMoUDclw1l0Grhmb/
+	 /UBBVOkuCluC+jPxR10UdGvGOglI85lj1zrOo/PEOuuDX6hr2hpHp9GB0AEX0YbJIRFOE
+	 s4l4d52oSGF26Gu8lvOc5fgUzXYwf7KBwVXcY4i+pluC0GFMiKLUHopQX/tcfwbt6CMCm
+	 JU7IYRh7MjyhPBmr4pTW8V9HfphuGRcoZxf+4Ck2k76FiLos9eaRTl1p9q6oRy3hqdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796714143;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=Rg0nhHNU1jtUAWQPYbQvAtwaH0Y/yAJbKRyU20qXJyI=;
-	b=QsCmEdgHgMyJeMRNS522NI0oF3fpO0QMFc+hw7aY7w1D2Pvk0t8/OlCSzzZpKkb1/E2c
-	 2ZmTyshXOAktNzZ0OGS5lDVNYp/An8m5y+YLd9xlsnOTs/PuLUSVVbZ8vT4K/5gwmqJnl
-	 oNIbpS2s57fiFctY7adg7lzszmgmvHCrpZ55RRta6gLqYS4e0HoIhrYUsu5ra41n1s8wE
-	 Gu+s5AYZnTwF8XK7i2iqTr/Cz4HjFIBzMedzKaKAet5no9W3X9sNjHsP4NSRIzNq3QcNJ
-	 iVaRuLrpOKVs4rO++CLuLoFJuN0D+yeGAT0anXGHIvIZuDU9xl07fvQQPmh/ELRCRuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796717323;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=FeFbNN0pRwY442yn/NH4DAUUieuQt10B37A4viNo50U=;
+	b=dE6JY5ZEOXg4XNWQ8nmiqcQLCcA8hdDAZn7wZtMoDa+//b3not+I6rbdjWUwMOreeyJo
+	 30/q6okSYv+PEoEFifCE6BNmde6v8UH8NogyUbPebgGTfK2g+9BYrR7S2w5cxs/H3SiRq
+	 5IHbtDQFRrxMC/Rp9NW0uTwRVpOeuAQ2+wgZfdJ3sHaMY7NKvf0LkGwgBoegPMfpO9QK0
+	 44+VoCg/qBkG26sbIK/Nik+4mOVxxGb1ErQKiN0wgmpr/9furnaqEDNVhxQO076XEJNIJ
+	 xoaQvTGYiMNXUeXKmrqEQzh4GXlkY4CMVhOBlXbCNPCFKYfVnm+qLvEtlv8PMpd5DeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="D/GPXb4B";
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f2XZ4O6c;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ADD2606A31D;
-	Tue,  8 Dec 2026 07:15:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7ADD2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F16E6606A31D;
+	Tue,  8 Dec 2026 08:08:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=D/GPXb4B
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id CCC021A19BC;
-	Tue,  8 Dec 2026 07:15:39 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 9EC9660259;
-	Tue,  8 Dec 2026 07:15:39 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id AC7FD11EA090A;
-	Tue, 08 Dec 2026 08:15:28 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796714138; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=Rg0nhHNU1jtUAWQPYbQvAtwaH0Y/yAJbKRyU20qXJyI=;
-	b=D/GPXb4B+ieCQqyKSzlJ8K8Za54hQ4Djp2l4UU/A2OhwRO1sJKYwD2wdaieBf7UeRvqUxE
-	zEnq+CJ8Y1HIFbtJYIiOmYCcViE8glpmfSazYxc23I/NAbGhd3s+YaHQMlaIKnbvyiKiMk
-	t2N3pgRfVYIHSDv2/5Hs9c+5IxcmPPPWAbxhL9uNWv9WEG+vfAH9w4xkKEQVbb8gAydOjo
-	NygauUVa5BHno86UnS4vKcJJ6x+dCoX7w4H7aRBiARLG7rleFwIJ5o5jafUS7xpKlpuz9c
-	y+uXmwidC/WWoWv3rlwLD3fFybbHBaAHee13gfS1lMUa5Hd6pcCm/D+an5yGcw==
-Date: Tue, 8 Dec 2026 08:15:27 +0100
-From: Herve Codina <herve.codina@bootlin.com>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Support Opensource <support.opensource@diasemi.com>, Linus Walleij
- <linusw@kernel.org>, Charles Keepax <ckeepax@opensource.cirrus.com>, Andy
- Shevchenko <andriy.shevchenko@linux.intel.com>, Laxman Dewangan
- <ldewangan@nvidia.com>, Richard Fitzgerald <rf@opensource.cirrus.com>, Lee
- Jones <lee@kernel.org>, Joseph Chen <chenjh@rock-chips.com>, Heiko Stuebner
- <heiko@sntech.de>, Christophe Leroy <chleroy@kernel.org>, David Rhodes
- <david.rhodes@cirrus.com>, Mathieu Dubois-Briand
- <mathieu.dubois-briand@bootlin.com>, Nikita Shubin
- <nikita.shubin@maquefel.me>, Bartosz Golaszewski <brgl@kernel.org>, Haotian
- Zhang <vulab@iscas.ac.cn>, linux-gpio@vger.kernel.org,
- linux-sound@vger.kernel.org, patches@opensource.cirrus.com,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 09/12] pinctrl: pef2256: Fix firmware node reference
- count underflow
-Message-ID: <20261208081527.17e65e30@bootlin.com>
-In-Reply-To: <20261204-pinctrl-fwnode-fix-v1-9-8589cbd35fb2@gmail.com>
-References: <20261204-pinctrl-fwnode-fix-v1-0-8589cbd35fb2@gmail.com>
-	<20261204-pinctrl-fwnode-fix-v1-9-8589cbd35fb2@gmail.com>
-Organization: Bootlin
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f2XZ4O6c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF18F1F00936;
+	Tue,  8 Dec 2026 08:08:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796717322;
+	bh=FeFbNN0pRwY442yn/NH4DAUUieuQt10B37A4viNo50U=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=f2XZ4O6cQG0bNtyBXgeVMXyMq9EzbFkzgPnXH6L2WUnZRtCHpWLP9HQ8UubadoDb9
+	 /igKIPIEB2v8KXM281W6g33JAyE8kesx98s31lTPWbNODDw7k+WOGkj0b+uUK/mVFd
+	 /h6tnV+Is5rim1rrh1MbYkcYv7+bLGBK2ZAd3r+yQiPkVDsZ23GNnDWdYccE74liml
+	 9coy/0jwcX8RTemZCj//IHAtOSnxKpILY0ak4AePyWELNsoJ6r8grZMOxNK47VWku8
+	 oncJHZHH2R+2PgxTR/BgNhM80OMNmE50IzYdW0r9AjzrMyQaXdns/Co/9XrCzytBfh
+	 e8xBoUxpsV6yQ==
+Date: Tue, 8 Dec 2026 08:08:38 +0000
+From: Lee Jones <lee@kernel.org>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Mika Westerberg <westeri@kernel.org>, Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Mathias Nyman <mathias.nyman@linux.intel.com>,
+	linux-gpio@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 02/10] gpiolib: acpi: Hold gpio_device reference in
+ acpi_dev_gpio_irq_wake_get_by()
+Message-ID: <20261208080838.GM12361@kernel.org>
+References: <20261203205606.3905705-1-lee@kernel.org>
+ <20261203205606.3905705-3-lee@kernel.org>
+ <axKlkxrjjDD509_s@ashevche-desk.local>
+ <20261207103504.GD12361@kernel.org>
+ <axaTLPTNHejbcBn5@ashevche-desk.local>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -83,36 +64,58 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axaTLPTNHejbcBn5@ashevche-desk.local>
 
-Hi Dmitry,
+On Mon, 07 Dec 2026, Andy Shevchenko wrote:
 
-On Fri, 04 Dec 2026 22:38:37 -0800
-Dmitry Torokhov <dmitry.torokhov@gmail.com> wrote:
-
-> pef2256_pinctrl_probe() attaches the parent MFD device's firmware node
-> to the child platform device using device_set_node() without taking a
-> reference. On teardown, platform_device_release() calls
-> device_remove_software_node() and fwnode_handle_put(), underflowing the
-> parent's reference count and prematurely tearing down a parent software
-> node.
+> On Mon, Dec 07, 2026 at 10:35:04AM +0000, Lee Jones wrote:
+> > On Fri, 04 Dec 2026, Andy Shevchenko wrote:
+> > > On Thu, Dec 03, 2026 at 08:55:00PM +0000, Lee Jones wrote:
 > 
-> Drop device_set_node() and pass the parent device's firmware node
-> directly via pinctrl_desc.fwnode instead of mutating the registered
-> platform device during probe.
+> ...
 > 
-> Fixes: 37c646dc515a ("pinctrl: Add support for the Lantic PEF2256 pinmux")
-> Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-> ---
->  drivers/pinctrl/pinctrl-pef2256.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
+> > > >  	for (i = 0, idx = 0; idx <= index; i++) {
+> > > >  		struct acpi_gpio_info info = {};
+> > > > +		struct gpio_device *gdev __free(gpio_device_put) = NULL;
+> > > >  		struct gpio_desc *desc;
+> > > >  
+> > > > -		/* Ignore -EPROBE_DEFER, it only matters if idx matches */
+> > > > -		desc = __acpi_find_gpio(fwnode, con_id, i, true, &info);
+> > > > +		scoped_guard(srcu, &gpio_devices_srcu) {
+> > > > +			/* Ignore -EPROBE_DEFER, it only matters if idx matches */
+> > > > +			desc = __acpi_find_gpio(fwnode, con_id, i, true, &info);
+> > > > +			if (!IS_ERR(desc))
+> > > > +				gdev = gpio_device_get(desc->gdev);
+> > > > +		}
+> > > >  		if (IS_ERR(desc) && PTR_ERR(desc) != -EPROBE_DEFER)
+> > > >  			return PTR_ERR(desc);
+> > > 
+> > > I would rewrite this as
+> > > 
+> > > 		struct acpi_gpio_info info = {};
+> > > 		struct gpio_desc *desc;
+> > > 
+> > > 		struct gpio_device *gdev __free(gpio_device_put) = NULL;
+> > > 		scoped_guard(srcu, &gpio_devices_srcu) {
+> > > 			desc = __acpi_find_gpio(fwnode, con_id, i, true, &info);
+> > > 			if (IS_ERR(desc)) {
+> > > 				/* Ignore -EPROBE_DEFER, it only matters if idx matches */
+> > > 				if (PTR_ERR(desc) != -EPROBE_DEFER)
+> > > 					return PTR_ERR(desc);
+> > > 			} else {
+> > > 				gdev = gpio_device_get(desc->gdev);
+> > > 			}
+> > > 		}
+> > 
+> > This is just a re-jig, right?  No functional changes?
 > 
-> diff --git a/drivers/pinctrl/pinctrl-pef2256.c b/drivers/pinctrl/pinctrl-pef2256.c
-> index 70101e3757db..53e64b85dfaf 100644
+> I hope so, but if you can check on your side, would be great!
+> Basically the check is moved inside the scoped_guard() which
+> makes no difference followed by deduplication.
 
-Reviewed-by: Herve Codina <herve.codina@bootlin.com>
+NP.  Thanks.  I'll look into it.
 
-Best regards,
-Hervé
+-- 
+Lee Jones
