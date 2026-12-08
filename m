@@ -1,56 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745860;
-	b=btHu58f/87Kf9hmj3tLfvhQbltny5FggEKBQqjzdHWUlidH9+K7bak8Nl9rjsdnmC9HX
-	 9gk1ytJMGMFm97YeMxarQTaKqHQoJc3Uyc0pxsObXQNX8e6dl9BKxqzOptZL4iFcS/ud4
-	 H5vHL1VauMxwKv/HvMgdisRTbJdqREltpUJ3flagQ7hGrBrs9DJYHkZ9FvlfJrqVtel8k
-	 9dt8rXmjJsj/lcINIwdCfp4BFY/471CIq2/2BnqBNNb5M5V64XVr9H9iWnU0LWOfwHdFs
-	 njzDOGzOaanwJxFeiHET2OLGZpiLHjldIyhqM5a0IsYDEyRkULkN8GLI2Crykt4eXTg==
+	t=1796745955;
+	b=y6yhU/9Rp05ti3vIWr3WK9Ygs+WWFwU3cCJU5VFXu/BmHAmDGmsTysGN6i08RuRd730y
+	 Voj9/2ERfN48y9xTV6I6hz9e+BeJjIQxY80EfRZJfWqAHHamgJV9K+xMZ7t9glxg003pu
+	 nC7ImhCUZyxWnWj7hBqcJhj1nqAm+1EGsbTqKk1RyatqL4BwOr+FJ30aQlMy7kX+DwL53
+	 ijikphwH/CiH12vD1zpCElhhzBkciZ5ozQPQZrwyW19vQPRub+86mIHCz+CkOQ/wyuFvh
+	 J5MMuZDGc7QpRUJ+sXSGELtWCu2spKq8Emr2PTMXUx9aikQI1ZwRA8CSPbqzCxVBwiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745860;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=D4jXQ7wiiB2+2o2debD+n/0QvR+OgrtcDQOmSOVr5yU=;
-	b=cUK6bWPhXpW4LZY26lS9AjG0rnkAWBmi/XFo/Ev/akzoNvY2Zk5kHTQ44898eJjcBe/Z
-	 XuzoHYYis4Bz7UQiopzlE7Mo+cW6nm8DUlUv7PJomr5z72XW6wA4QfdM3vbbjjSNzylHw
-	 UA0iapDtVA7064yA7c/An71jar4Waxhhw0hj8wFjxFiDCtvLsN/0Vtj6Qq85kZP4dHgp0
-	 bReNO9vBXeyZQPCqtMT7QETXpvYFWPCt5VG6TEqmacdDV2gRI0KoX0F3WjTwuwjTSDByr
-	 fGSxS0vqaOjvwHbdOOKOXAO/BIwH8FSijHgkvwyaSFra1Op20lSZ4LrLnx06Con8L2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745955;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=S7zEDKy6FMN4UsD+B09XTJpdgj+gxgSssTLsJORv5Zk=;
+	b=zwsHxA4Cp674eae1AwSyZGSxmSftB9KinBetIZOnyY7dBwZMgeYMjCvL01B+BYaeafj8
+	 4E7KXryQkXaNuuTYx+0wwMWWxliNPt3e4vEp+lQwkOvwZuKSxP86cwuNJIeLmIKGdp7rn
+	 7SKq6H+XRemqLI8uZLWJL/BIyDcsJSu4FljQ/xO0Ly0ws/40hF1LxU4KMge7YhHk9xTXs
+	 rCg3L8q6MITZPily8owg+SQFOmCpT+ecy4md5juPvBTIB9qFobg02G3gZ67M8SPPBLA0V
+	 3LiTD49JXSN8o68W9iOZmn+yy3Bm6YvO2I7uuW0cHxoueB4ZxGk8LB+f3gjFZpSo66Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JzcyCKY6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CxS4pnkg;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22C91606A31D
-	for <linux-gpio@vger.kernel.org>; Tue,  8 Dec 2026 16:04:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79F26606A68B;
+	Tue,  8 Dec 2026 16:05:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79F26606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JzcyCKY6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8B5B1F00936;
-	Tue,  8 Dec 2026 16:04:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796745859;
-	bh=D4jXQ7wiiB2+2o2debD+n/0QvR+OgrtcDQOmSOVr5yU=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=JzcyCKY61Xa9E0fker2hfWNtUa7q8wJyLZT7OCEmUnAscQBKVhhKSz3wvgaCQTNYI
-	 vgsOy37nwNQjbbrTfMjyn1NlegGIE7QP3QzRKum2qItwR9Aqt8FEyCOfJ0GtaV6dmc
-	 WxK1N2hCE7UnlDFdEaZ9v49xPSeWVIZvXhrx8fzF7z6LH+CPDzHJnDOkQPWrWe5qgi
-	 PTYun8aMBMoPfnP+z1zqehRhn43t43oxTcvh/i94aRsLR+RTuaekk3d30Exr9Fok/e
-	 OA2of4BIV6RSclgmokXo9gJth6NxvvPE1LjlnJ+3+Gr9WF/SU8uafOHeZrMr5zKZHD
-	 Z9GtuTefh45/w==
-Message-ID: <sashiko-outbox-256981@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 11/11] pinctrl: sx150x: Register threaded IRQ after
- adding GPIO chip
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lee Jones" <lee@kernel.org>, linux-gpio@vger.kernel.org
-In-Reply-To: <20261208153145.1241156-12-lee@kernel.org>
-References: <20261208153145.1241156-1-lee@kernel.org>
- <20261208153145.1241156-12-lee@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CxS4pnkg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796745955; x=1828281955;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=S7zEDKy6FMN4UsD+B09XTJpdgj+gxgSssTLsJORv5Zk=;
+  b=CxS4pnkgOUELGSytAVr6kXzPhbAzZzmUmgaSlXGC2VcXELnGMooUONmp
+   u7P48Lq8emhus39SfYUAZcumtAW+cgAcTbw6uo7vJXmtcsZ1R8pKt931t
+   C79PUVAAa7sTCTsMsHdDetN6v20ezOYxQqkzhn6AMMp8AFmafUGh662ad
+   PoswTj8AdiCWnpyG7Wm60Lkj31LecDLcfUiMvCUyb4GvockSJ47+3M5GK
+   SQOeInId71H5pZrhq3JHrQgjhe02Trb7XOkNiaW/UQcUYQC8J6M/qRDq2
+   aL/QzqYa5+JEtU657N0HKCoIRDZbd5oFpeGZ3uK5FDsZlrE3Qgi0eGI1T
+   g==;
+X-CSE-ConnectionGUID: 1Rtb0rjISROWkO26pFMXqg==
+X-CSE-MsgGUID: qzL+tZukRWSyvGLRt7ykPw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5592984"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5592984"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 08:05:54 -0800
+X-CSE-ConnectionGUID: qbrV/e3oTX6kmI0v0mtH0A==
+X-CSE-MsgGUID: uLEIkg9zSlSX1warjgJDeQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="15507268"
+Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.244.199])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 08:05:42 -0800
+Date: Tue, 8 Dec 2026 18:05:39 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Bartosz Golaszewski <brgl@kernel.org>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Benson Leung <bleung@chromium.org>,
+	Guenter Roeck <groeck@chromium.org>,
+	Stephen Boyd <swboyd@chromium.org>, patches@opensource.cirrus.com,
+	linux-gpio@vger.kernel.org, chrome-platform@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 0/6] gpio: fix firmware node reference count underflows
+Message-ID: <axgq02IlktwgpCXJ@ashevche-desk.local>
+References: <20261202-gpio-arizona-fwnode-fix-v1-0-3899179bf9d1@gmail.com>
+ <axFcB-FEomsVgqOe@ashevche-desk.local>
+ <76b37401fb46d112333b5490740b6dd1@gmail.com>
+ <axKJp_fpNEW4ij9G@ashevche-desk.local>
+ <amlntvtunhlr72l7j54u757p5pwmwa5fr3axgtfoh5xyzhw34s@kk4mxv4rosy6>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -60,87 +87,51 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 16:04:19 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <amlntvtunhlr72l7j54u757p5pwmwa5fr3axgtfoh5xyzhw34s@kk4mxv4rosy6>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] pinctrl: sx150x: undrained reg_irq_src after late parent IRQ
-  setup
---
+On Tue, Dec 08, 2026 at 03:42:22PM +0100, Bartosz Golaszewski wrote:
+> On Fri, Dec 04, 2026 at 11:36:39AM +0200, Andy Shevchenko wrote:
+> > On Thu, Dec 03, 2026 at 11:58:10AM -0800, Dmitry Torokhov wrote:
+> > > On Thu, Dec 03, 2026 at 02:09:43PM +0200, Andy Shevchenko wrote:
+> > > > On Wed, Dec 02, 2026 at 10:45:45PM -0800, Dmitry Torokhov wrote:
 
-commit 18509cff1c2532b51a18d4d9b8437b9a8625c41a
-Author: Lee Jones <lee@kernel.org>
+...
 
-pinctrl: sx150x: Register threaded IRQ after adding GPIO chip
+> > > > > Commit 6dbe6c07f94f replaced gpio_chip.of_node one week before
+> > > > > gpio_chip.fwnode was added in commit 990f6756bb64, making
+> > > > > gpio_chip.fwnode the direct mechanism for passing a firmware node to
+> > > > > gpiolib. Leaving the platform device's of_node unset also keeps its
+> > > > > uevent MODALIAS as platform:<name> and avoids pinctrl_bind_pins()
+> > > > > conflicts on rebind.
+> > > >
+> > > > I'm not sure how it's possible. If you look at the Git history you can
+> > > > see that 990f6756bb64 was the first one followed by 6dbe6c07f94f.
+> > > 
+> > > I compared author dates instead of commit dates. When you wrote
+> > > 6dbe6c07f94f on Dec 6, Bart had not written 990f6756bb64 yet (Dec 13),
+> > > even though he applied his first on Dec 17, so the timeline still makes
+> > > sense.
+> > 
+> > It's not true. The "gpiolib: allow to specify the firmware node in struct
+> > gpio_chip" comes from v11 (sic!) of the series, which was started some time
+> > before my change. I think the verb 'written' is misused here. The date of
+> > the commit does not give a comprehensive information.
+> > 
+> > Whatever, this is cover letter and I don't think Bart uses `b4 shazam -M`,
+> > otherwise the paragraph in question should be dropped or rephrased.
+> 
+> Why would I use -M with b4 shazam in most cases??
 
-This commit moves devm_request_threaded_irq() in sx150x_probe() after
-devm_gpiochip_add_data() so that the GPIO chip and its IRQ domain are
-registered before the threaded IRQ handler can run and torn down after
-the IRQ is freed.
+Where did I say "most cases"? I said that *if* you use `b4 shazam -M` (or -H)
+then the cover letter become a merge commit message where the paragraph in
+question has not to be present.
 
-> diff --git a/drivers/pinctrl/pinctrl-sx150x.c b/drivers/pinctrl/pinctrl-s=
-x150x.c
-> index 76c37c0c2407c..4e1c8c2ad520c 100644
-> --- a/drivers/pinctrl/pinctrl-sx150x.c
-> +++ b/drivers/pinctrl/pinctrl-sx150x.c
+-- 
+With Best Regards,
+Andy Shevchenko
 
-[ ... ]
 
-> @@ -1289,7 +1289,13 @@ static int sx150x_probe(struct i2c_client *client)
->  					"unsupported irq trigger type %x\n",
->  					irq_type);
->  		}
-> +	}
-> +
-> +	ret =3D devm_gpiochip_add_data(dev, &pctl->gpio, pctl);
-> +	if (ret)
-> +		return ret;
-> =20
-> +	if (client->irq > 0) {
->  		ret =3D devm_request_threaded_irq(dev, client->irq, NULL,
->  						sx150x_irq_thread_fn,
->  						IRQF_ONESHOT | IRQF_SHARED |
-> @@ -1299,10 +1305,6 @@ static int sx150x_probe(struct i2c_client *client)
->  			return ret;
->  	}
-> =20
-> -	ret =3D devm_gpiochip_add_data(dev, &pctl->gpio, pctl);
-> -	if (ret)
-> -		return ret;
-
-[Severity: Medium]
-Can this new ordering permanently wedge interrupts when client->irq is
-falling-edge triggered?
-
-Once devm_gpiochip_add_data() publishes the GPIO chip and its IRQ domain,
-an early consumer (such as a concurrently probing driver) can unmask a
-child GPIO line before devm_request_threaded_irq() arms client->irq:
-
-CPU0                                CPU1
-sx150x_probe()
-  devm_gpiochip_add_data()
-                                    request_irq() on child GPIO
-                                      sx150x_irq_bus_sync_unlock()
-                                        unmasks pin in reg_irq_mask
-                                    <GPIO edge latches reg_irq_src,
-                                     asserts NINT low>
-  devm_request_threaded_irq()
-    __irq_set_trigger()             <-- clears parent edge; NINT stuck
-
-IRQF_TRIGGER_FALLING is supported and is the default for
-IRQF_TRIGGER_NONE.  If a matching edge arrives in this window, the
-expander latches reg_irq_src and holds the active-low NINT line low
-(sx150x_init_misc() sets SX150X_789_REG_MISC_AUTOCLEAR_OFF on SX1507/8/9).
-
-When devm_request_threaded_irq() then configures the parent IRQ, parent
-controllers like msm_gpio_irq_set_type() clear previously latched edge
-status.  Because reg_irq_src is never drained afterwards, NINT stays low
-and no new falling edge can occur, wedging all interrupts on the line.
-
-Draining reg_irq_src (for example by calling sx150x_irq_thread_fn()) after
-devm_request_threaded_irq() would clear any event latched during this
-window.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208153145.1241=
-156-1-lee@kernel.org?part=3D11
