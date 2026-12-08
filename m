@@ -1,63 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756399;
-	b=KZ7B+k5Gk8WIjzrzd1PgS4GK/V/M9N9342nTPchMv32zEdn+xRt+bkod6elWCU7D0Q+s
-	 33ccDPNvm5HzVxhsilJMSyv/wtTdWhB+2/lyonAli5c9Plkc5Xh/ZiFpOhZJxFs8I6iTi
-	 xQb8xPTZTtSGhCK5krZnlBIVtYxskdAm2TfIINyTBq0F21PKKUJYZwspu6clt128QeP8f
-	 zo4OxAf58nB8GYO9eGijFRcqqpdZPjMQs7Xx4+0bjizL1Sas2v74yj4ls9sO7zRCRlD2o
-	 XZnrkuXjKXLne0F4LOJjFxe4XnSkfCeLSIyMk75hnQxU7g6IUq7Dul36rEMNcWenEIg==
+	t=1796756494;
+	b=LcldSIChbqLGZ8XrVthvOzJmD+KsqDUiZ3mYeNMWAp+N71gHyh4ddZW3VgqHOqeoHiqx
+	 mfvQhZOhTU5I6Wb4pAQAVC05NcwuGYOSUOkBMS7LfD65yaFtMhu/9GnMuLIruyndN3YX/
+	 3hrE+qfDGvSGraDBiVSbPTXsy6FSogdmI/r1eraOQ4IKiFDskX68tZPdBaAKr2FuY5MoP
+	 W6z4ytITJ3L436g3aJBeCrMKVLvgLIiHVfEknyiGt6UOInWsipQn3b0r9Out2P3LSOu5L
+	 qQb/EN7CYf8bp6yrmmS4ylggxqe4JQV3CHMo4cmXzhRXJRPYPQNO5Z7iHnl/gdse3cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756399;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756494;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=gRZdVmtWDQmjtCxQamoIc1H3uxwFvb654GMiK1JwxCQ=;
-	b=2Dn3Rgth7YQp67ARPWM9maWc204sWFtCjD869hcFnJoZ+CfON9JDbUk487869UIkbeOf
-	 AtmiREB7g6gAt6OF5US6faHfP4wMIbJVSZI9e+3qMV5BGw/IbqYr0CLs+JnbleAvQDPyt
-	 lzKBIG3jkVa6XGN+bPGLlRgwZZnsa7pYG2IDzeEslQ2GV34EwzS7QTW/o6u37HuE+pkgj
-	 FhBkqhvtIXOVeuRl4MW8Q2n6/jOPLQIH64m4D3Ytbk6RZqXOnUA50PKP1PaneVpVivhBD
-	 CVzN8AXD1iyLipnIXScqZbtQCznto0LWCm+L/hkelm07gv+BYRLBW+RoDuKzEi0EWuA==
+	bh=zTpPTpT1O6OXLcH+PosczbKWNPKwX13VabWNRXILFjo=;
+	b=nUNefmPC+xqMaLqd1pSwbPdWb039jAnVcNYtSRavsJ7MgNqSvM0fnK9bcmYFVMiXSKeQ
+	 IgemQHcMYuBAY6bEiZb5hfrRoRUk+PrT1wqxeS4Lzme9McQJ6UvZKDDZQjvPAsuDo1bbC
+	 HL6ThswhzpKkSBTGL8cK1xqDRYai+H/bGaE66so5AC12WtxPzjpGtm8u5vaXvSe1ncU4n
+	 6WDaaCA/xt9LkGGj2cQlVx9FNAZ/ZKuhq6ouE0ZmsVyrA/jzd+Dx3aYNCGr8aJ/zAufe6
+	 RDBJN6IypX/6OFwv00KomSQbaUB1uuE8E5KPiEzKFwowcko5pQLaOEpwa2Cw7xuLC/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNufq16w;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjPm0HgL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AF9E606A31D;
-	Tue,  8 Dec 2026 18:59:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 193E8606A32D;
+	Tue,  8 Dec 2026 19:01:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNufq16w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7ACE21F0092B;
-	Tue,  8 Dec 2026 18:59:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjPm0HgL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B25DD1F00A04;
+	Tue,  8 Dec 2026 19:01:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796756398;
-	bh=gRZdVmtWDQmjtCxQamoIc1H3uxwFvb654GMiK1JwxCQ=;
+	s=k20260515; t=1796756494;
+	bh=zTpPTpT1O6OXLcH+PosczbKWNPKwX13VabWNRXILFjo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=cNufq16wD11HEghw4t7X9W5wV2UqAsibibh7I2CJlXOFhLlLAhNMZeSXzI1XbxwHD
-	 WOBTQH+R6S6n/enzzGTQO2okLCNLc2btakBSHwuFXcnYPmBvcKDESrxG7tWrPRp4os
-	 xAklsNA2kj4A37nIovlBlNSh2e2jCF+KTvKXxKTJ/cmv2fJc0VCvK7qLk3Vh4aZPM6
-	 v5DEp6nMIyrabY/RWJ0rP75dvc5fCz/gQhcwtkUK3Qrq5ePAezWc+ZaPxwsnqY/sJ1
-	 hZS15ZB7o/KqqoR7abvJimSu9RAyL3Ul0DRRp7k4GKxlgVh/A+vspalcOnMd51Nndt
-	 +ecJM9IdI/4wA==
-Date: Tue, 8 Dec 2026 12:59:56 -0600
+	b=hjPm0HgLNiWXSaQmMgL5kE/hiwASKTTvCtENRA0Tew66uKA69cmCsSk1oCkAB9FrC
+	 WwGVtgT6HqHJ/HIiB2JaZx8zjm26P28fPhY9k/YvtEGVF9tbTG5OHrRXkifW2KBcYW
+	 4fifoimgb6UJO0G8ATsVsb4ygHXpz6OjEOKhUpCrrjypyffSJVc4G7XgBmGbmldMgW
+	 San24BdRI+QFYANnPFfSc7OF9scif/nNzLWF0afr7SxP0K7dsV9htv76K8z0CSAlJH
+	 aUX0LlTYNUmKLtZK432IuR/Ij02OIHZ4wNgn8ueVRdO+4VoNTrRXLmcxC0a/CvRD1K
+	 QxTeZg+8TjSvg==
+Date: Tue, 8 Dec 2026 13:01:31 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
 To: Ben Grisdale <bengris32@protonmail.ch>
-Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	linux-mediatek@lists.infradead.org, linux-gpio@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	Sean Wang <sean.wang@kernel.org>,
+Cc: Matthias Brugger <matthias.bgg@gmail.com>,
 	Andy Teng <andy.teng@mediatek.com>,
-	Linus Walleij <linusw@kernel.org>, linux-kernel@vger.kernel.org,
+	linux-mediatek@lists.infradead.org, linux-gpio@vger.kernel.org,
+	devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	Linus Walleij <linusw@kernel.org>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
 	Yassine Oudjana <y.oudjana@protonmail.com>,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH 1/4] dt-bindings: pinctrl: mediatek,mt6779-pinctrl: Fix
- MT6797 drive strengths
-Message-ID: <179675639594.1882796.12503321839063163865.robh@kernel.org>
+	Sean Wang <sean.wang@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>
+Subject: Re: [PATCH 3/4] dt-bindings: pinctrl: mediatek,mt6779-pinctrl: Add
+ EINT registers
+Message-ID: <179675649156.1885547.818985435378787519.robh@kernel.org>
 References: <20261202-mt6797-pinctrl-improvements-v1-0-86e87235fcb8@protonmail.ch>
- <20261202-mt6797-pinctrl-improvements-v1-1-86e87235fcb8@protonmail.ch>
+ <20261202-mt6797-pinctrl-improvements-v1-3-86e87235fcb8@protonmail.ch>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -69,18 +68,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202-mt6797-pinctrl-improvements-v1-1-86e87235fcb8@protonmail.ch>
+In-Reply-To: <20261202-mt6797-pinctrl-improvements-v1-3-86e87235fcb8@protonmail.ch>
 
 
-On Wed, 02 Dec 2026 16:46:59 +0000, Ben Grisdale wrote:
-> MT6797 pins support 2/4/6/8mA, 4/8/12/16mA or 2-16mA (in 2mA steps) drive
-> strength, depending on the pin. Allow 6, 10 and 14mA.
+On Wed, 02 Dec 2026 16:47:01 +0000, Ben Grisdale wrote:
+> The MT6797 pin controller has an external interrupt controller (EINT),
+> like the other SoCs covered by this binding. Allow its register range to
+> be described as an optional sixth reg entry.
 > 
 > Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
 > ---
->  Documentation/devicetree/bindings/pinctrl/mediatek,mt6779-pinctrl.yaml | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+>  .../devicetree/bindings/pinctrl/mediatek,mt6779-pinctrl.yaml          | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
 > 
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
