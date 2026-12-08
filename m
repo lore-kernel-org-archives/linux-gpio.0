@@ -1,82 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796740657;
-	b=WNHmPsdtp9CSzNDmHA7D2NtVf6TEYCf8tAweW/2ZePvxXgQi7e7b4LzXlLI1uF/ncK7q
-	 +x5i3nHveY9PuJquF9brwS9ppJHjuQEldu9nrvFEhalyp43I/MrvsMVT75By2a981bQwm
-	 sq25GgE7aCn231fE3ZYQ52WuWIpfzGenPzZMlPrE++yqjMCYsFzHMrzhP3oAwj14penF3
-	 F5L5pZGi4BwRTNkUTxVzOXxjDotaCcxUqt/idgfotyO3qWYsfqD2wxviTr0LuFwa+gsrj
-	 hKU7S4MGISCpC4cuOqHTiQU8txk5cBYRPG7yQWbU7diEYM9KjJEXRwgzJ8EnZcFcFaw==
+	t=1796740664;
+	b=ER8nsYPaPOWcj2F7sBF0aeRE16d2z0/1CcHOcyiuJKVWbEH0C3GFgf/uEto4C8G1xPig
+	 FgnfYh4FD45uAPDwwONi3T0hatMHtQ/jpm/cDPLirg0WD4dS41/RbgB7vx4pf9VztH5oe
+	 lN1MrPom7OnRYVll9Uh+SK8ka2uunibF3PDiSPOb50z88BGW92HHeT4ifvMn+gKINC3or
+	 p+UQc2bhJ47WDuLwuSSyYoOxICaV5tcmJGNODB8miJu2uEz9N9vIDrAaD0jR9tHLuVKEm
+	 nvGSirlRFrcJtuOED7xLcZ9T8vaQllZLvhJCO0dg58xeredvfDZTWW/+VFS7kTtE3yA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796740657;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796740664;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=SokaykeNd2q0FwcfC3iKGW+VuksJhpC7+c6+v2ly65c=;
-	b=fH9qNG8pV6F/Prmk224KcT4hT/QFj71GdCVrAI+SBKrwItFXXzXUsP6yzr8HnzjPxHTN
-	 bDDxEgIAmP9vs2w4xPQim9Xekbc9zqB3riPKxYyXLd8GU0FnRkXmkZw+duN0hZG4lCITE
-	 leSpvNCILopfLu2h8hg9YADIzmBda/I90tMK9igiEiKDERuwlJw8Gu2wpaJgE2iVFnBqW
-	 rqpHGj6ATmNMzg5TgGn3q+NVgSFpbXELPlowZPovPgh1xTJeibUABVMmKSFfCD5Ih/4GS
-	 jaKo+fmcFRS+EOTQJtI0Tn9GGRMOE2YkYfwU82NPWNaAOREfOuhGdgxUd17H+uEQzEA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=mV+qL1XswjJBBiW3XsR1K96pYoRAjoXK+lxQdPcp44A=;
+	b=k5ZYtd5R/9EJ4ksrU3Qtn7u7cZklM5/tS1o3Ivo8elPr5sOIyMk8CyHJewiubtczIlIy
+	 9AYLqBK0pasOCpvl9haE1bRv2AOrTKOxtaEz2bSHuVV9pHdL/2LHQ0Z6pMyGiIJBxPGk9
+	 yt0IqiwCsorxWLD97R9X/WhQy4LS4XFMV4SFPRNMD+Lym2aqk/LlKZYZJlJ9vMEQ92Uyf
+	 n1NIEgw71KnnuwsGBwIOgzVbAM/nE/jQtrrcZ4BZiQ8OSZGE6ab0LwGklfiACMbp+3kAG
+	 30XjbYTRNT/aCsKDivxjIISZHa18XS7HN4ihk8rWUArcntaeCCI3qyAW8DODWTcErkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDF9hqGb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NmRLgIes;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEB2B606A330;
-	Tue,  8 Dec 2026 14:37:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13630606A31D;
+	Tue,  8 Dec 2026 14:37:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDF9hqGb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9A141F0092B;
-	Tue,  8 Dec 2026 14:37:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NmRLgIes
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41F091F00936;
+	Tue,  8 Dec 2026 14:37:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796740656;
-	bh=SokaykeNd2q0FwcfC3iKGW+VuksJhpC7+c6+v2ly65c=;
-	h=From:To:Cc:Subject:Date;
-	b=kDF9hqGbsPoYW63+Mdj7pAFspC7TC3kimyeJpAkE75JIQsf0AdbarBYxmf4+ZCrcH
-	 ObXTtHPsflbw5j7CO/XVAc9DhCm/yBLT7Gcpz8LgdDBvybEMTtXKMzEtREVJi5oGdG
-	 sPt7H+TktQSPe53XuaFrZYYtuieH2gxLyYskFxCoLXpwqM+05WLS3TqPP+lj2n31Kb
-	 59uZaVUbhZpSKNnXKl+9Hwx6Ms3mHeg0j+N29yIw8NY7tZ1WlOkmDuQPc1AfTgHc3M
-	 fH/8HLCl7pvC8v58dCVBVnCE5ZvC8CA1WmJVvtxf+70FhNvV4gL1hXKQVMgHIozA8V
-	 cy5B+n6+AbrlQ==
+	s=k20260515; t=1796740663;
+	bh=mV+qL1XswjJBBiW3XsR1K96pYoRAjoXK+lxQdPcp44A=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=NmRLgIesfHgUnzn2nN9SP1T0zkfhPDEV5yKAb3o9khyn8Xi6y2+r169h5YXdXzLSd
+	 sAuHlfuwrZqAt7ePdHCUBu5ltLrQLvhKvCM27tmWF7f7qVyQLeSfTzwfUpnQARc36X
+	 vYLbY6Lxk0zK8Qk7Zcq+eXAfbRiA2PCMhIsxQgzpOMZipzf1N7EgupMb53qWRtlNS4
+	 CImtdzWLvbm7bhUFLFbw0HZ6/mdIJXsQeNPKPkf1+MYntQsp3uCKUay1ZGpqEsRCQC
+	 u7NIGu8XLuji0O6Sj57tLGPXw7ncni8jwfbmsDPmkyNqilRT2ydXfL/iKlnd146EKl
+	 388bZkH7DRFyA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Heiko Stuebner <heiko@sntech.de>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org,
-	"Software, Inc" <source@mvista.com>,
-	Alex Marginean <alexandru.marginean@nxp.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Asmaa Mnebhi <asmaa@nvidia.com>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Breathitt Gray <vilhelm.gray@gmail.com>,
-	Grygorii Strashko <grygorii.strashko@ti.com>,
-	Jan Kotas <jank@cadence.com>,
-	Janusz Krzysztofik <jmkrzyszt@gmail.com>,
-	Jason Cooper <jason@lakedaemon.net>,
-	Jianqun Xu <jay.xu@rock-chips.com>,
 	Keerthy <j-keerthy@ti.com>,
-	Laurentiu Tudor <Laurentiu.Tudor@nxp.com>,
 	Linus Walleij <linusw@kernel.org>,
-	linux-acpi@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	Mary Strodl <mstrodl@csh.rit.edu>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>,
-	Michael Walle <michael@walle.cc>,
-	Mika Westerberg <westeri@kernel.org>,
-	Peter Korsgaard <jacmet@sunsite.dk>,
-	Rosen Penev <rosenp@gmail.com>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Song Hui <hui.song_1@nxp.com>,
-	Thomas Petazzoni <thomas.petazzoni@free-electrons.com>,
-	William Breathitt Gray <wbg@kernel.org>
-Subject: [PATCH v2 0/9] gpio: Fix 9 critical and high bugs across GPIO drivers and gpiolib
-Date: Tue,  8 Dec 2026 14:36:20 +0000
-Message-ID: <20261208143729.732005-1-lee@kernel.org>
+	Bartosz Golaszewski <brgl@kernel.org>,
+	"Software, Inc" <source@mvista.com>,
+	Jan Kotas <jank@cadence.com>,
+	Grygorii Strashko <grygorii.strashko@ti.com>,
+	linux-gpio@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/9] gpio: davinci: Validate ngpio against MAX_REGS_BANKS in davinci_gpio_probe()
+Date: Tue,  8 Dec 2026 14:36:21 +0000
+Message-ID: <20261208143729.732005-2-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261208143729.732005-1-lee@kernel.org>
+References: <20261208143729.732005-1-lee@kernel.org>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -86,78 +65,53 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These issues were reported by Sashiko.
+davinci_gpio_probe() validates nirq against MAX_INT_PER_BANK (32) but
+never bounds ngpio against MAX_REGS_BANKS (5, supporting at most 160
+GPIOs).  A larger ti,ngpio value causes out-of-bounds reads past
+offset_array[] and out-of-bounds writes past chips->regs[] and
+chips->context[].
+
+Reject ngpio values greater than MAX_REGS_BANKS * 32 with -EINVAL and
+size offset_array with MAX_REGS_BANKS.
+
+Fixes: 8f7cf8c65746 ("gpio: davinci: Remove gpio2regs function")
+Closes: https://sashiko.dev/#/bug/linux-59cf1b6f-2241-467c-a82a-93a3d1bf5d16
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
 
 v1 => v2:
- - Rebase onto next-20261207
- - Drop gpio-regmap patch (duplicate of Michael Walle's earlier submission)
- - Rewrite gpiolib: acpi fix using scoped_guard(srcu, &gpio_devices_srcu) and __free(gpio_device_put) per Andy Shevchenko
- - Rework gpio: mvebu chained IRQ teardown and drop Stable tag per Andrew Lunn
- - Rework gpio: mpc8xxx to mask GPIO_IMR and guard mpc8xxx_irq_unmask() before free_irq()
- - Collect Acked-by tag from William Breathitt Gray
+ - Rebase onto next-20261207 (no functional change)
 
-Cc: "Software, Inc" <source@mvista.com>
-Cc: Alex Marginean <alexandru.marginean@nxp.com>
-Cc: Andrew Lunn <andrew@lunn.ch>
-Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Arnd Bergmann <arnd@arndb.de>
-Cc: Asmaa Mnebhi <asmaa@nvidia.com>
-Cc: Bartosz Golaszewski <brgl@kernel.org>
-Cc: Breathitt Gray <vilhelm.gray@gmail.com>
-Cc: Grygorii Strashko <grygorii.strashko@ti.com>
-Cc: Heiko Stuebner <heiko@sntech.de>
-Cc: Jan Kotas <jank@cadence.com>
-Cc: Janusz Krzysztofik <jmkrzyszt@gmail.com>
-Cc: Jason Cooper <jason@lakedaemon.net>
-Cc: Jianqun Xu <jay.xu@rock-chips.com>
-Cc: Keerthy <j-keerthy@ti.com>
-Cc: Laurentiu Tudor <Laurentiu.Tudor@nxp.com>
-Cc: Linus Walleij <linusw@kernel.org>
-Cc: linux-acpi@vger.kernel.org
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-gpio@vger.kernel.org
-Cc: linux-rockchip@lists.infradead.org
-Cc: Mary Strodl <mstrodl@csh.rit.edu>
-Cc: Mathias Nyman <mathias.nyman@linux.intel.com>
-Cc: Michael Walle <michael@walle.cc>
-Cc: Mika Westerberg <westeri@kernel.org>
-Cc: Peter Korsgaard <jacmet@sunsite.dk>
-Cc: Rosen Penev <rosenp@gmail.com>
-Cc: Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>
-Cc: Song Hui <hui.song_1@nxp.com>
-Cc: Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
-Cc: William Breathitt Gray <wbg@kernel.org>
+ drivers/gpio/gpio-davinci.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Lee Jones (9):
-  gpio: davinci: Validate ngpio against MAX_REGS_BANKS in
-    davinci_gpio_probe()
-  gpiolib: acpi: Hold gpio_device reference in
-    acpi_dev_gpio_irq_wake_get_by()
-  gpio: mvebu: Clear and synchronise chained IRQ handlers on unbind
-  gpio: rockchip: Unregister gpiochip on pin-range lookup errors
-  gpiolib: Avoid undersized array bitmap in set fastpath
-  gpio: mlxbf2: Embed context save registers to prevent suspend NULL
-    dereference
-  gpio: mpc8xxx: Drop stale remove callback and mask IRQs before
-    free_irq()
-  gpio: mpsse: Allocate DMA-safe buffer in mpsse_write()
-  gpio: pcie-idio-24: Fix COS_ENABLE_RISING bit definition
-
- drivers/gpio/gpio-davinci.c      |   6 +-
- drivers/gpio/gpio-mlxbf2.c       |  14 ++--
- drivers/gpio/gpio-mpc8xxx.c      |  54 ++++++++++------
- drivers/gpio/gpio-mpsse.c        |  12 ++--
- drivers/gpio/gpio-mvebu.c        | 108 ++++++++++++++++++++-----------
- drivers/gpio/gpio-pcie-idio-24.c |   2 +-
- drivers/gpio/gpio-rockchip.c     |  12 ++--
- drivers/gpio/gpiolib-acpi-core.c |  15 +++--
- drivers/gpio/gpiolib.c           |   5 +-
- drivers/gpio/gpiolib.h           |   2 +
- 10 files changed, 147 insertions(+), 83 deletions(-)
-
+diff --git a/drivers/gpio/gpio-davinci.c b/drivers/gpio/gpio-davinci.c
+index 15c6420d25c4..60a044f12750 100644
+--- a/drivers/gpio/gpio-davinci.c
++++ b/drivers/gpio/gpio-davinci.c
+@@ -43,7 +43,9 @@ typedef struct irq_chip *(*gpio_get_irq_chip_cb_t)(unsigned int irq);
+ 
+ #define BINTEN	0x8 /* GPIO Interrupt Per-Bank Enable Register */
+ 
+-static unsigned int offset_array[5] = {0x10, 0x38, 0x60, 0x88, 0xb0};
++static unsigned int offset_array[MAX_REGS_BANKS] = {
++	0x10, 0x38, 0x60, 0x88, 0xb0,
++};
+ 
+ struct davinci_gpio_irq_data {
+ 	void __iomem			*regs;
+@@ -179,6 +181,8 @@ static int davinci_gpio_probe(struct platform_device *pdev)
+ 		return dev_err_probe(dev, ret, "Failed to get the number of GPIOs\n");
+ 	if (ngpio == 0)
+ 		return dev_err_probe(dev, -EINVAL, "How many GPIOs?\n");
++	if (ngpio > MAX_REGS_BANKS * 32)
++		return dev_err_probe(dev, -EINVAL, "Too many GPIOs\n");
+ 
+ 	/*
+ 	 * If there are unbanked interrupts then the number of
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
