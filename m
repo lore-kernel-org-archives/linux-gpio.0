@@ -1,61 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796740664;
-	b=ER8nsYPaPOWcj2F7sBF0aeRE16d2z0/1CcHOcyiuJKVWbEH0C3GFgf/uEto4C8G1xPig
-	 FgnfYh4FD45uAPDwwONi3T0hatMHtQ/jpm/cDPLirg0WD4dS41/RbgB7vx4pf9VztH5oe
-	 lN1MrPom7OnRYVll9Uh+SK8ka2uunibF3PDiSPOb50z88BGW92HHeT4ifvMn+gKINC3or
-	 p+UQc2bhJ47WDuLwuSSyYoOxICaV5tcmJGNODB8miJu2uEz9N9vIDrAaD0jR9tHLuVKEm
-	 nvGSirlRFrcJtuOED7xLcZ9T8vaQllZLvhJCO0dg58xeredvfDZTWW/+VFS7kTtE3yA==
+	t=1796740671;
+	b=fHlZqqwVdeCRX7dtdVRmQPd0Dc9kr8k0pzCWSNTDD+fBU0y7wZP8W768yZP3fk6drzph
+	 iiUxoB+WiuqUWAvqDl7LvOiWlEwjuWZzyuz+q2Dquf/tqweLFoBiTLmLPfdzylnK/MweY
+	 1KWP2fHDx62SrL3ZPIRcqdn4ZoqhTjVWaLXu5c5RJW1NqH1sbiE0ViVALoGDbLs9lxlkM
+	 Ov/f+S3SfwTdPQgp/VuovCGvVNm5RFXdmtGN4ySI5WGpLoGNH7IfmEVYbtNxa/oyood7T
+	 yBB+Gchq99zmGiTdZh/xRCOKM68wcBUMUH7xS53IL8CXTAk9HdUvJ5qfXAy8mR1q8LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796740664;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=mV+qL1XswjJBBiW3XsR1K96pYoRAjoXK+lxQdPcp44A=;
-	b=k5ZYtd5R/9EJ4ksrU3Qtn7u7cZklM5/tS1o3Ivo8elPr5sOIyMk8CyHJewiubtczIlIy
-	 9AYLqBK0pasOCpvl9haE1bRv2AOrTKOxtaEz2bSHuVV9pHdL/2LHQ0Z6pMyGiIJBxPGk9
-	 yt0IqiwCsorxWLD97R9X/WhQy4LS4XFMV4SFPRNMD+Lym2aqk/LlKZYZJlJ9vMEQ92Uyf
-	 n1NIEgw71KnnuwsGBwIOgzVbAM/nE/jQtrrcZ4BZiQ8OSZGE6ab0LwGklfiACMbp+3kAG
-	 30XjbYTRNT/aCsKDivxjIISZHa18XS7HN4ihk8rWUArcntaeCCI3qyAW8DODWTcErkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796740671;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=WwJVggG9LL/8Ccd8wG4A0F+iTw1xgVQjXcuUThK0zrg=;
+	b=niKHdYRJj4MnK6Chz/oP+QicZFfCVAjeY5BedAcpTrDZHOCOCaGqp4xDx45kLv6VpFsm
+	 OTtcpB2MvCIZcnoT35Cym5kGcXKwZn6vYo1x3OUhDorYTyMb6b6mRmt3pWWm8UNB2YpIC
+	 YfcR01ijCAwcXgy960Jzqu3HsvoyrzPiOCcQsVgR6CkO69uXE1mZ/II8wfYJMSiQufx2U
+	 9KmmGpN7m9Ut+4GN7cX4c2kbVtLMzRihNHo1OKV4pcZcO2hQd5Ov9QkxwA0su8HRykWn5
+	 HQuOmkSw8xq2aZlwdz4BIkws8OEI+Bz00pIh7h9pnIQIAsyOU5tpTXFnAxQh58dLmKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NmRLgIes;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k0EtQ8ex;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13630606A31D;
-	Tue,  8 Dec 2026 14:37:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 01124606A32F;
+	Tue,  8 Dec 2026 14:37:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NmRLgIes
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41F091F00936;
-	Tue,  8 Dec 2026 14:37:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k0EtQ8ex
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B89871F00A06;
+	Tue,  8 Dec 2026 14:37:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796740663;
-	bh=mV+qL1XswjJBBiW3XsR1K96pYoRAjoXK+lxQdPcp44A=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NmRLgIesfHgUnzn2nN9SP1T0zkfhPDEV5yKAb3o9khyn8Xi6y2+r169h5YXdXzLSd
-	 sAuHlfuwrZqAt7ePdHCUBu5ltLrQLvhKvCM27tmWF7f7qVyQLeSfTzwfUpnQARc36X
-	 vYLbY6Lxk0zK8Qk7Zcq+eXAfbRiA2PCMhIsxQgzpOMZipzf1N7EgupMb53qWRtlNS4
-	 CImtdzWLvbm7bhUFLFbw0HZ6/mdIJXsQeNPKPkf1+MYntQsp3uCKUay1ZGpqEsRCQC
-	 u7NIGu8XLuji0O6Sj57tLGPXw7ncni8jwfbmsDPmkyNqilRT2ydXfL/iKlnd146EKl
-	 388bZkH7DRFyA==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Keerthy <j-keerthy@ti.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	"Software, Inc" <source@mvista.com>,
-	Jan Kotas <jank@cadence.com>,
-	Grygorii Strashko <grygorii.strashko@ti.com>,
-	linux-gpio@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 1/9] gpio: davinci: Validate ngpio against MAX_REGS_BANKS in davinci_gpio_probe()
-Date: Tue,  8 Dec 2026 14:36:21 +0000
-Message-ID: <20261208143729.732005-2-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261208143729.732005-1-lee@kernel.org>
-References: <20261208143729.732005-1-lee@kernel.org>
+	s=k20260515; t=1796740670;
+	bh=WwJVggG9LL/8Ccd8wG4A0F+iTw1xgVQjXcuUThK0zrg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=k0EtQ8exv4F5ibNjxHm1yoED4kMJaUeY8H9tHWb8Ab8PooxH3LImgnYfn/HAsPjDd
+	 q/jg/+P+18bLsT5pJTMcJxjkI/giAH2rtDBFYC6MfOs/G2wrw/+TrUABeD6IxmTJew
+	 1Ug207unBSwXpZoA5Dhk771hw5raGHJQPrX/Dj3z9ZhKMCZSc6u77Y6wMaIZDnS6gw
+	 pD9bYBHHIqQyhRvP7heddUXvdhH9LD1yN/CTEDsHPJVfKPQtiMgwmfjiJ49Oqi6FNp
+	 I9y+Iofzud+IEgqTO7A9jVGESW6EYW18UGu3K3yD7j3cw6w4pzmfywm01J62CggJ4O
+	 b02mN3El0Yczw==
+Date: Tue, 8 Dec 2026 15:37:46 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: Vasantha Likitha T <vasanthalikitha.tandra@amd.com>, 
+	linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+Subject: Re: [PATCH 2/3] gpio: zynq: Skip register accesses of unused banks
+Message-ID: <2xtqvhozhushqofkygqmdxp663m775k33q3rlouy3yvw3rj5q4@yvytbrzrtrdb>
+References: <20261207-gpio-versal2-v1-0-6339011e1fc5@amd.com>
+ <20261207-gpio-versal2-v1-2-6339011e1fc5@amd.com>
+ <sashiko-outbox-253495@kernel.org>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -65,53 +58,49 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-253495@kernel.org>
 
-davinci_gpio_probe() validates nirq against MAX_INT_PER_BANK (32) but
-never bounds ngpio against MAX_REGS_BANKS (5, supporting at most 160
-GPIOs).  A larger ti,ngpio value causes out-of-bounds reads past
-offset_array[] and out-of-bounds writes past chips->regs[] and
-chips->context[].
+On Mon, Dec 07, 2026 at 07:38:44AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] gpio: zynq: duplicate bank-skipping logic alongside
+>   GPIO_QUIRK_VERSAL
+> --
+> 
+> commit 6037bad498737d8fc6a217b8c0335b2f19e59f7a
+> Author: Vasantha Likitha T <vasanthalikitha.tandra@amd.com>
+> 
+> gpio: zynq: Skip register accesses of unused banks
+> 
+> This commit adds GPIO_QUIRK_SPARSE_BANKS and zynq_gpio_bank_used() so
+> bank-iteration loops skip unused banks with empty pin ranges.
+> 
+> > diff --git a/drivers/gpio/gpio-zynq.c b/drivers/gpio/gpio-zynq.c
+> > index 365c4fcf6d025..78c99dc35c635 100644
+> > --- a/drivers/gpio/gpio-zynq.c
+> > +++ b/drivers/gpio/gpio-zynq.c
+> > @@ -101,6 +101,7 @@
+> >  #define ZYNQ_GPIO_QUIRK_IS_ZYNQ	BIT(0)
+> >  #define GPIO_QUIRK_DATA_RO_BUG	BIT(1)
+> >  #define GPIO_QUIRK_VERSAL	BIT(2)
+> > +#define GPIO_QUIRK_SPARSE_BANKS	BIT(3)
+> 
+> [Severity: Low]
+> Can GPIO_QUIRK_SPARSE_BANKS replace GPIO_QUIRK_VERSAL instead of keeping
+> both bank-skipping mechanisms in all five bank loops?
+> 
+> versal_gpio_def is the only user of GPIO_QUIRK_VERSAL, and its unused banks
+> 1 and 2 are already zero-initialized while banks 0 and 3 have
+> bank_max > bank_min.
+> 
+> Switching versal_gpio_def to GPIO_QUIRK_SPARSE_BANKS visits the exact same
+> banks (0 and 3) without affecting pmc_gpio_def, allowing GPIO_QUIRK_VERSAL
+> and VERSAL_UNUSED_BANKS to be removed from all five loops.
+>
 
-Reject ngpio values greater than MAX_REGS_BANKS * 32 with -EINVAL and
-size offset_array with MAX_REGS_BANKS.
+Hi Vasantha! Do you want to address this or prefer to keep it as is? I
+don't mind either way.
 
-Fixes: 8f7cf8c65746 ("gpio: davinci: Remove gpio2regs function")
-Closes: https://sashiko.dev/#/bug/linux-59cf1b6f-2241-467c-a82a-93a3d1bf5d16
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
-
-v1 => v2:
- - Rebase onto next-20261207 (no functional change)
-
- drivers/gpio/gpio-davinci.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/gpio/gpio-davinci.c b/drivers/gpio/gpio-davinci.c
-index 15c6420d25c4..60a044f12750 100644
---- a/drivers/gpio/gpio-davinci.c
-+++ b/drivers/gpio/gpio-davinci.c
-@@ -43,7 +43,9 @@ typedef struct irq_chip *(*gpio_get_irq_chip_cb_t)(unsigned int irq);
- 
- #define BINTEN	0x8 /* GPIO Interrupt Per-Bank Enable Register */
- 
--static unsigned int offset_array[5] = {0x10, 0x38, 0x60, 0x88, 0xb0};
-+static unsigned int offset_array[MAX_REGS_BANKS] = {
-+	0x10, 0x38, 0x60, 0x88, 0xb0,
-+};
- 
- struct davinci_gpio_irq_data {
- 	void __iomem			*regs;
-@@ -179,6 +181,8 @@ static int davinci_gpio_probe(struct platform_device *pdev)
- 		return dev_err_probe(dev, ret, "Failed to get the number of GPIOs\n");
- 	if (ngpio == 0)
- 		return dev_err_probe(dev, -EINVAL, "How many GPIOs?\n");
-+	if (ngpio > MAX_REGS_BANKS * 32)
-+		return dev_err_probe(dev, -EINVAL, "Too many GPIOs\n");
- 
- 	/*
- 	 * If there are unbanked interrupts then the number of
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+Bart
