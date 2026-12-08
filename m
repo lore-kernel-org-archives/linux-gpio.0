@@ -1,84 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796755459;
-	b=nTYbn7YXqydUdvP7V5JIm0RH0vgAoDkrKyvTkzkpUz94REiLfXfQ2LRT82dRqf2A606e
-	 XFNp346u+rmDOD5dXyN8b53mztQruPTA4+qj7uns7Pkp+xGJGxYMuvdFeJpznPqwshkMJ
-	 hdT6PBhPuIaNbehw/B7Ux0nbOcu6ctyJbSUH4K4m2yhGa5QZEG1kBzIuN/DEHSEn/W1Mb
-	 ra/lxKYnfL5ACPqhMixsecF3sLkZ1jH7K/pTBY9+dqyCLARO8fTORutMev14Sq/UmyN/g
-	 i60cvXZDIl9lFsaQqvlU7Lb5oMfOh5QW+3tBgJ92Vg0evopuYh1KhDKzKieaOQGB3+g==
+	t=1796755508;
+	b=Tbkf+QkKc6Bvdv/EdfjM3+0+PUOyznsuXLi02D7Sw1jk22TVhKaivd1eRprx6DxKdkoL
+	 6UP/k6uF7gF5cYyh6ag5IyPNePl6J8nCWfPD6o7gRR28Y+1ATHyl06GPrM2uQNis4rTbG
+	 HNda19Haj5kyQgU0WSEz3ZcRcmLlXcNEFH9lv7VLGrQtSTmZfSNu4QVbnjK06pfF0v5Qp
+	 qfVB/i+pBv5sl/tKNI6kY5Q1gzq3JUQp+84123aMBVSdbVHpPxQ3UXzrQuB5HtRoVcx8t
+	 HuxJ3lGoSa9gQ8/yQxyXZE8MOtzmRqPLu7Wil2SUP+uCllhcgx5EEH7QDmL03DvaJUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796755459;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=HqFD/oYwT39CgkFTi/7EX6EI/HRzntoN62+B9cXB/pI=;
-	b=l3Ji2fHh2w3RHY1O1DXf0g0GWYjbMD96hYSp8BnUNrsGds1/DddUFW0Zlm0GSS05sN4g
-	 6vskFzgifIXxf7qmHgIz8HP/c3hJT2ZWu7785V8CK7RpxU9tKjlF6Gs7eFcFFOSY0tpu4
-	 c9ffIWRkTgQ5aGU3sDKaRfLgZZzgzL8en3xbs+KCrEY5oa+yiTEwS3sqPdE6L/u/u55wW
-	 YU2C4OL1FtD100cBECG5kEapjGD+F/lJ5XJKOwzTgJ/IjkGV+j39wb0IXXPVDLAssFjPj
-	 J77xfEIPzVE0vNySsEAMcMtUevF9aqIG7O0l4mPM4RHK1pvIjOZi3V7/1rDAG9vbkYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796755508;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=PlTf/yWMLzmTf1uyFJrPHtpFeDtMKSxBLEHbVj5GHvI=;
+	b=cfS/bj2EZ+CSLTDl9Hu8c7ha0D6rMToWHn4l87BLz/2yOe2XD+oOpgT9kHDVqwmpyKxY
+	 /o5AspO3ID+KmQ7i6oB3+CRfV6khPg/ZugwGeSE7vsDcj8Tt0QANVtYR9/y06Al8TsYXG
+	 jofhfTyAAYk4Egh2uGOTvkWlUOdS31qbkqhybr4VpbGs9dMxI1pJMKj8n6KLVxSIEvZqi
+	 Fk+9Qd2kZL/9WvRoepU9Lnat9Pp7uNWYaGoxAlayBOpzN5Fl0Fc2S790Zi391Gn7DjZjR
+	 UNdRtawoEC7JCgCf/yuA8bijetH715ONFkjAkqJtZY7GKRYm1UDJ0FZ9rMgFRRfdNsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FYKHcHJA;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dFmn/ulb";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7D98606A32F
-	for <linux-gpio@vger.kernel.org>; Tue,  8 Dec 2026 18:44:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7D98606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95D0E606A32D;
+	Tue,  8 Dec 2026 18:45:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FYKHcHJA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796755458; x=1828291458;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=HqFD/oYwT39CgkFTi/7EX6EI/HRzntoN62+B9cXB/pI=;
-  b=FYKHcHJAhtgiPPoXZImYSM1ZHDeZZwlmo+qxnLVzAMOthAh21W0PksFi
-   1bapxdj7ImHDnjqpfYYN+BQecnz0qeaCzUXRSqvCN0ay1MKP+Q7Ul47yj
-   xgJ5qL9QcUlW3kjF2fh1U+v4Aae8kmE6De/qeFkm8cpUqCmyGfM7XIL7I
-   nGlbvivOEQtFQ7kb1iDwWnyGj/4zQ99hU4tKtyBZV1LnqdLupc5FP/Vkf
-   eghN1YjAfUuS4EyJ2lW8Gw/LhtacTC/0OBjCiWCf28m727hngPstLrvrE
-   WrVHAQrkTNKwihO4RIc28ulRFen2ecGyYiLNjwj3u3OXhMygXzZFFb1uc
-   w==;
-X-CSE-ConnectionGUID: jJ5lxTB1R+qqCzA/3f0oaQ==
-X-CSE-MsgGUID: zRnhnk1mQzmwJ+9xlt0Lkg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5719851"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5719851"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 10:44:17 -0800
-X-CSE-ConnectionGUID: QHd57iajTGmQogvH/9CErw==
-X-CSE-MsgGUID: H5xkGOs6QqqoHaFEcERVBQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15000541"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa006.jf.intel.com with ESMTP; 08 Dec 2026 10:44:15 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1003)
-	id 98AA49E; Tue, 08 Dec 2026 19:44:13 +0100 (CET)
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Lee Jones <lee@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	linux-gpio@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Cc: Bartosz Golaszewski <brgl@kernel.org>,
-	Jacky Huang <ychuang3@nuvoton.com>,
-	Shan-Chun Hung <schung@nuvoton.com>
-Subject: [PATCH v2 3/4] pinctrl: ma35: Replace open coded fwnode_is_gpiochip()
-Date: Tue,  8 Dec 2026 19:35:12 +0100
-Message-ID: <20261208184412.470788-4-andriy.shevchenko@linux.intel.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261208184412.470788-1-andriy.shevchenko@linux.intel.com>
-References: <20261208184412.470788-1-andriy.shevchenko@linux.intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dFmn/ulb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02B7D1F00936;
+	Tue,  8 Dec 2026 18:45:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796755508;
+	bh=PlTf/yWMLzmTf1uyFJrPHtpFeDtMKSxBLEHbVj5GHvI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=dFmn/ulbs8Db/0+UEwy+lVIFMHg99D5LLjJ1I3b85s1brzdJe5LbT/tNTukrGq68H
+	 DUvMpBlU625/Fhco/7gPNmOn2R7LwtswRMaB0E22Xkw4GcaDU3hgWvcaJg7uYYAIQy
+	 X/RaaX10/9XdyfLk1LhI5UnUA5FWEtXKuBeDVrKbrahvg5NokCgP6Hjivf3VPdyePM
+	 bcgSBuw+1UO2lch9k8Td1VvawXWJ5mpzoTlr0JfH0WMG5hMZpGTahU6GhX02eFsX4I
+	 ZEcRqhOzB7dZk/Eh4pdV1/etAKl16axicClCe3KtEAm2FrJpVyBosCbbqSLKI5d2Zj
+	 aWfNNwftZIvQg==
+Message-ID: <sashiko-outbox-257268@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 4/6] reset: Add Cortina Systems CS7542 global reset
+ controller
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Fil Dunsky" <filipp.dunsky@gmail.com>
+Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261208-cs7542-syscon-v7-4-94bc3b586968@gmail.com>
+References: <20261208-cs7542-syscon-v7-0-94bc3b586968@gmail.com>
+ <20261208-cs7542-syscon-v7-4-94bc3b586968@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -88,39 +61,46 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 08 Dec 2026 18:45:07 +0000
 
-Since GPIOLIB provides a helper, no need to open code it, hence
-replace that piece by fwnode_is_gpiochip().
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] reset: cs7542: missing architecture or COMPILE_TEST Kconfig
+  dependency
+--
 
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
----
- drivers/pinctrl/nuvoton/pinctrl-ma35.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+commit 1994828b4e428f502c98dea9ab9f441e3c054609
+Author: Fil Dunsky <filipp.dunsky@gmail.com>
 
-diff --git a/drivers/pinctrl/nuvoton/pinctrl-ma35.c b/drivers/pinctrl/nuvoton/pinctrl-ma35.c
-index c20350bc1cdb..7fcdb54baaee 100644
---- a/drivers/pinctrl/nuvoton/pinctrl-ma35.c
-+++ b/drivers/pinctrl/nuvoton/pinctrl-ma35.c
-@@ -1130,7 +1130,7 @@ static int ma35_pinctrl_probe_dt(struct platform_device *pdev, struct ma35_pinct
- 	int ret;
- 
- 	device_for_each_child_node(dev, child) {
--		if (fwnode_property_present(child, "gpio-controller"))
-+		if (fwnode_is_gpiochip(child))
- 			continue;
- 
- 		npctl->nfunctions++;
-@@ -1151,7 +1151,7 @@ static int ma35_pinctrl_probe_dt(struct platform_device *pdev, struct ma35_pinct
- 		return -ENOMEM;
- 
- 	device_for_each_child_node(dev, child) {
--		if (fwnode_property_present(child, "gpio-controller"))
-+		if (fwnode_is_gpiochip(child))
- 			continue;
- 
- 		ret = ma35_pinctrl_parse_functions(child, npctl, idx++);
--- 
-2.50.1
+reset: Add Cortina Systems CS7542 global reset controller
 
+This commit adds a reset controller driver for the Cortina Systems CS7542
+SoC using the shared syscon regmap to manage PCIe, network engine, and
+flash reset lines.
+
+> diff --git a/drivers/reset/Kconfig b/drivers/reset/Kconfig
+> index eda9c698a95f3..544cb79fac336 100644
+> --- a/drivers/reset/Kconfig
+> +++ b/drivers/reset/Kconfig
+> @@ -73,6 +73,16 @@ config RESET_BRCMSTB_RESCAL
+>  	  This enables the RESCAL reset controller for SATA, PCIe0, or PCIe1 on
+>  	  BCM7216 or the BCM2712.
+> =20
+> +config RESET_CS7542
+> +	tristate "Cortina Systems CS7542 reset controller"
+> +	depends on OF && HAS_IOMEM
+> +	select MFD_SYSCON
+
+[Severity: Low]
+Should RESET_CS7542 have an architecture or COMPILE_TEST dependency?
+
+With only OF && HAS_IOMEM, this CS7542-specific driver is exposed on all
+non-ARM OF configurations even when COMPILE_TEST is disabled, unlike other
+SoC-specific entries in drivers/reset/Kconfig (for example RESET_INTEL_GW).
+Since ARCH_CORTINA_ACCESS does not exist in arch/ yet, adding
+"depends on ARM || COMPILE_TEST" would keep the driver selectable on ARM
+without exposing it on unrelated architectures.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-cs7542-sys=
+con-v7-0-94bc3b586968@gmail.com?part=3D4
