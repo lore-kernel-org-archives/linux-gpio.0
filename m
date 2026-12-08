@@ -1,75 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796685555;
-	b=4j8OWeWGnM1P+Eh8ytG9SCZ60j+MEz4D7WPI0KyuRUyOeV9QATIsCAmJzZbmlzUiMF2P
-	 hxQI61GYrBIqY1o3AEv2UJjVvTilI2JlSNj2CGLHjWZQod6ZphNfN+T95oOYI5pJ8Sd9c
-	 wR1mxVG1wo7+A4uKTAEOkD+3IXlhmQ+QGHaXs4aoEWAQUq36G2SBsfkQj2m+LqYBZDlb8
-	 Otc0pEG8K3BCweBQC8s2w0GNaXiVNLKgI2oKgURn4nbB40gehqSWSo2DDY8yWv787sgs9
-	 Tc1jy3tmiCDCU0C0JgSf5cjQPCalLbqSrCwEkXPNYu5J43dL7jsaWm1K1sisgquSWBQ==
+	t=1796689431;
+	b=GUU19A0Tb2cP8B5Zsrx8gYngqeCqT64DSXOJ7r1b74sb72R3ly05x0tRhc24uPnNyIpr
+	 KSMpIViBNdpPApcNo6uHzJy1wdlrxtGgH9dbGkIx+O4t9jaSn8Uv0O4ZAKsb8ticGbTac
+	 SBzl0kltCRItwSrW/gtk4VzNtM2YMDBvVHTF9OSGS4Sy6FyzyJIUSpJpBa28eUdIMUJog
+	 iZroMF0AyeTNdXirfFQFqbMmiWY+/qXDBiLCWwyzHRKmSQf5u8HFILtBYywzlfSzHTZO4
+	 +orUfdjxqlDWfPSV60KZtaPCkPKkMqh3EUF0mXXNhHXpRoAboNxGCbGLKxVEI+TihZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796685555;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=upiJRY48a3cyAN9rxbjOnbAZuGEMZoKJson4onLKSy0=;
-	b=K2w34Ap4BlJS+MGzK132d8C+dFPAffqloPZmGXlrkEEwUah3JhbaKH8nmbJBgxRiWDnT
-	 rDtTrp5CO5iTPl9sgI+YtZI43/B1owhybwqSjmqa5HeUTspyTdxMa9ztQWdPb+o8ZpBO8
-	 /gEX054tgDMxTvtm13b7OtNEHc98bqP7Low0qiBMM4R/B1cIQ2WX35V3Ru6r4LEQ8sTl7
-	 KYpTmiO4dapHYbuYQBQM4phujqHAABPiGUgIs1/8EElctQXCWzloFx+5PC3VBd0RFy6/h
-	 CR2vysRP0LXxVj/TIOj574zHaK1nClvjdJKZzeLz9EJErTGmaL6Fj/kABxWmkG31DSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796689431;
+	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=7+h3fM4eX21PgER4PLLVTL2qCkgQ9k6orVJ0KcCd5uU=;
+	b=T6wXsZAvwnOxUL4J/oNiEIIzyfYWlNtwuU3UHFhqxzEBHf29s4sJaOfR0BSoDTSYZSUA
+	 RBGQWh1xGM3TL/L+v/weaqNoSGZOONeoZWNdXYTo+hnAO1c3J6CBGStF6ISnvuaIQJ/S+
+	 2XdMde1RXsGFPy+ziR4mUL0VKFe1+jJdsUbF/NrozhMtUUTBi2yA3ZbEslWYXA/ONOJNL
+	 JCgvU5KvxAeySgf7xg0LpByTxgn2x0zUuJnRjYKAozKZWifTycr2M1jUpOS6pRmd2nHO7
+	 AaTA1lQuhS8VcICJ2gPWS4STAkGZH2qowzhvWaJBaiGieX5W8Ce4YcwQkQ2U/5czmBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQ6quY4B;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oDXTl2v3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE19E606A69A;
-	Mon,  7 Dec 2026 23:19:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33884606A31D
+	for <linux-gpio@vger.kernel.org>; Tue,  8 Dec 2026 00:23:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQ6quY4B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C20101F00A15;
-	Mon,  7 Dec 2026 23:19:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oDXTl2v3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E75DF1F00A04
+	for <linux-gpio@vger.kernel.org>; Tue,  8 Dec 2026 00:23:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796685555;
-	bh=upiJRY48a3cyAN9rxbjOnbAZuGEMZoKJson4onLKSy0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gQ6quY4B+zGAO3DY76k8RxAhf0oFLUXdtIsYjhCnMc1YIJjPA8zXzNhMTXrSWPJlO
-	 4iMk8qp7M8gForAe3CTsAM0FwWdqKdxTCAXKWbebJTNwdbfIiCzuoNdQ51x+aEqc2s
-	 blg4kEQ8S7yuSLMXfnO18iHcj4KdCKKdo3yIMROStxQZNSQdWHprl8TczwBa9HAX5m
-	 7Q9tiDQ77QJGHhixS2rY87WQDp+KOJVMUEMjvs3oLW23/j0mg1PsbrJFR/fhOHzt+h
-	 ZH0S6L1l6SPVaI+D6xAvEG4m7+6NsBFvTnifHUpIfO9wse/ny0fMniuET6NCDkAuhy
-	 BhkApFx0+zQiQ==
-From: Bjorn Andersson <andersson@kernel.org>
-To: Bjorn Helgaas <bhelgaas@google.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Michael Walle <mwalle@kernel.org>,
-	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Cc: Alex Elder <elder@riscstar.com>,
-	Daniel Thompson <daniel@riscstar.com>,
-	Sushrut Shree Trivedi <sushrut.trivedi@oss.qualcomm.com>,
-	linux-pci@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>
-Subject: Re: (subset) [PATCH v5 5/5] arm64: dts: qcom: qcs6490-rb3gen2: Enable TC9563 embedded GPIO controller
-Date: Mon,  7 Dec 2026 17:18:48 -0600
-Message-ID: <179668553318.339392.18134961002999108951.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20260909-pci-tc9563-aux-v5-5-c9b33f56c8d3@oss.qualcomm.com>
-References: <20260909-pci-tc9563-aux-v5-5-c9b33f56c8d3@oss.qualcomm.com>
+	s=k20260515; t=1796689430;
+	bh=7+h3fM4eX21PgER4PLLVTL2qCkgQ9k6orVJ0KcCd5uU=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=oDXTl2v3HiCxByx3ijt2Ze2CfRPzguO4Hh7qbs4+rkC3/oCOrvsrSPgxbPlXghdR/
+	 gQjk+oo+TgF999RK8jjvr3ajEs/p/RlaVftq/eDvg5KWEfZgAdvbWNLwkr0EX/h4Cd
+	 bv0ehJr6MBqsh3+VMesI6Th1pLImroozz3U/iSB9DvlDs7LdjMqDLJiqc2N2huogYN
+	 nbf/txoS7nNFwh6YqLSpzb9QsA2GvKmm5XdMETklg8tu0JJ1SiU/ZMNB22SBVsKC39
+	 rmz5rDmvfJjpH7i2BV4k3vAMLLF5/8SZ3ejhS33LaYsKuoFW2AZypCgkqClBC7RArO
+	 eHrwB0GPIh0VA==
+Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3b0310a1be0so10209351fa.0
+        for <linux-gpio@vger.kernel.org>; Mon, 07 Dec 2026 16:23:50 -0800 (PST)
+X-Gm-Message-State: AB4q+uGQFsu84pbfCw0kZGxMMS7NaDq6JTZAuihyDem6Ntw8bcQWLCF5
+	y6BDtwIcAOZr4BDMUURA3Uo8wJTJE5nNLAl3D9QEYqUEhkGKTHqUtsWS/Cb+AoboRD5TwMc+T9Y
+	d0g6eoquOAAQkuOIIc4TlcvXwG+SdL74=
+X-Received: by 2002:a2e:8949:0:b0:3b0:10d3:260b with SMTP id
+ 38308e7fff4ca-3b010d32ccemr15584821fa.9.1796689429739; Mon, 07 Dec 2026
+ 16:23:49 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -79,27 +58,40 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+References: <cover.1796654955.git.geert+renesas@glider.be>
+In-Reply-To: <cover.1796654955.git.geert+renesas@glider.be>
+From: Linus Walleij <linusw@kernel.org>
+Date: Tue, 8 Dec 2026 01:23:36 +0100
+X-Gmail-Original-Message-ID: <CAD++jLm=WF54Af+mhC4exQQ_+Q9Cdqsr=nWtUnoxyGOqbpwtvg@mail.gmail.com>
+X-Gm-Features: Aa3M54pDrS6u1fXg4Ek4La94pAnGgIgPvsIc4VrBBo86OD0QiD6r1H2K4o7vaes
+Message-ID: <CAD++jLm=WF54Af+mhC4exQQ_+Q9Cdqsr=nWtUnoxyGOqbpwtvg@mail.gmail.com>
+Subject: Re: [GIT PULL] pinctrl: renesas: Updates for v7.5 (take two)
+To: Geert Uytterhoeven <geert@kernel.org>
+Cc: linux-gpio@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
+	Geert Uytterhoeven <geert+renesas@glider.be>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+On Mon, Dec 7, 2026 at 3:59=E2=80=AFPM Geert Uytterhoeven <geert@kernel.org=
+> wrote:
 
-On Wed, 09 Sep 2026 16:55:57 +0200, Lorenzo Bianconi wrote:
-> The Toshiba TC9563 PCIe switch embeds a GPIO controller providing 37 GPIO
-> lines. The controller is registered as an auxiliary device by the TC9563
-> power controller driver and accessed through the same i2c device.
-> 
-> Describe the switch node itself as the embedded GPIO controller and us
-> it to drive the PERST# reset lines of the two external downstream port
-> (pcie@1,0 and pcie@2,0), as expected by the TC9563 power controller after
-> switching to the GPIO descriptor API for per-port resets.
-> 
-> [...]
+> The following changes since commit b2a4ca3e3d4af9a3a1e02acdc934b3702ff8ff=
+de:
+>
+>   pinctrl: renesas: rza1: Put fwnode after parsing gpio-ranges (2026-11-1=
+6 09:39:17 +0100)
+>
+> are available in the Git repository at:
+>
+>   git://git.kernel.org/pub/scm/linux/kernel/git/geert/renesas-drivers.git=
+ tags/renesas-pinctrl-for-v7.5-tag2
+>
+> for you to fetch changes up to 370881a01b26ab5939f3e328d21953c5f4cb0a5c:
+>
+>   pinctrl: renesas: rzn1: Use devm_clk_get_enabled() in rzn1_pinctrl_prob=
+e() (2026-11-30 10:00:38 +0100)
 
-Applied, thanks!
+Pulled in, thanks Geert!
 
-[5/5] arm64: dts: qcom: qcs6490-rb3gen2: Enable TC9563 embedded GPIO controller
-      commit: be6040f6be8a9a770185248746c2e1b5a111b716
-
-Best regards,
--- 
-Bjorn Andersson <andersson@kernel.org>
+Yours,
+Linus Walleij
