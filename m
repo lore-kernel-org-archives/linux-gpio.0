@@ -1,54 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796740671;
-	b=fHlZqqwVdeCRX7dtdVRmQPd0Dc9kr8k0pzCWSNTDD+fBU0y7wZP8W768yZP3fk6drzph
-	 iiUxoB+WiuqUWAvqDl7LvOiWlEwjuWZzyuz+q2Dquf/tqweLFoBiTLmLPfdzylnK/MweY
-	 1KWP2fHDx62SrL3ZPIRcqdn4ZoqhTjVWaLXu5c5RJW1NqH1sbiE0ViVALoGDbLs9lxlkM
-	 Ov/f+S3SfwTdPQgp/VuovCGvVNm5RFXdmtGN4ySI5WGpLoGNH7IfmEVYbtNxa/oyood7T
-	 yBB+Gchq99zmGiTdZh/xRCOKM68wcBUMUH7xS53IL8CXTAk9HdUvJ5qfXAy8mR1q8LA==
+	t=1796740682;
+	b=IJHLZ/gPhc+XTzetW0Myx7RGkem86gifCZSwARggg+dSHeA4hZj51yIH8Phc5ExyhB+R
+	 tZbcB5zs9cGaAh5dJa5Mk9eygH/Gm8/mAEcQo3eLIaBFf9G0brVCOaK1oN+GndgCH3xjW
+	 tqfojasgg85ON/NTbxWuMnZZ9IZqslu6FKfPo+YBi0zbRxC8PklzA/h1Lvn1CJyyI9BmH
+	 HntARMw133Qs0AxUyrve7F8duZ8pihQuVp/1/sqvmGsju6YwdkTvPw4jeZ9xGFvNt6b9o
+	 yBxSP8942E+y12GSF7SNUOGqqQXJ5RYEJD/qcyqnP9/g21ZdXXJCRFs9VzkB6+1h3dQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796740671;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=WwJVggG9LL/8Ccd8wG4A0F+iTw1xgVQjXcuUThK0zrg=;
-	b=niKHdYRJj4MnK6Chz/oP+QicZFfCVAjeY5BedAcpTrDZHOCOCaGqp4xDx45kLv6VpFsm
-	 OTtcpB2MvCIZcnoT35Cym5kGcXKwZn6vYo1x3OUhDorYTyMb6b6mRmt3pWWm8UNB2YpIC
-	 YfcR01ijCAwcXgy960Jzqu3HsvoyrzPiOCcQsVgR6CkO69uXE1mZ/II8wfYJMSiQufx2U
-	 9KmmGpN7m9Ut+4GN7cX4c2kbVtLMzRihNHo1OKV4pcZcO2hQd5Ov9QkxwA0su8HRykWn5
-	 HQuOmkSw8xq2aZlwdz4BIkws8OEI+Bz00pIh7h9pnIQIAsyOU5tpTXFnAxQh58dLmKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796740682;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=94yrUL174QL3QG2yTJQSSEMNOTfTZdgqiubQ6XXuDh4=;
+	b=EFhld6afSRTXJEnPOdoeePWslhn1pXEPdDSEZQDiEB5idMncs8P0IPji4n4shtbE099E
+	 FjdXl2UpCiYbRXmTr6dI+oOC3/t+FOnYefS8P7R9MEc9MnKOdXF0XLzmA8qna++c8x3IO
+	 PLZnBqte6r/5gfY6fU9XHPhuYVMRM2zk5onOsQRcZfGPJv495uBrDBHpyysPkeYZXzia1
+	 u8zliqI5InOcOfaxajZ87PHz8Dzo4Vb9TTxO2JcdobwzgmSV94dVvO2aU6+9u/DIgg1kU
+	 C4GKmRbyPMatU5qkZVK7LZSYDGLsV/5WxzqmMyE3mopiSZIUTxo/9x7zyx1HQj24XOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k0EtQ8ex;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iWiBYWcO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 01124606A32F;
-	Tue,  8 Dec 2026 14:37:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 492A5606A31D;
+	Tue,  8 Dec 2026 14:38:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k0EtQ8ex
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B89871F00A06;
-	Tue,  8 Dec 2026 14:37:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iWiBYWcO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7661C1F00936;
+	Tue,  8 Dec 2026 14:38:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796740670;
-	bh=WwJVggG9LL/8Ccd8wG4A0F+iTw1xgVQjXcuUThK0zrg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=k0EtQ8exv4F5ibNjxHm1yoED4kMJaUeY8H9tHWb8Ab8PooxH3LImgnYfn/HAsPjDd
-	 q/jg/+P+18bLsT5pJTMcJxjkI/giAH2rtDBFYC6MfOs/G2wrw/+TrUABeD6IxmTJew
-	 1Ug207unBSwXpZoA5Dhk771hw5raGHJQPrX/Dj3z9ZhKMCZSc6u77Y6wMaIZDnS6gw
-	 pD9bYBHHIqQyhRvP7heddUXvdhH9LD1yN/CTEDsHPJVfKPQtiMgwmfjiJ49Oqi6FNp
-	 I9y+Iofzud+IEgqTO7A9jVGESW6EYW18UGu3K3yD7j3cw6w4pzmfywm01J62CggJ4O
-	 b02mN3El0Yczw==
-Date: Tue, 8 Dec 2026 15:37:46 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Vasantha Likitha T <vasanthalikitha.tandra@amd.com>, 
-	linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-Subject: Re: [PATCH 2/3] gpio: zynq: Skip register accesses of unused banks
-Message-ID: <2xtqvhozhushqofkygqmdxp663m775k33q3rlouy3yvw3rj5q4@yvytbrzrtrdb>
-References: <20261207-gpio-versal2-v1-0-6339011e1fc5@amd.com>
- <20261207-gpio-versal2-v1-2-6339011e1fc5@amd.com>
- <sashiko-outbox-253495@kernel.org>
+	s=k20260515; t=1796740682;
+	bh=94yrUL174QL3QG2yTJQSSEMNOTfTZdgqiubQ6XXuDh4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=iWiBYWcOVMnP3XWAw2erVEfDh9b1kCsapOFEVpoulZCZTnV3fFLo6d17pNbYdb4b0
+	 9WxIF7vY/BQ4vPw3wCDwpiYqukb1ehQwSDq/xbCt7nM4zRGWhFQs2dYwnV9vjz/fOd
+	 1LGbq6UJpnHBHdhJNCsgtj68dZ3cQarHOVXyBrKeov0aptZPzoS5ULzgH1AWUde0KB
+	 GzKU5jthcFcpleE/2n2kAYdg/KIG5XikBYpFI+NZgON3xxVrsBzr3YARWvHNzcLPfy
+	 K+x3ycboThbuZ8LN1tNTsSzTohXrydSPm56cq6yRMhUCIvsNVztPHQIw+7V4+XtA4/
+	 4IWFAQNlrV00g==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Mika Westerberg <westeri@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Mathias Nyman <mathias.nyman@linux.intel.com>,
+	linux-gpio@vger.kernel.org,
+	linux-acpi@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 2/9] gpiolib: acpi: Hold gpio_device reference in acpi_dev_gpio_irq_wake_get_by()
+Date: Tue,  8 Dec 2026 14:36:22 +0000
+Message-ID: <20261208143729.732005-3-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261208143729.732005-1-lee@kernel.org>
+References: <20261208143729.732005-1-lee@kernel.org>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -58,49 +65,86 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-253495@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 07, 2026 at 07:38:44AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] gpio: zynq: duplicate bank-skipping logic alongside
->   GPIO_QUIRK_VERSAL
-> --
-> 
-> commit 6037bad498737d8fc6a217b8c0335b2f19e59f7a
-> Author: Vasantha Likitha T <vasanthalikitha.tandra@amd.com>
-> 
-> gpio: zynq: Skip register accesses of unused banks
-> 
-> This commit adds GPIO_QUIRK_SPARSE_BANKS and zynq_gpio_bank_used() so
-> bank-iteration loops skip unused banks with empty pin ranges.
-> 
-> > diff --git a/drivers/gpio/gpio-zynq.c b/drivers/gpio/gpio-zynq.c
-> > index 365c4fcf6d025..78c99dc35c635 100644
-> > --- a/drivers/gpio/gpio-zynq.c
-> > +++ b/drivers/gpio/gpio-zynq.c
-> > @@ -101,6 +101,7 @@
-> >  #define ZYNQ_GPIO_QUIRK_IS_ZYNQ	BIT(0)
-> >  #define GPIO_QUIRK_DATA_RO_BUG	BIT(1)
-> >  #define GPIO_QUIRK_VERSAL	BIT(2)
-> > +#define GPIO_QUIRK_SPARSE_BANKS	BIT(3)
-> 
-> [Severity: Low]
-> Can GPIO_QUIRK_SPARSE_BANKS replace GPIO_QUIRK_VERSAL instead of keeping
-> both bank-skipping mechanisms in all five bank loops?
-> 
-> versal_gpio_def is the only user of GPIO_QUIRK_VERSAL, and its unused banks
-> 1 and 2 are already zero-initialized while banks 0 and 3 have
-> bank_max > bank_min.
-> 
-> Switching versal_gpio_def to GPIO_QUIRK_SPARSE_BANKS visits the exact same
-> banks (0 and 3) without affecting pmc_gpio_def, allowing GPIO_QUIRK_VERSAL
-> and VERSAL_UNUSED_BANKS to be removed from all five loops.
->
+acpi_dev_gpio_irq_wake_get_by() obtains a descriptor from
+__acpi_find_gpio() without holding gpio_devices_srcu or acquiring a
+reference to desc->gdev.  Because acpi_get_gpiod() releases its
+gpio_device reference before returning, a concurrent GPIO controller
+unbind can free gdev and gdev->descs before gpiod_to_irq() and the
+subsequent descriptor configuration helpers run.
 
-Hi Vasantha! Do you want to address this or prefer to keep it as is? I
-don't mind either way.
+Expose gpio_devices_srcu internally within gpiolib, guard the
+__acpi_find_gpio() lookup with gpio_devices_srcu, and acquire a scoped
+gpio_device reference via gpio_device_get() before leaving the SRCU
+read-side critical section.
 
-Bart
+Fixes: e348544f7994 ("gpio: protect the list of GPIO devices with SRCU")
+Closes: https://sashiko.dev/#/bug/linux-97d822c4-1532-47ad-ab8d-717448607bc1
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+
+v1 => v2:
+ - Rewrite using scoped_guard(srcu, &gpio_devices_srcu) and __free(gpio_device_put) per Andy Shevchenko
+
+ drivers/gpio/gpiolib-acpi-core.c | 15 +++++++++++----
+ drivers/gpio/gpiolib.c           |  2 +-
+ drivers/gpio/gpiolib.h           |  2 ++
+ 3 files changed, 14 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/gpio/gpiolib-acpi-core.c b/drivers/gpio/gpiolib-acpi-core.c
+index f94f456dbe5f..4737963e9acb 100644
+--- a/drivers/gpio/gpiolib-acpi-core.c
++++ b/drivers/gpio/gpiolib-acpi-core.c
+@@ -1029,10 +1029,17 @@ int acpi_dev_gpio_irq_wake_get_by(struct acpi_device *adev, const char *con_id,
+ 		struct acpi_gpio_info info = {};
+ 		struct gpio_desc *desc;
+ 
+-		/* Ignore -EPROBE_DEFER, it only matters if idx matches */
+-		desc = __acpi_find_gpio(fwnode, con_id, i, true, &info);
+-		if (IS_ERR(desc) && PTR_ERR(desc) != -EPROBE_DEFER)
+-			return PTR_ERR(desc);
++		struct gpio_device *gdev __free(gpio_device_put) = NULL;
++		scoped_guard(srcu, &gpio_devices_srcu) {
++			desc = __acpi_find_gpio(fwnode, con_id, i, true, &info);
++			if (IS_ERR(desc)) {
++				/* Ignore -EPROBE_DEFER, it only matters if idx matches */
++				if (PTR_ERR(desc) != -EPROBE_DEFER)
++					return PTR_ERR(desc);
++			} else {
++				gdev = gpio_device_get(desc->gdev);
++			}
++		}
+ 
+ 		if (info.gpioint && idx++ == index) {
+ 			unsigned long lflags = GPIO_LOOKUP_FLAGS_DEFAULT;
+diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
+index fe2d67c5f8a4..972d1efd36af 100644
+--- a/drivers/gpio/gpiolib.c
++++ b/drivers/gpio/gpiolib.c
+@@ -102,7 +102,7 @@ static LIST_HEAD(gpio_devices);
+ /* Protects the GPIO device list against concurrent modifications. */
+ static DEFINE_MUTEX(gpio_devices_lock);
+ /* Ensures coherence during read-only accesses to the list of GPIO devices. */
+-DEFINE_STATIC_SRCU(gpio_devices_srcu);
++DEFINE_SRCU(gpio_devices_srcu);
+ 
+ const char *const gpio_suffixes[] = { "gpios", "gpio", NULL };
+ 
+diff --git a/drivers/gpio/gpiolib.h b/drivers/gpio/gpiolib.h
+index d5eb47e5c517..258db09ca02a 100644
+--- a/drivers/gpio/gpiolib.h
++++ b/drivers/gpio/gpiolib.h
+@@ -283,6 +283,8 @@ int gpiochip_get_ngpios(struct gpio_chip *gc, struct device *dev);
+ struct gpio_desc *gpiochip_get_desc(struct gpio_chip *gc, unsigned int hwnum);
+ const char *gpiod_get_label(struct gpio_desc *desc);
+ 
++extern struct srcu_struct gpio_devices_srcu;
++
+ /* With descriptor prefix */
+ 
+ #define __gpiod_pr(level, desc, fmt, ...) \
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
