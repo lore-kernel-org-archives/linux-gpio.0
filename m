@@ -1,75 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796753168;
-	b=ZGN3VPErUq9MFQAWo72O55R4bb0Q9dpUeoMORFWrVSAJzqmLNr1upV/BO6hQ1YKmLSo9
-	 UH7RXXaePnXSTHmO/dLhp/FBp2ETxEMHKDsbe36OiqeHgIe+ZEPYjcpXcA6ixkAiH/meJ
-	 h01ouUS6GkOblkiSfqnNm7850O8BnOOKY7DuKPgQpaAIIfraV9GZp5jsXfjMYHP66sMT3
-	 ubm848NmeAq48iZaAGrhF/dO/CU99xYNrgJ3FjhHkQSnYTm1tUC0Cy2zexdyGG1sBviei
-	 IpoExMuS+nXxfBfdiuR+yhc/vSSjYaXI68xESXoqAIXKDxmSwsrw0QduyUaynhmgcbg==
+	t=1796753914;
+	b=BZf8GCf3vdfrddA3sP+FhMhL+E+/BxFWrZRqcPya5fyJK2tBX0u4VH90thfbcu+b4emV
+	 82v+1PcoZjn15bCEwZRwKFBKacMmvyKXw2WPIKT/KpLEO7UTDhebdIm+bcMXv2r8gytSK
+	 2rtjfb1O16iHxYJbIvHgK4FSk+zmiGznEqVbrf+zY+EVN/2S9m83e+Jnvvdu05Ott8v5i
+	 HW96pEX7C6NptqdaEiSoE313xzCdoDCrYP5URB6tWHlC5llt/3PlxviuXQKVZDzonyYzT
+	 lAmFXZxZDfupadxeu6wjyh+bdnUxgEZ2lXCbs4deZHVT23Alzj/614pSfN6Eiet/LJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796753168;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=7wiNYPHAIttNfxGwSzVgcdcdjJSphpTUAE0aLqU9P/Q=;
-	b=3dHPrlZZqbaq345Crn2O8lwlzxjFjg4i3LfAaq22ozamOfxlykfJJKBtdWb0mfqaoNYy
-	 kO9ZdT6043ISQAQe/3U0o850A7+mV9TnjoCrafIoXD7DjxlDB3rDGgwXXrgLUpVNXlg9r
-	 tKRK2d1HVAzvBbYr72/vop709gxS7OUEOJO/cqp7bnzcGSkZKXg2pHwm7EJ9MHKRWefpt
-	 q5QyUS8vHdJl3M1utlAQ39bgL9gmud3qkcxH23B+W3lGLBui8FCDv0egtF1fNktbGc1XM
-	 w7TKVmjh8mtGW9xz0oljPNyiEcpKOp3Pj656qe6ej8JlQO5al6CSCzJte6SrEJAtvSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796753914;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=7yp5E0om0urD2ApjNKrS/+mNFncSv8N4/2hyCE/8XeA=;
+	b=g5LaWXJcpq6mLh0HUZNYiXCQq1jDs/5koVSV2j5oV1q5btk16y93MuJhwp5DzXAt1y1X
+	 RxP13ROIKpED0aLhH+LR0zY+Pg3uJJxS/uITZwtxdc3YC57ZoGL1U2i+TzzkOV1JWlSOt
+	 +an58NDwElQbDd8oeSEfIqcxtRz+pi0eDTyEGg86Ymo0gACmD7pX1ed8niFgWazN4gG7i
+	 GwRvUzW8f/gij1d2gNDx8d4YsLdYuJ46Xl/sq4S+XjlR9r5n4llhqpjoMt4IlZYvRjRxR
+	 ClIn7d2LsFC8aumqQ690aMoZXKtyv7z8gS+qcGHYdPLShiDE5IStcxBreDdLRvh1oYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KFn1rnFI;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H3rHYLnb;
+	arc=none smtp.remote-ip=209.85.215.180
+Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB41A606A31D
-	for <linux-gpio@vger.kernel.org>; Tue,  8 Dec 2026 18:06:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB41A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08BFD606A31D
+	for <linux-gpio@vger.kernel.org>; Tue,  8 Dec 2026 18:18:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08BFD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KFn1rnFI
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H3rHYLnb
+Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ce16b3e3f93so7149a12.2
+        for <linux-gpio@vger.kernel.org>; Tue, 08 Dec 2026 10:18:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796753168; x=1828289168;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=7wiNYPHAIttNfxGwSzVgcdcdjJSphpTUAE0aLqU9P/Q=;
-  b=KFn1rnFIj8SYD9kSqCNmW7RktK4jTX66GQxnW6fwAIngpxMao9Q2REV7
-   LvlbGmr/cD7CtZEc6U0ORQwcfeKnS9QGeRaRF36r+y/X1i0jGCJ5hMd1I
-   DGqrKREdIKNYhaGYYh0LhbtpmgOTYunbjm3sIoOkGVC76xhIFCcKSoicG
-   MD/uDd/vh+O+U1xj7dyy11ryGwtrIqUg+NNTD0STy05AKyZX8znEBUu29
-   S5UBW9fVika48yNmPU4cP9kpOzR0TuVzocSr7o8E+EyeCasjyddHGo+ri
-   A1x+7HzR25JoaV0KF/BFMiWjdNWkIg0H50QphDl/9I+dshRmhPOLNVL6d
-   g==;
-X-CSE-ConnectionGUID: afP7QRMtSmSdF8G/USIVqQ==
-X-CSE-MsgGUID: 0eMMKSzdRAmcIMvBYz4iaQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5585568"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5585568"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 10:06:06 -0800
-X-CSE-ConnectionGUID: exSiSQshQYOf+acN+5zb9g==
-X-CSE-MsgGUID: uGkb4L6sSoGKAMdfggF2fQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="14936262"
-Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.244.199])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 10:06:04 -0800
-Date: Tue, 8 Dec 2026 20:06:00 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	linux-gpio@vger.kernel.org
-Cc: Bartosz Golaszewski <brgl@kernel.org>
-Subject: Re: [PATCH v2 1/1] gpiolib: Put stubs in order in linux/gpio/driver.h
-Message-ID: <axhHCHG1jd5q0yJ0@ashevche-desk.local>
-References: <20261208171628.402662-1-andriy.shevchenko@linux.intel.com>
+        d=gmail.com; s=20260707; t=1796753913; x=1797358713; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=7yp5E0om0urD2ApjNKrS/+mNFncSv8N4/2hyCE/8XeA=;
+        b=H3rHYLnbJxlPcgtPUQtXTCsdwerNAVPp+7WQlgY5ETn3qTgyuePoceNjbPiMqu0v2D
+         7ZWLqBych+cNofkt2MjbxXe+YoTycjxiaFaTydkSdHQOjdq4sHRVApRzGqs+4k1P2vaW
+         /twA/1UHDzTfRunTm0mKZn33OhOMxhMHh6IqsxqKldKmrJhnNkmF06D1T8+ek2MwEDDp
+         khCPJ3cLIL/RxMGRpPXSZbkYG6mKstle9ZOcstSgQY86TLKWnwVkM3r9edFLy3HhS8iA
+         vx2+7lu8jytNzjkcscRdPqvPqQXXZ06GJyNKUnSMuWQvWGbKQ6vTAQdWd6wST3mjAM01
+         PYYQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796753913; x=1797358713;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7yp5E0om0urD2ApjNKrS/+mNFncSv8N4/2hyCE/8XeA=;
+        b=hEDB+xlZ7cmY3y4z9oNDeWfBi6lZKfMdO+/v9vOaEipYi+81Xc1//GGd2NmswM9W0P
+         YoSU6qj28JKj6KxoJNnDpINw3gXzTzPL8S6f1xKuGd5DL0FqwA5hLoYpDIfxxnrv3UPY
+         6nsw5LDZKcsG3Rbu9OARHYOtBURRGv5yZA2IzWNEE+DIDUHRAnzjimKECRyzZO254YY9
+         y7IT8PO+AYVvx3VbfTwZK3kmZtyWbuEpEfksmJbnWWORmltQs++kLNHdHfnnHgUVV8fV
+         hGFGExN/quY6Hf6epFHtf0XIKJhpXVKUMP1vZyPq/5Q1To2vEY6U/5ykLZn5savUG8U6
+         JTbA==
+X-Forwarded-Encrypted: i=1; AL+hErGr3Cid7wm/0gbol21sJIcC/YxxtpiTNmaGAStSjlG8SfDOi3ho4R+KCUt+If7o+s/bFilPSq6VgB32@vger.kernel.org
+X-Gm-Message-State: AB4q+uFcM/c6k9k5m5dsXWJbeqcVJyEexAh8O7f3TVgWCbP8KJpUEFyu
+	z1CoYH4Dg7NziJxMoN4/w1WcASEdJ7KTmQGpV+Ndb8N4vVPli6mTT1k9
+X-Gm-Gg: AZFdTZf1KAM8/yazWGuQA5p6GjDj/JdtcbFL+S5VaztubkL9sQHtfXCF8ppIE1pr13n
+	8kJSEHdoGfj1Ii42HUzklSPmifdggsdqEYMWnov5dYmykRx2eeRgnfMpw8p/fHO/+xpThU+xXMg
+	U7SWG65HlxiL6lbdEFb7jkMSsGEdFw0JbElRpZPFnb5Fy5OzznhSuIqPhz3b2XMtKsSl7ndNChd
+	hl2B9Vrp11GXfEQeq4+5Ixe2hR9+oM0C0jQIM/XQ+VvvbGcu4NagmZsx/94ULTSzbc47e8MXEmI
+	TSRqQc5KH9L2uFQ73qYcVHVgjOznKiL7MfkoPb6tw4QxkomOQCUS5vH5dZIzBMHJeHQUlmGVwa8
+	2bKRjhOo8XcqsK55+i0L28G4liiRhBObkk9yTx4gazbFvtyQ3qZ/tsOazEIhFvXMxS63zzbtoDE
+	z+GpFUulgeFdZo+EkbIF/7pFlBGTLFiRrN3Mbe5HWJuHsImki4HGkCMHtmUBJlh3XzaE8aqr0Tl
+	3wuLBUnRWAF8ppji97Me8pZgfcKxPlPxxd/k3HWJ+yCJ8doO4YwMB/sqWB6o9WvTE/DsS2YoUee
+	VAaJTkckiOwGzXo/fIm8MxWsTb1lx/XiA1ROwKDBxbozSKfGGom6X70vIIw=
+X-Received: by 2002:a17:90b:6cf:b0:3b7:e57f:ba82 with SMTP id 98e67ed59e1d1-3b86f6f7d82mr397909a91.29.1796753913215;
+        Tue, 08 Dec 2026 10:18:33 -0800 (PST)
+Received: from [127.0.1.1] ([186.153.252.80])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8703a6915sm277046a91.2.2026.12.08.10.18.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 10:18:32 -0800 (PST)
+From: Javier MV <javiermv@gmail.com>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: correctmost <cmlists@sent.com>,
+ Mika Westerberg <mika.westerberg@linux.intel.com>, dmaengine@vger.kernel.org,
+ regressions@lists.linux.dev, vkoul@kernel.org, linux-i2c@vger.kernel.org,
+ linux-gpio@vger.kernel.org
+Subject: Re: [REGRESSION][BISECTED] Lenovo IdeaPad touchpad does not work when
+ idma64 is present in initramfs
+Date: Tue, 08 Dec 2026 15:16:30 -0300
+Message-ID: <179675379010.7778.4448134525128150564@gmail.com>
+In-Reply-To: <axZ9L7RaWLgN6yt8@ashevche-desk.local>
+References: <20260204123107.GN2275908@black.igk.intel.com>
+ <5ed53c66-69e9-45e1-9b89-e3d555ff412c@app.fastmail.com>
+ <aYNHeqYYa9ixrksM@smile.fi.intel.com>
+ <e7a0d992-ed5c-4435-b567-e0b873360a48@app.fastmail.com>
+ <72c71247-8b54-4820-b25d-34f659e7f957@app.fastmail.com>
+ <20260204153402.GR2275908@black.igk.intel.com>
+ <0d13a547-5f4c-4d5b-83e2-3530469d36c1@app.fastmail.com>
+ <20260205103129.GT2275908@black.igk.intel.com>
+ <1654dd48-c86b-4756-82cf-d1fec5732d60@app.fastmail.com>
+ <179648820320.14288.1822100622136732138@gmail.com>
+ <axZ9L7RaWLgN6yt8@ashevche-desk.local>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -79,22 +112,65 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208171628.402662-1-andriy.shevchenko@linux.intel.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Tue, Dec 08, 2026 at 06:16:09PM +0100, Andy Shevchenko wrote:
-> The stubs in linux/gpio/driver.h go in a slightly different order
-> than declarations. Put stubs in the same order.
+On Mon, Dec 07, 2026 at 11:32:31AM +0200, Andy Shevchenko wrote:
+> On Sat, Dec 05, 2026 at 01:30:03PM -0300, Javier MV wrote:
+> > Two things I couldn't verify, in case someone knows or can find out:
+> > whether the ITSS inverts IRQ 27, which would make the idle line read
+> > as asserted, and whether the firmware routes pad 82 to the IO-APIC on
+> > purpose.
+>
+> You can add apic=debug to the kernel command line and check the flags.
 
-Missed Rb by Linus from v1:
+Thanks, I did:
 
-Reviewed-by: Linus Walleij <linusw@kernel.org>
+  IOAPIC[0]: Preconfigured routing entry (2-27 -> IRQ 27 Level:1 ActiveLow:1)
 
--- 
-With Best Regards,
-Andy Shevchenko
+The IO-APIC treats a low line 27 as asserted. With RXINV = 0 on pad 82
+and the touchpad's line idle high, the line can only read as asserted
+if the ITSS inverts it, so that step is consistent, even though I still
+can't read the ITSS bit itself.
 
+> A missed one:
+>
+>  - Push OEM to fix the BIOS (unrealistic, I think)
 
+I gave it a try anyway. So far I know of three Lenovo product lines
+with this storm on IRQ 27, each with its own BIOS:
+
+  - ThinkBook 14 G4 IAP (21DH), BIOS JFCN51WW, Alder Lake-P, FocalTech
+  - IdeaPad Slim 5 16IRU9 (83FW), BIOS PFCN14WW, Raptor Lake, ELAN
+    (correctmost's)
+  - XiaoXin 14 IAH8 (83BF), BIOS LACN42WW, Alder Lake-P, ELAN
+    (runzi.wang's report in this thread, 2026-06-27)
+
+The changelogs of the later releases (up to JFCN51WW, PFCN19WW and
+LACN44WW) don't mention the touchpad, I2C or GPIO. I asked Lenovo on
+their forum to clear GPIROUTIOXAPIC on the touchpad's interrupt pad,
+and asked affected users to post their model and BIOS version there:
+
+https://forums.lenovo.com/t5/Other-Linux-Discussions/I2C-touchpad-fails-on-Linux-irq-27-nobody-cared/m-p/10056794
+
+runzi.wang reported that acpi_osi=Linux fixes it on the XiaoXin. On
+the ThinkBook it changes nothing: pad 82 still reads 0x80100102 at boot
+and IRQ 27 is still disabled.
+
+> >   - The same, limited by DMI to affected models, if a general change is
+> >     too risky.
+>
+> Maybe. But it's already quite a long list of the machines and in some
+> cases the IOxAPIC RTE is not #27.
+
+If Lenovo doesn't act, would a DMI quirk be acceptable as a stopgap? If
+so, where would you want it, and what data per machine should I collect
+from the people who report?
+
+One caveat on any fix in pinctrl-intel at probe time: on Arch-based
+distributions pinctrl_tigerlake is a module loaded from disk. In my
+failing boot it probed at 2.917 s and IRQ 27 was disabled at 2.980 s,
+so the routing would be cleared only ~60 ms before the line is
+disabled. It would only beat the storm reliably with the pinctrl driver
+in the initramfs or built in.
+
+Thanks,
+Javier MV
