@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796749291;
-	b=GuM0IDmkJsrlY/6Bc1J/agEUtpuj/OfO8xZnFWpVLFHYrgXVyM9TOnc7H/AOiMn4TkUe
-	 RYqqnNeidqQ/wNDHFksbm+ijJNo8jbPqw0mp7jIumidgrUzle1GeTmDEWH/OVDK7l6lkU
-	 rmR+vrjNspaE+ZIzSX1KQYHM48at6oJVpQi6n5IoA3FysVWJCPuus5TqIdpF5MFU9WZZU
-	 g2zLNoZpoLWcCqB3hc8EtR4w6raJDzoBEGewNFTkih0NtosN9L49DzJzfUhUb7uheY2Vl
-	 QOg4DbVV8IrIDe1Api0oRkdDyCioH8my2NCzt0hZ3s177xKGOYoLmXp9qqDBIAuTNRA==
+	t=1796749297;
+	b=0WFdExarWvf8mXlu9/CDnisdBxvCx99mfQ3g7h2IXvMLq+QBAr/Jx1AqgZv9gvi/GZrI
+	 VhDTXA/kn9ggGO9XLW7JLEkM85k5KBPMMZUFMg6ZWkQIT+93NWURJuIsppj1MTwoUOG7p
+	 z9Wowe5yVQOaGTWPA5LPpHBqEdPPMn0tkNd4Vf70/yKN+qxLEf2ExX0ApOUZjE9VsyTlg
+	 w0K1qZ2lVUIgLxzF+SNZNkETV/BMlGe2smOdjPIF3vv1zCz88Og+S8RXvcqB5N33bBJ+1
+	 ocRkeM2qjnf8PngX8u7Aos3q/BJd6oCQmb1i2ntkU7b6zhY6Y/WXL4xOqNJKuNGbKkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796749291;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=0KyJmsrt0UXwmZPGFTsA1enROeUKo5sLxPpW3IlE0X0=;
-	b=4ZTGuQy/ciA+bYifs4UrmhUfddv3NpEQNsfIC2yJqv3AS32fIDdl/95LxQlNtekCWgLV
-	 hmGLRWfQEInWlCbXVO3raa8Pr1/PncuFihpjCg9XYwnXU8ZljpXTshHsFdqhaG7tw1kmt
-	 p5tgYmg0sjrZhP8SWTGwGCG3h8W/yPJyVnjzECli+GcAF95nOLUeaqajSaCIFGAOadh3E
-	 b4w9La/rNj8DQjjH/4U7+UZ90JZn8Cpr/LM7OksjgWIgDnCq3+154Ap+Q0JtQ55gemSux
-	 vSTWDaN0FfSgOlTC0dyHcR1T+Su323b9fo/4iroA5cQKkUSm1aoAnjrWw794FWXvT+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749297;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=a0S1Xy+sDa+k4TvDvy55jL88XSDRyqe06KBPpn7Hgjc=;
+	b=3HC64eqga0u3fF3Ob/yrhw9FOrReQKpC8EfROEjcn6ZmnrWExLD5x9NoGv/wJBnSNLQR
+	 cIxV0FjfFayOI5Hk83Ba664Ei1pxOlUDWF3Kyfq8oEgm8eSOmwdvo85fCIjUg+FPxzi/z
+	 7lhln2TxHutL4Z/g0MVpCMdWTBH/gue6qSd5w/uLGNqUqkH8+q5/AlvkXHadcpMHOiY+7
+	 31hcXnpKS2udYvsJQ+JUI3yDWF/bqswPQPjGSc2rv+eXlStyzi3om16mIn+jIoYR0E5hL
+	 rYxHKW5oYYO3U9ZHz3QnhDucjEbDyYrcxP72xQSQI6ENdbeN2xU5ats2MBTWoKQFJLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O1PW9mcC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b3I42dSL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D250606A32D;
-	Tue,  8 Dec 2026 17:01:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F343606A334;
+	Tue,  8 Dec 2026 17:01:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O1PW9mcC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10E561F00A04;
-	Tue,  8 Dec 2026 17:01:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b3I42dSL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAB4D1F00A07;
+	Tue,  8 Dec 2026 17:01:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796749291;
-	bh=0KyJmsrt0UXwmZPGFTsA1enROeUKo5sLxPpW3IlE0X0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=O1PW9mcC1F2HubnCvP2cMRmF3vFePpHz2WzNRudnY60lCXxBr4nCJO1tbArwNEKHG
-	 QP1S/jP7a3zlOf6uETKK7ny6u6/Yq/ApbcJjk8YVj5dwJ7TGiGWXOMIYmGsEWbL6O2
-	 mKaR0bOUmkgs7L8wQnoe4gEfn2YCdICVpE/RGpQ/UoHmzCabfxTbT2H1IPDwjwFJAY
-	 7fUteZ7x2awjYaMuGSH5VjL+27NMid+xHKnFW62ngEdwJezm5xJ1iCw14DPViyP8lZ
-	 63EKOPuYK0LjTQxsbnjqbxSz7/g6qdViJ8bLQVKY8+Y5Jt+oj2CmOVqxBEofV2nLl5
-	 zmQCmJy3Cs7ww==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Sasha Levin <sashal@kernel.org>,
-	Greg KH <greg@kroah.com>,
-	Linus Walleij <linus.walleij@linaro.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bartosz Golaszewski <bartosz.golaszewski@linaro.org>,
-	pragnesh <pg.radadia@gmail.com>
-Subject: Re: [PATCH v4 6.6.y] pinctrl: provide new GPIO-to-pinctrl glue helpers
-Date: Tue,  8 Dec 2026 12:01:04 -0500
-Message-ID: <2026-12-08-1-daily-reply-0001@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261207131456.18658-1-pg.radadia@gmail.com>
-References: <20261207131456.18658-1-pg.radadia@gmail.com>
+	s=k20260515; t=1796749297;
+	bh=a0S1Xy+sDa+k4TvDvy55jL88XSDRyqe06KBPpn7Hgjc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=b3I42dSLYze5DAs8uyp1L7hC9MTzJSbwGR9SZMkgW/xKSUH5TmK1jyZJCcMtcEyeC
+	 Z4au1e4SklecrSUMCrLDA3Kb+uRnAQ6eM4xBImqjwlJ/Ib5fqlDu/ol4zq3FooHwbq
+	 Ty5kHCbhkyWXiyJka3IsIIaoOSAdjcKPcbembs3Gb01RXK3/URR3L2K8OAUsJHnUcW
+	 sX4vML8Reiu9sSZqcB+c/rxCbW8WP5SjM5ftmOEC1I2NTM7bo4TXdorovRZF3NYSen
+	 vxjYswpA8JFl4hp4SNjpw64KiBxz4XTIrrfZiqmFU5vxKFSfuk89HKlpChTm5eBTs3
+	 z6IpmT7I2k/dw==
+Date: Tue, 8 Dec 2026 11:01:35 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: CL Wang <cl634@andestech.com>
+Cc: Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, tim609@andestech.com,
+	Bartosz Golaszewski <brgl@kernel.org>, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org, Linus Walleij <linusw@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-gpio@vger.kernel.org
+Subject: Re: [PATCH v2 1/3] dt-bindings: gpio: Add support for ATCGPIO100
+ GPIO controller
+Message-ID: <179674929502.957158.11770852563960024238.robh@kernel.org>
+References: <20261202004636.1969718-1-cl634@andestech.com>
+ <20261202004636.1969718-2-cl634@andestech.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -64,12 +61,30 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202004636.1969718-2-cl634@andestech.com>
 
-> [pragnesh: Backport only the <linux/gpio/driver.h> include hunk.
 
-Queued for 6.6, thanks.
+On Wed, 02 Dec 2026 08:46:34 +0800, CL Wang wrote:
+> Document devicetree bindings for the Andes ATCGPIO100 GPIO controller.
+> 
+> ATCGPIO100 is the IP name, which is embedded in AndesCore-based
+> platforms such as AE350.
+> 
+> Signed-off-by: CL Wang <cl634@andestech.com>
+> ---
+> Changes in v2:
+>   - Dropped "andestech,qilai-gpio" from compatible property.
+>   - Dropped property ngpios.
+>   - Made "pclk, extclk, interrupts, interrupt-controller and
+>     #interrupt-cells" required.
+> 
+> ---
+>  .../bindings/gpio/andestech,ae350-gpio.yaml   | 80 +++++++++++++++++++
+>  1 file changed, 80 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/gpio/andestech,ae350-gpio.yaml
+> 
 
--- 
-Thanks,
-Sasha
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+
