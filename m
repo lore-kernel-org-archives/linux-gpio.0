@@ -1,53 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796742232;
-	b=sepB+o/lhO94hx3a3l41ygkNQz28Y76n48nUyKXXcgeAmzFqqaIouUNl5Q2FQG8TkYD2
-	 ntJ4koW9EynfU9lYhiLg16roWZdroxyL21gIzCPWEtTogz2kSVNqiO052Fy+XQ3nX9kgD
-	 kvKRoRScxBP78HmmuzTWZBAiOUIXO/Z/LpoHOBGDjYFcMlFQpUmL2AcC5JYXYkjVQE3Ga
-	 RTVuyLoeiRP6KTgxeh/r+zv127Zj4CohAPeV8tqZsKDBcEwVxm8eT0TiwE6lIj8nzk6Hr
-	 jUJs7lS934bvmBAl3rpJ2opwWVBR8bGo+HHMEo4SY1ocs3YQRnCtDhaOkr2xEyKLqrw==
+	t=1796742335;
+	b=3vpnmCfvvaNwC1lTUpsI6cwM+lpvc/Nx3DtptmWKAvYQOX+plBRhH5NUZkUE0gti9epL
+	 leV/BzDLXIyIGlfdn3w3ghMGdiPNWGMuszP+4tTdzz1JT6diwYLAvKe5vXlp4mAJeYIa+
+	 BkvpFpPc+1eIEqc6R8PUY6fTr6uUwfANdqp9dNIBIz/nzMb393Zu2MQ0WqxDgsrUPSuNV
+	 gFzGtt5heyEnfe7WjtkFOXPHp/RF0p+d6YFuxI57IMPDN+VCr7V43OYydyv5vtnKL3c9K
+	 Qou0CEDH+4aGDZRAYcQgh6/U8CYGg3o6U6bLDWhJj+JJ2FzEGmZHUxgjU0//d5nPPyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796742232;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=snGxr8+5m/vm7HBRz2UyLMMI9yNH7GCk2PCY1exoBHQ=;
-	b=FViZ4wbdwT52Wg8cwpyKkkBsBveyI+eC4Nf7hxZJza3OX6KyOiUmUUyZIFOANKvhiRy/
-	 M/tp0Uf14c7SYN0RXXxUyBtYWIlCGqEF7QtfwgVb9cC0aB28gn/8YjCvrtg5TmIvGFheq
-	 8rS5dPeZf5hmrRWGZS5W1eMsYFCk4ktHTiC8xyY7n/HjWTXfIBwDqZV57SuXEcsHOfCYh
-	 PrjlLajxfS47lbxmNT4zzWaWYY+rfTJc1pfzNyoUfL8omwN4dhPa56z4m3u41JLVHXVJi
-	 6okuwSSgefoC9DP6RzQ5QOdQHlvwxxXNXDGQvVdMJzPx4eXISsoMwWTRXJlxbbT7BrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796742335;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=wXov7oyjTUgh0kLp/KqCKVvOp7NFIBKht6l99Ln5ZJQ=;
+	b=m8acByn6fZ0A+PJAmqeon5UBv6+20prczjA2M3Wfw+sZfSwYTocQ8VOtuuWhLM/veKJu
+	 LPAm7mYxHzJqs7jcblTlXxlUiLvSxhF+exFV6s9aP428RDH2GEKoPHB1W4k4pTbwgvuCN
+	 jjPOkXETqzDc6ThSQXLw7QnLxzihJiW59iUesevzSmxCvH4yhS7HZ68k5Rkw6ssHqDou2
+	 8vMtfXJrHnDzUpq4wL3jJdozPtX3IzMmNbhEFqPkNuRZA0iXctbvibkwMZylORBxHDwkT
+	 JdtbaVMDKy4TIFhw0OXiuXV95hHj5P1niHT5BHOTkIrojYMZ7dNOwiMLrGR4+plUIyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mIaT60Hc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NMHKBzMx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 48404606A32D;
-	Tue,  8 Dec 2026 15:03:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15A94606A31D
+	for <linux-gpio@vger.kernel.org>; Tue,  8 Dec 2026 15:05:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mIaT60Hc
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 439A61F00936;
-	Tue,  8 Dec 2026 15:03:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NMHKBzMx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F7711F00936;
+	Tue,  8 Dec 2026 15:05:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796742232;
-	bh=snGxr8+5m/vm7HBRz2UyLMMI9yNH7GCk2PCY1exoBHQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mIaT60HcA5YMoh2CQRuc0eigwJgmIgMUX7mRbQMa0A7L3gR+zfmPLhVGn305NFkw9
-	 OpuLR16p6/bq3g4UUwjXVwZb6XpV4krsQ7y+TRTcxEIWePV2afKioc/Way/5o/M/1e
-	 DChF2n/rv+8czaA08/Q1spsFzx8MHOvyYgc5EpfwpiXG/UBwWClaLJpToo+YZETdMn
-	 Pk2rA4dstmlsciKm3Pj+cG/KmS2ZwZ5Vu2/0b5K3eZZefcTU4TVaWHDCxRzmu6iIWI
-	 e5V6lz1ygumwWuJlQtBcRTdK6/L4wRuIAMcbEKszZaylkvCJSG3w2JB12oNqNSj/t7
-	 rkxiS+OWjTe7A==
-Date: Tue, 8 Dec 2026 16:03:48 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Anatoliy Oleinikov <admin@wizle.tech>
-Cc: Andi Shyti <andi.shyti@kernel.org>, linux-i2c@vger.kernel.org, 
-	Wolfram Sang <wsa+renesas@sang-engineering.com>, Markus Stockhausen <markus.stockhausen@gmx.de>, 
-	Linus Walleij <linusw@kernel.org>, linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] i2c: i2c-gpio: Support buses with shared SDA
-Message-ID: <q4pedh7wj7tnybczamefjrpvj2heqsr2clwd4j4qdosabflcx2@pk6dmzxbpcva>
-References: <20261202-i2c-gpio-shared-sda-v2-0-7b6afaa5ab2a@wizle.tech>
+	s=k20260515; t=1796742334;
+	bh=wXov7oyjTUgh0kLp/KqCKVvOp7NFIBKht6l99Ln5ZJQ=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=NMHKBzMxjFqIT+ta3VzgddVRr6VfclnYC/8fE3+uWl2EiktcaKjXtnjrZMbKkyihH
+	 TGjkcb+jyEh0I0moJIEIb3sQFmYp4tZ89uAtWlSLOD7zk53A2uaoJs28neQ8m5aTsq
+	 H7KgJBnsqbnIUig0hnW58QJNbziX2MDRmcwx4u6LBFxF6WqUtJ9k+pDMVRnokadeXL
+	 50Djrou55buk6xuY9qE9SXNZMETD0xj7p/lvGRafWsrNSTDMteII3WlcmY09wcu6Gp
+	 mw4Lb/tt2t+5lrbMYD3kzj/DagC/6Gu/TYKYlGs/1p4PaG92NC1Kz7cWcDBGPlwCJc
+	 tXzZIwjwpKlPw==
+Message-ID: <sashiko-outbox-256836@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 3/9] gpio: mvebu: Clear and synchronise chained IRQ
+ handlers on unbind
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Lee Jones" <lee@kernel.org>, linux-gpio@vger.kernel.org
+In-Reply-To: <20261208143729.732005-4-lee@kernel.org>
+References: <20261208143729.732005-1-lee@kernel.org>
+ <20261208143729.732005-4-lee@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -57,19 +60,113 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202-i2c-gpio-shared-sda-v2-0-7b6afaa5ab2a@wizle.tech>
+Date: Tue, 08 Dec 2026 15:05:34 +0000
 
-On Wed, Dec 02, 2026 at 04:15:45PM +0300, Anatoliy Oleinikov wrote:
-> Some Realtek based switches share the data line instead of the clock
-> line among the I2C buses of their SFP cages: the Acorid GLS7700-24F8G-4X
-> has an SCL per cage and an SDA per four cages. The second patch extends
-> the shared SCL support of i2c-gpio to SDA. The first one fixes a race in
-> the release of a shared SCL that the second would make more likely.
-> 
-> ---
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] gpio: mvebu: chained_irq_exit() unmasks parent IRQ during
+  teardown
+- [Medium] gpio: mvebu: stale mask_cache_priv re-enables GPIO IRQs on
+  unbind
+--
 
-LGTM
+commit f2fd06510f78929331c8970895d3ad5bd58eed44
+Author: Lee Jones <lee@kernel.org>
 
-Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+gpio: mvebu: Clear and synchronise chained IRQ handlers on unbind
+
+This commit factors out mvebu_gpio_mask_irqs() and registers a devm cleanup
+action to mask GPIO interrupts, detach the chained bank IRQ handlers, wait
+for in-flight handlers with synchronize_rcu(), re-mask GPIO interrupts, and
+clear handler_data on unbind or probe failure.
+
+> diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
+> index 8cb240a46a175..5c154b31ce974 100644
+> --- a/drivers/gpio/gpio-mvebu.c
+> +++ b/drivers/gpio/gpio-mvebu.c
+> @@ -1182,6 +1182,72 @@ static void mvebu_gpio_remove_irq_domain(void *dat=
+a)
+
+[ ... ]
+
+> +static void mvebu_gpio_remove_chained_handlers(void *data)
+> +{
+> +	struct mvebu_gpio_chip *mvchip =3D data;
+> +
+> +	mvebu_gpio_mask_irqs(mvchip);
+> +
+> +	for (unsigned int i =3D 0; i < ARRAY_SIZE(mvchip->bank_irq); i++) {
+> +		if (mvchip->bank_irq[i] > 0)
+> +			irq_set_chained_handler(mvchip->bank_irq[i], NULL);
+> +	}
+> +
+> +	/* Wait for any in-flight hardirq chained handlers to complete. */
+> +	synchronize_rcu();
+
+[Severity: Medium]
+Can an in-flight mvebu_gpio_irq_handler() re-unmask the parent bank IRQ
+after irq_set_chained_handler(..., NULL) detaches it?
+
+irq_set_chained_handler(..., NULL) masks the parent IRQ, calls
+irq_chip_pm_put(), and installs handle_bad_irq() without waiting for
+in-flight chained handlers.  Because chained handlers run without
+desc->lock, a handler on another CPU can still reach chained_irq_exit().
+
+On non-FastEOI parent controllers such as Armada XP MPIC (mpic_irq_chip has
+no .irq_eoi), chained_irq_exit() unconditionally calls chip->irq_unmask():
+
+CPU0                                CPU1
+mvebu_gpio_remove_chained_handlers()
+                                    mvebu_gpio_irq_handler()
+                                      handle_level_irq()
+                                        mvebu_gpio_level_irq_unmask()
+  irq_set_chained_handler(..., NULL)
+    mask_ack_irq()
+    irq_chip_pm_put()
+    desc->handle_irq =3D handle_bad_irq
+  synchronize_rcu()
+                                      chained_irq_exit()
+                                        mpic_irq_unmask() <-- re-unmasks
+                                    mpic_handle_irq()
+                                      handle_bad_irq() <-- spins forever
+
+Because handle_bad_irq() does not mask the parent IRQ, mpic_handle_irq()
+keeps re-dispatching the asserted level bank IRQ without exiting hardirq,
+starving RCU quiescent states and deadlocking synchronize_rcu().  Even
+without an asserted level line, the parent bank IRQ is left unmasked in
+hardware while genirq marks it masked and disabled.
+
+> +
+> +	/*
+> +	 * Re-mask GPIO interrupts in case an in-flight handler unmasked a
+> +	 * level interrupt before synchronize_rcu() completed.
+> +	 */
+> +	mvebu_gpio_mask_irqs(mvchip);
+
+[Severity: Medium]
+Can stale bits in ct->mask_cache_priv re-enable GPIO interrupts in hardware
+after mvebu_gpio_mask_irqs() clears them?
+
+mvebu_gpio_mask_irqs() zeroes the hardware mask registers without clearing
+gc->chip_types[].mask_cache_priv under gc->lock.  Because
+mvebu_gpio_remove_chained_handlers() is registered after
+mvebu_gpio_remove_irq_domain(), devres teardown runs it while
+mvchip->domain and its generic irq_chip callbacks are still active.
+
+synchronize_rcu() only waits for hardirq handlers, so a completing
+IRQF_ONESHOT child IRQ thread can still call irq_finalize_oneshot() ->
+unmask_threaded_irq() -> mvebu_gpio_{level,edge}_irq_unmask() and write
+stale ct->mask_cache_priv bits back to the hardware mask register.
+
+Immediately afterward, mvebu_gpio_remove_irq_domain() ->
+irq_remove_generic_chip() masks mapped virqs one at a time via
+mvebu_gpio_{level,edge}_irq_mask(), writing the remaining non-zero
+ct->mask_cache_priv bits back to smp_processor_id()'s register.
+
+On per-CPU SMP variants (MV78200 and Armada XP), if a child thread ran on
+another CPU or the unbinding task migrates CPUs between pins, earlier CPUs
+are left with GPIO interrupts enabled in hardware after unbind.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208143729.7320=
+05-1-lee@kernel.org?part=3D3
