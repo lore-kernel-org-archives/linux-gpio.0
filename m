@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796831639;
-	b=tNgxAD0TBA5dySIrxlUrOtJVw3BTISS3zsxo9oSf/WTIphMT2IGKcdiEusX2tFfCfcX2
-	 4EUbzNXmZw/eyd5kNATDHUEegEeFyxGLqgh4y9Ds6vKdLSH4x2767JOhUw6diLe1a31SW
-	 n+roLafrDoFULHzeL6EbQ9S5V0DT+Oh74lWdnSE2uxyhcKWDjftDHSZO9e8WQCqAlOWey
-	 tWMr1O2bXhq4crofwEJIozPX8a+iyqLOBRAogkkTGiLC+1zQtMvCpzcGtuLUrni+zCad8
-	 CtSddm/qiV4JrsXPacFATsyTu/WAsLMvrxtsYT0aqmoJuey3Q7yc0OJRJ79heECjwaA==
+	t=1796831643;
+	b=5jeMy00X5LyFw5M1frYvLEHpqZ1rt8xCXFVkrjfFbZSeMcgwec2LFCyXLuxEkAhnBOkt
+	 XqqtR275akbp9roNiZF3hNg2UpinPjK/oi3/BGtI5o1C2yTtA8xkFZOnjS7m5VRgYGwk9
+	 T2lg8IULpkO/BbDkDuww/flg+Zl00JWLpLV/FbuTGwrHWkN2wAWSqfwLAnsQChmZesPFS
+	 KyOfbjcP7r02WtLoyTvuavp3zCIUgq/mVpQou3pxHMq4lLggJ5gzQTEVREwHjpXy/NfRk
+	 EvFRXOA1EMUakJARS+YXnD2ffL9TGYsmeyrZiTKx7afWIHAE46hwUHh6nNyoyas648g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796831639;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796831643;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=YrZcAr8zwh+Wu0MB50B+y8v3FImgOGnTkOGAxIzXLgY=;
-	b=SZGpdd/hz2sC1E+zymfPWHK7bszrSq+kXObpKN0qbKp0EvIvVBt7XZUm53kZvPRXiAa/
-	 aJrJjm07c1I8VrQzCERABdbJL1BKY/X5wQUFejp/THOLkE9rhBPSEo/YmfVk5NlITZtnw
-	 Lp+5N8wRrb+fm6GZR2FTW3/e5DU7CTmskPk3BiV4XFWLYJCVdU9vPMuvm8R7z4iuSmqBp
-	 WM/F1CdtE3mCIyA+ptoEfH88P60RBhzzk0py/z9raFm0SLPPpc33RO67is5aphq7f28/b
-	 4x5v5dfHty6R5vWc9bkDzLLCToaV4iEPLMSgAyxxrqkUE5F+8LVIKFu0NxWov2wMy5g==
+	bh=Bv4av/vSh2flv6M+jR0fmS9Ox6g9Mg46NMRkA9XWDM4=;
+	b=ukOdOzSwG19PzxGDgcLNo2RZnBXvRcPom80/spMuQPu+XWt6EJMNBOwYxCiloQOIRIwA
+	 FvMbMHHMcM28OBlU3IrrwR/E4MpUDdXzWJPoU8unxMd7wXJ3Fe58DG+5w1g72rA6Sun7Z
+	 z/uLir/y3qB1TgEPP7UXb4vvpeP15H5Y6nW/0tvennSGNJRUat9Qvzz5Ao5a24K1t8ZlI
+	 6NquYKRJuE2RrSGFouCMs7TRbrTFv8ZjaAWvT8k3mObOGNf0ES+5u1+fwYQo5jDozlYCo
+	 p+PY7HNgRZECAIONPi7IlKWKW6jbfPcEui+w6W3AC6JHtyeMB+7bDzlO5yKTome1+kQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cQx3YdeA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RgpfLkgK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74B0B606A32D
-	for <linux-gpio@vger.kernel.org>; Wed,  9 Dec 2026 15:53:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F1B6606A31D
+	for <linux-gpio@vger.kernel.org>; Wed,  9 Dec 2026 15:54:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cQx3YdeA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0994E1F0092B;
-	Wed,  9 Dec 2026 15:53:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RgpfLkgK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C549C1F0092B;
+	Wed,  9 Dec 2026 15:53:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796831639;
-	bh=YrZcAr8zwh+Wu0MB50B+y8v3FImgOGnTkOGAxIzXLgY=;
+	s=k20260515; t=1796831643;
+	bh=Bv4av/vSh2flv6M+jR0fmS9Ox6g9Mg46NMRkA9XWDM4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cQx3YdeA+jtkKlg6HS5NIUcChVRrwR7XNOpDCspI7cHOslRvXsrPM0qhhEV/rky83
-	 DroMjt8hSMOph0BOI67rkuhHiL5tJJaqYDjTCGy9E88oaI/YIMMhYR/yWj9urs59d6
-	 DP/aQd8wl9svG3CeUx60ce9JonPyZXl+NJYv5XgVFnKO9buzSbZN3I3TVdkaq4gxWQ
-	 MkAvQBF9e1M2ywiZ5yoLrSJMa4UONsPCG36ysP7xOrqxPCDg+QzEsdHYnvRXhI6tX+
-	 vqploMDO4/KSRjEsypo5IA6vQcjIko/sl2TTTSJQ/mpWFpSxoAB2ZYb9ogW0kViHDJ
-	 ZeYwLcJ8QrOLQ==
+	b=RgpfLkgKGkfP+apmplXVnMUUhgBKydbzUiqTriNkqbgfl87FGNSu/Ap5xcAxQNKhI
+	 0iBM/Nbzxo2dKZTqF8ZKcE0VddRnpUc/9rw3Gf2PRQ7QgZREopcw8aq6WbBJ3LCcgH
+	 LxWNEWhAh4qrssswf/dphjnCdCxa/iDh7DWOlpRP++1GAvMSno76JNyagTN6eA5y0d
+	 EBjMzmiQY7QtvqF9tQrEWUES1giBcIrGXdUCviLrEdklIURjqcx12omFA/+FXuVrhT
+	 etjoTIresSPwtf7zbLDU6y2v9j9dNlsi5v+Q29sCFtga2dxohke9j9cBrccsX0JbS7
+	 QWzD4GsLYPm0Q==
 From: Michael Walle <mwalle@kernel.org>
 To: William Breathitt Gray <wbg@kernel.org>,
 	Linus Walleij <linusw@kernel.org>,
@@ -56,9 +56,9 @@ To: William Breathitt Gray <wbg@kernel.org>,
 	Joseph Telaak <joseph@telaak.dev>
 Cc: linux-gpio@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v3 10/14] gpio: pcie-idio-24: create the regmap-irq chip from the gpio-regmap callback
-Date: Wed,  9 Dec 2026 16:53:08 +0100
-Message-ID: <20261209155314.2686390-11-mwalle@kernel.org>
+Subject: [PATCH v3 11/14] gpio: ws16c48: create the regmap-irq chip from the gpio-regmap callback
+Date: Wed,  9 Dec 2026 16:53:09 +0100
+Message-ID: <20261209155314.2686390-12-mwalle@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261209155314.2686390-1-mwalle@kernel.org>
 References: <20261209155314.2686390-1-mwalle@kernel.org>
@@ -73,120 +73,124 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Use the new gpio_regmap_add_irq_chip_nolock() helper to create the
-regmap-irq domain. Use the _nolock() variant because the hwirq don't
-match the GPIO offsets.
+Use the new gpio_regmap_add_irq_chip() helper to create the regmap-irq
+domain.
 
 Signed-off-by: Michael Walle <mwalle@kernel.org>
 Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 ---
- drivers/gpio/gpio-pcie-idio-24.c | 36 ++++++++++++++++++++++----------
+ drivers/gpio/gpio-ws16c48.c | 36 +++++++++++++++++++++++++-----------
  1 file changed, 25 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/gpio/gpio-pcie-idio-24.c b/drivers/gpio/gpio-pcie-idio-24.c
-index 8fb34398053d..604558bed12e 100644
---- a/drivers/gpio/gpio-pcie-idio-24.c
-+++ b/drivers/gpio/gpio-pcie-idio-24.c
-@@ -148,18 +148,22 @@ static const struct regmap_irq idio_24_regmap_irqs[] = {
+diff --git a/drivers/gpio/gpio-ws16c48.c b/drivers/gpio/gpio-ws16c48.c
+index cd0c35c057cb..6a5e74fc3395 100644
+--- a/drivers/gpio/gpio-ws16c48.c
++++ b/drivers/gpio/gpio-ws16c48.c
+@@ -104,16 +104,20 @@ static const struct regmap_irq ws16c48_regmap_irqs[WS16C48_NUM_IRQS] = {
   * @map:	regmap for the device
   * @lock:	synchronization lock to prevent I/O race conditions
-  * @irq_type:	type configuration for IRQs
+  * @irq_mask:	I/O bits affected by interrupts
 + * @chip:	regmap_irq_chip for the device
 + * @irq:	parent IRQ
   */
- struct idio_24_gpio {
+ struct ws16c48_gpio {
  	struct regmap *map;
  	raw_spinlock_t lock;
- 	u8 irq_type;
+ 	u8 irq_mask[WS16C48_NUM_IRQS / WS16C48_NGPIO_PER_REG];
 +	struct regmap_irq_chip *chip;
-+	int irq;
++	unsigned int irq;
  };
  
- static int idio_24_handle_mask_sync(const int index, const unsigned int mask_buf_def,
+ static int ws16c48_handle_pre_irq(void *const irq_drv_data) __acquires(&ws16c48gpio->lock)
+ {
+-	struct ws16c48_gpio *const ws16c48gpio = irq_drv_data;
++	struct ws16c48_gpio *const ws16c48gpio = gpio_regmap_get_drvdata(irq_drv_data);
+ 
+ 	/* Lock to prevent Page/Lock register change while we handle IRQ */
+ 	raw_spin_lock(&ws16c48gpio->lock);
+@@ -123,7 +127,7 @@ static int ws16c48_handle_pre_irq(void *const irq_drv_data) __acquires(&ws16c48g
+ 
+ static int ws16c48_handle_post_irq(void *const irq_drv_data) __releases(&ws16c48gpio->lock)
+ {
+-	struct ws16c48_gpio *const ws16c48gpio = irq_drv_data;
++	struct ws16c48_gpio *const ws16c48gpio = gpio_regmap_get_drvdata(irq_drv_data);
+ 
+ 	raw_spin_unlock(&ws16c48gpio->lock);
+ 
+@@ -133,7 +137,7 @@ static int ws16c48_handle_post_irq(void *const irq_drv_data) __releases(&ws16c48
+ static int ws16c48_handle_mask_sync(const int index, const unsigned int mask_buf_def,
  				    const unsigned int mask_buf, void *const irq_drv_data)
  {
- 	const unsigned int type_mask = COS_ENABLE_BOTH << index;
--	struct idio_24_gpio *const idio24gpio = irq_drv_data;
-+	struct idio_24_gpio *const idio24gpio = gpio_regmap_get_drvdata(irq_drv_data);
- 	u8 type;
- 	int ret;
+-	struct ws16c48_gpio *const ws16c48gpio = irq_drv_data;
++	struct ws16c48_gpio *const ws16c48gpio = gpio_regmap_get_drvdata(irq_drv_data);
+ 	unsigned long flags;
+ 	int ret = 0;
  
-@@ -183,7 +187,7 @@ static int idio_24_set_type_config(unsigned int **const buf, const unsigned int
- 	const unsigned int rising = COS_ENABLE_RISING << offset;
- 	const unsigned int falling = COS_ENABLE_FALLING << offset;
- 	const unsigned int mask = COS_ENABLE_BOTH << offset;
--	struct idio_24_gpio *const idio24gpio = irq_drv_data;
-+	struct idio_24_gpio *const idio24gpio = gpio_regmap_get_drvdata(irq_drv_data);
- 	unsigned int new;
- 	unsigned int cos_enable;
+@@ -167,7 +171,7 @@ static int ws16c48_set_type_config(unsigned int **const buf, const unsigned int
+ 				   const struct regmap_irq *const irq_data, const int idx,
+ 				   void *const irq_drv_data)
+ {
+-	struct ws16c48_gpio *const ws16c48gpio = irq_drv_data;
++	struct ws16c48_gpio *const ws16c48gpio = gpio_regmap_get_drvdata(irq_drv_data);
+ 	unsigned int polarity;
+ 	unsigned long flags;
  	int ret;
-@@ -225,13 +229,27 @@ static int idio_24_set_type_config(unsigned int **const buf, const unsigned int
- 	return ret;
+@@ -242,6 +246,19 @@ static int ws16c48_irq_init_hw(struct regmap *const map)
+ 	return regmap_write(map, WS16C48_PAGE_LOCK, INT_ID_PAGE);
  }
  
-+static struct irq_domain *idio_24_create_irq_domain(struct gpio_regmap *gpio)
++static struct irq_domain *ws16c48_create_irq_domain(struct gpio_regmap *gpio)
 +{
-+	struct idio_24_gpio *const idio24gpio = gpio_regmap_get_drvdata(gpio);
++	struct ws16c48_gpio *const ws16c48gpio = gpio_regmap_get_drvdata(gpio);
 +	struct irq_domain *domain;
 +
-+	domain = gpio_regmap_add_irq_chip_nolock(gpio, idio24gpio->irq, 0, idio24gpio->chip);
++	domain = gpio_regmap_add_irq_chip(gpio, ws16c48gpio->irq, 0, ws16c48gpio->chip);
 +	if (IS_ERR(domain))
-+		return dev_err_cast_probe(regmap_get_device(idio24gpio->map), domain,
++		return dev_err_cast_probe(regmap_get_device(ws16c48gpio->map), domain,
 +					  "IRQ registration failed\n");
 +
 +	return domain;
 +}
 +
- static int idio_24_reg_mask_xlate(struct gpio_regmap *const gpio, enum gpio_regmap_operation op,
- 				  const unsigned int base, const unsigned int offset,
- 				  unsigned int *const reg, unsigned int *const mask)
+ static int ws16c48_probe(struct device *dev, unsigned int id)
  {
- 	const unsigned int out_stride = offset / IDIO_24_NGPIO_PER_REG;
- 	const unsigned int in_stride = (offset - 24) / IDIO_24_NGPIO_PER_REG;
--	struct regmap *const map = gpio_regmap_get_drvdata(gpio);
-+	struct idio_24_gpio *const idio24gpio = gpio_regmap_get_drvdata(gpio);
-+	struct regmap *const map = idio24gpio->map;
- 	int err;
- 	unsigned int ctrl_reg;
- 
-@@ -302,7 +320,6 @@ static int idio_24_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 	void __iomem *idio_24_regs;
- 	struct regmap *intcsr_map;
+ 	struct ws16c48_gpio *ws16c48gpio;
+@@ -250,7 +267,6 @@ static int ws16c48_probe(struct device *dev, unsigned int id)
+ 	struct gpio_regmap_config gpio_config = {};
+ 	void __iomem *regs;
  	struct regmap_irq_chip *chip;
 -	struct regmap_irq_chip_data *chip_data;
  
- 	err = pcim_enable_device(pdev);
- 	if (err)
-@@ -348,7 +365,8 @@ static int idio_24_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 	chip->num_irqs = ARRAY_SIZE(idio_24_regmap_irqs);
- 	chip->handle_mask_sync = idio_24_handle_mask_sync;
- 	chip->set_type_config = idio_24_set_type_config;
--	chip->irq_drv_data = idio24gpio;
-+	idio24gpio->chip = chip;
-+	idio24gpio->irq = pdev->irq;
+ 	ws16c48gpio = devm_kzalloc_obj(dev, *ws16c48gpio);
+ 	if (!ws16c48gpio)
+@@ -286,7 +302,8 @@ static int ws16c48_probe(struct device *dev, unsigned int id)
+ 	chip->handle_post_irq = ws16c48_handle_post_irq;
+ 	chip->handle_mask_sync = ws16c48_handle_mask_sync;
+ 	chip->set_type_config = ws16c48_set_type_config;
+-	chip->irq_drv_data = ws16c48gpio;
++	ws16c48gpio->chip = chip;
++	ws16c48gpio->irq = irq[id];
  
- 	/* Software board reset */
- 	err = regmap_write(idio24gpio->map, IDIO_24_SOFT_RESET, 0);
-@@ -362,10 +380,6 @@ static int idio_24_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 	raw_spin_lock_init(&ws16c48gpio->lock);
+ 
+@@ -295,10 +312,6 @@ static int ws16c48_probe(struct device *dev, unsigned int id)
  	if (err)
  		return err;
  
--	err = devm_regmap_add_irq_chip(dev, idio24gpio->map, pdev->irq, 0, 0, chip, &chip_data);
+-	err = devm_regmap_add_irq_chip(dev, ws16c48gpio->map, irq[id], 0, 0, chip, &chip_data);
 -	if (err)
 -		return dev_err_probe(dev, err, "IRQ registration failed\n");
 -
  	gpio_config.parent = dev;
- 	gpio_config.regmap = idio24gpio->map;
- 	gpio_config.ngpio = IDIO_24_NGPIO;
-@@ -374,9 +388,9 @@ static int idio_24_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 	gpio_config.reg_set_base = GPIO_REGMAP_ADDR(IDIO_24_OUT_BASE);
- 	gpio_config.reg_dir_out_base = GPIO_REGMAP_ADDR(IDIO_24_CONTROL_REG);
- 	gpio_config.ngpio_per_reg = IDIO_24_NGPIO_PER_REG;
+ 	gpio_config.regmap = ws16c48gpio->map;
+ 	gpio_config.ngpio = WS16C48_NGPIO;
+@@ -308,7 +321,8 @@ static int ws16c48_probe(struct device *dev, unsigned int id)
+ 	/* Setting a GPIO to 0 allows it to be used as an input */
+ 	gpio_config.reg_dir_out_base = GPIO_REGMAP_ADDR(WS16C48_DAT_BASE);
+ 	gpio_config.ngpio_per_reg = WS16C48_NGPIO_PER_REG;
 -	gpio_config.irq_domain = regmap_irq_get_domain(chip_data);
- 	gpio_config.reg_mask_xlate = idio_24_reg_mask_xlate;
--	gpio_config.drvdata = idio24gpio->map;
-+	gpio_config.drvdata = idio24gpio;
-+	gpio_config.create_irq_domain = idio_24_create_irq_domain;
++	gpio_config.drvdata = ws16c48gpio;
++	gpio_config.create_irq_domain = ws16c48_create_irq_domain;
  
  	return PTR_ERR_OR_ZERO(devm_gpio_regmap_register(dev, &gpio_config));
  }
