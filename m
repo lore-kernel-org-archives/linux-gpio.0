@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796835286;
-	b=WpC9ITqXpj8xQWzLXKa7Q4Ch4P+YN412EMPmL9vYdaHfYBXIP/1Loyp7GaIENv4SXWFM
-	 iNwm3T1ZjuOBWaxHkh2Lbd0ruCk0vq/NxJ/nL0SKIZg1rneIbOgdhODqP/AJKSjVhXseq
-	 Q9CrmwktC/Tvr3ExW9nz6G4tN7zG+mIi2CM+qwqdB/34QrW17PNTsg1YAL6pvB0tH+loV
-	 F5pEJa6MEcpM54mK0qiBH3Srx9zlCWtbcBWGH9aqnay8UP6gq5t1Hi2wIyte89I9yuapE
-	 1WngwArKWijW86LDOtHM0KUdBfDuhhbV6nbBUduVgPVGeWiTA7ORUxW/jjJDFU2zvXw==
+	t=1796836524;
+	b=3KGuIWbN1x3xiYOrvVsYTEBaOLbqjp/ehLqQvxqb2iEjpR6XPHArX6LWzaVAgohcMJEQ
+	 Q1FE6zh2p9sLvSEhzE20NCTBHiQMydcrMuMx5rrXCOP+3DDgcXbYyCGkqvnn22vY8RIu1
+	 7gQqi+39CFdgGC8qyqFc+BwdBW5+cxFcCpVsImQtHC2XBxLWNR8o1hbK2cxUPBSzSye0z
+	 A7eyPbbi3u3D3q0oqi0ZRhUpygTUZ/EmVz01U1xzFxblWQ0w6T/g5Uu0GAu8l9K/pZidX
+	 C/hMO0AwHBGtJbhfcSohjTsPPvKa0o5ogrEoKbMtEZdsebHvkZe7PeGoKhPvjRhLN8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796835286;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
-	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=C3hzpVCYAaBOWiRzeqO80wnEAiF3HLcp8qWOhsDb1OU=;
-	b=gGOJP4NUXnVePZJloymLiy+NyjmbXkAU40Awt5yFafCITerHQp/VbfRwT/NDkYSJxrFD
-	 /DifYnmQtgQxTcHwpGk0YcBu0V8P2P1ROgaH0tPAI7e40ndX1YgSqXIwhhikEcSXdxQM8
-	 qdkRpn1BprMhIbDaxWnCPfp/IXiEErLODoyK5zJ3VAoGcxg/2HMYGbW8dQz9cAwosoanw
-	 wS8q2kF6bjBjO8RpvdePtJKntRfPcq53vuNxtEBQKdBpvHvA0Oh8gK90shnZ1wwhS0HB7
-	 HHmWL+GJB3yo7mCrs4ekn9mr5+Xzk06U5Xh2gOVwNW3U2buutyK9JrfbeslZ+xZLu9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836524;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=rbiEBdX6f9aTPd3RoVjd30zwDoc4HQ25eFJYRKdWkrU=;
+	b=wL+GssnIAIkm0iaUsc0BK4Ij0qv6NB/4HnTlSek7mcHi9UEiLoM2GlLrWJKeErL29XGq
+	 kfEg31gmH10s6KOH5Las1NB5GxBHSSFtMeSEFuBG/ZG8EQHuBeZ1kQO8IqBOt7Oou4R7h
+	 9SNTys+SDLW2cvnFJN1wL38TQp6TsmxzBc/kgBfAATsX4Vx5vfzXuhMoSa8r3ucLrPvV+
+	 FM979qEv9zC5EC1+4hk6lKXWIHG1LiHw4Y5iaFwiOTglsGSHiYhi5fps+gHnwE/H6aBSy
+	 4BmlKUeMS/U90SC5MYOsAsttxdq2PshL8mwl8dYbk4Nnj9Ty2hYkaVfF32XC0JnKIYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DIGIf7vj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mTAeblYl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41CD0606A335;
-	Wed,  9 Dec 2026 16:54:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AED37606A31D
+	for <linux-gpio@vger.kernel.org>; Wed,  9 Dec 2026 17:15:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DIGIf7vj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7D991F00A06;
-	Wed,  9 Dec 2026 16:54:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mTAeblYl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79A041F00936;
+	Wed,  9 Dec 2026 17:15:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796835285;
-	bh=C3hzpVCYAaBOWiRzeqO80wnEAiF3HLcp8qWOhsDb1OU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DIGIf7vjeswaAWQk9DMGEldaOO8IIVY7vStExeRSd/TTaHjo/oi+h3deXEeE3LXv1
-	 7TjhI//88VVS9GUXsqbKehUz31PqQt4P1YcG1hM6cWLzd9Yr9BwX1SxsYZTB/Il29l
-	 PO+8DvlngCzQIONoSkgz+39F1GKdDJtIbcdElArDBYV7SFUzMFDB8DM9cj5t2aFnHW
-	 5muuPdl34xb2QiqUKXxnY2N9wPKMPIg0Zntk7K1vAnpvSBYhA+1YXGN3swdjWAO8Mf
-	 flIt7KePLgqDYvcZcnHlEMR0TBeZxOHywbbnGflfzbxdgemWOXbtOA/Yshj8jWZon6
-	 xuVqmjbVz1AIg==
-From: Conor Dooley <conor@kernel.org>
-To: Linus Walleij <linusw@kernel.org>
-Cc: conor@kernel.org,
-	Conor Dooley <conor.dooley@microchip.com>,
-	Jamie.Gibbons@microchip.com,
-	Valentina Fernandez <valentina.fernandezalanis@microchip.com>,
-	Daire McNamara <daire.mcnamara@microchip.com>,
-	linux-riscv@lists.infradead.org,
-	linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v1 2/3] pinctrl: mpfs-mssio: fix fabric test function "spelling"
-Date: Wed,  9 Dec 2026 16:53:58 +0000
-Message-ID: <20261209165355.3775544-8-conor@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261209165355.3775544-6-conor@kernel.org>
-References: <20261209165355.3775544-6-conor@kernel.org>
+	s=k20260515; t=1796836524;
+	bh=rbiEBdX6f9aTPd3RoVjd30zwDoc4HQ25eFJYRKdWkrU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=mTAeblYljGpWwtZKFmegmCbypWt2ildQJjn0MO+N1tFMdCfeyxG2gaYminDeUX3ts
+	 KO2x3khWnHPuqCjyFs2XQyitXbNPwB/LQMNolsz7bFYb38mS5iXFwQoxEikCIiS4EC
+	 hBoqHecv7ZlC1UHdHHZZ6RXTCG815kAxP8dZyGNuE6QS6VTj1EuhN3FqZ5uj0gkumH
+	 UPfm+Me6plFdu15SstK2skdSueFsFYeQVoeWLMopQCtd/KxAGY5EVTxe12ccgvEWOk
+	 1GcaKBVb8U0qNVdrX5tWzaPJTYAAikNe4oVa+mlKSrGGFBWqvqqeC4iX3sqnw3KL/A
+	 WVTTbh9WewVPg==
+Message-ID: <sashiko-outbox-259253@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 06/14] gpio: regmap: add helpers to add a regmap-irq
+ chip
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Michael Walle" <mwalle@kernel.org>
+Cc: linux-gpio@vger.kernel.org
+In-Reply-To: <20261209155314.2686390-7-mwalle@kernel.org>
+References: <20261209155314.2686390-1-mwalle@kernel.org>
+ <20261209155314.2686390-7-mwalle@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -65,38 +61,149 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1086; i=conor.dooley@microchip.com; h=from:subject; bh=+qeZ7AtJgKwhpToicvH23tSl2g+W3RLmP7VPjnItwNM=; b=owGbwMvMwCVWscWwfUFT0iXG02pJDNmS7Qc5nlavkq54vGeDWeez6rvZbiJNjFeYbXdc+rJro +uiypR1HaUsDGJcDLJiiiyJt/tapNb/cdnh3PMWZg4rE8gQBi5OAZjIET1Ghufh31OOiBm85+ri 2vDng6xESGnjJ4v2Q1MfmPhJxN3VlmNkeKYZ6PHzxMYTszJu/50w54e03IWcdd7OhsJFiT9Sqt7 0MgMA
-X-Developer-Key: i=conor.dooley@microchip.com; a=openpgp; fpr=F9ECA03CF54F12CD01F1655722E2C55B37CF380C
-Content-Transfer-Encoding: 8bit
+Date: Wed, 09 Dec 2026 17:15:24 +0000
 
-From: Conor Dooley <conor.dooley@microchip.com>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] gpio: regmap: gpio_regmap_add_irq_chip_nolock() ignores
+  config->fwnode
+- [Medium] gpio: regmap: remove_irq_domain() runs before
+  regmap_del_irq_chip()
+- [Medium] gpio: regmap: UAF on gdev between gpiochip_remove() and
+  regmap_del_irq_chip()
+--
 
-"fabric test" needs to be "fabric-test" cos that's what the binding says
-the function is called. Not noticed, because there's very little actual
-use for it outside of the internal validation team. "fabric-test" is
-used for the I2C erratum workaround on engeering sample silicon, but the
-MSSIO settings are programmed by the bitstream, the one opportunity to
-spot it was missed.
+commit c771ec61e8fb446467c8edec2beb7833a4c76f51
+Author: Michael Walle <mwalle@kernel.org>
 
-Fixes: 488d704ed7b7 ("pinctrl: add polarfire soc mssio pinctrl driver")
-Signed-off-by: Conor Dooley <conor.dooley@microchip.com>
----
- drivers/pinctrl/microchip/pinctrl-mpfs-mssio.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+gpio: regmap: add helpers to add a regmap-irq chip
 
-diff --git a/drivers/pinctrl/microchip/pinctrl-mpfs-mssio.c b/drivers/pinctrl/microchip/pinctrl-mpfs-mssio.c
-index c6849b5fc621..eefc5755c32d 100644
---- a/drivers/pinctrl/microchip/pinctrl-mpfs-mssio.c
-+++ b/drivers/pinctrl/microchip/pinctrl-mpfs-mssio.c
-@@ -176,7 +176,7 @@ static char *mpfs_pinctrl_function_names[] = {
- 	"misc",
- 	"reserved",
- 	"gpio",
--	"fabric test",
-+	"fabric-test",
- 	"tied-low",
- 	"tied-high",
- 	"tristate"
--- 
-2.53.0
+This commit adds gpio_regmap_add_irq_chip() and
+gpio_regmap_add_irq_chip_nolock() to create and attach a regmap-irq
+domain from the .create_irq_domain() callback.
 
+> diff --git a/drivers/gpio/gpio-regmap.c b/drivers/gpio/gpio-regmap.c
+> index bda0bc572e3ee..241f76ea08e6c 100644
+> --- a/drivers/gpio/gpio-regmap.c
+> +++ b/drivers/gpio/gpio-regmap.c
+> @@ -410,6 +410,80 @@ static void __maybe_unused gpio_regmap_irq_relres(vo=
+id *irq_drv_data, irq_hw_num
+
+[ ... ]
+
+> +struct irq_domain *gpio_regmap_add_irq_chip_nolock(struct gpio_regmap *g=
+pio, int irq,
+> +						   int irq_flags,
+> +						   struct regmap_irq_chip *chip)
+> +{
+> +	int ret;
+> +
+> +	/* shouldn't be called more than once */
+> +	if (WARN_ON(gpio->irq_chip_data))
+> +		return ERR_PTR(-EBUSY);
+> +
+> +	chip->irq_drv_data =3D gpio;
+> +
+> +	ret =3D regmap_add_irq_chip_fwnode(dev_fwnode(gpio->parent), gpio->regm=
+ap,
+> +					 irq, irq_flags, 0, chip,
+> +					 &gpio->irq_chip_data);
+
+[Severity: Medium]
+Should this honor gpio->gpio_chip.fwnode instead of unconditionally
+passing dev_fwnode(gpio->parent)?
+
+When a driver overrides config->fwnode (for example, an auxiliary device
+with a NULL dev_fwnode(parent) like ad7768_gpio_probe()), the regmap-irq
+domain attaches to the wrong fwnode or becomes anonymous, breaking
+interrupt-parent lookups.
+
+Passing gpio->gpio_chip.fwnode ?: dev_fwnode(gpio->parent) would match
+gpiochip_choose_fwnode().
+
+> +	if (ret)
+> +		return ERR_PTR(ret);
+> +
+> +	gpio->regmap_irq_line =3D irq;
+> +
+> +	return regmap_irq_get_domain(gpio->irq_chip_data);
+> +}
+
+[Severity: Medium]
+Can calling gpio->remove_irq_domain() before regmap_del_irq_chip() cause
+a use-after-free on chip?
+
+Previously create_irq_domain and regmap_irq_chip were mutually exclusive,
+so remove_irq_domain and irq_chip_data could not both be set.  Now that
+create_irq_domain() populates gpio->irq_chip_data, both
+gpio_regmap_unregister() and the err_remove_gpiochip path in
+gpio_regmap_register() tear them down in the wrong order:
+
+drivers/gpio/gpio-regmap.c:gpio_regmap_unregister() {
+	...
+	if (gpio->remove_irq_domain)
+		gpio->remove_irq_domain(gpio);
+
+#ifdef CONFIG_REGMAP_IRQ
+	if (gpio->irq_chip_data)
+		regmap_del_irq_chip(gpio->regmap_irq_line, gpio->irq_chip_data);
+#endif
+	...
+}
+
+Since create_irq_domain() forbids devm allocations, a driver that
+allocates struct regmap_irq_chip (or callback state) there and frees it
+in remove_irq_domain() will free it while regmap_irq_thread() is still
+active and before regmap_del_irq_chip() dereferences d->chip.
+
+Also, if create_irq_domain() fails after
+gpio_regmap_add_irq_chip_nolock() succeeds, freeing chip on the driver's
+error path triggers the same use-after-free in err_remove_gpiochip.
+Running regmap_del_irq_chip() before gpio->remove_irq_domain() fixes the
+teardown order.
+
+[ ... ]
+
+> +struct irq_domain *gpio_regmap_add_irq_chip(struct gpio_regmap *gpio, in=
+t irq,
+> +					    int irq_flags,
+> +					    struct regmap_irq_chip *chip)
+> +{
+> +	chip->irq_reqres =3D gpio_regmap_irq_reqres;
+> +	chip->irq_relres =3D gpio_regmap_irq_relres;
+> +
+> +	return gpio_regmap_add_irq_chip_nolock(gpio, irq, irq_flags, chip);
+> +}
+
+[Severity: Medium]
+Can wiring up gpio_regmap_irq_reqres and gpio_regmap_irq_relres cause a
+use-after-free on gc->gpiodev during teardown?
+
+gpio_regmap_unregister() calls gpiochip_remove() before
+regmap_del_irq_chip().  Because gc->irq.domain_is_allocated_externally
+is set, gpiochip_remove() leaves the regmap-irq domain registered while
+dropping the last reference to gdev when no GPIO line is held:
+
+CPU0                                CPU1
+gpio_regmap_unregister()
+  gpiochip_remove(&gpio->gpio_chip)
+    gpio_device_put(gdev)
+      gpiodev_release()
+        kfree(gdev->descs)
+        kfree(gdev)
+                                    request_irq()
+                                      regmap_irq_reqres()
+                                        gpio_regmap_irq_reqres()
+                                          gpiochip_reqres_irq()
+                                            gc->gpiodev->owner
+                                              <-- use-after-free
+  regmap_del_irq_chip()
+
+The same window exists on the err_remove_gpiochip path in
+gpio_regmap_register(), where gc->to_irq is still NULL so
+gpiod_free_irqs() does not even free an IRQ requested before
+gpiochip_remove() frees gdev.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209155314.2686=
+390-1-mwalle@kernel.org?part=3D6
