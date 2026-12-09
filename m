@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796838506;
-	b=tmtikxBCrPBnvswL9Qt6jrAfx4qoWmBWm2JW64Li+iT0wGiY2pGrTeioISob5jX7PEl7
-	 ekutu1/Ok9G+1t0QD2gev5UAU8iH8TcAE8Uohc+0xklrskZIHhzVYCGQAm+hEzApqvAh6
-	 z4vkPn/ylvzinZ8fNQdHS+VK/POE4fqXRWBIlghM2djM6ad0SIbvAmT8YvW4G1kCXbwyh
-	 KCUnvG8TJRL0/7/SJAbzo/3AC/8pdMjqGx6Wr7osePCxkvcfXWCOJ/fb3Kn1FSfBrg0ty
-	 32kqeTKoTAOAFHRKMtnq8gkamgPukg8CFxLmDgFhojWNLGbAZaIh10ekQlaconnWj1w==
+	t=1796839291;
+	b=VMVI2fJnqWMoa6voM01/0hDPJjNRCVEmbnsVlfXFpVkKt0Dv08gwDFxznaJvBfaHYu80
+	 +I0JaJtGVbx1R56IpiNLTzv/V09073YIUIemONNIbeWQxbRfl64DZDXGUe8ZWMyFCCXZa
+	 f+T+Myvq1dMVH6NxcwJ9SrpwzID2l4jwS/QKVV4N2vqge9Dzpu+XKCzikeKkhzLTKMJ3O
+	 TTqb4hm8b4c5ObzgixX4kvGu1IfpF1wtq86UN6AXPIxttFHwqGWZ2LaknyVabhafs17Nh
+	 OqqoZE9GAVXBTYwp0ZqdI/43PNrwPaFHN04IV6TKA5NDvWSCy848/4OXd5fVi02U2Sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796838506;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796839291;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=6Q9/ihReNs4q4V2pSs4P2Ltb385HEObdweQ3QB3HTow=;
-	b=tzsO79z6MmIuZzf0F6OPGZmmUSogzNDW1Ec1mSkxMchvQCWNKdXMDc0KzZGqhPcQfCPM
-	 G4es0vesv+Dht1ZesS5nw5av1Zo565J0nhh8r6GLvAw6rj2bn3R5F6loJZapvH4uPqfuC
-	 xT8c9zFAvfr7LY/aqUXT0lloUrCx2zklW/edZk4PxzaeZ2XNJL2rlrSe7MdKDnW2y1brN
-	 +/hTWrBbAG46pjaJdKP1FU7hnDHnXQD/XX3mIMgDbyIkWjo0u4r+5QPgUbpopqDQMxjjP
-	 ktILaVDigo+dVqAbo5WmAzVfjJMXzDKlBaMUOjGADlH8netUZLmAHTOV6aX544IaBNw==
+	bh=3MMob43LlF/qyvXmHKsbkIJouxR7IS0XEt5ZtpsO2y0=;
+	b=hHC2D/Q6qANZfc3HkPJD9VLsx8J+NZSxYQMSDzEOWPBtX1ZW7sFDP/uBE9LTMRDkxMTQ
+	 f/5h+YUAmdxyUE70Go2eczIpfKGa1aE/6y2pQ7cEw97X3Jdm3gLWxvdsq1ctec9tODZKy
+	 cNA/8V4YPeAui/pi/6Uo4bCvpo5nd/nTqfgcmR/39LbFdCb17nnSmkTco2Bqe6WyU552T
+	 seePcpMm7+oNU5R2+zXRHex3063ocZTFzM3gacq9NRdk2T19ngCTKUbg9NVA4ENqz05KX
+	 KbGTFVcpV1H4JMbklUU3FVsrmNMOj9VBefaHWHPZbpd/Bxxt46Xhb0L5jb6YlVhfZig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=chQUGaJk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B6T4+KUB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66A5F606A325
-	for <linux-gpio@vger.kernel.org>; Wed,  9 Dec 2026 17:48:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 480C4606A31A
+	for <linux-gpio@vger.kernel.org>; Wed,  9 Dec 2026 18:01:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=chQUGaJk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01D401F0092B;
-	Wed,  9 Dec 2026 17:48:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B6T4+KUB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEBE71F0092B;
+	Wed,  9 Dec 2026 18:01:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796838506;
-	bh=6Q9/ihReNs4q4V2pSs4P2Ltb385HEObdweQ3QB3HTow=;
+	s=k20260515; t=1796839290;
+	bh=3MMob43LlF/qyvXmHKsbkIJouxR7IS0XEt5ZtpsO2y0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=chQUGaJkpBzqg5E/mfpPdwaylJhVjXa2YEMeTOvRW2bvMwQa7TSguFVE5KsOC1E9q
-	 tLqsRUNS0ADyo3Z8cgi2MD4ctnzWy/WI5phplqGLcArV88HRNdjgtUWPoXrHAMEuc9
-	 cm6qqtBs9r6+rdPmEIyEC9qlbkg9OmutQ9oiUMbddQW5ThvOgGkcAcE62TrHdOXZRs
-	 w8tyu1Q/Zn7brtPPzid1iif4ZfEuxjziGaDL24P2nQ+ypmGAP6y1rTkgIHFwyP0fa/
-	 5kEhzWCxjtgHtODuIum3SQkc1iNocI/p1Jnp0JD239+aNFBBjNZxZEvZb66tT5L2g2
-	 vvXGtUU6hi4kQ==
-Message-ID: <sashiko-outbox-259314@kernel.org>
+	b=B6T4+KUBdl41MCpzx9iu+VN6dKjoMvt4wpBugIyS27gUhMSLTzVoKyi998faf97nN
+	 1PxhevSVlSgGulTNwWc7TtC5/Ho1SY72p5Tb0nci+AZGG+Dkg+/VbeUcbZyJdD6A7h
+	 SMym1ESG2lV+9M5ts43zkYhnIZeCcqOZJJZNNZ7SLCgV0GnFHXO23sQi/tEPR5NMlK
+	 HfcYqx2SzId26esY+hK7DI2hClGqUg1G6R6UjK5mnaR+F1KK1CEjWsZr6gumCSLLFv
+	 T2nzU9nWV3WKzGrJ+OPbo1+Ag4mPXbAJeFUAr+onKPpT3g605MuHfqkvox8cK+GNpm
+	 VVlnNiLuiZxiw==
+Message-ID: <sashiko-outbox-259323@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 09/14] gpio: idio-16: create the regmap-irq chip from
- the gpio-regmap callback
+Subject: Re: [PATCH v3 10/14] gpio: pcie-idio-24: create the regmap-irq chip
+ from the gpio-regmap callback
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Michael Walle" <mwalle@kernel.org>
 Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261209155314.2686390-10-mwalle@kernel.org>
+In-Reply-To: <20261209155314.2686390-11-mwalle@kernel.org>
 References: <20261209155314.2686390-1-mwalle@kernel.org>
- <20261209155314.2686390-10-mwalle@kernel.org>
+ <20261209155314.2686390-11-mwalle@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
@@ -61,64 +61,42 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 17:48:25 +0000
+Date: Wed, 09 Dec 2026 18:01:30 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] gpio: idio-16: wrong gpio_regmap_add_irq_chip_nolock() call
-  skips IRQ locking
+- [Low] gpio: wrong commit rationale for
+  gpio_regmap_add_irq_chip_nolock()
 --
 
-commit 701fd4328a82ac826da5f608c543468b43bc1661
+commit f7c53d1658199d0eb9f0445f119ed777533c91e8
 Author: Michael Walle <mwalle@kernel.org>
 
-gpio: idio-16: create the regmap-irq chip from the gpio-regmap callback
+gpio: pcie-idio-24: create the regmap-irq chip from the gpio-regmap callback
 
-This commit switches the idio-16 GPIO driver to create its regmap-irq
-domain from the gpio-regmap create_irq_domain callback using
-gpio_regmap_add_irq_chip_nolock().
+This commit moves regmap-irq domain creation into a gpio-regmap
+create_irq_domain callback using gpio_regmap_add_irq_chip_nolock().
 
-> diff --git a/drivers/gpio/gpio-idio-16.c b/drivers/gpio/gpio-idio-16.c
-> index b9aa8bb9347ae..16744ecb5fad8 100644
-> --- a/drivers/gpio/gpio-idio-16.c
-> +++ b/drivers/gpio/gpio-idio-16.c
+> Use the _nolock() variant because the hwirq don't
+> match the GPIO offsets.
 
-[ ... ]
+[Severity: Low]
+Is this rationale for using gpio_regmap_add_irq_chip_nolock() accurate?
 
-> @@ -66,6 +68,19 @@ static int idio_16_handle_mask_sync(const int index, c=
-onst unsigned int mask_buf
->  	return 0;
->  }
-> =20
-> +static struct irq_domain *idio_16_create_irq_domain(struct gpio_regmap *=
-gpio)
-> +{
-> +	struct idio_16_data *data =3D gpio_regmap_get_drvdata(gpio);
-> +	struct irq_domain *domain;
-> +
-> +	domain =3D gpio_regmap_add_irq_chip_nolock(gpio, data->irq, 0, data->ch=
-ip);
-> +	if (IS_ERR(domain))
-> +		return dev_err_cast_probe(regmap_get_device(data->map), domain,
-> +					  "IRQ registration failed\n");
-> +
-> +	return domain;
-> +}
+IDIO_24_REGMAP_IRQ() populates idio_24_regmap_irqs[] at [24 + _id], so
+hwirq numbers 24..47 (IIN0..23) and 48..55 (TTL0..7) already match the
+GPIO offsets 1:1.
 
-[Severity: Medium]
-Should this call gpio_regmap_add_irq_chip() instead of the _nolock()
-variant?
+The actual reason gpio_regmap_add_irq_chip() cannot be used directly is
+that gpiochip_lock_as_irq() calls gpiod_get_direction() on this
+non-sleeping chip, which reaches idio_24_reg_mask_xlate() and fails with
+-ENOTSUPP for offsets 24..47 because fixed_direction_mask is not set.
 
-The commit message states that hwirqs do not match the GPIO offsets, but
-both gpio-104-idio-16.c and gpio-pci-idio-16.c index their input IRQs at
-[16 + _id], matching GPIO input offsets 16..31 one-to-one (and
-gpiochip_to_irq() maps offsets directly to hwirq).
-
-Using _nolock() leaves chip->irq_reqres and chip->irq_relres unset,
-skipping gpiochip_reqres_irq(): active IRQs are missed by
-gpiochip_free_remaining_irqs() on unbind, the module is not pinned while
-an IRQ is active, and output lines 0..15 are not rejected as IRQs.
+Leaving out locking also leaves the bidirectional TTL0..7 lines unlocked
+while used as IRQs.  Either updating the commit message or setting
+fixed_direction_mask and fixed_direction_output to use
+gpio_regmap_add_irq_chip() would address this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209155314.2686=
-390-1-mwalle@kernel.org?part=3D9
+390-1-mwalle@kernel.org?part=3D10
