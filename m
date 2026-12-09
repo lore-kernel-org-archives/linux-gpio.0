@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836685;
-	b=q+i3/g9scmTX3JhltfKzIavF6rOfMbgYTxCKOb+sF1ga9o5rMXoftb/ZBNJl+krj/VfV
-	 vCPSCELerOVrMR3KKahzei1lcWydmAo4eWyQSfIF+IJLY2zcZ9Z9CsQkiPBQFbb6GyyfZ
-	 0nCQFQ6LkH8ga/oe7KranznzLoE6M8s8l8CdT9URS/fFDdAdq3Dqbvo66ReLbUxLJoDeC
-	 nM32ZlMHxF7UnAAIyOkwdI6An4JRXbjyGYWD0u0tiknuplKRyI7zHrqVg7O9XtqfEeFAO
-	 6BptK/4PAyipIY8YBUCMVn3V6e4K7R0Kbqcv+jEHK8iM5Nn1II3XPDnt10WGZzs2TUg==
+	t=1796837412;
+	b=VF8AsRI6PEElDHMoI7wemP5ymSzLSWKRYH4/ZWkrxBdCD7LobUfRuVjqKtC57+ZW+Dzh
+	 kF6mGRwCNyX3pbiRyDZpCCdqglD5B+hNAdKfgjWWFg/173z8bUdW1xVVp+ri/nK240iFr
+	 ysTGRf3WCIQAVgrsqXE5gO2uiPBpzWV5nCCKVCXWXPjQmjRFV7lhecVaNGYJN/BXkNJWX
+	 yqMWSXbowaOwbH4ALv3ng2Q7N9PmVWASlbYaZP5ghMkXq6RQW0AH3GBAvFgdSUhNrQXoV
+	 7eqD1dBxmly9W9nmVfPiNhXV/JaWRe0zTFV1PaBFKcpeyMkD2c+CM2E6TqYvoX7Lt8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836685;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=GMMJNhtn+8k4XMRW16srY0M2q4jtHFAGGYdyWlCoDao=;
-	b=kunlV96ZKp4YBuI+UezVyvOMcEhLJkVbxvUFpVI+cXHd0Sdn9K2Gc3dVekousreNVxjY
-	 ttkZVO3+UtdqB+haqji7y1e6SC/lDjFnqFNQ512rBB0eb/BdSDj7KptGtmtnSswgMgddI
-	 OCo0+s1bTM/m8dC/woLOr1oP8A9nwWcD3MYd0UMfnIYvN9ltMoFLl50TSC3DtCp3BXBu4
-	 VfJkyYEEewSuwDU5Y/pkuxGNWF+dLdllqD2slaEIxgaL59OWHX9GDV3hcau2oYafkPAWO
-	 /onT4WRw7q1Tw46iGZ3zfCpjqOAKAkF0cJk1Zwy8fr+c8fmtNmxtacUCDUrZzXTd/4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796837412;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=ecL3zYdasXMZgmdQo5GcPfaajGNMoaL29DYkiaM2Z+I=;
+	b=Gm/jHn5U9L7X0Wy7pm4hKyKO5GxBS2qxAVj/SOpGXnbM/wRrUjWFGnKUWxpZ7uwTj0ae
+	 auwdl4st8y/tTGRhWBj4xB0wIZjO6SILBpEZZPQgFOdUxSJtdkyKnWH1jc5WEp/n6hUj1
+	 /YMWlDHTCPHd/+SwBpoJj6kQzq84tpy4bMgOVx0VbgDqy3adkfEKaVw0Ya0e0JAs62rD4
+	 9mLDvvKwNLUvjXMcTkaxQHPtqthieCjrISbt60dz6iz4Vvq/d0F9BzHQe7v/f4CVa13Jh
+	 H7xYPFsgjKHB09Jvr29XVmAOlhxo4fsUONlDj2sMIB5zblCRmhylJ6qnxnYBf+px5mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSYqB16R;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nc8TYK6D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAD75606A31D
-	for <linux-gpio@vger.kernel.org>; Wed,  9 Dec 2026 17:18:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E17F2606A32F;
+	Wed,  9 Dec 2026 17:30:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSYqB16R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39E491F0092B;
-	Wed,  9 Dec 2026 17:18:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nc8TYK6D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82D4E1F00A04;
+	Wed,  9 Dec 2026 17:30:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796836685;
-	bh=GMMJNhtn+8k4XMRW16srY0M2q4jtHFAGGYdyWlCoDao=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PSYqB16RE1c+g2EMvj+x6lT91tu9lHpLvM39NNJD4WIMjhwgw2iTg7vAY0Jz5iwnm
-	 7Q55S/5Jlsn0IBpbDiXCiVr6U+5/MKP4FEVpthMYo2QxdjWjBP46Iqjhj/+B1e0gIi
-	 8k9kb5eY9c2PLxEV4TcBZuZRyr8Uli4GqNeE0zQy2gvMkr2OO15oxIFaWn6R5CqEXR
-	 q4V7tYCzl3rUx6tZm94vb/1pn9RjxGoUqe2BgJTESB/bfIjs3Y1+DGwE6/Od7oZQx8
-	 D/TGSGm89wSpVlcdX/guk4cUqCMuAySdtKF18W91kiV36O0zG29Y01UT6Wuo9J0s0d
-	 +iuLQHkAsfU1Q==
-Message-ID: <sashiko-outbox-259258@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 3/3] pinctrl: mpfs-mssio: check bank lockdown before
- trying to modify pin configurations
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Conor Dooley" <conor@kernel.org>
-Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261209165355.3775544-9-conor@kernel.org>
-References: <20261209165355.3775544-6-conor@kernel.org>
- <20261209165355.3775544-9-conor@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796837411;
+	bh=ecL3zYdasXMZgmdQo5GcPfaajGNMoaL29DYkiaM2Z+I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nc8TYK6DxfXBLfUD0ynB63LbV15G/O4NnjORfJtqcn1hEMwu6dNCHew1iENASddIL
+	 F4PWH9ACmySc6a7p9Eb9HPORNkMpsxwQ6sHP9qlyuRAcNoufFIV9kzjmWMvLfeutlC
+	 Zz1A5H9k7fWWsGr+VlRy/4BkbUNe9spciusS8UDWpYp0dEUTFzn5zMbeJiE4vgkkWp
+	 GdBI9FJEh6JhhuGS0ka6UVD5XQy0OdZMMC/OiCQ4qgZK4Ro3GvapWZyP1buBmKfYyg
+	 TJuNnY0ObBzQ9Hzrcad8ngimpuNC4P1OXr9SKj0BkoTf3Bej8Q67h95SlaFHDy5Tut
+	 qglsM0btA9noQ==
+Date: Wed, 9 Dec 2026 11:30:09 -0600
+From: Rob Herring <robh@kernel.org>
+To: Ernest Van Hoecke <ernestvanhoecke@gmail.com>
+Cc: sashiko-reviews@lists.linux.dev, devicetree@vger.kernel.org,
+	linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org,
+	linux-pwm@vger.kernel.org, conor+dt@kernel.org
+Subject: Re: [PATCH v4 2/8] of: property: fw_devlink: Follow GPIO nexus maps
+Message-ID: <20261209173009.GD2241606-robh@kernel.org>
+References: <20261209-fw-devlink-nexus-ready-v4-0-f3b591e01f1e@toradex.com>
+ <20261209-fw-devlink-nexus-ready-v4-2-f3b591e01f1e@toradex.com>
+ <sashiko-outbox-258526@kernel.org>
+ <bgmx7yfxjcgcpxakgjjjfl2pqzwwltgquprxvaunfqb6r6ubxu@weqxkwmbhicc>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -61,147 +61,97 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 17:18:04 +0000
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <bgmx7yfxjcgcpxakgjjjfl2pqzwwltgquprxvaunfqb6r6ubxu@weqxkwmbhicc>
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] pinctrl: mpfs-mssio: mpfs_pinctrl_pinconf_group_set() omits
-  lockdown check
-- [High] pinctrl: mpfs-mssio: mpfs_pinctrl_set_mux() ignores
-  set_pin_func() error
-- [Medium] pinctrl: mpfs-mssio: mpfs_pinctrl_check_lockdown() omits
-  odd-pin bit shift
-- [Low] pinctrl: mpfs-mssio: stray semicolon after
-  mpfs_pinctrl_check_lockdown()
-- [Low] pinctrl: mpfs-mssio: mpfs_pinctrl_check_lockdown() runs before
-  pin check
---
+On Wed, Dec 09, 2026 at 05:14:24PM +0100, Ernest Van Hoecke wrote:
+> On Wed, Dec 09, 2026 at 10:38:46AM +0000, sashiko-bot@kernel.org wrote:
+> > Thank you for your contribution! Sashiko AI review found 1 potential
+> > issue to consider:
+> > - [Medium] of: property: parse_map_prop() NULL return aborts
+> >   of_link_property() early
+> > --
+> > 
+> > commit 62c2a68c52f4746073c3461094b098c6741b3a49
+> > Author: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
+> > 
+> > of: property: fw_devlink: Follow GPIO nexus maps
+> > 
+> > This commit switches fw_devlink GPIO property parsing to
+> > of_parse_phandle_with_args_map() so that GPIO nexus nodes are resolved to
+> > the actual mapped GPIO providers.
+> > 
+> > Link: https://lore.kernel.org/all/juuc4af7ndbajcl7gzf4tg5qz2q2j5tt3rvql4jbauradujrre@gc5nbdhhixaf/
+> > 
+> > > diff --git a/drivers/of/property.c b/drivers/of/property.c
+> > > index 51db25cbcd4e8..3237361704d6d 100644
+> > > --- a/drivers/of/property.c
+> > > +++ b/drivers/of/property.c
+> > > @@ -1311,6 +1311,19 @@ static struct device_node *parse_prop_cells(struct device_node *np,
+> > >  	return sup_args.np;
+> > >  }
+> > >  
+> > > +static struct device_node *parse_map_prop(struct device_node *np,
+> > > +					  const char *prop_name, int index,
+> > > +					  const char *stem_name)
+> > > +{
+> > > +	struct of_phandle_args sup_args;
+> > > +
+> > > +	if (of_parse_phandle_with_args_map(np, prop_name, stem_name, index,
+> > > +					   &sup_args))
+> > > +		return NULL;
+> > > +
+> > > +	return sup_args.np;
+> > > +}
+> > 
+> > [Severity: Medium]
+> > Can returning NULL on any error from of_parse_phandle_with_args_map() abort
+> > of_link_property() before it links later entries in a multi-entry GPIO
+> > property?
+> 
+> Yes, for an entry that its map routes to a disabled provider, and also
+> for one that matches no map entry. The same applies to the PWM and clock
+> patches (5/8 and 7/8).
+> 
+> >
+> > of_link_property() stops iterating on the first NULL from s->parse_prop().
+> > Previously, of_parse_phandle_with_args() returned a disabled or nexus node,
+> > allowing of_link_to_phandle() to skip it while iteration continued.
+> > 
+> > With this change, if an earlier entry maps through gpio-map to a disabled
+> > provider, of_parse_phandle_with_args_map() rejects it via
+> > !of_device_is_available(new) and returns -ENOENT.  parse_map_prop() turns
+> > that into NULL and terminates the loop early.
+> > 
+> > All subsequent valid GPIO suppliers in the same property then never receive
+> > fw_devlink links, breaking probe and suspend/resume ordering as well as
+> > sync_state() dependency tracking.
+> > 
+> > -- 
+> > Sashiko AI review · https://sashiko.dev/#/patchset/20261209-fw-devlink-nexus-ready-v4-0-f3b591e01f1e@toradex.com?part=2
+> 
+> This seems like a real problem, since the of_link_property() kernel-doc
+> says that a failed attempt to create a link must not result in an
+> immediate return.
+> 
+> The impact is probably low, though: the consumer itself still probes,
+> and no in-tree DT uses gpio-map, pwm-map or clock-map yet.
+> 
+> One way to fix it would be for parse_map_prop() to return an error
+> pointer for an entry that exists but does not resolve, and for
+> of_link_property() to skip it.
+> 
+> I'm not sure if this is something we should fix now in a v5, or to fix
+> in a follow-up.
 
-commit ca4b64e1d1a5159426024824d4de358766cce4e2
-Author: Conor Dooley <conor.dooley@microchip.com>
+IMO, a disabled node should be equivalent to a non-existent node. With 
+that reasoning, you simply can't have disabled targets in a map.
 
-pinctrl: mpfs-mssio: check bank lockdown before trying to modify pin config=
-urations
+Of course with overlays that all could change at any point in time which 
+brings up its own possible issues.
 
-This commit adds mpfs_pinctrl_check_lockdown() to read the bank lockdown bit
-before updating pin muxing or pin configuration, returning -EPERM when
-lockdown is active.
+So I think a follow-up is fine.
 
-> diff --git a/drivers/pinctrl/microchip/pinctrl-mpfs-mssio.c b/drivers/pin=
-ctrl/microchip/pinctrl-mpfs-mssio.c
-> index e531b4ab71eb7..badab24288515 100644
-> --- a/drivers/pinctrl/microchip/pinctrl-mpfs-mssio.c
-> +++ b/drivers/pinctrl/microchip/pinctrl-mpfs-mssio.c
-> @@ -269,6 +269,21 @@ static int mpfs_pinctrl_pin_to_iocfg_offset(unsigned=
- int pin)
->  	return 16 * (pin % 2);
->  }
-> =20
-> +static int mpfs_pinctrl_check_lockdown(struct mpfs_pinctrl *pctrl, unsig=
-ned int pin)
-> +{
-> +	int reg;
-> +	u32 val;
-> +
-> +	reg =3D mpfs_pinctrl_pin_to_iocfg_reg(pin);
-> +	regmap_read(pctrl->regmap, reg, &val);
-> +	if (FIELD_GET(MPFS_PINCTRL_LOCKDN, val)) {
-
-[Severity: Medium]
-Should val be shifted right by mpfs_pinctrl_pin_to_iocfg_offset(pin) before
-testing MPFS_PINCTRL_LOCKDN?
-
-Each 32-bit register holds two 16-bit pin entries, with odd pins at bit 16,
-as handled in mpfs_pinctrl_pinconf_get().  Without the shift, odd pins read
-the sibling even pin's lockdown bit instead of their own, causing missed
-lockdown checks or spurious -EPERM when the two entries differ.
-
-> +		dev_err(pctrl->dev, "Cannot set pinctrl for a locked down bank (pin %u=
-)\n", pin);
-> +		return -EPERM;
-> +	}
-> +
-> +	return 0;
-> +};
-
-[Severity: Low]
-There is a stray trailing semicolon after the closing brace of
-mpfs_pinctrl_check_lockdown().
-
-[ ... ]
-
-> @@ -302,9 +317,13 @@ static const struct pinctrl_ops mpfs_pinctrl_ops =3D=
- {
->  static int mpfs_pinctrl_set_pin_func(struct mpfs_pinctrl *pctrl, u8 pin,=
- u8 function)
->  {
->  	struct device *dev =3D pctrl->dev;
-> -	int reg, offset;
-> +	int reg, offset, ret;
->  	u32 func, mask;
-> =20
-> +	ret =3D mpfs_pinctrl_check_lockdown(pctrl, pin);
-> +	if (ret)
-> +		return ret;
-
-[Severity: High]
-Does mpfs_pinctrl_set_mux() propagate this -EPERM return value?
-
-mpfs_pinctrl_set_pin_func() is only called from mpfs_pinctrl_set_mux(), whi=
-ch
-discards its return value and unconditionally returns 0.  As a result,
-pinmux_enable_setting() skips its error rollback path, leaving the pins
-claimed and desc->mux_setting active even though muxing was blocked.
-
-Checking lockdown for all pins in the group in mpfs_pinctrl_set_mux() before
-modifying any pin would also avoid partial mux updates if a group spans an
-unlocked pin and a locked pin.
-
-> +
->  	reg =3D mpfs_pinctrl_pin_to_iomux_reg(pin);
->  	offset =3D mpfs_pinctrl_pin_to_iomux_offset(pin);
-
-[Severity: Low]
-Can calling mpfs_pinctrl_check_lockdown() before validating reg and offset
-cause an out-of-range syscon read?
-
-pinctrl_generic_pins_function_dt_subnode_to_map() does not bounds-check pin
-numbers, and debugfs pinmux_select_write() calls set_mux() without
-pin_request().  An out-of-range pin makes mpfs_pinctrl_pin_to_iocfg_reg()
-read an unrelated syscon register instead of returning -EINVAL.
-
-In addition, mpfs_pinctrl_check_lockdown() ignores the return value of
-regmap_read(), leaving val uninitialized on the stack if the read fails.
-Moving the lockdown check after the reg < 0 || offset < 0 check and checking
-regmap_read() avoids both issues.
-
-[ ... ]
-
-> @@ -553,6 +572,10 @@ static int mpfs_pinctrl_pinconf_set(struct pinctrl_d=
-ev *pctrl_dev, unsigned int
->  	u32 val, bank_voltage =3D 0;
->  	int ret;
-> =20
-> +	ret =3D mpfs_pinctrl_check_lockdown(pctrl, pin);
-> +	if (ret)
-> +		return ret;
-
-[Severity: High]
-Doesn't mpfs_pinctrl_pinconf_group_set() also need the lockdown check?
-
-mpfs_pinctrl_ops uses pinctrl_generic_pins_function_dt_node_to_map(), which
-maps Device Tree pinconf entries as PIN_MAP_TYPE_CONFIGS_GROUP.
-pinconf_apply_setting() dispatches those directly to
-mpfs_pinctrl_pinconf_group_set(), bypassing mpfs_pinctrl_pinconf_set().
-
-Because neither mpfs_pinctrl_pinconf_group_set() nor
-mpfs_pinctrl_pin_set_config() checks lockdown, Device Tree pin configuration
-updates still attempt to write the pin and bank voltage registers and return
-0 instead of -EPERM.
-
-Checking lockdown for every pin in the group before writing any registers
-would prevent this and avoid partial updates.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209165355.3775=
-544-6-conor@kernel.org?part=3D3
+Rob
