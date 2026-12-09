@@ -1,97 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796826958;
-	b=L8469KTxgGOkXxC1L94K/24figZZZpv6T97bYDgkjE2gE0rfr6CLFkcUfi4C4ZdSfEn6
-	 umVs4CPKGKfiDtAOsIrN1f9hvy9EOsv54RUcNN5Hb27S638q01knpCwLk6SebU37aisL3
-	 FkLAPEwSgyd0rJoX49k7RUe4yIciEnd9wZlxEzvVut4Tjkhh31UGEbnPZUz8Gj1cNC5lB
-	 bNZeiqW45EzTJN/g1aMDNkRW5ASxl4Qd3I2ezoTFDFQn1va4IEPiQouS8gwQ15o2i2RHN
-	 5gKwaq9lbCt+by12oHtRzSSQZpcD0LpI2/vlyUeZuQ4v/UI9yGxkmhhVl/F9ocBetig==
+	t=1796827860;
+	b=I1eEr5/3TEByEb4bAgUPZ6HCkTSnY7uM9IGSTgZzrk2GGfU/yU5ui2cZxZRGItS9L0dF
+	 nbqZUCjkSjNjGY9M9GZbAqGVxx61Gmxi/Kvps4qvZ3Nod70TNv/m6M6mnxEkQp6P5mF3p
+	 aW+fs3ueqqM80bPXn5YmrOoqi0AL40LDeW4GoyMDinw1eos0dsFUlddyZBcgofzubGcNO
+	 jcozY6iFw8WXNvjm6Tnio6osk2zM4hlXkUpKRIZbtLmgwnV8ZnbMIweiWrI8OTCzkjn+I
+	 QDzyOZcM7rANqmlu8Zj0aCT6ZJKPF+j9XXX7vL0reyjZ57K2zlF7u5VcpJtGDw2IhuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826958;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=utpJx8Cd847ywMsidSbkQlwahQ5KVFRRMmFlpQfQqwA=;
-	b=mofOxVbyMA6hCwBCGmnVzPA+VC9NKgm0xMy09Cx5DR5Pasxqa0NivPPi+cdJDoBZCLDQ
-	 /D2MnAqBLA72Me6QhklnNSYAMN0LP1RVbYYbzLK3QtV3a/iH+pNn0Gcpj/sShTvlutzL8
-	 2qDzhb5QG9zoUruE8H6NXHi5YzEMNTA50QmjuBUFfcdroPuND1hJPPNP2qba/gM2J3Knw
-	 vnlIIRnwfSdjmWtHkO3SQxU/OwZ5DxbT4lIzSuGuxy2XrMlE/tWgFQOwYPZMdMzSLdgGo
-	 PnbZkX9OkpG9C5SNtvlccO0xKcxkZ11XNA8xsyqx5FIlPs+TJA2KwTSRFLdSIqRME8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796827860;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=cwfNFJvX27p7gcGeGFonXtNohx0YDIxUBPLUJt2u1Sc=;
+	b=VKhui0SZfEntjuDlkmE+8o5ZMNYyi958HCeMPJc1Qut9DVsosh7sy6JBEOMWH85NuARU
+	 snBYN8BUQrEztI00CALCvc7EcvLNjDxkV6x4pOsiJxUd7IoaoJ6dR7epCl1WBpBIogb9P
+	 UptoMn1QoQuon4HvmPxMKQAbHZWsRuHxFK71xOw5+akWwmj/6jzmmniCoTa20HHsEKIt4
+	 ppULFKvS+oBSvnGsKmoEKosbAXDSPxOb5/1FConE87QIbq5BnuEiiHBKe1fgKpRAtimaq
+	 Dpc63/58RmmJJjnaFRcbTxIQ3fihvXmOOOB7Or9ssT/ZtvbcEUMI2+qZePgpIhofHaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yr5pcKtp;
-	arc=none smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=h7hB3Knn;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=C9gJWx5I;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F301D606A32F
-	for <linux-gpio@vger.kernel.org>; Wed,  9 Dec 2026 14:35:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F301D606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D68A7606A32F
+	for <linux-gpio@vger.kernel.org>; Wed,  9 Dec 2026 14:50:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D68A7606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yr5pcKtp
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c5545be03b2so135401866b.3
-        for <linux-gpio@vger.kernel.org>; Wed, 09 Dec 2026 06:35:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=h7hB3Knn;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=C9gJWx5I
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9EMKhj2019614
+	for <linux-gpio@vger.kernel.org>; Wed, 9 Dec 2026 14:50:57 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	cwfNFJvX27p7gcGeGFonXtNohx0YDIxUBPLUJt2u1Sc=; b=h7hB3KnnEKv9RSI7
+	VTNYBqXqSI0B7xRpayfkigVpN6y4hOqLl9HxY466o+CYGH9r3LJwi44y5IHc8mmv
+	CsqKj7djdfj4vGHXkglAfhZrwNXi3gqdtuhzwbsf7TkAxL4hRLvpOV3n1H9ST4xQ
+	tekYghjmQO0/plfmzNbN6hBdNBLaZgqNbXRSY7NnUR4zYKQrkGMM+EfmQkepXEBp
+	RnbxfAFXUkyQHL39f5aWTmtuRCxLDei1k+OF81s6cQ0a5EoSj5AoO53bQJA+TvWM
+	/3hOl7dxhr3jXyLyzySsl0EdhYCZyz7DQMx2LtG1GzFHY1S0Wg+4Djsjq8IDKRdz
+	PD1jrQ==
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf8pn84gb-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-gpio@vger.kernel.org>; Wed, 09 Dec 2026 14:50:57 +0000 (GMT)
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-536778a8137so15901181cf.2
+        for <linux-gpio@vger.kernel.org>; Wed, 09 Dec 2026 06:50:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796826955; x=1797431755; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=utpJx8Cd847ywMsidSbkQlwahQ5KVFRRMmFlpQfQqwA=;
-        b=yr5pcKtpUNp5moD/BfZPuSWxCIJNGsK0xq3Mfx/Ta02HanRtof8pMVnTJcw0u4lbvj
-         F5oRIiGpn9207Q5D3dso7Cy9tVspTBi6NeLtd0erQRZJQ6643aSecNUMh+QHcBulIl0G
-         6CrhHFX/OHLJ8mp+aMbRTrvx8nCTxRv6VKpaqsuYAl+NWNWQC8fgNFIBYrFYHX3/0AfA
-         fTZzBzddv0RZvtVEoZHKf8wdBGMWyxPUpNH3vt+jvWtmt5dRD4hYBMwXw7kji6Konv6D
-         04W8sPl7DF7RKFePTzYfSg8gJadhQUYL+oo99mufe0C/ao6BXfDiTs+1azXxh3QV51fF
-         rmVA==
+        d=oss.qualcomm.com; s=google; t=1796827857; x=1797432657; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cwfNFJvX27p7gcGeGFonXtNohx0YDIxUBPLUJt2u1Sc=;
+        b=C9gJWx5IOJrljrn90OjcPiND1xSIcCYJh2J+WX+LYTcftV8cgy7SpfIolTSv7bOaxo
+         oYPbyjTaCQDWXI19Kk4Cf625gQJKARlQGIhi7gZ/4Et8yxXPAVarOPiUJJsEp2EaGI6s
+         Zh/+ZgPiXp52tbmCX25c2ebx7fhsDOjWwg16RxKRE7uhAVa7IrwhZ8a7JWGtVCX6Pki0
+         O8/o9KB4pAPuVMHHN/AiZoQKM8P1woB7J9mLRGLBDeOIgFX4M4Emr4gOJCHuP/s3YnK2
+         DPFueGqmbPzvyklGLcmllU5iDpU11WKGJcrz8YOxXthANb2RNdV3Y9ZrIXSVoL1OOur6
+         bEPQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796826955; x=1797431755;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=utpJx8Cd847ywMsidSbkQlwahQ5KVFRRMmFlpQfQqwA=;
-        b=sEU1XGuA+KeqXQRGNLl2sbE9kvSJ/Rlgb7i7luCDbZq1o0bR0A/BWgdDLJbMdjfpGd
-         fLrtXQIaw+1FH6QkH3Ebd/e7V/KC9hJx4KNexrC9X8jyTsvXGVYrcJGJJRe5e8U0c/t/
-         fa9e+iCpkEvMw3zwJpNSxKwsMJ965VH726792h5S0gBBxESPSeTbAuDMtfTROtwqGN1S
-         dEK2B2WK7k5whPOR3wOP3sh+gngRFLyMosw5HKbpTcUfchRiYdvqnsljCmzzS/Rs3QMq
-         784gM7loD2fPyYEog2pEOgI6XMQeb0RHzgPQqa1JpFqnjy2Zp5pq2LDWF6oS/Pyq7rgL
-         d4/Q==
-X-Gm-Message-State: APuU4Z+EyQ0QEL30k172FHy2zb9Tminj/z2nZL2KrB/RfYpcLUdUS52g
-	1NJ6d0CbhL7ALWqia7AKdSuzYBIfGxEtUwPVKUaqg8leGGiyYIQe6vRnaEd41ag7k8s=
-X-Gm-Gg: AZFdTZdk38O3+AC7Vw3fhNPJ2cscU63SFJ54g19KMurqMGlmVj+NqCwVoVtTwO9sU9T
-	HPfUeoeZ/pWVPm6OOf7YmiPzhmoFYpCAzyl/UQyxRA2vTh+da8xR+ZSZC0lrW58aABtLaxcAd+G
-	2Vw5Zrl+BLKrP3KZ9PW/EQRJxh3/NzL1zqBbxtcW3a+PA3Mw9BsPA5Fp/oHloy6WwrjbdpBfwRS
-	r9Lzd7g8OOo+SD9P5vCH98+WobBP83gTt2CiKg4jgAlrX2TAdpUYgrHn4a6u2i6Zo/pCihtJF+B
-	p+IQCFe1eFa4/kRgQCnXPawm4V6B6L29LawGJfDrk/s15H2C6b3JbwQ0uyCoGA+WR3EjlsS7wSk
-	lgqHKo+fTSp/ambAQxSy9eA+0uNrTG/l8UYuAQh9ytVbjQEu8wMQn8Tmp2X3BhKmu2wJKo/qvTM
-	qU+zgluQhD8ooTls7Lfr7/DlVhx/jhVuUr1Jw1w7EcjVrsJlHD4TLaD8Vk3+b01t8cMgGBlCjx1
-	2l1Ox+QdymyV6ZLxLk0OXfnAAi+1zv2GWbHcy0ophO+4kc/PJWHNykK4tB1OE/RVDH/ZRF19Pg4
-	bSFANFchR3og8qaJPxE+CDXyGMK+l1XrvaI2O++Gb2Q=
-X-Received: by 2002:a17:907:94cf:b0:c55:699d:1b19 with SMTP id a640c23a62f3a-c5596137cc2mr265092166b.21.1796826955296;
-        Wed, 09 Dec 2026 06:35:55 -0800 (PST)
-Received: from lin-mg.qblox.lan ([185.177.137.147])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c10698sm84937866b.50.2026.12.09.06.35.54
+        d=1e100.net; s=20260707; t=1796827857; x=1797432657;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cwfNFJvX27p7gcGeGFonXtNohx0YDIxUBPLUJt2u1Sc=;
+        b=GhVOG7MG3rfs87x+gxfLOUdaaLvGORSQ3JAAohNG9PiTAuS1Chwvtg2e/CcleNDrF4
+         k85PaXkQdUIk+9PXSasnP7MmEeQm1gDdFxqzngQr7C/IC2tIff7ndX6akHGpY/xC7LRQ
+         RbU2mR+HwPEmjQxIg2HOINIYm1kOTqsRTFziCacI0ZJ/UJwAR9zdsyxe99/ezhHWhn9p
+         cVjwg+kuhuAgJx7FlTdNCa2iHm1ouls0+lMCRwL7YV7to/83xIpdW6joFOzmdCR0HQJu
+         mhKvFG92OCKOlhyCtYhx+DE5ROZiZVCTm3RPBownr6A2nSHBjqQOOn8CgIDmf3qPZCtQ
+         wO1w==
+X-Forwarded-Encrypted: i=1; AL+hErF13bRigQDS+yIjvHCDqxYyNcfTUCoVSG9eoDiBz5chH8it4lQrGxAgsj5xMtfMin9D3iEOVWGtVOYq@vger.kernel.org
+X-Gm-Message-State: APuU4Z+7q3t1AyPK9Dvi9l9MA5vijC0sYJQyAQJi/KluirdK9SkxRpTn
+	ii4SzzQ3S5mUvx6+62FZvWZKo2WakA7zshLXxw8bzqFLYAG+hflEovtNZ6eOwuAiVo4eB7DWC2C
+	VKXSnFLX3c9yBUb284Ko8NB4UPWoRJX0tl83OofcpEVxt/VFBm815sv1T2h+ze5Lm
+X-Gm-Gg: AZFdTZemwb3P1XVBBdLXvPNMn0nltN+K43+V/nc05F8oCszd6kJ9hkWTsQWtDmvUOFE
+	RldjlEkpD0qJXXwKneiUC4yf7ZP0FD5r0NdbbvFDHMqy42NSW4D0tMlS198nfbXD4T3x8gdgaeB
+	gP1dD00pr5RpEqr2eYpY87LCKLaAxqsqJs5/RsJ8OaJy9pAMcUqTTW47jfSoOACh1VaK0Keb8dL
+	l/Pb4/8rveMag1fMutMdGzaNo4xZYggo5+njISbVhgcc0qgzI0NdrDGqoDsizNAdE4y80RMGHhH
+	1kUnRqflOADwmnaPUEIIhfoJhoNlBjBg4RXnC23a8LkikY7GgI5R3KYXCFipE2Ta+rtRqc142a3
+	ZQs8vGH8dI+7Pg+B1+Cit3Bbo78IENTtgpQnDnwieDekgveMswvxEE/5QZTvlbpHp8GPMzd1c64
+	gD
+X-Received: by 2002:a05:622a:5c15:b0:55e:71c7:f79b with SMTP id d75a77b69052e-55e7da81c86mr36257841cf.76.1796827856788;
+        Wed, 09 Dec 2026 06:50:56 -0800 (PST)
+X-Received: by 2002:a05:622a:5c15:b0:55e:71c7:f79b with SMTP id d75a77b69052e-55e7da81c86mr36257541cf.76.1796827856352;
+        Wed, 09 Dec 2026 06:50:56 -0800 (PST)
+Received: from brgl-qcom.home ([2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11d99d2dsm43817695e9.8.2026.12.09.06.50.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:35:54 -0800 (PST)
-From: Maria Garcia <mariagarcia7293@gmail.com>
-To: linux-gpio@vger.kernel.org
-Cc: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Guy Morand <guy.morand@bytesatwork.ch>,
-	=?UTF-8?q?Theo=20L=C3=A9brun?= <theo.lebrun@bootlin.com>,
-	Maria Garcia <mariagarcia7293@gmail.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 2/2] gpio: pca953x: Fix TCA6418 interrupt handling
-Date: Wed,  9 Dec 2026 15:33:21 +0100
-Message-ID: <20261209143321.95348-3-mariagarcia7293@gmail.com>
-X-Mailer: git-send-email 2.52.0
-In-Reply-To: <20261209143321.95348-1-mariagarcia7293@gmail.com>
-References: <20261123113234.197852-1-mariagarcia7293@gmail.com>
- <20261209143321.95348-1-mariagarcia7293@gmail.com>
+        Wed, 09 Dec 2026 06:50:55 -0800 (PST)
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+To: Bjorn Andersson <andersson@kernel.org>,
+        Bartosz Golaszewski <brgl@kernel.org>,
+        Linus Walleij <linusw@kernel.org>, Andrey Derkach <gabin278@gmail.com>
+Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+        Richard Acayan <mailingradian@gmail.com>,
+        linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org
+Subject: Re: [PATCH v2] pinctrl: qcom: lpass-lpi: Don't touch reserved pins
+Date: Wed,  9 Dec 2026 15:50:53 +0100
+Message-ID: <179682784892.70054.14058697728383574462.b4-ty@oss.qualcomm.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261205140200.1120850-1-gabin278@gmail.com>
+References: <20261205140200.1120850-1-gabin278@gmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -101,152 +125,54 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: CoxkqgCOE591f5XxXkmIYqLG_9wG9l0T
+X-Proofpoint-ORIG-GUID: CoxkqgCOE591f5XxXkmIYqLG_9wG9l0T
+X-Authority-Analysis: v=2.4 cv=W+etxhWk c=1 sm=1 tr=0 ts=6b196ad1 cx=c_pps
+ a=WeENfcodrlLV9YRTxbY/uA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=d1w5gmqd9AmTRQ-GeBkA:9 a=QEXdDO2ut3YA:10
+ a=kacYvNCVWA4VmyqE58fU:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1NiBTYWx0ZWRfX7U9S2135zABx
+ l0DVcYvsYbDvxFrEo6iGfArv777hyPSwDifKVIIsuDga5KrHdrw1HOrruR+naiK2wIJrhqrKizW
+ RRFzkLJGJ5sm9NQqAZFuKJoW6kU3nv4=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1NiBTYWx0ZWRfX9JSoSCWGN2Jb
+ dBC9xxdiV7kMyOp5WBHssXQqrdl/VWuDK6gQEPZk3r5Sy6G6zQduBn9fX10oDMYxIdqhPL6xt3c
+ LIcaWK4v2WQDIUsJADmBo/IvHBRXBvjoYAWXpEphSfgHQ+oyb2gFOVS9QTJpvZpWhWqNhqSYSTz
+ 0n1QttTUwt+6Le+RHHAfKZdyaiIOiHNw3Ni4JyUguweB501s65+U9qKbgRsbO5jAFrOFPJzy1ae
+ OhT+GwUOdoUvl3dCmbifJTwb5vdo6VFuLgn/fbTGJ9hfgTF2p8CLbSQXRaXasMG9mxbcy1jRsp4
+ 2tbQM+iU7ryih8JGeF/XeGxiIlx7TYtHHgYrNQKlgKLu8IZ6SUuWe8VIayiCi+JzvBbhPPyom2K
+ 8HxSWfomBab0lHMYWWwtslSgqRy8begboC7zV+3tl3Ov057gMHXflHAxc2q1wttxdihNiu1Ozqf
+ WkKDCMWXC2IxQOOr/qA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 adultscore=0 malwarescore=0 lowpriorityscore=0
+ phishscore=0 bulkscore=0 clxscore=1015 suspectscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090056
 
-Unlike standard PCA953x expanders, the TCA6418E has dedicated interrupt
-control and status registers:
-- GPIO_INT_EN (0x1a..0x1c) to enable or mask per-pin interrupts
-- GPIO_INT_LVL (0x26..0x28) to select rising (1) or falling (0) edge
-- GPIO_INT_STAT (0x11..0x13) for clear-on-read per-pin status
-- INT_STAT (0x02), where GPI_INT (BIT(1)) must be cleared via W1C
 
-Update pca953x_irq_bus_sync_unlock(), pca953x_irq_pending(), and
-pca953x_irq_setup() to program and acknowledge these registers. Also
-reject IRQ_TYPE_EDGE_BOTH as the hardware only supports a single edge
-polarity per pin at a time.
+On Sat, 05 Dec 2026 16:02:00 +0200, Andrey Derkach wrote:
+> Since commit a22d2598a563 ("dt-bindings: qcom: lpass-lpi-common: add
+> reserved GPIOs property") an LPI pin controller can have
+> gpio-reserved-ranges. On SDM670 phones such as the Pixel 3a these are
+> the sensor pins, which the firmware protects: reading their registers
+> hangs the bus and freezes the SoC. gpiolib leaves reserved lines alone,
+> but the LPI driver still reads them from the GPIO debugfs dump and from
+> the pinconf-groups debugfs file, and pinmux does not refuse to mux
+> them.
+> 
+> [...]
 
-Fixes: 6c99a046edfa ("gpio: pca953x: Add support for TI TCA6418")
-Reported-by: Guy Morand <guy.morand@bytesatwork.ch>
-Closes: https://lore.kernel.org/linux-gpio/CAFOBSkSHt5nwdqsf=V0esBh23oTkOzy--9-vBQFPBoroGK3-HA@mail.gmail.com/
-Tested-by: Guy Morand <guy.morand@bytesatwork.ch>
-Signed-off-by: Maria Garcia <mariagarcia7293@gmail.com>
----
- drivers/gpio/gpio-pca953x.c | 83 +++++++++++++++++++++++++++++++------
- 1 file changed, 70 insertions(+), 13 deletions(-)
+Applied, thanks!
 
-diff --git a/drivers/gpio/gpio-pca953x.c b/drivers/gpio/gpio-pca953x.c
-index 45cc5a05297f..4dd5a7ad2d6c 100644
---- a/drivers/gpio/gpio-pca953x.c
-+++ b/drivers/gpio/gpio-pca953x.c
-@@ -910,6 +910,12 @@ static void pca953x_irq_bus_sync_unlock(struct irq_data *d)
- 
- 		/* Unmask enabled interrupts */
- 		pca953x_write_regs(chip, PCAL953X_INT_MASK, irq_mask);
-+	} else if (PCA_CHIP_TYPE(chip->driver_data) == TCA6418_TYPE) {
-+		/* 0 = falling edge, 1 = rising edge */
-+		pca953x_write_regs(chip, TCA6418_GPIO_INT_LVL, chip->irq_trig_raise);
-+
-+		/* Unmask enabled interrupts */
-+		pca953x_write_regs(chip, TCA6418_GPIO_INT_EN, chip->irq_mask);
- 	}
- 
- 	/* Switch direction to input if needed */
-@@ -917,6 +923,10 @@ static void pca953x_irq_bus_sync_unlock(struct irq_data *d)
- 	if (ret)
- 		goto out;
- 
-+	/* (in/out logic is inverted on TCA6418) */
-+	if (PCA_CHIP_TYPE(chip->driver_data) == TCA6418_TYPE)
-+		bitmap_complement(reg_direction, reg_direction, gc->ngpio);
-+
- 	bitmap_or(irq_mask, chip->irq_trig_fall, chip->irq_trig_raise, gc->ngpio);
- 	bitmap_or(irq_mask, irq_mask, chip->irq_trig_level_high, gc->ngpio);
- 	bitmap_or(irq_mask, irq_mask, chip->irq_trig_level_low, gc->ngpio);
-@@ -936,7 +946,15 @@ static int pca953x_irq_set_type(struct irq_data *d, unsigned int type)
- 	struct device *dev = &chip->client->dev;
- 	irq_hw_number_t hwirq = irqd_to_hwirq(d);
- 
--	if (!(type & IRQ_TYPE_SENSE_MASK)) {
-+	/* TCA6418 only supports either rising or falling edge at a time (per pin) */
-+	if (PCA_CHIP_TYPE(chip->driver_data) == TCA6418_TYPE) {
-+		if (type != IRQ_TYPE_EDGE_RISING &&
-+		    type != IRQ_TYPE_EDGE_FALLING) {
-+			dev_err(dev, "irq %d: unsupported type %d\n", d->irq,
-+				type);
-+			return -EINVAL;
-+		}
-+	} else if (!(type & IRQ_TYPE_SENSE_MASK)) {
- 		dev_err(dev, "irq %d: unsupported type %d\n", d->irq, type);
- 		return -EINVAL;
- 	}
-@@ -1002,6 +1020,28 @@ static bool pca953x_irq_pending(struct pca953x_chip *chip, unsigned long *pendin
- 			return false;
- 	}
- 
-+	if (PCA_CHIP_TYPE(chip->driver_data) == TCA6418_TYPE) {
-+		unsigned int stat;
-+
-+		ret = regmap_read(chip->regmap, TCA6418_INT_STAT, &stat);
-+		if (ret || !(stat & TCA6418_INT_STAT_GPI))
-+			return false;
-+
-+		ret = pca953x_read_regs(chip, TCA6418_GPIO_INT_STAT, pending);
-+		if (ret)
-+			return false;
-+
-+		/* Clear GPI_INT in INT_STAT */
-+		ret = regmap_write(chip->regmap, TCA6418_INT_STAT,
-+				   TCA6418_INT_STAT_GPI);
-+
-+		if (ret)
-+			return false;
-+
-+		bitmap_and(pending, pending, chip->irq_mask, gc->ngpio);
-+		return !bitmap_empty(pending, gc->ngpio);
-+	}
-+
- 	ret = pca953x_read_regs(chip, chip->regs->input, cur_stat);
- 	if (ret)
- 		return false;
-@@ -1113,19 +1153,36 @@ static int pca953x_irq_setup(struct pca953x_chip *chip, int irq_base)
- 	if (!(chip->driver_data & PCA_INT))
- 		return 0;
- 
--	ret = pca953x_read_regs(chip, chip->regs->input, irq_stat);
--	if (ret)
--		return ret;
-+	if (PCA_CHIP_TYPE(chip->driver_data) == TCA6418_TYPE) {
-+		/* Ensure all interrupts are masked and stale flags cleared */
-+		bitmap_zero(irq_stat, gc->ngpio);
-+		ret = pca953x_write_regs(chip, TCA6418_GPIO_INT_EN, irq_stat);
-+		if (ret)
-+			return ret;
-+		ret = pca953x_read_regs(chip, TCA6418_GPIO_INT_STAT, irq_stat);
-+		if (ret)
-+			return ret;
- 
--	/*
--	 * There is no way to know which GPIO line generated the
--	 * interrupt.  We have to rely on the previous read for
--	 * this purpose.
--	 */
--	ret = pca953x_read_regs(chip, chip->regs->direction, reg_direction);
--	if (ret)
--		return ret;
--	bitmap_and(chip->irq_stat, irq_stat, reg_direction, gc->ngpio);
-+		/* Clear TCA6418_INT_STAT */
-+		ret = regmap_write(chip->regmap, TCA6418_INT_STAT,
-+				   TCA6418_INT_STAT_GPI);
-+		if (ret)
-+			return ret;
-+	} else {
-+		ret = pca953x_read_regs(chip, chip->regs->input, irq_stat);
-+		if (ret)
-+			return ret;
-+
-+		/*
-+		 * There is no way to know which GPIO line generated the
-+		 * interrupt.  We have to rely on the previous read for
-+		 * this purpose.
-+		 */
-+		ret = pca953x_read_regs(chip, chip->regs->direction, reg_direction);
-+		if (ret)
-+			return ret;
-+		bitmap_and(chip->irq_stat, irq_stat, reg_direction, gc->ngpio);
-+	}
- 	mutex_init(&chip->irq_lock);
- 
- 	girq = &chip->gpio_chip.irq;
+[1/1] pinctrl: qcom: lpass-lpi: Don't touch reserved pins
+      https://git.kernel.org/brgl/c/c871c47ef4a324764275fe36e05b5cc92e73588d
+
+Best regards,
 -- 
-2.52.0
-
+Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
