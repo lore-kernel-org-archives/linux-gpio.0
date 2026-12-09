@@ -1,129 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796805541;
-	b=AEnfko+tEwUdQsWbhjGtN+0yM9+rQkaV84kDfrW0tHsVp9MpjynbxwtBC+TI6IShRTps
-	 yVsnFfyLgEUpZuUvIxxz0B+7PNHe+3nw1uFj0V+VEriI8l1PsMzQpfhtApouP3FA6UNtz
-	 uUkxUfqraUwBCnxmA+Dw8/KX+kHiaacE1IEdOY4xHFzQLzQJO5qTSUuTG54uhim2Ae7/b
-	 L1FGYVNXv+9tivOad8zJdZRBCc2cyUrgcrtYNAXtLMz3KamN7VJjA04S7zw8psVgQOUAC
-	 l6OJXKciNDIctADgOQUoVL33/XUsRUl3167SLAjyJ55HPRCIAhh5sJhmQ3heZo25ihw==
+	t=1796806583;
+	b=30qTreHfFdiouLIKeXEZoyfYHy/JvYcyFH4nDx4Dh4L4ddIO9pffVXDWa7rI+pvWxa8P
+	 /Ne6rvahgoGKsfhKiLeimCc+1LDlWYK/zVRh1Fj93zzYznGsEsHyTrXencZSu4NF8JS7n
+	 Dz5Y38YOyZygDB9bW9IseH9wWXfJb1cqHY0Ww7p4H2Yq9S4Ar/B4EAySQXUKCDhIsYsbg
+	 4/K5vx/2PhVEB5b7S6Ce/EJunmhm4psyZtn64HHLFAdFSqZCMA+20SsXa23g8EsR50nce
+	 WIQOztpN5MhqzYiu5STlsNyZFH5ZjJ2CxyY3YM559L3WQza3UlRqmGYVJnVSBIWnkeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796805541;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=r0cnGUTXAkmXPeynU3vuFt7Gk1kF9vtH0WTyZxbVzEA=;
-	b=CYQoak93+Uds+MRp5hy9ivSHQ0y54pgxxSHhYvG/Pn/7uqIuc2D240iKIDsVXi0nDPgT
-	 Ng6K5Yvo9CCxqumX4Mhs2zTLshK/E6bXtiN3sO7BLfpBXULx27IzbKq9tvLh6ZTl0MGqp
-	 iYzclIHZFCyXC6OL1yUnt+G3z/j88CQ261aVLCmGd2Aj5kAMSLZjvLaNTXlnaT0Hs+hVg
-	 nKv1oHwTSJQFB1cmQUzbPyO8ECn5LvZAT12Ocju1ke/IXp/gbqQZ9g6s5P6O3wiq4AUP5
-	 KLBEPxR3ERvzUciXKDOiz60zL3hazRYmnezN78g3SCfgj7sHlCrpN98+QM2AXLmvmXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796806583;
+	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
+	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
+	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=P+5O00Q8whJiwOHnNseaUmFGmkwiyrx96aDBG5T9Lrg=;
+	b=HeMyjPO2tQHjgE13wCzQ0kcjTYXR8vUamanN8SH2reAtUabURksP+qM923YliBz0C7Wm
+	 9PsgzuIbl2wwPQvw0BctoAh8tuZHliWlGtNZ+ECJ8AL4criHX8VnW4NdsAzpxE0hBOZ1P
+	 pZoAvi7o7Lq57RVs57qVltRGqWukgFxjdTXkrJE8+ut8bXt1XdFuNx5Hc+FAE5mPrOz7J
+	 EcEDtkFlyQaitc5kzTXB9LgCTPVbOUz6kuujVgv8xhrHoQJuZORDcPqEDHJmggg39q3yi
+	 eXlQxCQdY6rvcJF5Mee00rZKiusWutOEnYZMRE0JiVPrW8jbq2KqCPB2i4aDpDe25Dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=L35fSEop;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=R1PR2VpE;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=RyzWFhxr;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 230ED606A32D
-	for <linux-gpio@vger.kernel.org>; Wed,  9 Dec 2026 08:38:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 230ED606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D23CF606A31D;
+	Wed,  9 Dec 2026 08:56:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D23CF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=L35fSEop;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=R1PR2VpE
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97aYHP709073
-	for <linux-gpio@vger.kernel.org>; Wed, 9 Dec 2026 08:38:59 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	r0cnGUTXAkmXPeynU3vuFt7Gk1kF9vtH0WTyZxbVzEA=; b=L35fSEopk55bG2t/
-	1iqgYti3gQLD1Vs/aoktbNLNnQ9E47KCz3WW68o0oiDLC+pkiu5kK/rEC8RhB+Ni
-	1FfK3uODBwBcLFaA3SXhbhwoSUrFNGCGoMBN9Zcx32XeeQSIC9BItuGH+A9DcrMe
-	tP/kEJKSj0n+SS2xp7M4pcL6p24iHccMwrKv/ZKfSIM35nSHZaCAzuURN+kUxsaS
-	/1KzoLlHu+Qx6nLSVcguy64FH2hu4StaURNERSWenWJgDjOnrNuk1XuSfkqHjpuG
-	zfLdNFQRpNMh2KTwJ0PjNVuskKdQir7xPrzMfQhz/bfX6xODddEaZvGXxoATQT+B
-	sOtOdQ==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jerh92e5w-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-gpio@vger.kernel.org>; Wed, 09 Dec 2026 08:38:59 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-947a607ec40so80269785a.3
-        for <linux-gpio@vger.kernel.org>; Wed, 09 Dec 2026 00:38:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796805538; x=1797410338; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=r0cnGUTXAkmXPeynU3vuFt7Gk1kF9vtH0WTyZxbVzEA=;
-        b=R1PR2VpEcvQlCsp8cisM470cJILcy+rLlbN3DOU2giLJJ+VEedLuIJ/ZZlkkH3Ncd4
-         63Qce6tJ+EQX2GMB9virpbiEcTGqI9T885setzaOdKcrLVVBC+AxNBHAqc3cdmgvrQHj
-         G+5AcqqWuy89v5I8hbZCC6jJMGD5po+yPQ5Ur28LjgMksBCbx+Ju9/FkQScsVkMcTNGs
-         mDJL8q2BKK600ipJtFunZfXq+MrV7NLJIHtRIUUhwwHb770K5iDQp0jzklmR95H0tor8
-         AqY/COVgJ/WJVDly7cEK0tlIKzukLHcXm+ZHStTapRZwARYSGL1UQUUAAG3BM9ypBI1u
-         xSEQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796805538; x=1797410338;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=r0cnGUTXAkmXPeynU3vuFt7Gk1kF9vtH0WTyZxbVzEA=;
-        b=X1eGur0FjKQqAd+qSGpYGOwJmxcacxpg5CWHn1nMyAuN0zD9zd4j50/KrF3MHteKDE
-         8HZM2/4BkffW5dKpvOOnPkgQvkrJAJHw0FNOyoW7TOhXhllLvzR4lCCA6GzcTfF2fj/l
-         cG6XPCBmNPxDzfERAeY+TrK8Acjpsm9SZZlBBGsUvgr4oDIEVCV68L9n4q13viO9OTvy
-         GKVGY4zsRvsZVp3YuQ/GvKOe6t7/YPOUp0sMizMVhmIocc27klElQe4jfgHXRuy50/qP
-         1vwjPu1jwfdQ0Er3C7zKSYi6G4YU7l14CRWs65c+7ngbk45RsaicowkALx5iGHmL1X+9
-         TKpQ==
-X-Forwarded-Encrypted: i=1; AL+hErFIW8u93rHMxJNEJ4Hr+qaVYmog27sqhEIhBsMWAYUzedf+A2byCyZ0CHR7Y4kcATc3D2gvK0RmsL6o@vger.kernel.org
-X-Gm-Message-State: APuU4Z/fEsEV1NdoX6Qebn036uXn/RmU4Sv59OtbvqLRtfC7tAkefLck
-	JQ9pC9m4FVm/cDnjw03b+nkhia2FG3FjEtGpETS+FA9BiS1gmTzIC/89VW+FNJ5kKedl4MdJWVy
-	/K6aIG6qTwrNPucZR7iSC9JOfWoHdF6xbqVY77+WOgW2B1ID17Cf/EEA0N1wJdeod
-X-Gm-Gg: AZFdTZfUf9UYJx77TpS7Rh0m2hSXIyNeDaWvsdyjh51DlC8HZ8y5os5l5qwPhtl5uuV
-	HdqfvolDTLPdun60O8ptSY5Kie89QsmKeu8naNd3t/BdKSUhQA5Ak/tWkNUvTuECitp/oBeqgUK
-	6OVFvw5S0ZYTirJe5KbSGuREWONgofVKnXtj7DnSx29URozOlt4RDtrVwZ1p2iup3PtTM9OIpkJ
-	8D5QDHaLidWsvJXhTilnOTKastlMIHZUq1xGF1GDnQ5cHY98AZm3FzzA1sf8WG+UQGI76xo8BJ4
-	cb1QIcNqkwpBmFl8vEhwj1b+gCz/PzZ4kkbTbXksBDtNbge2VJhMIMyOcf3dTLN4aGimw8cIS6f
-	tQXWmNV6J6A0k4Ye0E8DHL9TbpgrhM+31H/1ZAyTpmodkXr/hrYPkCmIPsdhIPd43i8R8o6jMkl
-	Dp
-X-Received: by 2002:a05:622a:8b0f:b0:535:a5fa:ee05 with SMTP id d75a77b69052e-55e7da5ee3emr24602791cf.69.1796805538248;
-        Wed, 09 Dec 2026 00:38:58 -0800 (PST)
-X-Received: by 2002:a05:622a:8b0f:b0:535:a5fa:ee05 with SMTP id d75a77b69052e-55e7da5ee3emr24602321cf.69.1796805537611;
-        Wed, 09 Dec 2026 00:38:57 -0800 (PST)
-Received: from brgl-qcom.home ([2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11db9284sm16173835e9.15.2026.12.09.00.38.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 00:38:56 -0800 (PST)
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-To: Bartosz Golaszewski <brgl@kernel.org>, linux-gpio@vger.kernel.org,
-        Long Zhao <longzhao@ambarella.com>
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-        Linus Walleij <linusw@kernel.org>, Michael Walle <mwalle@kernel.org>,
-        Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-        Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Mika Westerberg <westeri@kernel.org>, devicetree@vger.kernel.org,
-        Long Zhao <zl020895@163.com>, linux-kernel@vger.kernel.org,
-        Conor Dooley <conor.dooley@microchip.com>,
-        Chanho Min <chanho.min@lge.com>, linux-acpi@vger.kernel.org,
-        Kees Cook <kees@kernel.org>, linux-hardening@vger.kernel.org
-Subject: Re: (subset) [PATCH v15 00/14] gpio: add Ambarella CV75 PL061 support
-Date: Wed,  9 Dec 2026 09:38:54 +0100
-Message-ID: <179680553136.4962.13902875440366903540.b4-ty@oss.qualcomm.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261118-cv75-gpio-v15-0-e3c563673fe1@ambarella.com>
-References: <20261118-cv75-gpio-v15-0-e3c563673fe1@ambarella.com>
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=RyzWFhxr
+Received: from smtpclient.apple (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7049b808e;
+	Wed, 9 Dec 2026 16:56:17 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain;
+	charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -132,54 +48,166 @@ List-Subscribe: <mailto:linux-gpio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=U5sHnuru c=1 sm=1 tr=0 ts=6b1913a3 cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=aD3tmixSahfXdVE5_dwA:9 a=QEXdDO2ut3YA:10
- a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzMCBTYWx0ZWRfX5z9gbBBqCscH
- ISgphtfz1C1HzatlB4UhBVU/msfKepB5EUjeMQgih3c7RCXH+c6tzEo+lCKOrFYOloFTH/Zjpak
- XRUgnAiHPbSRuKnOCHZNts745NWkhneQVkqWfyp97Czwv/Vr7xsgCihcmf4TqL1afBlcMT45agv
- wf5SN0PAnGsP80+IulO8t4InmQZKnkC33cyjJxdQxj8M1+sTv876M/mnE8+N5X3CLNis8K4qM26
- Rb+HNwj2gHW7r6bjuwOFl73ex9tVktm6hEcL4BCUJJuQaR+p5R7F42dThf3lRofANG5XAH/N+om
- 1K88y/fjjD3clWoxVlOi+J1pllT/NolvrT8+XZh2pC98sgfS+COuLIBYhEeiiiEFyY2Iv8hk/RE
- 9eTP/wjQDKpONanoepuwTh8ZIPe4Lqiphkde7xkYAYP8h4Yznb9CMlWHFAZJ7Vn7ILSfYywqP69
- XR0ZXuJJkUHm96PkrEg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzMCBTYWx0ZWRfX6kAKbUSNWJ8d
- sYXrT8QWzQhCEyGKHBe62ISac4bb76dGqjB61wNm4OrDrLfJN5O4aBwoRarM7ESNn/SgFpBSJu5
- xo/WqipX05XVNyCfKaW6dwi7XEySUq8=
-X-Proofpoint-ORIG-GUID: DIjh_7mYrbPixbVBgQVSbmTJ7VUV7yDD
-X-Proofpoint-GUID: DIjh_7mYrbPixbVBgQVSbmTJ7VUV7yDD
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 phishscore=0 suspectscore=0 bulkscore=0 malwarescore=0
- priorityscore=1501 impostorscore=0 adultscore=0 spamscore=0
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612090030
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: [PATCH] gpio: tb10x: free the IRQ before tearing down the irq domain
+Message-Id: <2F00E78E-9952-4D0D-B035-E08E37F11327@stu.pku.edu.cn>
+Date: Wed, 9 Dec 2026 16:56:06 +0800
+Cc: linux-kernel@vger.kernel.org,
+ Sascha Leuenberger <sascha.leuenberger@abilis.com>,
+ Christian Ruppert <christian.ruppert@abilis.com>,
+ Kumar Gala <galak@codeaurora.org>
+To: Linus Walleij <linusw@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>,
+ linux-gpio@vger.kernel.org
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-HM-Tid: 0aa25a048d5903a1kunm920614733b2ee
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGRpMVkhMTx9OGUNDGh8dQlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=RyzWFhxr4k5sWS0PeAxPM88I6xdeadGDacgSLGotaC981wCC5ZSi8lIfOETROOqOpW4lW7ppLvzI4xCHUQBpNCe/R7fuExMkLorfQYOdIzdvOiB0lfqw2aMIlrUSN40XlnKuTszhDx13LSEaCC1YqCRW1Hfpz9vkKPAd35zwjH4=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=P+5O00Q8whJiwOHnNseaUmFGmkwiyrx96aDBG5T9Lrg=;
+	h=date:mime-version:subject:message-id:from;
 
+tb10x_gpio_remove() frees the generic irq chip and removes the irq
+domain while the cascade interrupt, requested with devm_request_irq()
+as IRQF_SHARED, is still registered.  The interrupt is only released
+later by devres_release_all(), after remove() has returned.  An
+interrupt arriving in between, or the handler call that free_irq()
+makes for shared interrupts when CONFIG_DEBUG_SHIRQ is enabled, runs
+tb10x_gpio_irq_cascade() with the dangling tb10x_gpio->domain pointer.
 
-On Wed, 18 Nov 2026 15:42:17 +0800, Long Zhao wrote:
-> Please take this series through the GPIO tree. The quirk, the PL061
-> conversion and the Ambarella layout belong together.
-> 
-> These patches convert the ARM PL061 data path to regmap, then add
-> the CV75 layout. They also request ACPI GPIO events for an external
-> irq domain, and remove the gpiochip before tearing down its irqchip.
-> 
-> [...]
+KASAN reports a slab-use-after-free read in __irq_resolve_mapping(),
+called from tb10x_gpio_irq_cascade() through free_irq() when the driver
+is unbound.  An excerpt of the report is included below the --- line.
+It was reproduced by unbinding the driver in a QEMU VM running 7.4-rc6
+with CONFIG_KASAN=3Dy and CONFIG_DEBUG_SHIRQ=3Dy.
 
-Applied, thanks!
+Release the IRQ explicitly at the start of remove(), before the domain
+is torn down, and move devm_request_irq() in probe() after the domain
+has been created so that the handler can no longer run with a NULL
+domain there either.
 
-[01/14] dt-bindings: gpio: pl061: add Ambarella CV75 variant
-        https://git.kernel.org/brgl/c/c60131b775b56b770cd7704210aaf788cc2020f3
+Fixes: c6ce2b6bffe5 ("gpio: add TB10x GPIO driver")
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+Tested in QEMU on 7.4-rc6 (KASAN, CONFIG_DEBUG_SHIRQ=3Dy) with the =
+driver
+built out-of-tree from the 7.4-rc6 source and a stub device-tree node.
+Unbinding the driver gives the report below in 3 of 3 boots of the
+unmodified driver; with this patch applied, the same unbind produces no
+warning or KASAN report (1 boot).
 
-Best regards,
--- 
-Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+A reproducer is available privately on request.
+
+[    5.662200] BUG: KASAN: slab-use-after-free in =
+__irq_resolve_mapping+0x64/0x210
+[    5.662210] Read of size 4 at addr ffff88800b8fb908 by task =
+init.sh/76
+[    5.662213]=20
+[    5.662217] CPU: 1 UID: 0 PID: 76 Comm: init.sh Tainted: G           =
+O        7.4.0-rc6 #2 PREEMPT(lazy)=20
+[    5.662221] Tainted: [O]=3DOOT_MODULE
+[    5.662223] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, =
+arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    5.662224] Call Trace:
+[    5.662226]  <TASK>
+[    5.662227]  dump_stack_lvl+0x68/0xa0
+[    5.662235]  print_report+0xcb/0x5f0
+[    5.662242]  ? __virt_addr_valid+0x19b/0x300
+[    5.662249]  ? __irq_resolve_mapping+0x64/0x210
+[    5.662252]  kasan_report+0x96/0xd0
+[    5.662256]  ? __irq_resolve_mapping+0x64/0x210
+[    5.662261]  __irq_resolve_mapping+0x64/0x210
+[    5.662264]  generic_handle_domain_irq+0x10/0x20
+[    5.662271]  tb10x_gpio_irq_cascade+0x74/0xb0 [gpio_tb10x]
+[    5.662275]  free_irq+0x350/0x4c0
+[    5.662281]  release_nodes+0x5a/0x90
+[    5.662289]  devres_release_all+0xec/0x140
+[    5.662295]  ? __pfx_devres_release_all+0x10/0x10
+[    5.662299]  ? kasan_quarantine_put+0x84/0x1d0
+[    5.662303]  device_unbind_cleanup+0x4d/0x120
+[    5.662308]  device_release_driver_internal+0x25a/0x2f0
+[    5.662313]  unbind_store+0xb1/0xc0
+ ...
+[    5.662465] Freed by task 76:
+[    5.662466]  kasan_save_stack+0x24/0x50
+[    5.662469]  kasan_save_track+0x14/0x40
+[    5.662471]  kasan_save_free_info+0x3b/0x60
+[    5.662474]  __kasan_slab_free+0x57/0x80
+[    5.662476]  kfree+0x324/0x510
+[    5.662478]  device_release_driver_internal+0x220/0x2f0
+[    5.662481]  unbind_store+0xb1/0xc0
+[    5.662483]  kernfs_fop_write_iter+0x1f3/0x2b0
+[    5.662486]  vfs_write+0x5fd/0x7d0
+[    5.662489]  ksys_write+0xc9/0x160
+[    5.662490]  do_syscall_64+0x11a/0x610
+[    5.662493]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+---
+ drivers/gpio/gpio-tb10x.c | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/gpio/gpio-tb10x.c b/drivers/gpio/gpio-tb10x.c
+index 3cd516ae9419..6aa790016eb3 100644
+--- a/drivers/gpio/gpio-tb10x.c
++++ b/drivers/gpio/gpio-tb10x.c
+@@ -158,12 +158,6 @@ static int tb10x_gpio_probe(struct platform_device =
+*pdev)
+ 		tb10x_gpio->chip.gc.to_irq =3D tb10x_gpio_to_irq;
+ 		tb10x_gpio->irq		=3D ret;
+=20
+-		ret =3D devm_request_irq(dev, ret, =
+tb10x_gpio_irq_cascade,
+-				IRQF_TRIGGER_NONE | IRQF_SHARED,
+-				dev_name(dev), tb10x_gpio);
+-		if (ret !=3D 0)
+-			return ret;
+-
+ 		tb10x_gpio->domain =3D =
+irq_domain_create_linear(dev_fwnode(dev),
+ 							      =
+tb10x_gpio->chip.gc.ngpio,
+ 							      =
+&irq_generic_chip_ops, NULL);
+@@ -186,10 +180,21 @@ static int tb10x_gpio_probe(struct platform_device =
+*pdev)
+ 		gc->chip_types[0].chip.irq_set_type  =3D =
+tb10x_gpio_irq_set_type;
+ 		gc->chip_types[0].regs.ack           =3D =
+OFFSET_TO_REG_CHANGE;
+ 		gc->chip_types[0].regs.mask          =3D =
+OFFSET_TO_REG_INT_EN;
++
++		ret =3D devm_request_irq(dev, tb10x_gpio->irq,
++				       tb10x_gpio_irq_cascade,
++				       IRQF_TRIGGER_NONE | IRQF_SHARED,
++				       dev_name(dev), tb10x_gpio);
++		if (ret !=3D 0)
++			goto err_remove_generic_chip;
+ 	}
+=20
+ 	return 0;
+=20
++err_remove_generic_chip:
++	irq_remove_generic_chip(tb10x_gpio->domain->gc->gc[0],
++				BIT(tb10x_gpio->chip.gc.ngpio) - 1, 0, =
+0);
++	kfree(tb10x_gpio->domain->gc);
+ err_remove_domain:
+ 	irq_domain_remove(tb10x_gpio->domain);
+ 	return ret;
+@@ -200,6 +205,7 @@ static void tb10x_gpio_remove(struct platform_device =
+*pdev)
+ 	struct tb10x_gpio *tb10x_gpio =3D platform_get_drvdata(pdev);
+=20
+ 	if (tb10x_gpio->chip.gc.to_irq) {
++		devm_free_irq(&pdev->dev, tb10x_gpio->irq, tb10x_gpio);
+ 		irq_remove_generic_chip(tb10x_gpio->domain->gc->gc[0],
+ 					BIT(tb10x_gpio->chip.gc.ngpio) - =
+1, 0, 0);
+ 		kfree(tb10x_gpio->domain->gc);
+--=20
+2.43.0
+
