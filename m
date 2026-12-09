@@ -1,57 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796842533;
-	b=HmAadRaf85MJdNnaLDcNKXOdhEemaAq5bKUlLKlLq9VxZ7WQdl0zDR+H79PMHY1Mp9fc
-	 XBWLuOm2FYL/t8jYH34W80MqCs1pBy+jByxZoQ9QoXnuNOu5V1BQUPg8mJyVZBm3r4fyV
-	 Jd3XzxRBL4AoH4zXutuctOMnIRcBwY2Z5VF1eMFXVOszAHQ6C3te1bPY1fYeO9/Bw8mCu
-	 PR1XsPKH6Wk/j+P4btnjbU6+8dTPpGuDdR5/SmSbX8AiGYlZbZA6zfzInAdbwbncvEQ93
-	 69IVjGWW2wQaWh0hHxbNzrPuEc1YVdPqdF2nB/x80WYtKET+4a2OMSraL3Fmhdy47Iw==
+	t=1796857263;
+	b=2AwPSwDyBmBYHSF5YsUTo47p3M3FbEO0cqngA/OdOz/SLIPbY0J6grxx4TTmqIrwd66l
+	 SG8/4aJDQsEXxTIkyl3MNyyZ0MC5j9QWsJFdzAU5/k/5G3rjYg19p4zBznORsS3TTTk7I
+	 kr9gDTplLEuzavbmBekqxAr3kjSVbU/Lr7U5xwH9SGw7GFnyN7JeSuulovzWaIrYABJdb
+	 DIRLXlV0APCSPpnF44p/940tdlmDusb++5fmrjQrSXe5vGc70TX2IuhP19Os8DxxVA+54
+	 +nmnj19RHYfVA5W2J30v7RLvaPs9elVCqyba67KKJuSKT+dGwfTDMREym96vMOYeFTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796842533;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=lWuUwzl+khdVZ0kb78PLRuL+xI4auSp4ZQ3nN9H4zWg=;
-	b=YsKPAqIpJqVlJzHBYDgn2ytgbRkApPgsScUNNDEKD2Zdrc9Tg30kdhdBxKJlAGGdiOyJ
-	 RtZ8qxTtL8B9nBsCFQMKUUxC56ZG3KhFVhRS3CqT5QdUkaQXp3mHmxLqb6iAfk32NEcCV
-	 fjY5ksEmo1CesQHwE40dm6c7k0j8Nf8cRvOz9B5hpYR1Fa9w+CD9/EHH3Uxt3GbiKRl5D
-	 3nZXzSvAZ7blTgM28bn/R/i/Et3QPXrWyH0BF8rLCD1enpPFcqgz459WkYeLrF/WCMYYl
-	 apLwCZbvnaZ9oQEXkOsTN/cQF43A6i8P6u9Za+Dqk6HTzZnnzP4l8DZZpyAP4F7Ud0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796857263;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=Oe95R1dMbsoG8wJPSI04ajk2nGDTgIRP7xqeb/zpQSI=;
+	b=rbVz3WhToPedNqJ0/bibEPB7kkukCSGzrRa3ByljtkOMH7ZKd/J+P5HzXmdJ71jS+9y8
+	 rlzIyFbpGGFquNmDUYtMFn3RFNn6e/00rcN1qCMjMjClrb6DcNDA2hdTewPGAkQql6XD/
+	 S0xVf8MCHZB3N8/A7fdDFK6kYmAnu3uhQItjXd0V3uF25sV8xrJ1jDH6qgrm90ULQYcwV
+	 0XZu54MQMrvpAR48W6qPEOsN87rApPxXclUOfZ4mJCUNbAKiQs2UHjapabIy7ADuuDRm2
+	 PcC1KCbuJfzHEXaXpFfJT1dS+FnsIxXky/jzZEaUkbWYKnuokOoI3d2TfsL6YfB+YUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OosLlFw8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cLepqjyA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8465606A31A
-	for <linux-gpio@vger.kernel.org>; Wed,  9 Dec 2026 18:55:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69023606A31A;
+	Wed,  9 Dec 2026 23:01:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OosLlFw8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 718AB1F00A06;
-	Wed,  9 Dec 2026 18:55:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cLepqjyA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B52961F0092B;
+	Wed,  9 Dec 2026 23:01:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796842533;
-	bh=lWuUwzl+khdVZ0kb78PLRuL+xI4auSp4ZQ3nN9H4zWg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OosLlFw8lUPas6KDwmHSl0/gGotbwFmwrj4iZGXvfaN1c10eAoQRGums2XXZp1hOY
-	 7TjdirIWK1FH+bugVSTfrvcLTNKGldQkDqmW3SyY3T7ODhkdlmNJ/YjmxcUv//1ffB
-	 eQVYykOEwK5Lh0U2tCyFnmUDNXKprvOQ/eeNfJdBtxp+vPQ3TCKa0QkBKn1U3waUGR
-	 dhlqqqZ+rcZ2QKwB7zWKpRTN7Eq5Z7xC5ZhyCuaBLcEidRpcHgOFEehF5hBoBDr7vS
-	 bYXyhedyAaA+3sQXFpSpnaRjywODhV3g3N7uVFxwuXaa5fkCZkzq6teJfmiFK58j1V
-	 E7cgL5VxozvoQ==
-Message-ID: <sashiko-outbox-259397@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 14/14] gpio: regmap: remove irq_domain and the
- regmap-irq configuration
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Michael Walle" <mwalle@kernel.org>
-Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261209155314.2686390-15-mwalle@kernel.org>
-References: <20261209155314.2686390-1-mwalle@kernel.org>
- <20261209155314.2686390-15-mwalle@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796857263;
+	bh=Oe95R1dMbsoG8wJPSI04ajk2nGDTgIRP7xqeb/zpQSI=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=cLepqjyA+XKR1RO2O46dXu6aLbLFs4eFR+QaPcHP6SkeFPVW6ktb3UrwP7cnlbbHU
+	 92zFcKB53kmQkW+R+LqM4cYWsTvt3+1Gr7Iktv2FGYfshEhHI1cYcPigzKaRlqaeTN
+	 qVBA67TgJc1cc5XBk3sfyZQ9Qug+yTAkb3/v+W6sUaaUyGSe/iVWAxomer4otsrfpa
+	 f+DPs1SdfdQj6vdzPsq58qLObhNtYSUBRwybpK0/7wVq/AdpqDSVKsQeyuLpsA9VvM
+	 AUP48SJA8e3NtQbSJsLhF4Z/zk0hgRm2oJP46WSeFnEs1eqS7bhT/ZRXxkAvowavXl
+	 /WpYJQaZ6Li7A==
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -61,112 +49,142 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 18:55:33 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v7 3/6] clk: Add Cortina Systems CS7542 clocks
+From: Brian Masney <masneyb@kernel.org>
+To: Fil Dunsky <filipp.dunsky@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <masneyb@kernel.org>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>, 
+ Bartosz Golaszewski <brgl@kernel.org>, linux-arm-kernel@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org
+In-Reply-To: <20261208-cs7542-syscon-v7-3-94bc3b586968@gmail.com>
+References: <20261208-cs7542-syscon-v7-0-94bc3b586968@gmail.com>
+ <20261208-cs7542-syscon-v7-3-94bc3b586968@gmail.com>
+Date: Wed, 09 Dec 2026 18:00:57 -0500
+Message-Id: <179685725722.364129.13176771017870447526.b4-review@b4>
+X-Mailer: b4 0.17-dev-d2b70
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3992; i=masneyb@kernel.org;
+ s=20250903; h=from:subject:message-id;
+ bh=x4fLaTxUWmpRc03Fix/5dtUKSnLF+ZbFdHBRTrnybTo=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLIl766anvDL/ZiodO2kkMm+Wg78ymGJHaEWf6fM2iV10
+ FmnLGhKRykLgxgXg6yYIsuSXKOCiNRVtvfuaLLAzGFlAhnCwMUpABOJ6WZkeBbhylQ+9/6TVRIf
+ 7505vq3HZ8oXQ8+vZZ6Bp/6oyfyQsWdkOHvdgCev/UTKT8+EsL1NPX0b5O7K5l77/i33M7OFwba
+ HrAA=
+X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
+ fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] gpio: regmap: UAF of gpio_device in gpio_regmap_unregister()
---
+Hi Fil,
 
-commit 77c66f0cf7d9c7f45628faa5d9932a001ec96959
-Author: Michael Walle <mwalle@kernel.org>
+> Register the strap-selected APB clock early so the Cortex-A9 timers
+> can use it during time initialization. Register CPU and AXI clocks
+> at platform probe and defer lookups until both are available.
+> 
+> The rates are the seven hardware modes reported by the vendor
+> kernel and bootloader. The upstream mapping is limited to these
+> outputs until the parents of the PCIe clock gates are known.
+> 
+> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+> ---
+>  drivers/clk/Kconfig      |  12 ++++
+>  drivers/clk/Makefile     |   1 +
+>  drivers/clk/clk-cs7542.c | 172 +++++++++++++++++++++++++++++++++++++++++++++++
+>  3 files changed, 185 insertions(+)
+>
+> diff --git a/drivers/clk/Kconfig b/drivers/clk/Kconfig
+> index 97db129f184e..9121f15bcff8 100644
+> --- a/drivers/clk/Kconfig
+> +++ b/drivers/clk/Kconfig
+> @@ -66,6 +66,18 @@ config COMMON_CLK_APPLE_NCO
+>  	  found on Apple SoCs such as t8103 (M1). The blocks are typically
+>  	  generators of audio clocks.
+>  
+> +config COMMON_CLK_CS7542
+> +	bool "Cortina Systems CS7542 clocks" if COMPILE_TEST && !ARCH_CORTINA_ACCESS
 
-gpio: regmap: remove irq_domain and the regmap-irq configuration
+ARCH_CORTINA_ACCESS is not defined in this series, nor in next right
+now.
 
-This commit removes the legacy irq_domain and regmap-irq configuration fiel=
-ds
-from struct gpio_regmap_config and gpio_regmap_register(), now that all use=
-rs
-have been converted to .create_irq_domain().  It also moves
-gpio_regmap_irq_reqres() and gpio_regmap_irq_relres() under CONFIG_REGMAP_I=
-RQ
-and drops their __maybe_unused annotations.
+> +	depends on ARCH_CORTINA_ACCESS || COMPILE_TEST
+> +	depends on OF && HAS_IOMEM
+> +	default ARCH_CORTINA_ACCESS
+> +	select MFD_SYSCON
+> +	help
+> +	  Provide the APB, CPU and AXI clock rates selected by the boot
+> +	  straps on the Cortina CS7542 SoC. The Cortex-A9 timer needs its
+> +	  APB clock before platform devices probe. CPU and AXI are
+> +	  registered when the clock controller platform device probes.
+> +
+>  config COMMON_CLK_MAX77686
+>  	tristate "Clock driver for Maxim 77620/77686/77802 MFD"
+>  	depends on MFD_MAX77686 || MFD_MAX77620 || COMPILE_TEST
+> diff --git a/drivers/clk/Makefile b/drivers/clk/Makefile
+> index 99377a13ebc5..c0411a6376ac 100644
+> --- a/drivers/clk/Makefile
+> +++ b/drivers/clk/Makefile
+> @@ -66,6 +66,7 @@ obj-$(CONFIG_COMMON_CLK_CDCE706)	+= clk-cdce706.o
+>  obj-$(CONFIG_COMMON_CLK_CDCE925)	+= clk-cdce925.o
+>  obj-$(CONFIG_ARCH_CLPS711X)		+= clk-clps711x.o
+>  obj-$(CONFIG_COMMON_CLK_CS2000_CP)	+= clk-cs2000-cp.o
+> +obj-$(CONFIG_COMMON_CLK_CS7542)		+= clk-cs7542.o
+>  obj-$(CONFIG_COMMON_CLK_EP93XX)		+= clk-ep93xx.o
+>  obj-$(CONFIG_ARCH_SPARX5)		+= clk-sparx5.o
+>  obj-$(CONFIG_COMMON_CLK_EN7523)		+= clk-en7523.o
+> diff --git a/drivers/clk/clk-cs7542.c b/drivers/clk/clk-cs7542.c
+> new file mode 100644
+> index 000000000000..e97024549fa8
+> --- /dev/null
+> +++ b/drivers/clk/clk-cs7542.c
+> @@ -0,0 +1,172 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/* Cortina Systems CS7542 global clocks. */
+> +
+> +#include <linux/bitfield.h>
+> +#include <linux/clk-provider.h>
+> +#include <linux/err.h>
+> +#include <linux/init.h>
+> +#include <linux/mfd/syscon.h>
+> +#include <linux/of.h>
+> +#include <linux/platform_device.h>
+> +#include <linux/printk.h>
+> +#include <linux/regmap.h>
+> +#include <linux/smp.h>
+> +
+> +#include <dt-bindings/clock/cortina,cs7542-clock.h>
+> +
+> +#define CS7542_GLOBAL_STRAP	0x0c
+> +#define CS7542_STRAP_SPEED	GENMASK(3, 1)
+> +#define CS7542_NUM_CLKS		3
+> +
+> +/* Rates from the GPL vendor kernel's get_platform_clk(). */
+> +static const unsigned long cs7542_rates[][CS7542_NUM_CLKS] = {
+> +	/* APB, CPU, AXI */
 
-> diff --git a/drivers/gpio/gpio-regmap.c b/drivers/gpio/gpio-regmap.c
-> index 241f76ea08e6c..062409d4e73c4 100644
-> --- a/drivers/gpio/gpio-regmap.c
-> +++ b/drivers/gpio/gpio-regmap.c
-> @@ -400,17 +400,17 @@ void gpio_regmap_relres_irq(struct gpio_regmap *gpi=
-o, unsigned int offset)
->  }
->  EXPORT_SYMBOL_GPL(gpio_regmap_relres_irq);
-> =20
-> -static int __maybe_unused gpio_regmap_irq_reqres(void *irq_drv_data, irq=
-_hw_number_t hwirq)
-> +#ifdef CONFIG_REGMAP_IRQ
-> +static int gpio_regmap_irq_reqres(void *irq_drv_data, irq_hw_number_t hw=
-irq)
->  {
->  	return gpio_regmap_reqres_irq(irq_drv_data, hwirq);
->  }
-> =20
-> -static void __maybe_unused gpio_regmap_irq_relres(void *irq_drv_data, ir=
-q_hw_number_t hwirq)
-> +static void gpio_regmap_irq_relres(void *irq_drv_data, irq_hw_number_t h=
-wirq)
->  {
->  	gpio_regmap_relres_irq(irq_drv_data, hwirq);
->  }
-> =20
-> -#ifdef CONFIG_REGMAP_IRQ
+You should be able to model these at dividers so that you have an actual
+clock tree in debugfs. For example:
 
-[Severity: Medium]
-Can gpio_regmap_irq_reqres() and the other IRQ callbacks trigger a
-use-after-free on struct gpio_device during gpio_regmap_unregister()?
+> +	{ 100000000, 400000000, 133333333 },
 
-In gpio_regmap_unregister(), gpiochip_remove() runs before the IRQ domain is
-torn down:
+CPU=400 MHz, AXI=CPU/3, APB=CPU/4
 
-drivers/gpio/gpio-regmap.c:gpio_regmap_unregister() {
-	...
-	gpiochip_remove(&gpio->gpio_chip);
+> +	{ 100000000, 600000000, 150000000 },
 
-	if (gpio->remove_irq_domain)
-		gpio->remove_irq_domain(gpio);
+CPU=600 MHz, AXI=CPU/4, APB=CPU/6
 
-#ifdef CONFIG_REGMAP_IRQ
-	if (gpio->irq_chip_data)
-		regmap_del_irq_chip(gpio->regmap_irq_line, gpio->irq_chip_data);
-#endif
-	...
-}
+> +	{ 100000000, 700000000, 140000000 },
 
-Because the domain is attached with gpiochip_irqchip_add_domain(),
-gpiochip_irqchip_remove() leaves the external IRQ domain and parent IRQ liv=
-e.
-When no gpiod or chardev consumer holds a reference, gpio_device_put(gdev) =
-at
-the end of gpiochip_remove() frees gdev and gdev->descs while
-gpio->gpio_chip.gpiodev remains dangling.
+CPU=600 MHz, AXI=CPU/5, APB=CPU/7
 
-CPU0                                CPU1
-gpio_regmap_unregister()
-  gpiochip_remove(&gpio->gpio_chip)
-    gpiochip_free_remaining_irqs()
-    gpiochip_irqchip_remove()
-      /* external domain kept */
-    gpio_device_put(gdev)
-      gpiodev_release()
-        kfree(gdev->descs)
-        kfree(gdev)
-                                    request_irq()
-                                      ...
-                                        gpio_regmap_irq_reqres()
-                                          gpiochip_reqres_irq()
-                                            gc->gpiodev->owner
-                                              <-- use-after-free
-  remove_irq_domain(gpio)
-  regmap_del_irq_chip(...)
+For the rest of the series, you can get a clk.md file that you can pass
+it to a LLM to have it help you with some other subsystem rules. Sashiko
+will start to flag these issues once this is merged.
 
-In that window, a concurrent request_irq() dereferences freed
-gc->gpiodev->owner and writes to freed gdev->descs[offset].flags in
-gpiochip_lock_as_irq(), which can cause a kernel oops or heap corruption.
+https://github.com/masoncl/review-prompts/pull/123
 
-A concurrent request_irq() that completes after
-gpiochip_free_remaining_irqs() is also never freed by gpiochip_remove(),
-leaving an active IRQ whose callbacks can later use freed gpio memory after
-kfree(gpio).
+Brian
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209155314.2686=
-390-1-mwalle@kernel.org?part=3D14
+-- 
+Brian Masney <masneyb@kernel.org>
