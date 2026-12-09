@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796791905;
-	b=hpZLq/6bdWODMezAlj5BpB0Jhj+HnWj4NM6B/v4mdOZ/HjQuaLEqQJSWD5FAKFDLs/Wo
-	 nwDHMT2eY4rmfjZhDCE9ekdVvK7zj/xw45eFXd+hD2BoARQ/EV8jqXoTiprP75sWasill
-	 8e4mbgor/FZ7OvgFWOGOv0CzEaZYMY7/w8sNTOK4bKV6GWou5nLTJO/nurQ/vHFc9LLkd
-	 euk5uCJmFAmMQbsSZMqLs4xqdvz95ZmFKb/h8kI/qT8rDI5ERA67UNOxmkdhAzWNFuEp8
-	 cbeWNs4i3lq2xc5sUcB9GTBmOVp//GSwwWWu1O5p8KghDdvr1V7cyvpFD5BVagPg4kQ==
+	b=ZQemMnmmqDGcg6nBtGGYEBaQSdjnwsAdze93uIM9sCfymzjwIrJUMRuTmrHA1oa3UqwA
+	 7Y+/24pA8eeld9+vh1nrh5u/7FWLsODRTtOXfFnEd8bVlJQsY7iGKyS/qbNqg+qsQUvTj
+	 3QdHZ6gcnzprL0BoP5dl+ZemdiAShMkDBJ1YY+0sWUdATzaGOhu3ff6iR5/PzGOe2ND+P
+	 P5b+p4GSvFyDej7wQIEUcMpQ9VdHs7ESW4tG9wWoDRn6zO2JZwdAmqjilAW0XLpNMY2gJ
+	 Wj7vKKSBzZ+SI586Z61GqAGNamrLFgac0sIYLN2hyqCLXkj7eDfautTcaRuK+1PuP9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796791905;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=/4Bu8bNoR2GVWi/IungjZdkyewTgKVKWPXGI9KMghgQ=;
-	b=zAoJ1qiMfhRmvfRDr/ithUod/EEnemGJ6O03BNnpTu3R0vbHRgmIt7ScWxDkFKb925Ny
-	 mnTw2ccnWt7a4WCE5uXcaYNWZA6ccTuOvduTQCsuStQVeEks79V49qUP1BcfiaeIU0YV1
-	 ZFpeenw8gdLUoflaZBNlp/zYOE506Q+vbIpBjjBhsZd6JEx30UCWRNSlR2wEkVAqLVlbr
-	 Y/bcQPG3c1ba3esYs2wY07qN6BdbrGWY1aFNSIq0TU4eiSxZHneLtmFys/sY7zHkjeQge
-	 MthCQN8FRoN9+JcoT7Y+/xdkDGhcWKxeBhtPgBX1pLK3vRRgtEZertn0vqy4HUp0oiw==
+	bh=KAzOH6iU4EDgzKO29mRWl8BZTEDNk+lz4O8lpYdozdI=;
+	b=lw8zr2e2YEEY+WHGc9GHJmfhLmMggpbscGdSJwBj4uOmNCejxMULg/pZJqyWVmEV+YVZ
+	 55M+kShwJ/q4CLXMIEUlpEQgO4kGxiqy3p2Jb2MojRQ/1Op67aSmq1CkX0KjvGaY+dPwP
+	 oE3/5rrQj77uqzWDWTStWxC8ts6Lecjokk4q9F8s/sxp1Wfu+Ws3v5fuwapwnFJqsl97e
+	 0oYgskBAGX1a1OyOnaC0bZ5+nRRP0VX7cFkcqJlHzashUcb2Ddnv0bKj2qWp8P8RmZnk3
+	 5T2wxEb0lc7cvS8pX+uABnqQtLcXuwHkaBOCA/NeZNFgVVhuvIGTVW0Un7W1YZdPJ0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=g5KnB2lK;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eqBzB0pM;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9330A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9601B606A320
 	for <linux-gpio@vger.kernel.org>; Wed,  9 Dec 2026 04:51:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9330A606A31D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9601B606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=g5KnB2lK
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eqBzB0pM
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796791906; x=1828327906;
+  t=1796791905; x=1828327905;
   h=date:from:to:cc:subject:message-id;
-  bh=/4Bu8bNoR2GVWi/IungjZdkyewTgKVKWPXGI9KMghgQ=;
-  b=g5KnB2lKma4lvopH8FKIFjh58cEN3svMDJkGqWjVVAUPJCjlPnYMWSc6
-   3djjLYnbvEwDWwEbJpfJLWFMo9mmaOLRwtoIfKenfmTGVqWjDrOGUsiSB
-   RvcxfsvAh7ukB4b97i6QXyHH9w1J2pck1Abu7PSipsr1IzYwPIZwL/JEF
-   Bl22SIIHbuNrihICFJ0T6d0qxo1A2ARsHLfX94pVYQZ1Vpb9hPN9OEUb+
-   oC6VKv4saH3XaZcnDcbM76Zcj0iLQZ5jMOBGbjWpZHRy133Ybnvfdd3NR
-   NpoE3orwyWJUsnfj8LnZKd7SerAHatU0gylaXBjid+smOUzVQIuZtGBhy
-   Q==;
-X-CSE-ConnectionGUID: 1jVU03qgTy6zOAbxzJDMGA==
-X-CSE-MsgGUID: VFMjZ9WLTMSKXKSKbvSP3A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5756821"
+  bh=KAzOH6iU4EDgzKO29mRWl8BZTEDNk+lz4O8lpYdozdI=;
+  b=eqBzB0pMZDn8i8WqYAxtxU94inkiH5HvQCLEqZw1RqGYuj9wjCTgvd8/
+   HPzw3dDlyd8As4up9J/CaoeCttbroR4p8rXEXlAK+ncRUV94/oU2aZHax
+   kZ6uM0o3zplUNcRSVPaUY0oxOzVkVQLFeTgLnSfH0GnNu/0pnE/wAXCom
+   kx2plImhGl0O4A2W42CAewhh5cOf1gyXHg9Pb1kUJSgeot9V6jHtcqd8J
+   RUeXbq5dzX1XSqLNsI39GsUUN4cQ844oGjXepbp+MRgpb9XakyoHvg4XP
+   f+rfIATqG03iLvf/uk74AvJP+/BKk+SkpcfXBjZTgEsK7bDAYLFcb4gHf
+   g==;
+X-CSE-ConnectionGUID: qDF1PQX1RAetx4VFVMWI2w==
+X-CSE-MsgGUID: FQ7jKMcpTSe1pTL5DkeVHg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5657868"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5756821"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 20:51:45 -0800
-X-CSE-ConnectionGUID: qBjopXwaTSKy42WkuS4rGA==
-X-CSE-MsgGUID: W48m2IiARA+eD/xxaCkCXg==
+   d="scan'208";a="5657868"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 20:51:44 -0800
+X-CSE-ConnectionGUID: 9dFN0dQtTbCcrmwL9zRu+g==
+X-CSE-MsgGUID: sujIxF1CQhaCCkJAy2ZB3A==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="6669706"
+   d="scan'208";a="15374736"
 Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by orviesa010.jf.intel.com with ESMTP; 08 Dec 2026 20:51:43 -0800
+  by orviesa001.jf.intel.com with ESMTP; 08 Dec 2026 20:51:42 -0800
 Received: from kbuild by 3622045badba with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xb9eW-000000001pB-3bEU;
+	id 1xb9eW-000000001pD-3iOQ;
 	Wed, 09 Dec 2026 04:51:40 +0000
-Date: Wed, 09 Dec 2026 12:51:23 +0800
+Date: Wed, 09 Dec 2026 12:51:33 +0800
 From: kernel test robot <lkp@intel.com>
 To: Linus Walleij <linusw@kernel.org>
 Cc: linux-gpio@vger.kernel.org
-Subject: [linusw-pinctrl:fixes] BUILD SUCCESS
- 04b93ac5f0824e34715cd00c05785ecd149cd88d
-Message-ID: <20261209125123.DbJuF8V9-lkp@intel.com>
+Subject: [linusw-pinctrl:for-next] BUILD SUCCESS
+ 47fcfd4a669cdc91bbffd808112e2a5d0b4d6936
+Message-ID: <20261209125133.riyVvBWj-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
@@ -80,8 +80,8 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 
-tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/linusw/linux-pinctrl.git fixes
-branch HEAD: 04b93ac5f0824e34715cd00c05785ecd149cd88d  pinctrl: sunxi: use automatic voltage detection on A733
+tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/linusw/linux-pinctrl.git for-next
+branch HEAD: 47fcfd4a669cdc91bbffd808112e2a5d0b4d6936  Merge branch 'devel' into for-next
 
 elapsed time: 782m
 
