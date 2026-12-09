@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796831601;
-	b=v8cRxMRRQJu/gNEwBHOAhB3Vy4H4YDfqNKe1e+4HXPgfY0J9Z08mV4e+hszbkerqy2Yb
-	 RZrUgah9ShXo8eOigO8lrdCGk9//g0xDLVGfHqeDzzwuuBiJonF3KsJh+KBaGKj0n98Md
-	 Gz5FncYNbOjMc5oYuEPuXBJO4M7bttJyd54in1fzgNsdZEpWVr7IMf4XtS/2jZ4DS0+bD
-	 KWv59MReQXdXl/63+5iH8lqY1x/Ito0KWZxM5sUwOIbl0YlQ/oOJ9siU7k68spEXZR82F
-	 6qz90BvyZJoeNzXT581x7baVU42jMfX/OOnKYQnxqbsh599Q9eZ1T36jfsCaiTY8h3A==
+	t=1796831605;
+	b=qWwq9rvOlCv5kndNfLdKmS61wIV+S5vHfZRu9+77nrbcU4i/nkR/bY5W1s/sudc7NWnl
+	 ntyisMmdoJMelwfLlHBCTwQTAwLqMZ893GeUtb6nhAlFBA9HDqXEnr5Etl++pXOvf9ecg
+	 nAoq2TFuCjBUW4B1jqoHyxKqtYK2KEQ9avwHKGkad0KpIRKbAXWkMp4p6l8BKHw+Pds5n
+	 68+ZTQwnfAqOLfRAWjrXjN8mUY+YF1FkXZlpfbi/uXwDx7D1pR2N+Xiks3n4CYBZeU+li
+	 h1wj4msqevMPmx/73FLtTHjqKKqdvpzJyxcDjY5guOVs+wEG4+XtSnZdmBkoh6oHFAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796831601;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796831605;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=TZaK1sY/dTSVf79h87U7+Y9yhrlwknd6Opxi0KlHyoo=;
-	b=pSx/IUA3dsX2k/ZyU9+B3D+gdXEtvn7THatfB8kGHT3zVuxJFmvKC8GXvdF2wvvPBonj
-	 YOkcN5iVWYobZRu2E4s1LnqqJUq7YwbwgcwGbooAplGHp2o15nlIwPRGfAIYrmSkY3osW
-	 xYm6t6QwBduLeueOU6777zmNFv80lAIUXbepmpPV+34/aEtXiAmyoTDc+DrsN4Zd19M+W
-	 QiNvI9gFmGWUyD+XJR7b9sf27vbpixv1Tjg42vj+QBv+otkayNHNElY+BLcu1qG02cTlL
-	 +YTIkEBJEOllC8fyaR8Qq0UdvTqPT0GghyhUY2sU2fVz0MVRvkG6vnCZM9vlzxNnzHA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=Z3RMPIOTCKavPC+NG+Y6yivskdZ9UZyuuvcCiUIS/fY=;
+	b=ftCF+lEsB8KdFdSlfK8iwpQMcpZJJVSmcdZ1LbWHxjy5JIZbEKXLLA0VCZHo6NkiIkLV
+	 M7OyaAakIZS+SNnVmyvf9dAL/JQj+lgzN+ItnnpJSy1ULt5wUct0/pXHwXmvn0MpcqN6s
+	 y40Gz3TX9pU3ZfcltS7XxNurO5xGVXP+NvkXuN89fFy4//EMW/Yj/PGUjfL8dYMVQT/II
+	 /i37+fCLB1UBKzf5ALLOpC8tJ0Q0BxBpP7DsfnovC8KvkmqDzzeFMd9H0pClfk/Qg+IUf
+	 xMXNk0XFYk3DlYJ7rfskT59rNm7A+6g3AcPS9Ktg/SWPKdj56b5y12fuqHsIWNmivow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I6Kavr//";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3JMZByV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C952606A32F
-	for <linux-gpio@vger.kernel.org>; Wed,  9 Dec 2026 15:53:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 964B4606A32D
+	for <linux-gpio@vger.kernel.org>; Wed,  9 Dec 2026 15:53:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I6Kavr//
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E78D71F0092B;
-	Wed,  9 Dec 2026 15:53:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3JMZByV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0EB91F0092B;
+	Wed,  9 Dec 2026 15:53:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796831601;
-	bh=TZaK1sY/dTSVf79h87U7+Y9yhrlwknd6Opxi0KlHyoo=;
-	h=From:To:Cc:Subject:Date;
-	b=I6Kavr//XzhaFshZ5RONl5+DCtEQzCys+T+5sIp5vATWGLM2o72+niS2LHQQlgnLx
-	 zzfGUDM/Cz4n3Sa6RAO8esVRjBRwN6dHCL7wwsuqAiNBIjv7o5N7zVSaQNFFrG6Bhs
-	 EFRR2qwOFleBA3f8Pbuk0+o/YIssGLRuxSv6K3fogUrq/dcLCSjJMh092KI1U0X3/h
-	 BrOGDzgjN/HY/vw5vvMx1N0VUXVOduQsxSIKSBYSg5mMi4FG3IQohdxhU+6XaphZb0
-	 /aqznUDF/WKO8m7gKNtE1PQ00Gj11NnTP3zGYAmdDZyNmeBmUOPp6C8maM/s8Uehbt
-	 v8QNY90wZzUSA==
+	s=k20260515; t=1796831605;
+	bh=Z3RMPIOTCKavPC+NG+Y6yivskdZ9UZyuuvcCiUIS/fY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=f3JMZByV+S6IqMeuq5k/PS2pPGU2kkrXlL4688I2ZY424M2eXaChxK0Zs1M/gmVrF
+	 VeGAz9vHcfFoSNsNMzQ55aajGiep1r1B/EhZaUcLCL1IfvIIzve6Ce0YKuToo94Ash
+	 yZntg/004jfvYSNVDb4JLr+Iv6RIwYLuVcH+rmACT79IxY2l/wfDhDkYIpkqwTiHGl
+	 84B0qfZLFPoo+6dh+livJMa0PiiK+B2rNk1qJQfcZ6KCar0ksKJZFxAyNbY/9MJ66Q
+	 1CopglNuUcwvOn+NX95EzpLEAhmsAnFvJOSCbhObVOgC7/yB12Bc0YSq+DKlJLkkrb
+	 0OWMBN/kZbsYw==
 From: Michael Walle <mwalle@kernel.org>
 To: William Breathitt Gray <wbg@kernel.org>,
 	Linus Walleij <linusw@kernel.org>,
@@ -55,11 +55,14 @@ To: William Breathitt Gray <wbg@kernel.org>,
 	Long Zhao <longzhao@ambarella.com>,
 	Joseph Telaak <joseph@telaak.dev>
 Cc: linux-gpio@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v3 00/14] gpio: regmap: IRQ domain cleanups
-Date: Wed,  9 Dec 2026 16:52:58 +0100
-Message-ID: <20261209155314.2686390-1-mwalle@kernel.org>
+	linux-arm-kernel@lists.infradead.org,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: [PATCH v3 01/14] gpio: regmap: use the correct number for .ngpio_per_reg
+Date: Wed,  9 Dec 2026 16:52:59 +0100
+Message-ID: <20261209155314.2686390-2-mwalle@kernel.org>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261209155314.2686390-1-mwalle@kernel.org>
+References: <20261209155314.2686390-1-mwalle@kernel.org>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -71,119 +74,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The gpio-regmap provides two different variants to attach an IRQ
-domain to the gpio-regmap instance, either via .irq_domain or via
-.regmap_irq_chip. The former even has a small window where a
-consumer requesting an interrupt leads to a NULL pointer
-dereference. This also came up during sashiko reviews [1].
+Setting .ngpio_per_reg to 0 means that gpio-regmap assumes there is only
+one register. If the number of GPIOs comes from gpiochip_get_ngpios()
+config->ngpio is still 0 and it's taking over the wrong number.
 
-It turns out, that it is impossible to create an external IRQ domain
-without a race while the gpio-regmap instance isn't created yet.
-That is because it will already use the gpio-regmap provided
-callbacks. Thus, with this patch series, gpio-regmap will now
-provide callbacks for the individual drivers to create an IRQ domain
-when all necessary fields are filled and to remove it again.
+Fix it by using chip->ngpio, which uses either config->ngpio or
+gpiochip_get_ngpios().
 
-To move even further and cover the most common use case of having a
-regmap-irq domain, gpio-regmap now provides helpers that can be
-used in the .create_irq_domain() callback.
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-85577bd9-c441-47ec-b415-cd40acf50e01
+Fixes: db305161880a ("gpio: regmap: Allow ngpio to be read from the property")
+Signed-off-by: Michael Walle <mwalle@kernel.org>
+---
+ drivers/gpio/gpio-regmap.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-We need Long Zhao's patch [2] not only for ACPI but also for the
-regmap-irq handling. If the IRQ domain is removed before the
-gpio_chip, gpiochip_remove() would use the already freed domain to
-free the remaining interrupts.
-
-All the users of regmap-irq are switched over to these new helpers.
-Finally, the last patch removes the old variants.
-
-There is one change in behavior: sl28cpld, ws16c48 and 104-idi-48
-now lock their interrupt lines and cannot switch to output while
-they are locked. The remaining ones already used the locking or now
-use the _nolock() variant and retain their current behavior.
-
-Also, resource management is hard. I didn't find a good/simple way
-to have a correct ordering for releasing the resources. So we now
-mandate that there must not be any device resource managed
-functions/allocations in the .create_irq_domain(). It has to be
-undone manually using the .remove_irq_domain() callback.
-
-Furthermore, rtd1625 and axiado didn't dispose their mappings;
-that's fixed, too.
-
-I've done a quick smoke test on the sl28 board. The core was also
-tested by Long Zhao with a modified pl061 driver. The axiado
-(together with the core) was tested by Petar.
-
-[1] https://lore.kernel.org/r/20261123040142.48880-1-joseph@telaak.dev
-[2] https://lore.kernel.org/r/20261118-cv75-gpio-v15-3-e3c563673fe1@ambarella.com
-
-Changes in v3:
- - gpio-regmap: use PTR_ERR_OR_ZERO(), comment why
-   .create_irq_domain() isn't stored in struct gpio_regmap (Andy)
- - rtd1625, axiado-sgpio: use irq_domain_create_linear() instead of
-   open coding it (Andy)
- - rtd1625: instead of testing irq == 0, put the number of
-   interrupts into the private data and use that for the loop (Andy)
- - collected any tags
-
-Changes in v2:
- - new patch "gpio: regmap: use the correct number for .ngpio_per_reg"
- - add a .remove_irq_domain() callback and use it for rtd1625 and
-   axiado-sgpio. reported by sashiko
- - rtd1625: split interrupt setup into fetching the info in probe
-   and setting it up in the callback. reported by sashiko
- - max7360: make the callback look nice and keep the irq lookup and
-   the regmap_irq_chip setup in probe.
- - add Fixes tags
- - new gpio_regmap_add_irq_chip_nolock() for devices where
-   hwirq != gpio offset, use it for idio-16, pcie-idio-24 and
-   104-dio-48e
- - collected any tags. Andy, due to some major changes, I threw some
-   away.
-
-v2: https://lore.kernel.org/r/20261127145232.814492-1-mwalle@kernel.org
-v1: https://lore.kernel.org/r/20261126153600.299724-1-mwalle@kernel.org
-
-Long Zhao (1):
-  gpio: regmap: remove gpiochip before tearing down irqchip
-
-Michael Walle (13):
-  gpio: regmap: use the correct number for .ngpio_per_reg
-  gpio: regmap: add callbacks to handle IRQ domains
-  gpio: rtd1625: create the IRQ domain from the gpio-regmap callback
-  gpio: axiado-sgpio: create the IRQ domain from the gpio-regmap
-    callback
-  gpio: regmap: add helpers to add a regmap-irq chip
-  gpio: max7360: create the regmap-irq chip from the gpio-regmap
-    callback
-  gpio: sl28cpld: create the regmap-irq chip from the gpio-regmap
-    callback
-  gpio: idio-16: create the regmap-irq chip from the gpio-regmap
-    callback
-  gpio: pcie-idio-24: create the regmap-irq chip from the gpio-regmap
-    callback
-  gpio: ws16c48: create the regmap-irq chip from the gpio-regmap
-    callback
-  gpio: 104-idi-48: create the regmap-irq chip from the gpio-regmap
-    callback
-  gpio: i8255: create the regmap-irq chip from the gpio-regmap callback
-  gpio: regmap: remove irq_domain and the regmap-irq configuration
-
- drivers/gpio/gpio-104-dio-48e.c  |  31 +++++---
- drivers/gpio/gpio-104-idi-48.c   |  38 +++++++---
- drivers/gpio/gpio-axiado-sgpio.c |  71 +++++++++++-------
- drivers/gpio/gpio-i8255.c        |   3 +-
- drivers/gpio/gpio-i8255.h        |   8 ++-
- drivers/gpio/gpio-idio-16.c      |  28 +++++---
- drivers/gpio/gpio-max7360.c      |  35 +++++++--
- drivers/gpio/gpio-pcie-idio-24.c |  36 +++++++---
- drivers/gpio/gpio-regmap.c       | 119 ++++++++++++++++++++++++++-----
- drivers/gpio/gpio-rtd1625.c      |  88 ++++++++++++++---------
- drivers/gpio/gpio-sl28cpld.c     |  34 ++++++---
- drivers/gpio/gpio-ws16c48.c      |  36 +++++++---
- include/linux/gpio/regmap.h      |  49 +++++++++----
- 13 files changed, 413 insertions(+), 163 deletions(-)
-
+diff --git a/drivers/gpio/gpio-regmap.c b/drivers/gpio/gpio-regmap.c
+index ac6ad56f4479..65e87177baf0 100644
+--- a/drivers/gpio/gpio-regmap.c
++++ b/drivers/gpio/gpio-regmap.c
+@@ -523,7 +523,7 @@ struct gpio_regmap *gpio_regmap_register(const struct gpio_regmap_config *config
+ 	/* if not set, assume there is only one register */
+ 	gpio->ngpio_per_reg = config->ngpio_per_reg;
+ 	if (!gpio->ngpio_per_reg)
+-		gpio->ngpio_per_reg = config->ngpio;
++		gpio->ngpio_per_reg = chip->ngpio;
+ 
+ 	/* if not set, assume they are consecutive */
+ 	gpio->reg_stride = config->reg_stride;
 -- 
 2.47.3
 
