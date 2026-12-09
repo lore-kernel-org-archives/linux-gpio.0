@@ -1,80 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796829482;
-	b=tGI3BFcr8OF6Dxqk6YNqW0u9sy0FLWs9CDzqwYNoSB7SenBkMPwAESzlvrxK2Y9vqNs0
-	 EcEoCNSwJCUGs1Xt8lPpa0t/FJK+rvN2lGEfV4KWJpb1Z4Tnz+Lq6SxeHJktnRJ+QP5Pu
-	 Sf7csWn3GnQPBGijnoXevg7eZmoXsJUxCFDacgKP7WzjhA9AXKgIAz+zRQiPtDvFWOAmq
-	 /T8ERvr5+DmuZvsRdnJE+zUyI2YYFvoWNRiAoqlo6sQjffRaErjwRPpVIfUPCui/X2Tjv
-	 HNiHXs49YLI3X6tMT156HtTFtS9m0NVr5u5TakJglA12Z8nNFGoAkP9UzGcxmJj9z3g==
+	t=1796829509;
+	b=LVfjJ0J8SO1GzlQPXlIh2s2peT217jLmOwa1wRSDY5GaefiV/Zb+GMiK+f7wb+f4uk48
+	 r2s6ia7uk1mfY83j5F1B6+6z+cC3Kttbn4KmT7/mS4LFNKZ3dpxUPJIvQCjRlQ6lXyh3a
+	 XyHW2oWO2I5cIng5WEza9pPScGCdzlxc8NCd036zXUXGWfPVLgt9fHjhFsBkjjDDWhxTP
+	 Lc7RZcTL22VtT1EmGm8P0IwTON1typbaSyBv7BkaoeoeWqda3x6/9duC6UgL1iC4uf9Ml
+	 2uMYWoWBuKPScvfNjfhEbsEoOjiXmAAs+rwMBO+aPMiYihOEsNcm2fIxY3MK4EQX2SQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796829482;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=scrWNPbb7AFicxgB5C2XwdzPtuMWWb5i6a/ZEZ0owh4=;
-	b=MdF0Lv8bTyjq0v9EzMijM2RHoFPrlvDCA7qqiIAHmcnEY75aH5RnP8KHd/+j7kLpMgVf
-	 qKg0j0H5GD5ZLntEUrTuLl/H1aF+exK1KH2e3OHYmnol1ldgvKHgc3aAooL8u/SjxgHaX
-	 hQxyM3/cGYFkFcDPPSFM8q48BqJTgjAbPpsHAt6J/XRGqRc61bcwMFShTR5VMapWxGUny
-	 k57mI1lXCF2gEPtmZzSSAI6qypJrghfjEvuhRjWQUFFN/rkUw9M4xykAGmfsgxjRi5iQ+
-	 0c7/ZKSaBHstKkZONDP/MzCCAPNfkcid/0ip24+8P/W/bPXbYlRuwiKR4V0PXezi18A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796829509;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=Uizr5YX6nwXgCielwH//KdlyPv8mFE9ckzVGfix+KkQ=;
+	b=nV0a3tjdPO4RM4vkSCH/NVJ9Kc3REcuxlZ2RJ+hIM+Z2QTZ9sulPDnadzWIzWBJ0oH0N
+	 J00WuAsUgZuGjKUndmXIvafplDcr5KRP1MB8TS44yzC9e9NuhIjuyW31DCGubN9mazO+x
+	 gwWHgLiVQXkqDgJynK7TZ1WWERVq7yDYyUyBFdNsVtZkN+hSAvubG8NHJJhOgqffq+KsE
+	 1AmSI7lPXfYlQAsndeTz/rDCRGvXqr69SrWoJHNlgwsBNDAurHAC2bEotF28oQBHD1B4B
+	 v6HvDHiYzam09PpZKZKUhq/HUjcr+HgEtKUX5w9fZOFCgBq0JlIp1aYfe1KGtyRdz4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Hju0fUXU;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IyBFYoYC;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ftqrGWEz;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1003606A32D;
-	Wed,  9 Dec 2026 15:18:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1003606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33799606A680
+	for <linux-gpio@vger.kernel.org>; Wed,  9 Dec 2026 15:18:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33799606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Hju0fUXU
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IyBFYoYC;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ftqrGWEz
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASm902234452
+	for <linux-gpio@vger.kernel.org>; Wed, 9 Dec 2026 15:18:28 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=Uizr5YX6nwXgCielwH//Kd
+	lyPv8mFE9ckzVGfix+KkQ=; b=IyBFYoYC1EbqAtPjx7YPv6bCMyGFFda242eJB9
+	bpw+tglQPNGetCImFMghSdLK1qhG88OFuisiPKlvCkK0Gi/6EcOLnb6CYa2sa8Qf
+	RFRPacjAy757SsV6XRXAic/djpiA1NN+y44w7HfMkKj99If3ILYYPwvdoGxECify
+	TSG1V1MEf6E8PNy8kwnDCRP+pMZyE6v2+CcNdwWerb3XY1tr61koAPLp0rQ3rGaZ
+	P03vERX46BmBLNrrMYXeKPMTrUB8mRmqcVkL3j3mtVa9O/BChJV6nKfOuVYm73ud
+	rHfroHuKMY66OHq0uHXWEdgb9WEvGcT5abydlBN8d635Lxqw==
+Received: from mail-vk1-f198.google.com (mail-vk1-f198.google.com [209.85.221.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jewtck0vk-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-gpio@vger.kernel.org>; Wed, 09 Dec 2026 15:18:27 +0000 (GMT)
+Received: by mail-vk1-f198.google.com with SMTP id 71dfb90a1353d-5f01d5f4d19so300673e0c.3
+        for <linux-gpio@vger.kernel.org>; Wed, 09 Dec 2026 07:18:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796829483; x=1828365483;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=scrWNPbb7AFicxgB5C2XwdzPtuMWWb5i6a/ZEZ0owh4=;
-  b=Hju0fUXUPXpd4Zseg1D+AY/RkkHCOhrfuYb3JkXEp5xsNO53d1eNBnGE
-   AX4ktO1giNKDUUV+FzQPlU/Ta8PCJskCC6l34bRoo+swwibmPR2BwMMxR
-   3Us9kkpFzwvlP+kdPYAqpzdGDiMcLzPAZZiPcbRSV91l/r2KJlbrTM/Ya
-   BBcZB8ViOchN11mdvuf3i9dhI3cgKi8/MSJ+PTUtJUu26g5OeOW/0mqcj
-   T6zeR05AFCsuJ6QNvX+JeS6l9OEXWkt9aqfRNw9UB/r9BMUI+gMhoiBLs
-   pQedxx+ea2jY84IJs+M+e2WNrRowUuGWCLTxcA0GghLDShJE2NSimF9gp
-   A==;
-X-CSE-ConnectionGUID: xbCxABvlQmG3DXf1N1ieAA==
-X-CSE-MsgGUID: qCnYJcDjSDa0zzk9jvRmGg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5692125"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5692125"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 07:18:02 -0800
-X-CSE-ConnectionGUID: bWp0+zllT1SP9Dhi+2xsTQ==
-X-CSE-MsgGUID: 0ju6zXsmQCOrobBJD0iJNw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15177442"
-Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.67])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 07:17:59 -0800
-Date: Wed, 9 Dec 2026 17:17:56 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Alexey Charkov <alchark@flipper.net>
-Cc: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Potin Lai <potin.lai.pt@gmail.com>,
-	Emanuele Ghidoli <emanuele.ghidoli@toradex.com>,
-	bui duc phuc <phucduc.bui@gmail.com>, linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] gpio: pca953x: Re-check level-triggered lines
- that stay active
-Message-ID: <axlxJDFl4PtrOx4g@ashevche-desk.local>
-References: <20261209-pca953x-level-reenable-v2-0-cc0431b9484c@flipper.net>
- <20261209-pca953x-level-reenable-v2-2-cc0431b9484c@flipper.net>
+        d=oss.qualcomm.com; s=google; t=1796829507; x=1797434307; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Uizr5YX6nwXgCielwH//KdlyPv8mFE9ckzVGfix+KkQ=;
+        b=ftqrGWEzh8FABzZQXPfXKZ0FQSKG1I00oJ7yXNRCqSBqnnl0di38tnd4KmwsboDlJQ
+         1B7fHMbc3Saf36D/Y2aowDquXeT7waMrYuOF1fEl4rsd48/DRU4hZZaHYa1Y2wnSX5HN
+         F3/+vZHhlMUL1573jY/F9PiyROeZ6ziGhmIyW/0InhLG/krDxYscfMw1coB6oxtx4Yzm
+         dXgHCcUyd5l+3metC35xLA4rv/2p3MyZdGUT69IqlKYIZzfWmdiG70BEU3RRWO8zoz9u
+         eVS6AZVDEuE/PTA02iOiiilaBLgYJmAoCmJxX+piCeZ6tIrhpL5DPLZova4vqOXudirK
+         5eeA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796829507; x=1797434307;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Uizr5YX6nwXgCielwH//KdlyPv8mFE9ckzVGfix+KkQ=;
+        b=XlVlPpVg28COFoaeo8DSPjno5i4F8L9licfRRbTtb5xvXx6jF36XLYlEcg7cWhXr2L
+         8+yJLgpbWSaqlNhV4liTNk4+zCHb5w+gqIkr5FYAUPfzN6iYB2km7+tUrqx7kP8P17Eb
+         Qu4G+nnXTQnYvl+sS40SlE807Y7zivX/vKK+FocIFIeLNYD4PMqegKs+xjORcMls6J3F
+         CE3OlHBRm+of9Gds8n+ofHPcmZm/OFMycDhjbpkM5014lIfG0XtD7euLshBUOKKxVVHh
+         A0i+q5ozxSGXtNeM6mTFHhucZhK8AmgiCECHoxzw2swDOGTPjBrMYARQbrACcj+KkjSt
+         hkmg==
+X-Gm-Message-State: AB4q+uFNaOAMdhfCEX4BkqA+E/8DqnI9gjqdE77QLgYGLfO79l9vRU58
+	ayH8HZ+qPH9XoPFg1OLpWRrqGsLRDXpJ0lrlFabHggbm/QLuQJKv3tjIXO0/JBr/zmIsHiglu49
+	+sjMXyuzTrAM6rOuw09gsYx1LfAC1hsx4tixDTogBsoOZfzUB4qwt/BgDU89GFm1C
+X-Gm-Gg: AZFdTZf5XQ2amorlVldv4Lo29Pw3MmIe1r5Fq1GwPnrLzWPxxjwKP+0VGo7dLDGUyux
+	hV8jpaPRRgQoelMFmAAS1oeWY5f/bps3tBWxLMpRa1y0pm2+GVGeUU/Rooxosnp0mtP9RaTwR/8
+	UMkwHkc6sFWg6Q6vvQgNjcafMwETe43Z2xz7r/r6pfBO8ibNXAvuTtdRue4ciTaZTngbo1A5eFA
+	0v5pGYGhy8Gkk/CM2lpTjUqefWbql6EljluYpJE+uZAQ9ZmCFq41AR48y1L4acG2Q8pMgXs2Jl4
+	xdt/+QCl7pmNwfKCK2W27ekXHS44CqId678SIymNgPZ8u/3vggj88lsdV6pBf/ADL8KuTg3NcC1
+	WK3Kv696C3QZptBrvtYQNTWkQOM0A8DL02sKUwJyxYJ+PWzBtnsKlTjA4zHx/u2dfhONg+HDJga
+	/lwI60fwBkIcjQDI9FA+58aqN2fb4JqX6TH6+7nH930FqlxfAMBn2g7o8tFB/Bs2g=
+X-Received: by 2002:a05:6122:310c:b0:5ea:dfbe:c51c with SMTP id 71dfb90a1353d-5f053252e12mr975630e0c.6.1796829506429;
+        Wed, 09 Dec 2026 07:18:26 -0800 (PST)
+X-Received: by 2002:a05:6122:310c:b0:5ea:dfbe:c51c with SMTP id 71dfb90a1353d-5f053252e12mr975597e0c.6.1796829505983;
+        Wed, 09 Dec 2026 07:18:25 -0800 (PST)
+Received: from brgl-qcom.local (2a01cb1d00dc7e0089167b9b97a26c96.ipv6.abo.wanadoo.fr. [2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02a6188edsm6906328f8f.59.2026.12.09.07.18.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 07:18:25 -0800 (PST)
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: [PATCH libgpiod 00/38] tools: assortment of fixes
+Date: Wed, 09 Dec 2026 16:18:10 +0100
+Message-Id: <20261209-gpio-tools-fixes-v1-0-e2ffe46c3fc3@oss.qualcomm.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -84,140 +113,132 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209-pca953x-level-reenable-v2-2-cc0431b9484c@flipper.net>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIADJxGWsC/x3LQQqAIBCF4avErBNGqZCuEi00pxqQDI0Iors3t
+ Xnw8/huKJSZCvTVDZlOLpw2CV1XMK1uW0hxkAaDptMGrVp2TupIKRY180WyrmvQokcMLQjbM/2
+ HqAEi+w8EGJ/nBXztCUBsAAAA
+X-Change-ID: 20261208-gpio-tools-fixes-fa64080b00d5
+To: Linus Walleij <linus.walleij@linaro.org>,
+        Kent Gibson <warthog618@gmail.com>, Vincent Fazio <vfazio@xes-inc.com>,
+        Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: linux-gpio@vger.kernel.org, brgl@kernel.org,
+        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4063;
+ i=bartosz.golaszewski@oss.qualcomm.com; h=from:subject:message-id;
+ bh=qhaTu0lrkfsjUICvFtjA5jDvI41nqsbIYLvYkYl4+c8=;
+ b=owEBbQKS/ZANAwAKAQWdLsv/NoTDAcsmYgBrGXE62bzn2qMliMYWdYfEwtjiON+CZOlU3G+Qm
+ fSgMu7b0qKJAjMEAAEKAB0WIQSR5RMt5bVGHXuiZfwFnS7L/zaEwwUCaxlxOgAKCRAFnS7L/zaE
+ w3H1EACOvwezGkpRnjMGDW56YJ45DdYI7CUbBsy7D5fTKG9BtpiHCwitbdGz0pdCDUUVbkUtna5
+ Fjtt9FkhoTxB9Jt/UpH4DPdtWXxoHZdhfm3hYwxqhuAD20y2dFmSA2D2j7OXqa/O7DJrYa9514S
+ eRoi7yryZxmx++cxXCBdKwI/h44ACtLYwGKPb6WbqAvHwj33xvO4T+ZVVTTibc9ung+Wcd+NZyD
+ pWtak9BfKobcRxv1lab6KC8wwlYDyXcKU0HCvIhzxw82hw0/NSAqPemsHMlpF3eAUPlmbwhiA6b
+ 4XitqZWZreDcEepBct/ngLbILpTEVpwQlQR3J6Og0rRSE7pZ7QnDqVmxpuOqlNrsd3jSCLh4jEF
+ iOKANgbjZYyNnO+BQxa+LpG4dH4Q7EiGZqjSI4u5l5AJOFPCAztajiQbD+MAnGPApsaRi+1/JIt
+ 9okQYdZ5nRDDXiPZbyGT2Mw10x7DNfB1+eOixp+UyVAY2ILYt3fsT1A1of9gQGaSBU5iYeibFUx
+ 3d97mfLL5XWaw21U8M8biV/AnUZF2Pap7SATL3idT94q5So2SfevIKqHym7A3EVB6KAIjHErMfw
+ STYjN7ZSqGAE1QFbH1YYXh7AoYaAFDf2uH0eJpl0r7W4XTxaResjSZZGm3hwHcIuMF+Xb1lHlvK
+ QaLAyR05Scvs+fQ==
+X-Developer-Key: i=bartosz.golaszewski@oss.qualcomm.com; a=openpgp;
+ fpr=169DEB6C0BC3C46013D2C79F11A72EA01471D772
+X-Proofpoint-ORIG-GUID: 2f94aUxghrYSp1-sKgtI7NjxWscSDUHG
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1NyBTYWx0ZWRfX7LqmSJJbCrL4
+ 2CbG2Gp3xJzG6TygJO54w2kfjq+zjfMxcfJcNUUI+eE6mqn0NRf0ufogwSnRn/3+CWisYJXGoyA
+ J8e8QLcEpGBWLQAbivqPYLLn1aziZKo=
+X-Proofpoint-GUID: 2f94aUxghrYSp1-sKgtI7NjxWscSDUHG
+X-Authority-Analysis: v=2.4 cv=XLal2ghE c=1 sm=1 tr=0 ts=6b197143 cx=c_pps
+ a=1Os3MKEOqt8YzSjcPV0cFA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8
+ a=HyFBooZgaE4GJbXxIIsA:9 a=QEXdDO2ut3YA:10 a=hhpmQAJR8DioWGSBphRh:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1NyBTYWx0ZWRfX1X8jD8ENyqAR
+ lz1cpLTnB0f3HaNtrjktVvOeIE/fdPXiIwYVr1RRE9TO6XXnonvNue/MOu5PLdGP/DadEsbja15
+ Q2cYWP9iYSuE9CwtEnpq6yRhORRNJcqFVS0X7K/QsfRQf9bwmivymEF3Z/ryPS157ypLYGK6uDN
+ WU4+GKSYMyddTGoskStuesIJGg/DyOzEdEfQrN9aNp4Gkb6tHKo5pB1HmNxGbQda3BSTevOlx3M
+ uH5bexsdcxw1icwDu7ZCQzYzWqFezUyQ3r4RQfplYXUbpryGYAG/Ypu4DDjMcQFCGATX7iiy/DL
+ ueMFtQMKkmspBuT8PmLIfndbzzuIbizYs0I8UQa8oyCVj4qWqXBGhJC69PL9XVOKI0zvip2tiRE
+ xWwT67xhBlQ55M1LsJMunJGrZTAzUvO6RuoK5n2uG+gNIHXtIe9RfXAXKm+HkXXVbHUfzpvS7ao
+ v2vbh1E2NcFfiVA6lOA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 adultscore=0 clxscore=1015 impostorscore=0 suspectscore=0
+ malwarescore=0 phishscore=0 spamscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090057
 
-On Wed, Dec 09, 2026 at 03:37:09PM +0400, Alexey Charkov wrote:
-> The expanders only interrupt when an input changes from the value last
-> read, so they cannot express a level that is still active once its
-> handler has run, or once its consumer re-enables the interrupt. That is
-> the case whenever a new event comes in before the handler, or the
-> deferred work of a consumer that disables its interrupt meanwhile, has
-> cleared the last one. No input changes, the expander stays quiet, and the
-> event sits unnoticed until an unrelated line on the same expander happens
-> to change.
-> 
-> On a board with a FUSB302 behind a TCA6416 this loses the source's Accept
-> in most USB PD negotiations, so the sink keeps timing out and issuing hard
-> resets for tens of seconds before it gets a contract. A FUSB302 driver
-> that handles its interrupt in the IRQ thread rather than in deferred work
-> stops getting interrupts within seconds of a burst of USB PD messages
-> instead: its RX FIFO fills up and the chip stops acknowledging them.
-> 
-> Read the inputs again once a level-triggered interrupt has been handled,
-> as a level-sensitive interrupt controller would raise it again while it
-> is active. Do that in the handler itself, as an expander nested behind
-> another one has no thread to run again. Leave out interrupts the consumer
-> keeps disabled, which would only spin, and stop once the expander's own
-> interrupt is disabled, as disable_irq() waits for the handler. A level
-> left active then raises no new interrupt, so re-check it on resume, and
-> abort the suspend if it is a wakeup source, as a level-sensitive wakeup
-> interrupt would.
-> 
-> Have the interrupt thread do the same when a level-triggered interrupt is
-> enabled, so that nested handlers stay serialized and never run under the
-> locks of whoever enabled it, except while the expander's own interrupt is
-> disabled and its registers are cache-only: resuming the expander does it
-> then, which also covers the lines resume enables before it. Hook
-> .irq_enable rather than .irq_unmask, as the core disables interrupts
-> lazily without masking them, so re-enabling one does not unmask it. An
-> expander nested behind another one only re-checks after its handler, as
-> it has no thread to wake.
+Here's a series of fixes to gpio-tools. Most are corner cases clankers
+found in my implementation of gpioctl that also apply to existing
+programs. There are some fixes for gpioctl for good measure as well.
 
-Seems like AI generated novell, squeeze it to the point. All details better
-to depict in the respective documentation.
+The fixes worth backporting to stable branches come separately from the
+test-cases in order to avoid backporting new test code.
 
-...
+The series is big (both in number of patches and in changed lines) but
+most added lines are new test cases.
 
-> struct pca953x_chip {
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+---
+Bartosz Golaszewski (38):
+      tools: gpioset: fix a crash on blank interactive input
+      tools: tests: add a test case for gpioset interactive blank lines
+      tools: gpioset: exit interactive mode at the end of input
+      tools: tests: add a test case for gpioset interactive end of input
+      tools: gpioset: keep cached values in sync after a failed set
+      tools: tests: add a test case for gpioset values after a failed set
+      tools: gpioset: exit with an error when a chip goes away
+      tools: tests: add test cases for chip removal in gpioset
+      tools: gpiotools: fix double free of shared line info objects
+      tools: gpiotools: don't leak chip paths when resolving lines
+      tools: gpiotools: don't treat a line as a duplicate of itself
+      tools: tests: add a test case for strict mode with offset as line name
+      tools: gpiomon: print initial states once for all chips
+      tools: tests: add a test case for gpiomon initial states on many chips
+      tools: gpiomon: don't print initial states in quiet mode
+      tools: tests: add a test case for gpiomon initial states in quiet mode
+      tools: reject malformed numbers when parsing offsets and counts
+      tools: tests: add test cases for malformed offsets and counts
+      tools: reject periods without digits
+      tools: tests: add a test case for periods without digits
+      tools: gpionotify: fix the error message for invalid event types
+      tools: tests: add a test case for invalid gpionotify event types
+      tools: check the number of lines per chip consistently
+      tools: tests: add test cases for the number of lines per chip
+      tools: gpionotify: don't limit the number of watched lines
+      tools: tests: add a test case for gpionotify watching over 64 lines
+      tools: gpioget: hold the lines of all chips at the same time
+      tools: tests: add a test case for gpioget hold period on many chips
+      tools: gpioget: reject --as-is combined with --bias
+      tools: tests: add a test case for gpioget --as-is with --bias
+      tools: yell on errors while writing to stdout
+      tools: gpioset: reject --interactive combined with --daemonize
+      tools: tests: add a test case for gpioset --interactive --daemonize
+      tools: document the default 0 for --idle-timeout and --num-events
+      tools: drop the comma before 'and' in banners
+      tools: tests: add a test case for gpiomon banners with many lines
+      tests: gpioctl: don't lose edges in the slow client monitor test
+      tools: gpioctl: reject malformed offsets in set and reconfigure
 
->  	DECLARE_BITMAP(irq_trig_fall, MAX_LINE);
->  	DECLARE_BITMAP(irq_trig_level_high, MAX_LINE);
->  	DECLARE_BITMAP(irq_trig_level_low, MAX_LINE);
+ tests/scripts/gpiod-bash-test-helper.inc |  56 ++++
+ tools/gpio-tools-test.bash               | 444 ++++++++++++++++++++++++++++++-
+ tools/gpioctl.c                          |  16 +-
+ tools/gpiodetect.c                       |   2 +
+ tools/gpioget.c                          |  34 ++-
+ tools/gpioinfo.c                         |   1 +
+ tools/gpiomon.c                          |  27 +-
+ tools/gpionotify.c                       |  14 +-
+ tools/gpioset.c                          | 126 +++++++--
+ tools/gpiotools.c                        |  38 ++-
+ tools/tools-common.c                     |  54 +++-
+ tools/tools-common.h                     |   4 +
+ 12 files changed, 735 insertions(+), 81 deletions(-)
+---
+base-commit: 462f13dcf959dbcfa42ab86a623ed9dfdc47a27c
+change-id: 20261208-gpio-tools-fixes-fa64080b00d5
 
-> +	bool irq_level_recheck;
-
-Why is located here? Can these two lines be swapped?
-
-> +	DECLARE_BITMAP(irq_level_active, MAX_LINE);
->  #endif
->  	atomic_t wakeup_path;
-
-Also check what `pahole` tells about the layout.
-
-...
-
-> -	bitmap_zero(pending, MAX_LINE);
-> +	/*
-> +	 * The chip only interrupts on input changes: rescan while handled
-> +	 * levels stay active and enabled. Stop once the expander's own IRQ is
-> +	 * disabled, as disable_irq() waits for this handler.
-> +	 */
-> +	do {
-> +		bitmap_zero(active, MAX_LINE);
-> +		bitmap_zero(pending, MAX_LINE);
->  
-> -	scoped_guard(mutex, &chip->i2c_lock)
-> -		ret = pca953x_irq_pending(chip, pending);
-> -	if (ret) {
-> -		ret = 0;
-> +		scoped_guard(mutex, &chip->i2c_lock)
-> +			ret = pca953x_irq_pending(chip, pending);
-> +		if (!ret)
-> +			break;
->  
->  		for_each_set_bit(level, pending, gc->ngpio) {
->  			int nested_irq = irq_find_mapping(gc->irq.domain, level);
-> @@ -1054,11 +1101,23 @@ static irqreturn_t pca953x_irq_handler(int irq, void *devid)
->  			}
->  
->  			handle_nested_irq(nested_irq);
-> -			ret = 1;
-> +			handled = true;
-> +
-> +			if ((test_bit(level, chip->irq_trig_level_low) ||
-> +			     test_bit(level, chip->irq_trig_level_high)) &&
-> +			    !irqd_irq_disabled(irq_get_irq_data(nested_irq)))
-> +				__set_bit(level, active);
->  		}
-> +	} while (!bitmap_empty(active, gc->ngpio) &&
-> +		 !irqd_irq_disabled(irq_get_irq_data(irq)));
-> +
-> +	/* Stopped for suspend: re-check on resume, or wake up for them */
-> +	if (!bitmap_empty(active, gc->ngpio)) {
-> +		bitmap_copy(chip->irq_level_active, active, gc->ngpio);
-> +		chip->irq_level_recheck = true;
->  	}
->  
-> -	return IRQ_RETVAL(ret);
-> +	return IRQ_RETVAL(handled);
->  }
->  
->  static int pca953x_irq_setup(struct pca953x_chip *chip, int irq_base)
-> @@ -1402,6 +1461,16 @@ static int pca953x_restore_context(struct pca953x_chip *chip)
->  	if (ret && chip->client->irq > 0)
->  		disable_irq(chip->client->irq);
->  
-> +#ifdef CONFIG_GPIO_PCA953X_IRQ
-> +	bitmap_zero(chip->irq_level_active, MAX_LINE);
-> +
-> +	/* Lines enabled or left active over suspend; set by the irqchip only */
-> +	if (!ret && chip->irq_level_recheck) {
-> +		scoped_guard(mutex, &chip->irq_lock)
-> +			pca953x_irq_level_recheck(chip);
-> +	}
-> +#endif
-> +
->  	return ret;
->  }
-
-Seems like some refactoring is needed to make this change clearer.
-
+Best regards,
 -- 
-With Best Regards,
-Andy Shevchenko
-
+Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
