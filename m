@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836524;
-	b=3KGuIWbN1x3xiYOrvVsYTEBaOLbqjp/ehLqQvxqb2iEjpR6XPHArX6LWzaVAgohcMJEQ
-	 Q1FE6zh2p9sLvSEhzE20NCTBHiQMydcrMuMx5rrXCOP+3DDgcXbYyCGkqvnn22vY8RIu1
-	 7gQqi+39CFdgGC8qyqFc+BwdBW5+cxFcCpVsImQtHC2XBxLWNR8o1hbK2cxUPBSzSye0z
-	 A7eyPbbi3u3D3q0oqi0ZRhUpygTUZ/EmVz01U1xzFxblWQ0w6T/g5Uu0GAu8l9K/pZidX
-	 C/hMO0AwHBGtJbhfcSohjTsPPvKa0o5ogrEoKbMtEZdsebHvkZe7PeGoKhPvjRhLN8A==
+	t=1796836685;
+	b=q+i3/g9scmTX3JhltfKzIavF6rOfMbgYTxCKOb+sF1ga9o5rMXoftb/ZBNJl+krj/VfV
+	 vCPSCELerOVrMR3KKahzei1lcWydmAo4eWyQSfIF+IJLY2zcZ9Z9CsQkiPBQFbb6GyyfZ
+	 0nCQFQ6LkH8ga/oe7KranznzLoE6M8s8l8CdT9URS/fFDdAdq3Dqbvo66ReLbUxLJoDeC
+	 nM32ZlMHxF7UnAAIyOkwdI6An4JRXbjyGYWD0u0tiknuplKRyI7zHrqVg7O9XtqfEeFAO
+	 6BptK/4PAyipIY8YBUCMVn3V6e4K7R0Kbqcv+jEHK8iM5Nn1II3XPDnt10WGZzs2TUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836524;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836685;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=rbiEBdX6f9aTPd3RoVjd30zwDoc4HQ25eFJYRKdWkrU=;
-	b=wL+GssnIAIkm0iaUsc0BK4Ij0qv6NB/4HnTlSek7mcHi9UEiLoM2GlLrWJKeErL29XGq
-	 kfEg31gmH10s6KOH5Las1NB5GxBHSSFtMeSEFuBG/ZG8EQHuBeZ1kQO8IqBOt7Oou4R7h
-	 9SNTys+SDLW2cvnFJN1wL38TQp6TsmxzBc/kgBfAATsX4Vx5vfzXuhMoSa8r3ucLrPvV+
-	 FM979qEv9zC5EC1+4hk6lKXWIHG1LiHw4Y5iaFwiOTglsGSHiYhi5fps+gHnwE/H6aBSy
-	 4BmlKUeMS/U90SC5MYOsAsttxdq2PshL8mwl8dYbk4Nnj9Ty2hYkaVfF32XC0JnKIYg==
+	bh=GMMJNhtn+8k4XMRW16srY0M2q4jtHFAGGYdyWlCoDao=;
+	b=kunlV96ZKp4YBuI+UezVyvOMcEhLJkVbxvUFpVI+cXHd0Sdn9K2Gc3dVekousreNVxjY
+	 ttkZVO3+UtdqB+haqji7y1e6SC/lDjFnqFNQ512rBB0eb/BdSDj7KptGtmtnSswgMgddI
+	 OCo0+s1bTM/m8dC/woLOr1oP8A9nwWcD3MYd0UMfnIYvN9ltMoFLl50TSC3DtCp3BXBu4
+	 VfJkyYEEewSuwDU5Y/pkuxGNWF+dLdllqD2slaEIxgaL59OWHX9GDV3hcau2oYafkPAWO
+	 /onT4WRw7q1Tw46iGZ3zfCpjqOAKAkF0cJk1Zwy8fr+c8fmtNmxtacUCDUrZzXTd/4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mTAeblYl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSYqB16R;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AED37606A31D
-	for <linux-gpio@vger.kernel.org>; Wed,  9 Dec 2026 17:15:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAD75606A31D
+	for <linux-gpio@vger.kernel.org>; Wed,  9 Dec 2026 17:18:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mTAeblYl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79A041F00936;
-	Wed,  9 Dec 2026 17:15:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSYqB16R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39E491F0092B;
+	Wed,  9 Dec 2026 17:18:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796836524;
-	bh=rbiEBdX6f9aTPd3RoVjd30zwDoc4HQ25eFJYRKdWkrU=;
+	s=k20260515; t=1796836685;
+	bh=GMMJNhtn+8k4XMRW16srY0M2q4jtHFAGGYdyWlCoDao=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mTAeblYljGpWwtZKFmegmCbypWt2ildQJjn0MO+N1tFMdCfeyxG2gaYminDeUX3ts
-	 KO2x3khWnHPuqCjyFs2XQyitXbNPwB/LQMNolsz7bFYb38mS5iXFwQoxEikCIiS4EC
-	 hBoqHecv7ZlC1UHdHHZZ6RXTCG815kAxP8dZyGNuE6QS6VTj1EuhN3FqZ5uj0gkumH
-	 UPfm+Me6plFdu15SstK2skdSueFsFYeQVoeWLMopQCtd/KxAGY5EVTxe12ccgvEWOk
-	 1GcaKBVb8U0qNVdrX5tWzaPJTYAAikNe4oVa+mlKSrGGFBWqvqqeC4iX3sqnw3KL/A
-	 WVTTbh9WewVPg==
-Message-ID: <sashiko-outbox-259253@kernel.org>
+	b=PSYqB16RE1c+g2EMvj+x6lT91tu9lHpLvM39NNJD4WIMjhwgw2iTg7vAY0Jz5iwnm
+	 7Q55S/5Jlsn0IBpbDiXCiVr6U+5/MKP4FEVpthMYo2QxdjWjBP46Iqjhj/+B1e0gIi
+	 8k9kb5eY9c2PLxEV4TcBZuZRyr8Uli4GqNeE0zQy2gvMkr2OO15oxIFaWn6R5CqEXR
+	 q4V7tYCzl3rUx6tZm94vb/1pn9RjxGoUqe2BgJTESB/bfIjs3Y1+DGwE6/Od7oZQx8
+	 D/TGSGm89wSpVlcdX/guk4cUqCMuAySdtKF18W91kiV36O0zG29Y01UT6Wuo9J0s0d
+	 +iuLQHkAsfU1Q==
+Message-ID: <sashiko-outbox-259258@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 06/14] gpio: regmap: add helpers to add a regmap-irq
- chip
+Subject: Re: [PATCH v1 3/3] pinctrl: mpfs-mssio: check bank lockdown before
+ trying to modify pin configurations
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Michael Walle" <mwalle@kernel.org>
+To: "Conor Dooley" <conor@kernel.org>
 Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261209155314.2686390-7-mwalle@kernel.org>
-References: <20261209155314.2686390-1-mwalle@kernel.org>
- <20261209155314.2686390-7-mwalle@kernel.org>
+In-Reply-To: <20261209165355.3775544-9-conor@kernel.org>
+References: <20261209165355.3775544-6-conor@kernel.org>
+ <20261209165355.3775544-9-conor@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
@@ -61,149 +61,147 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 17:15:24 +0000
+Date: Wed, 09 Dec 2026 17:18:04 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] gpio: regmap: gpio_regmap_add_irq_chip_nolock() ignores
-  config->fwnode
-- [Medium] gpio: regmap: remove_irq_domain() runs before
-  regmap_del_irq_chip()
-- [Medium] gpio: regmap: UAF on gdev between gpiochip_remove() and
-  regmap_del_irq_chip()
+- [High] pinctrl: mpfs-mssio: mpfs_pinctrl_pinconf_group_set() omits
+  lockdown check
+- [High] pinctrl: mpfs-mssio: mpfs_pinctrl_set_mux() ignores
+  set_pin_func() error
+- [Medium] pinctrl: mpfs-mssio: mpfs_pinctrl_check_lockdown() omits
+  odd-pin bit shift
+- [Low] pinctrl: mpfs-mssio: stray semicolon after
+  mpfs_pinctrl_check_lockdown()
+- [Low] pinctrl: mpfs-mssio: mpfs_pinctrl_check_lockdown() runs before
+  pin check
 --
 
-commit c771ec61e8fb446467c8edec2beb7833a4c76f51
-Author: Michael Walle <mwalle@kernel.org>
+commit ca4b64e1d1a5159426024824d4de358766cce4e2
+Author: Conor Dooley <conor.dooley@microchip.com>
 
-gpio: regmap: add helpers to add a regmap-irq chip
+pinctrl: mpfs-mssio: check bank lockdown before trying to modify pin config=
+urations
 
-This commit adds gpio_regmap_add_irq_chip() and
-gpio_regmap_add_irq_chip_nolock() to create and attach a regmap-irq
-domain from the .create_irq_domain() callback.
+This commit adds mpfs_pinctrl_check_lockdown() to read the bank lockdown bit
+before updating pin muxing or pin configuration, returning -EPERM when
+lockdown is active.
 
-> diff --git a/drivers/gpio/gpio-regmap.c b/drivers/gpio/gpio-regmap.c
-> index bda0bc572e3ee..241f76ea08e6c 100644
-> --- a/drivers/gpio/gpio-regmap.c
-> +++ b/drivers/gpio/gpio-regmap.c
-> @@ -410,6 +410,80 @@ static void __maybe_unused gpio_regmap_irq_relres(vo=
-id *irq_drv_data, irq_hw_num
+> diff --git a/drivers/pinctrl/microchip/pinctrl-mpfs-mssio.c b/drivers/pin=
+ctrl/microchip/pinctrl-mpfs-mssio.c
+> index e531b4ab71eb7..badab24288515 100644
+> --- a/drivers/pinctrl/microchip/pinctrl-mpfs-mssio.c
+> +++ b/drivers/pinctrl/microchip/pinctrl-mpfs-mssio.c
+> @@ -269,6 +269,21 @@ static int mpfs_pinctrl_pin_to_iocfg_offset(unsigned=
+ int pin)
+>  	return 16 * (pin % 2);
+>  }
+> =20
+> +static int mpfs_pinctrl_check_lockdown(struct mpfs_pinctrl *pctrl, unsig=
+ned int pin)
+> +{
+> +	int reg;
+> +	u32 val;
+> +
+> +	reg =3D mpfs_pinctrl_pin_to_iocfg_reg(pin);
+> +	regmap_read(pctrl->regmap, reg, &val);
+> +	if (FIELD_GET(MPFS_PINCTRL_LOCKDN, val)) {
+
+[Severity: Medium]
+Should val be shifted right by mpfs_pinctrl_pin_to_iocfg_offset(pin) before
+testing MPFS_PINCTRL_LOCKDN?
+
+Each 32-bit register holds two 16-bit pin entries, with odd pins at bit 16,
+as handled in mpfs_pinctrl_pinconf_get().  Without the shift, odd pins read
+the sibling even pin's lockdown bit instead of their own, causing missed
+lockdown checks or spurious -EPERM when the two entries differ.
+
+> +		dev_err(pctrl->dev, "Cannot set pinctrl for a locked down bank (pin %u=
+)\n", pin);
+> +		return -EPERM;
+> +	}
+> +
+> +	return 0;
+> +};
+
+[Severity: Low]
+There is a stray trailing semicolon after the closing brace of
+mpfs_pinctrl_check_lockdown().
 
 [ ... ]
 
-> +struct irq_domain *gpio_regmap_add_irq_chip_nolock(struct gpio_regmap *g=
-pio, int irq,
-> +						   int irq_flags,
-> +						   struct regmap_irq_chip *chip)
-> +{
-> +	int ret;
-> +
-> +	/* shouldn't be called more than once */
-> +	if (WARN_ON(gpio->irq_chip_data))
-> +		return ERR_PTR(-EBUSY);
-> +
-> +	chip->irq_drv_data =3D gpio;
-> +
-> +	ret =3D regmap_add_irq_chip_fwnode(dev_fwnode(gpio->parent), gpio->regm=
-ap,
-> +					 irq, irq_flags, 0, chip,
-> +					 &gpio->irq_chip_data);
-
-[Severity: Medium]
-Should this honor gpio->gpio_chip.fwnode instead of unconditionally
-passing dev_fwnode(gpio->parent)?
-
-When a driver overrides config->fwnode (for example, an auxiliary device
-with a NULL dev_fwnode(parent) like ad7768_gpio_probe()), the regmap-irq
-domain attaches to the wrong fwnode or becomes anonymous, breaking
-interrupt-parent lookups.
-
-Passing gpio->gpio_chip.fwnode ?: dev_fwnode(gpio->parent) would match
-gpiochip_choose_fwnode().
-
+> @@ -302,9 +317,13 @@ static const struct pinctrl_ops mpfs_pinctrl_ops =3D=
+ {
+>  static int mpfs_pinctrl_set_pin_func(struct mpfs_pinctrl *pctrl, u8 pin,=
+ u8 function)
+>  {
+>  	struct device *dev =3D pctrl->dev;
+> -	int reg, offset;
+> +	int reg, offset, ret;
+>  	u32 func, mask;
+> =20
+> +	ret =3D mpfs_pinctrl_check_lockdown(pctrl, pin);
 > +	if (ret)
-> +		return ERR_PTR(ret);
+> +		return ret;
+
+[Severity: High]
+Does mpfs_pinctrl_set_mux() propagate this -EPERM return value?
+
+mpfs_pinctrl_set_pin_func() is only called from mpfs_pinctrl_set_mux(), whi=
+ch
+discards its return value and unconditionally returns 0.  As a result,
+pinmux_enable_setting() skips its error rollback path, leaving the pins
+claimed and desc->mux_setting active even though muxing was blocked.
+
+Checking lockdown for all pins in the group in mpfs_pinctrl_set_mux() before
+modifying any pin would also avoid partial mux updates if a group spans an
+unlocked pin and a locked pin.
+
 > +
-> +	gpio->regmap_irq_line =3D irq;
-> +
-> +	return regmap_irq_get_domain(gpio->irq_chip_data);
-> +}
+>  	reg =3D mpfs_pinctrl_pin_to_iomux_reg(pin);
+>  	offset =3D mpfs_pinctrl_pin_to_iomux_offset(pin);
 
-[Severity: Medium]
-Can calling gpio->remove_irq_domain() before regmap_del_irq_chip() cause
-a use-after-free on chip?
+[Severity: Low]
+Can calling mpfs_pinctrl_check_lockdown() before validating reg and offset
+cause an out-of-range syscon read?
 
-Previously create_irq_domain and regmap_irq_chip were mutually exclusive,
-so remove_irq_domain and irq_chip_data could not both be set.  Now that
-create_irq_domain() populates gpio->irq_chip_data, both
-gpio_regmap_unregister() and the err_remove_gpiochip path in
-gpio_regmap_register() tear them down in the wrong order:
+pinctrl_generic_pins_function_dt_subnode_to_map() does not bounds-check pin
+numbers, and debugfs pinmux_select_write() calls set_mux() without
+pin_request().  An out-of-range pin makes mpfs_pinctrl_pin_to_iocfg_reg()
+read an unrelated syscon register instead of returning -EINVAL.
 
-drivers/gpio/gpio-regmap.c:gpio_regmap_unregister() {
-	...
-	if (gpio->remove_irq_domain)
-		gpio->remove_irq_domain(gpio);
-
-#ifdef CONFIG_REGMAP_IRQ
-	if (gpio->irq_chip_data)
-		regmap_del_irq_chip(gpio->regmap_irq_line, gpio->irq_chip_data);
-#endif
-	...
-}
-
-Since create_irq_domain() forbids devm allocations, a driver that
-allocates struct regmap_irq_chip (or callback state) there and frees it
-in remove_irq_domain() will free it while regmap_irq_thread() is still
-active and before regmap_del_irq_chip() dereferences d->chip.
-
-Also, if create_irq_domain() fails after
-gpio_regmap_add_irq_chip_nolock() succeeds, freeing chip on the driver's
-error path triggers the same use-after-free in err_remove_gpiochip.
-Running regmap_del_irq_chip() before gpio->remove_irq_domain() fixes the
-teardown order.
+In addition, mpfs_pinctrl_check_lockdown() ignores the return value of
+regmap_read(), leaving val uninitialized on the stack if the read fails.
+Moving the lockdown check after the reg < 0 || offset < 0 check and checking
+regmap_read() avoids both issues.
 
 [ ... ]
 
-> +struct irq_domain *gpio_regmap_add_irq_chip(struct gpio_regmap *gpio, in=
-t irq,
-> +					    int irq_flags,
-> +					    struct regmap_irq_chip *chip)
-> +{
-> +	chip->irq_reqres =3D gpio_regmap_irq_reqres;
-> +	chip->irq_relres =3D gpio_regmap_irq_relres;
-> +
-> +	return gpio_regmap_add_irq_chip_nolock(gpio, irq, irq_flags, chip);
-> +}
+> @@ -553,6 +572,10 @@ static int mpfs_pinctrl_pinconf_set(struct pinctrl_d=
+ev *pctrl_dev, unsigned int
+>  	u32 val, bank_voltage =3D 0;
+>  	int ret;
+> =20
+> +	ret =3D mpfs_pinctrl_check_lockdown(pctrl, pin);
+> +	if (ret)
+> +		return ret;
 
-[Severity: Medium]
-Can wiring up gpio_regmap_irq_reqres and gpio_regmap_irq_relres cause a
-use-after-free on gc->gpiodev during teardown?
+[Severity: High]
+Doesn't mpfs_pinctrl_pinconf_group_set() also need the lockdown check?
 
-gpio_regmap_unregister() calls gpiochip_remove() before
-regmap_del_irq_chip().  Because gc->irq.domain_is_allocated_externally
-is set, gpiochip_remove() leaves the regmap-irq domain registered while
-dropping the last reference to gdev when no GPIO line is held:
+mpfs_pinctrl_ops uses pinctrl_generic_pins_function_dt_node_to_map(), which
+maps Device Tree pinconf entries as PIN_MAP_TYPE_CONFIGS_GROUP.
+pinconf_apply_setting() dispatches those directly to
+mpfs_pinctrl_pinconf_group_set(), bypassing mpfs_pinctrl_pinconf_set().
 
-CPU0                                CPU1
-gpio_regmap_unregister()
-  gpiochip_remove(&gpio->gpio_chip)
-    gpio_device_put(gdev)
-      gpiodev_release()
-        kfree(gdev->descs)
-        kfree(gdev)
-                                    request_irq()
-                                      regmap_irq_reqres()
-                                        gpio_regmap_irq_reqres()
-                                          gpiochip_reqres_irq()
-                                            gc->gpiodev->owner
-                                              <-- use-after-free
-  regmap_del_irq_chip()
+Because neither mpfs_pinctrl_pinconf_group_set() nor
+mpfs_pinctrl_pin_set_config() checks lockdown, Device Tree pin configuration
+updates still attempt to write the pin and bank voltage registers and return
+0 instead of -EPERM.
 
-The same window exists on the err_remove_gpiochip path in
-gpio_regmap_register(), where gc->to_irq is still NULL so
-gpiod_free_irqs() does not even free an IRQ requested before
-gpiochip_remove() frees gdev.
+Checking lockdown for every pin in the group before writing any registers
+would prevent this and avoid partial updates.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209155314.2686=
-390-1-mwalle@kernel.org?part=3D6
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209165355.3775=
+544-6-conor@kernel.org?part=3D3
