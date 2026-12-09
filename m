@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796831624;
-	b=a9gn9oqv92xe6aVCe8DDn4p48apyamenq/AbmIAM+g+K8V4sDnbo/SwndTblpkLK4C07
-	 gtsRKXjc5/X7JjhbNS8Yv51ViznHpky2M3NzzsYhL4Yy3AAut1RzRgM07bt2qZD61axvX
-	 gbE728xoipZzVcfQMRXbw5TsesKEWXHjS4gwwEUA+D6LvZfEbBxiYFQN07p+N9Lp0evYg
-	 aFtgcX1FQfy75N7Yh58k7tl70xAD1b76cs9X+KIQOMzw5dMKWPulFdiqQTQsszJzXyfsN
-	 JHm36WluOm9Vwuh6LXdSPwxILfdjmGkWVNpBNGWTlm6ffoOXBAzb2/y9TVSKFi2BAUg==
+	t=1796831628;
+	b=cKRULUsiAVnEDeFWaJ6rU5dpTPLR63fgrismDw64njeefS3XZCBsczT+C5bMQzyz8bQZ
+	 yJ1cvd9TKB3OwoJGfiUGzaO05GqoR9HPSgPaFYdCuQfYbxJhStFDIwItVCqdrrLRmpgTp
+	 2DADDl1/YlWZQeUe8dn1AKmcKI1bD/VkdYJWRfy5TdNjUvn23iY3C38QVVHh5bI0Pc5/Z
+	 53fNCUcmp65vhBZHkqEL7qcKjCzxWt27+30MpXfPnXy4pBreVq3XTFmZB1p6+5659STN/
+	 eG1jxinjTASx4iRx2GDJ/Bqb5+kzSTN5C2BY5YHh7ibU9+qW5bvmGa/vAk33YdzhXNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796831624;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796831628;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=HFO9w85Bqpjq5Lx7CxyHnrb7HB4uuWgka5KQIfo4H4w=;
-	b=xzLDP1sWrmb+nRCIizhpcJ8t/rI5l81TIM3TuJdne5ShXGPJs/NBkeSb12Cq8oOMF6/o
-	 dB+GD1UA/b9DqWOlO7jO6gbIpjzuERScv1oA58H77s59iUyvR/FzX1TOh1O23WIfRD/um
-	 H6QFHCRNefzdFD3/uU3rFWY5BNhlgyWq+F4h4Ft1r8Bqp5FI6hkFKoS7/yv7diz00zfTK
-	 nGXwWuGXZJRMaHg5MTg5HUq2a5TixSm09uABwiJ5/Ia9yGBqv1nuRDv7zHsYqUnbJATXQ
-	 KwympzwrZzb8fwE3LQu4gzbhklfYOvEke5hrcsoOGy+//BPdboUD5Xa7Jkj60fEKgoQ==
+	bh=QE0oVtI/py717JnDeulrVx+SoFxs8JDa1YElE+ziiL4=;
+	b=QOvTlTGvEDHvK2BgiYY+siwY5uiY53GHQxB0PZc5zTaeiLfwnElfRDuqogDlOmHtLqE5
+	 o8E48xie9PeGPrL9AO4kKloinU7UzS7rVlEXDoF4GujaROqfUVwyIQpulxBvhXtL+P4Ag
+	 t2rZqlnxh3PqZ1do6OzLkoLCARkg5EDzWPsQnFacACQPa5XePZN2sc+ycxpX1isuvvyy0
+	 t5CAWSlTCcM0+HF7dt8l+01K+CMj4bLOrztrbS7JbrVacW7vxWsc5A4YPVcax9h2MLunl
+	 fObWg0uiR8qppdvzPnH3jcPCXOVKzmCWVwpsMXr+Z7boPhgfUm/rTxZ21Fr72YOCMOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BlV6C5oS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DypKYiLr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99902606A31D
-	for <linux-gpio@vger.kernel.org>; Wed,  9 Dec 2026 15:53:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A0A3606A32F
+	for <linux-gpio@vger.kernel.org>; Wed,  9 Dec 2026 15:53:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BlV6C5oS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA41F1F0092B;
-	Wed,  9 Dec 2026 15:53:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DypKYiLr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B208C1F00A04;
+	Wed,  9 Dec 2026 15:53:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796831624;
-	bh=HFO9w85Bqpjq5Lx7CxyHnrb7HB4uuWgka5KQIfo4H4w=;
+	s=k20260515; t=1796831628;
+	bh=QE0oVtI/py717JnDeulrVx+SoFxs8JDa1YElE+ziiL4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BlV6C5oSINAzVYgMwCeHUZt6ClUnyNAXb3sOXNAkCeaObfZgBAI7VX7jk57T//xZK
-	 BtvN2bcok7GvzmePiojevjixrnYvikL/v63MZ904HBZe+V0voJ5mfChhW2180WET1C
-	 +X7KbQ88WCtShTEyeyROjocg9cqJRBCFknioxl7LbwB2wM2s1bTEsx+S+AJ+W7U/9X
-	 M9B0MAMnMTUGKtdjLxuPNb7tbSEhpYnd5imerexvMcCBQ72VaIdjsmhimc62CN2XNr
-	 FEaVCx3PWLQbiaQL5ODDJPOA8/fq+qkle+h57bTqluz1eWwp6gJv4prZ45qLZ6ZZ9s
-	 TWCFvaolWrgTA==
+	b=DypKYiLrDj0hzYpkABljR+01EexbwT7617DWsyYxCGZAUCL6x4Sr7iVYo8IKTDqqx
+	 xv3S3Cq3ukuTaFCWl4Ml1ZBHeSlzXP8ocxI7bRRiOJB4MZc4z1qZEhWdbHph+diugu
+	 xprAwQCC0MrThQcGyFzySP9sk/3Kwe2LrdXwyhC63PK7bpT2yoEcNsfdwf6MmIJuL2
+	 ElOVzh9yZ8NCwznHKW60TY497RyE+6Ub/KAWSl0euKdjq1iJTRdRSz8mUJ3UBOSMbW
+	 EHGWr9D3vE5mm1B99fmYvfjROn5a8pAfIJj53AtHtW918VX7i9yzMOJ1yklClRiKzI
+	 LVgqJN0UJGISw==
 From: Michael Walle <mwalle@kernel.org>
 To: William Breathitt Gray <wbg@kernel.org>,
 	Linus Walleij <linusw@kernel.org>,
@@ -56,9 +56,9 @@ To: William Breathitt Gray <wbg@kernel.org>,
 	Joseph Telaak <joseph@telaak.dev>
 Cc: linux-gpio@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v3 06/14] gpio: regmap: add helpers to add a regmap-irq chip
-Date: Wed,  9 Dec 2026 16:53:04 +0100
-Message-ID: <20261209155314.2686390-7-mwalle@kernel.org>
+Subject: [PATCH v3 07/14] gpio: max7360: create the regmap-irq chip from the gpio-regmap callback
+Date: Wed,  9 Dec 2026 16:53:05 +0100
+Message-ID: <20261209155314.2686390-8-mwalle@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261209155314.2686390-1-mwalle@kernel.org>
 References: <20261209155314.2686390-1-mwalle@kernel.org>
@@ -73,155 +73,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The most common use-case is to use regmap-irq together with gpio-regmap.
-To make life easier for that and to avoid code duplication, add helpers
-to create and attach a regmap-irq domain. These helpers are intended to
-be called by the new .create_irq_domain() callback.
-
-gpio_regmap_add_irq_chip() locks the GPIO line while its interrupt is
-requested. This assumes that the hwirq numbers match the GPIO offsets.
-If a driver doesn't follow that, there is one without the locking called
-gpio_regmap_add_irq_chip_nolock().
+Use the new gpio_regmap_add_irq_chip() helper to create the regmap-irq
+domain.
 
 Signed-off-by: Michael Walle <mwalle@kernel.org>
 ---
- drivers/gpio/gpio-regmap.c  | 74 +++++++++++++++++++++++++++++++++++++
- include/linux/gpio/regmap.h | 25 +++++++++++++
- 2 files changed, 99 insertions(+)
+ drivers/gpio/gpio-max7360.c | 35 ++++++++++++++++++++++++++++-------
+ 1 file changed, 28 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/gpio/gpio-regmap.c b/drivers/gpio/gpio-regmap.c
-index bda0bc572e3e..241f76ea08e6 100644
---- a/drivers/gpio/gpio-regmap.c
-+++ b/drivers/gpio/gpio-regmap.c
-@@ -410,6 +410,80 @@ static void __maybe_unused gpio_regmap_irq_relres(void *irq_drv_data, irq_hw_num
- 	gpio_regmap_relres_irq(irq_drv_data, hwirq);
+diff --git a/drivers/gpio/gpio-max7360.c b/drivers/gpio/gpio-max7360.c
+index b77a51092dcb..372659edc8fb 100644
+--- a/drivers/gpio/gpio-max7360.c
++++ b/drivers/gpio/gpio-max7360.c
+@@ -27,6 +27,12 @@ struct max7360_gpio_plat_data {
+ 	unsigned int function;
+ };
+ 
++struct max7360_gpio {
++	struct regmap *regmap;
++	struct regmap_irq_chip *irq_chip;
++	int irq;
++};
++
+ static struct max7360_gpio_plat_data max7360_gpio_port_plat = { .function = MAX7360_GPIO_PORT };
+ static struct max7360_gpio_plat_data max7360_gpio_col_plat = { .function = MAX7360_GPIO_COL };
+ 
+@@ -128,7 +134,8 @@ static int max7360_handle_mask_sync(const int index,
+ 				    const unsigned int mask_buf,
+ 				    void *const irq_drv_data)
+ {
+-	struct regmap *regmap = gpio_regmap_get_drvdata(irq_drv_data);
++	struct max7360_gpio *max7360_gpio = gpio_regmap_get_drvdata(irq_drv_data);
++	struct regmap *regmap = max7360_gpio->regmap;
+ 	int ret;
+ 
+ 	for (unsigned int i = 0; i < MAX7360_MAX_GPIO; i++) {
+@@ -141,10 +148,19 @@ static int max7360_handle_mask_sync(const int index,
+ 	return 0;
  }
  
-+#ifdef CONFIG_REGMAP_IRQ
-+/**
-+ * gpio_regmap_add_irq_chip_nolock() - Add a regmap-irq chip without line locking
-+ * @gpio: gpio_regmap device
-+ * @irq: the parent interrupt
-+ * @irq_flags: the IRQF_ flags to use for @irq
-+ * @chip: the regmap-irq chip description
-+ *
-+ * Same as gpio_regmap_add_irq_chip() but doesn't lock the GPIO lines.
-+ * Can be used if the hwirq numbers of the regmap-irq chip don't match
-+ * the GPIO offsets.
-+ *
-+ * Return: irq_domain or an ERR_PTR() error value.
-+ */
-+struct irq_domain *gpio_regmap_add_irq_chip_nolock(struct gpio_regmap *gpio, int irq,
-+						   int irq_flags,
-+						   struct regmap_irq_chip *chip)
++static struct irq_domain *max7360_gpio_create_irq_domain(struct gpio_regmap *gpio)
 +{
-+	int ret;
++	struct max7360_gpio *max7360_gpio = gpio_regmap_get_drvdata(gpio);
 +
-+	/* shouldn't be called more than once */
-+	if (WARN_ON(gpio->irq_chip_data))
-+		return ERR_PTR(-EBUSY);
-+
-+	chip->irq_drv_data = gpio;
-+
-+	ret = regmap_add_irq_chip_fwnode(dev_fwnode(gpio->parent), gpio->regmap,
-+					 irq, irq_flags, 0, chip,
-+					 &gpio->irq_chip_data);
-+	if (ret)
-+		return ERR_PTR(ret);
-+
-+	gpio->regmap_irq_line = irq;
-+
-+	return regmap_irq_get_domain(gpio->irq_chip_data);
++	return gpio_regmap_add_irq_chip(gpio, max7360_gpio->irq, IRQF_ONESHOT | IRQF_SHARED,
++					max7360_gpio->irq_chip);
 +}
-+EXPORT_SYMBOL_GPL(gpio_regmap_add_irq_chip_nolock);
 +
-+/**
-+ * gpio_regmap_add_irq_chip() - Add a regmap-irq chip for the GPIO lines
-+ * @gpio: gpio_regmap device
-+ * @irq: the parent interrupt
-+ * @irq_flags: the IRQF_ flags to use for @irq
-+ * @chip: the regmap-irq chip description
-+ *
-+ * Add a regmap-irq chip on the regmap of @gpio. Must be called from the
-+ * .create_irq_domain() callback and only once per gpio_regmap.
-+ *
-+ * The GPIO line of an interrupt is locked as long as the interrupt is
-+ * requested and can't be switched to an output. This assumes that the
-+ * hwirq number of each interrupt is the same as the offset of the
-+ * corresponding GPIO line. If that isn't the case, use
-+ * gpio_regmap_add_irq_chip_nolock() instead.
-+ *
-+ * You can use gpio_regmap_get_drvdata() to get the driver data in the
-+ * regmap-irq callbacks.
-+ *
-+ * The regmap-irq chip is automatically removed when the gpio_regmap is
-+ * unregistered.
-+ *
-+ * Return: irq_domain or an ERR_PTR() error value.
-+ */
-+struct irq_domain *gpio_regmap_add_irq_chip(struct gpio_regmap *gpio, int irq,
-+					    int irq_flags,
-+					    struct regmap_irq_chip *chip)
-+{
-+	chip->irq_reqres = gpio_regmap_irq_reqres;
-+	chip->irq_relres = gpio_regmap_irq_relres;
-+
-+	return gpio_regmap_add_irq_chip_nolock(gpio, irq, irq_flags, chip);
-+}
-+EXPORT_SYMBOL_GPL(gpio_regmap_add_irq_chip);
-+#endif
-+
- void *gpio_regmap_get_drvdata(struct gpio_regmap *gpio)
+ static int max7360_gpio_probe(struct platform_device *pdev)
  {
- 	return gpio->driver_data;
-diff --git a/include/linux/gpio/regmap.h b/include/linux/gpio/regmap.h
-index dee5f8d2c48c..ff2732f909d9 100644
---- a/include/linux/gpio/regmap.h
-+++ b/include/linux/gpio/regmap.h
-@@ -3,6 +3,7 @@
- #ifndef _LINUX_GPIO_REGMAP_H
- #define _LINUX_GPIO_REGMAP_H
- 
-+#include <linux/err.h>
- #include <linux/types.h>
- 
- struct device;
-@@ -11,6 +12,7 @@ struct gpio_regmap;
- struct gpio_chip;
- struct irq_domain;
- struct regmap;
-+struct regmap_irq_chip;
- 
- #define GPIO_REGMAP_ADDR_ZERO ((unsigned int)(-1))
- #define GPIO_REGMAP_ADDR(addr) ((addr) ? : GPIO_REGMAP_ADDR_ZERO)
-@@ -185,4 +187,27 @@ void gpio_regmap_relres_irq(struct gpio_regmap *gpio, unsigned int offset);
- void gpio_regmap_enable_irq(struct gpio_regmap *gpio, irq_hw_number_t hwirq);
- void gpio_regmap_disable_irq(struct gpio_regmap *gpio, irq_hw_number_t hwirq);
- 
-+#ifdef CONFIG_REGMAP_IRQ
-+struct irq_domain *gpio_regmap_add_irq_chip(struct gpio_regmap *gpio, int irq,
-+					    int irq_flags,
-+					    struct regmap_irq_chip *chip);
-+struct irq_domain *gpio_regmap_add_irq_chip_nolock(struct gpio_regmap *gpio, int irq,
-+						   int irq_flags,
-+						   struct regmap_irq_chip *chip);
-+#else
-+static inline struct irq_domain *
-+gpio_regmap_add_irq_chip(struct gpio_regmap *gpio, int irq, int irq_flags,
-+			 struct regmap_irq_chip *chip)
-+{
-+	return ERR_PTR(-EOPNOTSUPP);
-+}
+ 	const struct max7360_gpio_plat_data *plat_data;
+ 	struct gpio_regmap_config gpio_config = { };
++	struct max7360_gpio *max7360_gpio;
+ 	struct regmap_irq_chip *irq_chip;
+ 	struct device *dev = &pdev->dev;
+ 	struct regmap *regmap;
+@@ -162,11 +178,15 @@ static int max7360_gpio_probe(struct platform_device *pdev)
+ 			 * Port GPIOs with interrupt-controller property: add IRQ
+ 			 * controller.
+ 			 */
+-			gpio_config.regmap_irq_flags = IRQF_ONESHOT | IRQF_SHARED;
+-			gpio_config.regmap_irq_line =
++			max7360_gpio = devm_kzalloc_obj(dev, *max7360_gpio);
++			if (!max7360_gpio)
++				return -ENOMEM;
 +
-+static inline struct irq_domain *
-+gpio_regmap_add_irq_chip_nolock(struct gpio_regmap *gpio, int irq, int irq_flags,
-+				struct regmap_irq_chip *chip)
-+{
-+	return ERR_PTR(-EOPNOTSUPP);
-+}
-+#endif
-+
- #endif /* _LINUX_GPIO_REGMAP_H */
++			max7360_gpio->regmap = regmap;
++			max7360_gpio->irq =
+ 				fwnode_irq_get_byname(dev_fwnode(dev->parent), "inti");
+-			if (gpio_config.regmap_irq_line < 0)
+-				return dev_err_probe(dev, gpio_config.regmap_irq_line,
++			if (max7360_gpio->irq < 0)
++				return dev_err_probe(dev, max7360_gpio->irq,
+ 						     "Failed to get IRQ\n");
+ 
+ 			/* Create custom IRQ configuration. */
+@@ -181,9 +201,10 @@ static int max7360_gpio_probe(struct platform_device *pdev)
+ 			irq_chip->num_irqs = MAX7360_MAX_GPIO;
+ 			irq_chip->irqs = max7360_regmap_irqs;
+ 			irq_chip->handle_mask_sync = max7360_handle_mask_sync;
++			max7360_gpio->irq_chip = irq_chip;
+ 
+-			gpio_config.regmap_irq_chip = irq_chip;
+-			gpio_config.drvdata = regmap;
++			gpio_config.drvdata = max7360_gpio;
++			gpio_config.create_irq_domain = max7360_gpio_create_irq_domain;
+ 
+ 			for (unsigned int i = 0; i < MAX7360_MAX_GPIO; i++) {
+ 				ret = regmap_write_bits(regmap, MAX7360_REG_PWMCFG(i),
 -- 
 2.47.3
 
