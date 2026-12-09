@@ -1,54 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.166
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796807404;
-	b=qNSdh8xuGoQuvePEqlTpbss1tkYMADKk3RsTzPNx/nVde9tnYqGrWeG21IyorNW7x4JP
-	 gM6Oe8nSTbiPEpfGVaU2D57+Tixscw8KnYwWreEEskezTKTvp6CMmgzscM/FmP+eyOesd
-	 rDsYVDXV7mIuYWFmHq6gZ8LC5DPcNsgmgpDPkDTZMCnIfspfylALinrRLaUL/Yn5SrvYo
-	 sP4E9LB2H589av0cfel/NbWHG0HMP3d7ncwA+IqfGSKEDg1rLe0UDEWUNA4YHBFtNDzNb
-	 DV4gwf1aoysjUxoXkCojzafoPairo8ohsOBvsvnUjbQS/cJNwnkefHHlXR7VgfuCn8g==
+	t=1796807467;
+	b=xRxgoYbHWLnuz3wH6ojk3B3Iv6tBF614/glPLWRgyFTICxr8xiv/2/CBJfeWfsQ4plm1
+	 3itTXetKdY7RXImPLWP1r2gibYOY7/sFitxN7v8FGYBMdd+SR5MwOcUptxaqUBV/T/JTh
+	 vxaToBLSYFNSKXHt4TSjU2C+0EhmtmspHH7Tqh4bnKHze+y6/CXYW1zOPWUyCbwJuHEBf
+	 /w1Bh97ChsBgUDSmw+2CjDwSIuozE6YYJLdHWKXHOYCAxeYVkg+oWZmlReomhJnutFLHt
+	 IePp2no167nxUCiJfpeZLmM31eIBb5yjGonCGF4K6DO47mase5AxAKtmH1wx5rtYZsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796807404;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=C3TEjsDlAqFCwEboITM1ySYG+q1uFYr6+0FXcArJMwk=;
-	b=aPKAeOq4EAxiXfRH8gwrsDwNMjB+K+3lCgOh+BeMUb1G0G44pqyumU8qc48EuyoAz4Xf
-	 umABOsUT9rYmaFurpsswgyxZLgO4tLaYZqLu7oiDPp41pHqH1FV2VWIsE7lnvxwhrHl7y
-	 SPI5uqBdnTwd+1Id84bVWXr8kp6HagSdOmMaBInuHrKXJhxt8rqnJNj/4s6Ae+wFYfUJ5
-	 v7YDK/v/Ia2MGJCK/kj/17bwzHgXW0Y6gRG59TcDpFp6PuCl5R2DjVYhpeITqR0dn0tJw
-	 VSXne9Ne8hB8YaexM0tUqgyUYahcEB+8oG26yGcUPqw/5YgUbHSPsQdZkFPLefz6SKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796807467;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-NC-CID;
+	bh=b7queJRpajzC9mV1cJ/rAnm0vkpMarVkCSYc4BH5law=;
+	b=nY/SiBryFdK6JuXR+11AkY6HnoTxpI1FefbX+krN0uEbRC0xpqPp1guXQYBshuRzhfEo
+	 uQsiRPLkWl3HlkkKo6Bmc5A7jbu9aIw0qasMBSwsUaDcGU7p5UvW09Rxh/WBXaRQDoqgr
+	 2xkCiG2Q3HCQ+nlITxc3I2u3wwHS8c5N+8P7h9S78M1iQAuGJh/yGAK7Rre+TFkg21zbv
+	 dBIQDNpph2WpdOmeLktVlljHI27tJhle/kcMlYPDSfTI57lKYQqDQrUqP9lnhSlKEIaNj
+	 alJdMMS1EJqqfR1/XK3fYKGRDhCgRwgKZ/0OTHVtiI9J2KSCIXvsSw8VQIK7AROzFGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iaz34Bqr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=OZ8n5jgZ;
+	arc=none smtp.remote-ip=188.68.63.166
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.166])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E9A71606A33A;
-	Wed,  9 Dec 2026 09:10:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2E31606A685;
+	Wed,  9 Dec 2026 09:11:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2E31606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iaz34Bqr
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id CA3171F00A04;
-	Wed,  9 Dec 2026 09:10:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796807403;
-	bh=C3TEjsDlAqFCwEboITM1ySYG+q1uFYr6+0FXcArJMwk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iaz34Bqr1MrwE6RVEoBDIBiFM5bw8DsCwlbEVqHK2hk3nK/ZdubI5jwgpbzlJSQck
-	 BGDCTxg0haTRgzhrTmqSfUb2rLuColEEzQw+Zbvu/GWSakEy5mxO1AHd2uSw/nQENK
-	 7Rnd7wpJN/GwhDUoWFUZ2NWAZtKedbImL/19XEHsovdAi+Bd+Jcb9/7zMPtkh8MULL
-	 hdB6mhE6kXGamalubGLdz8v5VsA5v1a1NW+HO9miL3qvuGukV+2DI8YCP0DVZItsLW
-	 TYCz9+FweRExk9B+Sa6YcHsFOBmNgqloDueaEWCrsHDEWHqJmniSj/YC0eqwaGKbdc
-	 VeV2zg/nRxqnQ==
-Date: Wed, 9 Dec 2026 10:09:59 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Kent Gibson <warthog618@gmail.com>
-Cc: l1za0.sec@gmail.com, Linus Walleij <linusw@kernel.org>, 
-	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] gpio: cdev: fix memory leak in lineinfo_changed_notify
-Message-ID: <fjzzqokz366k7pximugnwfjdyeu45j3ndibvz47w3ycboexotv@wklxbunvfsqc>
-References: <20260922-gpio-cdev-stack-leak-fixes-v3-1-7a0c7a4299d5@oss.qualcomm.com>
- <20261126124751.3184158-1-l1za0.sec@gmail.com>
- <20261209065453.GA62898@rigel>
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=OZ8n5jgZ
+Received: from mors-relay-8202.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jkqnL6QGMz4GPC;
+	Wed,  9 Dec 2026 10:10:46 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1796807446;
+	bh=36MiG8G4T6iB1cXnIyq74kPlJJJorc767CQLLvNPhBM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=OZ8n5jgZ6GbfSGOoTlUnS/2yC7W/v+JGSOE//ORb45//IxzWkCyQy2NZ/gZWzwErO
+	 eLhPt4iM9204/CkAoaILp6WnxjQwYNq1Pg4qc3rHDK32rKbDKPn/x2N2RItaWDI76V
+	 9Rhy42CvVRtG9T5oT83ESEeXTfevFjU1GewLyKLMYrTdjgXAJyDkTV1bAYR45uEGeY
+	 b33qSXAYoQqm1kN7jlxxVrZyfVFmiuR7KtIqerESEPFHd6f0NCW2rTUyFcWAnsELkq
+	 NNrIDJPvjC/0oVTVhnhhYAkAIgKSld2p1uakRq4y5Jgr/BLOohrV4IKkeDaATDaiTq
+	 mFg28AEz6TBAA==
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jkqnL0qpNz4G0N;
+	Wed,  9 Dec 2026 10:10:46 +0100 (CET)
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jkqnL4ncmz8svH;
+	Wed,  9 Dec 2026 10:10:46 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 396FD5F790;
+	Wed,  9 Dec 2026 10:10:37 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <2d4fdbbe-39dd-4a4d-b19a-08b6d8ece81a@leemhuis.info>
+Date: Wed, 9 Dec 2026 10:10:35 +0100
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -58,24 +73,78 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209065453.GA62898@rigel>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] Revert "arm64: enable HAVE_SHARED_GPIOS for all ARM64
+ platforms"
+To: Arnd Bergmann <arnd@arndb.de>, Catalin Marinas <catalin.marinas@arm.com>,
+ Bartosz Golaszewski <brgl@kernel.org>, Will Deacon <will@kernel.org>
+Cc: James Clark <jjc@jclark.com>,
+ Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Linus Walleij <linusw@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+ Mark Rutland <mark.rutland@arm.com>, Matthias Kaehlcke <mka@chromium.org>,
+ Robert Nelson <robertcnelson@gmail.com>, soc@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org,
+ linux-kernel@vger.kernel.org, regressions@lists.linux.dev
+References: <20261202103853.3885406-1-jjc@jclark.com>
+ <rn5onpjymzbdzemuxa6qd7jbm4kpm5stpqv6z3mtozizavmmqu@nibvjcnwtu7h>
+ <axFXhmo9SIPVT_F0@arm.com> <20261209080241.628879-1-jjc@jclark.com>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <20261209080241.628879-1-jjc@jclark.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-PPP-Message-ID: <179680743806.1903859.2887951350891703803@mxe9fb.netcup.net>
+X-NC-CID: gULMRBwsC90WwEA5lkjiKxoDgpZC2H55KTx/cPOYNO3A89kp8gw=
 
-On Wed, Dec 09, 2026 at 02:54:53PM +0800, Kent Gibson wrote:
-> On Thu, Nov 26, 2026 at 08:47:51PM +0800, l1za0.sec@gmail.com wrote:
-> > From: Haocheng Yu <l1za0.sec@gmail.com>
-> > 
-> > Commit 1feb5d39b05a ("gpio: cdev: fix kernel stack leak to
-> > user-space in error path") made gpio_desc_to_lineinfo() return an error
-> > when the GPIO chip guard cannot be acquired, introducing a new error
-> > path in lineinfo_changed_notify().
-> > 
+On 12/9/26 09:02, James Clark wrote:
+> On Thu, Dec 03, 2026 at 11:50:30AM +0000, Catalin Marinas wrote:
+>> I agree. Before this commit, HAVE_SHARED_GPIOS was already selected by
+>> ARCH_QCOM and ARCH_APPLE, both enabled in the arm64 defconfig (and
+>> likely in most distro kernels). So I'd expect the BeagleY-AI to hit the
+>> same problem with a 7.3 defconfig kernel.
 > 
-> Resend this patch as its own thread, rather than in-reply-to the patch
-> you are fixing.
->
+> That is true of defconfig, but not of kernels built without ARCH_QCOM
+> and ARCH_APPLE: a 7.3 kernel built without them boots fine on the
+> BeagleY-AI, and a 7.4 one does not. For those kernels this is a
+> regression in 7.4.
+> 
+> Where the onboard_usb_dev fix [1] stands: Alan acked 1/2 and was OK
+> with the basic approach; 2/2 does what Johan suggested, dropping
+> generic_subclass so that the driver's probe can defer before the
+> device is configured; Sashiko found no issues; I have been running it
+> for several weeks; and it is in BeagleBoard's 7.4 kernels. But 2/2 has
+> not been reviewed by a USB developer, and USB is not my area of
+> expertise.
+> 
+> Bartosz and Catalin would rather not revert, Arnd has not commented,
+> and Greg offered, as a fallback, to take the onboard_usb_dev fix for
+> -final. But nothing is queued yet, neither the revert nor the fix.
+> Thorsten, could you help get a decision?
 
-Indeed. This is why I missed this patch.
+Please go with the revert at the start of the thread. This afaics is the
+safest option at this point of the cycle. And I might be mistaken, but
+I'm pretty sure that it is what Linus would prefer (among other from
+what is quoted in [1]). And he will be unhappy with all of us if we do
+not fix this for -rc7 given that we are way past the target time-frame
+to fix regressions he mentioned on [1].
 
-Bart
+[1]
+https://www.kernel.org/doc/html/latest/process/handling-regressions.html#on-how-quickly-regressions-should-be-fixed
+
+Direct links:
+https://lore.kernel.org/all/CAHk-=wheQNiW_WtHGO7bKkT7Uib-p+ai2JP9M+z+FYcZ6CAxYA@mail.gmail.com/
+https://lore.kernel.org/all/CAHk-%3Dwi86AosXs66-yi54%2BmpQjPu0upxB8ZAfG%2BLsMyJmcuMSA@mail.gmail.com/
+
+And sure, the real problem is in another subsystem. But the developers
+there didn't get around yet to review and merge the fix -- an applying
+it now is likely more dangerous then this revert (or is there a bigger
+risk?), which just brings us to the established base (which Linus
+usually prefers afaics[2]).
+
+[2]
+https://www.kernel.org/doc/html/latest/process/handling-regressions.html#on-back-and-forth
+
+Ciao, Thorsten
+
+> [1] https://lore.kernel.org/all/cover.1794018128.git.jjc@jclark.com/
