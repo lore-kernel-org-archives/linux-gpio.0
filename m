@@ -1,91 +1,89 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796830368;
-	b=rnz8hpfNt8Rbk4crMg5u+Bc1Ut89jgzKOrI/SeWxpiwmeBU+mhV/35c4sGjQIQETpyZL
-	 kmwbgBJ4zybSq9CPDPXmoLWgYBDm+rIC/d9Ei8Y0ttTZ1R1S4FrLKDa1qmgkW5l9GuSX1
-	 Gs+fPvfaxZMhwvI6BZmvkd7L16orzTS0zGfzGgOjlFBRRikmFlXwpvxXj2KGIiDgRfr5x
-	 VPrTnqHJsj1zd74xjSm5As9Ir6go0F13w6Q2Yih++5B21mGNHnecNu4QeX+pDjt4ZNfLB
-	 eMx6gdjzQWeU637IqRS00YYprSujBWyscePCXvHeH3dBZMuIacZwHxIaaEgU/R3ESpQ==
+	t=1796830369;
+	b=SBuTYrE7yCjdskf4kCgkJkFCRi5TTAleYqrcDo/jWTbvrGcrl81DRK8M4fda4EXRdEo7
+	 9w4pIS7Jn6hmaBB/BclpUG9IJXKBhhBRq0fyMReSfijKPqV1dZObkiglpGKlTtzgO5RRM
+	 RVgLIGGUTWOB96PYT/tfTCi3YWUsREPIgB6CjiSI+SkEuqIBIsxkislR+UP11mAikHYHo
+	 NtoO5IBqKMx4SaPPkNOaKiuXHec2CzbNIpjN2sO1N7eaH5FJ0ZLlgjuzo3c6YxtW/Ld55
+	 BJ9PGpC4RFmuMG2SVNhO3JDM/3bRycktb9W7UsoEHZpqUYecITP/nQ8fmC3apDxD/dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796830368;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796830369;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=L8R4FNqbvwSSGNxxUt3xI4f+V3wrofMxstTH9n+YQbw=;
-	b=r+vOeDIC3/5SvHXYckyBt7A006GDPC9a3sq3HRjrJ/TvmkaRhkPKzcoN3d9cL5aSNHL+
-	 hUpIc3M29O1wWEmnqgMSTaaQkuixeYVDZo8suDNneaWsFAp+KgkVqpJikRoEkwUWrQvck
-	 mgt2QV/F/XeY51bt0QVyEA4FAlBv+5GSv08GZUE4DkDNt0DwpusqE9WTmKxXN+z03uNxs
-	 9zElEL6ZS0PESxZ8qXQSywyn4uA3Va16FtcSnjckM4iMZQtCv455Vs1X8vHTLeKdRbR9p
-	 p6WMn15MoS+oNQeEu4eigU7kML6BpWBaUof85QV+o32Idh8JWlsfJc6+Z2wB+wy30Xg==
+	bh=L13MVKKlwZByvTe8ephP0Zk/RmmH5BXuVvI2SBZInDw=;
+	b=X4wpfU4iGua5FBg+uiiyitFDd9zr0V1PPdw1GsKzi0MvJxcWRVaa6140GCuV0BKx8t4A
+	 rqNr432sPk9BLrw6Y6h5GOUuWDHWymXCjNuVHLqsulhKfdhH4v3Uz9JNec4NqIZ/+Z5bC
+	 s9APAxXhMKwSxps7r4xrZ+4SXcb/W4KjC/x67epz0ufToZQYEyKp5P6U3uFKQNkp47zGU
+	 nw9LkOislDY8Uz82oB+a5IPgw8QRboYKeqFmqfjTwxek/Q1ZaVVOneG8vsJORodg0LIYC
+	 pmb8qrsGZqcBRbGsTiP38SEd6MIDmPLUzM4TNgV1EZtjfICgokB8xiaqS//rYBwMDsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=X6nNK1X+;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=JJ+uWxvN;
 	arc=none smtp.remote-ip=209.85.221.50
 Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3A53606A335
-	for <linux-gpio@vger.kernel.org>; Wed,  9 Dec 2026 15:32:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3A53606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C887F606A31D
+	for <linux-gpio@vger.kernel.org>; Wed,  9 Dec 2026 15:32:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C887F606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=X6nNK1X+
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-492f0a1b685so968863f8f.0
-        for <linux-gpio@vger.kernel.org>; Wed, 09 Dec 2026 07:32:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=JJ+uWxvN
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4a357b1c649so703573f8f.3
+        for <linux-gpio@vger.kernel.org>; Wed, 09 Dec 2026 07:32:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796830366; x=1797435166; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796830367; x=1797435167; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=L8R4FNqbvwSSGNxxUt3xI4f+V3wrofMxstTH9n+YQbw=;
-        b=X6nNK1X+YkKdhmSHHMtkYPGwxvBYryAknwO/AYSXsu8hwIaSl1FPkOuvK70c0Ef85H
-         S4i4FWskd00Bw1tf2qK4E+gOq9f1Q6t0mPmrwoZEcb2gP8e5BBLs0AcJoIw55IoScFw/
-         27BwkGhLXn/UxBVwmKxfP19saj2964PGavu+RsiIo0ZhlvRnu72k1h4SZYuF9UbIMpQJ
-         dVS2vpH6n9aHtpAU6BLahw2E9M00SYqLTRGZdX6iyaaVRl3AsMdq8h6mtwrREVW/s4uM
-         iJPh75xC9B+anVy83OIv7Esr9egzQ7hfTCaHmGlNnY9gxb1sBvDAdsSdq+83vVVB4ldJ
-         +Z8g==
+        bh=L13MVKKlwZByvTe8ephP0Zk/RmmH5BXuVvI2SBZInDw=;
+        b=JJ+uWxvNPydhZR9Gs/2vwBMIB3a/YldVuYJD3DgqqBsPpKcNxvvH4pq0GqyYkWqSrJ
+         bTWK1X0Y/fmuZuZN4HpVGjzGZbXaIdLOxJT7m3FmoTIOBG7iPMtbCa5bws5fKdrHSJ2i
+         MUyi3/k8GFfS+E6XyoQO+ax+3QWXUGj58R6QJJUhLhX6+XVlt8l2fzL6v6XLTUsEMH3+
+         MDTigvKPodf01D/oV04VtJd2bGlnPamrwIwJH3DFREYG9t1z4RfMTFqeYo6yeUCA4PLn
+         HgcD+AYOvpZJsVdp2NaHCWl3euYjTNIChUQ/iqqq5OlEBnLJ3IwAr1b/EOuz142nB+PJ
+         9L1g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796830366; x=1797435166;
+        d=1e100.net; s=20260707; t=1796830367; x=1797435167;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=L8R4FNqbvwSSGNxxUt3xI4f+V3wrofMxstTH9n+YQbw=;
-        b=U80LlGiLZejKwF5fsiIhD5szBhu3bo284YdwcvD3PUUhJ89wvPc0W9UMyr3GCgKdrY
-         0wTiVFBt/+X+CNh40fkCFUNzgK8vteFNVLvt8LrAW68NLA7/nCPS+4R1nFgyckYIGJAq
-         5vDPhZ8YXg78nQEEPmJBUVJyBJ4Z8SO8oH8UNtCVh2Lh6BCMcBMXBpsDtDdsBbbUy36i
-         GZUWuIa2AL30JijEpk2GIx0QQvZ0rZ8cBHNkBuIlw/r2zWMKNoWTO40HJp1w/Z7IG//i
-         pZpn2pnekg6Af8N0AX88Ymx6ZuYRxoFimBqCZdondlg69rhEAN+Nwhcb7OjfIuLrUpm6
-         63SQ==
-X-Forwarded-Encrypted: i=1; AL+hErF1xzkyGd+PdKv2tOpsLnaoeRdrinTfTLLW/z+RtsVYg9iblyMh0ykzZrjcz6ZZIpPWw2uqIBeejpl0@vger.kernel.org
-X-Gm-Message-State: AB4q+uEf1ky0GUhnUdk3zPu2C8VAOl6Ygd1cJ5F5/G7DjatmeafIsZH7
-	RtVoQnZk97bbGpL40rcsLRwwsIXZpVOuC+8kW78SRVEpXaGAyI4nWwrEJ8/uLz48omVOLidYO8o
-	aJbSp
-X-Gm-Gg: AZFdTZf59Y/6tQGju0iodhl7X2qePiip9oeEJyxew6qJp8LV8AGapsMtJj3tt7HbKNs
-	fna4NxoWlHCUkWo/CyMl/p5mIYvQjVdCJ6Dj9mNxDzEwwLxjfK1WxGn055EOJf5csa/lqly7zZC
-	qhenw503RroNXMZcwY93Tyx2U0lGRIvDV86SJkiIADvHN4pkA15QDtePxIHkxK4kea+ZtPHh95A
-	pK/aUSkebQPfHDagRw1dQEg3H+y1W8sH1jBuWCIML7uaE3dmD90vmUacc6jKIQ7D9m6+8fwi5t7
-	Hvr8OPOG2QsbcjMWuLmM2+4UNSsLN3oKa7cGoAh2/PWdMHGSKlYIRsXyYj0gIgsIp1djFRTUbA/
-	ohmWxiCD/G8rehUXL3XHVbvjgnx5olf1j2c4+IY1n0kjbdeia4EC0PmvJfknb3U+ucwNbptbY3o
-	ijTRSkF0CFTt61A+IaPCio7zksOEmJJXdbGXKzGyEF91MrniC2I/iSxcsg/MskL1VAJcMEsXXdu
-	bVmu1VoS6ic8ikbBYHjvFTRkilkPVkYSIIV5U79xXSnsJcEShq3v6l2zqU/YC/ZlEK5ExQGwTAN
-	UPbfSPASTvakj/WjXFt4eZtAHxBpDP4S1PCuPNQ8xuHkmJ1MkOQ=
-X-Received: by 2002:a05:6000:144b:b0:4b7:6d41:eba1 with SMTP id ffacd0b85a97d-4e04adec06cmr5004016f8f.18.1796830366005;
+        bh=L13MVKKlwZByvTe8ephP0Zk/RmmH5BXuVvI2SBZInDw=;
+        b=Kb6hZkxwAfoEaYAujN3pjHmMLgUcJ8S2MsVdYH8h2Fz5z2HbpjWiQdppiVrJ4jAzvR
+         Vyc3dgAiGfASllov6BHV6jop8FVtthmjNVd7fmix83X/NOZRtrH6Ktt1iIEFIHFz8vCU
+         PMVAIRHiQNdo2O0CS9N9vvY+ur0o3fvehRpEopnNQy1D/m6LH9t82ALfd3b8nIETvUAU
+         uYdFSiO0gUmeFhn5j+dYi3gp9IXp98HOfDVqc8NC/Bs9BfXBktVhcW0aoaLOGBjK8ccX
+         3U5XP2BoyPI4OGFnyTlEW5rbKCInKMHhEP/KghaNUKYrISXtNKFD2JxpTmy5qitivH4T
+         XJhA==
+X-Forwarded-Encrypted: i=1; AL+hErHKso5M0/w1T/+b9NXdZGFMd9k2LwSfLlroypTeqAhkNhgaufJa/RR3MMX0tnAW7u/sviB4n/X9ACW/@vger.kernel.org
+X-Gm-Message-State: AB4q+uERCzSf23nl3NZ9QWwYqLmBZzyjyqUhU4ge3ipuQ+vomu2fGOzP
+	Mtj5JuZ8Fad2sgFzqlKawP6YLhtE0d0vHhpzu3wJQB82lnnM9sZKKzMiVwnUmVtZCNw=
+X-Gm-Gg: AZFdTZc5+7b7KIPYnrsWCYnqEYz3Ot+/rFVobGtQpCX6E9HUAUMU53Yl4vvYCe72V+U
+	cVhgDa/TxC4ct0KfbYNg8TEXM1SJJzGY6erbbLHknXy6J/RQGkkjt41NGKsEDT5/wiMT5gVTnJt
+	GwspsvplKm1LoeWHSyl34n9kytayHtZF/PR5wSAXBuguwhbnW6BAHYws7vehwtlR1EpdW4nqqNu
+	Mgqxw/1ErepII3KY4vrhPKd+/R6EqU6lCzsA+8UUy638F/XS20DlFNQz5sgwMc1LaOfNiYW2Gpk
+	itVfRDQZTsNkuUuPGOptunQsCS59GQ8NQW7ud6lWujZrNS8LVfEdxkpmbx/6w27fFtodT7Iy7aU
+	wvVla/UHxtVm7vKlqvg0FOG2uJE5WfRMw+aCW6C9vVd20Hy4Vy+z99+AYIqco0CvMICYqw8wQgq
+	UC9bnSV489e2xaz2IF73/UznTfeVMeLEwcWXCL4B0iUOyzm1epTRQxAHAQ34lNcCqbu9ZTYKPyo
+	Fm76jlFlVtpThdV+sDgG83ZIbsq5uV4fNb/d75qbmu0RBFwsYRpWgAGBU2k0FYpnVhdCH+L+JaW
+	3hh5gRTx89yjSU2O1C4FDJoWvxrSgk3lNU8b9yxILAU39023wuzlrMV3EqcQbuMiA+POrxHE
+X-Received: by 2002:a05:6000:1887:b0:4e0:79db:232d with SMTP id ffacd0b85a97d-4e079db2366mr5658005f8f.37.1796830366792;
         Wed, 09 Dec 2026 07:32:46 -0800 (PST)
 Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:52eb:f6ff:feb3:451a])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca70e7sm7294179f8f.2.2026.12.09.07.32.45
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca70e7sm7294179f8f.2.2026.12.09.07.32.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 07:32:45 -0800 (PST)
+        Wed, 09 Dec 2026 07:32:46 -0800 (PST)
 From: Neil Armstrong <neil.armstrong@linaro.org>
-Date: Wed, 09 Dec 2026 16:32:42 +0100
-Subject: [PATCH v4 1/2] dt-bindings: pinctrl:
- qcom,sm8650-lpass-lpi-pinctrl: document clocks and power domains when ADSP
- is not used
+Date: Wed, 09 Dec 2026 16:32:43 +0100
+Subject: [PATCH v4 2/2] pinctrl: qcom: lpass-lpi: attach all the power
+ domains
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -97,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-topic-sm8650-el2-pinctrl-v4-1-5b55b500d0ed@linaro.org>
+Message-Id: <20261209-topic-sm8650-el2-pinctrl-v4-2-5b55b500d0ed@linaro.org>
 References: <20261209-topic-sm8650-el2-pinctrl-v4-0-5b55b500d0ed@linaro.org>
 In-Reply-To: <20261209-topic-sm8650-el2-pinctrl-v4-0-5b55b500d0ed@linaro.org>
 To: Bartosz Golaszewski <brgl@kernel.org>, 
@@ -106,101 +104,65 @@ To: Bartosz Golaszewski <brgl@kernel.org>,
  Conor Dooley <conor+dt@kernel.org>, Srinivas Kandagatla <srini@kernel.org>
 Cc: Krzysztof Kozlowski <krzk@kernel.org>, linux-arm-msm@vger.kernel.org, 
  linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+ Neil Armstrong <neil.armstrong@linaro.org>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2278;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1448;
  i=neil.armstrong@linaro.org; h=from:subject:message-id;
- bh=SzZmLVC+V1D0q4Ydu6kLllnhIcyh5z3RwQop/8W5zCM=;
- b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrGXSbx62rV+Pr1tUJaWlr8tiuF+xcalP4lbHj3qGt
- v47eMt+JAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCaxl0mwAKCRB33NvayMhJ0TqrD/
- 0f/XZYQNWJdIOu4HKCItZORx0/2JOz4WitaJUjJLz52eh9PQpuGgQH1d/cfn7zXxTxGF3r5axALru7
- mvNK4Z/rx0yvzwUqSy4BmqVADLgsP1+ciV9bOTLHlAfvsbROZPdWWhcXpJ3kFJ46zzBMqsmqureZPG
- mm11+ItsteFW54CZXwhsJa0DWuqXG2XvP9r3zj0r0rQJiPqsk8kCD6czl8ZEdSg8S2V6/eYTbTPKew
- Elh8W/vhNL940Tc/VzDUZI1ajycuxa1KlOvrKYoR3+4jJ2ct7WnaF2CfAageTQ7DX1T1ygEgkzdj/A
- AARIoJdH61axlnAaqGN5rq0CgpKKglBEEZ+GzVGoQOHe1agrs0byUY31K8eOfVytlcVy5EK2gfK9Dv
- s2X/verZHw6Pf7nT+uz9YXGSa0XkTcry0g8tvjMAkFNrWvyakHrxmzXn+dbOV1iSyvZGlTRfRUk82X
- w6hsUXXxBdVos6uwo0J6xviWxJ0xjvZtHuN606mXPCofnNy8ovCFtwkB1Ok5Ykw1Yn92Y4OsVAQSdl
- tdxRX6L7qaNr8/sFEsNciBVlIDVGOyeldqaTsFT4AMVRS3JWMu44aDTs9LvKlhY6kvul4cJ1hCg90f
- e4Svh6PXTgmq6R0jVR/o/v9JlTJ8eyIGMRVGX3MDYttzgRa2mrns9+DhyDlw==
+ bh=VDxNc3Bf6IJGiAW9L/ZRGX/fR5dFMx0JgmGoy005kLA=;
+ b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrGXScjAKE951M+wueS2+QBEKrpG1UBsxZjfAQMo5d
+ GFnTxvOJAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCaxl0nAAKCRB33NvayMhJ0QDZEA
+ DB56WNWVWQpdWRvci3iJHpPhNuAmW+tuTtoBefU8Smsj8fW2Z/aCZaew8cYixadOiXMYc6ZA6C0Qnf
+ RPARSDhXgeb/5yM0fuLkfK1f7lq+VleCm/WM6dmj7AYgPs8D+XgnxnDJBw0qIL7QzvJxie7xgvuMLB
+ aE0pHUJ9FvuqVQJN/rNoCFmjvv465sD+uIGmdsbwnTgJWUh5NfugWoBZSUjV3S6dZGo7ZpJyZb71qH
+ vmdupJITTiH7zi4RFD7Tnnbe5PZYuCAl5L0hRuuAAkUI2GOyaIKwMwo3k1EHi0dpHb/qqeTlhaGOZP
+ FEIzbS8OUPVxCaBFsRdvrBk17NjiYaivSsEn/05kbIOW6ux+VwEAx6PwYBNdWPSgh8zRFI5KpHKwBt
+ uBz3zaTeQ06MiAeNvSNXnIPJ7y3Uo/79Y1OtQr2G/8KiPrG+AmSIUbpJyZFcPQcMKnKpyOA3hMZCa4
+ 9uQmAJ01+jDd9lehQTlA7BDFTD6d1CPCDhHfg/qVsOJDZZ5mmk4UPRhVeY8aaCLrfNPCiq07OUI2gD
+ hvUClawr4VvC6oFFypV0jpwcgnwgUQIdOTNBw8A3mjj0Dk26VA0TQiEPbOTlNTGuPlaem3aGB7tUBO
+ NCoy1uHTqr62zrBV4ibYiKmo2robT9VYLDdWy9boOpHQ8r4VBHpVA0OJUMBQ==
 X-Developer-Key: i=neil.armstrong@linaro.org; a=openpgp;
  fpr=89EC3D058446217450F22848169AB7B1A4CFF8AE
 
-On platforms where the ADSP is not used and the LPASS TLMM
-is entirely handled by the OS, the LPASS TLMM block requires
-a different set of clocks and power-domains to replace the
-clocks exposed by the ADSP firmware interface.
+When the LPASS is not handled by the ADSP firmware, the LPASS TLMM
+block lies in the LPASS core and audio power domains, but the
+driver core won't attach a device to multiple power domains.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Attach all the power domains with devm_pm_domain_attach_list() so
+they get powered on when the TLMM registers are accessed.
+
 Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
 ---
- .../pinctrl/qcom,sm8650-lpass-lpi-pinctrl.yaml     | 42 +++++++++++++++++++++-
- 1 file changed, 41 insertions(+), 1 deletion(-)
+ drivers/pinctrl/qcom/pinctrl-lpass-lpi.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/pinctrl/qcom,sm8650-lpass-lpi-pinctrl.yaml b/Documentation/devicetree/bindings/pinctrl/qcom,sm8650-lpass-lpi-pinctrl.yaml
-index 1bf08860a4ba..aca8e0735102 100644
---- a/Documentation/devicetree/bindings/pinctrl/qcom,sm8650-lpass-lpi-pinctrl.yaml
-+++ b/Documentation/devicetree/bindings/pinctrl/qcom,sm8650-lpass-lpi-pinctrl.yaml
-@@ -29,11 +29,23 @@ properties:
-       - description: LPASS LPI TLMM Control and Status registers
+diff --git a/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c b/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
+index 02f678fa75b1..589f886c14a5 100644
+--- a/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
++++ b/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
+@@ -17,6 +17,7 @@
+ #include <linux/pinctrl/pinconf.h>
+ #include <linux/pinctrl/pinmux.h>
+ #include <linux/pm_clock.h>
++#include <linux/pm_domain.h>
+ #include <linux/pm_runtime.h>
  
-   clocks:
-+    minItems: 1
-     items:
-       - description: LPASS Core voting clock
--      - description: LPASS Audio voting clock
-+      - description: LPASS Audio voting clock, only for ADSP based platforms
+ #include "../pinctrl-utils.h"
+@@ -543,6 +544,15 @@ int lpi_pinctrl_probe(struct platform_device *pdev)
+ 					     "Slew resource not provided\n");
+ 	}
  
-   clock-names:
-+    minItems: 1
-+    items:
-+      - const: core
-+      - const: audio
++	/* Attach all the power domains when the LPASS is not handled by the ADSP */
++	if (!dev->pm_domain) {
++		struct dev_pm_domain_list *pd_list;
 +
-+  power-domains:
-+    items:
-+      - description: LPASS Core HM power domain
-+      - description: LPASS Audio HM power domain
++		ret = devm_pm_domain_attach_list(dev, NULL, &pd_list);
++		if (ret < 0)
++			return dev_err_probe(dev, ret, "failed to attach power domains\n");
++	}
 +
-+  power-domain-names:
-     items:
-       - const: core
-       - const: audio
-@@ -79,6 +91,34 @@ $defs:
- 
- allOf:
-   - $ref: qcom,lpass-lpi-common.yaml#
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - qcom,glymur-lpass-lpi-pinctrl
-+              - qcom,sm8750-lpass-lpi-pinctrl
-+    then:
-+      properties:
-+        power-domains: false
-+        power-domain-names: false
-+  - if:
-+      required:
-+        - power-domains
-+    then:
-+      properties:
-+        clocks:
-+          maxItems: 1
-+        clock-names:
-+          maxItems: 1
-+      required:
-+        - power-domain-names
-+    else:
-+      properties:
-+        clocks:
-+          minItems: 2
-+        clock-names:
-+          minItems: 2
- 
- required:
-   - compatible
+ 	ret = devm_pm_clk_create(dev);
+ 	if (ret)
+ 		return ret;
 
 -- 
 2.34.1
