@@ -1,55 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796799116;
-	b=sHsBr6F0xLlce07UM1sKfB2YUW+wikJNKOygg5xDIipqIPN7GCLRoVNxJHIK6UCx7W6h
-	 RcXhWXgJThoTFdSaVaXmWcdU2cC/voeDbVG8uTa9oJCjlk0MpOSE/j0AbX+zJ60oRH5T2
-	 /ZqMDxKvYapv+O4lfIN7rXKQR5otoai50wXTyuUOW9zs77tAgAv4y413KVWOjS73fJl14
-	 9YxJkOGDZwQ8zYsZPnJX+zpgjeGzZMXDIqFpJxoykqAZCKRnBv4UDsqLNrLzZHDzkOKRF
-	 21P4W3IOfrl2IuAGxIXJIwV0H7ebXVr6T6ALGQOVqhK/T/iYhV5sIQUI+lg8KOKkAaQ==
+	t=1796799301;
+	b=e36zn8s2N00PR0dLe1KSFqhXlSdTTxbS7DdSnRfX+mIEQrheTwD0IDWZLGa88JhIoy5G
+	 8+Xlq03PodA/jnKqbFukW+93Ee7qL+GV1pMDrJHWa/0sIPlzkIymcQdgZEXrSTNuZNa5/
+	 CGarOC/9PviqXQb+pC8vpzVCkEQo+H3P9BB+TXpIM6mQhfMCV+7vvG5qNGtRnVAU3z+4b
+	 yIXtFUUAJbQ02G42unpW86jCjR4GbuFFEeZM2dCDC+aDgcRr9REwQG2k3OTCJSFXC5njS
+	 UQs6QJt0tSV6udjzY91rVDvie35YBlQuy8qaNfd3Aaf3eRpqnbEWE0CqvEflqCuJtpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796799116;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=cvxBJo5/E4pygV7psQHC35KmKu4UMMXdNaXqHIryn3s=;
-	b=ujRJBDTLDIQx9ZnTXGaPG4QwisF0QR3/fYXw/YZEnS4YxuASEOr/Y6lxY70bTq0hfRpN
-	 tNVirpKi9xZXeYrQB11Wq58f5+lq5wL6z6shLbKXuisU1Rie9HXssu9f88ceLRK1QiLNW
-	 j8un67SJldgQ/e6q2ZR9bA4Ue1Hc2FFZyJpX6cniCHgL7lLhiyI+U7E0ja7tAM4q3ziKr
-	 +u/bjw8UsGt/+bfkXRJj/DcFFdN1Iq20CikCHR0mkfqiWBggEk7XXqCzgX+hxK9jbB3kD
-	 cZ9wnEDFai6N66m5zrfKkjLNb+GrL0flKIIh1ubsjabS/X/krXOtn47ARKbV20gzNpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796799301;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=Z6DmzZD7VJrSmfKm5dNi5/gwPGMhYfYTeBsOfho2394=;
+	b=YqN5N+H8JG7LTg1Yb/MMyJ5duSMH10ktawp4arJmL0mH5e4bjQV0U5AX8BAFaxolfxzy
+	 ffFm0gTXgnF67+MCMwIfsLv0+t4uaDU/vpwFLhvgQghrfTOUzEbj1HJVKTeWHmC6+SdVq
+	 D6jiYQuTAbK7oG0fbETMGb9z2CJFzXDKn9rRbt837Cpo+cpkltSjha/sSBZGj155cA9yJ
+	 4q2YRxmsFRatZupKeZTmdCReroWKnQ7nlYKpuECKqV0hNP3r099WT3Eqg4MomSVZkX/JE
+	 gf1ux7oZyNkCiVgWEaVg+pY+uOGNFwumHrO7jK4zG14DzUhsYrNFcdCydD4M2WWy8Uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kETl2wPe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NvAeNxEl;
+	arc=none smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53462606A32D;
-	Wed,  9 Dec 2026 06:51:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64A01606A33C
+	for <linux-gpio@vger.kernel.org>; Wed,  9 Dec 2026 06:55:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64A01606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kETl2wPe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C60AA1F00A04;
-	Wed,  9 Dec 2026 06:51:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796799116;
-	bh=cvxBJo5/E4pygV7psQHC35KmKu4UMMXdNaXqHIryn3s=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kETl2wPeam5Tq9ymc0MVnFjzJ/BGx0L0AbuhBptAmYZzZCfpTqs7CGLOl3E/iIh9R
-	 FyG38gCBC2YSAjGC7s78Gk/XEY/hxVYVzhcD5SDsnjheTfWhGZSuS73aA4Zn7yMkhE
-	 jzisI2ApoFvSHvHWWr5IbWfqpTYTIIBUPEkGH0pmH8JWu1YZMtbQb7fZWWA4wP6K5H
-	 or30Rp6UL5ryASoJH4tcgVU/RMjFXM5HNahY+TkI4cUTqDZ/XXBZmuVddU97Wgf6K/
-	 2GQXx5rT16cxZ2e71hze64fcMhnErCsCNjxl4Jsv6mjdwMIKQQGxincTMTCUW97AkI
-	 bdqPovMpHwwLg==
-Message-ID: <sashiko-outbox-258171@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ASoC: rt712-sdca: register mute and mic mute LEDs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chris Chiu" <chris.chiu@canonical.com>
-Cc: linux-sound@vger.kernel.org, linux-gpio@vger.kernel.org
-In-Reply-To: <20261209063049.4165404-1-chris.chiu@canonical.com>
-References: <20261209063049.4165404-1-chris.chiu@canonical.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NvAeNxEl
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b54096b2d0so474987a91.1
+        for <linux-gpio@vger.kernel.org>; Tue, 08 Dec 2026 22:55:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796799301; x=1797404101; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Z6DmzZD7VJrSmfKm5dNi5/gwPGMhYfYTeBsOfho2394=;
+        b=NvAeNxElqV8z7+WkHfpGxvcC4QVSlFORtTS9ls6gL0HDBl0JmQDnq6A+EB9LT6WJ2x
+         OJ/4R61XXpJ9ChwnP17pwu6BxksJG+MPnuDYTuK45VBafbXarSYp8VSaMRrpGc+siyvE
+         hTgp+Hi83CRbetAnWCZm3jiE0xQSAhL7ECkf5lEC+WtAi8atSGolR5bZoUiZkK12kt6P
+         u0k1z9XXjKeu0U/oo4iooD1qkVeJk7rUq0KfRDoa1EGmD75aLZz+9KnCqdQVd69hj9sk
+         hefQkspB717yye0Frx4s6ob5R0/rO6rPc1NoZiccQ/i25a6kYXWsLCnlQ45qvRMMnjr/
+         fQvQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796799301; x=1797404101;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Z6DmzZD7VJrSmfKm5dNi5/gwPGMhYfYTeBsOfho2394=;
+        b=D0288jhO2YDwilqlJtUWXIG6xqmHsmL02jK9otBa2+3uKX/4M1+jKNOdf6VgMOanfb
+         LIFYUciLrD1WqFo636zkMu2c2O+ThXGRIgG8IQwVvrqCLtAY+f3mJHWNyuvCrHZGnmIg
+         qzcDS+m7HaNfH5vyT0hN2x0dhGrZaivSWFaj9PZMBVmnCUbtghtbTNrayJeYQGQaKbfz
+         Vl7GUudzegf131E5sQCcrwTNDLBj54xPUT/BozhFoNaPnWVtwi9iBbtu4VyIb+1z53yy
+         2eibviUC4cPF/vAJeBHhZNZ3QfrztgThM7oEy55gSLOkWIhqvkLSoiQSjG0WpfVJBbUy
+         YLKA==
+X-Forwarded-Encrypted: i=1; AL+hErGpVpGEbdxqmvvUpqmBsSs5/48Ks5WMeTMORx48TBYkDLFNlWzpwfHcQZ3pZVKc0aoyO6f35vujdEZi@vger.kernel.org
+X-Gm-Message-State: AB4q+uG8B1ps7a79oMh9YnMovj4kiShffN0T2VPrIfan85nE9W4gRNq+
+	EKTwzxtSccC56yDvP1sK+k6oXbNW0yFLICjFGZWNuUs8QiKLi3Vsovhp
+X-Gm-Gg: AZFdTZdKhSrmZF8CNaqFay4z00qJGN96ACuPtnUybqMxgPdI1zhCRqc9tmD29TfLLot
+	cdljldEACVKGJIfXXqOLHJjVXL+GP5sCfCnc3lb5jif6cvOYi93pSIxoaU8mYTG67JBcMEulK7O
+	5L+YmVthSSwU5Xzjvdrxk97KWFn5LqR2W3jVTqqGgChbiJYGwVfVswncdiW2bjaq4de4q9/U599
+	C63bXNsTwR1PaZPo91KBrCewfNvVkz2g8dtSuBE0kLD/za1Wlcw+cQDBzy9GPYOinrVNs4KzBc0
+	w0H7aoDpnyIUYGs4INfgTJSo38AwwQ0jHAb/kMt0hOQCTNEvIbNMBgZOa21ZUvBpF43BBrikzOj
+	zq2jlxp6YY6orxTRgxA2swcBzEy6g/79TKUfIekpQ8d21hqzIBwlFX39cA+tkMvixWGIOHKUZ2/
+	hyxYPyfp9BOIivVFF0KW8YUrYRv4hfsnZI+t+UNrN8+HQDFxnCBGVMILSk5vQRBAq2o1uWdqVg9
+	oUmjggE9n385UjguJbXaMMIn6sA/vY9lzGqzHhr7DiQPIeqtrcXHMUyTCCk6/KkBRkiJCsRyB1q
+	bj7EKJuz9p1ANio96Qj6oUz9JCGDyCntzQit/q71Zg==
+X-Received: by 2002:a17:90a:c2c8:b0:3b4:d22:8600 with SMTP id 98e67ed59e1d1-3b86f3613f5mr2269784a91.18.1796799300855;
+        Tue, 08 Dec 2026 22:55:00 -0800 (PST)
+Received: from rigel ([202.142.44.21])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b873219314sm816726a91.4.2026.12.08.22.54.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 22:55:00 -0800 (PST)
+Date: Wed, 9 Dec 2026 14:54:53 +0800
+From: Kent Gibson <warthog618@gmail.com>
+To: l1za0.sec@gmail.com
+Cc: Bartosz Golaszewski <brgl@kernel.org>,
+	Linus Walleij <linusw@kernel.org>, linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] gpio: cdev: fix memory leak in lineinfo_changed_notify
+Message-ID: <20261209065453.GA62898@rigel>
+References: <20260922-gpio-cdev-stack-leak-fixes-v3-1-7a0c7a4299d5@oss.qualcomm.com>
+ <20261126124751.3184158-1-l1za0.sec@gmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,336 +98,21 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 06:51:55 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126124751.3184158-1-l1za0.sec@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [High] ASoC: rt712-sdca: runtime PM deadlock in rt712_sdca_io_init()
-  via LED apply
-- [High] ASoC: rt712-sdca: use of destroyed gc_lock on devm LED
-  unregister
-- [High] ASoC: rt712-sdca: wrong -ENOENT check for missing LED fwnode
-  properties
-- [High] ASoC: rt712-sdca: runtime PM deadlock in rt712_sdca_io_init()
-  via LED apply
-- [Medium] ASoC: rt712-sdca: unmet LEDS_TRIGGERS dependency in
-  SND_SOC_RT712_SDCA_SDW
-- [Medium] ASoC: rt712-sdca: race on led->brightness and hw_init in LED
-  callbacks
-- [Medium] ASoC: rt712-sdca: LEDs bypass gpiolib ownership and duplicate
-  pin check
-- [Low] ASoC: rt712-sdca: active-low LED glitch from
-  direction-before-value write
---
+On Thu, Nov 26, 2026 at 08:47:51PM +0800, l1za0.sec@gmail.com wrote:
+> From: Haocheng Yu <l1za0.sec@gmail.com>
+> 
+> Commit 1feb5d39b05a ("gpio: cdev: fix kernel stack leak to
+> user-space in error path") made gpio_desc_to_lineinfo() return an error
+> when the GPIO chip guard cannot be acquired, introducing a new error
+> path in lineinfo_changed_notify().
+> 
 
-commit f0596cc34663c1a3b3e9f5a13e6beaae9bc0d248
-Author: Chris Chiu <chris.chiu@canonical.com>
+Resend this patch as its own thread, rather than in-reply-to the patch
+you are fixing.
 
-ASoC: rt712-sdca: register mute and mic mute LEDs
-
-This commit adds mute and mic mute LED class device registration to the
-RT712 SDCA codec driver based on vendor properties in the SDCA function
-expansion node, driving the LEDs via the codec's GPIO3 and GPIO4 pins.
-
-> diff --git a/sound/soc/codecs/Kconfig b/sound/soc/codecs/Kconfig
-> index bc3f6a51cf7dd..118ea7696450d 100644
-> --- a/sound/soc/codecs/Kconfig
-> +++ b/sound/soc/codecs/Kconfig
-> @@ -2012,6 +2012,8 @@ config SND_SOC_RT711_SDCA_SDW
->  config SND_SOC_RT712_SDCA_SDW
->  	tristate "Realtek RT712 SDCA Codec - SDW"
->  	depends on SOUNDWIRE
-> +	imply LEDS_CLASS
-> +	select SND_CTL_LED
->  	select REGMAP_SOUNDWIRE
->  	select REGMAP_SOUNDWIRE_MBQ
-
-[Severity: Medium]
-Does selecting SND_CTL_LED unconditionally cause an unmet direct dependency
-warning when CONFIG_LEDS_CLASS=3Dn?
-
-SND_CTL_LED selects LEDS_TRIGGERS, which depends on LEDS_CLASS.  Because
-LEDS_CLASS is only implied here, enabling SND_SOC_RT712_SDCA_SDW with
-CONFIG_LEDS_CLASS=3Dn triggers a Kconfig unmet dependency warning (breaking
-KCONFIG_WERROR=3Dy builds).  Using "select SND_CTL_LED if LEDS_CLASS" or
-"imply SND_CTL_LED" avoids this.
-
-> diff --git a/sound/soc/codecs/rt712-sdca.c b/sound/soc/codecs/rt712-sdca.c
-> index d2ca67390b040..502449e987b33 100644
-> --- a/sound/soc/codecs/rt712-sdca.c
-> +++ b/sound/soc/codecs/rt712-sdca.c
-
-[ ... ]
-
-> @@ -244,8 +246,141 @@ static void rt712_sdca_gpio_init(struct rt712_sdca_=
-priv *rt712)
->  	ret =3D devm_gpiochip_add_data(&rt712->slave->dev, &rt712->gpio_chip, r=
-t712);
->  	if (ret !=3D 0)
->  		dev_err(&rt712->slave->dev, "Failed to add GPIOs: %d\n", ret);
-> +
-> +	return ret;
-> +}
-> +
-> +#if IS_REACHABLE(CONFIG_LEDS_CLASS)
-> +static int rt712_sdca_led_set(struct led_classdev *cdev, enum led_bright=
-ness brightness)
-> +{
-> +	struct rt712_sdca_led *led =3D container_of(cdev, struct rt712_sdca_led=
-, cdev);
-> +	struct rt712_sdca_priv *rt712 =3D led->rt712;
-> +	int ret;
-> +
-> +	/* Remember the request to replay it after codec (re-)initialization */
-> +	led->brightness =3D brightness;
-> +
-> +	/* The brightness is applied once the codec is initialized */
-> +	if (!rt712->hw_init)
-> +		return 0;
-
-[Severity: Medium]
-Can concurrent LED updates race with rt712_sdca_io_init() on led->brightness
-and rt712->hw_init and leave the LED in a stale state?
-
-rt712_sdca_led_set() runs on leds_wq with no lock shared with
-rt712_sdca_io_init() or rt712_sdca_update_status():
-
-sdw status worker                 leds_wq
-rt712_sdca_io_init()
-  rt712->hw_init =3D true
-  rt712_sdca_led_apply()
-    b =3D led->brightness (0)
-                                  rt712_sdca_led_set(..., 1)
-                                    led->brightness =3D 1
-                                    if (!rt712->hw_init) // false
-                                    drive GPIO ON
-    rt712_sdca_led_set(..., 0)
-      led->brightness =3D 0         <-- overwrites newer state
-      drive GPIO OFF
-
-Without a shared lock, store-load reordering between led->brightness and
-rt712->hw_init can also drop an update, and rt712_sdca_update_status()
-clearing hw_init on detach can let GPIO writes race with codec
-re-initialization.
-
-> +
-> +	ret =3D rt712_sdca_gpio_request(&rt712->gpio_chip, led->offset);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return rt712_sdca_gpio_direction_out(&rt712->gpio_chip, led->offset,
-> +					     (!!brightness) ^ led->active_low);
-> +}
-
-[Severity: High]
-Can calling rt712_sdca_gpio_request() here ABBA deadlock on rt712->gc_lock
-against rt712_sdca_io_init() during codec re-initialization?
-
-rt712_sdca_gpio_request() holds rt712->gc_lock across
-pm_runtime_resume_and_get(), which enters rt712_sdca_dev_resume() and waits
-5 seconds in sdw_slave_wait_for_init() for slave->initialization_complete:
-
-leds_wq                           sdw status worker
-rt712_sdca_led_set()
-  rt712_sdca_gpio_request()
-    mutex_lock(&rt712->gc_lock)
-    pm_runtime_resume_and_get()
-      rt712_sdca_dev_resume()
-        sdw_slave_wait_for_init()
-                                  sdw_handle_slave_status()
-                                    rt712_sdca_io_init()
-                                      rt712_sdca_leds_apply()
-                                        rt712_sdca_gpio_request()
-                                          mutex_lock(&rt712->gc_lock)
-                                            <-- deadlock until 5s timeout
-                                    complete_all(&initialization_complete)
-
-Because sdw_handle_slave_status() only signals initialization_complete after
-rt712_sdca_io_init() returns, the resume fails with -ETIMEDOUT and stalls
-the SoundWire status worker.  rt712_sdca_gpio_request() and
-rt712_sdca_gpio_direction_out() should not hold gc_lock across
-pm_runtime_resume_and_get() if gc_lock is also taken from
-rt712_sdca_io_init().
-
-[Severity: Low]
-Does calling rt712_sdca_gpio_request() before
-rt712_sdca_gpio_direction_out() briefly flash active-low LEDs on boot and
-link reset?
-
-After reset, RT712_HDA_GPIO_SET_CTL bits 3 and 4 default to 0.
-rt712_sdca_gpio_request() enables the pin and sets
-RT712_HDA_GPIO_DIRECTION_CTL to output before rt712_sdca_gpio_direction_out=
-()
-writes 1 to RT712_HDA_GPIO_SET_CTL, momentarily driving the pin low when
-initializing an active-low LED in the off state.
-
-> +
-> +static int rt712_sdca_led_register(struct rt712_sdca_priv *rt712, struct=
- rt712_sdca_led *led,
-> +				   struct fwnode_handle *fwnode, const char *prop,
-> +				   const char *label, const char *trigger, bool active_low)
-> +{
-> +	struct device *dev =3D &rt712->slave->dev;
-> +	struct led_init_data init_data =3D {
-> +		.devicename =3D "platform",
-> +		.default_label =3D label,
-> +	};
-> +	u32 pin;
-> +	int ret;
-> +
-> +	ret =3D fwnode_property_read_u32(fwnode, prop, &pin);
-> +	if (ret)
-> +		return ret;
-> +
-> +	if (pin < RT712_GPIO_FIRST_PIN || pin - RT712_GPIO_FIRST_PIN >=3D rt712=
-->gpio_chip.ngpio)
-> +		return dev_err_probe(dev, -EINVAL, "%s: unsupported GPIO %u\n", prop, =
-pin);
-
-[Severity: Medium]
-Should the LEDs claim their GPIO lines through gpiolib and reject duplicate
-pin assignments?
-
-Calling rt712_sdca_gpio_request() and rt712_sdca_gpio_direction_out()
-directly leaves GPIO3 and GPIO4 free on /dev/gpiochipN, so userspace or
-another consumer can request and toggle the same pins concurrently without
-receiving -EBUSY.  In addition, nothing rejects firmware assigning the same
-GPIO pin to both speaker-mute and mic-mute LEDs, which lets both register
-and fight over one pin.
-
-> +
-> +	led->rt712 =3D rt712;
-> +	led->offset =3D pin - RT712_GPIO_FIRST_PIN;
-> +	led->active_low =3D active_low;
-> +	led->cdev.max_brightness =3D 1;
-> +	led->cdev.brightness_set_blocking =3D rt712_sdca_led_set;
-> +	led->cdev.default_trigger =3D trigger;
-> +
-> +	ret =3D devm_led_classdev_register_ext(dev, &led->cdev, &init_data);
-> +	if (ret)
-> +		led->rt712 =3D NULL;
-
-[Severity: High]
-Does devm_led_classdev_register_ext() use a destroyed rt712->gc_lock during
-driver unbind?
-
-__device_release_driver() runs rt712_sdca_sdw_remove() before
-devres_release_all().  rt712_sdca_sdw_remove() calls
-pm_runtime_disable(&slave->dev) and mutex_destroy(&rt712->gc_lock) while
-rt712->hw_init is still true.  When devres teardown later invokes
-led_classdev_unregister(), it sets LED_OFF and flushes set_brightness_work,
-causing rt712_sdca_led_set() -> rt712_sdca_gpio_request() to lock the
-destroyed mutex and call runtime PM on the disabled device.
-
-> +
-> +	return ret;
-> +}
-> +
-> +/* Look for the LED GPIOs in the SDCA function expansion node */
-> +static void rt712_sdca_leds_init(struct rt712_sdca_priv *rt712)
-> +{
-> +	struct device *dev =3D &rt712->slave->dev;
-> +	bool mute_done =3D false, micmute_done =3D false;
-> +	bool active_low;
-> +	int ret;
-> +
-> +	device_for_each_child_node_scoped(dev, function) {
-> +		struct fwnode_handle *ext __free(fwnode_handle) =3D
-> +			fwnode_get_named_child_node(function,
-> +						    "mipi-sdca-function-expansion-subproperties");
-> +		if (!ext)
-> +			continue;
-> +
-> +		active_low =3D fwnode_property_read_bool(ext, "realtek,led-active-low"=
-);
-> +
-> +		if (!mute_done) {
-> +			ret =3D rt712_sdca_led_register(rt712, &rt712->mute_led, ext,
-> +						      "realtek,speaker-mute-led-pin",
-> +						      ":" LED_FUNCTION_MUTE, "audio-mute",
-> +						      active_low);
-> +			if (ret !=3D -ENOENT) {
-> +				if (ret)
-> +					dev_err(dev, "Failed to register speaker mute LED: %d\n",
-> +						ret);
-> +				mute_done =3D true;
-> +			}
-> +		}
-> +
-> +		if (!micmute_done) {
-> +			ret =3D rt712_sdca_led_register(rt712, &rt712->micmute_led, ext,
-> +						      "realtek,mic-mute-led-pin",
-> +						      ":" LED_FUNCTION_MICMUTE, "audio-micmute",
-> +						      active_low);
-> +			if (ret !=3D -ENOENT) {
-> +				if (ret)
-> +					dev_err(dev, "Failed to register mic mute LED: %d\n",
-> +						ret);
-> +				micmute_done =3D true;
-> +			}
-> +		}
-> +
-> +		if (mute_done && micmute_done)
-> +			break;
-> +	}
->  }
-
-[Severity: High]
-Can fwnode_property_read_u32() ever return -ENOENT when a property is
-absent?
-
-Across ACPI, DT, and software nodes, missing properties return -EINVAL, not
--ENOENT.  On the first expansion node without these vendor properties, both
-checks treat -EINVAL as a failure, log spurious dev_err() messages (-22) on
-unaffected platforms, set mute_done and micmute_done, and break out of the
-loop without scanning remaining SDCA function nodes.  Checking
-fwnode_property_present() before reading distinguishes an absent property
-from an out-of-range pin number (-EINVAL).
-
-[ ... ]
-
-> @@ -2149,6 +2284,9 @@ int rt712_sdca_io_init(struct device *dev, struct s=
-dw_slave *slave)
->  	/* Mark Slave initialization complete */
->  	rt712->hw_init =3D true;
-> =20
-> +	if (IS_ENABLED(CONFIG_GPIOLIB))
-> +		rt712_sdca_leds_apply(rt712);
-> +
->  	dev_dbg(&slave->dev, "%s hw_init complete\n", __func__);
-
-[Severity: High]
-Does calling rt712_sdca_leds_apply() inside rt712_sdca_io_init() deadlock
-runtime PM resume on every SoundWire codec re-initialization?
-
-On re-initialization (first_hw_init =3D=3D true), rt712_sdca_io_init() does=
- not
-call pm_runtime_set_active(), so slave->dev is still RPM_RESUMING or
-RPM_SUSPENDED when rt712_sdca_leds_apply() -> rt712_sdca_led_set() ->
-rt712_sdca_gpio_request() calls pm_runtime_resume_and_get():
-
-CPU0 (ALSA resume)                CPU1 (sdw status worker)
-pm_runtime_resume_and_get()
-  rpm_resume() [RPM_RESUMING]
-    rt712_sdca_dev_resume()
-      sdw_slave_wait_for_init()
-                                  sdw_handle_slave_status()
-                                    rt712_sdca_io_init()
-                                      rt712_sdca_leds_apply()
-                                        rt712_sdca_gpio_request()
-                                          pm_runtime_resume_and_get()
-                                            rpm_resume()
-                                              <-- waits for RPM_RESUMING
-                                    complete_all(&initialization_complete)
-
-CPU0 times out after 5 seconds with -ETIMEDOUT and resets slave->dev to
-RPM_SUSPENDED, waking CPU1, which then retries rpm_resume() and invokes
-rt712_sdca_dev_resume() on itself for another 5-second self-deadlock per
-registered LED.  On each -ETIMEDOUT, rt712_sdca_gpio_request() also jumps to
-io_error: and calls pm_runtime_put_autosuspend(), underflowing the runtime
-PM usage count.  rt712_sdca_leds_apply() should program the GPIO registers
-directly without calling pm_runtime_resume_and_get().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209063049.4165=
-404-1-chris.chiu@canonical.com?part=3D1
+Cheers,
+Kent.
