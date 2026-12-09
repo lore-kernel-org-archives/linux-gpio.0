@@ -1,103 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796807070;
-	b=d1Cj80QBueAnRLVFrdRD9svKZfrRN1V8eKgflXue2HiYfmuA1hSIURA2bMj9Ov96h1Zh
-	 Z1MVjwUCqjE5T7ZVCch4OMblqeQEDUihz3D7xXBekPcCw/NGhBN9Z3TfLfcYVp+WvhJMU
-	 2mTDBiUwobrqFOPx34UzjbCcd4uBsHNMackVRCtMlHOxudswBMGc6SMmZpxAxuKzG7qgp
-	 dlrtKiUUULctJP2Wd9irMPMbWc/Ca9wfhx/5atXrfNFdDcal0ru87tCwEMi7KsxwThgyq
-	 vrbE55tJPifoyfcRAZ2uk/XymwchMaMYPIo6EjagRRPM+zcl53vOUWzBd8U0gJ0Y25Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796807070;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=BOC1Xx2dbNc84/Kbk06hjpEWIznrKNHFYtiNM3jMs0Q=;
-	b=nNlrBs5uDj62ZHfnRNiMvldkjU9N6bddW3HfoYQfXfYRP2DXpG7vQu/2kqQdraLHhiAs
-	 RY5qIkAEZa0AvCYBcTFJGG73icQ1VdbfUT9gaEFHzW4Ab+H30iiFvnFVyglwguWZJD2f0
-	 EGMS5HlVHXBYdq70ur86br7Ajpyk/Gh2PXOyC5NubETMi3Jo24DWoJnJ0CwA5+npkXmxA
-	 a0U5h6oG8GXKZOFJO37lWdeNjW180YFLZdLBn7SDuPGD+iJdVeBNrkiADoxFhf7Pf1lxx
-	 zCdkV56Yz5samyYiPmI6PnllsFMcTxgVyo//2Gf4WzkVK7Ag1VG03TIKignB2dADdkA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wo85AU2N;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
-Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com [74.125.224.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796807311;
+	b=3LGbueJAUjFtXdhqxkCOX1o7sgMTLsXA+rUpZbrwnRaMGk0j09rWOr4RAuAXo7BpsfoV
+	 etVdyNKwfdUwHPw8F9+XY0jPd3IV1kZWWnZXI3OOYOS3AFOj2OYemsSb2n98SX4hab4Cq
+	 tGbDwFYgSNde1iWOXIsG6pkC9zm+uj4ngiYeCo/mXpG9XR3/4VXyyFLLsygs+WOLqvp3q
+	 0B/K/1Kz0HUWG9b+JNTBCkbDsiwG0JdzvrT2MxFLsmNUrb4VBaibfZ/sqp8VcTRl+bq9v
+	 EfMZYJZowpYdnI5NLu4JBE0BpG8E4SqJQv7+xQfCMVV5IblvOrf9IiEudyMD0EKPn4A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796807311;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=g3i5E8HGInR+geYipfJFf8n+7aIoTC85ut8kBuHyDyY=;
+	b=y/dCmvDoaqK+pcAutPSYU/sGyjX1/QSozJBYcA9fOZD9PCVBvvBTVYUAw7F/2lL70ZLk
+	 NBWA6Oayw9F3TFJDG2UCcgb5DWcWpeyb7F9zk+hL1SkLhj1trMUdVQ8jSpsF6AqV9aG8D
+	 JvgEuOfJTOuMqdVMtrq1bxsnLBd93x8IOiTsJ0soPuh3xOEAaCLxh2LsMzFmxZ5wy/sB5
+	 TEctYAVxMKG1IsIH7uaoJ7fV42UMwy10t7HbCrbMK/kIzW11L+B0j4wuu8WUlWkjw0Zgn
+	 NeZ/sx4IwXYmfuOE0mZzGcUC4pNGyNXO7zX217AQ2hPtVDrpZ0LQmNTWYT1ggOQtEJg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SovASVwV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB678606A31D
-	for <linux-gpio@vger.kernel.org>; Wed,  9 Dec 2026 09:04:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB678606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A9CEF606A31D;
+	Wed,  9 Dec 2026 09:08:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wo85AU2N
-Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-67990a45e02so717991d50.3
-        for <linux-gpio@vger.kernel.org>; Wed, 09 Dec 2026 01:04:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796807069; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Xd3iupSfx/oYa4FxypxvpLR9oIpxQtTxew0dI/lz/IyY4SQI7X2sddlduhYbAZVzUO
-         ZGOc4UkjQfxksfBRrGKSFoxC8jSrgRcjBg9qgIB6Zv1vyTsTj1Xj8oB9LDZdcMb8K9bs
-         NvhvOTc3GCP/a7o4uwBQjipTH6pBg8QRmkrjZLW00Oihfgp4ekXuSDURguMXJKg+6yBj
-         HreO0KkWs2mYcuYSVanGA89t3BznaV/8rkJaJyksU97dCxqPQyyx38Vjho+OJaUpmcBw
-         YrgxWvTvmFmmCzpuhe6qzznzqkzYyUkmq0wRVG9eg2QzWv6YQ9yHBp7IHX2qZF6B+xsd
-         hgCg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=BOC1Xx2dbNc84/Kbk06hjpEWIznrKNHFYtiNM3jMs0Q=;
-        fh=9sdeA2S9CwimbCO7VIJe2vSwCD6r6ndfjrgNUTee5ls=;
-        b=bepL9hyJket5KjI1RXcxslreNCNHHy2Arcs7nUnKTupirGkGhQblO5YeBTYV69gIrJ
-         EPw8dGdQ+zVXYw1cUYfdMBdP8v9GUPcfUOtcwJW/VevffYTlaGH5jFQxKG8NnBBLomSG
-         BgB8vJzEHtCKJPG4Fvy7TK6aaBFifxRca97M94o5G/vymvji0U1npW8MZPP/xGSF9lBF
-         sYqXLALF5q3CIqh8zzHH73dE0xpTT8AQjOjTy1bB/FEqp0GyZQIVNJ4lCviWiEft9kex
-         epuQFQXYw5n2F+BLyfC/MO+FQXC7ZywAsBMsTJ54Vop94T7uBbIl5dAJ/dk6Evd++c7u
-         HWEw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796807069; x=1797411869; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=BOC1Xx2dbNc84/Kbk06hjpEWIznrKNHFYtiNM3jMs0Q=;
-        b=Wo85AU2NzVMvOAKYdpzUfU4bc837hxm1NUODiYwGBSKcqcBeQ0zFHJhQkLGLbUm45v
-         isXFQL7M8LnhvsxcerzYu29nDqZmgU2LqNyHprJY8Xh7aXdI9QOdkSCVDrPZoE4gOdOc
-         8+sbOHaiv3WORB4ADphiz+gYDHBmP6jbLIo0KmDjXovLyeDYKV0ULqOyEhuVkZZ3l7ox
-         kk5xBz20nqXP52OF4/eMERNHUstVxxUYKL8SNpYg4/sks/9ZJ8tCR0VnIDbNnVI79C6g
-         /VX2/m+hG2z9SUL0KeCOgRRBz97JZxMyOK9QjErk2yHpCnBeapePkNSzKYk6ykqpCp5A
-         k3Uw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796807069; x=1797411869;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BOC1Xx2dbNc84/Kbk06hjpEWIznrKNHFYtiNM3jMs0Q=;
-        b=mmneohera+X6B2Kz3tqGaRR2l27wCVY9K847rk1tU1BwXbe9G0Or36L3qVudC7mg0m
-         4QvvVVrjTz4u5SNQsgqImU/CD9tgn2j5y3/CUfqN0InzflqviJ9/yB0yStNtbVMPblCd
-         4V/bPVBimPT5HucQGw9i+yPSCpb6jW0T8OU2zye1oKW6X5bs1NWIKr5pfVDys2jSRrir
-         +PDoc+n5wgcaLbKKRjmXFzjyzUMhGIL1MGqsTdClY+VkL0iAYjaJZhxnQOLD/mmvurUp
-         FA3VGamABHXoflh/mi3Q0B9V5RW8TnWYDrhaFxPVL3KOPp8AKIpCgjLV5K4J1yj661Wa
-         5BSA==
-X-Forwarded-Encrypted: i=1; AL+hErEAu0uGgKWFBy+eK5kTrvsW5vzDUiDTwM0jb3BrLeEkRyL5yEd6TKzVm8r9wBN9nlJTmeDIcdsIAk3N@vger.kernel.org
-X-Gm-Message-State: APuU4Z87vKviicz1Fp59lv8idga56o0LAqiln1PaoqvXgHrdS9meDIuT
-	wFN2LVhEJOlyAqwKpxewFuCLf5Cxpl80JfLWE7HD/HvQKgZEkSjwE66NRDKBuYiGbB87Djr6Ygk
-	sUwWP4YcVpiMP3EMc8+Va0ptO4g/DvZc=
-X-Gm-Gg: AZFdTZd/eBATPLFGRisBRH3ips7qF9LqA0ReRvI7R1BpoPvdOAX0vmkPghbbxFOe1A0
-	SGfEggraqx21gLx6T8DHLxMs+cvRCn0e6goh6eAPfyyLfVnph87dBWVr52PmhfQFu5esiTiOzdI
-	Df3D2J/BgclU/SOTgwduvUBzVZmMgsc7eW8//j8Ra6UQpMd5k2ljHl0ed5kT3CXOzkONaHHmguT
-	wa1vWfI72eSUt0TaWbqaaCBpqhA4tpL4xz4ywhRVStDTCzLwI0fmwqsOIi1b7P2JojqOcQ/hxXh
-	JrgUuYKtGnpiIgqtT//TNWbdT7V//hmSun0GedS88w7JTgnP8RdRiHnatd96a5QAAsiCIDcEjp8
-	qV0Vbmow1WLYdiOPmJpVAdG5M+SeJiiw0r4re2/q3XIgeiKc4iPLy+JfarZbV6YoUj+wot99yg8
-	Kz7ZxjFc5MrCn/+x9sISb/v56Of7XCAHqOW0VizynTAE36T6jpay06fyuDdUB4wHFfqKeoUCDh8
-	LeMjETGdmpjTlnUzphMEGaa7ap8IeFlGWXI3BwpxTLDieObEIKOHkid/ilM392AodS9QhsOJtc7
-	8i3q4e8=
-X-Received: by 2002:a05:690e:13c9:b0:679:bad8:7dd0 with SMTP id
- 956f58d0204a3-6802db06e45mr889525d50.27.1796807068743; Wed, 09 Dec 2026
- 01:04:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SovASVwV
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 040951F0092B;
+	Wed,  9 Dec 2026 09:08:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796807311;
+	bh=g3i5E8HGInR+geYipfJFf8n+7aIoTC85ut8kBuHyDyY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=SovASVwVHi+7re3QQVPLTfY1h7Q0xnCG6ws2v5zoQczGkbl+HQzf2dP4V1hLpfxK5
+	 MTuwCc5sy4jLCjR73lMLXCf/ZOMf9x7Sso778AZ7F3GqT0KGg3RPvEM7m4/G/LJmRH
+	 lsPZTXoRqOxH9Myu7OTgWFIOQW2LdzRUzecWTSG5KEDRb2aYpAnXcNXIZtdtRGWzBf
+	 dNzz25TD285PZQb42t2IjXL9c4NFcPDYPrsDlVAXza8uWWJtYtFkhiYw7D2zy/ZtIg
+	 nMgyxqQBdX0a74JsSHDVszTu7S3dmh0GhnfDe4RFwDbgcrscuPvVHEqgYgdFQZjWkn
+	 9inkNPGQDb5ig==
+Date: Wed, 9 Dec 2026 10:08:23 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+	Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Srinivas Kandagatla <srini@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
+	linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] pinctrl: qcom: lpass-lpi: attach all the power
+ domains
+Message-ID: <42bg4ahyukisjrtjxoi2qifuy3ux5hvzcg64v6cb5twzizfswf@pfgkbfoiko6t>
+References: <20261208-topic-sm8650-el2-pinctrl-v3-0-e48a2a7ac84a@linaro.org>
+ <20261208-topic-sm8650-el2-pinctrl-v3-2-e48a2a7ac84a@linaro.org>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -107,93 +61,63 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <202304232146.7M89pwCz-lkp@intel.com> <KL1PR01MB5448327326B6EDA8001AF714E6669@KL1PR01MB5448.apcprd01.prod.exchangelabs.com>
- <ZEk4YNQeYohEwnSg@surfacebook> <KL1PR01MB544880BE86B3890E33609C5AE66D9@KL1PR01MB5448.apcprd01.prod.exchangelabs.com>
- <CAHp75VdFqL4e=awSg0pxnzEYLvWRenTYohRfZ5p-ZOc2B5Lzgg@mail.gmail.com>
- <TY0PR01MB5444D77F48A2BF19F3A44087E66D9@TY0PR01MB5444.apcprd01.prod.exchangelabs.com>
- <KL1PR01MB54484CA1950D9468D0228C08E6759@KL1PR01MB5448.apcprd01.prod.exchangelabs.com>
-In-Reply-To: <KL1PR01MB54484CA1950D9468D0228C08E6759@KL1PR01MB5448.apcprd01.prod.exchangelabs.com>
-From: Andy Shevchenko <andy.shevchenko@gmail.com>
-Date: Wed, 9 Dec 2026 11:03:51 +0200
-X-Gm-Features: Aa3M54pEt35MtEpCKMQzgWyrRGejvv5t4TQYwSQEqMJ5OgyBvHSJh6JoZPJSHy0
-Message-ID: <CAHp75Vd4zDugF_2MtEUN6pCp6WQxSPgysWxSOYhyr95XD_4Xjg@mail.gmail.com>
-Subject: Re: [PATCH v2] gpio: gpiolib: clear the array_info's memory space
-To: Yan Wang <rk.code@outlook.com>, Dmitry Torokhov <dtor@google.com>
-Cc: linus.walleij@linaro.org, brgl@bgdev.pl, 
-	"open list:GPIO SUBSYSTEM" <linux-gpio@vger.kernel.org>, open list <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208-topic-sm8650-el2-pinctrl-v3-2-e48a2a7ac84a@linaro.org>
 
-On Fri, May 12, 2023 at 10:37=E2=80=AFAM Yan Wang <rk.code@outlook.com> wro=
-te:
->
-> Polite ping
+On Tue, Dec 08, 2026 at 03:24:05PM +0100, Neil Armstrong wrote:
+> When the LPASS is not handled by the ADSP firmware, the LPASS TLMM
+> block lies in the LPASS core and audio power domains, but the
+> driver core won't attach a device to multiple power domains.
+> 
+> Attach all the power domains with devm_pm_domain_attach_list() so
+> they get powered on when the TLMM registers are accessed.
+> 
+> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
+> ---
+>  drivers/pinctrl/qcom/pinctrl-lpass-lpi.c | 9 +++++++++
+>  1 file changed, 9 insertions(+)
+> 
+> diff --git a/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c b/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
+> index 02f678fa75b1..1b1d0f4bddb5 100644
+> --- a/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
+> +++ b/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
+> @@ -17,6 +17,7 @@
+>  #include <linux/pinctrl/pinconf.h>
+>  #include <linux/pinctrl/pinmux.h>
+>  #include <linux/pm_clock.h>
+> +#include <linux/pm_domain.h>
+>  #include <linux/pm_runtime.h>
+>  
+>  #include "../pinctrl-utils.h"
+> @@ -37,6 +38,7 @@ struct lpi_pinctrl {
+>  	struct mutex lock;
+>  	DECLARE_BITMAP(ever_gpio, MAX_NR_GPIO);
+>  	const struct lpi_pinctrl_variant_data *data;
+> +	struct dev_pm_domain_list *pd_list;
 
-Recently Dmitry Torohov has rewritten this part, so it should be in
-GPIO for-next now. Hopefully it works as expected.
+This is never read, do we really need it in this struct?
 
-> On 5/4/2023 10:15 PM, Yan Wang wrote:
-> >> On May 4, 2023, at 19:36, Andy Shevchenko <andy.shevchenko@gmail.com> =
-wrote:
-> >>
-> >> On Thu, May 4, 2023 at 12:38=E2=80=AFPM Yan Wang <rk.code@outlook.com>=
- wrote:
-> >>> On 4/26/2023 10:42 PM, andy.shevchenko@gmail.com wrote:
-> >>>> Sun, Apr 23, 2023 at 09:59:43PM +0800, Yan Wang kirjoitti:
-> >>>>> if hardware number different to array index,it needs to clear to po=
-ints
-> >>>>> memory space if the array_info have been assigned a value.
-> >>>> Can you explain a bit more what's going on there?
-> >> ...
-> >>
-> >>> I use gpiod_get_array() to get a gpio array form the node of DTS.
-> >>>
-> >>> the node is as follows:
-> >>> ...
-> >>> gpios =3D <&gpio1 0 0>, <&gpio1 10 0>;
-> >>> ...
-> >>>
-> >>> First scan pin-0 of gpio1,its index and hardware number are 0,
-> >>>
-> >>> if (descs->ndescs =3D=3D 0 && gpio_chip_hwgpio(desc) =3D=3D 0) {
-> >>> ...
-> >>> descs->info =3D array_info.
-> >>> }
-> >>>
-> >>> Then scan pin-10 , its index is 1 ,but hardware number is 10 .
-> >>>
-> >>> if (gpio_chip_hwgpio(desc) !=3D descs->ndescs) {
-> >>> array_info =3D NULL;
-> >>> }
-> >>> just set array_info =3D NULL, Should the array_info point to memory b=
-e
-> >>> cleared ?
-> >> This is a good question. The entire algorithm is a bit difficult to
-> >> understand from the first glance. I need some time to check it myself.
-> > Looking forward to your test results.
-> >>> if not cleared ,I use the gpiod_set_array_value_cansleep() to pull up=
- or
-> >>> down pin-10 is invalid.
-> >> I'm not sure I follow. The array operations are against the given
-> >> array of the descriptors. If you ask to have that operation done, the
-> >> all descriptors in the array should be considered.
-> >>
-> >>> I found that the set_mask and get_mask vlaues of descs->info are sete=
-d
-> >>> 0x03 in gpiod_get_array(),
-> >> Yes, this mask is for the argument. The 0x03 is the correct one.
-> >>
-> >>> I think 0x401 is their correct value.
-> >> No. You have an array of two elements, and not 11.
-> > Due to hardware number are 10 and 0 , so this mask is 0x401=EF=BC=88bit=
-10 and bit0 are 1=EF=BC=89.
-> >
-> >>>>> if (bitmap_full(array_info->get_mask, descs->ndescs)) {
-> >>>>> + /*clear descs->info*/
-> >>>>> + memset(array_info, 0, sizeof(struct gpio_array));
-> >>>>> array_info =3D NULL;
-> >>>>> }
+Bart
 
---=20
-With Best Regards,
-Andy Shevchenko
+>  };
+>  
+>  static void __iomem *lpi_gpio_reg(struct lpi_pinctrl *state,
+> @@ -543,6 +545,13 @@ int lpi_pinctrl_probe(struct platform_device *pdev)
+>  					     "Slew resource not provided\n");
+>  	}
+>  
+> +	/* Attach all the power domains when the LPASS is not handled by the ADSP */
+> +	if (!dev->pm_domain) {
+> +		ret = devm_pm_domain_attach_list(dev, NULL, &pctrl->pd_list);
+> +		if (ret < 0)
+> +			return dev_err_probe(dev, ret, "failed to attach power domains\n");
+> +	}
+> +
+>  	ret = devm_pm_clk_create(dev);
+>  	if (ret)
+>  		return ret;
+> 
+> -- 
+> 2.34.1
+> 
