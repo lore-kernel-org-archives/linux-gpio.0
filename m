@@ -1,59 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.73
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893165;
-	b=nOpL5T1KWYSHdt4RdyUkHskumP61H4LoTluv2woaYSUX6fxG7cfda8EactVE40KaqzcU
-	 Q6XfSjpy5BPuLEI0gwhRTzUA0VU2k6QMMhPbt7OupaBXvoTRfj/gySX5AeGot1M8SOO+q
-	 QifZiwUG8v5bfX2JiylSE95sUzMMPXOPvZi01S3+U7Nf298DhQGE5xbJodMPGObFJH2sa
-	 tv/+cuXi/6oocugd7qR34darwHDAa8zl1PMy+acLKs3qMVWPfwDq2VUVpj3e12MD9nP5d
-	 IlSMtH8HbzLJQuWKKe/ZB3qfBGvLn+Qaet6XDFjT0D2bwGZ0wpWMeTJmtV7V9CKehlw==
+	t=1796893504;
+	b=qruDd1t4FikhGIsbXsk7vej8ZGuZPAQ1P694AZaEIpdjYpPjy+DLS4x/Scz0hznxk6pX
+	 23XBzsEYuTVDJLtDpa+lNUOuo1oKdKR/4qjn54MEARSfyx5yWmfFhlad3pOE8oQfEF8hN
+	 Babq6YGg2WO//xmZgvQsz62QvPhiY9XMsNVtu/RO3Zqd4Ah0t25VP0Kz1j0Ycr+W9Sjgp
+	 nepjf/kmyjz0NF602ymT9h5C1gbWl6tiqCacHYVwWf/mOpz+Nqmw8C4LkwX680u+LKhBZ
+	 OHLGATS+enVMFW/6WZTLw+cejxQ4O5xlchdOz021RMkwsxayH94f71nYfbwmA4Bb4qQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893165;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=fCR9nNIbfj5QHM8VUZ891eM8JRRECJeTAcD4G6Mp4cs=;
-	b=nbLDLMjsLv6l/n4ysaqrp4QLpeDVozEQzGGNy6alAd7TWOmpavLjCaYUjk9RnVM+D/bB
-	 glU0EdGpPBDYFG7TlYOpmaqz4/irn+24JI/ZluX/pIITNbyL0FGYySjXpAEbUNXtAyAF3
-	 Ghlt8Mxhp5NvHQmHGS+FK9ikLSiQV6V22mVnQ3GwjAv9Cwfs1MxXop1R95PWWP5TN7/uY
-	 hN3F9jWePPl3L60l2jqeYIRV6ujAsI2StkBfrv5Mc7IUFXpBWjWuPKRi7VeyBdMSwznM7
-	 eRagUeOelwr/fmzsoxdaR3YzWHfQ0cGXoFaxJ9cBJE9UvY/TWFBnNY/XT44uZqT70Jg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893504;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=CqsRiSxsoz2mPlaSy2GXkrYTeHFT2z2+r1FjprpZyXI=;
+	b=SmJEGPid2E+bI6DlWLTfnLGLG6262aZyBuR6WYhAUV0u8uNCxhVPaTiIAoSVfG/VdmLo
+	 YkT0zYCuAcv+0FSr4/S/eETWkouI4GQyFLHhM2ZEwKsVj/SIR9UIfprYxmoEy6tExITJE
+	 5fNxDteHIwxZpPQ0k+1oKc1UlmwoAOLzKn77PbqGE0z/r/4eaMeShP7rxGeyFZGv7ruOi
+	 /uKi+YTnoQUwxI+IkpvhC6NVWktE7nxUPwrj84uIvmGVdVFUXM7GPpJ/cvU/ZtdLWcYg1
+	 uj3he+qboHVynxrES2ywCC/qjxBrdVH+6UdkFvvdLcEBSAwT+QPijJfpHXacRI5MZCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kaihong.com;
-	spf=pass smtp.mailfrom=kaihong.com;
-	arc=none smtp.remote-ip=115.124.28.73
-Received: from out28-73.mail.aliyun.com (out28-73.mail.aliyun.com [115.124.28.73])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iVB2ONKO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D173E606A335;
-	Thu, 10 Dec 2026 08:59:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D173E606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kaihong.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kaihong.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1338699|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.00221578-0.000296395-0.997488;FP=14797684950474359459|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045139068;MF=wangxiaolei01@kaihong.com;NM=1;PH=DS;RN=13;RT=13;SR=0;TI=SMTPD_---.kKe1TB._1796893154;
-Received: from nj-vm-261.pxvirt.local(mailfrom:wangxiaolei01@kaihong.com fp:SMTPD_---.kKe1TB._1796893154 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Thu, 10 Dec 2026 16:59:15 +0800
-From: Xiaolei Wang <wangxiaolei01@kaihong.com>
-To: linusw@kernel.org,
-	florian.fainelli@broadcom.com,
-	bcm-kernel-feedback-list@broadcom.com,
-	daniel@dragonzap.com,
-	wangxiaolei01@kaihong.com,
-	andrea.porta@suse.com,
-	iivanov@suse.de,
-	phil@raspberrypi.com
-Cc: linux-gpio@vger.kernel.org,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 2/2] pinctrl: rp1: use pinctrl_utils_free_map() for map cleanup
-Date: Thu, 10 Dec 2026 08:59:05 +0000
-Message-Id: <20261210085905.3478639-3-wangxiaolei01@kaihong.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261210085905.3478639-1-wangxiaolei01@kaihong.com>
-References: <20261210085905.3478639-1-wangxiaolei01@kaihong.com>
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id BF6E8606A31D
+	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 09:05:04 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iVB2ONKO
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 823F31F00A04;
+	Thu, 10 Dec 2026 09:05:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796893504;
+	bh=CqsRiSxsoz2mPlaSy2GXkrYTeHFT2z2+r1FjprpZyXI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=iVB2ONKOhL8grdunqwwxj6MlQgpDIPvNmH7x8ZrGH0ma9QYnFDH+NMSPZSZR+nLd+
+	 AJijlAdtD2GujsL0KPAQtJp8+7fTxwRaKWbi4+0zd/En1/27nN0bLQDyguQjaM3UPu
+	 GucDRNTer9K4XaTSh4RzearIxgaPRsT3GtlbgGrmznuR5lpC731Y3c39jVjbF9vyg4
+	 OXflMn4KrSun9OUR2NXMChzWVTaDZqwviDi1dIz3B+leeDCqliMAo7/7B/BW0/FTKs
+	 39YBoIteDY9wML2BHNDhKtzd+WkrLjYINbIT8QgQjJ39clKwUKoAAyTPeJzRwTm92+
+	 X57Vdc13J0rwQ==
+Date: Thu, 10 Dec 2026 10:05:00 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Khem Raj <raj.khem@gmail.com>
+Cc: linux-gpio@vger.kernel.org, 
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, Khem Raj <khem.raj@oss.qualcomm.com>
+Subject: Re: [libgpiod][PATCH] tests: edge-event: fix races when reading more
+ events than queued
+Message-ID: <lwqwbdn33gdjososqv5pkyfxzhmf7sreupc7mes3pwoadbcpjb@cbrxjt5qr4r7>
+References: <20261210040610.1702138-1-khem.raj@oss.qualcomm.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -63,67 +57,143 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210040610.1702138-1-khem.raj@oss.qualcomm.com>
 
-The rp1 driver open-codes a dt_free_map callback that frees the config
-arrays of pinctrl maps and the map array itself.  This duplicates
-pinctrl_utils_free_map(), which the pinctrl core already provides for
-exactly this purpose.
+On Wed, Dec 09, 2026 at 08:06:10PM -0800, Khem Raj wrote:
+> The test toggles one simulated line seven times with a 500us sleep after
+> each toggle and then expects a single read of up to twelve events to
+> return all seven. On a slow or loaded machine (e.g. a QEMU guest running
+> the test suite) this fails:
+> 
+>   tests-edge-event.c:608:...: assertion failed (ret == 7): (6 == 7)
+> 
+> There are two races. gpio-sim raises the line interrupts through
+> irq_sim, so two changes of the same line that happen before the
+> interrupt is handled are delivered as one interrupt and one edge is
+> lost. And the events are queued asynchronously, so the last ones may not
+> be there yet when the read happens.
+> 
+> Generate one edge on each of seven lines instead of seven edges on one
+> line, and read until all seven events have arrived, waiting for an event
+> to be pending before each read and asking for more events than are left
+> every time. Each read still has to return the queued events without
+> blocking, which is what the test checks, and the final check that no
+> further events are pending is unchanged.
+>
 
-The local copy only handles CONFIGS_PIN maps.  Because the driver can
-delegate map creation to the generic pinconf DT parser, CONFIGS_GROUP
-maps may also be produced, and their config arrays would be leaked by
-the open-coded version.  The core helper handles both types, so using
-it removes the duplicate code and closes that leak at the same time.
+Makes sense, thanks. What bothers me is that with these changes, we no
+longer test if a read() returns everything that's queued without blocking
+so this patch slightly changes the semantics of what's tested. I can
+live with that as it still technically tests if "fewer events than asked
+for are returned" but I'd still prefer to see a test checking multiple
+events for a single line in such case - possibly without the strict
+checking of the number of events actually queued.
 
-Fixes: e3ce7b897388 ("pinctrl: rp1: Implement RaspberryPi RP1 pinmux/pinconf support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
----
- drivers/pinctrl/pinctrl-rp1.c | 16 ++--------------
- 1 file changed, 2 insertions(+), 14 deletions(-)
+Maybe keep this test and relax the assertion to check if more than 1
+event is queued and add a second one that does what you do here?
 
-diff --git a/drivers/pinctrl/pinctrl-rp1.c b/drivers/pinctrl/pinctrl-rp1.c
-index 1cc037e38eb4..c37a8eed2c4a 100644
---- a/drivers/pinctrl/pinctrl-rp1.c
-+++ b/drivers/pinctrl/pinctrl-rp1.c
-@@ -1089,18 +1089,6 @@ static void rp1_pctl_pin_dbg_show(struct pinctrl_dev *pctldev,
- 		   irq, irq_type_names[pin->irq_type]);
- }
- 
--static void rp1_pctl_dt_free_map(struct pinctrl_dev *pctldev,
--				 struct pinctrl_map *maps, unsigned int num_maps)
--{
--	int i;
--
--	for (i = 0; i < num_maps; i++)
--		if (maps[i].type == PIN_MAP_TYPE_CONFIGS_PIN)
--			kfree(maps[i].data.configs.configs);
--
--	kfree(maps);
--}
--
- static int rp1_pctl_legacy_map_func(struct rp1_pinctrl *pc,
- 				    struct device_node *np, u32 pin, u32 fnum,
- 				    struct pinctrl_map *maps,
-@@ -1286,7 +1274,7 @@ static int rp1_pctl_dt_node_to_map(struct pinctrl_dev *pctldev,
- 	return 0;
- 
- out:
--	rp1_pctl_dt_free_map(pctldev, maps, reserved_maps);
-+	pinctrl_utils_free_map(pctldev, maps, reserved_maps);
- 	return err;
- }
- 
-@@ -1296,7 +1284,7 @@ static const struct pinctrl_ops rp1_pctl_ops = {
- 	.get_group_pins = rp1_pctl_get_group_pins,
- 	.pin_dbg_show = rp1_pctl_pin_dbg_show,
- 	.dt_node_to_map = rp1_pctl_dt_node_to_map,
--	.dt_free_map = rp1_pctl_dt_free_map,
-+	.dt_free_map = pinctrl_utils_free_map,
- };
- 
- static int rp1_pmx_free(struct pinctrl_dev *pctldev, unsigned int offset)
--- 
-2.34.1
+Also see some nits below.
 
+> Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+
+SoB mismatch against the author email.
+
+Can you also include the Fixes tag?
+
+> ---
+>  tests/tests-edge-event.c | 53 ++++++++++++++++++++++++----------------
+>  1 file changed, 32 insertions(+), 21 deletions(-)
+> 
+> diff --git a/tests/tests-edge-event.c b/tests/tests-edge-event.c
+> index 6c7ce20..5c37c10 100644
+> --- a/tests/tests-edge-event.c
+> +++ b/tests/tests-edge-event.c
+> @@ -566,7 +566,8 @@ GPIOD_TEST_CASE(event_copy)
+>  
+>  GPIOD_TEST_CASE(reading_more_events_than_the_queue_contains_doesnt_block)
+>  {
+> -	static const guint offset = 2;
+> +	static const guint offsets[] = { 0, 1, 2, 3, 4, 5, 6 };
+> +	static const gint num_events = G_N_ELEMENTS(offsets);
+
+You've defined num_events here...
+
+>  
+>  	g_autoptr(GPIOSimChip) sim = g_gpiosim_chip_new("num-lines", 8, NULL);
+>  	g_autoptr(struct_gpiod_chip) chip = NULL;
+> @@ -574,7 +575,8 @@ GPIOD_TEST_CASE(reading_more_events_than_the_queue_contains_doesnt_block)
+>  	g_autoptr(struct_gpiod_line_config) line_cfg = NULL;
+>  	g_autoptr(struct_gpiod_line_request) request = NULL;
+>  	g_autoptr(struct_gpiod_edge_event_buffer) buffer = NULL;
+> -	gint ret;
+> +	gint ret, total = 0;
+> +	guint i;
+>  
+>  	chip = gpiod_test_open_chip_or_fail(g_gpiosim_chip_get_dev_path(sim));
+>  	settings = gpiod_test_create_line_settings_or_fail();
+> @@ -584,29 +586,38 @@ GPIOD_TEST_CASE(reading_more_events_than_the_queue_contains_doesnt_block)
+>  	gpiod_line_settings_set_direction(settings, GPIOD_LINE_DIRECTION_INPUT);
+>  	gpiod_line_settings_set_edge_detection(settings, GPIOD_LINE_EDGE_BOTH);
+>  
+> -	gpiod_test_line_config_add_line_settings_or_fail(line_cfg, &offset, 1,
+> -							 settings);
+> +	gpiod_test_line_config_add_line_settings_or_fail(line_cfg, offsets,
+> +							 num_events, settings);
+>  
+>  	request = gpiod_test_chip_request_lines_or_fail(chip, NULL, line_cfg);
+>  
+> -	g_gpiosim_chip_set_pull(sim, 2, G_GPIOSIM_PULL_UP);
+> -	g_usleep(500);
+> -	g_gpiosim_chip_set_pull(sim, 2, G_GPIOSIM_PULL_DOWN);
+> -	g_usleep(500);
+> -	g_gpiosim_chip_set_pull(sim, 2, G_GPIOSIM_PULL_UP);
+> -	g_usleep(500);
+> -	g_gpiosim_chip_set_pull(sim, 2, G_GPIOSIM_PULL_DOWN);
+> -	g_usleep(500);
+> -	g_gpiosim_chip_set_pull(sim, 2, G_GPIOSIM_PULL_UP);
+> -	g_usleep(500);
+> -	g_gpiosim_chip_set_pull(sim, 2, G_GPIOSIM_PULL_DOWN);
+> -	g_usleep(500);
+> -	g_gpiosim_chip_set_pull(sim, 2, G_GPIOSIM_PULL_UP);
+> -	g_usleep(500);
+> +	/*
+> +	 * Generate one edge per line: the simulator merges changes of the
+> +	 * same line that happen before its interrupt is handled, so toggling
+> +	 * a single line repeatedly can lose events on a slow machine.
+> +	 */
+> +	for (i = 0; i < G_N_ELEMENTS(offsets); i++)
+
+... why not use it consistently?
+
+> +		g_gpiosim_chip_set_pull(sim, offsets[i], G_GPIOSIM_PULL_UP);
+>  
+> -	ret = gpiod_line_request_read_edge_events(request, buffer, 12);
+> -	g_assert_cmpint(ret, ==, 7);
+> -	gpiod_test_return_if_failed();
+> +	/*
+> +	 * The events are also delivered asynchronously, so not all of them
+> +	 * may be queued yet. Read until all have arrived, each time asking
+> +	 * for more events than are left after waiting for one to be pending:
+> +	 * every read has to return the queued events instead of blocking.
+> +	 */
+> +	while (total < num_events) {
+> +		ret = gpiod_line_request_wait_edge_events(request,
+> +							  1000000000);
+> +		g_assert_cmpint(ret, ==, 1);
+> +		gpiod_test_return_if_failed();
+> +
+> +		ret = gpiod_line_request_read_edge_events(request, buffer, 12);
+> +		g_assert_cmpint(ret, >, 0);
+> +		g_assert_cmpint(ret, <=, num_events - total);
+> +		gpiod_test_return_if_failed();
+> +
+> +		total += ret;
+> +	}
+>  
+>  	ret = gpiod_line_request_wait_edge_events(request, 1000);
+>  	g_assert_cmpint(ret, ==, 0);
+
+Thanks,
+Bartosz
