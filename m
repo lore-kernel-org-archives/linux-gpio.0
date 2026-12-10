@@ -1,56 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796902722;
-	b=C/1l5k6VJUn4HhYFWhRYJDUSU14ePC9e36adTunHcSjkEqiq4GnaapZAXXHjfqJolieo
-	 0SpgQUFyX09L8c0Kip2rGQ4d+mGpa8gX0631+4+1RFyndJf+gUoYEK7AaGkzwc33YZHXv
-	 Bu4En8Wq4SEDTioYL2nfAutP4ummQ9FmwJmMB8nFq9LM9Ew9dVMUutxAmDzzRx9GWaVaN
-	 /8jQG1RO4j7r+zWOBkOlTyfXEZFkjVG8IR+cIs0vrHZ6FXzoV3gIYXIcjkvufr5GNq4kz
-	 HxWKi2I174/UWcA4AQEyYJwuPTnL/wFHdUCq6bFMp2Y8WoFXK3/akibPspzaCn6LaIg==
+	t=1796903113;
+	b=00gR14LXZZT7HlvKDw937BuiEraq64e6ip/fRwYc+3gtLm26dCy03KT9dd3KlcX8iR5t
+	 GdP+h004oNaMOfv8OklYHLB4lhuYwpMaiq3fqOGWYCChF/Vp9PeUS7Asbvkdl8VlW8C77
+	 6I4HKnEIOiJWtnKRtOtwTdmoCVX2AjP0euL6WpgKq5QT9cwQ3Tfmza5fnY3xOu4bkt5wn
+	 1JcXqswDiGm1zw8eArmylLsmiIMYHG6JBOhLPdgQbRxCMc3uBsLXhdqS/wn8QmKRmOUNk
+	 lfYFMJFor8yWbafUsjNc8OIfNC5ABvOofLxlkueytyQ1XWRgjZEY6iYPQQqldFMTOsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796902722;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=JNpckd7KUA2wNDXEHQhsRmGs6pD67TVXLNpUxh55Puc=;
-	b=PR05gyq6xIzPZXo8dHL7q3NRmwv1GsMi3RPOHqFY6hooPRZfHb1opP7zksFHs2VRgFXU
-	 HOZmRqIfsOa9qClwM58O6jufXn15pqTNaTsFbbYlaaQTddW4ygDHHADAXzVCsdZgDSgzb
-	 Y5od31YY7cvzdoHnVb4mrFeRKJBA8qKiaQt0kwX0gR2p/zD9WgvJ13koUDqO6b5GlEwWZ
-	 mP0v0kQ4To2AusaJbFRPTSaDXXOtUg8fBB3JECEH83P/wZgI3ypdIUf8rhQzjiBIxCjCO
-	 GasVBJsM4L+UwgBrHkkcZ7zmlLsKPQBoEJtYXWcnjV5Gb9+fQvvmE612yL+MkGnkqoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903113;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Message-ID:Date:
+	 MIME-Version:User-Agent:Reply-To:Subject:To:Cc:References:From:
+	 Organization:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=DZ5OKnZyO3bwnvdmyMWcpacfqDyQMb0VuwtEeCK/moo=;
+	b=Jx7AGsJ7lGtZ02oIr26HcNw0uMP3ijzlkJA4iWMwD6mNGDdU5w39JEewTCGbwVPNF+OV
+	 C7g4iJvhSuEJJ+OV8994eKbifpU5dLOhXjLWgYAeir+lqReKYto26QOCFbGOKuRbGBbMJ
+	 LKB8rpr0i5okuaI6VV/rAM/5cUGhmnrLbvLgbo2yVPOrcWBCAPHeEMJk43VBSoWFhvyob
+	 vCYGPBOux1v214+Kom+UNBPhlJnH1kiaNKlQJKT7eV/lS0NTvWD486jm5UJrXWSw4Zywg
+	 RUAWTkf8S3cdyYHcltBle7SADG+KnZ93FZ8YRb2JyfkescN3CTL1/a+S0o9DF5H0mkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b="dopx+T/K";
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=radxa.com;
+	spf=pass smtp.mailfrom=radxa.com;
+	arc=none smtp.remote-ip=54.254.200.92
+Received: from smtpbgsg1.qq.com (smtpbgsg1.qq.com [54.254.200.92])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2C8F606A31D;
-	Thu, 10 Dec 2026 11:38:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2C8F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=dopx+T/K
-Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70751fc32;
-	Thu, 10 Dec 2026 19:38:37 +0800 (GMT+08:00)
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: krzk@kernel.org
-Cc: s.nawrocki@samsung.com,
-	peter.griffin@linaro.org,
-	alim.akhtar@samsung.com,
-	linusw@kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org,
-	linux-gpio@vger.kernel.org
-Subject: [PATCH 2/2] pinctrl: s3c64xx: Remove EINT0 domains on probe failure
-Date: Thu, 10 Dec 2026 19:38:33 +0800
-Message-ID: <20261210113833.117434-3-liguangshuo@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261210113833.117434-1-liguangshuo@mail.sdu.edu.cn>
-References: <20261210113833.117434-1-liguangshuo@mail.sdu.edu.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C0F3606A31A;
+	Thu, 10 Dec 2026 11:45:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C0F3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
+X-QQ-mid: esmtpsz10t1796903017t7d9287ce
+X-QQ-Originating-IP: UWBdos/nlNJSXvl2wSnkfkTTEDaWQrJ/m3x4/Z1hayQ=
+Received: from [127.0.0.1] ( [180.159.160.209])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Thu, 10 Dec 2026 19:43:33 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 13464666976083004731
+EX-QQ-RecipientCnt: 32
+Message-ID: <33BEAC2641A440DC+ecaacc1f-d13f-4fea-b6b5-2bbc79135190@radxa.com>
+Date: Thu, 10 Dec 2026 19:43:32 +0800
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -60,76 +51,137 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa25fbf888203a1kunmea708dff8fb7e
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZH0tJVk1JS0sdTktDTR1ITFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
-	NDVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=dopx+T/K4MLvvw/uK3lYG2ST7D0/dGEqcmT6ow+k9/BUBWfron30RHH9a9MV6tvYannVkVrmjLoRpffcY7krQfB3FSiiuSga0IIa/I5uJ/3oZElXl3szUy14kztvtQ/aTD6vgB1aVKYr7mLBqvS/AF1rRQlLGB3AjAd60wqMGVM=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=JNpckd7KUA2wNDXEHQhsRmGs6pD67TVXLNpUxh55Puc=;
-	h=date:mime-version:subject:message-id:from;
+User-Agent: Mozilla Thunderbird
+Reply-To: sophon@radxa.com
+Subject: Re: [PATCH v4 3/4] arm64: dts: qcom: sc8280xp: add Radxa Dragon Q8B
+To: Christopher Obbard <chris.obbard@oss.qualcomm.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>,
+ Andrzej Hajda <andrzej.hajda@intel.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Bartosz Golaszewski
+ <brgl@kernel.org>, Linus Walleij <linusw@kernel.org>,
+ Abel Vesa <abelvesa@kernel.org>, linux-pci@vger.kernel.org,
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-gpio@vger.kernel.org, Stephen Chen <stephen@radxa.com>,
+ Junhao Xie <bigfoot@radxa.com>, dragon@radxa.com,
+ Daniele Briguglio <hello@superkali.me>
+References: <20261029-q8b-dts-v4-0-e8e7438f5545@radxa.com>
+ <20261029-q8b-dts-v4-3-e8e7438f5545@radxa.com>
+ <179581156894.3905807.15541615145912093878.b4-review@b4>
+From: Xilin Wu <sophon@radxa.com>
+Organization: Radxa Computer (Shenzhen) Co., Ltd
+In-Reply-To: <179581156894.3905807.15541615145912093878.b4-review@b4>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpsz:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
+X-QQ-XMAILINFO: MGJGmSOirBlJzFzu0ArF+s1Nec6QfQJXNR6/sxFZQvj9q6hSKSGu/soB
+	QXiR7hQzVaVCbnApLbpFO4UD6nMbc+fsbuI9Qkp50Vh30Ue3tkdoYtCJ+EkXJ4jBLgjqMzg
+	nx8yvGiLvANkagXfseIsHsEYA79we4sUKTShPB/R+trwwC4oNW3RqX6wDXmSDx1+A18ySOI
+	UpjAXaBv/jMfyP3imb1EbNqeOBxw6SKtuR2qEUPj7uphsfxEfNCgMl88ev6YcQ04QWy+3TQ
+	SglgYiQOkD95rKHnEtCGjF3bsjoWHOYKsz1YXX9vsM7w/x6osKRNC42+AwF7rJoWWikZLWJ
+	tRi38FPLwAhU8IO2SwHrCwnK25CYb8yvNI6kuuXCBEWTWpBol8qZAyxTXqC5AIXWXEwfmlW
+	7ghZTCTQe82G8B6OvYSDsWu6/d+HDe5gC2Zr6mDuz0PTozIRIQx0QJN+qV6CXVzw1uWJwKv
+	xixFM1JOvTxxOQyWpwyr851SHPbRjGk0forN4E7ZRG3HKK5Wy2QN4+tuLVe16y+WMV3XMe4
+	R4A3D/ZqHRiZtHKfT7RJQUr6fTtqxQvkHGLrz42oN0LzTe0f021xDRWRKDftTLYM5f6nvuc
+	jDhzCUmcQKO/xrj3UC6OhYthZyhllWIpYxYXw/zXeXgF0tilQ4TnaVD10cR1TCoA8Tc9v4k
+	Q/FusEjw/IPUfEf7ESxH2DBhYeI6gGJzgPrn+PdbFxLAKBglaWGiC185o4CwTjWEcjXmKxA
+	yVXQ97ukMiDJvtgFjuuBhyVVoTuRXmpzKLlo4JLvnXJTljpH2e73P4JLTJPgwUy3keCLNaF
+	0X+brFnBTK3UsBVLz2cUddtKPjVWb34hGQk4D54j3rTzIIh6r2FIx9OZ5VFOAfZb1UIZXcR
+	7IWTU8iKPCl3Tm1MBtFB/IaRB/l0HqaPB+QXFBsv0hV7NKigvZeI075vjC5hza3PXxzjZ0I
+	hWIq6cheSMDGP6NviQxY2tuvkIs/KHRBgbHjbv1vDMCpZoExJ4HPmtqoQQsSZmmQ6+EX4NB
+	sT2dWJwXw/rx/CwRMpDLb1MEngy1A=
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+X-QQ-RECHKSPAM: 0
 
-If GPIO registration or pinctrl_enable() fails, the EINT0 domains
-remain registered with freed per-bank data.
+On 11/28/2026 4:32 AM, Christopher Obbard wrote:
+>> Add initial device tree support for the Radxa Dragon Q8B,
+>> a single-board computer based on the Qualcomm Snapdragon 8cx Gen 3
+>> SC8280XP platform.
+>>
+>> Describe the following hardware:
+>>
+>> - UFS and microSD storage
+>> - Two M.2 M-key PCIe connectors
+>> - An M.2 E-key connector for Wi-Fi and Bluetooth
+>> - The TC9563 (QPS615) PCIe switch and its downstream topology
+>> - Two USB-C ports with DisplayPort alternate mode
+>> - USB Type-A ports
+>> - HDMI 2.1 output through the Chrontel CH7218A bridge
+>> - WCD9385 headset audio
+>> - GPU, video, ADSP and CDSP remote processors
+>> - RTC, EEPROM, thermal sensors and the 40-pin expansion header
+>>
+>> Co-developed-by: Stephen Chen <stephen@radxa.com>
+>> Signed-off-by: Stephen Chen <stephen@radxa.com>
+>> Co-developed-by: Junhao Xie <bigfoot@radxa.com>
+>> Signed-off-by: Junhao Xie <bigfoot@radxa.com>
+>> Tested-by: Daniele Briguglio <hello@superkali.me>
+>> Signed-off-by: Xilin Wu <sophon@radxa.com>
+>>
+>> diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
+>> index 88230c4e00ea9..cab70c36e420b 100644
+>> --- a/arch/arm64/boot/dts/qcom/Makefile
+>> +++ b/arch/arm64/boot/dts/qcom/Makefile
+>> @@ -335,6 +335,8 @@ sc8280xp-microsoft-arcata-el2-dtbs	:= sc8280xp-microsoft-arcata.dtb sc8280xp-el2
+>>   dtb-$(CONFIG_ARCH_QCOM)	+= sc8280xp-microsoft-arcata.dtb sc8280xp-microsoft-arcata-el2.dtb
+>>   sc8280xp-microsoft-blackrock-el2-dtbs	:= sc8280xp-microsoft-blackrock.dtb sc8280xp-el2.dtbo
+>>   dtb-$(CONFIG_ARCH_QCOM)	+= sc8280xp-microsoft-blackrock.dtb sc8280xp-microsoft-blackrock-el2.dtb
+>> +sc8280xp-radxa-dragon-q8b-el2-dtbs	:= sc8280xp-radxa-dragon-q8b.dtb sc8280xp-el2.dtbo
+>> +dtb-$(CONFIG_ARCH_QCOM)	+= sc8280xp-radxa-dragon-q8b.dtb sc8280xp-radxa-dragon-q8b-el2.dtb
+>>   dtb-$(CONFIG_ARCH_QCOM)	+= sda660-inforce-ifc6560.dtb
+>>   dtb-$(CONFIG_ARCH_QCOM)	+= sdm450-lenovo-tbx605f.dtb
+>>   dtb-$(CONFIG_ARCH_QCOM)	+= sdm450-motorola-ali.dtb
+>> diff --git a/arch/arm64/boot/dts/qcom/sc8280xp-radxa-dragon-q8b.dts b/arch/arm64/boot/dts/qcom/sc8280xp-radxa-dragon-q8b.dts
+>> new file mode 100644
+>> index 0000000000000..e0fae337ab667
+>> --- /dev/null
+>> +++ b/arch/arm64/boot/dts/qcom/sc8280xp-radxa-dragon-q8b.dts
+>> @@ -0,0 +1,2053 @@
+>> +// SPDX-License-Identifier: BSD-3-Clause
+>> +/*
+>> + * Copyright (c) 2026 Radxa Computer (Shenzhen) Co., Ltd.
+>> + */
+>> +
+>> +/dts-v1/;
+>> +
+>> +#include <dt-bindings/gpio/gpio.h>
+>> +#include <dt-bindings/leds/common.h>
+>> +#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
+>> +
+>> +#include "sc8280xp.dtsi"
+>> +#include "sc8280xp-pmics.dtsi"
+>> +
+>> +/delete-node/ &pil_video_mem;
+>> +/delete-node/ &pil_nsp1_mem;
+>> +/delete-node/ &remoteproc_nsp1;
+>> +
+>> +/ {
+>> +	model = "Radxa Dragon Q8B";
+>> +	compatible = "radxa,dragon-q8b", "qcom,sc8280xp";
+>> +	chassis-type = "embedded";
+>> +
+>> +	aliases {
+>> +		serial0 = &uart17;
+>> +		serial1 = &uart2;
+>> +	};
+> 
+> It would be good to include stdout-path so that userspace knows the
+> default serial console.
+> 
 
-Tie each domain to its host data and dispose of the IRQ mappings
-before removing the domain.
+I believe that would slow down the boot process even when the serial 
+console is not needed.
 
-We found this issue with a static analyzer we are developing to track
-memory objects that escape to kernel frameworks.
-
-Fixes: 152a81a0b120 ("pinctrl: samsung: Finish initializing the gpios before registering them")
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
----
- drivers/pinctrl/samsung/pinctrl-s3c64xx.c | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/pinctrl/samsung/pinctrl-s3c64xx.c b/drivers/pinctrl/samsung/pinctrl-s3c64xx.c
-index eb2d3e9bf9fc..687e51d91dda 100644
---- a/drivers/pinctrl/samsung/pinctrl-s3c64xx.c
-+++ b/drivers/pinctrl/samsung/pinctrl-s3c64xx.c
-@@ -684,6 +684,18 @@ static const struct irq_domain_ops s3c64xx_eint0_irqd_ops = {
- 	.xlate	= irq_domain_xlate_twocell,
- };
- 
-+static void s3c64xx_eint0_domain_release(struct device *dev, void *res)
-+{
-+	struct s3c64xx_eint0_domain_data *ddata = res;
-+	struct samsung_pin_bank *bank = ddata->bank;
-+	unsigned int i;
-+
-+	for (i = 0; i < fls(bank->eint_mask); i++)
-+		irq_dispose_mapping(irq_find_mapping(bank->irq_domain, i));
-+
-+	irq_domain_remove(bank->irq_domain);
-+}
-+
- /* list of external wakeup controllers supported */
- static const struct of_device_id s3c64xx_eint0_irq_ids[] = {
- 	{ .compatible = "samsung,s3c64xx-wakeup-eint", },
-@@ -744,8 +756,8 @@ static int s3c64xx_eint_eint0_init(struct samsung_pinctrl_drv_data *d)
- 		mask = bank->eint_mask;
- 		nr_eints = fls(mask);
- 
--		ddata = devm_kzalloc(dev,
--				sizeof(*ddata) + nr_eints, GFP_KERNEL);
-+		ddata = devres_alloc(s3c64xx_eint0_domain_release,
-+				     struct_size(ddata, eints, nr_eints), GFP_KERNEL);
- 		if (!ddata)
- 			return -ENOMEM;
- 		ddata->bank = bank;
-@@ -753,9 +765,11 @@ static int s3c64xx_eint_eint0_init(struct samsung_pinctrl_drv_data *d)
- 		bank->irq_domain = irq_domain_create_linear(bank->fwnode,
- 				nr_eints, &s3c64xx_eint0_irqd_ops, ddata);
- 		if (!bank->irq_domain) {
-+			devres_free(ddata);
- 			dev_err(dev, "wkup irq domain add failed\n");
- 			return -ENXIO;
- 		}
-+		devres_add(dev, ddata);
- 
- 		irq = bank->eint_offset;
- 		mask = bank->eint_mask;
+-- 
+Best regards,
+Xilin Wu <sophon@radxa.com>
