@@ -1,55 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910518;
-	b=elRVvsM6RDRdHd0iuu3xKQ3Ut3btMpPz/wmxSJx0qLOBcdl5tP+3YJWuPWqMwx2vl5O9
-	 B36UDcLe4nUFCKQmu1IX/UUi6OXWBvoJ2Sf0aeD5wAK1cNA9IdBIvUW5BPFJ+/UiEStQy
-	 iW86AGARtU6iAn4tsHkKAwk4JlZBng2JeDYbZgNJA4hQqyOcJTdezNcDU+hEPQz3n2fGp
-	 2RcTNhgJmahnjdcztE7z4mYiu9MeE3X7U3f56XypiOaCXIEHc4tjWYQyZO7t4l+JQOFP2
-	 k5g4yHvbL9yHbSp6lPZI8yszdKDB+SyPaeVgh9AXVsvybV0QQA3K1uwGlMm+xNF9vvw==
+	t=1796910893;
+	b=tUbar+6cEWjrfG/vYs3PbKySl0K2WGOfIO4x5dcMxXYiFlr1Dff9gre605keiXlJpeD+
+	 bXPTHgxOC/oBj/bEj/zmnYpNGDdVtIbchlVwJWpR+JXwn1vP7jDbKvunyS2C99JUgpDhm
+	 JobDOVWAbYMQSjW0CAhvA7CpIvuS8lUyJvVDNNN/APGCqajSua8DK6IjZqo4vVuos1zKu
+	 1US5Q8uQwNUv2ylsd80FkgtN8bIAz3yR0ZKAGhC1cMfRBBDu0XVQrHiSCncmViTBfEjBD
+	 Kysee+4B2BHDLRdqieYbrjEzTsX1Zg3CvWELsceSrFkSV/thHjfBZFVFx+Y+tpkkuJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910518;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=8AyYUb4yqX/I6w76+pTeKhBB7wSSDUadbEEL1eIQqtk=;
-	b=fF1FkKLyDaJu7ScJhbJIlOm/LKbpxElm1iyfxpAuFHli0EHR45I2wuChraZRH7si92xG
-	 NDNoDpMHwfwXATYtDDn9IjKU+GWCpyz9emIBqW7FeCDGupetTi2t5UqTx7C/SoQLS1JfG
-	 cNilRkDL+Q1FoD1zwPgyJ+dB+OGorcvUqpPW2I3XSyFejO4NZYtZKCyOWwHyS1yZkNVCF
-	 B60iAr3FdtEGBlflUTwHth6YiE8CP12afE0zuMufxZxM87netiZrIivFMKv6o6VshkeJP
-	 LOTwEkcFtTC9ZaXoA7bQ8doY90eAt3RrJKK1Tjqs+GeaA8+Ij417lHf4kTsL/skT7dA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910893;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=RaOnGgR0KSUBHJM6O/5c3oCTnyx52ynL84kCMBJL0Vo=;
+	b=g7Fhn5EAYSEgvriaptmW6iRCKwDQFFyGTRzJd1iimtAQ/ABbPz8jDNJDNQ5071D4q6s/
+	 bJUupOblXLEYaOLp425Yzo7Ei9wqiPHyeZmM5k0B6ORamk+IoRePyWjdyG4wCJxejb91O
+	 5b5pDhLlSy2yvaQl1f8SIsc9WpxGZNKcueaMRPaczgBjPSR6WATHHovyZBBMcbHNUMsPw
+	 urD85OJ+/33xkep2aWhnP6XODs/lixb9mx7IslenmvtsO4rTnLJdDdv1SBAKgYej1XIAY
+	 zMOa7waJViqg4EhKjcVEadHEf30aI4vQFaAQ26bfLtw283OQpB+AKY0wMIetEjxovlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D6NZ4ye6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA43606A32D
-	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 13:48:38 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="fuV/zPep";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 524A9606A327;
+	Thu, 10 Dec 2026 13:54:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 524A9606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D6NZ4ye6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 532531F00A04
-	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 13:48:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796910518;
-	bh=8AyYUb4yqX/I6w76+pTeKhBB7wSSDUadbEEL1eIQqtk=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=D6NZ4ye6k9Sy/VlvjVsq6P0uXVs1b/P5OT8TSYBU+QrtLRGfUQWc1WeaPqaELyr3j
-	 tC+8H+s/YTw4nTcsniH5eyQ/CnWInZC9sCqIGPPBIlakBFCkMsQ4x6bz/H6sBzpyni
-	 brJn5lLCzIQa6+eJPI3XBaEnlWaZz3KeXnILl4ivXzAS0A5K6a9PL2fattmbmyimaP
-	 BvL1/jJ9LOtgaCuGqfaGbCd7tklndYlxnH32///7pzOwGM1GWtbXH6l0+cxn4oKpV3
-	 ABayR8szSctj53XoZnUdeY7zW+Ir66DVDgiGhnovpDWHGNqQVJum0rNmnSRFAayoCg
-	 saUI5ckfN2/8w==
-Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c3b24a1eafso541114e87.2
-        for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 05:48:38 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFrbUjKDGfdjEIYWHnAGpcLQI5ok9/TpDmhlNwiUc29NDy1qScxJZldscpKcpvqk0CSAu82V+yRZocU@vger.kernel.org
-X-Gm-Message-State: AB4q+uGTI1SJUpVKZVdxsWqx75ruv1R+CVxJKGHVS2pL0p3MUzto9Xwj
-	v98vxIi3j9ca5N7K8Wu4tGrleHnvcnp8T41dZ/araXlL3XQ2ITHxIvK73HssSAx+bC0wnXHJb/n
-	RQffa4kgCJOTXn9P5nz3I98nc2axbzIY=
-X-Received: by 2002:a05:6512:3054:b0:5c1:488e:a069 with SMTP id
- 2adb3069b0e04-5c3b4b31822mr1803274e87.13.1796910517148; Thu, 10 Dec 2026
- 05:48:37 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=fuV/zPep
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A292E1476;
+	Thu, 10 Dec 2026 05:54:48 -0800 (PST)
+Received: from [192.168.178.23] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A88623F7B4;
+	Thu, 10 Dec 2026 05:54:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796910891; bh=V/bkc28xkmmjr8VUr5Bc2JGDZgZRSI5oyO6JHO5TOec=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=fuV/zPepKPW9AtwKwKnggXkkldvaV/iNRg+6fk+RINEyzi1mVH6XDhfRf/OEa8Mla
+	 9N+zJ+Vqs1yQ7WrdMIN9Nel6KiFWCj1LQSNCqkNWlT8zAdRAGMpuHlLac3a5NdJchY
+	 DdvxjLNQH/qldPXdPHhFpgl7JS+2nxp50xBQXPjY=
+Message-ID: <fe139625-2482-49d4-870a-71ae80ad491d@arm.com>
+Date: Thu, 10 Dec 2026 14:54:47 +0100
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,41 +53,144 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1796203691.git.lee@kernel.org> <f9d705abea198f76ecff99e40577e7de5a984f1f.1796203691.git.lee@kernel.org>
- <c2218c6b4470ef6933bf674f66d72eaa370f7cf3.camel@foss.st.com>
-In-Reply-To: <c2218c6b4470ef6933bf674f66d72eaa370f7cf3.camel@foss.st.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 14:48:24 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=X-CoY8YRSTFios76mA6uWq6CjKT6ngptgoCGhzhpfMQ@mail.gmail.com>
-X-Gm-Features: Aa3M54rZyGSGOnddimarLUkv481mtT67jtAsTc2_WBRXqXWXcR6ZyJqrDF-EjlE
-Message-ID: <CAD++jL=X-CoY8YRSTFios76mA6uWq6CjKT6ngptgoCGhzhpfMQ@mail.gmail.com>
-Subject: Re: [PATCH 01/12] pinctrl: stm32: Validate npins against STM32_GPIO_PINS_PER_BANK
-To: Antonio Borneo <antonio.borneo@foss.st.com>
-Cc: Lee Jones <lee@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
-	Alexandre Torgue <alexandre.torgue@foss.st.com>, Ju Nan <junan76@163.com>, 
-	Fabien Dessenne <fabien.dessenne@foss.st.com>, linux-gpio@vger.kernel.org, 
-	linux-stm32@st-md-mailman.stormreply.com, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4] pinctrl: sunxi: request the per-bank supply optionally
+To: Yang Siyuan <hsyysy@163.com>, Linus Walleij <linusw@kernel.org>
+Cc: Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec
+ <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>,
+ linux-gpio@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20261117091944.12082-1-hsyysy@163.com>
+ <20261117231807.264348-1-hsyysy@163.com>
+Content-Language: en-GB
+From: Andre Przywara <andre.przywara@arm.com>
+In-Reply-To: <20261117231807.264348-1-hsyysy@163.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 2, 2026 at 5:14=E2=80=AFPM Antonio Borneo
-<antonio.borneo@foss.st.com> wrote:
+Hi,
 
-> I agree, this change fixes the case of incorrect values for the DT proper=
-ty
-> "gpio-ranges", values not checked by 'make dtbs_check'.
->
-> I thought we should trust the DT as correct, avoiding too many checks in =
-the drivers.
-> Is there any news I have missed?
-> Or is this a special case, as it involves a potential out-of-bounds array=
- access?
+sorry for the delay, somehow the original message never reached my 
+inbox. I saw the LinusW applied them already, but anyway ...
 
-Exactly, we mostly trust the schema checks, but we check
-out-of-bounds in code as well because otherwise malformed
-device trees can be used as an attack vector.
+On 11/18/26 00:18, Yang Siyuan wrote:
+> The per-bank "vcc-pX" supplies are optional in the device tree: the
+> binding documents them, but notes that many boards do not describe them.
+> sunxi_pmx_request() uses regulator_get() anyway, so the regulator core
+> falls back to a dummy regulator and warns for every bank that has no
+> supply:
+> 
+>    sun50i-h616-r-pinctrl 7022000.pinctrl: supply vcc-pl not found, using
+>    dummy regulator
 
-Yours,
-Linus Walleij
+And this in intended: every pin group should have its supply specified. 
+Missing this was apparently not too critical in previous SoCs, but in 
+newer SoC we hit issues with the voltage withstand mode being programmed 
+incorrectly, leading to broken functionality. For instance on A523 
+boards having the supply for PortC or not makes the difference between 
+the eMMC working or not, same with some board's Ethernet.
+
+So I don't think it's a good idea to just drop the warning: yes, we get 
+warnings, but this gives an incentive to people to provide the right 
+supply regulator.
+
+> The H616 R_PIO is such a controller, and its PL0/PL1 pins drive the
+> R_I2C bus, so every H616 board hits the warning during boot.
+
+PortL is indeed the only problematic one: since that typically drives 
+the PMIC, and the PMIC provides the voltage, this provides a circular 
+dependency. We have this in the comments of most DTs.
+
+So if this somewhat unavoidable message bothers you, can't you simply 
+provide a dummy fixed regulator with the right voltage, to silence that 
+message? And document the reason with a comment in the DT? Should we 
+indeed do this for all boards' DTs?
+
+Or does someone have a clever idea how to fix this problem in a better way?
+
+Cheers,
+Andre.
+
+P.S. I just test-booted my OrangePi Zero3 with vcc-pl-supply pointing to 
+ALDO1, and it worked without complaints, actually, though I don't 
+understand why. Have you tried supplying a vcc-pl-supply from the PMIC? 
+Does it really fail probing both the pinctrl and PMIC then, effectively 
+breaking the system?
+
+> Use of_regulator_get_optional() instead.  A bank supply that is described
+> in the device tree is still acquired and enabled, as it powers the
+> physical VCC-Px rail, but one that is absent is skipped without a
+> warning.
+> 
+> The OF-only lookup matters here: regulator_get_optional() also falls back
+> to a global regulator-name lookup, which could bind a regulator that
+> merely shares the name with an absent bank supply and is not the supply
+> of this bank.
+> 
+> Skip the free path for a bank that never obtained a supply, so the
+> refcount is only decremented when it was incremented.
+> 
+> Signed-off-by: Yang Siyuan <hsyysy@163.com>
+> ---
+> Changes in v4:
+> - Drop the supply_absent flag and the early return that tested it.  The
+>    result of the OF lookup cannot change at runtime, so repeating it for
+>    every pin request is harmless and caching it only complicated the code.
+>    Suggested by Jernej Skrabec.
+> - Link to v3: https://lore.kernel.org/linux-gpio/20261117091944.12082-1-hsyysy@163.com/
+> 
+>   drivers/pinctrl/sunxi/pinctrl-sunxi.c | 21 +++++++++++++++++++--
+>   1 file changed, 19 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi.c b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
+> index 31cd142..1fcab0d 100644
+> --- a/drivers/pinctrl/sunxi/pinctrl-sunxi.c
+> +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
+> @@ -912,6 +912,7 @@ static int sunxi_pmx_request(struct pinctrl_dev *pctldev, unsigned offset)
+>   	unsigned short bank_offset = bank - pctl->desc->pin_base /
+>   					    PINS_PER_BANK;
+>   	struct sunxi_pinctrl_regulator *s_reg = &pctl->regulators[bank_offset];
+> +	struct device_node *np = dev_of_node(pctl->dev);
+>   	struct regulator *reg = s_reg->regulator;
+>   	char supply[16];
+>   	int ret;
+> @@ -924,12 +925,24 @@ static int sunxi_pmx_request(struct pinctrl_dev *pctldev, unsigned offset)
+>   		return 0;
+>   	}
+>   
+> +	if (!np)
+> +		return 0;
+> +
+>   	snprintf(supply, sizeof(supply), "vcc-p%c", 'a' + bank);
+> -	reg = regulator_get(pctl->dev, supply);
+> -	if (IS_ERR(reg))
+> +	/*
+> +	 * Use the OF-only lookup: regulator_get_optional() also falls back to
+> +	 * a global regulator-name lookup and could bind a same-named
+> +	 * regulator that is not the supply of this bank.
+> +	 */
+> +	reg = of_regulator_get_optional(pctl->dev, np, supply);
+> +	if (IS_ERR(reg)) {
+> +		if (PTR_ERR(reg) == -ENODEV)
+> +			return 0;
+> +
+>   		return dev_err_probe(pctl->dev, PTR_ERR(reg),
+>   				     "Couldn't get bank P%c regulator\n",
+>   				     'A' + bank);
+> +	}
+>   
+>   	ret = regulator_enable(reg);
+>   	if (ret) {
+> @@ -959,6 +972,10 @@ static int sunxi_pmx_free(struct pinctrl_dev *pctldev, unsigned offset)
+>   					    PINS_PER_BANK;
+>   	struct sunxi_pinctrl_regulator *s_reg = &pctl->regulators[bank_offset];
+>   
+> +	/* The per-bank supply is optional, so this bank may not have one. */
+> +	if (!s_reg->regulator)
+> +		return 0;
+> +
+>   	if (!refcount_dec_and_test(&s_reg->refcount))
+>   		return 0;
+>   
+> base-commit: 091b06388b117fefdcb63336ac09956a4914b961
+
