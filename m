@@ -1,49 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910893;
-	b=tUbar+6cEWjrfG/vYs3PbKySl0K2WGOfIO4x5dcMxXYiFlr1Dff9gre605keiXlJpeD+
-	 bXPTHgxOC/oBj/bEj/zmnYpNGDdVtIbchlVwJWpR+JXwn1vP7jDbKvunyS2C99JUgpDhm
-	 JobDOVWAbYMQSjW0CAhvA7CpIvuS8lUyJvVDNNN/APGCqajSua8DK6IjZqo4vVuos1zKu
-	 1US5Q8uQwNUv2ylsd80FkgtN8bIAz3yR0ZKAGhC1cMfRBBDu0XVQrHiSCncmViTBfEjBD
-	 Kysee+4B2BHDLRdqieYbrjEzTsX1Zg3CvWELsceSrFkSV/thHjfBZFVFx+Y+tpkkuJg==
+	t=1796911104;
+	b=BVSVlWGWEe2it4gWV2EpRgvPqfuxP/pqMtBlLPMQ+01ctgktO2fuLtRIvBl/lgOjqBjn
+	 8HhGm6GSf87VceG8eTei4EaHAxJybs4DL6NkqDg3toVqCLEh3ubwgvG9Azdnvi3hdLi8V
+	 JhULL/048i6R+xBpaADynt5ExuNVzwBSrSNMnPX6FH2p0SNUzUkhpwglgQLZONByTDo7H
+	 ZTkWPBbVWLLHcNamd8xG5pfmOoiJskjD7S7Z98QeilRFQX0yN0Nj8JtfjQwrt4ZUMhJAZ
+	 eG8vKzbeYUEVrfV3Pv8Q8SIwHW6FTWUTihf6gKhbzbqcSOR2saMGkO2NfKxVuJmG4kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910893;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=RaOnGgR0KSUBHJM6O/5c3oCTnyx52ynL84kCMBJL0Vo=;
-	b=g7Fhn5EAYSEgvriaptmW6iRCKwDQFFyGTRzJd1iimtAQ/ABbPz8jDNJDNQ5071D4q6s/
-	 bJUupOblXLEYaOLp425Yzo7Ei9wqiPHyeZmM5k0B6ORamk+IoRePyWjdyG4wCJxejb91O
-	 5b5pDhLlSy2yvaQl1f8SIsc9WpxGZNKcueaMRPaczgBjPSR6WATHHovyZBBMcbHNUMsPw
-	 urD85OJ+/33xkep2aWhnP6XODs/lixb9mx7IslenmvtsO4rTnLJdDdv1SBAKgYej1XIAY
-	 zMOa7waJViqg4EhKjcVEadHEf30aI4vQFaAQ26bfLtw283OQpB+AKY0wMIetEjxovlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911104;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=aQ3SQl6okTL4xhAE0SVXY7ZFwu58Se9hqJTOZhkr0/M=;
+	b=aAkZfh6TQ6y5D6F1Hnmd+Ii0vrePBwFkr4Inaxp0GJUXC2uYMt38Ggl4bwMv7Tx+xtvq
+	 ybmrhEGVHEa7+MTkGxxpfJuRPetODR5dC9hx4c62yk4yH0+gNQb1up410A06/YimHwhS1
+	 sv48WVrgBdXQZKH0Tr+trgVpj7nQdlKpiVOQZDiuKnWof209XgLbrEC0bJRiutDIZlQ6O
+	 tVCTia1jtAYJIN4bN00DPXu7+GBxlcdVgFC8uLvuiyDkJOSLCc0t+0n2f5RUhCd+WvoGT
+	 jfslq1ABGzoKE3qafv0+J5XiW3Ue12aIIaQz9m/UOhqvvne1J+pkvL0HsEmVsJj1+qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="fuV/zPep";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 524A9606A327;
-	Thu, 10 Dec 2026 13:54:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 524A9606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TnNo0s1w;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D639606A31A
+	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 13:58:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D639606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=fuV/zPep
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A292E1476;
-	Thu, 10 Dec 2026 05:54:48 -0800 (PST)
-Received: from [192.168.178.23] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A88623F7B4;
-	Thu, 10 Dec 2026 05:54:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796910891; bh=V/bkc28xkmmjr8VUr5Bc2JGDZgZRSI5oyO6JHO5TOec=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=fuV/zPepKPW9AtwKwKnggXkkldvaV/iNRg+6fk+RINEyzi1mVH6XDhfRf/OEa8Mla
-	 9N+zJ+Vqs1yQ7WrdMIN9Nel6KiFWCj1LQSNCqkNWlT8zAdRAGMpuHlLac3a5NdJchY
-	 DdvxjLNQH/qldPXdPHhFpgl7JS+2nxp50xBQXPjY=
-Message-ID: <fe139625-2482-49d4-870a-71ae80ad491d@arm.com>
-Date: Thu, 10 Dec 2026 14:54:47 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TnNo0s1w
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so17957625e9.2
+        for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 05:58:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796911103; x=1797515903; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aQ3SQl6okTL4xhAE0SVXY7ZFwu58Se9hqJTOZhkr0/M=;
+        b=TnNo0s1wdZ4bGQZdP/lfm7yHopI89B4N4a/rviCnnhh+CexbF1cYGirikhVTzIjDsp
+         RyHKIuENxDjOUqW0L6anBnFdz0CheVXmWgXnS1PyEbx6LDlk0/12iY04ary/dtNt3UQ/
+         w5lusZ0ZPyKn15j6WwOabH8kBtEAgzZ9UiG1tL+FynLzXEN1F+0EMzKxQNeKliYdJtFM
+         NGhhgy+lXLGa1BDqhmdZpUaRKGW+arwiWerdIjauqJH/gsfEGFF9co0O8zF+0Ldqirr/
+         0DnYG6AQx0r5fesCXJaGkL5Rr4tPww7e/GkVblYEcUAxUu0kaZS04HIcv4oIvOslisZj
+         wUGw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796911103; x=1797515903;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aQ3SQl6okTL4xhAE0SVXY7ZFwu58Se9hqJTOZhkr0/M=;
+        b=JehZcTVNmx3KCV2/kurElwq4TM4wQJw8X4SXsFFKUKQSuOoSoc6qxuvqP7en/sY6A8
+         mMHiQjJXuUsLO6EHHPfLCdJXSlG6iRo1Yua7bzP3WyQSQ/4BB2+JEOaNluA+Qoy1I/5s
+         4vpzJ7skGdswrWFf85aGDI9xnGALCMCIsUWVk25dRmFJ7bn0VSswq4NVYaTYRkYYdkZs
+         L+jlDgNsbuLC7El7/+xtTZnT4vPXnsCW23R/63RYfZqMOULTTqH/d9k2bfvvABOLBFPo
+         tKitWfobth90hoq4weiI4NuHQTQf57icyqpmGV+WX6rbCni59EzESlYjTsUrhJ6OCEP3
+         fP7A==
+X-Forwarded-Encrypted: i=1; AL+hErG3yZ5Rp2eD8p17b8z6l6rGPGMiqEvaz8yO17kcWOODm4M4q3ozAEO1LXiqN4JWqsXfCbc4QA0nkAOp@vger.kernel.org
+X-Gm-Message-State: APuU4Z/QNGveIBN3dwwHqu/CSS4JlHki0dS0N8ena2rdFmP0V9/8YIqt
+	43i0KihDwBbSiKAzNaYnXLryFJWgMzwbPeY0IcK38EAILXWNK97+uOxe
+X-Gm-Gg: AZFdTZe9hPzuwPt9/cmohkIe7R8rfh+ZcmWNhF2I9ZZYdlxb56L8d19udvpGelb8LrM
+	evkdtdcPPP9tMaf9ijVjqlKjxqdLsx5+GPzPLFeAlVoOQCioWc4MBMkogep7XKyBP3CjNVXWKJx
+	KsSgYn9P7u0VififoJ3X5gMYJeFYjSrzSCVKDUlJzPMRYyHCqWRfBtBbMCYqlFoftf1131t054w
+	FjTD3AkTw9OYbrrWeyjVH4vNRhiuMJ4R6LV7QjGPUd0CShBgH0edsG5I750iqfXRwoNFd8CM5Gr
+	EF5pk62mI15HWr7H3aWRoy3fIXE0cV/yWOYoxqYu4AVwZX4E44mUMVQM52sSIfP6zVI735TF7OS
+	Xbbn0oBzwlOr5+wA7JqLoIBtlnkdp8mDKOeQ8MNTyR8rDhCWjbrlH9TAbAVw9sCrrkWE6lA8vRG
+	jiwzrU8+JV9FWZtr71tpA66HoVPwNFYP2YWnar109ssuAf3toxtei3ksZGg2bFgvSmwbTuZp1rr
+	IrwCnL6lbhy9GN7loVWN6LnIgMqjCHwN/40rnyf7Tu4+OYHRa73LSmtabsmkfgjOs3QuBFPY98C
+	IiVO6sbJAjjmzGUu7wroQf3TYaZwMt6VHCvIA1pnMVey/TzTF8wSOzfDag==
+X-Received: by 2002:a05:600c:c48f:b0:4bb:aa4f:c027 with SMTP id 5b1f17b1804b1-4bc0ec7006fmr117027995e9.0.1796911102366;
+        Thu, 10 Dec 2026 05:58:22 -0800 (PST)
+Received: from SMW032656.wbi.nxp.com ([128.77.115.158])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc22d52ecbsm26185425e9.3.2026.12.10.05.58.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 05:58:22 -0800 (PST)
+From: Laurentiu Mihalcea <laurentiumihalcea111@gmail.com>
+To: Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Charles Keepax <ckeepax@opensource.cirrus.com>,
+	Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>,
+	elena.popa@nxp.com,
+	cosmin.stoica@nxp.com
+Cc: patches@opensource.cirrus.com,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-gpio@vger.kernel.org
+Subject: [PATCH v2 0/2] ASoC: wm8962: make GPIO-based HP detection work
+Date: Thu, 10 Dec 2026 15:56:25 +0200
+Message-ID: <20261210135627.1031-1-laurentiumihalcea111@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -53,144 +103,75 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4] pinctrl: sunxi: request the per-bank supply optionally
-To: Yang Siyuan <hsyysy@163.com>, Linus Walleij <linusw@kernel.org>
-Cc: Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec
- <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>,
- linux-gpio@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261117091944.12082-1-hsyysy@163.com>
- <20261117231807.264348-1-hsyysy@163.com>
-Content-Language: en-GB
-From: Andre Przywara <andre.przywara@arm.com>
-In-Reply-To: <20261117231807.264348-1-hsyysy@163.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi,
+From: Laurentiu Mihalcea <laurentiu.mihalcea@nxp.com>
 
-sorry for the delay, somehow the original message never reached my 
-inbox. I saw the LinusW applied them already, but anyway ...
+Hello everyone,
 
-On 11/18/26 00:18, Yang Siyuan wrote:
-> The per-bank "vcc-pX" supplies are optional in the device tree: the
-> binding documents them, but notes that many boards do not describe them.
-> sunxi_pmx_request() uses regulator_get() anyway, so the regulator core
-> falls back to a dummy regulator and warns for every bank that has no
-> supply:
-> 
->    sun50i-h616-r-pinctrl 7022000.pinctrl: supply vcc-pl not found, using
->    dummy regulator
+This series contains a little bit of a mix of patches (2 features and 1
+bug fix) that are needed to (partially) make the headphone detection
+using the GPIO2 and GPIO5 pins work on NXP's MR-NAVQ95 board.
 
-And this in intended: every pin group should have its supply specified. 
-Missing this was apparently not too critical in previous SoCs, but in 
-newer SoC we hit issues with the voltage withstand mode being programmed 
-incorrectly, leading to broken functionality. For instance on A523 
-boards having the supply for PortC or not makes the difference between 
-the eMMC working or not, same with some board's Ethernet.
+A little bit about the setup:
 
-So I don't think it's a good idea to just drop the warning: yes, we get 
-warnings, but this gives an incentive to people to provide the right 
-supply regulator.
+I'm using a MR-NAVQ95 board. This uses the codec's GPIO5 pin to detect
+if the headphones are plugged into the jack and the GPIO2 pin to signal
+if a codec interrupt has occurred.
 
-> The H616 R_PIO is such a controller, and its PL0/PL1 pins drive the
-> R_I2C bus, so every H616 board hits the warning during boot.
+Also, the WM8962 codec has an external XTAL tied to the XTI/MCLK pins and
+is configured to use the FLL as the MCLK source.
 
-PortL is indeed the only problematic one: since that typically drives 
-the PMIC, and the PMIC provides the voltage, this provides a circular 
-dependency. We have this in the comments of most DTs.
+For this to work, I've confiured GPIO5 as a GPIO input and GPIO2 to
+operate in IRQ mode (i.e. IRQ function) using the "gpio-cfg" DT property.
 
-So if this somewhat unavoidable message bothers you, can't you simply 
-provide a dummy fixed regulator with the right voltage, to silence that 
-message? And document the reason with a comment in the DT? Should we 
-indeed do this for all boards' DTs?
+About the patches:
 
-Or does someone have a clever idea how to fix this problem in a better way?
+1) ASoC: wm8962: implement GPIO .get callback
 
-Cheers,
-Andre.
+- needed because the soc-jack core needs to be able to read the value of
+the headphone detection pin (i.e. GPIO5).
 
-P.S. I just test-booted my OrangePi Zero3 with vcc-pl-supply pointing to 
-ALDO1, and it worked without complaints, actually, though I don't 
-understand why. Have you tried supplying a vcc-pl-supply from the PMIC? 
-Does it really fail probing both the pinctrl and PMIC then, effectively 
-breaking the system?
+2) ASoC: wm8962: add GPIO interrupt controller support
 
-> Use of_regulator_get_optional() instead.  A bank supply that is described
-> in the device tree is still acquired and enabled, as it powers the
-> physical VCC-Px rail, but one that is absent is skipped without a
-> warning.
-> 
-> The OF-only lookup matters here: regulator_get_optional() also falls back
-> to a global regulator-name lookup, which could bind a regulator that
-> merely shares the name with an absent bank supply and is not the supply
-> of this bank.
-> 
-> Skip the free path for a bank that never obtained a supply, so the
-> refcount is only decremented when it was incremented.
-> 
-> Signed-off-by: Yang Siyuan <hsyysy@163.com>
-> ---
-> Changes in v4:
-> - Drop the supply_absent flag and the early return that tested it.  The
->    result of the OF lookup cannot change at runtime, so repeating it for
->    every pin request is harmless and caching it only complicated the code.
->    Suggested by Jernej Skrabec.
-> - Link to v3: https://lore.kernel.org/linux-gpio/20261117091944.12082-1-hsyysy@163.com/
-> 
->   drivers/pinctrl/sunxi/pinctrl-sunxi.c | 21 +++++++++++++++++++--
->   1 file changed, 19 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi.c b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
-> index 31cd142..1fcab0d 100644
-> --- a/drivers/pinctrl/sunxi/pinctrl-sunxi.c
-> +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
-> @@ -912,6 +912,7 @@ static int sunxi_pmx_request(struct pinctrl_dev *pctldev, unsigned offset)
->   	unsigned short bank_offset = bank - pctl->desc->pin_base /
->   					    PINS_PER_BANK;
->   	struct sunxi_pinctrl_regulator *s_reg = &pctl->regulators[bank_offset];
-> +	struct device_node *np = dev_of_node(pctl->dev);
->   	struct regulator *reg = s_reg->regulator;
->   	char supply[16];
->   	int ret;
-> @@ -924,12 +925,24 @@ static int sunxi_pmx_request(struct pinctrl_dev *pctldev, unsigned offset)
->   		return 0;
->   	}
->   
-> +	if (!np)
-> +		return 0;
-> +
->   	snprintf(supply, sizeof(supply), "vcc-p%c", 'a' + bank);
-> -	reg = regulator_get(pctl->dev, supply);
-> -	if (IS_ERR(reg))
-> +	/*
-> +	 * Use the OF-only lookup: regulator_get_optional() also falls back to
-> +	 * a global regulator-name lookup and could bind a same-named
-> +	 * regulator that is not the supply of this bank.
-> +	 */
-> +	reg = of_regulator_get_optional(pctl->dev, np, supply);
-> +	if (IS_ERR(reg)) {
-> +		if (PTR_ERR(reg) == -ENODEV)
-> +			return 0;
-> +
->   		return dev_err_probe(pctl->dev, PTR_ERR(reg),
->   				     "Couldn't get bank P%c regulator\n",
->   				     'A' + bank);
-> +	}
->   
->   	ret = regulator_enable(reg);
->   	if (ret) {
-> @@ -959,6 +972,10 @@ static int sunxi_pmx_free(struct pinctrl_dev *pctldev, unsigned offset)
->   					    PINS_PER_BANK;
->   	struct sunxi_pinctrl_regulator *s_reg = &pctl->regulators[bank_offset];
->   
-> +	/* The per-bank supply is optional, so this bank may not have one. */
-> +	if (!s_reg->regulator)
-> +		return 0;
-> +
->   	if (!refcount_dec_and_test(&s_reg->refcount))
->   		return 0;
->   
-> base-commit: 091b06388b117fefdcb63336ac09956a4914b961
+- needed because the soc-jack core needs to be notified whenever an IRQ
+was raised by the codec (which would happen if GPIO5 changes its state).
+
+3) ASoC: wm8962: fix interrupt mis-firing during runtime_resume()
+
+- fixes an annoying issue that would cause some unwanted transitions on
+the codec's IRQ line. This would sometimes make the downstream IRQ
+controller think an interrupt was raised by the codec.
+
+Apart from this, there's still an issue with the FLL lock interrupt, which
+I haven't managed to get working right yet. What I've tried is enabling
+SYSCLK after configuring and enabling the FLL but this doesn't seem to do
+the trick all the time since there's still some cases in which the IRQ
+doesn't fire. The datasheet doesn't seem to specify the conditions under
+which said interrupt should fire?
+
+---
+
+v1 -> v2:
+
+* removed patch 3 for now. Said patch was supposed to fix an issue with the
+downstream PCAL (i.e. because of the ~50% DBVDD codec IRQ line transitions,
+the PCAL IRQ would remain forever asserted), which, lately I haven't been
+able to reproduce using the NEXT tree. Still need to fix the FLL lock IRQ
+issue so will do more testing in the meantime and see if we still need it.
+
+* link to v1: https://lore.kernel.org/linux-sound/20261127170039.663-1-laurentiumihalcea111@gmail.com/
+
+---
+
+Laurentiu Mihalcea (2):
+  ASoC: wm8962: implement GPIO .get/.direction_input callbacks
+  ASoC: wm8962: add GPIO interrupt controller support
+
+ sound/soc/codecs/Kconfig  |   7 ++
+ sound/soc/codecs/wm8962.c | 233 +++++++++++++++++++++++++++++++++++---
+ 2 files changed, 224 insertions(+), 16 deletions(-)
+
+-- 
+2.53.0
 
