@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912954;
-	b=ff3V5D80KzfS80UklxFK2JRm0QiucQo9HmB8/UAD83iEcwi2vAT+Mu52W5zbGAzMiwTl
-	 uJO5Dix8/c0sKr4z/yd8LwQTXnmO4BekggosuC+rIe3flLTA6dAphlQSbGpHZ2i79fBXO
-	 VSLlpIoMt5U/fY4bBjlw1YWha8yBAvAce18Jjqx7520Nm/c//xo6n5lhbatORTmbhxFYG
-	 EOTi5oGwyA/j1VfpXn/F0jJZ9ebiXAIGgsrM+Fdlt+78fZdCElC5jol7po5CGXU3UWOnu
-	 rB3JZO/CyzLP4hJD+fUIne6ohXIXlkM5oOQUoBM7lPmwBVAMP7Poc3aQ+MQyjKxIFdA==
+	t=1796913153;
+	b=sSShPj6xTzP425R0akqVJUNt8HFnxGVEJjAMY1icxx87bcmpRoMIE0vPRDpNTqs0ZYbp
+	 GfhNFKbDZBczOLGLEHM958v4will8aYSExAP7rEZeGiVuxNUC+zyUVG2xuc076bJq2+MW
+	 nA569G7nntFz0sv9X20fxdN/727k61ptlR5TnBkH3FedvfZSo3crvJBF60BFuHotyBLzd
+	 UUl9k3D98lgOgdowMxpsxcBX/g6tT7DlT2d7xJQYruQG3/zDbUizpGKzoih29DgW9UqBo
+	 d0hiDTpOe2FbMpjIcnyniI93tmskYk5xX6WsMxJbjE/DcvW4ZMTDLew62wUyYNhrWrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912954;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913153;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=IZWx/wAklS03XfoLBextvSu1V+hQJNbqC9J9BQ1BFUg=;
-	b=FVKkdv3jgo5yFBKQc/kiZzP1/qC7GDZhLdWT/3g15GOpNKkX++rYji+Xr6cyezFA+eW2
-	 W3dzA75nKtciQj8C3mpaX9d7sz0p0Sa+Gf5ROEa9k22wXe7Z59DS1NyUsO76pSMuOWeoY
-	 JRBKWE7A++L9QM7+hSKig5qo7iZZCoPXkEh9zH9Dg0R0rmyJgKdC2T6ADlm9/QR1DWh/O
-	 c5WOOmCzKTyqcOjwonx3fbdGVLomFpTwUkK4mepF+Y8BQtJMK3wjpHrfkqUt654S3gcRs
-	 cvQ2Frj4/0gfejQWCLVJK+VVpdvq+oIGdbGmUYCcJHmLp5077rnKOe1GxofL3ApVEpQ==
+	bh=ijiV58pLm8g3lNLynPVQ0XOAObz5bGtbk8LAl+kV1VA=;
+	b=4wRRW+hFdNaabYlQKGDK8TFPE70QMVKN1ZvoEpaNQg8WVedr8w1vgTvdulnVSM2Y1awb
+	 ruzqKj3bw0xTmpqkRSAZ/9YxB9BlW0tBzKrmS6f+WN8fDI+9tK2uQ2/bHHigkYUQKoWgD
+	 ClUZ1zkVEomvaybhydpA7g3zXfXe962l0FUBzkDMcZa/+ZmGQPi+C+1cQj6j1/XELhtfZ
+	 In0p+vtj15NAfrHaYcIKZErgJ9/hhN72hufidp74LwrOyLF3/CJsvK8RmVYNk/Z9ftgTe
+	 ftJoyLA3R8RgrWbr6+NCubIVbmvzPo3Jy6hZUX0OBCMc4EXYQBAGPxVJl+bd1p6ga/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E1fmmwJZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OgzRZ9mF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 722AE606A33B
-	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 14:29:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CD37606A32D
+	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 14:32:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E1fmmwJZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 474FC1F00A24
-	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 14:29:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OgzRZ9mF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0610F1F00A11
+	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 14:32:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796912954;
-	bh=IZWx/wAklS03XfoLBextvSu1V+hQJNbqC9J9BQ1BFUg=;
+	s=k20260515; t=1796913153;
+	bh=ijiV58pLm8g3lNLynPVQ0XOAObz5bGtbk8LAl+kV1VA=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=E1fmmwJZZMwdIPWrzmM734kxz2e/Ky6JoW9rd6LYM6CW7IbtIuIxdGm9A38cUvA00
-	 d93pI5e298gYd1zg/KCiLx7j3ofgT7vMsiWOXRqcQN6oNa8FhL9a1sSBTPmL6rg97x
-	 GCUXkfGaZmRZgV6VNmcP7/DJeFmmEt7ry9hjzAsODzHvSu4o5u763lGY7jfGx7vIug
-	 65AlojC0UUdBMJHAjfXFZHwn9upSNzaQX+yhf8CyPr4lBIQcIs3QNUmaoJXDlJ5SW0
-	 4QwY3+JOMFgMluBqfu+CIRVcFcVqLM7IsDIY1xmKKcIEcGEdk3Uax85hSoX/XttE8N
-	 uWGdY0P39PhPQ==
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5be3ed646a5so2586534e87.1
-        for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 06:29:14 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH96Up32Uq6JC4oobnKlsO1dtLP+2QVTfD0emao5/0ixjH5zqAVFbHd8MQfoyf4LwLMmgOnXIOslDbs@vger.kernel.org
-X-Gm-Message-State: AB4q+uFMXicC+dSU4HCU17jmnfkdOweK9Q3hlwU1sChtrvbuV/+JQ/ui
-	NXUDTEtqnImhcNbCCkhZsOp73bgt9zbQY3wbwIjeQycO9bDR8eSVrdD9wWNjxB05yh39GKN7/zt
-	Sr1AiovszHkQYF3l4wNM/JO5KPRiypg4=
-X-Received: by 2002:a05:6512:2383:b0:5c3:8fd0:4b24 with SMTP id
- 2adb3069b0e04-5c3b4c3c0d0mr1671039e87.35.1796912953084; Thu, 10 Dec 2026
- 06:29:13 -0800 (PST)
+	b=OgzRZ9mF12dRwXeTsc5hFWdXyqoCmPwPsJdBFHTgb8gNpghOSDxZBU5EZDJ5BEPqS
+	 vxxXB80o4KX4VaARWhp/zSC9+06luZoHA/jq/7dUF+QUVAu4tlbNcXuNkzgJ+kx0AY
+	 RFllxVZ0XKySs0q5f3oRGMdYm2zPJaNFIMbtx8s8K6URlIDolyGsmyVDy3djaGjXyF
+	 X0krzA97wgZsmLhKDOCG1fLehNqszWnExZO0YGCNAL1Y0AK051S5uHsCRJu7xsfiXy
+	 1jIHjffHfwGyox32WWkKLO1LagPokGyuw6gYArXnhr5gcQl0O0NQ144Wa7L3rHJZlM
+	 Om22FqKbtLxhA==
+Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c39cf38c31so1550922e87.3
+        for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 06:32:32 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEBetyYvYOncA7+kbhUxtJokV79rM/dsn/F/EMTcCOoseQoojorB5C3mLTkLcrUzKeo9aMrYOsxayYW@vger.kernel.org
+X-Gm-Message-State: AB4q+uH5ptFuYAex2XslAdNZ8SIcPh9ZtMp5eTwJC9AL9XL3WzNgmcRf
+	d7ewpRV/JtOoE/0i50yOiqRdS95nvMNrEu4aWtYh3fd0u3OpoPYHy59O0GIXzx6ka4q3XCsAOor
+	ORs0W2CvjE6q761scaXEDvCHQRVGZsJY=
+X-Received: by 2002:ac2:4e13:0:b0:5c3:6bf3:3a73 with SMTP id
+ 2adb3069b0e04-5c3b4c805femr1387858e87.55.1796913151810; Thu, 10 Dec 2026
+ 06:32:31 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,47 +59,44 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261126-upboard-pinctrl-add-intc1057-intc105e-support-v3-0-81d35c9ba246@gmail.com>
- <20261126-upboard-pinctrl-add-intc1057-intc105e-support-v3-5-81d35c9ba246@gmail.com>
- <CAD++jL=C7qZhWJRsdDiPWGKJms=x4jr-D2P4boNUdyuu75J7Ng@mail.gmail.com> <CAHp75VdRjBwW69nQToTXA-8BKGFnqNN5nTYKMisRO44AbCQA1g@mail.gmail.com>
-In-Reply-To: <CAHp75VdRjBwW69nQToTXA-8BKGFnqNN5nTYKMisRO44AbCQA1g@mail.gmail.com>
+References: <20261206172052.3906812-1-irogers@google.com>
+In-Reply-To: <20261206172052.3906812-1-irogers@google.com>
 From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 15:29:01 +0100
-X-Gmail-Original-Message-ID: <CAD++jLmdqDyXgVRHNRrdLdJ8jSeUiif=6R=AcV0caUL6DpyGmw@mail.gmail.com>
-X-Gm-Features: Aa3M54rK9kHo5NfirV7uTq0epggDYPgMPr-I_3rBwEruA_rAumIlkdwHrCT3N_A
-Message-ID: <CAD++jLmdqDyXgVRHNRrdLdJ8jSeUiif=6R=AcV0caUL6DpyGmw@mail.gmail.com>
-Subject: Re: [PATCH v3 5/5] pinctrl: upboard: add device id INTC1055 &
- INTC1057 & INTC105E based UP boards support
-To: Andy Shevchenko <andy.shevchenko@gmail.com>
-Cc: Gary Wang <is0124@gmail.com>, Andy Shevchenko <andy@kernel.org>, 
-	Thomas Richard <thomas.richard@bootlin.com>, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Daniele Cleri <danielecleri@aaeon.eu>, 
-	JunYingLai <junyinglai@aaeon.com.tw>, Louis Chen <louischen@aaeon.com.tw>, 
-	BillyChou <BillyChou@aaeon.com.tw>, linux-gpio@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
+Date: Thu, 10 Dec 2026 15:32:17 +0100
+X-Gmail-Original-Message-ID: <CAD++jLn9gwz5yfj64LGgiRwVJYsw3AtSEGGN=PtOK2azqSXXmA@mail.gmail.com>
+X-Gm-Features: Aa3M54ojDJHZJKJocyqnPa3pPKBj-INsZPEJwEdZ7bnItG247xM3O1SUI6ZXGQI
+Message-ID: <CAD++jLn9gwz5yfj64LGgiRwVJYsw3AtSEGGN=PtOK2azqSXXmA@mail.gmail.com>
+Subject: Re: [PATCH 0/3] pinctrl: Set missing .owner = THIS_MODULE in modular pinctrl_desc
+To: Ian Rogers <irogers@google.com>
+Cc: =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
+	Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Neal Gompa <neal@gompa.dev>, 
+	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 6, 2026 at 12:25=E2=80=AFPM Andy Shevchenko
-<andy.shevchenko@gmail.com> wrote:
-> On Sun, Dec 6, 2026 at 12:12=E2=80=AFAM Linus Walleij <linusw@kernel.org>=
- wrote:
-> > On Thu, Nov 26, 2026 at 4:10=E2=80=AFPM Gary Wang <is0124@gmail.com> wr=
-ote:
-> >
-> > > Add support "UP Xtreme ARL","UP Xtreme i14","UP Squared Pro 7000",
-> > > "UP Squared i12","UP 7000" and I2C/PWM/UART/SPI pins mapping data.
-> > >
-> > > Signed-off-by: Gary Wang <is0124@gmail.com>
-> >
-> > This is in series with Intel patches so I hope Andy can pick this one
-> > too.
->
-> I can do it, but they are not under Intel realm, it's related to
-> specific CPLD on the UP boards which are not made by Intel. TBH, I
-> prefer not to mix it, I picked up Intel stuff already, though.
+On Sun, Dec 6, 2026 at 6:20=E2=80=AFPM Ian Rogers <irogers@google.com> wrot=
+e:
 
-OK I applied this patch 5/5 separately.
+> Ian Rogers (3):
+>   pinctrl: apple: Set pinctrl_desc.owner =3D THIS_MODULE
+>   pinctrl: max77620: Set .owner =3D THIS_MODULE in max77620_pinctrl_desc
+>   pinctrl: bcm4908: Set .owner =3D THIS_MODULE in bcm4908_pinctrl_desc
+
+I applied all three patches.
+
+> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+> prerequisite-patch-id: 966f215f53d656dcba12a732318ffa81f727cb40
+> prerequisite-patch-id: 4ee682f4a68b627e44d1974ad553f2575020cb9d
+> prerequisite-patch-id: 26f9350dcd783c8ffcac88f7e3e2f1d028a199a5
+> prerequisite-patch-id: 982ad0108955f86a3cdc1e2cfe8e15dd9574f8b1
+> prerequisite-patch-id: 78896b3cca0ee57ee1f3b5e933db6f5418ab9733
+> prerequisite-patch-id: b9293b0b5bca13bafa0bf5eda354a710215d8ebf
+> prerequisite-patch-id: dad780e4bdec405329435dd8fbadf4b4b7ba5891
+
+I'm not a computer so I don't know what to do with this. Let's see if
+it survives in linux-next.
 
 Yours,
 Linus Walleij
