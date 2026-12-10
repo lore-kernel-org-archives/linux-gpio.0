@@ -1,86 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914287;
-	b=iH0ey7F1E3Way6kmmlJC2096id2iJFJbEad0kkrEqZsdxU/0rR5QPUVOFzbYO+N41FkK
-	 THRzo6JCd+0Hm8jVF2VLCyxwQiSmhhr4meXjVQVnNr8q2/IwQKcFWh3dmExM0bjzFz9Hr
-	 5MHmnbmpLdoRmWM7Iqrq6OEAVUWI6X0ihOdAJLvEzqTj4UsZ2kMMhxKIC727VbAd7JiwJ
-	 XYPkjqBBsbFNporaNs3SFQiLFDwljeDmwUk1j7F1IC93EVkMia/lHO2loq7bAKXFpbS2k
-	 4qk+yuHncXbQEg55RuN92c7dc+kLuT0a67YFie23oLJLxvLEEpn9jCPY5NST0RsBhHQ==
+	t=1796914808;
+	b=ghE15s3FgxXWxmwSOciPXZ4dXl3+N6kV/dsOp7IiRURyY8/bQy/nefCfFbZaTDSaXtjj
+	 WbqgShOppzY+ULU4Ti8nU/Rj2qGJUhML46NDBqRN2Xsetauk17UYT+7TsMPWESu1mmMRG
+	 HBHFEiz83lcBvw63KoD2M1qgqqI5uvU/XF832CD6ZU5hQ18OithhfRq0+1FgO7xaCE2Np
+	 DxqT+sLSfAZvmZLpI3k7iq4UNE1xSmMT793mBzzaLB/iIvL4vCWhK5bGVV6+E84HLhPs1
+	 RM0aD6IOzhnqFgixosqRPql8yanZRlkjsPk0kfNvrlIf7v2MRDvRB5FEdc9snsmC6hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914287;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=8hBPQ47j+7Du8A3LwKdym4IjX8DsfFIZtJo5KXO225E=;
-	b=QWqjqqSmBbtMjV2EhNXBL0Vuaa3Ec2I3sN90kpNiftufv48eGm059cBKPyKSC3/GX9Jv
-	 Tk40KcLP4NGALR3kiAzyFHmdK77j8+oONbC1oVox1yiuzhyvUoY1ja7nHxVDT7zyU/VPH
-	 /zApUl7BrghwhzFuvAt/sBo9VEFb5R8vTRsuqA4cwW2TcWOQ50q6ooEkQ2IgWfBcxjOSA
-	 ruG2oNcapKynntMg6Qc9YHUEK/4mpkNRJVjiyu+5RCnS66EC4wugJAzIol6CPHL+OOxa1
-	 rM4VqWSiwrKHnhd+N5hKLvPt+nTFy1RqKGjA8lKGNY2ROy42CImVMKbqYRNTKw7Zavw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914808;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=jXkNycrd5SlaeLWWk4MZbrwOH1S6zN+CKD0Vq+m2IHE=;
+	b=kZ9l6UwR/o1jDqCNmSgy2RMiNCju+a9+2Kiv7vUJLs3m4gNo0CX7vV4OPcrjMcHlEyzt
+	 dy4iWRuRobhD8jDNWrOaRWC+o0ICggX6+JnuCIMy9qY56mj3UTl1OfL46FCXsVxynjCmE
+	 SYdZdLmOwZreKABb0TmmLYuph+MEPaN/Pt5Is+IL6wlYq4+gnCpex7J+KqsVgGF2JmnRf
+	 Gxi3oIlzLEuNXoJe/sTIiIO8x3NLCMS3Ft1ICCWNrV3AicynEx8NF+Jy5d1VnFBv20Z+S
+	 QzvPOuH9q7hEzxM5UQD+UcDJuagTMZ2WC5j8k5TW8GIsS5g8DEF5g1gdtmf2eyXQ+5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M8ZcvqdZ;
-	arc=none smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VI/9GCN/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52F7C606A31D
-	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 14:51:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52F7C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E4FEB606A331;
+	Thu, 10 Dec 2026 15:00:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M8ZcvqdZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796914288; x=1828450288;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=8hBPQ47j+7Du8A3LwKdym4IjX8DsfFIZtJo5KXO225E=;
-  b=M8ZcvqdZk32nUfJ5qlxY7algn4pe8y7DQSNKAm/1KnSbmyY5xtx7/uL4
-   IagDANHcaqiK/8aHt+z93wQ6ThsGXYlb79ghCeCOu5Q4eaVlZHb8AJBD0
-   yE4/exDw9idKUXt3dMIhgtGnOU4n7kwF6wtUh7bFyzPQjrk8Cod9ko67r
-   nf4Udoc9lgtTwLnmdtfBoHKlyhfIFrecHjMRhPnHhWwygCjx6/gqdVTCk
-   KUOcC/AvB8VChsJj6HZoGiQaKYP7qAZzokV9wk5xtbwngipzN2qF5zFYJ
-   2m1sZMVKpZ9ALEk25gmj7SwvvKD4VuR20idODDfNywZT8/hP8W2lHAVT7
-   w==;
-X-CSE-ConnectionGUID: HNA8s1fGR5Kmj3Q0nNwzug==
-X-CSE-MsgGUID: lbt8kXXjRuOvBJwuntZVHQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5836168"
-X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="5836168"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 06:51:27 -0800
-X-CSE-ConnectionGUID: jPNH0+cbQH6yySCFFu70+w==
-X-CSE-MsgGUID: sp1CEq+dTAWq9A93jSJXDQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="15489715"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.253])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 06:44:24 -0800
-Date: Thu, 10 Dec 2026 16:44:21 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Michael Walle <mwalle@kernel.org>
-Cc: William Breathitt Gray <wbg@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Petar Stepanovic <pstepanovic@axiado.com>,
-	SriNavmani A <srinavmani@axiado.com>,
-	Prasad Bolisetty <pbolisetty@axiado.com>,
-	Tzu-Hao Wei <twei@axiado.com>,
-	Karthikeyan Mitran <kmitran@axiado.com>,
-	Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>,
-	Lee Jones <lee@kernel.org>, Long Zhao <longzhao@ambarella.com>,
-	Joseph Telaak <joseph@telaak.dev>, linux-gpio@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, Long Zhao <zl020895@163.com>
-Subject: Re: [PATCH v3 03/14] gpio: regmap: add callbacks to handle IRQ
- domains
-Message-ID: <axq6xfkuF695Abfe@ashevche-desk.local>
-References: <20261209155314.2686390-1-mwalle@kernel.org>
- <20261209155314.2686390-4-mwalle@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VI/9GCN/
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 95BDC1F00A1C;
+	Thu, 10 Dec 2026 15:00:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796914807;
+	bh=jXkNycrd5SlaeLWWk4MZbrwOH1S6zN+CKD0Vq+m2IHE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=VI/9GCN/348Ith0Z9C1jo5ymEc4iyUK/ON4fHJfy0pIB3fhwBFP54ZKDhKBm7auzl
+	 QNk/FRG6bn5ykMRWD3EIr22rwDUsFTieEE6YEP4h/FJluXuhPNQO39SXhQbqYdD0ql
+	 UW4uGuM6XMDkYCHXc91NPClX5ZdE3XnwEhhaL+BrC1OR3QZ/4bodX+tuwAeUYhVWSz
+	 bVJA2xb/6hi07EZrCicXgkWcwiXclJYWB/bt6eR1ymkL5BavmzzR/TVSW3y1e1ckso
+	 as2kmZCcPYQz3hooDZ2irpJQzCnc85X04C0Ods2OSZxjeesO3eJ4QEEzz9AkzZtszA
+	 xxBskFhdwHrpA==
+Date: Thu, 10 Dec 2026 16:00:03 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Chen-Yu Tsai <wenst@chromium.org>
+Cc: Linus Walleij <linusw@kernel.org>, 
+	"open list:GPIO SUBSYSTEM" <linux-gpio@vger.kernel.org>, linux-usb@vger.kernel.org, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Subject: Re: GPIO_SHARED_PROXY default m?
+Message-ID: <ffoqr6mve6fh3btfob5zffakx7w3mnhmb3no7emgxtihghossy@khjz2wsezkcd>
+References: <CAGXv+5GFRCvWf7ahXyGcQHhth2yyOfGuknV1MM5-L2HjEQ4-Ew@mail.gmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -92,36 +59,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261209155314.2686390-4-mwalle@kernel.org>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+In-Reply-To: <CAGXv+5GFRCvWf7ahXyGcQHhth2yyOfGuknV1MM5-L2HjEQ4-Ew@mail.gmail.com>
 
-On Wed, Dec 09, 2026 at 04:53:01PM +0100, Michael Walle wrote:
-> At the moment, an IRQ domain is attached via config->irq_domain.
-> This means, that it has to be created before the gpio_regmap_register()
-> call. The callbacks of the IRQ domain might use the gpio_regmap_*_irq()
-> functions. Consumers can already use the domain as soon as it is
-> created and this creates a small window where the callbacks dereference
-> a NULL pointer.
+On Fri, Oct 16, 2026 at 12:52:04AM +0900, Chen-Yu Tsai wrote:
+> Hi,
 > 
-> To fix this, create a new create_irq_domain() callback, that is called
-> after the gpio_chip is added.
+> I just ran into some issues with GPIO_SHARED_PROXY=m and onboard
+> USB hubs with shared reset GPIOs causing infinite USB hub probes.
 > 
-> Also add a remove_irq_domain() callback, which is called after the
-> gpio_chip is removed and before the gpio_regmap is freed. It is supposed
-> to dispose the IRQ mappings and remove the domain.
+> My device has a USB 2.0/3.0 hub connected to an xHCI:
 > 
-> Also ordering of the resources matter, so we forbid any device managed
-> resource handling. Any resources allocated in the create_irq_domain()
-> callback has to be freed manually in the remove_irq_domain() callback.
+>         &xhci {
+>                 usb3_hub: usb-hub@1 {
+>                         compatible = "usb5e3,620";
+>                         reg = <1>;
+>                         reset-gpios = <&pio 44 GPIO_ACTIVE_LOW>;
+>                         vdd-supply = <&pp5000_a>;
+>                         peer-hub = <&usb2_hub>;
+>                 };
+> 
+>                 usb2_hub: usb-hub@2 {
+>                         compatible = "usb5e3,610";
+>                         reg = <2>;
+>                         reset-gpios = <&pio 44 GPIO_ACTIVE_LOW>;
+>                         vdd-supply = <&pp5000_a>;
+>                         peer-hub = <&usb3_hub>;
+>                 };
+>         };
+> 
+> I have:
+> 
+>     CONFIG_USB=y
+>     CONFIG_USB_ONBOARD_DEV=y
+>     CONFIG_HAVE_SHARED_GPIOS=y
+>     CONFIG_GPIOLIB=y
+>     CONFIG_GPIO_SHARED=y
+>     CONFIG_GPIO_SHARED_PROXY=m
+>
 
-Okay, this contains some temporary stuff, but the series converts all users and
-kill it.
+Would the following work?
 
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+diff --git a/drivers/gpio/Kconfig b/drivers/gpio/Kconfig
+index 221f48e6c2768..b9fc4c1891268 100644
+--- a/drivers/gpio/Kconfig
++++ b/drivers/gpio/Kconfig
+@@ -2224,6 +2224,7 @@ config GPIO_SIM
 
--- 
-With Best Regards,
-Andy Shevchenko
+ config GPIO_SHARED_PROXY
+ 	tristate "Proxy driver for non-exclusive GPIOs"
++	default y if USB_ONBOARD_DEV
+ 	default m
+ 	depends on GPIO_SHARED || COMPILE_TEST
+ 	select AUXILIARY_BUS
 
-
+Bart
