@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942216;
-	b=PKfNpO90a0ODnU/pyf6h55arD/76hOOnVWVKewd2ADfmUEyV3G7X6Q/1DaUyYfc9opKt
-	 W6+/5bGV1D71rNQ1NmAXwXpxlw6ECkFXk1vJG+ayaajhA1yJqLupLpMh5eHOJhAMA3xIc
-	 a11e9ff0YkH+0s7Pplyya9p7bWiISXeS/JqVornXZlo2t2LzmaqFhJnr+k8yzbf7BlEFJ
-	 fxhh0jx0ddDOf2ZJrAsXSBLeCzOWZDWyl/nC3mSJgM/01pgE8Y/ZsnRAvfgWxGrLm4fqZ
-	 OrivDkJyUpFj88o0mUo0oe9rUVKKQDWVnzkEMHo5Ve0nVqKnYtSwr66vYQE9IDsTfig==
+	t=1796942407;
+	b=cvZqr1vMS+Znz2CjXSKeG6GMe1bYV1t5vJ1rCAKsxlU71Bemcl99xTU7bYI6joHgluZ3
+	 R6645FiBvD8QELd/fwhTXgnbww6geE8sjhFCsQJ07kXzVQrt9EiiXamiyOkfGpL4I44FP
+	 6mY3enrMnT8BnjL2bdtnKgRlJ4SBzyBXHWdBNqsUwLoLpBNTGg4fceWGLbYT9IdBffa/S
+	 xQNrkwy6m0gJXrzn02ZMah5Kb9Q69XwCKkMkq4abPSnZn6EkXSpNHaQidgJAHq0+k345t
+	 4ek8wiGfzL1bWh60KEjFWdqDxrwU1lLLcY/bGtpzQWStYqTxQ4JDNwjnYEb7ZnUr43Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942216;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942407;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=8VT2XTH4b257jUKM9vcw7rp30n3gbRDm8O+EYj41kNk=;
-	b=fWgopU3d1DeWVAW/WecDMZc8O4jV8s2sjk0yS8VcvPRMaPZtjAw6hjQMaz7K1Wmks+g7
-	 DwTNuaaBXvbamgLP9ijhYYttnYWozwv26dgm8lBdkqJyymwSKkAMlvexJo9lp9k+PTYbg
-	 bPs/zwioJI5ogI1XFIvMLtkzj5TbS0R3WLgdf8jqIu0zLg1WRjOKF77ZyIO2eIeRg9rY1
-	 74F3416UK08fnsgwLhWrffBX/W22tlf8taRnWJBCYLJhC4xZyQxw86J9bwS8Rr3l7D9I0
-	 uKi1cL8XfNBsc3ULQWuRCxUfYIxgqlmbAFQ3nND8aSo5NHmJ4z3w6CUsvUL1Ar+JuIQ==
+	bh=+AAK2oWnVnx/V7YB+t4on5L74clIOvXSbcxnOpWA2+c=;
+	b=ilgQ/No/U8TtWnuyFgprMjJWsITyvQY99MX5atvHuVQt6nlvHRjnGsjwMsTXLLC/T6KP
+	 Qgz+OHPuaFfacEzTyiKr9J1ZVY0MoKgV8gkjJte6B5oRXW4aHKnR8IECjjBUJLjFJ72D5
+	 u+2yULjy/hdV0ZbcolQB9Hq7KvzrLnnbCKRMM9wx70nddNq6BZ5JI0UUl4hVpdOiOIObA
+	 eF5a3J+BVZKHssKJRN6pJ4q/5p7DH1SxKMC9EHkK6EIoykbBDoQGJCG/mZhge5l3+7dt2
+	 Br6pSFJgkOdroXBjcwcnUpE8MVKulm3Jy4nXrmb7J+xvGZAtMIHhiB5jWvLbE++U3pA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KNrRs3KH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XdmQu/rm";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A68C0606A31A
-	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 22:36:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A5E6606A31D
+	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 22:40:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KNrRs3KH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B3031F00A10
-	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 22:36:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XdmQu/rm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48F5A1F00A13
+	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 22:40:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796942216;
-	bh=8VT2XTH4b257jUKM9vcw7rp30n3gbRDm8O+EYj41kNk=;
+	s=k20260515; t=1796942407;
+	bh=+AAK2oWnVnx/V7YB+t4on5L74clIOvXSbcxnOpWA2+c=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=KNrRs3KH0NQpJbQtpAg+SaUIMyh/zvLDly78IHZOPCJFVXu5VOOmatvUDip3m6lda
-	 8Yc4D1LLtci+Ulkjinx/TOhzPI202QMwrBpRxHbtdnrZxPlyTCt5+ydk18TI/nq9Lq
-	 RkY/vqcWk3E9MPGoIDAi28eY38Ox4rDxlbEyl6aRLZSq+BOER10Y/FhGkQa2oTD+u7
-	 jxVI1nJnTPsRWzWKkUOLN2RMC5YG5w/XVnPLJmCyQOkA3JeyNtgJrpRe7SpAySmxM2
-	 Vye5w0n6h05pvGQx7AI+/7CjzLp0BUR5GPI/ULjV7PzZ8P922IhafzF6v1lqXdk8CE
-	 +F2voejY768hA==
-Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3b00804c30aso953061fa.1
-        for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 14:36:56 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHWdZlyZkOwL6gXKADcwjLbWftfubK+RzDiPpK2gqQPWqUd2Kdq4dRHIyNcc2v2sSyUoCXLVlvDiyF3@vger.kernel.org
-X-Gm-Message-State: AB4q+uHoLGsbHJDJF2QuoNMSipWdtAsa6uD2z8VWXuGwbrrtlrXFpYJs
-	SZqoVK/yeTy0mazUiPlmebWeKqPPpAzkj5cTTMtYMbV78qgTyTwfGeQ8vdU7GQgVQZ6XPJCzMi3
-	1PlfFcDnmlozbLJXXOo53124FbtHu9Bs=
-X-Received: by 2002:a05:6512:ba9:b0:5c3:9c32:696a with SMTP id
- 2adb3069b0e04-5c506e6caabmr18087e87.32.1796942215029; Thu, 10 Dec 2026
- 14:36:55 -0800 (PST)
+	b=XdmQu/rm9V8yZOaJJt5odNO9nifXd0Cj0qPRrfHJnQgrNxOvD/Z9RoFpUQmfB9e6z
+	 R7rWYulhe3ZQuyqPxDIxVYZb5j7GGfUcN2UexPJeROZzxC2YDgW3qfAvIQWmXFMDUR
+	 XxFpGk/y94O9uRFFWD+Ip3BMKKQv9kDD4aoOQqtqixronHoId11w71r9ty0ZF+bHhD
+	 gBVQAMZGWR1WjgC6FwVFaoQgy+9Pyssfy+VehICtmrNRMlIXmL1KB9K2n7ijCy9TGD
+	 rM3ilHadH2KX5TkcNomLvbA2pX2Vcy5CvYd+xn8dRuoLNHykE5lCvpyv7Hm7aukQAu
+	 K2B1/+Zoisq8g==
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c3b24a1eafso189859e87.2
+        for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 14:40:07 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG6eFOVu7fX/aMLPHsxPDEzMb46kw9MIbkYaQFqqO4Lzwp5J0bbeZ1HCDdTXSfNfFrhISvBuCsrp8MI@vger.kernel.org
+X-Gm-Message-State: AB4q+uFuRq5imUcdqtAtpYQo0URMxKdwz8ljTDh3oC7oxK82KCR3JQsH
+	+aG+Ex0Cps/MQiLAybgXjfLxHJBZEm8rJU5yJgyljiPfmiyNQCTo3WiEskXZl0P/bKO1z0iEZ58
+	pxZZ56yscFkvjZ3bUieKwOERuwYYfVus=
+X-Received: by 2002:a05:6512:2244:b0:5c0:a4e:5ceb with SMTP id
+ 2adb3069b0e04-5c50555cd08mr156342e87.42.1796942406066; Thu, 10 Dec 2026
+ 14:40:06 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,57 +59,42 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209155314.2686390-1-mwalle@kernel.org> <20261209155314.2686390-4-mwalle@kernel.org>
-In-Reply-To: <20261209155314.2686390-4-mwalle@kernel.org>
+References: <20261208184412.470788-1-andriy.shevchenko@linux.intel.com>
+In-Reply-To: <20261208184412.470788-1-andriy.shevchenko@linux.intel.com>
 From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 23:36:41 +0100
-X-Gmail-Original-Message-ID: <CAD++jLmx=xYwdsvbuMMvZ_knweMm2MQ3iwZyGvKbwb-6eEWbvA@mail.gmail.com>
-X-Gm-Features: Aa3M54oRoitKvaVy5oIb8zGJvq6nTtE0V07r5Oiw96T2z4aesYHms23XQSFao6I
-Message-ID: <CAD++jLmx=xYwdsvbuMMvZ_knweMm2MQ3iwZyGvKbwb-6eEWbvA@mail.gmail.com>
-Subject: Re: [PATCH v3 03/14] gpio: regmap: add callbacks to handle IRQ domains
-To: Michael Walle <mwalle@kernel.org>
-Cc: William Breathitt Gray <wbg@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
-	Petar Stepanovic <pstepanovic@axiado.com>, SriNavmani A <srinavmani@axiado.com>, 
-	Prasad Bolisetty <pbolisetty@axiado.com>, Tzu-Hao Wei <twei@axiado.com>, 
-	Karthikeyan Mitran <kmitran@axiado.com>, 
-	Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>, Lee Jones <lee@kernel.org>, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Long Zhao <longzhao@ambarella.com>, 
-	Joseph Telaak <joseph@telaak.dev>, linux-gpio@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, Long Zhao <zl020895@163.com>
+Date: Thu, 10 Dec 2026 23:39:52 +0100
+X-Gmail-Original-Message-ID: <CAD++jLnSZZhL29_L7_yEeUgkDn4h7GzDcKCMmoUxYq8cAyneyw@mail.gmail.com>
+X-Gm-Features: Aa3M54p9JiF5RvC6mfuj5R5o3X8fWmFhfBxuLNaDYAPg7mRuaaYNo5cAf0Zo5Xg
+Message-ID: <CAD++jLnSZZhL29_L7_yEeUgkDn4h7GzDcKCMmoUxYq8cAyneyw@mail.gmail.com>
+Subject: Re: [PATCH v2 0/4] gpio: Unify the GPIO controller node check
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, Lee Jones <lee@kernel.org>, 
+	linux-gpio@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	Bartosz Golaszewski <brgl@kernel.org>, Jacky Huang <ychuang3@nuvoton.com>, 
+	Shan-Chun Hung <schung@nuvoton.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Michael,
+On Tue, Dec 8, 2026 at 7:44=E2=80=AFPM Andy Shevchenko
+<andriy.shevchenko@linux.intel.com> wrote:
 
-thanks for your patch!
-
-On Wed, Dec 9, 2026 at 4:53=E2=80=AFPM Michael Walle <mwalle@kernel.org> wr=
-ote:
-
-> @@ -545,6 +556,16 @@ struct gpio_regmap *gpio_regmap_register(const struc=
-t gpio_regmap_config *config
->         if (ret < 0)
->                 goto err_free_bitmap_output;
+> There are handful of drivers perform the same check in different variatio=
+ns
+> over and over with a potential to make subtle mistakes. Unify the check b=
+y
+> providing a new helper and convert a few users as an example.
 >
+> Changelog v2:
+> - fixed typo in a new helper (LKP)
+> - fixed OF node cleanup in gpiolib-shared
+> - collected Linus' tag
+> - based on previous patch against gpiolib-shared
+> https://lore.kernel.org/r/20261208171828.403210-1-andriy.shevchenko@linux=
+.intel.com
 
-Maybe insert a check here like this:
+The series:
 
-if (config->irq_domain && config->create_irq_domain) {
-     pr_err("passed a domain and also asked to create one?\n");
-     return -EINVAL;
-}
-
-
-> +       irq_domain =3D config->irq_domain;
-> +
-> +       if (config->create_irq_domain) {
-> +               irq_domain =3D config->create_irq_domain(gpio);
-> +               ret =3D PTR_ERR_OR_ZERO(irq_domain);
-> +               if (ret)
-> +                       goto err_remove_gpiochip;
-> +               gpio->remove_irq_domain =3D config->remove_irq_domain;
-> +       }
-
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
 Yours,
 Linus Walleij
