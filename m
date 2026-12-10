@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911359;
-	b=L+90LLgKxQeRvXV7cdOvPzGHp/dSk+Pu4Wd8aJG9QfHeQiXGZZ54GgNnGLgTDKQc4B1X
-	 6Qz6jr4blgdKDdDRSoDA8Q3QgBYdkYQHeBZlNKJX5oq/eL7ve4tS35iOqwj+Z3NIMF127
-	 YHcdm6ZlRhvyzwsMW8qcB3IuTu8XaDnEC6maqHaAy0gIh0eXlyrRzEjpjZF7w9lG0xpJD
-	 RCukxwmZU1OID/Y/1dgdTkHGoNEtH5tlgsIee2kyz2K9lprMrDCmF9NuBL0cIx/Rs2BtC
-	 2IKCYbsJrSrf/92MxqsZVmqz7NylDaRrdI1ZjUwuv77sE2/YDbl6D1zwHJ6NezS0raQ==
+	t=1796911413;
+	b=RyBcoONXmBbqRDwvhKr6JewwHXwVUUFM0NPI5AoD0rG1w8m7u3H57+ru4euCVTJu6q3/
+	 9wmvnFAyxWC6gwKf803DUcXilEpK+aCozqLTId+pFt0ak9v0WlyqtFL7P4fHVaVXPK1CG
+	 rXGcuKVJh2QItICuBlLdRSgEpUF41WAGrDXRYO9iCJl8BNGJQAIA6yaWW56MeKDcLUjcB
+	 KDorWBvr9DC6tfDzaJhzSW4jX/BKESEL+VqWx0M76TuM/Fte8/fJdL4wreSQUEMAQZdzd
+	 +qxLiMFRyRUzv2XmozpTCq1mGbY2pr169PCa91t7hwtf6+/R0cFJVzOJorw7n3nkFww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911359;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=cn2AKSHNIb2VECaTDnxfWp+KVoM4XmokVvQ56GeIbj8=;
-	b=U8LGruv1ETiRtvAKQlOeeUsFcZ9McFFvZB+NgLbheGQeWMfGq6QIi4H4V21FYTejReDQ
-	 h4JGGtjCtISGqeIuNwtwCylQf8wUcHxS5UhgZrkt1zp7MG4WUgpGAPEtX8wnvwzXtMRwd
-	 DKM88a2fqPo1pKjltXL4eRDSI5OFBImeLuTiMXpbP615BVOtNQd8cxoEmJIZpCduLv+MZ
-	 xtFdHuIVTrx+z4eMjMvVDSXnCALS81pRTdE7y3uRPFAWHEwpf6ANGKD+hTlqS42yhUiyp
-	 DzLwW/55b0rumFa8NiMEJlxbJ64QPHlAYq9/n9MmH1+RCC+U7Zc/YgpfUvrUXLPMSyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911413;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=fFOTZNwUT0pq0KvTKU7AocEMXk80wz6aP4NhrLSdVRA=;
+	b=K2uy8gVTLFMoOjwKjPPh5ANn1+j5WpxuKEgHeIYMJst1sJ+viNn7WhXh82ewQg5qiyyy
+	 UQShgWZ4SWhkBRk7dKAJAl03i7WiSFeNZXMD6sQgoWkAgMHXfI4z3rpD5he13c7nV/sGY
+	 xHnnR8Mbu4RhzSMwsjzxJx1M5IN3ThMjRM/TMmoAFpF0z4cHVRfFSVaPJuKjjVUwuieO7
+	 fyIfhd/vcKzUYhkKJX4bePo656j3ika0s3iUorYE/QeVZce4Da3J6sdQ9KKHM2qjcn1Li
+	 xBShI62tl1rzzgf0K6XxVhR9cfavD/5oc49WZPsH9TPSMg/RVw7osMtldFbdYYG8hlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CStF3OYD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jzuqop/b";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2169C606A327
-	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 14:02:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id EB4F8606A31A;
+	Thu, 10 Dec 2026 14:03:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CStF3OYD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD6D31F00A17
-	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 14:02:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jzuqop/b
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 01D8F1F00A10;
+	Thu, 10 Dec 2026 14:03:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796911358;
-	bh=cn2AKSHNIb2VECaTDnxfWp+KVoM4XmokVvQ56GeIbj8=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=CStF3OYDAitKqoE9TsspWLsFkFCNcGnXWyZyRgCgPB5Mblo3+lc8E9bdF21XST2Xo
-	 +HCzDJuL+fuWGlbm1XXCoCiAUpgrkSu5g6BA4a8ojd/YzjK6vfSLrc2BydWM8a6UD9
-	 D4nCWFV9SUTD/xG/6P2p8zFcJTcDTH8Uf16Ca+4gt9BaZ2N0RRCcKn1tGbEYw5uEQG
-	 ouMA83seG8FbvyNWMaGgyjg1vgyA2xzWzibvIgh++1J8g6zYEKdSdZbBrWIltiGgtc
-	 MDLFfOYdRM02B0bHzMlWoHZCeytWXk6J7Y7HOKDc5VOTdSnytVOwKDwn8LnVFGQx/k
-	 EcAUZDmg6tmrA==
-Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3aff917a861so19564211fa.2
-        for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 06:02:38 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG4oI900Od+Dw10Ds4BcCV1tNrx2Kq6nz5WIve/M5t8KsFp1EZZpfQR0g9cmpHrwSpvFEvn3G9SCWNG@vger.kernel.org
-X-Gm-Message-State: AB4q+uEPTyi4EhYad18ebe8m73rfMV3vmmSmaMmUKfUgDiuEKui85sZq
-	g+0lwHTpq1TGRzjxjuhE/y7MWHx8WBWjZ26iQKWnfObmNXeZALuUEOnHDSHn2FB2YIoZeIqa6a6
-	QSwaQ3ginGisV/low64Nz2DzDHLph9rg=
-X-Received: by 2002:a05:6512:3a8b:b0:5c3:a2dc:172f with SMTP id
- 2adb3069b0e04-5c3b4b2c94bmr1521458e87.14.1796911357681; Thu, 10 Dec 2026
- 06:02:37 -0800 (PST)
+	s=k20260515; t=1796911412;
+	bh=fFOTZNwUT0pq0KvTKU7AocEMXk80wz6aP4NhrLSdVRA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jzuqop/bSwb6ElK7/ttjl3bgEZGakjwsYKd3aH/+7X7GIO6Q3DtPLhxI4mU5Vl3AQ
+	 MUsHRYDvTQJUng2xdcrK6ftabvxi1xlXtMNMQweIBFYgQ19ElpC6w6k2BvPZ6cbjmN
+	 +kWA8dd7Ix95qO20e9slL84VFDebYKxgIIsvoTe3iUs8ASax5XUxiCguhaGtHv60Y1
+	 acjDzMZ7GiMpzHmGBf9VQTh+xfiSjjw0mnbLso1USYDc1kmug5rQD3mMqnkdzwdudr
+	 1aNWmJCggs7os6MjrZ/s6Rys5geybnZoJWaTPyl9BH+ZPoiyrZxBhFTg71rIw+rbFy
+	 X1cJctxSq+IAg==
+Date: Thu, 10 Dec 2026 15:03:29 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: ShanShanZhang <shanshanzhang711@gmail.com>
+Cc: Paul Cercueil <paul@crapouillou.net>, 
+	Linus Walleij <linusw@kernel.org>, linux-mips@vger.kernel.org, linux-gpio@vger.kernel.org, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, linux-rt-devel@lists.linux.dev, baijiaju1990@gmail.com
+Subject: Re: [PATCH] pinctrl: ingenic: Use raw spinlock for regmap
+Message-ID: <t7ll3cluee5parm5puq3ibfyopsgo7sm4dpbibycafwits5lqk@pbaoypszmic4>
+References: <20261210100914.417267-1-shanshanzhang711@gmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,43 +58,28 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261026-divo-ssgrlpcsrc-2966-i3c-v2-0-2e76b87209bb@renesas.com> <20261026-divo-ssgrlpcsrc-2966-i3c-v2-6-2e76b87209bb@renesas.com>
-In-Reply-To: <20261026-divo-ssgrlpcsrc-2966-i3c-v2-6-2e76b87209bb@renesas.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 15:02:24 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkKUitToh5x2aiWL=JHZVfdHDJ10XzDDw0bVKd=acER+w@mail.gmail.com>
-X-Gm-Features: Aa3M54rd61j3slgSDC6dTSS9j9rlG3x1ZREnrrt0YlR02dYGz9Az0XaepC6fni0
-Message-ID: <CAD++jLkKUitToh5x2aiWL=JHZVfdHDJ10XzDDw0bVKd=acER+w@mail.gmail.com>
-Subject: Re: [PATCH v2 6/7] pinctrl: renesas: rzg2l: Add RZ/G3L support for
- selecting I3C power source
-To: Diogo Ivo <diogo.ivo.sx@renesas.com>
-Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>, 
-	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>, 
-	Alexandre Belloni <alexandre.belloni@bootlin.com>, Frank Li <Frank.Li@nxp.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Geert Uytterhoeven <geert+renesas@glider.be>, Magnus Damm <magnus.damm@gmail.com>, 
-	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
-	Jerome Brunet <jbrunet+clk@baylibre.com>, linux-i3c@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org, 
-	linux-gpio@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210100914.417267-1-shanshanzhang711@gmail.com>
 
-On Mon, Oct 26, 2026 at 12:36=E2=80=AFPM Diogo Ivo <diogo.ivo.sx@renesas.co=
-m> wrote:
+On Thu, Dec 10, 2026 at 06:09:13PM +0800, ShanShanZhang wrote:
+> The Ingenic GPIO irqchip callbacks run in atomic context: irq_mask(),
+> irq_unmask(), irq_enable(), irq_disable(), irq_ack() and irq_set_type()
+> are invoked by genirq with the raw interrupt descriptor lock held, and
+> the chained parent handler enters the same raw context before calling
+> the GPIO domain.
+> 
+> These callbacks reach the MMIO regmap through ingenic_gpio_set_bit()
+> and ingenic_gpio_read_reg().  On PREEMPT_RT, the default regmap
+> spinlock_t is sleeping, so regmap_write(), regmap_update_bits() and
+> regmap_read() can sleep in this raw atomic context.
+> 
+> Because the MMIO bus uses fast I/O, setting .use_raw_spinlock makes
+> regmap use a raw spinlock.  The protected sections only perform short
+> MMIO accesses; behavior on non-RT builds is unchanged.
+> 
+> Fixes: e72394e2ea19 ("pinctrl: ingenic: Merge GPIO functionality")
+> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+> ---
 
-> The Renesas RZ/G3L I3C pins can be powered at either 1.8V or 1.2V.  The
-> pin controller provides a register to select between these two options.
-> On RZ/G3L the I3C signals are multiplexed on the P2 port pins.  Update
-> the Renesas RZ/G2L pin controller driver to allow selecting the I3C
-> power source on RZ/G3L SoC.
->
-> Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
-
-I suppose Geert will merge this?
-
-Or does it need to absolutely go in with the rest of the series?
-
-Yours,
-Linus Walleij
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com> 
