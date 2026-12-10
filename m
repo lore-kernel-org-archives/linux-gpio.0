@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796908079;
-	b=tO48dUDg3IEnCN798udPhQjqhHOx/rvsaqEKNeHRsiNjKT3n6fanXsX6eA5WGdCeJj2j
-	 wuxilB+QM0H3fxhW6giInQBGhSmq1z/isvGmTdYrsaJj9W0OWebaQam7veAVX5y/1ZmnZ
-	 hj63f081/XhA1I5DE3HzqTmsLZefZuU2ZqQf3wC5B+A7aQo6OvIzXvrHtvzxCti1+PpW5
-	 D9V8uHLH2pV5Q+CfFWmDd2A33h8GLy/U7zUbiWfZHmS98m4cDANFakagprB4LhzPNCoF8
-	 if/uxZj10yytZeIoDv0j/PQICcn51uUhcJi6HuYhmcLvuvjW5C0cI91Z5gIGqLra6GA==
+	t=1796908279;
+	b=qmdg2t/qDYPddGLmew3u4c84B3GfM3ktUQFmxkfpUem5HlqM0PWeurPn2MDnWX4GVKci
+	 NjpWtHcp6psN6D84m1cpp7GldYmHeMtrBw5zmfgRUaxi1j2M0muJF9AojJUqaSfut2xBB
+	 hwiXsCv7rTtgnP6RijH9T5unYIyHoiaaH0CR9e+q7Voss0ZFnzKMA6srx4zw3Hdpp3cqB
+	 dmjt/RTPPZttsuwKa+DBviiKzvhRuaKiMfJU/yWMXvwhR0vXp3lUqmzfzTpxJMr/wzu0x
+	 Nm6wVFjNpNZli9AKYU25lbqvo9trqB8fwPQSkHTAWMxHy+1nSI45MxkCfXaOK5UYa1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796908079;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796908279;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=xeguEnXyRcEidHyYSxYcqUbTVg3J3hoyoQLYF/LEi2c=;
-	b=EIIN9roDM/Y43zZeSYTydVLT9e3PXt2lCGL9XziJDVyifevwg4Mk5Aa25RWBWfF4yUrP
-	 VLOBVQS39xLHro90Ivu4WTC2Zy0RHkL0YAvZNhECNUs94DkHllT6usyE5uGLgXvItHrGV
-	 S3dI0Ph2Gjm2oeY5VIOaR7HH27f1xS+mGyzAPE/BFl0laBkMQvk4n1tvCcy33UOLoH0X5
-	 HJT34sRbInU0KX5Gux/7qOu2XpyBgXfqu5YuPyePbD8c3m1Zl2UPdMaAuEYE8/pOKVl+p
-	 cZc3LFTHucpQ+90KdGYS+AmS06/ml/yXsYMkrFPFAHOLXBXlJWPmibeXIUE4j4rDClQ==
+	bh=wI+KDn80Xc9ZeJvO3hAAFLm1WyoBIF8PZw8vspO3t+w=;
+	b=T1EvdlwWA3VHkK3SH/cIkxSgaMzayxsDeifbZZPKznpeFxH7KH/Hfx+txfCSelNfmCsq
+	 7sYfkvqTMBDrxg2w2ZPA9oWxTtcpFXI1P2Z0N1g/aSTTtUWh5JOoHUmrTouRhDwVhAByT
+	 JOyUPLT66zLOMimqnWmKf87nV4v2++dS4bQSuIDCtguFL2A5ay5sQQfLvVq6TU0XCjYU+
+	 KTVXtwC8OrLje/L41LFy7gd7oZDEG83BotZypRYfFmK6mZUCeIK4HMwBk09j1fwq8aw5C
+	 Ra+0mNWIuTxVLPS6kXa8d3o9psRDtey6c9yVfBsfU5Muu1+6Qj5kZmfng59UtWSU+0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fkm6ibcE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzYqLqWW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AFA4606A327
-	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 13:07:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B424606A33E
+	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 13:11:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fkm6ibcE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D65E71F00A13
-	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 13:07:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzYqLqWW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE7DD1F00936
+	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 13:11:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796908078;
-	bh=xeguEnXyRcEidHyYSxYcqUbTVg3J3hoyoQLYF/LEi2c=;
+	s=k20260515; t=1796908279;
+	bh=wI+KDn80Xc9ZeJvO3hAAFLm1WyoBIF8PZw8vspO3t+w=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Fkm6ibcEvuamxZ3xIhiOn89A8q1RUrauc4leWO6g3HjIx018Mkq0AU3ANYDnD7TBV
-	 9NP7PGZQYGmFQnMMI/A3BhBdSaBixA6IJAcUhbLJpJM/riiz+O5xcRd48kOmTK/YxT
-	 0EBKpw0k43LPAV3XJ35HTx8xtcwqcTW1qjxhvS6iQ48+DJFjYXgf7kWdcNlKxO+Gyy
-	 O34Amc7hur1U67HHIvvqO/9/06FfPs6ZDY0u1+3DCAT/OOQmYJwvz4u/CmqpNZ8b9/
-	 DFtnpHjijW+Z5Q2pHEqxLGksocYkAXkDd0YwU6BlIYOxIm+EJ/r5imR9rRgg3szvd2
-	 1gOF7gdkkn0Dw==
-Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5c3b24a1eafso503483e87.2
-        for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 05:07:58 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErF2woc1gUGWTXd2xupb2CaMRhHqIWRDuWx3P8nMASTqBjxpc3MNIN0RBP9UWneZ6GSPOPRmG+QCqUsC@vger.kernel.org
-X-Gm-Message-State: AB4q+uHmWSB6v0cfWAbE+pzB6MjBUXTZ+hLnK44GhoFULZMuIJsvrpkB
-	RbkMwV777FcTOMXNFZuYRTe3yJgFEd06ZPXuZ46yQA1hyJcWrUvwkuMaSAibZDOZTJJHVZ9G6XQ
-	bpQvFjV0gbGDekibaEQO6jioIUqyVQmI=
-X-Received: by 2002:a05:6512:3054:b0:5c1:488e:a069 with SMTP id
- 2adb3069b0e04-5c3b4b31822mr1762136e87.13.1796908077677; Thu, 10 Dec 2026
- 05:07:57 -0800 (PST)
+	b=FzYqLqWWXSJ9zW01f4UGJTXCQzOZGB/hpKaNUHcxuFrjD7Ld5z7cCJEPoNFFlRqta
+	 6skFlrjaXKMlrxyHGQ6zjE3nUx/pO2pbLb0obUGiY/Co82IWpC40t8yHXKT77excx9
+	 UNU/nOHDXoc6e6QVf79QzNpUF21Sbq+sR+si+qqlHIQ8hb90rEKDikMrSW0PpoiNQN
+	 6SN3y/hOb/XFizvMAToFDWTEK2a6+VNLKCQIaMhCg79IfWp4a4uYYOQnXMcJqlznbi
+	 wW8+S4e2z6YDiurSqRt/nmNyA4kB+pk+qD0CoWPw9I29fQW7a6q6po+GkI/y3PwqCT
+	 X0A6dSp32SWlA==
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c3a4128725so1635914e87.3
+        for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 05:11:18 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEzSZLwI+44FyL3kHWFxvAzgITkjhKNc/geuuIVgHzbwdVg9V5OrK/eZZvYFmA/iVdBubglujT/Soai@vger.kernel.org
+X-Gm-Message-State: AB4q+uE3UY1fygk9Uow8rALwHM659jF/uA5QW+aP3XZiydzIT7yNnI45
+	knQwtWaadOfRHh7cKZoDapIV+Ib/LZfLhNibkp3athDNLoWYC8ZybH4ySN0TKShz0C3BplQePOO
+	aTOTpMl/knzzrjRSq/12MfTfYl4Pg7UM=
+X-Received: by 2002:a05:6512:308e:b0:5c3:3b2f:dc6c with SMTP id
+ 2adb3069b0e04-5c3b4b33d69mr1721221e87.16.1796908277776; Thu, 10 Dec 2026
+ 05:11:17 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,74 +59,55 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261106-egpio_fix-v1-0-569d220a4748@oss.qualcomm.com>
- <20261106-egpio_fix-v1-1-569d220a4748@oss.qualcomm.com> <20261110-modest-significant-ostrich-8dd408@quoll>
- <CAD++jLkpFWWSV55LkhAa4YfckDvzB6PrHWugX0Mth=cQRYkMDg@mail.gmail.com> <6493f02a-5880-4245-86f4-1e1bf00da017@oss.qualcomm.com>
-In-Reply-To: <6493f02a-5880-4245-86f4-1e1bf00da017@oss.qualcomm.com>
+References: <20261202-mt6797-pinctrl-improvements-v1-0-86e87235fcb8@protonmail.ch>
+In-Reply-To: <20261202-mt6797-pinctrl-improvements-v1-0-86e87235fcb8@protonmail.ch>
 From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 14:07:44 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=MEFqXBXiCUuuoJypjaqWbLoNAZfv=cdJr=XsWncuOcg@mail.gmail.com>
-X-Gm-Features: Aa3M54rwlnA2B33KzWC9xPS24xhzYG04R-xK9TdBMTrFEptS5y6jDhhZdQXUom8
-Message-ID: <CAD++jL=MEFqXBXiCUuuoJypjaqWbLoNAZfv=cdJr=XsWncuOcg@mail.gmail.com>
-Subject: Re: [PATCH 1/2] dt-bindings: pinctrl: qcom: Add qcom,remote-owned for
- ownership update
-To: Pankaj Patil <pankaj.patil@oss.qualcomm.com>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Prasad Sodagudi <quic_psodagud@quicinc.com>, Rajendra Nayak <quic_rjendra@quicinc.com>, 
-	linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Thu, 10 Dec 2026 14:11:06 +0100
+X-Gmail-Original-Message-ID: <CAD++jLnrzzQrZ-7gNKwnWk8ZxG99Bw8u7+1MzN4miCc_j21qVA@mail.gmail.com>
+X-Gm-Features: Aa3M54rKylDFKWp7pR8my9LGaXqycB0-8QD-L7E199g-2EOyYqd_q844mCyzsW8
+Message-ID: <CAD++jLnrzzQrZ-7gNKwnWk8ZxG99Bw8u7+1MzN4miCc_j21qVA@mail.gmail.com>
+Subject: Re: [PATCH 0/4] pinctrl: mediatek: Add pin configuration and EINT
+ support for MT6797
+To: bengris32@protonmail.ch
+Cc: Sean Wang <sean.wang@kernel.org>, Yassine Oudjana <y.oudjana@protonmail.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	Andy Teng <andy.teng@mediatek.com>, linux-mediatek@lists.infradead.org, 
+	linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Pankaj,
+On Wed, Dec 2, 2026 at 5:47=E2=80=AFPM Ben Grisdale via B4 Relay
+<devnull+bengris32.protonmail.ch@kernel.org> wrote:
 
-sorry I have a hard time understanding the patch set but I count
-on Bartosz to give the authoritative advice on this TLMM
-problem.
-
-On Wed, Nov 25, 2026 at 12:24=E2=80=AFPM Pankaj Patil
-<pankaj.patil@oss.qualcomm.com> wrote:
-
-> > We have instances of device trees which are maintained in Linux
-> > being used by e.g. secure world, U-Boot...
-> > So something else is using it perhaps?
-> >
-> > But I don't think the device tree should decide system partitioning
-> > like that. I think the boot loader should set gpio-reserved-ranges =3D =
-...
-> > before passing the devicetree to Linux instead, then pass
-> > other reserved ranges to other operating systems in the
-> > same physical system etc.
-> >
-> > Yours,
-> > Linus Walleij
+> This patch series completes the original MT6797 pinctrl driver submitted
+> back in 2018 from Linaro [1] by adding full support for pin configuration=
+:
+> pull, drive strength, input enable, Schmitt trigger and slew rate, along
+> with External Interrupt (EINT) support.
 >
-> It's being used by a downstream driver
+> Existing DTs that do not provide the "eint" register base and interrupts
+> are handled by Lee Jones' recently applied Paris fixes [2] [3].
+>
+> The associated device tree updates (adding EINT registers and interrupt)
+> will be submitted in a later series that includes many fixups for the
+> existing MT6797 device tree.
+>
+> This series has been tested on a 96boards Helio X20 development board.
+>
+> Link: https://lore.kernel.org/linux-mediatek/20181107174844.5381-1-maniva=
+nnan.sadhasivam@linaro.org [1]
+> Link: https://lore.kernel.org/linux-mediatek/20261119204748.2558209-6-lee=
+@kernel.org [2]
+> Link: https://lore.kernel.org/linux-mediatek/20261119204748.2558209-5-lee=
+@kernel.org [3]
+> Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
 
-We do not care about downstream drivers, all we tell downstream
-drivers is to stop being downstream drivers and work upstream.
+Proper ACKs and Tested-by arrived so patches applied.
 
-> which cannot update the pin
-> muxing in any way and starts accessing the gpio's assuming the
-> configuration to be as expected and the property is set in the dt node
-> in overlay. More dt nodes will start using this property as the
-> upstreaming of those drivers begins.
-
-The this should be discussed together with these upstream
-patches and not in isolation.
-
-> TLMM is a reconfigurable block and the bootloader is common across
-> multiple soc's hence it can't be responsible for platform dependent
-> peripherals enabled in kernel device tree.
-
-So maybe the idea of using a common bootloader across multiple
-SoCs is a really bad idea?
-
-I don't get it really. In U-Boot for example FIT (firmware image tree)
-makes it possible to bake all device trees into a boot loader and
-have it select the relevant one at runtime. Surely you could do this?
+Thanks Ben!
 
 Yours,
 Linus Walleij
