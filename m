@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911233;
-	b=ICdSRRLlY3UEIqEYmTfN9IdNOfSgBUKX0d3E7Q+Bv+me60Tzwtd0LSOhc7Qk3NUpbSut
-	 rT1S/VmogpMQUkWm2YgwUUj+0qRCR97OzeksnJjspfS+8NSeBT6iCXEWUdIusW4NeW6L5
-	 WR7scXmhrwDiHM2Alki/gei61sDoAvI7QtP2SjCMXxAmkQ0nqENC0ySbtejZCa2u0d79G
-	 QqoWVKpz2veCvdi0EuezO3I9b4rkcYRrqaKo69yA84MSBx4wkNzSlIgPIUqzS0TiEredQ
-	 RdKPgnSNbC3pNsIZ4cBB4x+HH66FUZ2PhoR57KWa7R5fuLo+V+q213QbRzGyFBWY3Uw==
+	t=1796911359;
+	b=L+90LLgKxQeRvXV7cdOvPzGHp/dSk+Pu4Wd8aJG9QfHeQiXGZZ54GgNnGLgTDKQc4B1X
+	 6Qz6jr4blgdKDdDRSoDA8Q3QgBYdkYQHeBZlNKJX5oq/eL7ve4tS35iOqwj+Z3NIMF127
+	 YHcdm6ZlRhvyzwsMW8qcB3IuTu8XaDnEC6maqHaAy0gIh0eXlyrRzEjpjZF7w9lG0xpJD
+	 RCukxwmZU1OID/Y/1dgdTkHGoNEtH5tlgsIee2kyz2K9lprMrDCmF9NuBL0cIx/Rs2BtC
+	 2IKCYbsJrSrf/92MxqsZVmqz7NylDaRrdI1ZjUwuv77sE2/YDbl6D1zwHJ6NezS0raQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911233;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911359;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=jsJe4aqkjS2fDm0lw/ijgH4w3HpR1X822Mi9D7Txj1c=;
-	b=dWgccgZLa+BqfPGfO15O7QERqXFC62rWHpP4lqT3P+DQJKtXmPx+dZNonFqChTsoBatu
-	 bg9pBrabE1aunbVK3RiRpztFW1XR6uqbBF//9Sm8fGP2j9IXuH6LprzsJnRaeL/bHjkrB
-	 sPP4QOlXyrKw8c4ZTaXrCai0+sQYyfMaL7aXjBlr5NsDmchDhIOz6flUXz9PGJTfviXe8
-	 Yex/h6QbX5ELLm8Lx481jclwSJJUopAqPGHkYQzTCigpLwT/5EPKIbC7Z/WBopjR2LkVh
-	 mlHLLNimhbPKfcI2kNrVtD9SsbQx3X32GXlLQhJW7trMhSwrMn4rsZ/gyeli0lu8Yhw==
+	bh=cn2AKSHNIb2VECaTDnxfWp+KVoM4XmokVvQ56GeIbj8=;
+	b=U8LGruv1ETiRtvAKQlOeeUsFcZ9McFFvZB+NgLbheGQeWMfGq6QIi4H4V21FYTejReDQ
+	 h4JGGtjCtISGqeIuNwtwCylQf8wUcHxS5UhgZrkt1zp7MG4WUgpGAPEtX8wnvwzXtMRwd
+	 DKM88a2fqPo1pKjltXL4eRDSI5OFBImeLuTiMXpbP615BVOtNQd8cxoEmJIZpCduLv+MZ
+	 xtFdHuIVTrx+z4eMjMvVDSXnCALS81pRTdE7y3uRPFAWHEwpf6ANGKD+hTlqS42yhUiyp
+	 DzLwW/55b0rumFa8NiMEJlxbJ64QPHlAYq9/n9MmH1+RCC+U7Zc/YgpfUvrUXLPMSyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i6yDTS1Z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CStF3OYD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 694F6606A329
-	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 14:00:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2169C606A327
+	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 14:02:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i6yDTS1Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09C0E1F00A04
-	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 14:00:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CStF3OYD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD6D31F00A17
+	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 14:02:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796911233;
-	bh=jsJe4aqkjS2fDm0lw/ijgH4w3HpR1X822Mi9D7Txj1c=;
+	s=k20260515; t=1796911358;
+	bh=cn2AKSHNIb2VECaTDnxfWp+KVoM4XmokVvQ56GeIbj8=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=i6yDTS1ZfnerDK003ml22a60p8cAXkcZGPXsa7i8wumZFlHwngU4ZS9PDyztsmJIp
-	 GD1hetTPr4jL/wB3GzokTAewr7DQdTwi1Mv49z1L7ba3K4ixaV7jZ0DiQR4wYoEEI2
-	 K6cCN+SBdgOfcyoFMMLsqYK+qy8NPN9MUzY8oEaNOTQR22OyZDjUJaqkXhyyixCVoD
-	 c15LRyKt7AfeyIaMr0xD2dzG7u3tIOaYynxlSd9si2QGakvS1GoTZ66g4zaldh32vn
-	 ckhQ1Z2kcE4akEJwsP6DrqEJcdw30WzFqCDfUQCoFA0LZJDfYZVT0DWliQZuDOyPZQ
-	 /3ExOJYKYMY9Q==
-Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c3974c774fso1533515e87.3
-        for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 06:00:32 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFG9nqvHwAHPmq3mQaVTQh3S/+E38Wzy+oUfBULETg8IGupP2fSakYC5gUdbn5U2Erj0jocBNB7HV5a@vger.kernel.org
-X-Gm-Message-State: AB4q+uGoYFsr3PQZNuWHL0HFotgPD3HzrBjWnm9L6KCTle8avqjA5GEi
-	96goxYZ8ojIyda5cjj7/RJzpnklWa8RfelOND5ZhIwcP2mM+kAFGb7mAsSStrfJGSG44HwDqAL/
-	ktj5MALNAJw4GSQNgZkeql6ATtvaTfdM=
-X-Received: by 2002:a05:6512:3090:b0:5c1:53bc:cb65 with SMTP id
- 2adb3069b0e04-5c3b4c7b5f2mr1480583e87.52.1796911231555; Thu, 10 Dec 2026
- 06:00:31 -0800 (PST)
+	b=CStF3OYDAitKqoE9TsspWLsFkFCNcGnXWyZyRgCgPB5Mblo3+lc8E9bdF21XST2Xo
+	 +HCzDJuL+fuWGlbm1XXCoCiAUpgrkSu5g6BA4a8ojd/YzjK6vfSLrc2BydWM8a6UD9
+	 D4nCWFV9SUTD/xG/6P2p8zFcJTcDTH8Uf16Ca+4gt9BaZ2N0RRCcKn1tGbEYw5uEQG
+	 ouMA83seG8FbvyNWMaGgyjg1vgyA2xzWzibvIgh++1J8g6zYEKdSdZbBrWIltiGgtc
+	 MDLFfOYdRM02B0bHzMlWoHZCeytWXk6J7Y7HOKDc5VOTdSnytVOwKDwn8LnVFGQx/k
+	 EcAUZDmg6tmrA==
+Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3aff917a861so19564211fa.2
+        for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 06:02:38 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG4oI900Od+Dw10Ds4BcCV1tNrx2Kq6nz5WIve/M5t8KsFp1EZZpfQR0g9cmpHrwSpvFEvn3G9SCWNG@vger.kernel.org
+X-Gm-Message-State: AB4q+uEPTyi4EhYad18ebe8m73rfMV3vmmSmaMmUKfUgDiuEKui85sZq
+	g+0lwHTpq1TGRzjxjuhE/y7MWHx8WBWjZ26iQKWnfObmNXeZALuUEOnHDSHn2FB2YIoZeIqa6a6
+	QSwaQ3ginGisV/low64Nz2DzDHLph9rg=
+X-Received: by 2002:a05:6512:3a8b:b0:5c3:a2dc:172f with SMTP id
+ 2adb3069b0e04-5c3b4b2c94bmr1521458e87.14.1796911357681; Thu, 10 Dec 2026
+ 06:02:37 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,45 +59,43 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127105346.729300-1-flavra@baylibre.com>
-In-Reply-To: <20261127105346.729300-1-flavra@baylibre.com>
+References: <20261026-divo-ssgrlpcsrc-2966-i3c-v2-0-2e76b87209bb@renesas.com> <20261026-divo-ssgrlpcsrc-2966-i3c-v2-6-2e76b87209bb@renesas.com>
+In-Reply-To: <20261026-divo-ssgrlpcsrc-2966-i3c-v2-6-2e76b87209bb@renesas.com>
 From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 15:00:18 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=e+50Ugz3Jx9sv-6YcZ0PQN3Y+-P0jB_Nfs-9+50dSHw@mail.gmail.com>
-X-Gm-Features: Aa3M54qOOUj2M35gWVLs5hErxTrN1ZCLmDAfDgcft6CzW36T4pz7ywSf_PaAQxA
-Message-ID: <CAD++jL=e+50Ugz3Jx9sv-6YcZ0PQN3Y+-P0jB_Nfs-9+50dSHw@mail.gmail.com>
-Subject: Re: [PATCH] pinctrl: mcp23s08: Protect temporary masking from
- concurrent enable/disable
-To: Francesco Lavra <flavra@baylibre.com>
-Cc: Dmitry Mastykin <mastichi@gmail.com>, linux-gpio@vger.kernel.org
+Date: Thu, 10 Dec 2026 15:02:24 +0100
+X-Gmail-Original-Message-ID: <CAD++jLkKUitToh5x2aiWL=JHZVfdHDJ10XzDDw0bVKd=acER+w@mail.gmail.com>
+X-Gm-Features: Aa3M54rd61j3slgSDC6dTSS9j9rlG3x1ZREnrrt0YlR02dYGz9Az0XaepC6fni0
+Message-ID: <CAD++jLkKUitToh5x2aiWL=JHZVfdHDJ10XzDDw0bVKd=acER+w@mail.gmail.com>
+Subject: Re: [PATCH v2 6/7] pinctrl: renesas: rzg2l: Add RZ/G3L support for
+ selecting I3C power source
+To: Diogo Ivo <diogo.ivo.sx@renesas.com>
+Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>, 
+	Alexandre Belloni <alexandre.belloni@bootlin.com>, Frank Li <Frank.Li@nxp.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Geert Uytterhoeven <geert+renesas@glider.be>, Magnus Damm <magnus.damm@gmail.com>, 
+	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, linux-i3c@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org, 
+	linux-gpio@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Francesco,
+On Mon, Oct 26, 2026 at 12:36=E2=80=AFPM Diogo Ivo <diogo.ivo.sx@renesas.co=
+m> wrote:
 
-On Fri, Nov 27, 2026 at 11:53=E2=80=AFAM Francesco Lavra <flavra@baylibre.c=
-om> wrote:
-
-> In mcp23s08_irq(), the code that restores the set of enabled interrupts
-> after temporary masking can potentially use a stale GPINTEN snapshot.
-> Although the save/mask and restore each happen under mcp->lock, the handl=
-er
-> releases that mutex before calling the nested handlers and reacquires it
-> afterwards. During this unlocked interval, an IRQ mask or unmask operatio=
-n
-> can acquire the same mutex and change GPINTEN. Writing the original gpint=
-en
-> here then overwrites that change.
-> Add a `irq_enable` field to struct mcp23s08, and always use this field
-> under mcp->lock when modifying the hardware mask; in mcp23s08_irq(), remo=
-ve
-> the gpinten local variable which is made redundant by mcp->irq_enable.
+> The Renesas RZ/G3L I3C pins can be powered at either 1.8V or 1.2V.  The
+> pin controller provides a register to select between these two options.
+> On RZ/G3L the I3C signals are multiplexed on the P2 port pins.  Update
+> the Renesas RZ/G2L pin controller driver to allow selecting the I3C
+> power source on RZ/G3L SoC.
 >
-> Fixes: 7b0671b97f08 ("pinctrl: mcp23s08: Get rid of spurious level interr=
-upts")
-> Signed-off-by: Francesco Lavra <flavra@baylibre.com>
+> Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
 
-Can you look into Sashiko's comments on this patch?
+I suppose Geert will merge this?
+
+Or does it need to absolutely go in with the rest of the series?
 
 Yours,
 Linus Walleij
