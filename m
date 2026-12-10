@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796923556;
-	b=DkGWVRgMr2j9TklFKphq3yMNUldxZ6oM6R4uQRI1rlQ1KoawCDmtsJHUaooDmhZxoD5m
-	 IhsD/nousltVuFI6uKr5kgR7xPX0EdLQ3tpQqHXVoFTfZUC5UzqiTW6Exs/LBVyA0Ntiq
-	 5QCiCJ6bgCmEn4CeswAuKCUudmmCWDOKCRPLT2jdlNRXs4OMEkz7G5sl7ofgeazlr9N+u
-	 DiOr8srICYPzP0JaR0HrgZTzq2ceXm2NROrtVtwSlEiQoWnFQezsJkjlyt0xo02T+ySbo
-	 aPL380o74R+eHDQNhQYYoIxR7C+SK1IbkjsvivL71iS2r0W0Ntu1baygThRs4QJ1IzQ==
+	t=1796923582;
+	b=cDP208VuA+xpUsGkP+0K8ygHC80syfpyE2tqzf5OIG0j9QIz0+pYNJpbCVxlXvUsRv0L
+	 MnG6fR6UpT0sjH0uUIwO9JHys2wWiZiONVaxJKH85K9X/EGLmjtenPBDWneXoz9oApLEk
+	 hPTqn3GZiy/XY1omKFJEkgVh913QJtqfnbQwBkYJOQABCA/4bplbqhdAkT0cgXNbBRsBd
+	 DEPVdrqDsItN6cKWK8i/BFTFscaxfNLZuA1YRa7d+axK0EfnPRee90d9AB8JgP0u0gJsz
+	 9SfMLbSQ9MF5eHv0LaMpRRBXljyuy3Pkwa/eWJCF0PEPdpEGd9k3O4jmSDD7atHCWwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796923556;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796923582;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=jrOghI25VUCYWH5z+9+wRV6Luto2hvkr7qnlM9tDwNM=;
-	b=S20hdj0e0PS7Pc2kfa0csHp8OwoBYaCZ9T5nggrkbSYMxCLRLBjB+pqLcnFuDFN8L+iF
-	 Ag/u3ahS1O7Kw0p9AOi9oZR2SjSGvr+BZ7ImNLkSRLX2aVP3iUqLdEneVo5yeD/rvRLXE
-	 VeM9cDNcAO4Dig8l5btUOnZ0LyEGw7wy0Hl/NvW7SyI013Ms1JE3uaS1rLlD572TQpJ/K
-	 HEImA749ad/TK23HkGPVJ3EwuIaYQUu5GvzB8hFzfzyazFEkvBFMVkFmpFxr9LvVTeFrz
-	 08AeyVyhowxttNQy8QXRXvZ98nBZ5YLF/Ks5VomBYqKYfEiZevZkOueZzZvC9hlom7w==
+	bh=qgsZ+9L2JGwv7Ye/H6EP6SPUONbTZ5GJ2V75O8xfInA=;
+	b=zSCRMWRo8QPcaxEGNOUdSBVoivOylrpTxGDuT4G/eFeIrTjVJ8dQQEjGlXseohG0YD+k
+	 SOM9z0dEXoZx8ThdVn0t1s6B10beUGdqDwRjX/np8n2xEH15iVyO3ygmtjJ+htccqc4Py
+	 ohvtkWndvDfMzWezNb/z2BZkrkyCKM7ffsN0dKFFY+ATYSmfeYtinQfrXUzNEp5Nc721e
+	 jkUh5LaoDcTn3VNPgWHqwuS5lEhrIPxhiFzNHTIe5EBAaWU6hKNSoolUra3CTjgM8QXms
+	 FHNQO5JpUZZpXEo5AjCihvhOtqGstpyGZ2kg1O4gYFiQX49/JcrNzkueewYZ6J8C+5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=G+qhMWkV;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=FkWRQuS8;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55D5F606A33F
-	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 17:25:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55D5F606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A390606A31D
+	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 17:26:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A390606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=G+qhMWkV
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-48dee593f18so736217f8f.3
-        for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 09:25:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=FkWRQuS8
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bc26abb0b0so797905e9.0
+        for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 09:26:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796923554; x=1797528354; darn=vger.kernel.org;
+        d=suse.com; s=google; t=1796923580; x=1797528380; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:date:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=jrOghI25VUCYWH5z+9+wRV6Luto2hvkr7qnlM9tDwNM=;
-        b=G+qhMWkV5kA9dZzHtJik/lR4z75AtAVVECLgLyc6PzBWEyc7MMzRh0wHggctMnnJfE
-         yIuLT2yxA+NGHTaibA20m5OfhcUg0AOzGmCbUdTrubu9a4jasq3BFbJRk6JOWCqgy9sk
-         jpTCK2/huOxawIdzwTu6GceUwscUpX0aOOLEdU+A5CuaLUGQerCyjV1AxQ6Im6XE255U
-         SVJPLZWdMju86VsDEzCNHYPT7xYMHDtay6yaY09B3XgZ5oECZbZfpCFN0zM+oqL2uuIT
-         tQNDjlqSoorg/aMpTlXFN4uKBCGnWFHjSprf9X8s2S979QWrjHhEloahbCwxPp8lxyuM
-         fPIw==
+        bh=qgsZ+9L2JGwv7Ye/H6EP6SPUONbTZ5GJ2V75O8xfInA=;
+        b=FkWRQuS8mEoqnWb/p3s0wRo5oS21qJiQxhApGwLRWMhZnmpq98oY8j1b8DoonIjo2l
+         vFmPcQULUSwfi8m3+IuYmBi8TsfiwCt9jzPwS71CbFQd4QPJNbqkKf/pvUNQfDiAUWoM
+         +W8hmWeWBwJX9jXvd3Rn/OhWd9ZPc1xUznIqx+ae4BPpsCbvlw7VArCGLeTQpNCPEspY
+         EwUAaR/hkXVUU8SgHdbf3773dkhf9xWqOLxQyBn/Or0SMXrrJpqPb91qifLPXoyd8IAD
+         eVTuvt6iCse0xZILJFS4UcD/TsgrJFaV+kj9be06i2HQ8i+YGl/q6SvxOu82AG8uBYwy
+         HFZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796923554; x=1797528354;
+        d=1e100.net; s=20260707; t=1796923580; x=1797528380;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=jrOghI25VUCYWH5z+9+wRV6Luto2hvkr7qnlM9tDwNM=;
-        b=GL5ZaMMR3ROMJtiFSbdMyY+CYqlaKGOFCn/JqNTHXGJMIrGpKAO/08wJKhNp6qrL8F
-         38JI++By5MRZHV2St4/HX8kwvyf7YJwvBIVZG/2D6t7awZJs5zoFpeKVP3TQ8nVGF6tD
-         3lawfqPU2mNkcw2MJA4hO2fS7tlZL/fRudDwHNqaeGKWVtu/QgB+3ul4oVgwoFaHRV1/
-         0955kfQ1uhh5uwdEz8AiMtNPJ3sV5hhd/WSCpoA9ZiYbLyel8n7Yof/qnFCkzHYD3u+S
-         ZyfR6APq6hhWttqEAvyma0mXma9BCOatej5dqBaTsq6uICQ/Pjy2glw4zxRThpGJUljN
-         RLsA==
-X-Forwarded-Encrypted: i=1; AL+hErEhDT/BqGBEO3EX8gF8aPXZPOh6UnPWj357m6FEQSuQ3aoMw6f/6ZJh84tSxd3As7xmPoLQ1uXJTA54@vger.kernel.org
-X-Gm-Message-State: AB4q+uG1u+TeNdGs+5YLxSTV9Oeao9x80AIJsnnW/al5U6QkkhGcD6ol
-	hR4byzvvOsQ2Ry+miHIUvOex3sgSmhC9d6aHW7FkTT+43n5JwF5tXKxiOv1GyQHO0uY=
-X-Gm-Gg: AZFdTZcgUhlU3QIBKUQ5K62RuaKEdI3dhHkByvI0yn4+g633ovyqznI29W0QZjVbdci
-	aXRsnjHtOAGTVJmeSnNaDgmvsbtKvZnHqRGDZ50HMlE5J6MZRCsmG6XA3ie+i6/JP9rCc9pHV4P
-	6pxPI2zOdxtMFChKnqNkuZ8pGEemdg1XqM+EAn4HnnBMyPOGQB9sTdes4l/jjJq5fQxgUxNfqlN
-	sWd7ZWKEO0e3PBut/rEz2ZjepBjXy+EltyzyDTe1XGyZTe/0XR/Sz02uID7p3t/yY4oWwEUHhOB
-	0dqEK2e6SoMmlgzkw2xsipljcSI4AU2gIpCYWPwCAFMbCG9dsG/u1PuInw/3YkxUhrVlabe7q4X
-	U6k6kw3S6J64nuGQ2ZAwlgESToZykBDftdaxhtebxKurIsRb9uRRyVja5ba/Gfajbdsp2x3X62w
-	SGc1uVgZLpFtRBM0rprzV9riLXH+i4GWE/8KujHa3ZuQuZs0WytjUGZvEf+ywZSqTj/aWdtEH75
-	Rbm1yPJQ4sSrsHFWYlNQ6nF3kQ2QUxYP730M+hNEf1ewJ2JjFAxI3kyB+M52mE8oUQ/JZ9WaB7c
-	5Cfug4eTpAvDexWvd/W+XMnFdiPT
-X-Received: by 2002:a05:6000:298d:10b0:4d0:6857:b96a with SMTP id ffacd0b85a97d-4e047fecc57mr9185813f8f.16.1796923553748;
-        Thu, 10 Dec 2026 09:25:53 -0800 (PST)
+        bh=qgsZ+9L2JGwv7Ye/H6EP6SPUONbTZ5GJ2V75O8xfInA=;
+        b=ss+MjHN+KVoYGc+0iLM6O6k/pHaBIFfyIKuTSpQCSjBzH4GI3jnxuPPc9SHptPPhko
+         OuAxU39ExSjLyHbIwO3ntsIpv3hega1fwTfRtqKTNn/J4q7RcfLE2qVSojw2xdwp5Caf
+         hY4PYDvDwn1ExsSpiIwfB/zF0WMtEV6VNo9ZsSM5pvGxcdeT+eJsCU+rbPCSJqriQDW3
+         P1qtoImOlktj9bbekQ7WtgvY5Ars5XKXdt2Kt0Yiy+1JCIb6a5MxJcD2Qigx8f8MTcJF
+         9T/7BjlT3orxmW9hQQDjNLgfsOsC6ckZTzYcQWIffRE4d59IpJcqXr+udcqm+wojejHx
+         2v1A==
+X-Forwarded-Encrypted: i=1; AL+hErFJxklu+fQU+g0PvzQbtfaMfMCrzi8zBgfVlS16Wa15m+piMkh3MNatwhOstlKiFtftXYN3FB2n/CnI@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Aiq6G827tO6CEcWuP5vvQJU/mxpM6BYntMCYPdmr4k69xDijD
+	4Vo/Yn3TWudioZ74fASx2HGiq0N8t7Ma+txHEEpu67okwsPo7IuBbh1MB/YdoFX9AGk=
+X-Gm-Gg: AZFdTZchTFglGEHVpqNrTrlgz/3MmRwhUqPahWAa0WdpCOjS4aT/GuoD58c9JMbm3qX
+	g9ghqo00EauSdMHoywp3gMNyJta7j8lj2SkTG25W8mJ4RHVoSKnmGelLoy9jSJ3LweFNRxzv5P5
+	DNsfZPuzv7tIiD6OyrKNq7zKXNqhUF3QfDcL8LpQ5WCTkcCrwciV0aE0Bai+z2zTFFkMqoPWtQq
+	/Jh1AXEg1cOUvjXOVnq/XieZ1VEITD64O7Z7h7uCsCsIxIy8ABsYqHn2kLO3dpcDsgMgoP4poAV
+	GNCcWf7jhdwCh1HAwCEg1zXtKr0HDcxTiJJoJS5A4zTh3Nn0E8HqDyhOtgC4MVTtB+4B9QaB9sp
+	mNzE3ijw7h+X8E31W3CgdmdmkaQMtHLzXLVspIVKXygwPEI+PeEIKkz0OzIZIfEn/iFRx1UmwgU
+	o/XNy6MUnYJltx+lHFbfBYsn4hNQ/PvcToWOlyoGJXbNdg63vzbA+HXOHxVWc30BAmiQUK9fwOS
+	vgdOUB6Pw7sGJpB6ygz+kPjt5w8i9wSDiNqmPCeZQeMNeRpKRqCfa1g/npx9cwDgVTHOf0B6dkP
+	MwbVp5bStNua3wWdplXw0L/9fNiB
+X-Received: by 2002:a05:600c:19cc:b0:4bb:5f43:23bb with SMTP id 5b1f17b1804b1-4bc27a40ea1mr321765e9.33.1796923579804;
+        Thu, 10 Dec 2026 09:26:19 -0800 (PST)
 Received: from localhost ([195.94.148.180])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be5b8bsm14916852f8f.9.2026.12.10.09.25.53
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e192e12b29sm7988776f8f.8.2026.12.10.09.26.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 09:25:53 -0800 (PST)
+        Thu, 10 Dec 2026 09:26:19 -0800 (PST)
 From: Andrea della Porta <andrea.porta@suse.com>
 X-Google-Original-From: Andrea della Porta <aporta@suse.de>
-Date: Thu, 10 Dec 2026 18:29:56 +0100
+Date: Thu, 10 Dec 2026 18:30:23 +0100
 To: Xiaolei Wang <wangxiaolei01@kaihong.com>
 Cc: linusw@kernel.org, florian.fainelli@broadcom.com,
 	bcm-kernel-feedback-list@broadcom.com, daniel@dragonzap.com,
@@ -89,11 +89,11 @@ Cc: linusw@kernel.org, florian.fainelli@broadcom.com,
 	linux-gpio@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] pinctrl: rp1: use raw spinlocks for the GPIO and
- RIO regmaps
-Message-ID: <axrhlJF_lA8KGaj-@apocalypse>
+Subject: Re: [PATCH v3 2/2] pinctrl: rp1: use pinctrl_utils_free_map() for
+ map cleanup
+Message-ID: <axrhr41Qo7FNunww@apocalypse>
 References: <20261210085905.3478639-1-wangxiaolei01@kaihong.com>
- <20261210085905.3478639-2-wangxiaolei01@kaihong.com>
+ <20261210085905.3478639-3-wangxiaolei01@kaihong.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -105,27 +105,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261210085905.3478639-2-wangxiaolei01@kaihong.com>
+In-Reply-To: <20261210085905.3478639-3-wangxiaolei01@kaihong.com>
 
 Hi,
 
 On 08:59 Thu 10 Dec     , Xiaolei Wang wrote:
-> Not all rp1 register accesses are made from sleepable context.
-> irq_set_type() runs with the irq descriptor's raw spinlock held and the
-> driver also takes its own raw spinlock around the register writes. On
-> top of that the GPIO chip is declared non-sleeping (.can_sleep = false),
-> so ->get(), ->set() and ->get_direction() may be called from atomic
-> context as well; they access the RIO registers through
-> rp1_get_value()/rp1_set_value()/rp1_get_dir()/rp1_set_dir().
+> The rp1 driver open-codes a dt_free_map callback that frees the config
+> arrays of pinctrl maps and the map array itself.  This duplicates
+> pinctrl_utils_free_map(), which the pinctrl core already provides for
+> exactly this purpose.
 > 
-> Both regmaps are created with the default spinlock_t, which becomes a
-> sleepable rt_spin_lock on PREEMPT_RT, so a register access from those
-> contexts triggers "sleeping function called from invalid context".
+> The local copy only handles CONFIGS_PIN maps.  Because the driver can
+> delegate map creation to the generic pinconf DT parser, CONFIGS_GROUP
+> maps may also be produced, and their config arrays would be leaked by
+> the open-coded version.  The core helper handles both types, so using
+> it removes the duplicate code and closes that leak at the same time.
 > 
-> Switch both to raw spinlocks so the locks match the contexts the
-> registers are accessed from.
-> 
-> Fixes: 4732f079cd19 ("pinctrl: rp1: Implement RaspberryPi RP1 gpio support")
+> Fixes: e3ce7b897388 ("pinctrl: rp1: Implement RaspberryPi RP1 pinmux/pinconf support")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
 
@@ -135,29 +131,50 @@ Many thanks,
 Andrea
 
 > ---
->  drivers/pinctrl/pinctrl-rp1.c | 2 ++
->  1 file changed, 2 insertions(+)
+>  drivers/pinctrl/pinctrl-rp1.c | 16 ++--------------
+>  1 file changed, 2 insertions(+), 14 deletions(-)
 > 
 > diff --git a/drivers/pinctrl/pinctrl-rp1.c b/drivers/pinctrl/pinctrl-rp1.c
-> index dd0e85c2ca33..1cc037e38eb4 100644
+> index 1cc037e38eb4..c37a8eed2c4a 100644
 > --- a/drivers/pinctrl/pinctrl-rp1.c
 > +++ b/drivers/pinctrl/pinctrl-rp1.c
-> @@ -1693,6 +1693,7 @@ static const struct regmap_config rp1_pinctrl_gpio_regmap_cfg = {
->  	.rd_table = &rp1_gpio_reg_table,
->  	.name = "rp1-gpio",
->  	.max_register = 0xb11c,
-> +	.use_raw_spinlock = true,
+> @@ -1089,18 +1089,6 @@ static void rp1_pctl_pin_dbg_show(struct pinctrl_dev *pctldev,
+>  		   irq, irq_type_names[pin->irq_type]);
+>  }
+>  
+> -static void rp1_pctl_dt_free_map(struct pinctrl_dev *pctldev,
+> -				 struct pinctrl_map *maps, unsigned int num_maps)
+> -{
+> -	int i;
+> -
+> -	for (i = 0; i < num_maps; i++)
+> -		if (maps[i].type == PIN_MAP_TYPE_CONFIGS_PIN)
+> -			kfree(maps[i].data.configs.configs);
+> -
+> -	kfree(maps);
+> -}
+> -
+>  static int rp1_pctl_legacy_map_func(struct rp1_pinctrl *pc,
+>  				    struct device_node *np, u32 pin, u32 fnum,
+>  				    struct pinctrl_map *maps,
+> @@ -1286,7 +1274,7 @@ static int rp1_pctl_dt_node_to_map(struct pinctrl_dev *pctldev,
+>  	return 0;
+>  
+>  out:
+> -	rp1_pctl_dt_free_map(pctldev, maps, reserved_maps);
+> +	pinctrl_utils_free_map(pctldev, maps, reserved_maps);
+>  	return err;
+>  }
+>  
+> @@ -1296,7 +1284,7 @@ static const struct pinctrl_ops rp1_pctl_ops = {
+>  	.get_group_pins = rp1_pctl_get_group_pins,
+>  	.pin_dbg_show = rp1_pctl_pin_dbg_show,
+>  	.dt_node_to_map = rp1_pctl_dt_node_to_map,
+> -	.dt_free_map = rp1_pctl_dt_free_map,
+> +	.dt_free_map = pinctrl_utils_free_map,
 >  };
 >  
->  static const struct regmap_config rp1_pinctrl_rio_regmap_cfg = {
-> @@ -1702,6 +1703,7 @@ static const struct regmap_config rp1_pinctrl_rio_regmap_cfg = {
->  	.rd_table = &rp1_rio_reg_table,
->  	.name = "rp1-rio",
->  	.max_register = 0xb004,
-> +	.use_raw_spinlock = true,
->  };
->  
->  static const struct regmap_config rp1_pinctrl_pads_regmap_cfg = {
+>  static int rp1_pmx_free(struct pinctrl_dev *pctldev, unsigned int offset)
 > -- 
 > 2.34.1
 > 
