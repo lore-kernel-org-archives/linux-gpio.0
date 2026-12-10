@@ -1,62 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796936307;
-	b=2z6/CWsg9e0xPzMmy66dfsIDDCjY6ClEcpfobnfMFbyaSgFihQBQWx6hUAH2nNv31BHf
-	 n5FBgf24s4F6iT+bkeH+TGSmw74IcUHFDHBjgXN3vhKyzYpOSFLK96fYV4JGYjgJCtYgl
-	 eJkCEkRNh25D8Oy9pl7uZYuZKf3EWg2cp3sG36Vqy84T0H+nEkH/DwY/oESkw3e87bVr2
-	 EG3CDv35U/3p2OlpVIeS5Tx9PNrUxifFFmnFSOrZDXQqoBKe9uQT8bAhtsnMurDucK13n
-	 zj/ttMggxpcFzhIxfQItgVp5o+V1+Zg79czbX8g2G5uLCv1YcxSSUepA/fRR9XllkQg==
+	t=1796936565;
+	b=UvpY84iE49L51nW885Q//T38YUv97Oco8mfzk6NOPuPpyGfOBg9gq4xBQUVnZXqTC3LX
+	 2kDYzmuaBbYwFhcFFJfUtui2K8gNilV7fGVwyyvG5+3aMnnkurWBUu9SztQwUbMgYmWUA
+	 WcGaZAi7FFbHy6iOcTU0Z9TCPuJ5E/e/KnXh2dl+xOnqBqXHxfQ5P76OVCGLmtpOe03gb
+	 pxEKHGnjGGFq5lgxpZDxe0EFak8Kp+PFpM6GboAMItsuvA6KiWDEsqKhpudr2IGoVYVKX
+	 6nmZxp1+kxD+QKmDA1qKsHafCHPwdveKH5Ie3hIUlLCtP8mVSBjCljSud1AJ1t/Qf7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796936307;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ydNzCBUQ/XqzQ+LVzuSGzzX2EIBPM8gI9OAASatMDLw=;
-	b=x0gt1GrgjJroY0RnxFk4AOxyHs0KJos7d3ySU/mVGQorjWAS27RiUVimlL7GaImwRwCZ
-	 W0+hogbR2yDpQ5nd/OvA+YXidBxu4xxZs8APToVWUVj8SsOsfFQx6r4RRfA4edYRYE6a0
-	 z9CQ2JB90T9s+YKjL0vgHSywYVAqxQ1jb7PQLS0S25MFNSYsCpxTT19fV+UzLbk/ePsc9
-	 dGOWqwTPc/BBVQO6/q54PARrB3/wS/kptaZ1vC9UX9m8bqGYStSXQNmBst3Ffx3YxlNKj
-	 D0p20XEBeGrSPIi5/t+Z13gjK5zNTzSokm1NnDLrZdMDHHdNPL58G9eGYzV6I2SCF+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796936565;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=6QpSJWkEZibjWX8kgiRKknWIHp6pCgBf9VUwFaLqgvs=;
+	b=cs36SR0Y1FqhTF0/D2+zq5VXEzpnxUbX8kcZ1JiHoHvC9op6vm/D0ewFuVBVIZpmPsrT
+	 9t0pjqV/zJSA0GbWXinXUgMnkKOdnfZwP+S2HBKwRUEGW+j293XfADN2Tj19O9WtFq8yZ
+	 23d2ZZyz8QmSWOa/z1pBBova+ORdr/84qQbI3LtB5L0NlcnuHLLM7BRyzf+rrvndMBKaL
+	 yQKb4GWzFgahpegSW5CAmFvh9hC1xUpiWXQPxAUHqfQ9Nx+49MEz5hlfRg848sE1XzWCa
+	 AV3fOe4XGaXB+gprjDiHLJxv0gjZJMI2+KcUFd5DO00DSdUp/UtgI4nz85e+ouXkbLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kwrdy7hB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bo4gjJk3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E56C606A329;
-	Thu, 10 Dec 2026 20:58:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFF66606A31A
+	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 21:02:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kwrdy7hB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10C221F0092B;
-	Thu, 10 Dec 2026 20:58:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bo4gjJk3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DDAF1F00A13
+	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 21:02:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796936307;
-	bh=ydNzCBUQ/XqzQ+LVzuSGzzX2EIBPM8gI9OAASatMDLw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kwrdy7hBdBiwHkoxVBmEMZSAXMlhJs252CVdor0QJ5/Otap5TbbqW2ex7+p2TBnOk
-	 Y4Elu3YVxPtDfmJRVNF0YvbqlezP02EDFLGclIxmYFO0tnaYAET0CndS+JKvQkLXEd
-	 Ra1V4wBnaRFEsZbwH/p6YSj5fnb5Mz3Noi0Ow0iNinsCCHYRFt7sI2C/R+jYTjrMAQ
-	 zQ7o81txrQk/oA/5+koM6AFzPiuFQo6KdmHwmgqcyI9n+w9HMG0WuaH8nAyRXSJ6L9
-	 9Bdyaqr25DnRNePiuBryzHBuzRudPN8OvnZS4ayefshQZeYCiLwZAuYZb+gvEWcEwT
-	 Zrp+iwk6xFegg==
-Date: Thu, 10 Dec 2026 14:58:25 -0600
-From: Rob Herring <robh@kernel.org>
-To: Fil Dunsky <filipp.dunsky@gmail.com>
-Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Stephen Boyd <sboyd@kernel.org>, Brian Masney <masneyb@kernel.org>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org,
-	linux-gpio@vger.kernel.org
-Subject: Re: [PATCH v7 2/6] dt-bindings: soc: Add Cortina Systems CS7542
- global controls
-Message-ID: <20261210205825.GA1900678-robh@kernel.org>
-References: <20261208-cs7542-syscon-v7-0-94bc3b586968@gmail.com>
- <20261208-cs7542-syscon-v7-2-94bc3b586968@gmail.com>
+	s=k20260515; t=1796936565;
+	bh=6QpSJWkEZibjWX8kgiRKknWIHp6pCgBf9VUwFaLqgvs=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=bo4gjJk3qC7Lbcn5cc4R2zR2zB1LD0z5HaxiPoO/Zd1DDHvug17g/61JiNoxVx4j+
+	 o1WKnuuBJb+tv3e++7Ab4DdbatgeGBzxRr5gkh2ffuAF0pvh3E4MnRcUxXqhjp1vFB
+	 ZKgv1tWgHE/FIUcwdSXKyZ8Bl+MRy9V083mSZZ1psAFTJivLFglDMYtKCpMSjTKNtK
+	 5stkf99ZPMP8zYXJ3NtscMAgXwBmdyghBawDAvmYYwRlvCyVqEnc4alrvxPRQl+g+l
+	 VVKN07rScTqSUhPAFhdfHMcw/t2FZ7/Hh8yqH0O3CkN/2edcvllkZhB3q/cwUlYRin
+	 Jpt5xeQl6YEUA==
+Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c3974c774fso108113e87.3
+        for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 13:02:45 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErE60eSRvHDQRnu+LcaXnYB4LuX27fydTpmYJJ3dI1G1mfO+Fa0qhnWHuutb+InmqKu+JtmckH/mwcpu@vger.kernel.org
+X-Gm-Message-State: AB4q+uEsSXhYd2cQg/XJDUnbMTdFWhqgXm2CbESevcDN/0k58Wl1TF1F
+	OZIFTHosAom2JuXHPEOlKZuyK3mYLRuAlQ/E9wmS10imaGR8jm8Rbl2137HJqg34ifPARSjH6Ru
+	9qT8muf843d9oj8DmRtxnkAZKY42n6Iw=
+X-Received: by 2002:ac2:4c55:0:b0:5c3:8271:7387 with SMTP id
+ 2adb3069b0e04-5c50551ac40mr110826e87.39.1796936564357; Thu, 10 Dec 2026
+ 13:02:44 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -66,109 +59,32 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208-cs7542-syscon-v7-2-94bc3b586968@gmail.com>
+References: <20261207-gpio-versal2-v1-0-6339011e1fc5@amd.com> <20261207-gpio-versal2-v1-1-6339011e1fc5@amd.com>
+In-Reply-To: <20261207-gpio-versal2-v1-1-6339011e1fc5@amd.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 10 Dec 2026 22:02:32 +0100
+X-Gmail-Original-Message-ID: <CAD++jLkNa0vm8qxO1xHv-2vamtObvCuSgYwZYcNWoYhm85S38Q@mail.gmail.com>
+X-Gm-Features: Aa3M54ow_0OJEDsHSwavcnV2mRkN_6GHOp1X6_f6dmuHNUe4e0QpEfmWo0li4CU
+Message-ID: <CAD++jLkNa0vm8qxO1xHv-2vamtObvCuSgYwZYcNWoYhm85S38Q@mail.gmail.com>
+Subject: Re: [PATCH 1/3] dt-bindings: gpio: zynq: Add Versal Gen 2 GPIO compatible
+To: Vasantha Likitha T <vasanthalikitha.tandra@amd.com>
+Cc: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>, Srinivas Neeli <srinivas.neeli@amd.com>, 
+	Michal Simek <michal.simek@amd.com>, Bartosz Golaszewski <brgl@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-gpio@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, git@amd.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 08, 2026 at 09:33:10PM +0300, Fil Dunsky wrote:
-> Describe the CS7542 syscon, its clock and pinctrl children and the
-> individual reset lines. The clock child exposes the three rates
-> selected by the boot straps.
-> 
-> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
-> ---
->  .../bindings/clock/cortina,cs7542-clock.yaml       | 32 +++++++++
->  .../soc/cortina/cortina,cs7542-syscon.yaml         | 79 ++++++++++++++++++++++
->  include/dt-bindings/clock/cortina,cs7542-clock.h   |  9 +++
->  include/dt-bindings/reset/cortina,cs7542-reset.h   | 18 +++++
->  4 files changed, 138 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/clock/cortina,cs7542-clock.yaml b/Documentation/devicetree/bindings/clock/cortina,cs7542-clock.yaml
-> new file mode 100644
-> index 000000000000..49ac9ec7f7fe
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/clock/cortina,cs7542-clock.yaml
-> @@ -0,0 +1,32 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/clock/cortina,cs7542-clock.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Cortina Systems CS7542 clocks
-> +
-> +maintainers:
-> +  - Fil Dunsky <filipp.dunsky@gmail.com>
-> +
-> +description:
-> +  The clock controller is part of the CS7542 global control block. It
-> +  provides the APB, CPU and AXI rates selected by the boot straps.
-> +  The output identifiers are defined in
-> +  dt-bindings/clock/cortina,cs7542-clock.h.
-> +
-> +properties:
-> +  $nodename:
-> +    const: clock-controller
-> +
-> +  compatible:
-> +    const: cortina,cs7542-clock
-> +
-> +  "#clock-cells":
-> +    const: 1
-> +
-> +required:
-> +  - compatible
-> +  - "#clock-cells"
-> +
-> +additionalProperties: false
-> diff --git a/Documentation/devicetree/bindings/soc/cortina/cortina,cs7542-syscon.yaml b/Documentation/devicetree/bindings/soc/cortina/cortina,cs7542-syscon.yaml
-> new file mode 100644
-> index 000000000000..427c0311974a
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/soc/cortina/cortina,cs7542-syscon.yaml
-> @@ -0,0 +1,79 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/soc/cortina/cortina,cs7542-syscon.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Cortina Systems CS7542 global control block
-> +
-> +maintainers:
-> +  - Fil Dunsky <filipp.dunsky@gmail.com>
-> +
-> +description:
-> +  The global control block contains the boot strap status, GPIO/peripheral
-> +  mux registers, reset controls and the secondary CPU release register.
-> +  It also contains controller reset lines. Individual
-> +  reset lines control NI, FE, TM, scheduler, QM, NI XRAM and the entire DMA
+On Mon, Dec 7, 2026 at 8:16=E2=80=AFAM Vasantha Likitha T
+<vasanthalikitha.tandra@amd.com> wrote:
 
-Odd line wrapping.
+> Add the amd,versal2-gpio-1.0 compatible string for the LPD GPIO
+> controller. It has three hardware banks: bank 0 (26 MIO pins), bank 3
+> (32 EMIO pins) and bank 4 (32 EMIO pins), so 90 GPIOs in total.
+>
+> Signed-off-by: Vasantha Likitha T <vasanthalikitha.tandra@amd.com>
 
-> +  block (LSO and SSP). The network engine consumer must acquire all seven
-> +  lines exclusively; it cannot run concurrently with a separate SSP DMA
-> +  user. The flash controller has a separate reset. SDRAM is excluded.
-> +  Reset specifiers are defined in dt-bindings/reset/cortina,cs7542-reset.h.
-> +  The pin controller uses the same register map through its parent syscon.
-> +
-> +properties:
-> +  compatible:
-> +    items:
-> +      - const: cortina,cs7542-syscon
-> +      - const: syscon
-> +      - const: simple-mfd
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  "#reset-cells":
-> +    const: 1
-> +
-> +  clock-controller:
-> +    type: object
-> +    $ref: /schemas/clock/cortina,cs7542-clock.yaml#
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
-What sashiko said...
-
-Rob
+Yours,
+Linus Walleij
