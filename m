@@ -1,108 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.166
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894428;
-	b=kiofQknucovXIaMQnIWQUHVq0gVRTDgLaf1MF/XF6gapTpIGkeHbgLqQcgXy3CTOmX/o
-	 Ncky4JNz9ZjH5R6X8swCeUWZ9tGQm7+nTcdHhp32KWqJLHMnplhia4qmXiw6nPhk6UaXg
-	 onTlDILo1nyX2GIHvzg8+AC1wrHA7+m1MMj4hVj6cX3yV+XYOcn+leOWFIaLma2EPGHgj
-	 HKuRBxik83Yh1zlPKJ0/oEAzZo+hSDIanSOiMXpDIP99Q8A57PyP3O+UcK6WLey6JUDZc
-	 ONB2EBK8PIoYlPsYwUfPmFMtKUBeuhC1H8axum+oTzpnsOGaMHwwJ73Z2zJTc1VVA8w==
+	t=1796894755;
+	b=U2kZV9eXRTzOmp1TUodVvbSWHEfOD2OcZ+BKdIuiZY7KZB4GX4v9kJB42fZNdprT5VRJ
+	 DQ8ZqNVG2uJbzOtgLSZNh4TTOT89rcxXgjxdUx4uOSYalOZBh+EZwQtEb7t4T/UGXid4k
+	 Ffk0Fx00fmx2I0c0R4erZI9zlmf7WWSEop8urQLv+uk7se9b7rlpS4/icqyVePfwd5xdk
+	 mVY0XwEQMjOKfpkjTWsFOxMHDAxpjtHwumYurBaL3cihmnRFjxwW/Y3ZBE5okFah3JCYW
+	 /nIJruO+kK11S87zwNy2BgVgpRKL3tTLtnXaKGwVJsE3yvGUF7JjARctuzvcN6932Gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894428;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=zIUoruj3MeRcIyYVlD6g/Fx6K/7NPSGWdYSuPfCwLuQ=;
-	b=f89UlTvU/H1+rVDs8Uql4QhBp+G9mZgCLetBPpgP3fJ/AVQflWmTNOb5/iWYeiOhq7oy
-	 MZa06XA5lReJvSIuQKNGdFSLllsQUqO+WEwXQBoAhFt6xQwayXWHKzVuKxu6VGH7PGwTD
-	 frJQeW/w7IoI/YOLlvkM+B6KMJmd15vO+JSl6nkTS41EMy6RuqUPHBW2mvKCNY5enmkLd
-	 znPFKrddgzl/B44QNni7mbI9XxVTdg9qDiofsBtSaUy6wPjuoNtemiOaz2pKsDbLghN/P
-	 Fs7xaseUFVQ7ZVHkIxYnX+h3RB+ID8nr47My/Eqc/cCfnGpTrOG2/U9mQz/ciNwySEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894755;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
+	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
+	 X-Rspamd-Queue-Id:X-NC-CID;
+	bh=bpMMny1Y96INd4oe3X0HaHcb79yLhbSS4RIBG7Kmfzo=;
+	b=vcGKtPWMliSLwSMb3Ebv+2lNkRIVVeHZpcSS/F3wncgAnHw/AUA5emoCEZLtjSZ/jfvB
+	 FJbtnWlVcHTui/Uty2V7iJbxkQaKZa3LNDFSU1pEet4PXgxNX+1w/C6voUlB1D6P7Fpwj
+	 bDVnq1RfNPOpOZUZClOz8uO4b6oD62c9XkLRh7+faLaeFa2QXVSnZCAWq93wr+ocM6tVQ
+	 JPbU3151N5X3IDsh9fwQgTtdInzqGoUDX10kv6LLmgt38cglTDZib7hmWuImmq7C0UrOW
+	 hqUWWdfruiGqUp6Fpx9VFcamrH0rwsT5xijxqEBz0WGwh6eouB1HFH/uKmTgvLp0RlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QicVtcTd;
-	arc=none smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=FFPdqxJc;
+	arc=none smtp.remote-ip=188.68.63.166
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.166])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6395D606A331
-	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 09:20:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6395D606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5678F606A31A;
+	Thu, 10 Dec 2026 09:25:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5678F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QicVtcTd
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8dfe501002eso1265614b3a.0
-        for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 01:20:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796894428; x=1797499228; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zIUoruj3MeRcIyYVlD6g/Fx6K/7NPSGWdYSuPfCwLuQ=;
-        b=QicVtcTd7n4USv9IhRAK+UeOgYqUELqKUaBCBZhJ9QcS1XVpZ/g/wxS0yzS/7wxTjP
-         GZS7t6fIPgxWYb1p72QiXDRyE9hk6QDfvJ4rPhSDQkAIe7JfJpbDLZuNvp4UEu9A1lou
-         jMIwTlaZNC5VIMnv2OZbf3mJipeB2PAxMtUy3T+Zy0+IHm2ouWcncjBcAc7PZRJtiUv7
-         1iRn47bTlNZxL1ezMoBCDDR4NzNbeP1/95m2RMDeKpWKDxHffYjsoDn9FJdIVRkOIcXc
-         NRUTTd7EZP76Ti8iq+FHNhYOYQTJIsBhU/6EekekUB1En+kLC5Xy9ZYOChIdVhHqz0/5
-         clGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796894428; x=1797499228;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zIUoruj3MeRcIyYVlD6g/Fx6K/7NPSGWdYSuPfCwLuQ=;
-        b=pyDqe+N6nWbE+EHnJnh+fXM1Iy0FdJYviTLuVnYafFl1TK8Wb5Bgk0RAKSb/hUcrE0
-         v/tjH34BNN2NTDCe1QPC7+nKgX3B5CHhxYRNcyjiKE7Gv8SJl6Esa7gugx+NkT9ZUJlF
-         qjsCYKgVIXVOiZtTVCR5mQRG8uRMPWA46AbflvcHIRNJ0J9kC4puRt/VHML2VpZ8G+p9
-         7r7RtJpfnS5qSYLPR7VPDQL1Ghpe/H98bZhmsuQZkCQ30IdIQYFFxyFUZSEi3dZYeuwr
-         UOYSw/sIL0pDT9RJWBYrRSHZ0Xy5V88bOPwPuPUnNPbKCxVKKKlzoWnHOX9LcOTiyxLW
-         TVAw==
-X-Forwarded-Encrypted: i=1; AL+hErEsuIpKMwrlUITr6qHIFipP7x0yfM5NZMI7O3TRMirEgDrvBiPfx2zz7Vj9SPoT/wZqMjgR7JOjsDSz@vger.kernel.org
-X-Gm-Message-State: AB4q+uHbpUKULT/sP3oF7JKu+xij83eBZld9sgPN3n1nLc3nGfoECSJ2
-	00fYKqED1VBtL7w0Fb2tYttAtQKNXptK3OYDGgwAE7k1d4Z8I1s+se4R2EdIUA==
-X-Gm-Gg: AZFdTZcme2XiBT2EuY18uT4Se87GbthcvP8k460X5TP4wrXdMx+AqqeeG511sV7f2o/
-	P+uOG+81kcr2koDwWgaV1dgc/O9hVK4xjuTbm7K5invFnMdrBNCH1f+2H9V8mapuNR6LXmCrkX5
-	+cpBBCIhv4AL9eDPekWXbRFt8N1fl957P5WjbOdmrqxVj7FQZy1qeTa+KLje99eUUSNuWrO2wIn
-	KDd7XaNv+PvLnvynZiSMuYsafGlo8sG+rvpnN0VOAEInKsOqSRMx/qslN7V2YE1YX+FR/Bhb1aD
-	thoMmvG6pUsjtOmHgSqLshO1Gz3S5Nr4PKxDW+ef1mSgLSFRcrNq3Xsm669BTLpoaTzDvGRJd7L
-	NbegSaOjlw4bPplx7ByApY59pOlOHVXhvOeqF/T6tyPLIpSgFMk6c6SCmUpaFHqh699IRdZB+IM
-	93+G6pVAD8106V8dfF96UK13Epuzwfv/TuzYBD+D1ktcpVOozQX9VwRaoh9cnLndGgKoR7zt82C
-	H2rOyh43cUaMp75yOk9Xos2Sft0r1ihvRyKeBUwP9aCbjCseHAMCAJKBJHhn76UdNOxnZl0VANe
-	4mkvtoU5mV2tuSpJ2Qrgko3lWKEf3OrdZ1CcLcmE03Pr0jXjj1YwAJFqtNoiTerhhn/x3nQ=
-X-Received: by 2002:a17:90b:48c1:b0:3b0:97b8:d6b7 with SMTP id 98e67ed59e1d1-3b86f52c46bmr5478572a91.42.1796894427663;
-        Thu, 10 Dec 2026 01:20:27 -0800 (PST)
-Received: from hcdev-d520mt2.. (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fcb5d2bdsm3367425b3a.54.2026.12.10.01.20.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 01:20:27 -0800 (PST)
-From: a0282524688@gmail.com
-To: Ming Yu <tmyu0@nuvoton.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
-	Vincent Mailhol <mailhol@kernel.org>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Lee Jones <lee@kernel.org>
-Cc: Ming Yu <a0282524688@gmail.com>,
-	linux-gpio@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-i2c@vger.kernel.org,
-	linux-can@vger.kernel.org,
-	linux-rtc@vger.kernel.org,
-	linux-watchdog@vger.kernel.org,
-	mfd@lists.linux.dev
-Subject: [PATCH v11 06/13] mfd: nct6694: Move module type macros to shared header
-Date: Thu, 10 Dec 2026 17:18:06 +0800
-Message-Id: <20261210091813.2572606-7-a0282524688@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261210091813.2572606-1-a0282524688@gmail.com>
-References: <20261210091813.2572606-1-a0282524688@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=FFPdqxJc
+Received: from mors-relay-8202.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jlS3T1WSBz4VZs;
+	Thu, 10 Dec 2026 10:25:09 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1796894709;
+	bh=Kgny97FH5fCamUEwdSMvKZuil3II5ri2w6GBJRI9KL4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=FFPdqxJcVOu0F4bmrQS18FzQEb9L0AQ2yVyCTvz5aUnAaKSQ6a1MK9GNAQ8YOtg37
+	 B6exPpHCRBLw2HjfoG9wmID+S0HKXpM/CflF+r2KPh3GzgOlZS6erwUfn0uZgVWV+O
+	 xFZ4YP0agDx4o6RWQwPVyN5zwwok9NCm+Rraq7jHnr5FHNrizYvIGXlyWiv5dniiWd
+	 r7PscCjG/tsq1b9UqzBorEtFma4kQbGkEgNDbCw1JRGVnHgPbwt40LjRdSUi+YDihE
+	 CTwvdzL0dszF5zVLzrYRP1WTYjwlklClTlmqwNPD6Px2o3LUJjcod9FHyKZWy+0MAH
+	 yEjFY11EXh5vA==
+Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jlS3T0mZNz4VYQ;
+	Thu, 10 Dec 2026 10:25:09 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
+X-Spam-Flag: NO
+X-Spam-Score: -2.901
+X-Spam-Level: 
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jlS3T15pDz8v1w;
+	Thu, 10 Dec 2026 10:25:08 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id EB98C5F9EF;
+	Thu, 10 Dec 2026 10:24:57 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <c6316630-b3be-462e-9ac0-293b0be99dcd@leemhuis.info>
+Date: Thu, 10 Dec 2026 10:24:57 +0100
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -112,211 +79,101 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] Revert "arm64: enable HAVE_SHARED_GPIOS for all ARM64
+ platforms"
+To: Bartosz Golaszewski <brgl@kernel.org>, James Clark <jjc@jclark.com>
+Cc: Arnd Bergmann <arnd@arndb.de>, Catalin Marinas <catalin.marinas@arm.com>,
+ Will Deacon <will@kernel.org>,
+ Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Linus Walleij <linusw@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+ Mark Rutland <mark.rutland@arm.com>, Matthias Kaehlcke <mka@chromium.org>,
+ Robert Nelson <robertcnelson@gmail.com>, soc@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org,
+ linux-kernel@vger.kernel.org, regressions@lists.linux.dev
+References: <20261202103853.3885406-1-jjc@jclark.com>
+ <rn5onpjymzbdzemuxa6qd7jbm4kpm5stpqv6z3mtozizavmmqu@nibvjcnwtu7h>
+ <axFXhmo9SIPVT_F0@arm.com> <20261209080241.628879-1-jjc@jclark.com>
+ <2d4fdbbe-39dd-4a4d-b19a-08b6d8ece81a@leemhuis.info>
+ <pfnvfic3dxtcldlfmlmiatnutnmwcx2ghydbyxsdrfuiwqokb6@dmcssndl4qau>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <pfnvfic3dxtcldlfmlmiatnutnmwcx2ghydbyxsdrfuiwqokb6@dmcssndl4qau>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-PPP-Message-ID: 
+ <179689469861.2079576.11471522050079232197@mxe9fb.netcup.net>
+X-Rspamd-Server: rspamd-worker-8404
+X-Rspamd-Queue-Id: EB98C5F9EF
+X-NC-CID: lEx8TIWGGA/sWb7jeEdnBm7VChwQrxNBTiY93eGKtxBNMtG0fQ8=
 
-From: Ming Yu <a0282524688@gmail.com>
 
-Each sub-device driver defines the module type used by its own
-commands. The upcoming HIF transport also needs to recognise
-NCT6694_RPT_MOD, as report accesses are served from a separate
-register space rather than through the command mailbox.
 
-Move all module types into the shared header so that the transports
-and the sub-device drivers use a single set of definitions.
+On 12/9/26 15:15, Bartosz Golaszewski wrote:
+> On Wed, Dec 09, 2026 at 10:10:35AM +0100, Thorsten Leemhuis wrote:
+>> On 12/9/26 09:02, James Clark wrote:
+>>> On Thu, Dec 03, 2026 at 11:50:30AM +0000, Catalin Marinas wrote:
+>>>> I agree. Before this commit, HAVE_SHARED_GPIOS was already selected by
+>>>> ARCH_QCOM and ARCH_APPLE, both enabled in the arm64 defconfig (and
+>>>> likely in most distro kernels). So I'd expect the BeagleY-AI to hit the
+>>>> same problem with a 7.3 defconfig kernel.
+>>>
+>>> That is true of defconfig, but not of kernels built without ARCH_QCOM
+>>> and ARCH_APPLE: a 7.3 kernel built without them boots fine on the
+>>> BeagleY-AI, and a 7.4 one does not. For those kernels this is a
+>>> regression in 7.4.
+>>>
+>>> Where the onboard_usb_dev fix [1] stands: Alan acked 1/2 and was OK
+>>> with the basic approach; 2/2 does what Johan suggested, dropping
+>>> generic_subclass so that the driver's probe can defer before the
+>>> device is configured; Sashiko found no issues; I have been running it
+>>> for several weeks; and it is in BeagleBoard's 7.4 kernels. But 2/2 has
+>>> not been reviewed by a USB developer, and USB is not my area of
+>>> expertise.
+>>>
+>>> Bartosz and Catalin would rather not revert, Arnd has not commented,
+>>> and Greg offered, as a fallback, to take the onboard_usb_dev fix for
+>>> -final. But nothing is queued yet, neither the revert nor the fix.
+>>> Thorsten, could you help get a decision?
+>>
+>> Please go with the revert at the start of the thread. This afaics is the
+>> safest option at this point of the cycle. And I might be mistaken, but
+>> I'm pretty sure that it is what Linus would prefer (among other from
+>> what is quoted in [1]). And he will be unhappy with all of us if we do
+>> not fix this for -rc7 given that we are way past the target time-frame
+>> to fix regressions he mentioned on [1].
+>>
+>> [1]
+>> https://www.kernel.org/doc/html/latest/process/handling-regressions.html#on-how-quickly-regressions-should-be-fixed
+>>
+>> Direct links:
+>> https://lore.kernel.org/all/CAHk-=wheQNiW_WtHGO7bKkT7Uib-p+ai2JP9M+z+FYcZ6CAxYA@mail.gmail.com/
+>> https://lore.kernel.org/all/CAHk-%3Dwi86AosXs66-yi54%2BmpQjPu0upxB8ZAfG%2BLsMyJmcuMSA@mail.gmail.com/
+>>
+>> And sure, the real problem is in another subsystem. But the developers
+>> there didn't get around yet to review and merge the fix -- an applying
+>> it now is likely more dangerous then this revert (or is there a bigger
+>> risk?), which just brings us to the established base (which Linus
+>> usually prefers afaics[2]).
+>>
+>> [2]
+>> https://www.kernel.org/doc/html/latest/process/handling-regressions.html#on-back-and-forth
+>>
+>> Ciao, Thorsten
+>>
+>>> [1] https://lore.kernel.org/all/cover.1794018128.git.jjc@jclark.com/
+> 
+> If a revert is what happens: can I ask whomever will take care of
+> getting the actual fix upstream to Cc me on any discussions and
+> preferably include a patch re-reverting the defconfig change in their
+> series?
 
-No functional change.
+Sure. Can you maybe quickly mention which "defconfig change" you mean
+exactly, I looked and was not totally sure which one your meant. Or
+James: do you known which one Bart meant exactly? Then it would likely
+be good if you could submit a v2 that with a second patch that reverts
+said defconfig change for now.
 
-Reviewed-by: Andi Shyti <andi.shyti@kernel.org>
-Acked-by: Guenter Roeck <linux@roeck-us.net> # hwmon, watchdog
-Signed-off-by: Ming Yu <a0282524688@gmail.com>
----
-Changes in v11:
-- Added Guenter's Acked-by for hwmon and watchdog.
-
-Changes in v10:
-- None.
-
-Changes in v9:
-- Added Andi's Reviewed-by.
-
-Changes in v8:
-- Reworded the commit message to explain why the transport needs the
-  module types.
-
-Changes in v7:
-- None.
-
-Changes in v6:
-- None.
-
-Changes in v5:
-- Split from the monolithic v4 patch to follow the single logical change
-  principle.
-
- drivers/gpio/gpio-nct6694.c         |  7 -------
- drivers/hwmon/nct6694-hwmon.c       | 21 ---------------------
- drivers/i2c/busses/i2c-nct6694.c    |  7 -------
- drivers/net/can/usb/nct6694_canfd.c |  6 ------
- drivers/rtc/rtc-nct6694.c           |  7 -------
- drivers/watchdog/nct6694_wdt.c      |  7 -------
- include/linux/mfd/nct6694.h         |  9 +++++++++
- 7 files changed, 9 insertions(+), 55 deletions(-)
-
-diff --git a/drivers/gpio/gpio-nct6694.c b/drivers/gpio/gpio-nct6694.c
-index 9d51bf52e99a..b3eba9f344ef 100644
---- a/drivers/gpio/gpio-nct6694.c
-+++ b/drivers/gpio/gpio-nct6694.c
-@@ -13,13 +13,6 @@
- #include <linux/module.h>
- #include <linux/platform_device.h>
- 
--/*
-- * USB command module type for NCT6694 GPIO controller.
-- * This defines the module type used for communication with the NCT6694
-- * GPIO controller over the USB interface.
-- */
--#define NCT6694_GPIO_MOD	0xFF
--
- #define NCT6694_GPIO_VER	0x90
- #define NCT6694_GPIO_VALID	0x110
- #define NCT6694_GPI_DATA	0x120
-diff --git a/drivers/hwmon/nct6694-hwmon.c b/drivers/hwmon/nct6694-hwmon.c
-index 32f96867635f..fde32010a66c 100644
---- a/drivers/hwmon/nct6694-hwmon.c
-+++ b/drivers/hwmon/nct6694-hwmon.c
-@@ -15,13 +15,6 @@
- #include <linux/platform_device.h>
- #include <linux/slab.h>
- 
--/*
-- * USB command module type for NCT6694 report channel
-- * This defines the module type used for communication with the NCT6694
-- * report channel over the USB interface.
-- */
--#define NCT6694_RPT_MOD			0xFF
--
- /* Report channel */
- /*
-  * The report channel is used to report the status of the hardware monitor
-@@ -38,13 +31,6 @@
- #define NCT6694_TIN_STS(x)		(0x6A + (x))
- #define NCT6694_FIN_STS(x)		(0x6E + (x))
- 
--/*
-- * USB command module type for NCT6694 HWMON controller.
-- * This defines the module type used for communication with the NCT6694
-- * HWMON controller over the USB interface.
-- */
--#define NCT6694_HWMON_MOD		0x00
--
- /* Command 00h - Hardware Monitor Control */
- #define NCT6694_HWMON_CONTROL		0x00
- #define NCT6694_HWMON_CONTROL_SEL	0x00
-@@ -53,13 +39,6 @@
- #define NCT6694_HWMON_ALARM		0x02
- #define NCT6694_HWMON_ALARM_SEL		0x00
- 
--/*
-- * USB command module type for NCT6694 PWM controller.
-- * This defines the module type used for communication with the NCT6694
-- * PWM controller over the USB interface.
-- */
--#define NCT6694_PWM_MOD			0x01
--
- /* PWM Command - Manual Control */
- #define NCT6694_PWM_CONTROL		0x01
- #define NCT6694_PWM_CONTROL_SEL		0x00
-diff --git a/drivers/i2c/busses/i2c-nct6694.c b/drivers/i2c/busses/i2c-nct6694.c
-index 158a533dfba7..d3e2316ff53c 100644
---- a/drivers/i2c/busses/i2c-nct6694.c
-+++ b/drivers/i2c/busses/i2c-nct6694.c
-@@ -12,13 +12,6 @@
- #include <linux/module.h>
- #include <linux/platform_device.h>
- 
--/*
-- * USB command module type for NCT6694 I2C controller.
-- * This defines the module type used for communication with the NCT6694
-- * I2C controller over the USB interface.
-- */
--#define NCT6694_I2C_MOD			0x03
--
- /* Command 00h - I2C Deliver */
- #define NCT6694_I2C_DELIVER		0x00
- #define NCT6694_I2C_DELIVER_SEL		0x00
-diff --git a/drivers/net/can/usb/nct6694_canfd.c b/drivers/net/can/usb/nct6694_canfd.c
-index e5f7f8849a73..262b4c26c9d4 100644
---- a/drivers/net/can/usb/nct6694_canfd.c
-+++ b/drivers/net/can/usb/nct6694_canfd.c
-@@ -18,12 +18,6 @@
- 
- #define DEVICE_NAME "nct6694-canfd"
- 
--/* USB command module type for NCT6694 CANfd controller.
-- * This defines the module type used for communication with the NCT6694
-- * CANfd controller over the USB interface.
-- */
--#define NCT6694_CANFD_MOD			0x05
--
- /* Command 00h - CAN Setting and Initialization */
- #define NCT6694_CANFD_SETTING			0x00
- #define NCT6694_CANFD_SETTING_ACTIVE_CTRL1	BIT(0)
-diff --git a/drivers/rtc/rtc-nct6694.c b/drivers/rtc/rtc-nct6694.c
-index 501c364277d8..86a03f02515c 100644
---- a/drivers/rtc/rtc-nct6694.c
-+++ b/drivers/rtc/rtc-nct6694.c
-@@ -14,13 +14,6 @@
- #include <linux/rtc.h>
- #include <linux/slab.h>
- 
--/*
-- * USB command module type for NCT6694 RTC controller.
-- * This defines the module type used for communication with the NCT6694
-- * RTC controller over the USB interface.
-- */
--#define NCT6694_RTC_MOD		0x08
--
- /* Command 00h - RTC Time */
- #define NCT6694_RTC_TIME	0x0000
- #define NCT6694_RTC_TIME_SEL	0x00
-diff --git a/drivers/watchdog/nct6694_wdt.c b/drivers/watchdog/nct6694_wdt.c
-index 57bcc1299973..94c630a9ced6 100644
---- a/drivers/watchdog/nct6694_wdt.c
-+++ b/drivers/watchdog/nct6694_wdt.c
-@@ -21,13 +21,6 @@
- 
- #define NCT6694_WDT_MAX_DEVS		2
- 
--/*
-- * USB command module type for NCT6694 WDT controller.
-- * This defines the module type used for communication with the NCT6694
-- * WDT controller over the USB interface.
-- */
--#define NCT6694_WDT_MOD			0x07
--
- /* Command 00h - WDT Setup */
- #define NCT6694_WDT_SETUP		0x00
- #define NCT6694_WDT_SETUP_SEL(idx)	(idx ? 0x01 : 0x00)
-diff --git a/include/linux/mfd/nct6694.h b/include/linux/mfd/nct6694.h
-index 2022b8fcc096..d752708c2a8d 100644
---- a/include/linux/mfd/nct6694.h
-+++ b/include/linux/mfd/nct6694.h
-@@ -8,6 +8,15 @@
- #ifndef __MFD_NCT6694_H
- #define __MFD_NCT6694_H
- 
-+#define NCT6694_HWMON_MOD	0x00
-+#define NCT6694_PWM_MOD		0x01
-+#define NCT6694_I2C_MOD		0x03
-+#define NCT6694_CANFD_MOD	0x05
-+#define NCT6694_WDT_MOD		0x07
-+#define NCT6694_RTC_MOD		0x08
-+#define NCT6694_RPT_MOD		0xFF
-+#define NCT6694_GPIO_MOD	NCT6694_RPT_MOD
-+
- #define NCT6694_VENDOR_ID	0x0416
- #define NCT6694_PRODUCT_ID	0x200B
- #define NCT6694_INT_IN_EP	0x01
--- 
-2.34.1
+Ciao, Thorten
 
