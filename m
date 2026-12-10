@@ -1,55 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913153;
-	b=sSShPj6xTzP425R0akqVJUNt8HFnxGVEJjAMY1icxx87bcmpRoMIE0vPRDpNTqs0ZYbp
-	 GfhNFKbDZBczOLGLEHM958v4will8aYSExAP7rEZeGiVuxNUC+zyUVG2xuc076bJq2+MW
-	 nA569G7nntFz0sv9X20fxdN/727k61ptlR5TnBkH3FedvfZSo3crvJBF60BFuHotyBLzd
-	 UUl9k3D98lgOgdowMxpsxcBX/g6tT7DlT2d7xJQYruQG3/zDbUizpGKzoih29DgW9UqBo
-	 d0hiDTpOe2FbMpjIcnyniI93tmskYk5xX6WsMxJbjE/DcvW4ZMTDLew62wUyYNhrWrw==
+	t=1796913176;
+	b=TKSNMx4OU3hx/Hwa5hmrcpf0fB2QNTHg3J1EdvTOlnI74+kjOr7UloG3djhZJuGooaXd
+	 tB0Q9SYq7OepsUZSZbZAgOTsl6djl4TkaX67V15Q7pO3dJVt+1pseMj4iuMRqg+aElNEM
+	 5OXqTHQ7QQ+4zjq1NgVasqORIvsymyiZqayaFZYns6EG1YckG4AlEsyJaMvRSF1mQt1Qw
+	 KB9U1KX88+fgF0dnYdaanJZm5r2ZNlj7hcHBxnZfmwKAGV9mzApGcEGqp0PMiesjHJjPa
+	 MrLpPU055q6ooANx9cYwgq/XQwrDHIdqUd6wO/jg9KE3FaldPUbgFXcrHEnx4EN+iWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913153;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=ijiV58pLm8g3lNLynPVQ0XOAObz5bGtbk8LAl+kV1VA=;
-	b=4wRRW+hFdNaabYlQKGDK8TFPE70QMVKN1ZvoEpaNQg8WVedr8w1vgTvdulnVSM2Y1awb
-	 ruzqKj3bw0xTmpqkRSAZ/9YxB9BlW0tBzKrmS6f+WN8fDI+9tK2uQ2/bHHigkYUQKoWgD
-	 ClUZ1zkVEomvaybhydpA7g3zXfXe962l0FUBzkDMcZa/+ZmGQPi+C+1cQj6j1/XELhtfZ
-	 In0p+vtj15NAfrHaYcIKZErgJ9/hhN72hufidp74LwrOyLF3/CJsvK8RmVYNk/Z9ftgTe
-	 ftJoyLA3R8RgrWbr6+NCubIVbmvzPo3Jy6hZUX0OBCMc4EXYQBAGPxVJl+bd1p6ga/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913176;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=dp+lKKYGRxXSNx5wVKHC24e28BMO/Bu+WnwsqTA4GOE=;
+	b=KNNtohIRpEkoEJhdyD5+U5Rs5tJw/w38rM7HwFp1mtDHfOkvGie/xCj01ppZE3LD+dlB
+	 X0emyLEyiSUyvgraHgvYt/ssUYA8/2glhxgjs8zm3fE4kxY3m7HWPiJw7XvAy2TU4n4Zt
+	 HL1hl0vv8SJ18kL0biC7nCdlxE6+ngMrF5turmweIn6A4Kmbg/7k+OovhKMY8VN3hbuhF
+	 Zp09w1IYLb5LO+dzEMJxIpJfvjhRgyYsxkz6aBolSAeAb9hX7yL/kEn7Y3bvWyXBKwTLF
+	 p+esvWuQEb2SUMpcFpd1m59eDnZYFHAyjc/VU1XiwTummVJN7uq2FYv3xIXYW0ce5ZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OgzRZ9mF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mf2+C9I3;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CD37606A32D
-	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 14:32:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19A9F606A31A;
+	Thu, 10 Dec 2026 14:32:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19A9F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OgzRZ9mF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0610F1F00A11
-	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 14:32:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796913153;
-	bh=ijiV58pLm8g3lNLynPVQ0XOAObz5bGtbk8LAl+kV1VA=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=OgzRZ9mF12dRwXeTsc5hFWdXyqoCmPwPsJdBFHTgb8gNpghOSDxZBU5EZDJ5BEPqS
-	 vxxXB80o4KX4VaARWhp/zSC9+06luZoHA/jq/7dUF+QUVAu4tlbNcXuNkzgJ+kx0AY
-	 RFllxVZ0XKySs0q5f3oRGMdYm2zPJaNFIMbtx8s8K6URlIDolyGsmyVDy3djaGjXyF
-	 X0krzA97wgZsmLhKDOCG1fLehNqszWnExZO0YGCNAL1Y0AK051S5uHsCRJu7xsfiXy
-	 1jIHjffHfwGyox32WWkKLO1LagPokGyuw6gYArXnhr5gcQl0O0NQ144Wa7L3rHJZlM
-	 Om22FqKbtLxhA==
-Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c39cf38c31so1550922e87.3
-        for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 06:32:32 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEBetyYvYOncA7+kbhUxtJokV79rM/dsn/F/EMTcCOoseQoojorB5C3mLTkLcrUzKeo9aMrYOsxayYW@vger.kernel.org
-X-Gm-Message-State: AB4q+uH5ptFuYAex2XslAdNZ8SIcPh9ZtMp5eTwJC9AL9XL3WzNgmcRf
-	d7ewpRV/JtOoE/0i50yOiqRdS95nvMNrEu4aWtYh3fd0u3OpoPYHy59O0GIXzx6ka4q3XCsAOor
-	ORs0W2CvjE6q761scaXEDvCHQRVGZsJY=
-X-Received: by 2002:ac2:4e13:0:b0:5c3:6bf3:3a73 with SMTP id
- 2adb3069b0e04-5c3b4c805femr1387858e87.55.1796913151810; Thu, 10 Dec 2026
- 06:32:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mf2+C9I3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796913177; x=1828449177;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=dp+lKKYGRxXSNx5wVKHC24e28BMO/Bu+WnwsqTA4GOE=;
+  b=mf2+C9I3OYS5EO1QVUFPWcpOhWpVMpqiFCj1+fcL8WdZNGNr6eENgJcU
+   jIzzzwyrJwa8Ua4BWqmlWAnuE0FAyFVC3qqX5Gfw7UBhAikfcJDeganuQ
+   pN/sHzSvrtBD3XUXaiSd2NLGcrZlICtePSzxezIg5r9KOsYfT1wUO/g71
+   FBqrbtN/3hP69H9jrkizZ7aR/dtFaa1PsxZdHlQa2hyvY3IYSn8alVaWE
+   QRKr6zmT4U8fOmUfdduAYHQp8aA8xPWC+1fq05Q1WH2UppvbA9V+9N1ke
+   OsrO9qwfflVXKRwmTyRsTaGxACcFUvbaz5sLkagRGD+arYVVi4hqKtR+e
+   A==;
+X-CSE-ConnectionGUID: GkIBsTH9SUi2Tgor5qPv9A==
+X-CSE-MsgGUID: pJP0iKYUQbKyg5NIy9TA2g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5921951"
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="5921951"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 06:32:23 -0800
+X-CSE-ConnectionGUID: B5dNaNISSLGB2Tg979rpDw==
+X-CSE-MsgGUID: Wm4n6yVkRp+g8qP/8775bg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="15409021"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.253])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 06:32:11 -0800
+Date: Thu, 10 Dec 2026 16:32:08 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Linus Walleij <linusw@kernel.org>
+Cc: Andy Shevchenko <andy.shevchenko@gmail.com>,
+	Gary Wang <is0124@gmail.com>, Andy Shevchenko <andy@kernel.org>,
+	Thomas Richard <thomas.richard@bootlin.com>,
+	Daniele Cleri <danielecleri@aaeon.eu>,
+	JunYingLai <junyinglai@aaeon.com.tw>,
+	Louis Chen <louischen@aaeon.com.tw>,
+	BillyChou <BillyChou@aaeon.com.tw>, linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 5/5] pinctrl: upboard: add device id INTC1055 &
+ INTC1057 & INTC105E based UP boards support
+Message-ID: <axq36MSgIlkTG1En@ashevche-desk.local>
+References: <20261126-upboard-pinctrl-add-intc1057-intc105e-support-v3-0-81d35c9ba246@gmail.com>
+ <20261126-upboard-pinctrl-add-intc1057-intc105e-support-v3-5-81d35c9ba246@gmail.com>
+ <CAD++jL=C7qZhWJRsdDiPWGKJms=x4jr-D2P4boNUdyuu75J7Ng@mail.gmail.com>
+ <CAHp75VdRjBwW69nQToTXA-8BKGFnqNN5nTYKMisRO44AbCQA1g@mail.gmail.com>
+ <CAD++jLmdqDyXgVRHNRrdLdJ8jSeUiif=6R=AcV0caUL6DpyGmw@mail.gmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,44 +90,38 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206172052.3906812-1-irogers@google.com>
-In-Reply-To: <20261206172052.3906812-1-irogers@google.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 15:32:17 +0100
-X-Gmail-Original-Message-ID: <CAD++jLn9gwz5yfj64LGgiRwVJYsw3AtSEGGN=PtOK2azqSXXmA@mail.gmail.com>
-X-Gm-Features: Aa3M54ojDJHZJKJocyqnPa3pPKBj-INsZPEJwEdZ7bnItG247xM3O1SUI6ZXGQI
-Message-ID: <CAD++jLn9gwz5yfj64LGgiRwVJYsw3AtSEGGN=PtOK2azqSXXmA@mail.gmail.com>
-Subject: Re: [PATCH 0/3] pinctrl: Set missing .owner = THIS_MODULE in modular pinctrl_desc
-To: Ian Rogers <irogers@google.com>
-Cc: =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
-	Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Neal Gompa <neal@gompa.dev>, 
-	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAD++jLmdqDyXgVRHNRrdLdJ8jSeUiif=6R=AcV0caUL6DpyGmw@mail.gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Sun, Dec 6, 2026 at 6:20=E2=80=AFPM Ian Rogers <irogers@google.com> wrot=
-e:
+On Thu, Dec 10, 2026 at 03:29:01PM +0100, Linus Walleij wrote:
+> On Sun, Dec 6, 2026 at 12:25 PM Andy Shevchenko
+> <andy.shevchenko@gmail.com> wrote:
+> > On Sun, Dec 6, 2026 at 12:12 AM Linus Walleij <linusw@kernel.org> wrote:
+> > > On Thu, Nov 26, 2026 at 4:10 PM Gary Wang <is0124@gmail.com> wrote:
+> > >
+> > > > Add support "UP Xtreme ARL","UP Xtreme i14","UP Squared Pro 7000",
+> > > > "UP Squared i12","UP 7000" and I2C/PWM/UART/SPI pins mapping data.
+> > > >
+> > > > Signed-off-by: Gary Wang <is0124@gmail.com>
+> > >
+> > > This is in series with Intel patches so I hope Andy can pick this one
+> > > too.
+> >
+> > I can do it, but they are not under Intel realm, it's related to
+> > specific CPLD on the UP boards which are not made by Intel. TBH, I
+> > prefer not to mix it, I picked up Intel stuff already, though.
 
-> Ian Rogers (3):
->   pinctrl: apple: Set pinctrl_desc.owner =3D THIS_MODULE
->   pinctrl: max77620: Set .owner =3D THIS_MODULE in max77620_pinctrl_desc
->   pinctrl: bcm4908: Set .owner =3D THIS_MODULE in bcm4908_pinctrl_desc
+> OK I applied this patch 5/5 separately.
 
-I applied all three patches.
+But there were two patches and I asked for a split, so we are waiting for v4
+with three patches against pinctrl-upboard as far as I understand.
 
-> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-> prerequisite-patch-id: 966f215f53d656dcba12a732318ffa81f727cb40
-> prerequisite-patch-id: 4ee682f4a68b627e44d1974ad553f2575020cb9d
-> prerequisite-patch-id: 26f9350dcd783c8ffcac88f7e3e2f1d028a199a5
-> prerequisite-patch-id: 982ad0108955f86a3cdc1e2cfe8e15dd9574f8b1
-> prerequisite-patch-id: 78896b3cca0ee57ee1f3b5e933db6f5418ab9733
-> prerequisite-patch-id: b9293b0b5bca13bafa0bf5eda354a710215d8ebf
-> prerequisite-patch-id: dad780e4bdec405329435dd8fbadf4b4b7ba5891
+-- 
+With Best Regards,
+Andy Shevchenko
 
-I'm not a computer so I don't know what to do with this. Let's see if
-it survives in linux-next.
 
-Yours,
-Linus Walleij
