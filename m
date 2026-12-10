@@ -1,55 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.233.101.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796936616;
-	b=IyWu0cCqGGHn5N4ptulAmlMzmMevzcKiERh0Zd4nx6Jzro/qdgetuy9AuVTld++gQ+oM
-	 CdakEaHB927TWAwOL55bCQIzfNeXfDmv4FHDzsIhBunJfn/7qAnq+da+eujow1kLs9pQo
-	 RXxKHiNtum8TK2659dDUCbMeak5+TKrk/oWnKKzhjH9iofLuqjXj89yVqj1A71fyM1/Ee
-	 gAlvlJgxNfqrtYskBmJuhQlJlIgXtqpP1qiKsqJLTJHgmYfyp8yYBU49rHlzOXAQp/vRV
-	 K7Nmu3J4VZftPNXAQPqtuHBcNzT8M/KPimUy1ZziGCp1Bd6UpfuKdafVNPkXddSttGQ==
+	t=1796936618;
+	b=2nbT+nHOEVqgchTvvgTYV8tpBdXkM5aiywll1PCCs49gxUSIvaCmSYCDHlxabe2E3SEj
+	 ghxDFLFjygvdifNWlA6+EcvULfinMK1Y9DUjDWnTaghusrQLD5WpArceUNZ5+Bm5nnKkl
+	 YDGA77om+TAEZ27QD81UVY4z8/oqOhhtwL847X3lf7+MAsRZ+AG2TNEO6ETuy0PeRAfFh
+	 wkNwoLrOy1xjXdQtTC0xpXSNBDGyQL/h6U23X2vjlMzSFZ1Boy6EzQeY094JCm8nlW5bB
+	 kcPViRWrIr8rV5s1wtcqBmd8mrYB/Qo5+vrLeNw7D06e/4Q+F7nKxtiL+O9vaP4oU+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796936616;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=ms2+jnXbCldGzHYdTeqEcYfjFthMNz6qzd4FXdlzDS8=;
-	b=dPs+WQC2Sv27GM6hKl4NtRFW1QUKcsI7ZpoqMx0w0V2x1lR7aEq1r3lv1q3O15tihaGM
-	 d+yZ4JhpchATxMkClz4o3JdT+PbfMM2yEMrSppt3nM5wm0a2JDNeKsmAGqjV0+9VDrJAF
-	 2nL+bMftVLwWOs9+TBuQA20bEgYYsRaoOSUQvyMXHf1Je+lp8WOJfiRReoHjWAZhywWhX
-	 VkG27PtCzGqNDE3M9heEiqCDqKDI0fcJmn9OBss3SQUFExrKnJkFOgNBujUnpd7c9mf8H
-	 Yh99pN8S19chfpM8ZgrQVEZ1lR5/5AOaVKDR+l1r7CKEEtZ4i5Osz2ymW4LiU/ja7hQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796936618;
+	h=DMARC-Filter:Received:Received:X-Spam-Checker-Version:X-Spam-Level:
+	 X-Spam-Status:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=RhnrJF4g1KtRTAwNPnhOKb+/BE6Na7/H4p1KgsFz6AY=;
+	b=3jO7FJS442GEEokoh4qccHbXalPfaKWqGTftyLmEJzmicKou+PlnsLcfbTMKjgXibR45
+	 jbAA+WWRXq1JhAT+VxTnXP/UfgqhG/J6DPx71vSiia9W11/e4yukjBG1hZL/XTpT0W7Oh
+	 1IELaLw8rQMnOSRy5QALoHi4F3TwiT3shXpb+qCNFUggwvibsXISQXRaaCtfewcZxRmXF
+	 MOdTJT0ic0XS1W0kDwykIkxXnuWnTuS5g/jFHGEHeHHv9okM3LhvNIRuJoARH5sNNBu2g
+	 qVGxNdvO8VxGj3lGc5HGFeVAYnlioRKykpjdqQcpQMbkBrOOABHIYaopEfUKgx8wxjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ha7ZUl6z;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=sys-base.io;
+	spf=pass smtp.mailfrom=sys-base.io;
+	arc=none smtp.remote-ip=185.233.101.22
+Received: from leonov.paulk.fr (leonov.paulk.fr [185.233.101.22])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4992606A31A
-	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 21:03:35 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ha7ZUl6z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C24591F00A13
-	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 21:03:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796936615;
-	bh=ms2+jnXbCldGzHYdTeqEcYfjFthMNz6qzd4FXdlzDS8=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=ha7ZUl6zIrbypYgIWKb9BOSM4IeU459X6iHBs3XhEF2z72Ihz6fZ2Qd4bJMze9nzC
-	 idsxuZjEBs3LPEZ5SDZHHgzthE3RFfhApesJDQ3XQJUqIfyzzK5xfEn0mnnjiTn4UT
-	 7yXjfK5DmcXQq3s6b7Au9Zi4IpBWnafL6qnZ+pJEf4FlHL6tw+YeyBKHjm/QdeF1UV
-	 DKUJapIzV7s2bRVWx4HhHoKs31Q2Vy62GN0aE2FpiYAOq4YtlU+GtFCuBTxsmVj0Vy
-	 ejotc8UubNSwXusWBwjM8cIiIbmjaSHMAiA2GEScAtp/IL1OlohuuNZeeYJaucERX1
-	 fv26lg8B/e7Ug==
-Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3b02ef6d489so3002671fa.0
-        for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 13:03:35 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEHw1RQhmGBKo8HS6PulOZhvxU9mHLkvVs1BcnR/HK5S4gm5Pmlz2svDuhgF0APHRhq2k0hXNJuaMnu@vger.kernel.org
-X-Gm-Message-State: AB4q+uHOmdR0eYUMjPjt/tw/8u782b6YohciNsx9ydBCSW9yRQ8a4a4G
-	YD8qIU4FiRy5J8OL3/unrTlFp2/sFPrQq1V+34s1hIHkRanFvILqAO4THCGnh4LxMD/AwmpoMTM
-	3ctE9ETk1cetY0U3BStgMmvPhTOURyLs=
-X-Received: by 2002:a05:6512:10c4:b0:5c3:7f98:6db8 with SMTP id
- 2adb3069b0e04-5c50558ef1bmr95055e87.66.1796936614578; Thu, 10 Dec 2026
- 13:03:34 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29D8D606A32D
+	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 21:03:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29D8D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sys-base.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sys-base.io
+Received: from laika.paulk.fr (12.234.24.109.rev.sfr.net [109.24.234.12])
+	by leonov.paulk.fr (Postfix) with ESMTPS id 2B9083700F73
+	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 21:03:33 +0000 (UTC)
+Received: by laika.paulk.fr (Postfix, from userid 65534)
+	id A3E89B8AE36; Thu, 10 Dec 2026 21:03:31 +0000 (UTC)
+X-Spam-Level: 
+Received: from shepard (unknown [192.168.1.1])
+	by laika.paulk.fr (Postfix) with ESMTPSA id B219FB8AE19;
+	Thu, 10 Dec 2026 21:03:30 +0000 (UTC)
+Date: Thu, 10 Dec 2026 22:03:27 +0100
+From: Paul Kocialkowski <paulk@sys-base.io>
+To: Chen-Yu Tsai <wens@kernel.org>
+Cc: Linus Walleij <linusw@kernel.org>, Jernej Skrabec <jernej@kernel.org>,
+	Samuel Holland <samuel@sholland.org>, linux-sunxi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org,
+	Andre Przywara <andre.przywara@arm.com>
+Subject: Re: [PATCH v2] pinctrl: sunxi: Implement function_is_gpio
+Message-ID: <axsTn5SO6khi4OgE@shepard>
+References: <20261205114659.1111076-1-wens@kernel.org>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,33 +58,110 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207-gpio-versal2-v1-0-6339011e1fc5@amd.com> <20261207-gpio-versal2-v1-3-6339011e1fc5@amd.com>
-In-Reply-To: <20261207-gpio-versal2-v1-3-6339011e1fc5@amd.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 22:03:21 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=XBHoN1Po5N3N4En8T=RH3VbF6BUcXjUqsn8AjqgmjNA@mail.gmail.com>
-X-Gm-Features: Aa3M54rP2hNQJHkz8bv2sr7Yud3RIVHAH711v9N3GIqFXGezaq5gzyeKAsFaqe0
-Message-ID: <CAD++jL=XBHoN1Po5N3N4En8T=RH3VbF6BUcXjUqsn8AjqgmjNA@mail.gmail.com>
-Subject: Re: [PATCH 3/3] gpio: zynq: Add Versal Gen 2 support for GPIO
-To: Vasantha Likitha T <vasanthalikitha.tandra@amd.com>
-Cc: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>, Srinivas Neeli <srinivas.neeli@amd.com>, 
-	Michal Simek <michal.simek@amd.com>, Bartosz Golaszewski <brgl@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-gpio@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, git@amd.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="5TV+65pXESBzPCya"
+Content-Disposition: inline
+In-Reply-To: <20261205114659.1111076-1-wens@kernel.org>
+
+--5TV+65pXESBzPCya
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 7, 2026 at 8:16=E2=80=AFAM Vasantha Likitha T
-<vasanthalikitha.tandra@amd.com> wrote:
+Hi Chen-Yu,
 
-> The LPD GPIO controller of Versal Gen 2 implements the hardware banks 0
-> (MIO), 3 and 4 (both EMIO), giving 90 GPIOs. Banks 1 and 2 are not
-> implemented, so use GPIO_QUIRK_SPARSE_BANKS to skip them. Add the
-> amd,versal2-gpio-1.0 compatible string for it.
->
-> Signed-off-by: Vasantha Likitha T <vasanthalikitha.tandra@amd.com>
+On Sat 05 Dec 26, 19:46, Chen-Yu Tsai wrote:
+> From: Paul Kocialkowski <paulk@sys-base.io>
+>=20
+> The function_is_gpio pinmux op allows the core to find out whether a
+> GPIO can be safely requested from a pinctrl property and requested as a
+> GPIO at the same time.
+>=20
+> This is especially useful to request a GPIO with a particular drive
+> strength, which would otherwise not be possible on strict sunxi pin
+> controllers.
+>=20
+> Match the "gpio_in" and "gpio_out" function names explicitly.
+>=20
+> Signed-off-by: Paul Kocialkowski <paulk@sys-base.io>
+> [wens@kernel.org: Match explicit function names]
+> Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
 
-Reviewed-by: Linus Walleij <linusw@kernel.org>
+Thanks a lot for picking this up!
 
-Yours,
-Linus Walleij
+All the best,
+
+Paul
+
+> ---
+> Changes since v1:
+> - Match explicit function names
+> - Link to v1:
+>   https://lore.kernel.org/r/20260517171405.3697469-1-paulk@sys-base.io
+> ---
+>  drivers/pinctrl/sunxi/pinctrl-sunxi.c | 10 ++++++++++
+>  1 file changed, 10 insertions(+)
+>=20
+> diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi.c b/drivers/pinctrl/sunx=
+i/pinctrl-sunxi.c
+> index bf4ec4665e2b..4c37769d4226 100644
+> --- a/drivers/pinctrl/sunxi/pinctrl-sunxi.c
+> +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
+> @@ -828,6 +828,15 @@ static int sunxi_pmx_get_func_groups(struct pinctrl_=
+dev *pctldev,
+>  	return 0;
+>  }
+> =20
+> +static bool sunxi_pmx_function_is_gpio(struct pinctrl_dev *pctldev,
+> +				       unsigned int function)
+> +{
+> +	struct sunxi_pinctrl *pctl =3D pinctrl_dev_get_drvdata(pctldev);
+> +	const char *name =3D pctl->functions[function].name;
+> +
+> +	return !strcmp(name, "gpio_in") || !strcmp(name, "gpio_out");
+> +}
+> +
+>  static void sunxi_pmx_set(struct pinctrl_dev *pctldev,
+>  				 unsigned pin,
+>  				 u8 config)
+> @@ -974,6 +983,7 @@ static const struct pinmux_ops sunxi_pmx_ops =3D {
+>  	.get_functions_count	=3D sunxi_pmx_get_funcs_cnt,
+>  	.get_function_name	=3D sunxi_pmx_get_func_name,
+>  	.get_function_groups	=3D sunxi_pmx_get_func_groups,
+> +	.function_is_gpio	=3D sunxi_pmx_function_is_gpio,
+>  	.set_mux		=3D sunxi_pmx_set_mux,
+>  	.gpio_set_direction	=3D sunxi_pmx_gpio_set_direction,
+>  	.request		=3D sunxi_pmx_request,
+> --=20
+> 2.53.0
+>=20
+
+--=20
+Paul Kocialkowski,
+
+Independent contractor - sys-base - https://www.sys-base.io/
+Free software developer - https://www.paulk.fr/
+
+Expert in multimedia, graphics and embedded hardware support with Linux.
+
+--5TV+65pXESBzPCya
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEAbcMXZQMtj1fphLChP3B6o/ulQwFAmsbE58ACgkQhP3B6o/u
+lQzZkw/+L84UkqimFkXgO09WpFtDN5pfIyz2Y1ecSHbs9x7juk3vZLy6OaNf23vz
+3Hrgxah8aZHTSk8FigvbO34pA53P/8hmPrW9QDwuha/wy4AzfgCiaBY1AbvIoklk
+8pEq5TkUvJi68vtC+rl3lN2jdDfFCPmUujKIZMqSVbVrpn+2ycNGcNz+KBLDSTXK
+3rIj9SO/vDqS2E3Qgsl/6+CvHMN2wuJNFL7aY6H3jRKig+6fRsZnewpxTk0xblsW
+xU5JbzpR38wXvPOQCAior6oEWyOZt6sfv9VedfUuOmWZk/QlcmW6PDd0zF1J6m+4
+okknHcsQwU+f3e6tidYoNmOt0tDl+mYgQBZiHzyLZqhBvd9OCyFH5Te+qWXP5JVY
+W+RRvJx/l65ukagsuttc2gUQhBNC/vO6nyPCkDu2ulLdlPbRhosXO2W/ofcbRuA7
+RHPumz5SSh73Hi5Au3HtSZ0H7C43BglmZ4k6oeEpPSCCfWFS1JZrHzTCKHlNp4WR
+K7jxRrmfiIqyqiMZUxENX4d7bMPiVss54tAalkd135duyFBMjv+bbRunbv7pQvsX
+mC0no648sL8Pv/d1ualACfPeJKweIZztjuAMpPM7w2vakDgjUp+LVPyvQjKqLrwW
+o2TcQ97YaBG0dSZZIse71kfa7+kSNrxtkxIYna/wa2F6zADjD4k=
+=/Fr5
+-----END PGP SIGNATURE-----
+
+--5TV+65pXESBzPCya--
