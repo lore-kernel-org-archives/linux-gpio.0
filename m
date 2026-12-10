@@ -1,102 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796923315;
-	b=bEVH3IsQKeFvbpUB01RRi4bNXr9U1gCHE4R5/y7CbewgPe9WcUIWYnMFZhaBoM6C5J3G
-	 FvYEOdvPit2dcXXRpZZKOI9rcEhF3ikhtrsbNzKK9mPtvL4F3oEXqU/M0Zk22C2Ft/v9+
-	 4WHJ2fYMnTE0LeODWFZGEKgjSogr9GQLhIiIWvrtI2HjshjPCr/2jhRNIBI34h2KBjUFt
-	 CKrSN3Dx3GpebOIn1liGzpa+SkwQ23/i/6LZsfFdDT8I+lKX1YfHoRSaY1zc/GoZwYeP5
-	 sxokPuw5wnVLjGKfYcZ6J9cAkHYeNglZ6cT3TXSCqP1X2bApWZDKFAAYM5VHq9ZyIww==
+	t=1796923556;
+	b=DkGWVRgMr2j9TklFKphq3yMNUldxZ6oM6R4uQRI1rlQ1KoawCDmtsJHUaooDmhZxoD5m
+	 IhsD/nousltVuFI6uKr5kgR7xPX0EdLQ3tpQqHXVoFTfZUC5UzqiTW6Exs/LBVyA0Ntiq
+	 5QCiCJ6bgCmEn4CeswAuKCUudmmCWDOKCRPLT2jdlNRXs4OMEkz7G5sl7ofgeazlr9N+u
+	 DiOr8srICYPzP0JaR0HrgZTzq2ceXm2NROrtVtwSlEiQoWnFQezsJkjlyt0xo02T+ySbo
+	 aPL380o74R+eHDQNhQYYoIxR7C+SK1IbkjsvivL71iS2r0W0Ntu1baygThRs4QJ1IzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796923315;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796923556;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=lbELuXxFjtSGxeBMf7OpvbEv3YjiXRPxXELXD9t7k7U=;
-	b=YIUQrtWfGoDAIRjI+kXlwrL6WFycE0uMPJPKmsX9F6XxdTJBQaVvEt/rY/8ZYLHqxuVQ
-	 ABvnkv2hoAQJXlu6O3fJOJXvRi0V/JD2LGefkVbIbFdGqS/zL8CWhpAnPuk8QAYiKNlkF
-	 QiaE8ICau1uAroFQWxuSbK0QFqeEIY3qNdQ0TeW8NqyoydYYguuZdO6bRliPj4Epgd6te
-	 NKe8FvzZGT9parvbTsYCwfKvQs3TSZDZEkwYjhEOQ+KTWjHLDfisPTz9J6z2IadlcqR4e
-	 RM3yBwF0pYaoQoMxwIJYldTrDL7hFuur13YEKahiTScJAAiW67LvCRBfOIRaSo37jaA==
+	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=jrOghI25VUCYWH5z+9+wRV6Luto2hvkr7qnlM9tDwNM=;
+	b=S20hdj0e0PS7Pc2kfa0csHp8OwoBYaCZ9T5nggrkbSYMxCLRLBjB+pqLcnFuDFN8L+iF
+	 Ag/u3ahS1O7Kw0p9AOi9oZR2SjSGvr+BZ7ImNLkSRLX2aVP3iUqLdEneVo5yeD/rvRLXE
+	 VeM9cDNcAO4Dig8l5btUOnZ0LyEGw7wy0Hl/NvW7SyI013Ms1JE3uaS1rLlD572TQpJ/K
+	 HEImA749ad/TK23HkGPVJ3EwuIaYQUu5GvzB8hFzfzyazFEkvBFMVkFmpFxr9LvVTeFrz
+	 08AeyVyhowxttNQy8QXRXvZ98nBZ5YLF/Ks5VomBYqKYfEiZevZkOueZzZvC9hlom7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JHgmCAYL;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=G+qhMWkV;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 571E5606A31D
-	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 17:21:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 571E5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55D5F606A33F
+	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 17:25:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55D5F606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JHgmCAYL
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-386ab9ab619so4010392eec.1
-        for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 09:21:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=G+qhMWkV
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-48dee593f18so736217f8f.3
+        for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 09:25:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796923314; x=1797528114; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lbELuXxFjtSGxeBMf7OpvbEv3YjiXRPxXELXD9t7k7U=;
-        b=JHgmCAYLQZJV7/kxND3pdjeDNfK4+tcm95jcz0xjEn3MJaxOAEEpa1QNvAnp0ckN1Y
-         XwGId1ry61VnBn0Esa/vTzRfMxGoyOIJvcCRkRsz3O+D3tfT6FdqK7FMe+4SHmOStMn7
-         bgjcm4Pd/kR7hmGeMgruE4IVKAQ835RDgwt5ZP4FkKcreshcwUx4wIZhboS2h+HZ3YKK
-         FtXzUapy0Wk7tNpX3ujLpEluBiGR4qur7a4zYolVDqn+81tdFKRB6FvGiHE2XlAKSEoU
-         l0EfL5U4djqoJXXD533vgMRyTrjV6+th8daeTpLLzi9WSG/tfUZ/wt/zhvR00ykQJWpc
-         H0Ew==
+        d=suse.com; s=google; t=1796923554; x=1797528354; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jrOghI25VUCYWH5z+9+wRV6Luto2hvkr7qnlM9tDwNM=;
+        b=G+qhMWkV5kA9dZzHtJik/lR4z75AtAVVECLgLyc6PzBWEyc7MMzRh0wHggctMnnJfE
+         yIuLT2yxA+NGHTaibA20m5OfhcUg0AOzGmCbUdTrubu9a4jasq3BFbJRk6JOWCqgy9sk
+         jpTCK2/huOxawIdzwTu6GceUwscUpX0aOOLEdU+A5CuaLUGQerCyjV1AxQ6Im6XE255U
+         SVJPLZWdMju86VsDEzCNHYPT7xYMHDtay6yaY09B3XgZ5oECZbZfpCFN0zM+oqL2uuIT
+         tQNDjlqSoorg/aMpTlXFN4uKBCGnWFHjSprf9X8s2S979QWrjHhEloahbCwxPp8lxyuM
+         fPIw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796923314; x=1797528114;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=lbELuXxFjtSGxeBMf7OpvbEv3YjiXRPxXELXD9t7k7U=;
-        b=0/23o8RRcjD/RJDAWxxGefKU5plw2GHWrpYUoK0eCSC9jaPnsCWWxgk3NR2rodxUJA
-         EUyNCOQyXA13Y4tm521wulet7n+wBM0d4b1xJR2ulRP9xUnF/Sg3cxD+AFyXInziSKLw
-         BS9yrqXgXp4c/a3xn+3RrBjap16WQmoPe61Vh2G4y4mVu7/6/gCI+kjgIDIoyVFfPLRM
-         XZygzM/LpjUtLKh8/SxLsQgRA1uYVAIYZF0GfAeUSzqVf6aOBC0wFJzBnlOfICooc/Mt
-         tQJY1SLdt8BvwzXFNzmo50VJjx4uUnmRs3KARdwEAmpzNebvPSzG+mUU60jPrCygCvM+
-         GArw==
-X-Forwarded-Encrypted: i=1; AL+hErHGk3gweggFeAa25A2gQy64y8jGPtXdOxfOmdC/h5Os/SrZGT03+7nlaBbkcHECmtSg0uP5/RYk6mzB@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Ofsgn8Du/9uu4IkW+Og8IV8MOlhO2kPLCXlmTtYqDElaR30RL
-	rWGbIjC93NqIlCq9Yc04UG6Dj0tfrnvkdr20PZ9T93VkjS2th8izdWdy
-X-Gm-Gg: AZFdTZcZ3G5kRUMKLEZf7/K8QdBJE7koCptsumWdFZyPvcYMe9+4n52c0Zpb7q+Haxy
-	3Cbpk78yTqGb+8Vyka81rfh0JNssVw8IceXRmtaIZ1YXRhjV/UKl1JMZZraeOjnvIWZEh1rJmhc
-	J/hsoOTZd0GEAVl7NmXH3B1GUEGT/uXtxtgjGfncrXA83l2W7nUYsvdOAfbO0Em1DLIUO6c/UUn
-	8MhOPa/QYQGEdMNKxRm7J05dIeE3+u/F94998bLU8qOr+MOV4wDyAVfQ6M9Zm8svSl8XmHi8Ts3
-	F+56boiYL79x3loviy9N7kh+xylBnyNIeA32CKqjY0IoriELvaHbd0VqJ+8B0tnxFA0h5FralA1
-	rVNc+lqxONqswoaRekAqjv+zmmPoQqfZYkWS2regXREpHSsdQSTc06cCOWLklvXG6gQDiiuflqr
-	AJTxZ4gpwgql7YYhLdIxvg9zR0AO35ijJKns+uED8BR6VrO23O/Cu/csBKBEUGE51/DV3GSDY3n
-	z/NKmMhNrwD06KXhqM034snyQYIPFhG0rOe1hccXF+g9eMmV2mJJA5QTliGvzNz0+e+ZvBV4QuI
-	KTqCFGHQGDeBJon2LHz/Dr6lbz68p44oIeOPi8x6feVcUpb1jxBg2qngHHhXiY7ZWr7G0XJL
-X-Received: by 2002:a05:7300:e58b:b0:387:43ad:1d4c with SMTP id 5a478bee46e88-389bc32fbaamr9411548eec.7.1796923314331;
-        Thu, 10 Dec 2026 09:21:54 -0800 (PST)
-Received: from google.com ([2a00:79e0:2ebe:8:305c:93fb:9fea:a2cb])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389becab538sm20989003eec.1.2026.12.10.09.21.51
+        d=1e100.net; s=20260707; t=1796923554; x=1797528354;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jrOghI25VUCYWH5z+9+wRV6Luto2hvkr7qnlM9tDwNM=;
+        b=GL5ZaMMR3ROMJtiFSbdMyY+CYqlaKGOFCn/JqNTHXGJMIrGpKAO/08wJKhNp6qrL8F
+         38JI++By5MRZHV2St4/HX8kwvyf7YJwvBIVZG/2D6t7awZJs5zoFpeKVP3TQ8nVGF6tD
+         3lawfqPU2mNkcw2MJA4hO2fS7tlZL/fRudDwHNqaeGKWVtu/QgB+3ul4oVgwoFaHRV1/
+         0955kfQ1uhh5uwdEz8AiMtNPJ3sV5hhd/WSCpoA9ZiYbLyel8n7Yof/qnFCkzHYD3u+S
+         ZyfR6APq6hhWttqEAvyma0mXma9BCOatej5dqBaTsq6uICQ/Pjy2glw4zxRThpGJUljN
+         RLsA==
+X-Forwarded-Encrypted: i=1; AL+hErEhDT/BqGBEO3EX8gF8aPXZPOh6UnPWj357m6FEQSuQ3aoMw6f/6ZJh84tSxd3As7xmPoLQ1uXJTA54@vger.kernel.org
+X-Gm-Message-State: AB4q+uG1u+TeNdGs+5YLxSTV9Oeao9x80AIJsnnW/al5U6QkkhGcD6ol
+	hR4byzvvOsQ2Ry+miHIUvOex3sgSmhC9d6aHW7FkTT+43n5JwF5tXKxiOv1GyQHO0uY=
+X-Gm-Gg: AZFdTZcgUhlU3QIBKUQ5K62RuaKEdI3dhHkByvI0yn4+g633ovyqznI29W0QZjVbdci
+	aXRsnjHtOAGTVJmeSnNaDgmvsbtKvZnHqRGDZ50HMlE5J6MZRCsmG6XA3ie+i6/JP9rCc9pHV4P
+	6pxPI2zOdxtMFChKnqNkuZ8pGEemdg1XqM+EAn4HnnBMyPOGQB9sTdes4l/jjJq5fQxgUxNfqlN
+	sWd7ZWKEO0e3PBut/rEz2ZjepBjXy+EltyzyDTe1XGyZTe/0XR/Sz02uID7p3t/yY4oWwEUHhOB
+	0dqEK2e6SoMmlgzkw2xsipljcSI4AU2gIpCYWPwCAFMbCG9dsG/u1PuInw/3YkxUhrVlabe7q4X
+	U6k6kw3S6J64nuGQ2ZAwlgESToZykBDftdaxhtebxKurIsRb9uRRyVja5ba/Gfajbdsp2x3X62w
+	SGc1uVgZLpFtRBM0rprzV9riLXH+i4GWE/8KujHa3ZuQuZs0WytjUGZvEf+ywZSqTj/aWdtEH75
+	Rbm1yPJQ4sSrsHFWYlNQ6nF3kQ2QUxYP730M+hNEf1ewJ2JjFAxI3kyB+M52mE8oUQ/JZ9WaB7c
+	5Cfug4eTpAvDexWvd/W+XMnFdiPT
+X-Received: by 2002:a05:6000:298d:10b0:4d0:6857:b96a with SMTP id ffacd0b85a97d-4e047fecc57mr9185813f8f.16.1796923553748;
+        Thu, 10 Dec 2026 09:25:53 -0800 (PST)
+Received: from localhost ([195.94.148.180])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be5b8bsm14916852f8f.9.2026.12.10.09.25.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 09:21:51 -0800 (PST)
-Date: Thu, 10 Dec 2026 09:21:48 -0800
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Linus Walleij <linusw@kernel.org>
-Cc: Support Opensource <support.opensource@diasemi.com>, 
-	Charles Keepax <ckeepax@opensource.cirrus.com>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
-	Laxman Dewangan <ldewangan@nvidia.com>, Richard Fitzgerald <rf@opensource.cirrus.com>, 
-	Lee Jones <lee@kernel.org>, Joseph Chen <chenjh@rock-chips.com>, 
-	Heiko Stuebner <heiko@sntech.de>, Herve Codina <herve.codina@bootlin.com>, 
-	Christophe Leroy <chleroy@kernel.org>, David Rhodes <david.rhodes@cirrus.com>, 
-	Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>, Nikita Shubin <nikita.shubin@maquefel.me>, 
-	Bartosz Golaszewski <brgl@kernel.org>, Haotian Zhang <vulab@iscas.ac.cn>, linux-gpio@vger.kernel.org, 
-	linux-sound@vger.kernel.org, patches@opensource.cirrus.com, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 00/12] pinctrl: Fix firmware node reference count
- underflows
-Message-ID: <axrfZ_L2D4grDnEI@google.com>
-References: <20261204-pinctrl-fwnode-fix-v1-0-8589cbd35fb2@gmail.com>
- <CAD++jL=7CFoo9S1RBZbu-uGM-gpHW1FJLRftDD5LhOYG2rF4JQ@mail.gmail.com>
+        Thu, 10 Dec 2026 09:25:53 -0800 (PST)
+From: Andrea della Porta <andrea.porta@suse.com>
+X-Google-Original-From: Andrea della Porta <aporta@suse.de>
+Date: Thu, 10 Dec 2026 18:29:56 +0100
+To: Xiaolei Wang <wangxiaolei01@kaihong.com>
+Cc: linusw@kernel.org, florian.fainelli@broadcom.com,
+	bcm-kernel-feedback-list@broadcom.com, daniel@dragonzap.com,
+	andrea.porta@suse.com, iivanov@suse.de, phil@raspberrypi.com,
+	linux-gpio@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] pinctrl: rp1: use raw spinlocks for the GPIO and
+ RIO regmaps
+Message-ID: <axrhlJF_lA8KGaj-@apocalypse>
+References: <20261210085905.3478639-1-wangxiaolei01@kaihong.com>
+ <20261210085905.3478639-2-wangxiaolei01@kaihong.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -106,36 +103,61 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAD++jL=7CFoo9S1RBZbu-uGM-gpHW1FJLRftDD5LhOYG2rF4JQ@mail.gmail.com>
+In-Reply-To: <20261210085905.3478639-2-wangxiaolei01@kaihong.com>
 
-Hi Linus,
+Hi,
 
-On Thu, Dec 10, 2026 at 03:23:42PM +0100, Linus Walleij wrote:
-> Hi Dmitry,
+On 08:59 Thu 10 Dec     , Xiaolei Wang wrote:
+> Not all rp1 register accesses are made from sleepable context.
+> irq_set_type() runs with the irq descriptor's raw spinlock held and the
+> driver also takes its own raw spinlock around the register writes. On
+> top of that the GPIO chip is declared non-sleeping (.can_sleep = false),
+> so ->get(), ->set() and ->get_direction() may be called from atomic
+> context as well; they access the RIO registers through
+> rp1_get_value()/rp1_set_value()/rp1_get_dir()/rp1_set_dir().
 > 
-> thanks for your patches, much appreciated!
+> Both regmaps are created with the default spinlock_t, which becomes a
+> sleepable rt_spin_lock on PREEMPT_RT, so a register access from those
+> contexts triggers "sleeping function called from invalid context".
 > 
-> On Sat, Dec 5, 2026 at 7:39 AM Dmitry Torokhov
-> <dmitry.torokhov@gmail.com> wrote:
+> Switch both to raw spinlocks so the locks match the contexts the
+> registers are accessed from.
 > 
-> > Dmitry Torokhov (12):
-> >       pinctrl: devicetree: Factor out dt_find_controller() helper
-> >       pinctrl: devicetree: Do not re-claim hogs for sibling devices
-> >       pinctrl: Add optional fwnode to struct pinctrl_desc
-> 
-> Applied these.
-> 
-> After this point the patches do not apply to my "devel" branch,
-> and needs a non-trivial rebase (maybe other patches fixed
-> similar issues?)
+> Fixes: 4732f079cd19 ("pinctrl: rp1: Implement RaspberryPi RP1 gpio support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
 
-Is your "devel" not published to linux-next? I just rebased the stack on
-top of the latest and it applied cleanly...
+Reviewed-by: Andrea della Porta <andrea.porta@suse.com>
 
-Thanks.
+Many thanks,
+Andrea
 
--- 
-Dmitry
+> ---
+>  drivers/pinctrl/pinctrl-rp1.c | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
+> diff --git a/drivers/pinctrl/pinctrl-rp1.c b/drivers/pinctrl/pinctrl-rp1.c
+> index dd0e85c2ca33..1cc037e38eb4 100644
+> --- a/drivers/pinctrl/pinctrl-rp1.c
+> +++ b/drivers/pinctrl/pinctrl-rp1.c
+> @@ -1693,6 +1693,7 @@ static const struct regmap_config rp1_pinctrl_gpio_regmap_cfg = {
+>  	.rd_table = &rp1_gpio_reg_table,
+>  	.name = "rp1-gpio",
+>  	.max_register = 0xb11c,
+> +	.use_raw_spinlock = true,
+>  };
+>  
+>  static const struct regmap_config rp1_pinctrl_rio_regmap_cfg = {
+> @@ -1702,6 +1703,7 @@ static const struct regmap_config rp1_pinctrl_rio_regmap_cfg = {
+>  	.rd_table = &rp1_rio_reg_table,
+>  	.name = "rp1-rio",
+>  	.max_register = 0xb004,
+> +	.use_raw_spinlock = true,
+>  };
+>  
+>  static const struct regmap_config rp1_pinctrl_pads_regmap_cfg = {
+> -- 
+> 2.34.1
+> 
