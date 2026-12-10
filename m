@@ -1,56 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.128
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796868101;
-	b=GCgITcCZENTfPDaTuk8mZ9s39mria2u3sCuj3hqfqy1upEfj08mA2mht3V1JdwsZenfg
-	 y6Bp6HXMgHsgBESNJnflM1cBnA9X9gLtynee8h2Z6hISD7jW37PyxZ+9JVk4U9gRMs0G+
-	 gK2ZDX9UksLur9ZY99mRZCGpZGkbLproTgm0A3eApemT3O2AOsPoEBJJTLkjYTSwUEFLu
-	 BJ1gtc+QgkREbLdjwNkuWGxZSx+XuuEgZagpqEXTDe/eayD9Yroy4FY6SG4IZmn1dZ/cE
-	 2u3mzzbKK62xBGBMooRrPROeS/yahJDyOLu7wrev1vHhRN/e5BrUtb0MqWpk9nLGMDg==
+	t=1796871131;
+	b=ch3CRsecQCP+EKDqRp1hgv7Q6SPYJheJdMDTCeu+wZQWl2ux42FPBZNaRG9ESwLsvdIh
+	 3c5cxX9b+w/V7TFsY0RNNDQTg/DrCpiu3R0L/v3XoaOQUrNHJ2FLYA2alJkf2PHX10dgH
+	 v1yuCmROks0qUpJPKjM4t+L80cHSeBMavd2U7gI/x++2ZIrw2/2vpHc16aga3wtZKdyrv
+	 GNAKOr+IFHbUrjf7nvWdF7mvI3YjwhXxb+ROyoJ+rlnwLTKrH1tU7BCUjY8duyEETDCNt
+	 zZNeGleu0+qbJh1m4WvWINfhk17hsWdXjSYX1lxmhrVWXCGSv/aZoljutxq4dlwXZ3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796868101;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=CaLNEfrLuXc0QTSpLFWS5a+GwDSLIj5XaMHkh2r1O4k=;
-	b=vIo6bcXoR+RJSgohGG/ypEwES04ndut0vh+Vic0HUf+UUSQ0nlKeHYO6QNRVKWjxdd7F
-	 EHp8Xc0R0AI6yWs11MWZjSMsgBQBE7Y31DBFn7jxN9FkCNK9LxiURAnNIguwLz2j77BRt
-	 zRw2j6Kv+TTM3sqUVLdZkSz2lNqES+d9/ejoaf1uBZOlZA94YBifCiB0SSDfoKTrldcQN
-	 imuuFVZqr7YdflmbA5gcvabEyPUfgWWBIU95vobEMrvwvJQ35oJswA9UXyevCKlY9L8+d
-	 CtqcxuB6ade3LFPJw4+/4B73huMfsN7KSX9b8Vji31jb7xKiRCaOFgm6qzlX2yt4Hsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796871131;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=8UXmhjzmrSz9c7UGZC3PvW2Va1zzLFwfvXp87xtgrDI=;
+	b=KMYjjXoi/CRWXF5alqzVbDvx0BJ4Q4Vb31mukOIvH2qZS3qv0NbnKlSgX1VhepXQ3W+B
+	 JhdYUFRl7uCmfehpjiFw38jPS8vO40JMyqDz1MNpcFvVJiYU07dbD3rIBGmQmO3sN4hsU
+	 0Tm6O6fVIkLQdK/FUFEQiO78Nep09eRrbBBc+SPTVAMcRXNTxJPzpvbF9zf7KBF2ZSKvg
+	 hWP2kQbtGdWnTMD1L+BG6XoxRLYy3F8exJKoDfsM3uB4o0CldNP6/eKLrD0gZ2JTYrlMh
+	 XrA70sunRKHk+MOdOcNwPpjpoeJyqZUZWgXgJupiWf8wojTO/E7u/2VFybcF7TPmLFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UK93JbNV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kewoKh5U;
+	arc=none smtp.remote-ip=74.125.227.128
+Received: from mail-pj2-f0.google.com (mail-pj2-f0.google.com [74.125.227.128])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A49E606A31A
-	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 02:01:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A584A606A323
+	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 02:52:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A584A606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UK93JbNV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7FEF1F0092B;
-	Thu, 10 Dec 2026 02:01:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796868100;
-	bh=CaLNEfrLuXc0QTSpLFWS5a+GwDSLIj5XaMHkh2r1O4k=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UK93JbNVZkttoS9jErqxi86BCF0IMkM3mctWOvANAWSweeYAbARixkdxOheO98bIr
-	 mWnSQ4NuEeHYrS1d8jStE30CXVv8Qy4Z1NC4hLrWBYKSX8zlng12u+NTw2mA6L+ovi
-	 JEIOsW0NFXGRu4ytrRB4zqhiYin7QVTX3y/AiyY9VIwNwTJAzskG0lxJVGvxmihDOF
-	 xkoRISZUELovIXFRZ4wm3jqyZ/V5n+heKoQnjiHMXuODSsN8tHUIxp1tPeuv0ongpi
-	 M0ymYWsHlOv+5CLjIDi+dLqU+UlvVI0Q65htFsIXj30GaLwfbs+SgP6ARuf8b8VEoH
-	 j/UMnS1ZFMqLA==
-Message-ID: <sashiko-outbox-259977@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] gpio: mvebu: restore registers in the noirq phase
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Rosen Penev" <rosenp@gmail.com>
-Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261210014501.22418-3-rosenp@gmail.com>
-References: <20261210014501.22418-1-rosenp@gmail.com>
- <20261210014501.22418-3-rosenp@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kewoKh5U
+Received: by mail-pj2-f0.google.com with SMTP id 98e67ed59e1d1-3b094d5f1b4so310068a91.0
+        for <linux-gpio@vger.kernel.org>; Wed, 09 Dec 2026 18:52:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796871130; x=1797475930; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8UXmhjzmrSz9c7UGZC3PvW2Va1zzLFwfvXp87xtgrDI=;
+        b=kewoKh5UviC8s61smwQC7W6T3zRBO8ihFnzOmY1aPjD1q9sCc6uGQjFc+lZqdBeBeB
+         hgpKla/gHh2xGm8kbF/G0rHHS+WfydYHxIrjb4NzkBnI5IpPfQsZe0pTV4DoAiz9qxBc
+         BP7vCF/ncVXY6bVbvE5KHvpe130C01jsOsktu8L3Vvq/tOGbKg9rxJaPdWZIzvMH1wFP
+         Eq9F4XvggmrTC4dJJnp5HR4hikS/OAO4eVncnbwX3nhjrJWDEECGoua8aVgAZQNnOA3x
+         Ku3aGHJ3MKVQrR1I1w6myzywiDU6M1O8qJT1yLi8IRWSCcrywq2mgzoWCjYaMaLFe1F+
+         Y10A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796871130; x=1797475930;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8UXmhjzmrSz9c7UGZC3PvW2Va1zzLFwfvXp87xtgrDI=;
+        b=xUv2hB7HaoQNNNewEAd8EVyKGNevDCnRVKVZu0hi1AOm5LRZxr4555ITy68NFqecC7
+         E6xXj4voAVHLdVZQt610nKnGWtkpDEI8MI8HCXMlNIoHFriho0vRQAFTCSsxmOD6Lnnq
+         CwOVUkSldo+Xep65uOQaRMTiEmH4HMDJ68t14qWY45oXT2AOyXil6dCIcddJRsJJ7cbk
+         Vo+GPA3hU4F84uuske4xU8lGxNP581VN4903GkWSWdO9YlHRC1FiXzFtZkbM0fqTPG0S
+         +tda8/5dNgqFRmlN8a957+FPlTinqjouBYEaigr2K57hAqjnd8JxjPIYrC5y/zfBm8kz
+         /0Ag==
+X-Gm-Message-State: AB4q+uHRT4niJoEvBMA6nm5GX+k//N1Si63gMNWHOYmDJ/fs4mlgQAZq
+	gUVgcPk/BjNvZT/0O57bIX8UEY3EdwzcrrxTzLRZx4JTeaQL0coUenM8
+X-Gm-Gg: AZFdTZcBkuR5XtX4E+7Jv2vLMVea+EzYwcOKLaWlnactscXFsYTrsdBahndRk1Mys/a
+	LfZEu62KmN2bibPsuWwN4REFXwUdV9Q3JsTMR0p3nW6ApLGD11WjpV2YMFdpvMctkuKnExtLc6c
+	IVtFWeRbuA/i0jzVUSs2MBZ7ZZJml4NrxjGzjG/Gpj5YwJQ2/7PXkoUERo0yxLgZVauBq/8Tqwv
+	A59igS8yV5dapDcN879rW+w8dcfGKnYCBYtfNAXIxd4zCiYEOqrihOYI7/ZQ47UYqW+d5ELhnFi
+	v7GAd40fIPUwOBpUIOQcsDppFHTI5mF/OpIklRIw8zPu7UVUpGjAc6gbDIIibjFmF99TbNxIfHP
+	nHQjHNkL96eZ3Vm9MhQILyKR/f0F+SRUIq9e1IvFwiNBb13/PnEsEb3reXzFIQ82IiMs+ViTYXw
+	fdPD3TfnKfHuwFkD+002sQOpR3fNrTjKQP356E3CsuxoXRQa9Jf/JgrTfeqxKow2HrXo79pjiWU
+	j5LxTWCMkX6HQrKCQnd3mlDzgl/n82JK6ecdvnw4kAI/38IqHpQCOki80OKp6G7m9xVuqkvbD71
+	BqcQ9bUR00/22Ycg9SpnFoPR8mZTn1qwezdAQA==
+X-Received: by 2002:a17:90a:d647:b0:3b4:574:3bd6 with SMTP id 98e67ed59e1d1-3b86f396b6dmr5145407a91.66.1796871129924;
+        Wed, 09 Dec 2026 18:52:09 -0800 (PST)
+Received: from amax.cluster.local ([115.233.223.43])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89f9436f2sm666268a91.4.2026.12.09.18.52.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 18:52:09 -0800 (PST)
+From: l1za0.sec@gmail.com
+To: Bartosz Golaszewski <brgl@kernel.org>,
+	Kent Gibson <warthog618@gmail.com>,
+	Linus Walleij <linusw@kernel.org>
+Cc: linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Haocheng Yu <l1za0.sec@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] gpio: cdev: fix memory leak in lineinfo_changed_notify
+Date: Thu, 10 Dec 2026 10:51:31 +0800
+Message-Id: <20261210025131.3401706-1-l1za0.sec@gmail.com>
+X-Mailer: git-send-email 2.30.2
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -60,69 +96,49 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 02:01:40 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] gpio: mvebu: noirq resume zeroes per-CPU IRQ masks on
-  MV78200/Armada XP
---
+From: Haocheng Yu <l1za0.sec@gmail.com>
 
-commit 18ea540bb2fd9ea91c14dbab8f1afdf8c37b7ffd
-Author: Rosen Penev <rosenp@gmail.com>
+Commit 1feb5d39b05a ("gpio: cdev: fix kernel stack leak to
+user-space in error path") made gpio_desc_to_lineinfo() return an error
+when the GPIO chip guard cannot be acquired, introducing a new error
+path in lineinfo_changed_notify().
 
-gpio: mvebu: restore registers in the noirq phase
+This error path can be reached when a watched line changes state while
+its GPIO chip is being removed. The state-change path may decide to
+emit a notification while the chip is still present, but before
+gpio_desc_to_lineinfo() enters its own SRCU read-side critical section,
+gpiochip_remove() may clear gdev->chip. The newly acquired chip guard
+then observes a NULL chip and gpio_desc_to_lineinfo() returns -ENODEV.
+Driver unbind, hot-unplug, or device-tree overlay removal can create
+this race with line request, release, or configuration changes.
 
-This commit moves mvebu_gpio_suspend() and mvebu_gpio_resume() from the
-legacy platform_driver callbacks to dev_pm_ops using
-NOIRQ_SYSTEM_SLEEP_PM_OPS so they run in the noirq suspend/resume phase.
+At this point lineinfo_changed_notify() drops the file reference and
+returns, but it neither frees the newly allocated notification context
+nor queues the work that normally takes ownership of and frees it.
 
-> diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
-> index 0757a784b3a5a..7e397994df698 100644
-> --- a/drivers/gpio/gpio-mvebu.c
-> +++ b/drivers/gpio/gpio-mvebu.c
+Free the context before returning to avoid leaking it whenever the race 
+is hit.
 
-[ ... ]
+Fixes: 1feb5d39b05a ("gpio: cdev: fix kernel stack leak to user-space in error path")
+Cc: stable@vger.kernel.org
+Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
+---
+ drivers/gpio/gpiolib-cdev.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-> @@ -1410,13 +1410,16 @@ static int mvebu_gpio_probe(struct platform_devic=
-e *pdev)
->  	return 0;
->  }
-> =20
-> +static const struct dev_pm_ops mvebu_gpio_pm_ops =3D {
-> +	NOIRQ_SYSTEM_SLEEP_PM_OPS(mvebu_gpio_suspend, mvebu_gpio_resume)
-> +};
-> +
->  static struct platform_driver mvebu_gpio_driver =3D {
->  	.driver		=3D {
->  		.name		=3D "mvebu-gpio",
->  		.of_match_table =3D mvebu_gpio_of_match,
-> +		.pm		=3D pm_sleep_ptr(&mvebu_gpio_pm_ops),
->  	},
->  	.probe		=3D mvebu_gpio_probe,
-> -	.suspend        =3D mvebu_gpio_suspend,
-> -	.resume         =3D mvebu_gpio_resume,
->  };
->  builtin_platform_driver(mvebu_gpio_driver);
-
-[Severity: Medium]
-Does moving mvebu_gpio_resume() into the noirq phase leave non-wakeup
-interrupts permanently masked on other CPUs on MV78200 and Armada XP?
-
-dpm_resume_noirq() runs dpm_noirq_resume_devices() before
-resume_device_irqs().  Because both irqchips set IRQCHIP_MASK_ON_SUSPEND,
-every non-wakeup line still has its bit cleared in mask_cache_priv when
-mvebu_gpio_resume() calls mvebu_gpio_restore_irq_masks().
-
-mvebu_gpio_restore_irq_masks() then writes (saved | cur) & cache to every
-CPU's per-CPU mask register, actively clearing all non-wakeup bits across
-all CPUs even without a power loss.
-
-When resume_device_irqs() runs afterward on a single CPU, unmask_irq()
-selects the register via smp_processor_id() and only unmasks that CPU.
-Every other CPU's mask register stays zero while genirq considers those
-lines unmasked, permanently losing interrupts on them after resume.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210014501.2241=
-8-1-rosenp@gmail.com?part=3D2
+diff --git a/drivers/gpio/gpiolib-cdev.c b/drivers/gpio/gpiolib-cdev.c
+index 5d53bfcdf726..1146198415f8 100644
+--- a/drivers/gpio/gpiolib-cdev.c
++++ b/drivers/gpio/gpiolib-cdev.c
+@@ -2535,6 +2535,7 @@ static int lineinfo_changed_notify(struct notifier_block *nb,
+ 	ret = gpio_desc_to_lineinfo(desc, &ctx->chg.info, true);
+ 	if (ret) {
+ 		fput(fp);
++		kfree(ctx);
+ 		return NOTIFY_DONE;
+ 	}
+ 
+-- 
+2.43.0
