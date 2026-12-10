@@ -1,53 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796895012;
-	b=RUV8b5CVGI0OQxHYsOygehfZfXkTNqYyB3SS+YfpNNg3JfcD/hsbBadvP2HG1D6HLddm
-	 h6rHmY0ddacucl4oZBcQiGRu3BSyYKbNWWxB4VN1uFdoYRrmAbnhahToi0EuVGoePvSnl
-	 ni1o1TZSnIM9PMVscpzqsx8lnI8Au2ErvNGPElfFBejXhmEuOcjnYp95SxAGu8dQisgf3
-	 UeHxHC5+htoNZqyOWviNU6DbwVeBrkKQmVzaBxE4USl9r2OQ5/9raCxsMKiksSfgdFXaU
-	 xTC69RD5l3HkCkoSxusVkLpPwiLkFgNLscBljWESiWhMhFA25IVx5Hfz52tIZEdb2yQ==
+	t=1796895031;
+	b=w9DcVkKoVDFa+hLmiy9gIEjI0arjAZWc/LLgm4R/AZ+wdKgEZNiIRE67ycCQ0Wf65P1a
+	 d1cYY14ChBEOTMFfJ/PHu1w/dpPBXXS80CwiwUyJsmdkwN4e/MNUvfSF2EMnZaO0YJsrv
+	 dL80LEmxy2Igw/vXqQ+jZ2Od7orTMVn0KZkXCRwiLVsH28E0koAJeVtY96wDwT1ebc0h8
+	 gN4TVOBf2UAJERCqFIcLqE65PHjse3lfmq1XaxjVFylUmUeTOrnyLwWjitIsrQYZE8btx
+	 XTjBWinm63CGDIfPuxAneyEKtGwSYL0iAl+kJCLagNc9v18SwMzxfZjGG8Ho3p+CYuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796895012;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=d6Z10OB69a0jJEesD74od+5XPkoco9a8hfw7JvZxGxg=;
-	b=bZTXUfDEml2KCpPwd+YyQ/wxokm4EmygFN9apMQO8r8EsevHzRhgwUO108ie6DOZOEfY
-	 XKhxIWmQ88VA0QWswtAFoMqZvW6kTDUGx34zJCxADjWC9l79Jj6QJvq9TFaCuE5SO5ffF
-	 VdKRPNzpYo/9wIzONXl/pV3XbJGGp8CoroOO5egmSazwZMJl42BR4z92IjgN6+qfnsBtb
-	 oshLEk0IrqMpqtzemIOdeJ/3p3yImmitF435j54rmZhjG6JULQYur5qHsobq6p1A2yqLG
-	 Dv1jirNNaEB4yWgkYpiyaKY4LX3EclTabvzd3/rZQjGxeDlCi4VkS5Gbh48gNTgTgZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895031;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=tb+CjTRqWnaTsfFlgQGlHgjFI2cydf5mVYZeVLVsvH8=;
+	b=ku72lYLarZYJxaew0iSi69FwqG8djnspQqJWHlQ5IU1TCjzpuPgsjO4QhcfBqFv/6PLW
+	 ldSuxc+m+cwKKxMzXvrq7YSI8TeERQAWPjtDcQQZduWeOErh0XhDCN000oNTRR1M14rCo
+	 RssJxQ2W//GZ/hxOozzgz6mz9ChOZTWKLNXsSm3qaIMYeaJA9bjwqUMHEseAgww1bUUIg
+	 78fr/P3FYKCwQIn3O+ZBGSFOxignP97EkFzOAR+bT5cxd3k4Y9i2CVnUWv3iLWtqPZZpH
+	 qK18o7w7Hp0HctphPX2cOkpi1ZfxbVrKkGYT5kBGOpGF7FOFKeCljcB2jNPOp1vHRMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eJyJUsKX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WgEyETj6;
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id DF06E606A31A;
-	Thu, 10 Dec 2026 09:30:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FF64606A327
+	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 09:30:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FF64606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eJyJUsKX
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 9244F1F00A06;
-	Thu, 10 Dec 2026 09:30:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796895012;
-	bh=d6Z10OB69a0jJEesD74od+5XPkoco9a8hfw7JvZxGxg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=eJyJUsKXhp0l/g0C3qxGDnaTYqd9RKPyJCB0SHkGts9QYGl7nWBGYybJHEbTI0U6X
-	 ojVZSDfYfuxMy/FMyKS3qyco+JkBqQR43Xwll/14l+x+sP0GH8skLc+kpU8rV9vhHV
-	 mVVkfrXnnIBoKeYyCVnGkfggpGH5DUipjOP6QL4Hd58gNINNTAvcQ+rJ7jvQsjSzKO
-	 Mlj++c54iUHL/Lc+RQSaofiKlDPRGUgSvpvLwEFYrb/pRjMEc80my9WAIb2vnhAPDe
-	 HfKDfgou2Il3BYCofkQc4Sxiu7CNpMIadfOHLEDhg/ZH/vnY0QpZ6alsVmuVxX8ghN
-	 fgKteK2sch8tw==
-Date: Thu, 10 Dec 2026 10:30:08 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: YuanZhe Liu <25031212351@stu.xidian.edu.cn>, 
-	linux-gpio@vger.kernel.org
-Subject: Re: [PATCH] gpio: viperboard: implement .get_direction()
-Message-ID: <irx4ye4pabhmrqzmmaxoxugndrhpwnasc3zzjh2kvq567h5evb@ikhp25gr6vow>
-References: <20261205165253.4264-1-25031212351@stu.xidian.edu.cn>
- <sashiko-outbox-251752@kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WgEyETj6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796895030; x=1828431030;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=o85+ANxnIStSV8dke64EVH08vm3QSkeSMLAYU+OXIu4=;
+  b=WgEyETj6E9rGD2cpOFl8gP9pMOUYy14w3WzIkwTryJcZXhDHwO7UJ/7E
+   oEbKdkiaWpz5gnsX/Y7QT0A/PSkDrBRHX/FqyKoHYwAB4TzKt2WVifO9k
+   IkloIio1vAgVicHQPhc1cETQepyKxvnVrrTHgXdBtnwORrded1YaLdkSX
+   jbMWIkOfUtb8jWdB6cUPrmTe6FajBLOhoojf71t12eZn2ZIKIzdsJ7mac
+   IZx1b1MV+vppiGyl6Ru9Eu/fk9iY/hmOxXYR9xBAddbYRtmgMLgYcIrXG
+   MD6oq2vsfihXSrImZxUB2BweLyA7fmvLQe8lW0Gkafe4m+kmJVD+xaBMT
+   g==;
+X-CSE-ConnectionGUID: 06xAmYRsTySrBW03WfidxQ==
+X-CSE-MsgGUID: MCYi1UHKQ5i20tKFza3jlA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="360693"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="360693"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 01:30:29 -0800
+X-CSE-ConnectionGUID: xb5vlAO6T6GLK0v8Hh3vwg==
+X-CSE-MsgGUID: +KR5Kd5BTseTuBDZVT9s1g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="15652411"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa008.fm.intel.com with ESMTP; 10 Dec 2026 01:30:27 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1003)
+	id D45C89B; Thu, 10 Dec 2026 10:30:25 +0100 (CET)
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	linux-gpio@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Cc: Bartosz Golaszewski <brgl@kernel.org>,
+	Jacky Huang <ychuang3@nuvoton.com>,
+	Shan-Chun Hung <schung@nuvoton.com>,
+	Roman Gushchin <roman.gushchin@linux.dev>
+Subject: [PATCH v3 0/4] gpio: Unify the GPIO controller node check
+Date: Thu, 10 Dec 2026 10:06:07 +0100
+Message-ID: <20261210093024.842770-1-andriy.shevchenko@linux.intel.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -57,29 +86,43 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-251752@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 05, 2026 at 05:03:49PM +0000, sashiko-bot@kernel.org wrote:
-> 
-> [Severity: Medium]
-> Should the WARN_ON(!gc->get_direction) regression be fixed in gpiolib
-> instead of working around it in gpio-viperboard alone?
-> 
-> Commit 471e998c0e31 ("gpiolib: remove redundant callback check") removed
-> the !guard.gc->get_direction check in gpiod_get_direction() before calling
-> gpiochip_get_direction(), exposing its WARN_ON(!gc->get_direction) to
-> normal callers such as sysfs direction_show().
-> 
-> Because get_direction is optional, every other GPIO driver without it (for
-> example gpio-da9052 and gpio-vx855) still hits the warning.  Returning
-> -EOPNOTSUPP without WARN_ON in gpiochip_get_direction() fixes the core bug,
-> leaving this patch standalone without the Fixes: or Cc: stable trailers.
->
+There are handful of drivers perform the same check in different variations
+over and over with a potential to make subtle mistakes. Unify the check by
+providing a new helper and convert a few users as an example.
 
-Sigh... Maybe it's time to accept the idea of reverting 471e998c0e31
-after all as it seems it's not possible to reliably provide
-.get_direction() for everyone. :(
+Changelog v3:
+- resent to restart Sashiko (Roman, is there any way to do that via Web?)
+- added --base
 
-Bart
+v2: <20261208184412.470788-1-andriy.shevchenko@linux.intel.com>
+
+Changelog v2:
+- fixed typo in a new helper (LKP)
+- fixed OF node cleanup in gpiolib-shared
+- collected Linus' tag
+- based on previous patch against gpiolib-shared
+https://lore.kernel.org/r/20261208171828.403210-1-andriy.shevchenko@linux.intel.com
+
+v1: <20260824074427.3226457-1-andriy.shevchenko@linux.intel.com>
+
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+
+Andy Shevchenko (4):
+  gpio: Split fwnode_is_gpiochip() helper
+  gpio: shared: Replace open coded fwnode_is_gpiochip()
+  pinctrl: ma35: Replace open coded fwnode_is_gpiochip()
+  pinctrl: pistachio: Replace open coded fwnode_is_gpiochip()
+
+ drivers/gpio/gpiolib-shared.c          | 9 +++------
+ drivers/pinctrl/nuvoton/pinctrl-ma35.c | 4 ++--
+ drivers/pinctrl/pinctrl-pistachio.c    | 2 +-
+ include/linux/gpio/driver.h            | 7 ++++++-
+ 4 files changed, 12 insertions(+), 10 deletions(-)
+
+
+base-commit: 7da9712c2b3ccf28eb0775bb21370fd9cee6d243
+-- 
+2.50.1
+
