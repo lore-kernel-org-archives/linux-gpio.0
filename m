@@ -1,94 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796875574;
-	b=R74PUKV7d/8cE5g9EIb0UNrgN7ctC1vU6XEPJROypTMkU/EBtlrguNXi91cjfHUOpBh8
-	 R1tjeTORO//61nvOrsN6L9xFhv1Ur8r8B4BAvhK+aE6/EdFwgGuPLfGMZyztsYeCqWO66
-	 kmUNW5REnuDVRNzONXk1Y5wqoKcg3u7eENFG/S8jaDf0O5UrJ26K8oqo/N76AipxUxSMs
-	 8PEYd6xJ+rDSrcDq3pE9iHRBRTJ/dKj9sJi80qAX34qXRXk3Gx0/qgPkNT2PTWbsNX3I8
-	 82f3WvAGGlMPML5F4XEQFyuda8i/TCylTC4FRm/jzKbwdW0o0auB4HwZ/5GoBN/kW5w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796875574;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796881385;
+	b=E9FfjVHkL7WeAXwLRd3NdsWVMvoodJOLOIx+wmmWVimn8cyFp8wrC0M+bzewr9rguejn
+	 +5Hiz5TnfppNBsIyUclXgGX9BPZmDOpJQ6v9gVZKnpcG3MYSplZ6/1eje3NlIgz0M/cK+
+	 5ggUduWTnnD6FCwgsNcpNn8HaOJ/c8lZFGPwwyT22Wigok1QecrBHkv476oypEwcKP/rM
+	 5kd4BQspVUODtTzV7Xfd4IbsZFB2DjIQsExvuogG4UNCw1ZzyuEF7R9dEwrFm4dIVgVTq
+	 pgU06FOwE7whdMb5LVgogEGqB+DWkpQi9UY6P4dK7Y043OslDdFgpi3C0xAg8Uw5t3g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796881385;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
-	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=2VZxTA3jL485Rjg+T17ANMpJ0RjewkRCCA8Xdz+l4hE=;
-	b=wq7wBJwG6jpxwujyF3n+QXKocSMas6p4FFHE7cvVif2T+mGzkanl9XVBj5fdCLsJhUH8
-	 k4jRdcWlF3Ril6AdNhp0q/l4GoVRYA0jQV1iNnIatyB/FBReotT9rlq2FaUhVByWwbz0j
-	 8yv2BfN3rVn/SN3gKd16sIlMCD1Fpf5/ONue8VnUmJ1BPC/HkwH9gmgk/W1/ypcQ4y4hg
-	 LwpACJ41/iFFF2KU7Dzakk8RKZ2+Msmejdj0sEFGZ+5T8rzlmiEo5zZIgj8UTIoFONMM7
-	 boYizmE0QmX+n8MDKPxHIBsc9Mcioerii/lH5DU/5OOM4xftrsv/ajlBvXamxh6teYQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OxLkfViT;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=bpnPRyaPFXAJqrBmKenMd47Pg9agpP8dzqcGpZHTIW4=;
+	b=pUawplNIdudo68xDhOEwxv0F+5PYBMkfLRbrjL/KkUVI9quRITS0Mu6ECeVkuOUUnHX1
+	 EMthM80CPyWjvd4LQ3eGiobBJr/krAAwDPXehYp14rC6BJulbXFBSPHFVXYKwDprT35gQ
+	 ceW71FbdtOiQegMN/ICktce1sncgOSB8fWVPllC8CknCVb6y9fsYU7023To/CxaZjernh
+	 4J7BRMiqXmo0oepd48rwuCHWQ546/WVyP/epvgYzvp8xTRVtF3uQELqYcFR4ls9Oj5XKl
+	 NIwoHtPxE80O0GdezPePEFrUrCB2+snCqT5OhBgtzU0aFmpMJ5T/HuhNxQ6mxQ8xBDg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=flipper.net;
+	spf=pass smtp.mailfrom=flipper.net;
+	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=Sb8Dg2ML;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 846F4606A31A
-	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 04:06:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 846F4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2747B606A323
+	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 05:43:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2747B606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OxLkfViT
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38747f42472so2711954eec.0
-        for <linux-gpio@vger.kernel.org>; Wed, 09 Dec 2026 20:06:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=Sb8Dg2ML
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c4d28f75d62so37399366b.0
+        for <linux-gpio@vger.kernel.org>; Wed, 09 Dec 2026 21:43:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796881383; cv=none;
+        d=google.com; s=arc-20260327;
+        b=MS+laTvTIWxaWV+vcTNSva4Kf7/14y264afKh2Zsl4lHPWq7/m8JaW6gDENAujn1mi
+         YDtowvd/WtCUAXFcAVQj3OYPr7rwpI6ugF8TqVQJn4IHeOuO4Zzq+mpUKuSszixbpmnO
+         wkBNgjAFzld4NRR1qJQFTcTX2FQqcdfBq3H5z6/18AvOITr3KT9XS6hkjgrKT047czcj
+         k2fkRFl5ACkFoanGUGvsOfy1PchLEniCxXbTz0fEiUeoPYB5ArlLBGcZ2AKu4EzScSbC
+         Nhn1edij0aLIINLPreSgGtXVhFe0wCCk7KGpcuhFhgXwffTJoDLS3Nc31fhi1cZv6AFF
+         D6JA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=bpnPRyaPFXAJqrBmKenMd47Pg9agpP8dzqcGpZHTIW4=;
+        fh=U2uQRzx/7ckffVXbv39ByBCfmagk7Z6QMaKIx60wvbM=;
+        b=VRHFTtKiHZnc+vUyXxofxyaDwFWhVyQ41qgJTWqXAgZN4A0vsSRniC2ZwqJZrTfodo
+         /L0lk1o+ANeawex4ZDQ3MzIbDlwBKZvGBdEUgBhP7QXo3ThoLTw9gHD2NsAHGXM4ob7W
+         7UPvME4TzBb3nEQ1Sv/B0830Bbej1OfyI15lnTXUWErHrb6V3nsTEdzSNejBFrNtaZGZ
+         KL7DZDdIiuVAz3FGuYi/Q37Uk4x4gycQL4hOsIlKl90zbYnjpotCg2rEZxf/wdgnZCOD
+         4wCW/QzLwhxFNoDp1GsW672o0IVElrQGXv1JQeftHpbb+cNTA/wSc6ILgSv1M3N09Y1W
+         aI2g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796875573; x=1797480373; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2VZxTA3jL485Rjg+T17ANMpJ0RjewkRCCA8Xdz+l4hE=;
-        b=OxLkfViTWA5yy5hz1M0XfRe5jpMNX4Rq6rDAVMqSvJfxhjNNXg2HoR11UC21sjTDwl
-         lrP0MJXkjs3k3FOAF5BmktBgc9ECHIaHDyXN5W5PjCKyi0MqfU5AwbKqlQxsQePif1kk
-         vo/mM8ecfGQMzpvbWGdpwtyCaDuWL65raQCNgU6yD1P02p5/mdqyP948qIucGbo4YaMx
-         wuCeH/2zqal+L1xFLayp/rgWmdf0+NOvDjPv5K809/+jgsfVRYcTZEgSsmHz7Z4o9uKR
-         qR1EspM/+ndO/Tbuv/Lnnc8vgtGW8xqcGO52cp8SBr+t7KgSKXTvV4BDhuuFj9hKOIP3
-         4DzA==
+        d=flipper.net; s=google; t=1796881383; x=1797486183; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=bpnPRyaPFXAJqrBmKenMd47Pg9agpP8dzqcGpZHTIW4=;
+        b=Sb8Dg2MLyARQxdSJwUwAZCkGT1MRQkWYsK8gYpWonTfAbD9vtsiCahYFnfZ7Kny9tQ
+         4qFPnWrhcXAYEh6kDMEgxvf6gdFBaeSxggRvMADjm/oKVffVbcNegMWlD3abyJf/3GnQ
+         O5wmVaGBvZbNqx4H9pvVGB/AB6zlieGnMjr5wBhH7jkMRVSPvwInh/8vLA+YfXAjFHII
+         2AWLoTn5uZSXvH+AikqFu2kVyRrHDKePBM56fG4Vo0HBhUzLy3Al4vX6NUCf8H1fyrms
+         ujb1QUGywLDqN+U9utVHPvPSTFmt6SlA8Xjj8gNr28zTRZHkPOf9VWRN74qsp3MdmhfH
+         vR1w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796875573; x=1797480373;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2VZxTA3jL485Rjg+T17ANMpJ0RjewkRCCA8Xdz+l4hE=;
-        b=YubGhQmRFnVaa2dnstyxYdWGOdvW0Lm76/mCrWXxEJXnFLhU/H+8KBQku38+5DVhUe
-         mVMqddO6106iYc8iZwu4pYAxx30LMU+yCG6kYJFki8xSOOV40Hysmy9x1SFwJIvLwkUU
-         7jUp4rEZ3mTTPiczSEq61RmX7CjJvsmkGbtg/NsIrZ4FSCfnMyElJx8u7kA9AYXgkcd/
-         mUnyGckOZ+k856es+DJFtySgAVzxVxMwC6XyJU2mw1Vr9aKCSLhDu0yCZXnKDBok9qT7
-         DxrqaODk56N+a8h6r26EqfBWLgM3dmBfZjsgmzUgI7P9ef7d+V+ubGRkhSgApCaDeMvL
-         vAog==
-X-Gm-Message-State: AB4q+uHC/Nu5L28oF/1vmAKMQamuazXeYFCeYwZTds+BVXqav+573BRY
-	yS/4ugJ6z9cEnbhr2LEsX1ybKSLnSpIeI+5f/p1zVEp34EESm1XYwNWob26SdPr2pXqKIg==
-X-Gm-Gg: AZFdTZeJPK+Chp/SMFFc0bFfMZxzbJjBh9jXu01nGDH0Y2JK5Wh5VHR9pvWmOKKTFTO
-	xhH2G6oMY3jkRI8hPHrAagVxBTOOnrcThtcNCDI0hbg007IQik06p14De10EdixL/6LIjom8szg
-	F4KCD5hQVwDRrZyqOIdyFUx/40Lp6CxOq5DEFURE/dKJgehsDtWoWLe6kiuzivA679ckuWEvi5A
-	FZh1Z+Es6O12WbGenQcBDGJN8cXA4OlXd4tr2PZroyf0PN799cLWjwPSxAsfx6lHwloGxPwnvx9
-	tj/6Tuo2XlNkLXso1CFa1bg66Asn7csK7emC/5Vb86qCN/zVQpLHrgCAup7iH+EJkgPpMOr7+Cc
-	qCOs8TLc2fX0hsrZ07MYQwrdnJ28P/W9jD2K+/erAks2WctbbGtdNDkEquy6VYBHYd5E2xetTOr
-	1LUqoja1LFyP1DEXAKFDmd/Y8y0/1XoeLIBOKVJ/tnFdkgxp/P1+bPk5D7OezScuSW+i/iPRBDZ
-	bKa2ugOn3LbK6pHKliNWBTTMrKKErOpT6Jrhz3R4Np3G1WDwpslITJnvUvsHajT9DvWp4QK/p5y
-	Lp30A2KVYG9YDvBMKnTzI9+w3eXWF817tTRkD45NzsvyvRoIMUfOTgXRdjxzlxxttyaP5RmPoOX
-	vAHBfL5vs77cf7gxU8sqY+UcFnxZeLjN45k/S09EGYvpdn1xfegCgvNRL2PaIZV339a4/lnZzBg
-	ISTQSgbljmvhLZkc/xw/i3HU4JTzHncMpzN6mEzanQEAF+/X0b2EwaidcHEaovjL44GsbVs7AYe
-	3YtHVa4260zFgq3QeqqzHE+rMvTo8vgLyp6hyayTAFUcYf1duwSDfAH9zn7yd5tBU/MnlyLHYMr
-	nu5q
-X-Received: by 2002:a05:7300:a145:b0:373:5561:8d06 with SMTP id 5a478bee46e88-389bc3bd6a8mr6016102eec.37.1796875572599;
-        Wed, 09 Dec 2026 20:06:12 -0800 (PST)
-Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef97905sm13676953eec.16.2026.12.09.20.06.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 20:06:11 -0800 (PST)
-From: Khem Raj <raj.khem@gmail.com>
-X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
-To: linux-gpio@vger.kernel.org
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [libgpiod][PATCH] tests: edge-event: fix races when reading more events than queued
-Date: Wed,  9 Dec 2026 20:06:10 -0800
-Message-ID: <20261210040610.1702138-1-khem.raj@oss.qualcomm.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1796881383; x=1797486183;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bpnPRyaPFXAJqrBmKenMd47Pg9agpP8dzqcGpZHTIW4=;
+        b=omWMisYoA4XWhygz9PRD41OjGwvOAaYamLUsW4MscmExUJZqhSg/cg94IU/c1CDaXn
+         1alFgu8zRXBjY8yHfm2+qsHF5VfemIN66ge12i5Q10kw9uIdDmMuLCfxPj6utnQv0Tzb
+         F+VOzHrZCcyXMtiGH47DtBc5dNlCabbSbnztD9/6i/sQfwLGU/NSMTY6u6d4EwIeDzoZ
+         qU+rUR5IpgRn0aXRy9YPftRel1YlByCojAv5LgL9LIIJs4Umunst5eZegg5TZWKey96J
+         aQcve0M8uVYEsiJK+pdRp/NI6NOkJAtPhKOhot9oFfRzpM0NWO+8uvY3lMFvjeSGQRSo
+         Ku6w==
+X-Forwarded-Encrypted: i=1; AL+hErGFZz1EYzOWLKhto3gr0a3rvx5GJ4ZmK8y0o7tGR5oM2GqqqQi3ZmjX67Jw1BdsHR2kjblFs4mOea/P@vger.kernel.org
+X-Gm-Message-State: AB4q+uHwlbcOdS8reUXsQSg+tYPotPuwy5x2Z7VfqYm/p/vDXahC8H1l
+	UF7A5wNfMTkk6j0qsPHMop8wkYsVbwLUW71GwuMH4qeKp0lWZBrihmUw3/ICcganQCMOos57IzV
+	16dKPKQuJEhHiKmmKhwmD63hIS882hBQzX3LwSmqX1w==
+X-Gm-Gg: AZFdTZen9xsA52np5oeqG08Ehm5RhOzL++61mlA/5YVog/1dYTelpxFtPGVGZTTubI+
+	dBKq2SrSjUWqb4FCjbTuwi+2Z6ZGiZ7W0R4RMiYA/mPx+4tnD8w6ug83nZXte8jm/cnnTV6tMwy
+	HaKBd/S1dd5G+Fqye1GQfjIgrJR1/ZYjuTFmV6DVZT3YATFGnl09oDTjyhiFh0hFSbQ1FfEyGW3
+	IEllqFKIfO9c7+jaXI8//88doeVGfIlk1jwVlQ7RrJatRu5hxTNRhj2M/uWNs/XsHNxUgYB83mK
+	qwRzbaKk6xjtoQSuNIPXrfO4DY+h7wEQOUVK0XgP1S9BrdY4faXZGy8/U76DydPki/5rWFTjL0o
+	FNQZPTKFyVmvYjKCZbECaia+G0Mg6QnEdi3eXdBdX7h+YjHxySzhJg24f8QFgy8c9duQIIA==
+X-Received: by 2002:a17:907:60cc:b0:c4d:28ba:f221 with SMTP id
+ a640c23a62f3a-c55965d256cmr370710366b.42.1796881383272; Wed, 09 Dec 2026
+ 21:43:03 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -98,112 +104,195 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261209-pca953x-level-reenable-v2-0-cc0431b9484c@flipper.net>
+ <20261209-pca953x-level-reenable-v2-2-cc0431b9484c@flipper.net> <axlxJDFl4PtrOx4g@ashevche-desk.local>
+In-Reply-To: <axlxJDFl4PtrOx4g@ashevche-desk.local>
+From: Alexey Charkov <alchark@flipper.net>
+Date: Thu, 10 Dec 2026 09:42:54 +0400
+X-Gm-Features: Aa3M54qIDuNQBQpuYpL2bOrR5x3ZKqMpZ8F0bDkISesKgWOvw3GZYgbYwKWt1JU
+Message-ID: <CAKTNdwGaZNL0ykkM3uDx_xC_TO0CcWt9Mv3hBGN9cjxzw2w2Bw@mail.gmail.com>
+Subject: Re: [PATCH v2 2/2] gpio: pca953x: Re-check level-triggered lines that
+ stay active
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
+	Potin Lai <potin.lai.pt@gmail.com>, Emanuele Ghidoli <emanuele.ghidoli@toradex.com>, 
+	bui duc phuc <phucduc.bui@gmail.com>, linux-gpio@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The test toggles one simulated line seven times with a 500us sleep after
-each toggle and then expects a single read of up to twelve events to
-return all seven. On a slow or loaded machine (e.g. a QEMU guest running
-the test suite) this fails:
+Hi Andy,
 
-  tests-edge-event.c:608:...: assertion failed (ret == 7): (6 == 7)
+Thanks a lot for your review.
 
-There are two races. gpio-sim raises the line interrupts through
-irq_sim, so two changes of the same line that happen before the
-interrupt is handled are delivered as one interrupt and one edge is
-lost. And the events are queued asynchronously, so the last ones may not
-be there yet when the read happens.
+On Wed, Dec 9, 2026 at 7:18=E2=80=AFPM Andy Shevchenko
+<andriy.shevchenko@linux.intel.com> wrote:
+>
+> On Wed, Dec 09, 2026 at 03:37:09PM +0400, Alexey Charkov wrote:
+> > The expanders only interrupt when an input changes from the value last
+> > read, so they cannot express a level that is still active once its
+> > handler has run, or once its consumer re-enables the interrupt. That is
+> > the case whenever a new event comes in before the handler, or the
+> > deferred work of a consumer that disables its interrupt meanwhile, has
+> > cleared the last one. No input changes, the expander stays quiet, and t=
+he
+> > event sits unnoticed until an unrelated line on the same expander happe=
+ns
+> > to change.
+> >
+> > On a board with a FUSB302 behind a TCA6416 this loses the source's Acce=
+pt
+> > in most USB PD negotiations, so the sink keeps timing out and issuing h=
+ard
+> > resets for tens of seconds before it gets a contract. A FUSB302 driver
+> > that handles its interrupt in the IRQ thread rather than in deferred wo=
+rk
+> > stops getting interrupts within seconds of a burst of USB PD messages
+> > instead: its RX FIFO fills up and the chip stops acknowledging them.
+> >
+> > Read the inputs again once a level-triggered interrupt has been handled=
+,
+> > as a level-sensitive interrupt controller would raise it again while it
+> > is active. Do that in the handler itself, as an expander nested behind
+> > another one has no thread to run again. Leave out interrupts the consum=
+er
+> > keeps disabled, which would only spin, and stop once the expander's own
+> > interrupt is disabled, as disable_irq() waits for the handler. A level
+> > left active then raises no new interrupt, so re-check it on resume, and
+> > abort the suspend if it is a wakeup source, as a level-sensitive wakeup
+> > interrupt would.
+> >
+> > Have the interrupt thread do the same when a level-triggered interrupt =
+is
+> > enabled, so that nested handlers stay serialized and never run under th=
+e
+> > locks of whoever enabled it, except while the expander's own interrupt =
+is
+> > disabled and its registers are cache-only: resuming the expander does i=
+t
+> > then, which also covers the lines resume enables before it. Hook
+> > .irq_enable rather than .irq_unmask, as the core disables interrupts
+> > lazily without masking them, so re-enabling one does not unmask it. An
+> > expander nested behind another one only re-checks after its handler, as
+> > it has no thread to wake.
+>
+> Seems like AI generated novell, squeeze it to the point. All details bett=
+er
+> to depict in the respective documentation.
 
-Generate one edge on each of seven lines instead of seven edges on one
-line, and read until all seven events have arrived, waiting for an event
-to be pending before each read and asking for more events than are left
-every time. Each read still has to return the queued events without
-blocking, which is what the test checks, and the final check that no
-further events are pending is unchanged.
+Yeah... v1 was much more compact, but it drew the ire of Sashiko the
+Allmighty, and then the crowd of local mini-Sashikos kept kicking me
+in the face until I gave in and made an offering in blood to each of
+them both in the diff and the commit message, which grew it quite
+noticeably. Oh what fun it is to write a kernel patch these days, hey!
 
-Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
----
- tests/tests-edge-event.c | 53 ++++++++++++++++++++++++----------------
- 1 file changed, 32 insertions(+), 21 deletions(-)
+I'm almost missing the good old days of 2.6.38 (but not the lack of
+b4: b4 is awesome, as are lore and lei).
 
-diff --git a/tests/tests-edge-event.c b/tests/tests-edge-event.c
-index 6c7ce20..5c37c10 100644
---- a/tests/tests-edge-event.c
-+++ b/tests/tests-edge-event.c
-@@ -566,7 +566,8 @@ GPIOD_TEST_CASE(event_copy)
- 
- GPIOD_TEST_CASE(reading_more_events_than_the_queue_contains_doesnt_block)
- {
--	static const guint offset = 2;
-+	static const guint offsets[] = { 0, 1, 2, 3, 4, 5, 6 };
-+	static const gint num_events = G_N_ELEMENTS(offsets);
- 
- 	g_autoptr(GPIOSimChip) sim = g_gpiosim_chip_new("num-lines", 8, NULL);
- 	g_autoptr(struct_gpiod_chip) chip = NULL;
-@@ -574,7 +575,8 @@ GPIOD_TEST_CASE(reading_more_events_than_the_queue_contains_doesnt_block)
- 	g_autoptr(struct_gpiod_line_config) line_cfg = NULL;
- 	g_autoptr(struct_gpiod_line_request) request = NULL;
- 	g_autoptr(struct_gpiod_edge_event_buffer) buffer = NULL;
--	gint ret;
-+	gint ret, total = 0;
-+	guint i;
- 
- 	chip = gpiod_test_open_chip_or_fail(g_gpiosim_chip_get_dev_path(sim));
- 	settings = gpiod_test_create_line_settings_or_fail();
-@@ -584,29 +586,38 @@ GPIOD_TEST_CASE(reading_more_events_than_the_queue_contains_doesnt_block)
- 	gpiod_line_settings_set_direction(settings, GPIOD_LINE_DIRECTION_INPUT);
- 	gpiod_line_settings_set_edge_detection(settings, GPIOD_LINE_EDGE_BOTH);
- 
--	gpiod_test_line_config_add_line_settings_or_fail(line_cfg, &offset, 1,
--							 settings);
-+	gpiod_test_line_config_add_line_settings_or_fail(line_cfg, offsets,
-+							 num_events, settings);
- 
- 	request = gpiod_test_chip_request_lines_or_fail(chip, NULL, line_cfg);
- 
--	g_gpiosim_chip_set_pull(sim, 2, G_GPIOSIM_PULL_UP);
--	g_usleep(500);
--	g_gpiosim_chip_set_pull(sim, 2, G_GPIOSIM_PULL_DOWN);
--	g_usleep(500);
--	g_gpiosim_chip_set_pull(sim, 2, G_GPIOSIM_PULL_UP);
--	g_usleep(500);
--	g_gpiosim_chip_set_pull(sim, 2, G_GPIOSIM_PULL_DOWN);
--	g_usleep(500);
--	g_gpiosim_chip_set_pull(sim, 2, G_GPIOSIM_PULL_UP);
--	g_usleep(500);
--	g_gpiosim_chip_set_pull(sim, 2, G_GPIOSIM_PULL_DOWN);
--	g_usleep(500);
--	g_gpiosim_chip_set_pull(sim, 2, G_GPIOSIM_PULL_UP);
--	g_usleep(500);
-+	/*
-+	 * Generate one edge per line: the simulator merges changes of the
-+	 * same line that happen before its interrupt is handled, so toggling
-+	 * a single line repeatedly can lose events on a slow machine.
-+	 */
-+	for (i = 0; i < G_N_ELEMENTS(offsets); i++)
-+		g_gpiosim_chip_set_pull(sim, offsets[i], G_GPIOSIM_PULL_UP);
- 
--	ret = gpiod_line_request_read_edge_events(request, buffer, 12);
--	g_assert_cmpint(ret, ==, 7);
--	gpiod_test_return_if_failed();
-+	/*
-+	 * The events are also delivered asynchronously, so not all of them
-+	 * may be queued yet. Read until all have arrived, each time asking
-+	 * for more events than are left after waiting for one to be pending:
-+	 * every read has to return the queued events instead of blocking.
-+	 */
-+	while (total < num_events) {
-+		ret = gpiod_line_request_wait_edge_events(request,
-+							  1000000000);
-+		g_assert_cmpint(ret, ==, 1);
-+		gpiod_test_return_if_failed();
-+
-+		ret = gpiod_line_request_read_edge_events(request, buffer, 12);
-+		g_assert_cmpint(ret, >, 0);
-+		g_assert_cmpint(ret, <=, num_events - total);
-+		gpiod_test_return_if_failed();
-+
-+		total += ret;
-+	}
- 
- 	ret = gpiod_line_request_wait_edge_events(request, 1000);
- 	g_assert_cmpint(ret, ==, 0);
+> ...
+>
+> > struct pca953x_chip {
+>
+> >       DECLARE_BITMAP(irq_trig_fall, MAX_LINE);
+> >       DECLARE_BITMAP(irq_trig_level_high, MAX_LINE);
+> >       DECLARE_BITMAP(irq_trig_level_low, MAX_LINE);
+>
+> > +     bool irq_level_recheck;
+>
+> Why is located here? Can these two lines be swapped?
+
+Fair point. I've been growing this struct incrementally over the
+course of my local iterations, so it's just a historical vestige.
+
+> > +     DECLARE_BITMAP(irq_level_active, MAX_LINE);
+> >  #endif
+> >       atomic_t wakeup_path;
+>
+> Also check what `pahole` tells about the layout.
+
+Will do, thanks.
+
+> ...
+>
+> > -     bitmap_zero(pending, MAX_LINE);
+> > +     /*
+> > +      * The chip only interrupts on input changes: rescan while handle=
+d
+> > +      * levels stay active and enabled. Stop once the expander's own I=
+RQ is
+> > +      * disabled, as disable_irq() waits for this handler.
+> > +      */
+> > +     do {
+> > +             bitmap_zero(active, MAX_LINE);
+> > +             bitmap_zero(pending, MAX_LINE);
+> >
+> > -     scoped_guard(mutex, &chip->i2c_lock)
+> > -             ret =3D pca953x_irq_pending(chip, pending);
+> > -     if (ret) {
+> > -             ret =3D 0;
+> > +             scoped_guard(mutex, &chip->i2c_lock)
+> > +                     ret =3D pca953x_irq_pending(chip, pending);
+> > +             if (!ret)
+> > +                     break;
+> >
+> >               for_each_set_bit(level, pending, gc->ngpio) {
+> >                       int nested_irq =3D irq_find_mapping(gc->irq.domai=
+n, level);
+> > @@ -1054,11 +1101,23 @@ static irqreturn_t pca953x_irq_handler(int irq,=
+ void *devid)
+> >                       }
+> >
+> >                       handle_nested_irq(nested_irq);
+> > -                     ret =3D 1;
+> > +                     handled =3D true;
+> > +
+> > +                     if ((test_bit(level, chip->irq_trig_level_low) ||
+> > +                          test_bit(level, chip->irq_trig_level_high)) =
+&&
+> > +                         !irqd_irq_disabled(irq_get_irq_data(nested_ir=
+q)))
+> > +                             __set_bit(level, active);
+> >               }
+> > +     } while (!bitmap_empty(active, gc->ngpio) &&
+> > +              !irqd_irq_disabled(irq_get_irq_data(irq)));
+> > +
+> > +     /* Stopped for suspend: re-check on resume, or wake up for them *=
+/
+> > +     if (!bitmap_empty(active, gc->ngpio)) {
+> > +             bitmap_copy(chip->irq_level_active, active, gc->ngpio);
+> > +             chip->irq_level_recheck =3D true;
+> >       }
+> >
+> > -     return IRQ_RETVAL(ret);
+> > +     return IRQ_RETVAL(handled);
+> >  }
+> >
+> >  static int pca953x_irq_setup(struct pca953x_chip *chip, int irq_base)
+> > @@ -1402,6 +1461,16 @@ static int pca953x_restore_context(struct pca953=
+x_chip *chip)
+> >       if (ret && chip->client->irq > 0)
+> >               disable_irq(chip->client->irq);
+> >
+> > +#ifdef CONFIG_GPIO_PCA953X_IRQ
+> > +     bitmap_zero(chip->irq_level_active, MAX_LINE);
+> > +
+> > +     /* Lines enabled or left active over suspend; set by the irqchip =
+only */
+> > +     if (!ret && chip->irq_level_recheck) {
+> > +             scoped_guard(mutex, &chip->irq_lock)
+> > +                     pca953x_irq_level_recheck(chip);
+> > +     }
+> > +#endif
+> > +
+> >       return ret;
+> >  }
+>
+> Seems like some refactoring is needed to make this change clearer.
+
+Well, it's just "keep rechecking while any of the level-triggered
+lines stay active after their handlers, and also recheck on resume as
+something might be asserted already". I'll see if this can be
+expressed in a more straightforward way.
+
+Best regards,
+Alexey
