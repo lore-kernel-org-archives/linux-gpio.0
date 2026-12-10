@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796867107;
-	b=HGEPF5nOiMX56xURr5uFx4Gbwkf4G4+R8Bm14mEt2TQnSQJTEB7JKvadNdI/jACq4k0X
-	 QU5Kc04RvkDDf5WVlFA3t1Y8EXhV2nXRkxqH3A4YNms8YRwJDR1czDegGfnkZ7dhGR7xR
-	 qibtJZtkzIfMcGkvPpwsXkgcFwVMoZwfDijzhw92vOV0Rq2imCtFYlL7/WUIsmtjQ78r+
-	 TT3KYZ+focU8UOHoVkteVmsCUg1ePcAEggtNOSV9mbeVFkULOVcsXbk6/72OGtKI9y1VC
-	 YLsHhK0Piu8sM2W0d0whqbOD5Q7ua/bxC4uRt/afNHyDgtD8Y+ajqGVLJd+zU3yNBgg==
+	t=1796867108;
+	b=s8nO0xYTVvPgbHjYLRWf7DiAvNteLoVvm1pb45w27n0utM6s0+FWfL58K6Hi6Tgq1i5j
+	 Uhmcuv7kM5obP3WVsuZdGPqP5BO5iTeE9libx+dYK45hcB4ioJJC86TiaOlbxlY1G/deR
+	 ZMBcXVfp9XO0G3FyCnm/IWyAoICaCaTneRBuQrSzbpeVhKwitIplwazGdXEsYpw3dLauv
+	 coTzf/aVFyv72yisa0xhPzMEcN7AeyDxm7jiiThCUybNTDH3K7p1Tug7pp9Bi0ue6j9rt
+	 VvVGpl00ek7HsrirTcfLRYF5oRd+vWEgNlik1G+V0JGngjORfcti2qzHLZg43JHILbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796867107;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796867108;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=BWSiSYKDBKPqYc234exK8QNwyLONIjD34cpwOjRwPhA=;
-	b=uIu2QEAhRod7hcyiB7SP/CID1SneySwch6Tyg1Wg9B3/xLjfJL0f4fhHYnSIhKweifwb
-	 qfE0OdqB9ieUTJOSjVy1VaXOYoRYLwLKkILF17GKrpSe5yg6Prrd7pB7DV4fXIVbMrdRp
-	 B2ET+glwHcJ4ICwvCPT9M24F/EjfpM9nzxgJArAnzBe3wBEAEzcJvC/Z9NYmoM4mOmVQb
-	 GPId6IwDeyL9jhzDVcFwYt6Mn7yhFy03K4+VNTmhy0MbA4w1IR7ORhVhYeerk36e3i0K4
-	 7NfegSY/y6lpPPVqHawgigNtTHjY/9Dm1wWA5vg/3NC5VRlTXylo7xm7nqUaTrFPwyA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=oYcRodLuoeEDElogTTsnYMpHZxevA2s4K726/DHZaSg=;
+	b=nFSly42VQQX8WOSCMVw8cKvRXb3LFAi0rDgxPYHZCHlEdKuRy/3JOHj6u7hsJLJRhkP9
+	 2cwCmZ+Nf+NkeetIbm+U0+TPs7DuoYDiPaNG4K2VvrZmjaOVNyn4qudZA/QyoE57mrGW3
+	 dqejzx1DDUTasKQSEdEWFgdNL2enIvwsKai96Zn3j+wMDbBnCxyq6V7Y/jzHoP4qTykk3
+	 qmpuje/BLNkT9i4qhULM+xudF/LBo+Ct6XdKoL6DQmLSw8r6q2NGwLm52iiD9JUvTaSEe
+	 O63h2xd3yDkSnz7youW9TOMZWXUMtitUHxPeUSzjAYHDd6jFGUkg/2c+533HP0+2N2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LEssQyEG;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kBVtOxp5;
+	arc=none smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ADE7606A329
-	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 01:45:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ADE7606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59830606A31A
+	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 01:45:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59830606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LEssQyEG
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f04fab527eso1423855ad.0
-        for <linux-gpio@vger.kernel.org>; Wed, 09 Dec 2026 17:45:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kBVtOxp5
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b439e37813so941650a91.3
+        for <linux-gpio@vger.kernel.org>; Wed, 09 Dec 2026 17:45:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796867107; x=1797471907; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BWSiSYKDBKPqYc234exK8QNwyLONIjD34cpwOjRwPhA=;
-        b=LEssQyEGDgW/hXEl/tmSgQ9SFWlXjylf/bztKypkkQWhduh+iFxzfhnqUgYFz71Wz4
-         2xSRPCOfTe5ruT3dUlUz7WTrE6yHRUsMq80b9pn4Sie6+lzBuNgor12FO1+fq3g7TfQN
-         WjxeIGzSNQTUQxsoZVIjepMEtgUSpV/zoliWFsDQqgxCQL2HSruHq8toS5syMm4BZ+5u
-         A16pTu/6jsjuxsGUngxpDnOfOMMtTqW6OTEGnFJG8+dLZ7cbEFXNXLd1xMlBgx9d0CU1
-         G9LMWeo3mjsm27s8ccSIvZMRUat7mV+gpyYets95zIypn8ld3JYECHy/2pwFkFzWGT+T
-         DM7w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796867107; x=1797471907;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796867108; x=1797471908; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BWSiSYKDBKPqYc234exK8QNwyLONIjD34cpwOjRwPhA=;
-        b=SZ+4QBZswuhIDiTH+HSeVT/KtcYQnFphnaeGXJvjRSteSSJSOFch+dzSISUEx3/epo
-         TZIMLKZIYtlRXAUHZUfo1JOY/rZ0x0XRcsfSt487hbURaADOi0ECa0fJ1iJRhtxc3apY
-         S4UtYAlLkmtZw0hm2ja0Xuxoy8xkLRDttlgGGLl49jSG18guq/k5t0ips8Qf/smu15Ak
-         wGJjSa+UyBdvDTTiwhdjwG9VoK/x88KtikkpmF+fQ7p4sm2Xbm5IDMd075PVWuk0yyZv
-         fnLadLv1IH0L/ZBaoVHh61xhEKnDXo/uXQO4flGed3IyPI02KzJEKJ70xYZh75+DwCSz
-         Xt8g==
-X-Forwarded-Encrypted: i=1; AL+hErGQUsDkX7j8lX4BC7DGl8TgKyunMLxKA+ZDqro8lE7wgnSfI834B2kfTRJfwq9CYly3BdBdMm0hc7SK@vger.kernel.org
-X-Gm-Message-State: AB4q+uG621CcBf54EFqet4BmvaMxzWWVFPmJ8YFKmrVk6HOiw/QhrHL8
-	UgqLbiuuqMRZ5sJAUTRaVAIgQKDwiPAI0iTX1bOCyJVktn0r4hucdGJr
-X-Gm-Gg: AZFdTZeA2PrePyxi5oWnkLpI2Lojr36ebZwkwQzMKZxEb/4w4w5wjRZ9qKzJictyMhU
-	kpRk8kCvGrfBZE89r4ZqlLAb5X1YtCkIBooPjwQYMeAHlkaACEu5hA8qYgcS3RDAQk1xcWV90Cv
-	5VMYTf/mLd+M5xM70vbfd3U26NwITTQ0u07sXWXOxJZa4tr6g2diBM3k7gqKnufxKQ6AfDxw004
-	waKJP4IfBMEOhCbg/8FzvChHATvxVYpf6aNWyjYmXKGjTtpNqlIn1lANQhqI1LjcgsKa+/XNenm
-	UnaNkXpqk7Cg0XT8o8f9bsc9BAi8EKQZN1oS8eSw3CIWnuBFZHQrtZCYY63Lq2GGrpWDgQso18q
-	0PIF+YyFqP8mDqkFzuLSP7fhbkUs1ZdbuWpXDo+UYZLhUZmzOSXKLBN5MtWqNUFdTy9UooCpgyg
-	kaqC08WbX3bMBHS6UuLEOgYBDv5sd4lir7MpR3HJ3NqFlTXdZbhj7wp+UwBXl9C4q5YJCjervgJ
-	SylQ2dVP6ra0CVuNj9t9u3O8H8erCVamxZBBkVtsXilIJJmUybbQKbO366Q1NPMNCQUsml/xypg
-	qwK8y9g1ue6aEdgQ5qNXCn8s4om3i4lzP5QZoQgj4ES1HG5DdGG5h7bEnvXaVSFWc1T+q2JVGPb
-	Sf80nc1sPpwRmenwZAlbqhaejjta7MRD8g9kY0I9gqKLoho6uyIMlzLTIQxwjqPxGO5OTiN/92y
-	+qKw==
-X-Received: by 2002:a17:90b:2e51:b0:3b4:9d6:5be3 with SMTP id 98e67ed59e1d1-3b86f360e76mr4859242a91.11.1796867105423;
-        Wed, 09 Dec 2026 17:45:05 -0800 (PST)
+        bh=oYcRodLuoeEDElogTTsnYMpHZxevA2s4K726/DHZaSg=;
+        b=kBVtOxp5D3t1wNsdSruy9Z5kMzlz3I8TLAeqoaiUZPw5mtr9qZHJ0qcUrCcrASCDc1
+         MMckCqiLUNqg3BojWuUYVBhawDPG8Zz5M/IYrjX9oOFFegDyyIrfmvs4v0lZnXYaZF2h
+         ntgTTHwabmp0zki2ArwF+CvBxOy76re7LvU+LTD/As1QLO6Q0f1SBuvmAvY2L4pG5H1H
+         tQ9p0NlI7G3CadNtPqlAOE1+r/vDy56IAyGkWQD25U+6jgHWqffuzzYnEyoWIKTMO+hA
+         sQPl9E6iS+GkIhzYvuRwwaIsZ/ZsDHLc06e1cnFo1HLA75df+xXJgdVaNDDOu6aYB0Xs
+         lJ0g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796867108; x=1797471908;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oYcRodLuoeEDElogTTsnYMpHZxevA2s4K726/DHZaSg=;
+        b=Kfq1fIOCxvC531dyUgiA2sPjpG/AXFWXPWu/sZwrbgQAP7JqXThih/AKmpukvTb4tL
+         9Z0bzbmqtSukDNp3gDK2H6ZHebRjKln4NJe0JZN+uW4AGXD58a5GZE9S7lMr2tmkLbg/
+         WkN9pen+5nwNoYHBRJRiJFohRhda6CcV9pLs5Xw+HnAI1TOvltYVBWgs9Sbh3K3ZsxeZ
+         K0xR7qXlgh+7izQI4SEaSQ6VS1yn8X6jJsxNC+hfzhlgesisigOd5f/LOx6hmAFw+z6v
+         a6femW0bLiRQIXGPZBAdgwZqC7bGHz61zwfGHct96VsdEzvgCAUCntYuZQvC9pwlOqME
+         dDDw==
+X-Forwarded-Encrypted: i=1; AL+hErGbJ4p/Tiuq/KTCkdVGhsBDFcxipskxhvgJtjm4vMqs3wBYQXaNNAWjFbpAYsCLCzNcavXueHE7Zqpu@vger.kernel.org
+X-Gm-Message-State: AB4q+uEbXKHQ/1ICzdV6kY29fxlrmYiNRwYCF5uITF0R+bjpqPVUEAP7
+	3nwn8mtGCSnk/9jJ7vIKF/UJYe9ipn5coRvdWTuGm2sy/fnNxUGgHYIP
+X-Gm-Gg: AZFdTZcqlxFNjhwyeJ9XCajfy1hP37t5wfE1V8hltai1vzLlRMGGD494vsNRALtR89E
+	D2XfS+u1OD2j5e4g4reZba7kgOTiSXu5OThM1848C9y5iHI918LhtIGvuPaP5A5wDa6qgXVG2B8
+	Tonh3mHCt2WFI0jOno+DbgflhtN6+J2HIwupKqKysd3Nvn8FpPalvh7XkF0ApZoxNyqh6QNPPkU
+	wofENCU+zDzJbYaSCAJbDO/m9HXYCdOTLMakttFC4sNTHXV7+L/rATTAHB5CI3JGEmECGTjuO5a
+	JCokb4u+an5MXNn0R1BLV2u0rdHqhSNpJqId5A0FOH0l3Mzwndg7bRgHZxOOy0L+EfDczItjrMg
+	yRYJs7hXpyHLGl+kZYfWcs4KKsKxF/FC70cFQa0QE2V4sBx5xGfVjEKuxF9hJhl//9UI42zTg3A
+	f+YgU0R46Aqj2IP9Mph4fFsjRPy8sPevQ00cb6hN8VTcYPraj9+WIZMLEfo05//76mkbQqfMRyl
+	YJPGsyTDbxZKXBwnCX2X/T3c4//eDGjv8pYJJPF6qvhfmCK2Pat3N+FF4doTLbW89J+YJcOXVDc
+	B6NJOY89ysORm4qoR08uGqe6Z8gMyCfKWShux0Ip9ltaeEh7nfbMDm0CU0DpkDW4SyrEWgMntpw
+	NusPbJNzGAZ9Nz/ZHZFynK4ZtiQJ6mE/lGUm0RxtVxlIIXcLjAfgaYTW4kGVdZGDh7x5OJOOR0Z
+	0Iew==
+X-Received: by 2002:a17:90b:3809:b0:3ac:a11a:7c7f with SMTP id 98e67ed59e1d1-3b86f6b969amr4118872a91.23.1796867107652;
+        Wed, 09 Dec 2026 17:45:07 -0800 (PST)
 Received: from ryzen.lan ([2601:644:8000:37f::e35])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89d40b826sm1475462a91.13.2026.12.09.17.45.04
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89d40b826sm1475462a91.13.2026.12.09.17.45.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 17:45:04 -0800 (PST)
+        Wed, 09 Dec 2026 17:45:07 -0800 (PST)
 From: Rosen Penev <rosenp@gmail.com>
 To: Linus Walleij <linusw@kernel.org>,
 	Bartosz Golaszewski <brgl@kernel.org>,
@@ -89,10 +90,12 @@ To: Linus Walleij <linusw@kernel.org>,
 	Rosen Penev <rosenp@gmail.com>
 Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	linux-gpio@vger.kernel.org
-Subject: [PATCH 0/2] gpio: mvebu: PWM polarity and noirq resume fixes
-Date: Wed,  9 Dec 2026 17:44:59 -0800
-Message-ID: <20261210014501.22418-1-rosenp@gmail.com>
+Subject: [PATCH 2/2] gpio: mvebu: restore registers in the noirq phase
+Date: Wed,  9 Dec 2026 17:45:01 -0800
+Message-ID: <20261210014501.22418-3-rosenp@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210014501.22418-1-rosenp@gmail.com>
+References: <20261210014501.22418-1-rosenp@gmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -104,33 +107,78 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Two more fixes for gpio/for-current, on top of the v2 series already
-applied there [1].
+Since commit b67e64d4eb97 ("gpio: mvebu: add wake-up interrupt
+support") the irqchips set IRQCHIP_MASK_ON_SUSPEND, so
+suspend_device_irqs() masks every non-wakeup line in hardware and
+resume_device_irqs() unmasks it again at the end of
+dpm_resume_noirq().
 
-Patch 1 is new since that series.  .get_state() never
-reported the polarity, so the PWM core showed an inverted PWM as
-normal.
+The driver still uses the legacy platform .suspend/.resume callbacks,
+which run in the normal phase, after dpm_resume_noirq().  After a
+power loss, the lines are therefore unmasked while GPIO_IN_POL and
+GPIO_IO_CONF still hold their reset values, and a level-triggered line
+whose polarity is wrong fires repeatedly until mvebu_gpio_resume()
+restores the registers.  Before that commit the lines were only
+disabled lazily, the unmask was never written to hardware, and the
+reset-state mask registers kept them masked until .resume.
 
-Patch 2 moves suspend/resume to the noirq phase.  Since the wake-up
-support added in v7.3 set IRQCHIP_MASK_ON_SUSPEND, resume_device_irqs()
-unmasks the lines before the legacy .resume callback has restored
-polarity and direction, which can make a level-triggered line fire
-repeatedly after a power loss.
+Move the callbacks to the noirq phase through dev_pm_ops, so the
+registers are restored before resume_device_irqs() unmasks anything
+and saved after suspend_device_irqs() has masked the lines.
 
-Compile-tested on arm (multi_v7) and arm64 with W=1.  Suspend/resume
-not tested on hardware.
+Fixes: b67e64d4eb97 ("gpio: mvebu: add wake-up interrupt support")
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+---
+ drivers/gpio/gpio-mvebu.c | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-[1] https://lore.kernel.org/linux-gpio/20261206092341.951083-1-rosenp@gmail.com/
-
-Rosen Penev (2):
-  gpio: mvebu: report the PWM polarity in .get_state()
-  gpio: mvebu: restore registers in the noirq phase
-
- drivers/gpio/gpio-mvebu.c | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
-
-
-base-commit: e78236a3cada1e34587aa9bc6e31130b91827ef5
+diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
+index 0757a784b3a5..7e397994df69 100644
+--- a/drivers/gpio/gpio-mvebu.c
++++ b/drivers/gpio/gpio-mvebu.c
+@@ -1045,9 +1045,9 @@ mvebu_gpio_restore_irq_masks(struct mvebu_gpio_chip *mvchip, u32 level_cache,
+ 	}
+ }
+ 
+-static int mvebu_gpio_suspend(struct platform_device *pdev, pm_message_t state)
++static int mvebu_gpio_suspend(struct device *dev)
+ {
+-	struct mvebu_gpio_chip *mvchip = platform_get_drvdata(pdev);
++	struct mvebu_gpio_chip *mvchip = dev_get_drvdata(dev);
+ 	int i;
+ 
+ 	regmap_read(mvchip->regs, GPIO_OUT_OFF + mvchip->offset,
+@@ -1097,9 +1097,9 @@ static int mvebu_gpio_suspend(struct platform_device *pdev, pm_message_t state)
+ 	return 0;
+ }
+ 
+-static int mvebu_gpio_resume(struct platform_device *pdev)
++static int mvebu_gpio_resume(struct device *dev)
+ {
+-	struct mvebu_gpio_chip *mvchip = platform_get_drvdata(pdev);
++	struct mvebu_gpio_chip *mvchip = dev_get_drvdata(dev);
+ 
+ 	regmap_write(mvchip->regs, GPIO_OUT_OFF + mvchip->offset,
+ 		     mvchip->out_reg);
+@@ -1410,13 +1410,16 @@ static int mvebu_gpio_probe(struct platform_device *pdev)
+ 	return 0;
+ }
+ 
++static const struct dev_pm_ops mvebu_gpio_pm_ops = {
++	NOIRQ_SYSTEM_SLEEP_PM_OPS(mvebu_gpio_suspend, mvebu_gpio_resume)
++};
++
+ static struct platform_driver mvebu_gpio_driver = {
+ 	.driver		= {
+ 		.name		= "mvebu-gpio",
+ 		.of_match_table = mvebu_gpio_of_match,
++		.pm		= pm_sleep_ptr(&mvebu_gpio_pm_ops),
+ 	},
+ 	.probe		= mvebu_gpio_probe,
+-	.suspend        = mvebu_gpio_suspend,
+-	.resume         = mvebu_gpio_resume,
+ };
+ builtin_platform_driver(mvebu_gpio_driver);
 -- 
 2.56.1
 
