@@ -1,100 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796882766;
-	b=XAbfLsTmt+U9ip4g7n15EODJTQ8eibtzcdDgPHfS57Smgwl5GSteCHcEw1S58i5ju3XU
-	 mUd2DAghFuZMCdwZMA3fMZ/uZptv21a2znVmVksgmm97lq5NHZ9ODRADGF7/iHC4HZ8vp
-	 U/JodErKfrAiMG6aNYEaXoq4BLfv10edPeys7qKonRmxhb6J66srQ4QjnkxjHE/CdxhBa
-	 lebMSdHO04DleI/vlK08cv1TtQd4cUKGrV3wkyGGhrCQ2VoBGFxtfRufHCFNjZFyBaX7A
-	 xiaxvpJGwRU7KmW+YEZibUDGwpnWE37Y/9XFGBZIeWnJibD5FkoqlRxeHTtc6scg4Gw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796882766;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=g7GuoeINcIet5ecMxaehSSc4+2LUVaklkXFUcqCrBME=;
-	b=c6HkBMaxTWVHWKHAzeWkucC6hStyZyJBtk5IA8VZfApqA2TWvLQG6vn6aQeXipW5H733
-	 nK28hZu9LGhL3EmgrgdO9RY6hLwzgtEG7kRq2VreA5L5JpiB1b87F9nmVKMJ4lD+cRRit
-	 75F5/4dQ3NTbqnlEKSGA7ErYSzGcpY+SW+rC0E4KyGHJPoRWPX5Fm7GsYBj6J9l/LATcn
-	 h1bPcQcVtj0whcGkbtBpsfevTTSm/iMl8A+cnUbQEsxPhNnWlvTRAtHM7R2wgvYHEF21n
-	 z6195eHe7y/jUVbKhH+bGdt6ZNXx9RmrD/XijQrwSF9kIXheBLvavUYZ8Dg3172QDNg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=flipper.net;
-	spf=pass smtp.mailfrom=flipper.net;
-	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=nIaM8I05;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.167
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796884967;
+	b=M7YyyWh/wDJ1y9l6Vq7vlQpOTPEsMjz4zGtGKxJV2vYvwR2ilBKXMsgLV6w94yadm1EZ
+	 QhQlqNLu1umALb0CoaHzM4eV4k6kHm2mygqK4xdy79Ato4jj6k/tLNTSajD57gNEWgfSD
+	 nuIigMgC0iJMyPWTHgWIhE4fw2Ebf/WZAUq1n+U/oh47oNRHOr1uReeC6xZVm/RGUHVga
+	 vIziwdzmRR6MS8+KT0ORO0obPgOiuszvCNsql+iGO0MYGtuMxHnjFf6AYU87CQ3vGHqoo
+	 No9J303cpm6Cn6IBThkKJXEbPNiminUxPucCunSdRfIdb/FLnrJecr1EhyVokk5Nc7Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796884967;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:To:Cc:Subject:From:X-Mailer:References:
+	 In-Reply-To;
+	bh=9OYkokFZ+f90by67Yzxw53wgjpftF91B85oET25vIGI=;
+	b=BdVX70CstzHx11Ms+qrPpy7jwXNeSMhSWZaYlfstH5RQnSD51jwPbPJIxVpTZZhJ2omp
+	 J8OYampwDVbdRFoBO3/MM32bR7L/JB1V9nvUbcVDAYD/L5sE0/VWAHeGve6vRvEA6fgIe
+	 80Cex/2pNxj1qTMDimtKdnnrfdkhXGRxbujQiWIvcz1IxX3oxwnj99ZfVoB4RkJuSwkAR
+	 dDyumDuiTLYmyNm3NeVbw/yYY5yeB1kUFXYgp5RmaKjfBd043Jjv0l9VVKnsP42sPr6Zv
+	 KXSN1Bwhg2aPGs3pSL7DgB6PTs3lliROgjqR9caWtGDAja9zgeYopEsnQ4vevbrM0uA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=i2C3MclN;
+	arc=none smtp.remote-ip=95.215.58.167
+Received: from mta1.migadu.com (out-167.mta1.migadu.com [95.215.58.167])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53FC5606A31A
-	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 06:06:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53FC5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D349606A336
+	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 06:42:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D349606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=nIaM8I05
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c553eed3da8so216773266b.1
-        for <linux-gpio@vger.kernel.org>; Wed, 09 Dec 2026 22:06:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796882760; cv=none;
-        d=google.com; s=arc-20260327;
-        b=k8jWJDy43lB4SUKKrMrl/laE84tcElld4qhYqDYCfVX2gO/P6t1TwqbFIHjPmsQaT3
-         Sl09zn3IQQDMNULXmZlezWKBJuPUd2KHBAqSnPHzxOxizj4yg1QTOoxaQxR2nLY4aZrE
-         SOZ0tKsds2EEvHdEo7rP8o5vZQywH6dwYf0PucIl0CI5505pxkWaiXI7xCI6034wrtkH
-         /cxGaznlWo7zKnNtzfaNJnUJEkL2W5gCPYz2+EQodnVLOfz8Z1UJrRsro5cOOMl43DA0
-         40KxVUTdoUTQhvslxU1jXbGOyHKS07OOCcbXz7nI14FqQoMnhDMU98xw9eCAcsTFkksf
-         aZEQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=g7GuoeINcIet5ecMxaehSSc4+2LUVaklkXFUcqCrBME=;
-        fh=3Sgamss3sRwWk14qWPIly8eQ7Nd6bzxSQSDnYAA/6qc=;
-        b=kC/9bZqzdgLbOV+H/77m8GzrkOkHFet6TlSPZw01u2vRGFgUtOD1/XwW8lajo8t8B3
-         W1SCt32uZX3J+2vyd/OAtatH8njc3gmRtWyVrzULUhRcl18qBnjgjJuTvJb7WGtwiACH
-         jLu1YarTaFHKedlvaVQqMBLFu8ol2j8aUIbMGI16iDLljfVL62E8NdPjNHjIgOch8S+n
-         kkAxppd1MiaSDUN2dfkxN14fLxYQfpYox6xo6jVAaoUO06g49+nC9XS378QHsgn5U8eV
-         zfOVYpvmA9Z6D0kDp5/QhhKrPYctAHQEHhRFJP4U5E5gZHAKEb0UeHRu8ezCIRhCf69D
-         MBGw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1796882760; x=1797487560; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=g7GuoeINcIet5ecMxaehSSc4+2LUVaklkXFUcqCrBME=;
-        b=nIaM8I05uw6xmMnl1MVU/Lt9vJAhpJJZOxNeNelwV7A2kRItf7n/XHVagyjBdsKAkO
-         7yAYDribC4oNsZIeh+s3KeRnGmzViS6oghSSf3ChobFe+IiAfNq0/1K4uEbJfHp7LVDw
-         PWnsHiNYgNml2wgIQgGnMgxBp+SIkykunU8/9kXJCwZkCTR19zIZT1e9rvoZi8FGVrHD
-         pXpJxhcPHWO3P/aYMwArcPB/7hPebN1auhqj3MzKImAZ6emY57D3J9/0dWZlU7y6QwvU
-         ygD9dei81ntF0FODgw/SJolDh3MA83QFN/JWs19oi08k4mEvvjiGrV5u0H2uunf3vNkI
-         3iHg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796882760; x=1797487560;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=g7GuoeINcIet5ecMxaehSSc4+2LUVaklkXFUcqCrBME=;
-        b=iv4ztgFEyhpYAOIJ66tZydala7AyFkNvTnW6tQWT269xIbBxi1+8x6trfKVAv+x6Rj
-         WZA4bU9dZqEx1eDjTIi/EaylAyZZ3KWYFx0+L9uHwIk5GLpQw6MGi54+P04dBsZZIDm8
-         4TIP0ZLNGEyyqKptddulXDCYVs+NhL43rsAyZnh0ojA4pRdbjCqqkoBXQlxHNhLZnaW5
-         NQ37RvXt96hDhalboaAHGWGA43hgKD62QvuQLXMrHPvNEwWq7np9w9Vwr0hZG16BEQyg
-         Kdw6w2Hg1EuT4ZXk+iLAbvF3Gtr1MB/PSWS503JIcmjQQzKNiOLEBIDmVek1mzH0ceJ/
-         UT2g==
-X-Forwarded-Encrypted: i=1; AL+hErGnkYymKEv1UYA+I1jpkqoZq8Yve+Apy3VbJxSyDMQIzRrmLyXEkt5UD+1mxydc782iItvilMF2BAXw@vger.kernel.org
-X-Gm-Message-State: APuU4Z/O9u+ZlcfIgKY8pLmoO8Hjp5B7LVSHdzsDXTznR5h5CJTBgfgS
-	DsXEDBomVj78dzdFKSRhd5oKQ5EEeOqZdBeX/g/MkCqPUuwJUTtNUsgSep6VrTlqwhGEjJCrwBy
-	upC+UmBD47NYEogaalUGpPYg+cSaWFb9/CrlsOjH4gQ==
-X-Gm-Gg: AZFdTZcz9lXqxNUq/W/DJ8af9G9pQK/XJQTMxa9oMnOc2UQdUhyocnyhFi9unMx9tAT
-	ZREbJB3g/bZhbOLoWFXdn1sUhsmIky7J7WMHF9Cok04hyFY77OP4L46RA9TXJvSxkSt2Pu/bfdn
-	AucBNVCug+6cYjUJ+GvKVvr3i7MGIDEbRn/EHCJkxYRcsPn0FZoMGIYT8pk8lF//5qWOTZLBHn1
-	fi5aB5rm4nnOLgFEJuQAtrQY6IUg+/fgeQrCjSwQfCk2XIzh/eEdN6iFR+ciIqjCPhuL65XvQmQ
-	mb91SuzKZdBkCgitD9vcNUGedmwL+2U5qkxF5Iqrzu0n3m98h14+gAeH0T9ii8VCVX4XANnKRuv
-	6QjT4bBvblWZIC7Ntn5uUqVyn7BfXZL+qOXVoV1DYHsIAkk6mC26t0k0kPyjTyP4CsqxuTw==
-X-Received: by 2002:a17:907:7294:b0:c46:8913:d89d with SMTP id
- a640c23a62f3a-c55965d50a6mr358453566b.14.1796882759746; Wed, 09 Dec 2026
- 22:05:59 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=i2C3MclN
+X-Envelope-To: linux-gpio@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=0rzOk8tAUojZijOiyrJEOBuP9iR2y1awOL+IzZV6fPQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796884964; v=1; x=1797489764;
+ b=i2C3MclNdQw4/lg6TDLk54r72pKHnCVsDHX8imlUEij8eqkwP6dNcz0BQv1RfH7YHS/EY7BU
+ xQl/nATY9NvN3pa9/XGrPfbIUqAqTwI12dk9yW9JvygXGC9MT3T7MmiIv+T0zSgwHOz/HhVjhzS
+ EmDmLf+m+LpleKsFxlQHJlxo=
+X-Envelope-To: linux-gpio@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id d87f49049a0957c6;
+	Thu, 10 Dec 2026 06:42:44 +0000
+X-Mizu-Trace-ID: d87f49049a0957c6
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -103,50 +55,109 @@ List-Subscribe: <mailto:linux-gpio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261209-pca953x-level-reenable-v2-0-cc0431b9484c@flipper.net>
- <20261209-pca953x-level-reenable-v2-1-cc0431b9484c@flipper.net> <axlwCzshsLmEfqYA@ashevche-desk.local>
-In-Reply-To: <axlwCzshsLmEfqYA@ashevche-desk.local>
-From: Alexey Charkov <alchark@flipper.net>
-Date: Thu, 10 Dec 2026 10:05:51 +0400
-X-Gm-Features: Aa3M54rjtTVn-J7LoRT5jJFGq-5uMRND7rIg72qgDCa2N3HSPoluvpbt26CiL5U
-Message-ID: <CAKTNdwHDvgXceeHi55Y4hB2CwqewsxWUCj2+KgWHm-c8x4geeA@mail.gmail.com>
-Subject: Re: [PATCH v2 1/2] gpio: pca953x: Don't wait for the IRQ thread under i2c_lock
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
-	Potin Lai <potin.lai.pt@gmail.com>, Emanuele Ghidoli <emanuele.ghidoli@toradex.com>, 
-	bui duc phuc <phucduc.bui@gmail.com>, linux-gpio@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 10 Dec 2026 14:42:40 +0800
+Message-Id: <DNGUK31VJ63H.BB3OES7UADXS@linux.dev>
+To: <sashiko-reviews@lists.linux.dev>, "Ze Huang" <huang.ze@linux.dev>
+Cc: <linux-gpio@vger.kernel.org>, <devicetree@vger.kernel.org>,
+ <robh@kernel.org>, <conor+dt@kernel.org>
+Subject: Re: [PATCH 1/3] pinctrl: k230: Select GPIO mode when a line is
+ requested
+From: "Ze Huang" <huang.ze@linux.dev>
+X-Mailer: aerc 0.21.0-146-gb5c16ebe1835
+References: <20261209-zehuang-k230-b4-gpio-v1-0-f9689c56d2f2@linux.dev>
+ <20261209-zehuang-k230-b4-gpio-v1-1-f9689c56d2f2@linux.dev>
+ <sashiko-outbox-257327@kernel.org>
+In-Reply-To: <sashiko-outbox-257327@kernel.org>
 
-On Wed, Dec 9, 2026 at 7:13=E2=80=AFPM Andy Shevchenko
-<andriy.shevchenko@linux.intel.com> wrote:
+On Wed Dec 9, 2026 at 3:27 AM CST, sashiko-bot wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [High] pinctrl: k230: strict pinmux lacks function_is_gpio for DT GPIO
+>   states
+> - [Low] pinctrl: k230: k230_gpio_request_enable() leaves stale pin
+>   drv_data
+> --
 >
-> On Wed, Dec 09, 2026 at 03:37:08PM +0400, Alexey Charkov wrote:
-> > pca953x_save_context(), and pca953x_restore_context() when the register
-> > sync fails, call disable_irq() with i2c_lock held. disable_irq() waits =
-for
-> > the interrupt thread, which takes i2c_lock to read the inputs, so an
-> > interrupt that comes in between the two deadlocks suspend, or a resume
-> > that fails to sync the registers.
-> >
-> > Disable the interrupt outside i2c_lock instead. It still stays off for =
-as
-> > long as the regmap is cache-only, and should the thread run on the
-> > restore error path before it is disabled, it only finds the inputs
-> > unreadable.
+> commit f4c70db0cee31c5271277bdb5fd892f251b76654
+> Author: Ze Huang <huang.ze@linux.dev>
 >
-> Can you use disable_irq_nosync()?
+> pinctrl: k230: Select GPIO mode when a line is requested
+>
+> This commit implements gpio_request_enable() for the K230 pin controller
+> to select GPIO mux 0 and enable input/output buffers when gpiolib
+> requests a line, and returns -ENOTSUPP for PIN_CONFIG_PERSIST_STATE.
+>
+>> diff --git a/drivers/pinctrl/pinctrl-k230.c b/drivers/pinctrl/pinctrl-k2=
+30.c
+>> index 668bb3c4dfbdb..7fcbd9ca2fc82 100644
+>> --- a/drivers/pinctrl/pinctrl-k230.c
+>> +++ b/drivers/pinctrl/pinctrl-k230.c
+>
+> [ ... ]
+>
+>> @@ -458,11 +460,24 @@ static int k230_set_mux(struct pinctrl_dev *pctlde=
+v, unsigned int selector,
+>>  	return 0;
+>>  }
+>> =20
+>> +static int k230_gpio_request_enable(struct pinctrl_dev *pctldev,
+>> +				   struct pinctrl_gpio_range *range,
+>> +				   unsigned int pin)
+>> +{
+>> +	struct k230_pinctrl *info =3D pinctrl_dev_get_drvdata(pctldev);
+>> +
+>> +	/* Mux 0 selects GPIO on the IOMUX */
+>> +	return regmap_update_bits(info->regmap_base, pin * 4,
+>> +				  K230_PC_SEL | K230_PC_IE | K230_PC_OE,
+>> +				  K230_PC_IE | K230_PC_OE);
+>> +}
+>
+> [Severity: Low]
+> Should k230_gpio_request_enable() clear k230_pins[pin].drv_data on
+> success?  k230_set_mux() stores the active peripheral group in drv_data,
 
-I could, but it wouldn't improve the situation much, because the
-interrupt thread would still fire and hit a cache-only regmap, all its
-reads on volatile registers would fail, and it would keep the
-interrupt line asserted. Only the deadlock would go away.
+> so if a pin is later remuxed to GPIO here, k230_pinctrl_pin_dbg_show()
+> continues to report the stale peripheral group name in debugfs.
 
-My patch 2 also relies on the synchronous wait semantics for its
-suspend-abort decision and for avoiding a data race on the
-irq_level_active bitmap.
+Good catch. drv_data is used for dbg_show and can become stale after
+hardware mux change. Will clear .drv_data if mux is no longer gpio.
 
-Best regards,
-Alexey
+>
+>>  static const struct pinmux_ops k230_pmxops =3D {
+>>  	.get_functions_count	=3D k230_get_functions_count,
+>>  	.get_function_name	=3D k230_get_fname,
+>>  	.get_function_groups	=3D k230_get_groups,
+>>  	.set_mux		=3D k230_set_mux,
+>> +	.gpio_request_enable	=3D k230_gpio_request_enable,
+>>  	.strict			=3D true,
+>>  };
+>
+> [Severity: High]
+> Does k230_pmxops also need a .function_is_gpio callback when .strict is
+> true?
+>
+> Because k230_pinctrl_parse_groups() requires a pinmux property on every
+> DT subnode, GPIO pins that need pad configuration such as power-source or
+> drive-strength must bind a mux-0 pinctrl state (for example key_pins in
+> k230-canmv.dts).
+>
+> When that DT state is active, pin_request() checks ops->function_is_gpio
+> on strict controllers.  With it NULL, pinctrl_gpio_request() fails with
+> -EINVAL before k230_gpio_request_enable() runs, and
+> pinmux_can_be_used_for_gpio() reports the pin as unavailable.
+
+Yes, with strict =3D true, active mux settings are treated as non-gpio
+when .function_is_gpio is absent. This will cause failure when request
+gpio with mux-0 gpio settings.
+
+Will add .function_is_gpio in next version.
+
+>
+> Implementing .function_is_gpio to return true when all pins in the
+> function's groups select mux 0 would allow GPIO requests on GPIO-muxed DT
+> states while keeping strict exclusion for peripheral functions.
+
+
