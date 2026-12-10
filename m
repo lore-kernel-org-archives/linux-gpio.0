@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796909119;
-	b=3EVtkUUGgIcIfNB6NNLS55t87pq1VkK2aEVf3YOmKHQi6unZvWo9NV5khjE37lk6ySRE
-	 x1ULo7yeah/wV9+anvPu8cfw3G5+BQgoQQycuuAGeGgSN//g8S2tOV005OK+IyR6Ee+v/
-	 AA2Nya/l1/PWGnJAZvoJ69Nb60HP7v7qdLqWsqXk0Zhq25NHiKz7l/OQAw+EcK+9cA08Q
-	 6Xh89AdjenkuLOxPuvx70fz1zLvaBkw/kwGTb8MgPSdh6WeQpKvXF05o9M9oedaHQR3SL
-	 HPpSNlzqTBg5YstF9c5WjAnrUaZcMTs1gGyLOcaipzdMl5/yuvpmkAv/wSWeMNERbrw==
+	t=1796909172;
+	b=AdruwXrgGWNRLOafCiUYAUzJ1DimvZEvuPt5djJylRBW9JrB5U0uV9OT73U8kHbnr8Gb
+	 7np0fjcNiGRDX5DZSjXzsch2YzfGwBKTVBUp1G0+jbCOjzHAsMJy/mzTTNfDkzAQM6qKX
+	 x+VvBssqlPcAtk0M0EikgBYdnTdxqCfkuTM5pZK5aLclMb8Fgkps2vcUiszcyRM8328Ds
+	 N/hkf4K9h/5e1PZ2eRUC6umpJQgfPWJsMQ9TAhdJeGzhEBM/0hTvrTC3mXdzlIhqv6N4r
+	 TYDNw62oR9tZRLrwsnT3eY0J+jT8Kx8ckSmDWBAw+uhZaxjXEQvXn9JPWCtiYwGp7OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796909119;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796909172;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=YyprmJgsDWe4biyzkFjWyoZyx2jiSVWKFyQHCjRxk/M=;
-	b=iWtanlhsGoOC/Mp7jAG/qY/AbLTWyBA1PMOoAE7s8BPxMrqaZrRYTNYG3iMmrA2YDTq9
-	 sMWbFOBSiFI+U0c3yKnUX8izwsXGI5XzmtvsPERinCZhnPiKptSTzZyb88VlB0YBIUg1S
-	 iLmPZSNKZQIttz0EutnXqPZYSr6tmjgSAO8UchyV14NRYQaHy3U+e0gCcpIkKocw7jBEt
-	 YxL2N93clusfiMSNvLgbuKq2YMgkyrMnFVDYC2TzMbCc3lrW/WvxAN2gmJArwoBJHd3Ji
-	 7eqS+ExCU+TrL2ApWBFTStYQ5yFjjaXysWY9FFX8+6zhJ3ydTVSU6SYx/blhztwZ12Q==
+	bh=aipfBDzU2a1/zm//R5gpJrVyPpfxyp2WW5vpZnIchuA=;
+	b=u4VhmhmdWHFxOKE/E5Pp20gFo2qUOsAP/2NRC5OGk9aIWU9LdpqESI4IYO5FD2BfkAPe
+	 UJggIB4Miu80Isk6OZW3P0akGCeyCE1EDnBdZoXV17KqzlYRRuO7su/Jo9SSqES+nzDMJ
+	 fQdYPJQRSnK5Hp0sVlnvqkAo/R5R4TN23HZiZUa3NeppNbKR0rcllzQqxls67slRBwTeQ
+	 ME0KCWeT1OPXjS7ROnOfx2EVLlBgKOkRND9gPt+glP6P1e98s+kE9Q974PssfT34Q1c9g
+	 QiJH8ENDw1lHuhUBYShjVg20M+TC45zPNJt0djRXC0I4IVAvnNpjYIx8oLImx577xyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CVxk890t;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ivC0HIz6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2BE7606A329
-	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 13:25:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02F25606A31A
+	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 13:26:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CVxk890t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44A721F00A07
-	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 13:25:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ivC0HIz6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D50101F00936
+	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 13:26:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796909119;
-	bh=YyprmJgsDWe4biyzkFjWyoZyx2jiSVWKFyQHCjRxk/M=;
+	s=k20260515; t=1796909171;
+	bh=aipfBDzU2a1/zm//R5gpJrVyPpfxyp2WW5vpZnIchuA=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=CVxk890tiL1YHnPKPiOM/Lam93ix7+skNhhdLzM7rhOTPwiyLqKCAHeTynkCFDJe5
-	 uXfhbkb/OoC7yjjXNmMiHzrK4E0BDb/PXO3MN9fjYXkMalo3AtHGz9pe5ZcCOzor1t
-	 E1FbjSemKcK9m/XdXFSdQL6jSbZRt5+pIi2SScntyr8bnEkuLLWE6cX3nr8Y4VEfCw
-	 Jt4xYNTZwfyF0yVcq3SgfclONdtPrl1IC8cPf6PLBL0PG0vbYYYANsl1ctnzzqLTNP
-	 INi2sermFA/iMHZAOZ3ubMpvjx7Z9FuP9mYBtNscjVeahU2ATk2NO1JTJFvjSvzmh1
-	 jio5fSeC+sLgw==
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c39d7480d3so1763592e87.2
-        for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 05:25:19 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErF7en4rahCAr1GyNaWxPNUzHLumkItZuDItizHDjXQCiryl2lkNWR5U/gRO8zmxXAUmNutUICKZXeYw@vger.kernel.org
-X-Gm-Message-State: AB4q+uHScGoJ2V5jVS1esF3blg/cXeRsO6o8D69aGc6aEhEcg1LZkaHd
-	2oHERSxmNkF3aCFnYKQsvq6dca6Pld/+nhttVOtGbB+kZviswMJ/zwn1uxqx9VE8q8ixnLP40b2
-	N9TRRNBTr1fX582ZdGge7rCNoxqIYBFU=
-X-Received: by 2002:a05:6512:31ce:b0:5c3:97bf:f3b8 with SMTP id
- 2adb3069b0e04-5c3b4b7a400mr1431091e87.47.1796909118067; Thu, 10 Dec 2026
- 05:25:18 -0800 (PST)
+	b=ivC0HIz6QsgQ6RZQELoL7gotrZCm9AqXouGAA67yDTrat0m6UIddjT3SzwDxEbcyX
+	 bn5V/jTXYyZ1mMZ1/NcuLn57y3cSfZRb2GE5DrAX8bo4Q9e6e1YiKVPENqXv5X3uGW
+	 i9XnQPrvsc1/+L6xisz+suy56aam2YlV+taTd57pka9Mz8vXEdC0/yHOtc6c5fRsDV
+	 YQ3cOgj3bvwO72RmExZau3jXNTEQjlC4JjQ4N40aadc58C/ItnM56aNEOJDrRf9RJG
+	 MF3Kd9BdBQUFi/PSqlMbQdVcuZml3S+TnrjKY8L9mhM2SguEPGFfHyVXfMnJc2MVmE
+	 SKtM50nXwL3oA==
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5be53e5fce1so749016e87.1
+        for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 05:26:11 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG/v7HtoEH3Vw1bZz87XeYybLk5qfzGURQ3dcenSfUPLBJ44sKAcpJJHqpFnA1Z+kRbGsVi7NpeTd+t@vger.kernel.org
+X-Gm-Message-State: AB4q+uEn2S7kqbSo5qlmGXT06tv8KqdB0WSFb2gM3aZ9ubI2W3QmCevf
+	Gy/x/XPouI0aaeh1MjK3cyKPI0f0myfEI4eO4tDjuBAZIZckb4cUjvi+8o06EWmWOs9HIIMGFQf
+	DdNtEj6vkutQynHXH6SA0pZ2SJX/MDa8=
+X-Received: by 2002:a05:6512:3e08:b0:5c1:53b5:92c9 with SMTP id
+ 2adb3069b0e04-5c3b4ba7beamr1739665e87.12.1796909170649; Thu, 10 Dec 2026
+ 05:26:10 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,37 +59,37 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201132243.3299893-1-202300460064@mail.sdu.edu.cn>
-In-Reply-To: <20261201132243.3299893-1-202300460064@mail.sdu.edu.cn>
+References: <20261201145624.30092-1-vikrantyadav4802@gmail.com>
+In-Reply-To: <20261201145624.30092-1-vikrantyadav4802@gmail.com>
 From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 14:25:05 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkGS2D4r63rieNrqS7XWECfOXMh19XF2FV7Q_bpOsjcfQ@mail.gmail.com>
-X-Gm-Features: Aa3M54qf-LQeD2oY3Z2GTD9xmqzqmQIfb3WKDOR3_Cg8xzAdO8HTFF6Oe5Z8rIU
-Message-ID: <CAD++jLkGS2D4r63rieNrqS7XWECfOXMh19XF2FV7Q_bpOsjcfQ@mail.gmail.com>
-Subject: Re: [PATCH] pinctrl: spear: plgpio: Unprepare the clock on probe failure
-To: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-Cc: vireshk@kernel.org, linux-arm-kernel@lists.infradead.org, 
-	soc@lists.linux.dev, linux-gpio@vger.kernel.org
+Date: Thu, 10 Dec 2026 14:25:57 +0100
+X-Gmail-Original-Message-ID: <CAD++jLmPLvJ6s8zf3GmOYdnKNzE9AAwtApkQ06q_KAReqaegiA@mail.gmail.com>
+X-Gm-Features: Aa3M54oAL36vW91Hje3IWa_YN17BIqwv_bn7wV_znITHbwDnX-VgFOybDBC3YS8
+Message-ID: <CAD++jLmPLvJ6s8zf3GmOYdnKNzE9AAwtApkQ06q_KAReqaegiA@mail.gmail.com>
+Subject: Re: [PATCH] pinctrl: airoha: fix parent IRQ vs gpiochip registration order
+To: Vikrant Yadav <vikrantyadav4802@gmail.com>
+Cc: lorenzo@kernel.org, angelogioacchino.delregno@collabora.com, 
+	benjamin.larsson@genexis.eu, linux-mediatek@lists.infradead.org, 
+	linux-gpio@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 1, 2026 at 2:23=E2=80=AFPM Tian Xuechen
-<202300460064@mail.sdu.edu.cn> wrote:
+On Tue, Dec 1, 2026 at 3:56=E2=80=AFPM Vikrant Yadav <vikrantyadav4802@gmai=
+l.com> wrote:
 
-> plgpio_probe() prepares the clock before allocating the parent IRQ
-> array. If the allocation fails, probe returns -ENOMEM without undoing
-> a successful clk_prepare().
+> The parent IRQ was requested before devm_gpiochip_add_data(). devm
+> releases resources in reverse order, so on unbind gpiochip_remove()
+> tore down the IRQ domain while the (shared) parent IRQ handler was
+> still registered. A late interrupt could then call
+> generic_handle_domain_irq() with a NULL domain.
 >
-> Set ret to -ENOMEM and use the existing unprepare_clk path so that
-> the clock preparation is balanced and the allocation error is
-> returned.
+> Register the gpiochip first and request the parent IRQ afterwards, so
+> the IRQ is freed before the domain is removed.
 >
-> Fixes: face7c04b030 ("pinctrl: spear/plgpio: Pass irqchip when adding gpi=
-ochip")
-> Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+> Fixes: 1c8ace2d0725 ("pinctrl: airoha: Add support for EN7581 SoC")
+> Signed-off-by: Vikrant Yadav <vikrantyadav4802@gmail.com>
 
-This doesn't apply to my "devel" branch for-v7.5, please rebase and resend
-unless someone else fixed the same problem already.
+Patch applied.
 
 Yours,
 Linus Walleij
