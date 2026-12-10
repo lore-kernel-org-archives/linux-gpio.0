@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903778;
-	b=y0e0ZYiy0wYHEs2ky0+6lsN2QQ2gjUPzES7vskIICtlds7RwVQk3iOZ3STrRIFarYaEJ
-	 JbU0kuPFGV21YZU8PRUwF4o/npCN0uQbvxe2PIbVW09+1xKizzWYvAdyPf2Fwc36f5EnR
-	 fKf9BKwHEy3kjEskE+61kY+tQsNibMgCJDNuohI6iiv9Ic3DWqHTqyjNldbhW/ACqAjel
-	 /9TLA7Q/f24edQpa7FW2xsGSrO7casdHQZ4F3cEPMDi+TvKjXtobHIzBVSz2Z/Alqmj+H
-	 fpzE80cmN1JUeOdWxjN5/RZ/qhRgT8/3yCFR09DoBgRnF8dVIxxTU/YE2bfND6ZObag==
+	t=1796906002;
+	b=E6pmTKeXzX2f+x8gNDE8GEcAWP2CXILk+ta/GFhLTeL/QxhZXhNZQFGvbNz991du/R/e
+	 vsAFJJ3roGAMthLxBVMsZGXip+18Q/lZy2GBoh0d+FUjL87byw890XeNfrUwnmHBeFv5N
+	 bd+ep8FXCptwlxDw1019ufZVEW13hDZBugYHW8BljK/ItL894kNbcaQNEsV1nBGaWLZZW
+	 +XpC5prgRRIOA/MA+I9ktcYgYPqmOdo31MJdy+W5w/NGZLKnqRAxL7VAV68k6OWg4MZiU
+	 SJkPtmWevDxla0HyCSRNpqMQRxjK8x/3tpIwtOcekkfKcVtLV3dEJTf6a2Nn2TUmEgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903778;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=AeiRudFcw7hDnbiMW7GhXRmyP/M1Gzt9p3jj3nCSAqQ=;
-	b=KLa63fiaAbaooiIhz5NZ6TKNfOmLcpP/iIxbtiUuRe0BPtaWE6AqFd5OWfl9Y7cE1cFN
-	 GfWrK7xPtwZmouQlOK59ZM8voNBXXlWejrMMZjmcGDYVdGlIzga0twUeNI8ylm0MUZw37
-	 Ent0Vnhpji7fvQCgXrSbtb7jP7TfTOKofoGHmmFLSF6Ezcm0eN4sYnNE1YUNNIn91+bkv
-	 MAftSvL7AAMR2jetn5T1zu0tsePyZG6iy2zRqk/nkhwYzEV/+B9jE0KgexLLz3Ni/7Ciy
-	 WOHfMTOMdBLZzJEKV5mf6agqxfrl4ITgThoLA5t2+Puf8Jf2vtOudtapW7Xh5fhPMOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796906002;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Yqp8b1/jqEeixdQ2nqxKP3pIciYEcjx+YBJJW7CALeI=;
+	b=xHkyviIrx31JTdge56miZ7DgTRdrjztCuXycly1OiKjput5+K1ztVg9ka2VYVJhqZYox
+	 +0L5B9N5bmJsBql/OO9md4QmHygX4vdQynJ/npVe0ibe9ZMCqiHkWk5ICyFa+jnRGTUDy
+	 pSoEtqjIILKskZ4MpOV81eShI+IrWjF9BqKV99vc1VpkVwheaC5VEooDBg+vYa+nPXNNl
+	 5j6ZXl6kbuuC3cON6czE3RnmdxZG+3dwrt7usORwYZCSlXzoHRBTQi3YdeAusjHSKuPiM
+	 o40wHt+PI5pXLLQfCHV7lNmNOPAbL+IXTnldRvzFMmaeK1VZ+5Sd0/+PM4kU8HuSZMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIZccIqC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kBwUXuB6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10005606A31A
-	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 11:56:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4752606A329
+	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 12:33:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIZccIqC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBF4C1F00936;
-	Thu, 10 Dec 2026 11:56:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kBwUXuB6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44AEC1F00A04
+	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 12:33:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796903777;
-	bh=AeiRudFcw7hDnbiMW7GhXRmyP/M1Gzt9p3jj3nCSAqQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HIZccIqCAyoJFmZB7fNmUDiQ8TK6MclsQlt4YlBWzPE27XOJQznWNiYGwI5q31/Vp
-	 VmLv9TG6/FTUpLxYxBCF0+kbcwLpD9MJck2Y+AWRWfKBB+Tu3/9ikG/3FOBQwLs/2p
-	 /140o+iCj5aA16PCXcqNUmy14I0AvJS/ESgP372CNO1r3yaIXiIJlKGXc2WwOZVZMz
-	 0R0TzFT4ejRJDVtftWTq1TThqaatWncU1opeYaxBjUXgLFyWf5aWsUa2+d970DI8pA
-	 7L65tyhNex1b4x7wJnWppIoxn6MVZjvj900JGGlA/M7CVDLIz5KaIqYC3k51IdOUP7
-	 aTakEFJ2MmXHA==
-Message-ID: <sashiko-outbox-260958@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] pinctrl: samsung: Detach chained IRQ handlers on
- probe failure
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Guangshuo Li" <liguangshuo@mail.sdu.edu.cn>
-Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261210113833.117434-2-liguangshuo@mail.sdu.edu.cn>
-References: <20261210113833.117434-1-liguangshuo@mail.sdu.edu.cn>
- <20261210113833.117434-2-liguangshuo@mail.sdu.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796906002;
+	bh=Yqp8b1/jqEeixdQ2nqxKP3pIciYEcjx+YBJJW7CALeI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=kBwUXuB6Hnyro5pSXApAyvA41RXBCjRGt2p41CYBKeO4zfHC5xFLCLR2rMt9EGhzr
+	 +dFtUbDu7kItRRbm+XkN6BrYKnVjIHL5v+c1lLJTIhR01+gHSX10vwcvobS/1CTcNS
+	 FcJMzMhp8bhe4VnoSPgoD93koPQNxESrIh5XnkGWCCuHNjY/Y8CVP0/ToS6CQvwaMz
+	 s1Gb03FHUsM5t5p8Kj3zEg+eu9RV76xPaluXsSwSVb/43eq7Bt+pZM3LqxN23ZH9G8
+	 grfb9GyIhZNV7GtlNhQcGS9RnCRglok8rPbhJT7prbeeCrMpIakdFFdiD/1UETXDe4
+	 7rMwWLErYQVFA==
+Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c3a76cd7f5so376703e87.2
+        for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 04:33:22 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG+Lvb/28gOnLp17GzL9+iNElgayGTRjLVcVNAlNcZJnZL3czuH9cLjE/IT5YkRWnxjk36prSjZ/6wC@vger.kernel.org
+X-Gm-Message-State: AB4q+uH8KgWHJ+Ube1ml3ERVOgFUn8ZxPai4A4/6DEKn0uHaCUmti5He
+	U/fOgLFHXqvIGQeMBV4huc+Ud3OKgAERUetleevR/6oktjnbhEq3uJkbjkFzWBm2ylZHb3MHXSt
+	NGRkyE0VC06BXtBWrIEaEdQ3CBCaZeTw=
+X-Received: by 2002:a05:6512:1395:b0:5c1:4793:bf2e with SMTP id
+ 2adb3069b0e04-5c3b4bc59f5mr1749166e87.44.1796906001097; Thu, 10 Dec 2026
+ 04:33:21 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -61,84 +59,53 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 11:56:17 +0000
+References: <20261117091944.12082-1-hsyysy@163.com> <20261117231807.264348-1-hsyysy@163.com>
+In-Reply-To: <20261117231807.264348-1-hsyysy@163.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 10 Dec 2026 13:33:08 +0100
+X-Gmail-Original-Message-ID: <CAD++jLk1PskJ+ABqqPQ84Hk9LQwLjH0QLSvQeC84vOgEB=ZrYg@mail.gmail.com>
+X-Gm-Features: Aa3M54oVVB6nlyuAtb8oRCy1mqUyPLi3wNDHBCNYuKa-MhuxjpNnSh2dNcnYU58
+Message-ID: <CAD++jLk1PskJ+ABqqPQ84Hk9LQwLjH0QLSvQeC84vOgEB=ZrYg@mail.gmail.com>
+Subject: Re: [PATCH v4] pinctrl: sunxi: request the per-bank supply optionally
+To: Yang Siyuan <hsyysy@163.com>
+Cc: Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, linux-gpio@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] pinctrl: samsung: race re-unmasks combiner IRQ in
-  samsung_eint_release()
---
+On Wed, Nov 18, 2026 at 12:18=E2=80=AFAM Yang Siyuan <hsyysy@163.com> wrote=
+:
 
-commit e2266202c85dc732dd42908374a4078bb86c0c0d
-Author: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+> The per-bank "vcc-pX" supplies are optional in the device tree: the
+> binding documents them, but notes that many boards do not describe them.
+> sunxi_pmx_request() uses regulator_get() anyway, so the regulator core
+> falls back to a dummy regulator and warns for every bank that has no
+> supply:
+>
+>   sun50i-h616-r-pinctrl 7022000.pinctrl: supply vcc-pl not found, using
+>   dummy regulator
+>
+> The H616 R_PIO is such a controller, and its PL0/PL1 pins drive the
+> R_I2C bus, so every H616 board hits the warning during boot.
+>
+> Use of_regulator_get_optional() instead.  A bank supply that is described
+> in the device tree is still acquired and enabled, as it powers the
+> physical VCC-Px rail, but one that is absent is skipped without a
+> warning.
+>
+> The OF-only lookup matters here: regulator_get_optional() also falls back
+> to a global regulator-name lookup, which could bind a regulator that
+> merely shares the name with an absent bank supply and is not the supply
+> of this bank.
+>
+> Skip the free path for a bank that never obtained a supply, so the
+> refcount is only decremented when it was incremented.
+>
+> Signed-off-by: Yang Siyuan <hsyysy@163.com>
 
-pinctrl: samsung: Detach chained IRQ handlers on probe failure
+v4 patch applied.
 
-This commit records the parent IRQs installed during EINT setup in a
-devres resource so samsung_eint_release() detaches the chained handlers
-and clears their handler data if probe fails.
-
-> diff --git a/drivers/pinctrl/samsung/pinctrl-samsung.c b/drivers/pinctrl/=
-samsung/pinctrl-samsung.c
-> index 646d3990152fa..0fa4ebe4c1905 100644
-> --- a/drivers/pinctrl/samsung/pinctrl-samsung.c
-> +++ b/drivers/pinctrl/samsung/pinctrl-samsung.c
-
-[ ... ]
-
-> @@ -1253,6 +1255,37 @@ samsung_pinctrl_get_soc_data(struct samsung_pinctr=
-l_drv_data *d,
-
-[ ... ]
-
-> +static void samsung_eint_release(struct device *dev, void *res)
-> +{
-> +	struct samsung_eint_handlers *handlers =3D res;
-> +	unsigned int i;
-> +
-> +	for (i =3D 0; i < handlers->count; i++)
-> +		irq_set_chained_handler(handlers->irqs[i], NULL);
-> +
-> +	/* Chained handlers run in hard IRQ context without IRQD_IRQ_INPROGRESS=
-. */
-> +	synchronize_rcu();
-> +	for (i =3D 0; i < handlers->count; i++)
-> +		irq_set_handler_data(handlers->irqs[i], NULL);
-> +}
-
-[Severity: Medium]
-Can an in-flight chained handler leave a parent combiner IRQ unmasked in
-hardware after handle_bad_irq() is installed?
-
-On SMP Exynos5 platforms such as Exynos5250, wakeup banks gpx0 and gpx1
-use combiner_chip as their parent IRQ controller, which implements
-irq_mask and irq_unmask without irq_eoi.
-
-If a wakeup EINT fires after exynos_eint_wkup_init() installs the chained
-handler and probe then fails in samsung_gpiolib_register() or
-pinctrl_enable(), exynos_irq_eint0_15() can race with
-samsung_eint_release():
-
-CPU0                              CPU1
-samsung_eint_release()            exynos_irq_eint0_15()
-  irq_set_chained_handler(..., NULL)
-    mask_ack_irq()
-    irq_state_set_disabled()
-    desc->handle_irq =3D handle_bad_irq
-  synchronize_rcu()
-                                    chained_irq_exit()
-                                      combiner_unmask_irq()  <-- re-unmasked
-  irq_set_handler_data(..., NULL)
-
-Without irq_eoi, chained_irq_exit() unconditionally invokes
-chip->irq_unmask() without holding desc->lock or checking
-irqd_irq_disabled().
-
-Because samsung_eint_release() does not re-mask the parent IRQ after
-synchronize_rcu() (and IRQD_IRQ_MASKED is already set), the combiner
-line stays unmasked while bound to handle_bad_irq(), so an asserted
-wakeup EINT can trigger a continuous unhandled interrupt storm.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210113833.1174=
-34-1-liguangshuo@mail.sdu.edu.cn?part=3D1
+Yours,
+Linus Walleij
