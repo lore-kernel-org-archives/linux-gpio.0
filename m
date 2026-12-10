@@ -1,55 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892273;
-	b=Zc+H2kKBu2kBfrFag4+Uaofz8IQ1TsN45C5UO6CVzUG5NjpydS/2+37vA7+dkwNnqmEM
-	 kxN30L32EGlLrHtTJbJbYRyZPU0Sh+Q2cyX/yT84s5PrQcwwoca/2UoB13zWG9C4CsvzG
-	 wrK6RzYRzdPQKsTjWXxJyaQkytyu3rEkag2U9iSmBoomUUJrlvYBy/btqMtuLAy9XQd3A
-	 1jy3mI39lOIcqOveAgovG9IzAzi7uIS6GM9x2hmC48KWxjxEwGb2quzdDR68/4qnD1VvQ
-	 O4UUChr97ROWh8HnnTAQNQ/qi+HfohtwZv9VWK5y/5Lc2Rz4LsOryHA80G6EeJ9rnrw==
+	t=1796893070;
+	b=JU0rfpY9+Lyg7gOV4n3pRk9CItg/+1xeb7t05PEzUhAbXX3HfvBQ8jA3oDZ9daBF4N6o
+	 j60bA/xJPR8zeNjZZSR/xqeuIqCYBpttl0YoDtdcdAKKTeZTY3RkVP08XKOMRHSC+Cero
+	 yO8iPYpGGwQFfYdzoODaVWyJVead7Zwk3n0FFFp35Ly7+nO1byaEviOfP2hlKd0+RA2WN
+	 Vl7/en2voY/ZcdEBnYZto+hCf7H6z8GqIsyxenn54aMsPxf/1ymLBO7dD2OJMgng5WnSv
+	 wOLya00h1j67hLJL16ZBuOx0Evq4M2+SNIfQjwREAxLl8vYyesclbArvsu8hKvRG8Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892273;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=h+ClZW4qhGXD2NhTm6b5OXgRvzpGbZELomHZcfI4iPk=;
-	b=EDwobtZY8UxX6xn5KttvbGZEYknExwG68ISwYJPMs44SgsqKK8edfbbqw/6S374kFYFB
-	 /smORYXPWN3DfnTdTno8/19Qu56siyffV8HP9e9rly5zTHqn9A26w7utEJZOPO9jgYSEH
-	 63dSSHI7C80FGUFHuvHD6HZUKbSVQFapZbRIyicEQBN7D4z6FMhV1tKJb6gi4AxBNd8uW
-	 gjKv6rSdS3zx5Atpj7M6N1IXS7yIof5MQEamWI4Stp/lo5LHaGaZMo/xyo06io3vMkqTc
-	 kRXdP9eR0w3WR3WGO+YZcFHXihKFGEW9td8YmsHVHI2NIJkOP9vjUfrGEvF3xhmXbmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893070;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=OtmSDZW8qy4L97s/8IarOVgr3uKehOO5R3EMfeeqx6A=;
+	b=QkQkR9ozW6K9YiWj3RLYa7PXjCZd+0D4JEq5Y3nigvLsV2p1g+3akp9iuTTUpbpqLeXX
+	 cDegtor1hq1Iypb0oZyNgpZoZ9McUpYrGSwCXNTj/oB29oITwAcp4jxITSxHhCEi7wBwy
+	 opdtATW7n8Xo9bI3x20X4DylErdl2zpc0Zhy2+ZtgLDR8qfzvX7cQ5+j7KSYTWgSUfOh2
+	 CF6NAKHXWqRFPCnmdkLtS4HR+I8S7952jilGY7aHUdBZXAwIuqM/ERbUzFmwSIkdIBAJW
+	 xX3CiKp16DY0ZMScaPtJ9I3ZoznAwJKb8HWi8cPp+ZVbNkbAe0wJZCV9jTyVsq/OJfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gr9XSlJR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S2ipN8Xm;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 4319F606A69C;
-	Thu, 10 Dec 2026 08:44:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EED6606A331
+	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 08:57:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EED6606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gr9XSlJR
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 3FEC51F00A04;
-	Thu, 10 Dec 2026 08:44:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796892273;
-	bh=h+ClZW4qhGXD2NhTm6b5OXgRvzpGbZELomHZcfI4iPk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gr9XSlJRo2CezeUMqDrmWruWPNsAA3E5xKsfLTM2rejTlnCBNPz/K/cCh6iz66PZG
-	 /WNxrorvLUmuX8sqNTL1O7MlLLP/8XbfKpggY1iUyupjAjhhgbfyDyJ4DbdXhsd51b
-	 bOZOT2flj7/hwNzcUgyv6S+aMY4Z8ahkh8ZZWUaw7V6MoggyvyH9xLUaFIC5Hj6eTt
-	 P6anIOh2xZnoLEkUg0kTbUKEAcBBdF9zmV4YazIXM7wsN5fxIxOzqhkq9MMpLQrTqX
-	 zD+fa7gz3UySBliUJ+k5GF7UcwMtTBW3JVtqVheIPIP/kfAVr2d/YVc1rkHJvslaY+
-	 waZbyadWbZMfg==
-Date: Thu, 10 Dec 2026 09:44:29 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Maria Garcia <mariagarcia7293@gmail.com>
-Cc: linux-gpio@vger.kernel.org, Linus Walleij <linusw@kernel.org>, 
-	Guy Morand <guy.morand@bytesatwork.ch>, Theo =?utf-8?Q?L=C3=A9brun?= <theo.lebrun@bootlin.com>, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] gpio: pca953x: Fix TCA6418 multi-bank I/O,
- caching, and IRQs
-Message-ID: <4zfnhkmulszvnbgnywngjjdxmchsywpnzdqmvolm36d3c7n5m4@q3zvxzl26wgx>
-References: <20261123113234.197852-1-mariagarcia7293@gmail.com>
- <20261209143321.95348-1-mariagarcia7293@gmail.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S2ipN8Xm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796893071; x=1828429071;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=OtmSDZW8qy4L97s/8IarOVgr3uKehOO5R3EMfeeqx6A=;
+  b=S2ipN8Xmq0uv11Qoe3qUaOhc7LQQA7ivFv1Qu0YXoZp3XGsLGEhiEJ5T
+   wkkwK89Gdrf+TUgMiWFXRlfJpb3cLX7GgT24rIYn4CyMn/rQGYxWwTE0Z
+   qWKvWmHOzqs044DhOu0/hPMwTwysJNsd+BQ5SQsztwrXe6gQOAZcCZhZC
+   ol7Rr2XGPpERiZXF9nIPGvD8rmCkx493w5tIOvqhQ5QehZnUR2m3xPRzM
+   ISBJsfMT46RAHiafPG/IE+4uV4Jx+8CES85+LckFJ1zbujnMT7E2B/XzN
+   b3jFcmEzH702Gd49Fei9IgbiNAUcmvhvasR94XyAdGzXE5KMmqMjUv1a1
+   A==;
+X-CSE-ConnectionGUID: UWZPfEP3Qv2nbHFXlew6/g==
+X-CSE-MsgGUID: 9IQUagHHRQifK3LGj6dJkQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5788540"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="5788540"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 00:57:50 -0800
+X-CSE-ConnectionGUID: a/R4jskqQQuyZ9W7Ktjeyg==
+X-CSE-MsgGUID: 3psIiVGOShKE63c6wxhRJQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="15559783"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.253])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 00:57:47 -0800
+Date: Thu, 10 Dec 2026 10:57:45 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Bartosz Golaszewski <brgl@kernel.org>
+Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Linus Walleij <linusw@kernel.org>, Lee Jones <lee@kernel.org>,
+	linux-gpio@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	Jacky Huang <ychuang3@nuvoton.com>,
+	Shan-Chun Hung <schung@nuvoton.com>
+Subject: Re: [PATCH v2 0/4] gpio: Unify the GPIO controller node check
+Message-ID: <axppidbfBJ6fZN4S@ashevche-desk.local>
+References: <20261208184412.470788-1-andriy.shevchenko@linux.intel.com>
+ <s6a7nuzcqxrlw7qgfogdk5bit45nhuw2naflrmzutw6gzpit63@k4bf4rdks7id>
+ <axlsdGiciYDpL2JM@ashevche-desk.local>
+ <3gmbzyws2milstwis7eqjzef6ynbjnielvhmn7a25t6r5do35s@2zk4b7agffig>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -61,38 +86,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261209143321.95348-1-mariagarcia7293@gmail.com>
+In-Reply-To: <3gmbzyws2milstwis7eqjzef6ynbjnielvhmn7a25t6r5do35s@2zk4b7agffig>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Wed, Dec 09, 2026 at 03:33:19PM +0100, Maria Garcia wrote:
-> This series fixes multi-bank register access, input register caching, and
-> interrupt handling on the TI TCA6418 GPIO expander.
+On Wed, Dec 09, 2026 at 04:16:07PM +0100, Bartosz Golaszewski wrote:
+> On Wed, Dec 09, 2026 at 04:57:56PM +0200, Andy Shevchenko wrote:
+> > On Wed, Dec 09, 2026 at 03:26:43PM +0100, Bartosz Golaszewski wrote:
+> > > On Tue, Dec 08, 2026 at 07:35:09PM +0100, Andy Shevchenko wrote:
+> > > > There are handful of drivers perform the same check in different variations
+> > > > over and over with a potential to make subtle mistakes. Unify the check by
+> > > > providing a new helper and convert a few users as an example.
+> > > 
+> > > Does this series have any dependencies? Sashiko failed to apply it. It
+> > > looks good to me but I'd like the clanker to sign off anyway.
+> > 
+> > Yes, it was written in the changelog. And seems you applied that dependency
+> > already. Do you know if it's possible to restart Sashiko?
+> >
 > 
-> Tested on TI TCA6418E hardware across all three banks (single-pin and
-> multi-pin reads/writes, Bank 0 bit reversal, live input register reads
-> without stale regmap caching, and interrupt register latching/W1C), and
-> independently verified by Guy Morand on his hardware.
+> Arguably it wasn't written very clearly ("based on"?). I suggest using
+> b4 dependencies.
 > 
-> Changes since v1:
-> - Patch 1: Select BITREVERSE in Kconfig for bitrev8() on architectures
->   without hardware bit-reverse support.
-> - Patch 2: Complement reg_direction for TCA6418 in
->   pca953x_irq_bus_sync_unlock() so for_each_andnot_bit() switches output
->   pins (1) to input (0) rather than skipping them.
-> - Send directly to Linus Walleij's current kernel.org address.
-> 
-> Maria Garcia (2):
->   gpio: pca953x: Fix TCA6418 bulk transfers and input caching
->   gpio: pca953x: Fix TCA6418 interrupt handling
-> 
->  drivers/gpio/Kconfig        |   1 +
->  drivers/gpio/gpio-pca953x.c | 124 ++++++++++++++++++++++++++++++------
->  2 files changed, 106 insertions(+), 19 deletions(-)
-> 
-> -- 
-> 2.52.0
->
+> And no, I didn't know I can restart Sashiko. How do I do it?
 
-Please don't send v3 as a reply to a previous thread.
+It seems no button for that, need to send a new version.
 
-Thanks,
-Bartosz
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
