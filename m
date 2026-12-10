@@ -1,101 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796867108;
-	b=s8nO0xYTVvPgbHjYLRWf7DiAvNteLoVvm1pb45w27n0utM6s0+FWfL58K6Hi6Tgq1i5j
-	 Uhmcuv7kM5obP3WVsuZdGPqP5BO5iTeE9libx+dYK45hcB4ioJJC86TiaOlbxlY1G/deR
-	 ZMBcXVfp9XO0G3FyCnm/IWyAoICaCaTneRBuQrSzbpeVhKwitIplwazGdXEsYpw3dLauv
-	 coTzf/aVFyv72yisa0xhPzMEcN7AeyDxm7jiiThCUybNTDH3K7p1Tug7pp9Bi0ue6j9rt
-	 VvVGpl00ek7HsrirTcfLRYF5oRd+vWEgNlik1G+V0JGngjORfcti2qzHLZg43JHILbA==
+	t=1796868101;
+	b=GCgITcCZENTfPDaTuk8mZ9s39mria2u3sCuj3hqfqy1upEfj08mA2mht3V1JdwsZenfg
+	 y6Bp6HXMgHsgBESNJnflM1cBnA9X9gLtynee8h2Z6hISD7jW37PyxZ+9JVk4U9gRMs0G+
+	 gK2ZDX9UksLur9ZY99mRZCGpZGkbLproTgm0A3eApemT3O2AOsPoEBJJTLkjYTSwUEFLu
+	 BJ1gtc+QgkREbLdjwNkuWGxZSx+XuuEgZagpqEXTDe/eayD9Yroy4FY6SG4IZmn1dZ/cE
+	 2u3mzzbKK62xBGBMooRrPROeS/yahJDyOLu7wrev1vHhRN/e5BrUtb0MqWpk9nLGMDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796867108;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=oYcRodLuoeEDElogTTsnYMpHZxevA2s4K726/DHZaSg=;
-	b=nFSly42VQQX8WOSCMVw8cKvRXb3LFAi0rDgxPYHZCHlEdKuRy/3JOHj6u7hsJLJRhkP9
-	 2cwCmZ+Nf+NkeetIbm+U0+TPs7DuoYDiPaNG4K2VvrZmjaOVNyn4qudZA/QyoE57mrGW3
-	 dqejzx1DDUTasKQSEdEWFgdNL2enIvwsKai96Zn3j+wMDbBnCxyq6V7Y/jzHoP4qTykk3
-	 qmpuje/BLNkT9i4qhULM+xudF/LBo+Ct6XdKoL6DQmLSw8r6q2NGwLm52iiD9JUvTaSEe
-	 O63h2xd3yDkSnz7youW9TOMZWXUMtitUHxPeUSzjAYHDd6jFGUkg/2c+533HP0+2N2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796868101;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=CaLNEfrLuXc0QTSpLFWS5a+GwDSLIj5XaMHkh2r1O4k=;
+	b=vIo6bcXoR+RJSgohGG/ypEwES04ndut0vh+Vic0HUf+UUSQ0nlKeHYO6QNRVKWjxdd7F
+	 EHp8Xc0R0AI6yWs11MWZjSMsgBQBE7Y31DBFn7jxN9FkCNK9LxiURAnNIguwLz2j77BRt
+	 zRw2j6Kv+TTM3sqUVLdZkSz2lNqES+d9/ejoaf1uBZOlZA94YBifCiB0SSDfoKTrldcQN
+	 imuuFVZqr7YdflmbA5gcvabEyPUfgWWBIU95vobEMrvwvJQ35oJswA9UXyevCKlY9L8+d
+	 CtqcxuB6ade3LFPJw4+/4B73huMfsN7KSX9b8Vji31jb7xKiRCaOFgm6qzlX2yt4Hsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kBVtOxp5;
-	arc=none smtp.remote-ip=209.85.216.49
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UK93JbNV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59830606A31A
-	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 01:45:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59830606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A49E606A31A
+	for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 02:01:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kBVtOxp5
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b439e37813so941650a91.3
-        for <linux-gpio@vger.kernel.org>; Wed, 09 Dec 2026 17:45:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796867108; x=1797471908; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oYcRodLuoeEDElogTTsnYMpHZxevA2s4K726/DHZaSg=;
-        b=kBVtOxp5D3t1wNsdSruy9Z5kMzlz3I8TLAeqoaiUZPw5mtr9qZHJ0qcUrCcrASCDc1
-         MMckCqiLUNqg3BojWuUYVBhawDPG8Zz5M/IYrjX9oOFFegDyyIrfmvs4v0lZnXYaZF2h
-         ntgTTHwabmp0zki2ArwF+CvBxOy76re7LvU+LTD/As1QLO6Q0f1SBuvmAvY2L4pG5H1H
-         tQ9p0NlI7G3CadNtPqlAOE1+r/vDy56IAyGkWQD25U+6jgHWqffuzzYnEyoWIKTMO+hA
-         sQPl9E6iS+GkIhzYvuRwwaIsZ/ZsDHLc06e1cnFo1HLA75df+xXJgdVaNDDOu6aYB0Xs
-         lJ0g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796867108; x=1797471908;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oYcRodLuoeEDElogTTsnYMpHZxevA2s4K726/DHZaSg=;
-        b=Kfq1fIOCxvC531dyUgiA2sPjpG/AXFWXPWu/sZwrbgQAP7JqXThih/AKmpukvTb4tL
-         9Z0bzbmqtSukDNp3gDK2H6ZHebRjKln4NJe0JZN+uW4AGXD58a5GZE9S7lMr2tmkLbg/
-         WkN9pen+5nwNoYHBRJRiJFohRhda6CcV9pLs5Xw+HnAI1TOvltYVBWgs9Sbh3K3ZsxeZ
-         K0xR7qXlgh+7izQI4SEaSQ6VS1yn8X6jJsxNC+hfzhlgesisigOd5f/LOx6hmAFw+z6v
-         a6femW0bLiRQIXGPZBAdgwZqC7bGHz61zwfGHct96VsdEzvgCAUCntYuZQvC9pwlOqME
-         dDDw==
-X-Forwarded-Encrypted: i=1; AL+hErGbJ4p/Tiuq/KTCkdVGhsBDFcxipskxhvgJtjm4vMqs3wBYQXaNNAWjFbpAYsCLCzNcavXueHE7Zqpu@vger.kernel.org
-X-Gm-Message-State: AB4q+uEbXKHQ/1ICzdV6kY29fxlrmYiNRwYCF5uITF0R+bjpqPVUEAP7
-	3nwn8mtGCSnk/9jJ7vIKF/UJYe9ipn5coRvdWTuGm2sy/fnNxUGgHYIP
-X-Gm-Gg: AZFdTZcqlxFNjhwyeJ9XCajfy1hP37t5wfE1V8hltai1vzLlRMGGD494vsNRALtR89E
-	D2XfS+u1OD2j5e4g4reZba7kgOTiSXu5OThM1848C9y5iHI918LhtIGvuPaP5A5wDa6qgXVG2B8
-	Tonh3mHCt2WFI0jOno+DbgflhtN6+J2HIwupKqKysd3Nvn8FpPalvh7XkF0ApZoxNyqh6QNPPkU
-	wofENCU+zDzJbYaSCAJbDO/m9HXYCdOTLMakttFC4sNTHXV7+L/rATTAHB5CI3JGEmECGTjuO5a
-	JCokb4u+an5MXNn0R1BLV2u0rdHqhSNpJqId5A0FOH0l3Mzwndg7bRgHZxOOy0L+EfDczItjrMg
-	yRYJs7hXpyHLGl+kZYfWcs4KKsKxF/FC70cFQa0QE2V4sBx5xGfVjEKuxF9hJhl//9UI42zTg3A
-	f+YgU0R46Aqj2IP9Mph4fFsjRPy8sPevQ00cb6hN8VTcYPraj9+WIZMLEfo05//76mkbQqfMRyl
-	YJPGsyTDbxZKXBwnCX2X/T3c4//eDGjv8pYJJPF6qvhfmCK2Pat3N+FF4doTLbW89J+YJcOXVDc
-	B6NJOY89ysORm4qoR08uGqe6Z8gMyCfKWShux0Ip9ltaeEh7nfbMDm0CU0DpkDW4SyrEWgMntpw
-	NusPbJNzGAZ9Nz/ZHZFynK4ZtiQJ6mE/lGUm0RxtVxlIIXcLjAfgaYTW4kGVdZGDh7x5OJOOR0Z
-	0Iew==
-X-Received: by 2002:a17:90b:3809:b0:3ac:a11a:7c7f with SMTP id 98e67ed59e1d1-3b86f6b969amr4118872a91.23.1796867107652;
-        Wed, 09 Dec 2026 17:45:07 -0800 (PST)
-Received: from ryzen.lan ([2601:644:8000:37f::e35])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89d40b826sm1475462a91.13.2026.12.09.17.45.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 17:45:07 -0800 (PST)
-From: Rosen Penev <rosenp@gmail.com>
-To: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Thierry Reding <thierry.reding@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Ralph Sennhauser <ralph.sennhauser@gmail.com>,
-	Rosen Penev <rosenp@gmail.com>
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	linux-gpio@vger.kernel.org
-Subject: [PATCH 2/2] gpio: mvebu: restore registers in the noirq phase
-Date: Wed,  9 Dec 2026 17:45:01 -0800
-Message-ID: <20261210014501.22418-3-rosenp@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210014501.22418-1-rosenp@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UK93JbNV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7FEF1F0092B;
+	Thu, 10 Dec 2026 02:01:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796868100;
+	bh=CaLNEfrLuXc0QTSpLFWS5a+GwDSLIj5XaMHkh2r1O4k=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=UK93JbNVZkttoS9jErqxi86BCF0IMkM3mctWOvANAWSweeYAbARixkdxOheO98bIr
+	 mWnSQ4NuEeHYrS1d8jStE30CXVv8Qy4Z1NC4hLrWBYKSX8zlng12u+NTw2mA6L+ovi
+	 JEIOsW0NFXGRu4ytrRB4zqhiYin7QVTX3y/AiyY9VIwNwTJAzskG0lxJVGvxmihDOF
+	 xkoRISZUELovIXFRZ4wm3jqyZ/V5n+heKoQnjiHMXuODSsN8tHUIxp1tPeuv0ongpi
+	 M0ymYWsHlOv+5CLjIDi+dLqU+UlvVI0Q65htFsIXj30GaLwfbs+SgP6ARuf8b8VEoH
+	 j/UMnS1ZFMqLA==
+Message-ID: <sashiko-outbox-259977@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] gpio: mvebu: restore registers in the noirq phase
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Rosen Penev" <rosenp@gmail.com>
+Cc: linux-gpio@vger.kernel.org
+In-Reply-To: <20261210014501.22418-3-rosenp@gmail.com>
 References: <20261210014501.22418-1-rosenp@gmail.com>
+ <20261210014501.22418-3-rosenp@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -105,80 +60,69 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 10 Dec 2026 02:01:40 +0000
 
-Since commit b67e64d4eb97 ("gpio: mvebu: add wake-up interrupt
-support") the irqchips set IRQCHIP_MASK_ON_SUSPEND, so
-suspend_device_irqs() masks every non-wakeup line in hardware and
-resume_device_irqs() unmasks it again at the end of
-dpm_resume_noirq().
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] gpio: mvebu: noirq resume zeroes per-CPU IRQ masks on
+  MV78200/Armada XP
+--
 
-The driver still uses the legacy platform .suspend/.resume callbacks,
-which run in the normal phase, after dpm_resume_noirq().  After a
-power loss, the lines are therefore unmasked while GPIO_IN_POL and
-GPIO_IO_CONF still hold their reset values, and a level-triggered line
-whose polarity is wrong fires repeatedly until mvebu_gpio_resume()
-restores the registers.  Before that commit the lines were only
-disabled lazily, the unmask was never written to hardware, and the
-reset-state mask registers kept them masked until .resume.
+commit 18ea540bb2fd9ea91c14dbab8f1afdf8c37b7ffd
+Author: Rosen Penev <rosenp@gmail.com>
 
-Move the callbacks to the noirq phase through dev_pm_ops, so the
-registers are restored before resume_device_irqs() unmasks anything
-and saved after suspend_device_irqs() has masked the lines.
+gpio: mvebu: restore registers in the noirq phase
 
-Fixes: b67e64d4eb97 ("gpio: mvebu: add wake-up interrupt support")
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
----
- drivers/gpio/gpio-mvebu.c | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+This commit moves mvebu_gpio_suspend() and mvebu_gpio_resume() from the
+legacy platform_driver callbacks to dev_pm_ops using
+NOIRQ_SYSTEM_SLEEP_PM_OPS so they run in the noirq suspend/resume phase.
 
-diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
-index 0757a784b3a5..7e397994df69 100644
---- a/drivers/gpio/gpio-mvebu.c
-+++ b/drivers/gpio/gpio-mvebu.c
-@@ -1045,9 +1045,9 @@ mvebu_gpio_restore_irq_masks(struct mvebu_gpio_chip *mvchip, u32 level_cache,
- 	}
- }
- 
--static int mvebu_gpio_suspend(struct platform_device *pdev, pm_message_t state)
-+static int mvebu_gpio_suspend(struct device *dev)
- {
--	struct mvebu_gpio_chip *mvchip = platform_get_drvdata(pdev);
-+	struct mvebu_gpio_chip *mvchip = dev_get_drvdata(dev);
- 	int i;
- 
- 	regmap_read(mvchip->regs, GPIO_OUT_OFF + mvchip->offset,
-@@ -1097,9 +1097,9 @@ static int mvebu_gpio_suspend(struct platform_device *pdev, pm_message_t state)
- 	return 0;
- }
- 
--static int mvebu_gpio_resume(struct platform_device *pdev)
-+static int mvebu_gpio_resume(struct device *dev)
- {
--	struct mvebu_gpio_chip *mvchip = platform_get_drvdata(pdev);
-+	struct mvebu_gpio_chip *mvchip = dev_get_drvdata(dev);
- 
- 	regmap_write(mvchip->regs, GPIO_OUT_OFF + mvchip->offset,
- 		     mvchip->out_reg);
-@@ -1410,13 +1410,16 @@ static int mvebu_gpio_probe(struct platform_device *pdev)
- 	return 0;
- }
- 
-+static const struct dev_pm_ops mvebu_gpio_pm_ops = {
-+	NOIRQ_SYSTEM_SLEEP_PM_OPS(mvebu_gpio_suspend, mvebu_gpio_resume)
-+};
-+
- static struct platform_driver mvebu_gpio_driver = {
- 	.driver		= {
- 		.name		= "mvebu-gpio",
- 		.of_match_table = mvebu_gpio_of_match,
-+		.pm		= pm_sleep_ptr(&mvebu_gpio_pm_ops),
- 	},
- 	.probe		= mvebu_gpio_probe,
--	.suspend        = mvebu_gpio_suspend,
--	.resume         = mvebu_gpio_resume,
- };
- builtin_platform_driver(mvebu_gpio_driver);
--- 
-2.56.1
+> diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
+> index 0757a784b3a5a..7e397994df698 100644
+> --- a/drivers/gpio/gpio-mvebu.c
+> +++ b/drivers/gpio/gpio-mvebu.c
 
+[ ... ]
+
+> @@ -1410,13 +1410,16 @@ static int mvebu_gpio_probe(struct platform_devic=
+e *pdev)
+>  	return 0;
+>  }
+> =20
+> +static const struct dev_pm_ops mvebu_gpio_pm_ops =3D {
+> +	NOIRQ_SYSTEM_SLEEP_PM_OPS(mvebu_gpio_suspend, mvebu_gpio_resume)
+> +};
+> +
+>  static struct platform_driver mvebu_gpio_driver =3D {
+>  	.driver		=3D {
+>  		.name		=3D "mvebu-gpio",
+>  		.of_match_table =3D mvebu_gpio_of_match,
+> +		.pm		=3D pm_sleep_ptr(&mvebu_gpio_pm_ops),
+>  	},
+>  	.probe		=3D mvebu_gpio_probe,
+> -	.suspend        =3D mvebu_gpio_suspend,
+> -	.resume         =3D mvebu_gpio_resume,
+>  };
+>  builtin_platform_driver(mvebu_gpio_driver);
+
+[Severity: Medium]
+Does moving mvebu_gpio_resume() into the noirq phase leave non-wakeup
+interrupts permanently masked on other CPUs on MV78200 and Armada XP?
+
+dpm_resume_noirq() runs dpm_noirq_resume_devices() before
+resume_device_irqs().  Because both irqchips set IRQCHIP_MASK_ON_SUSPEND,
+every non-wakeup line still has its bit cleared in mask_cache_priv when
+mvebu_gpio_resume() calls mvebu_gpio_restore_irq_masks().
+
+mvebu_gpio_restore_irq_masks() then writes (saved | cur) & cache to every
+CPU's per-CPU mask register, actively clearing all non-wakeup bits across
+all CPUs even without a power loss.
+
+When resume_device_irqs() runs afterward on a single CPU, unmask_irq()
+selects the register via smp_processor_id() and only unmasks that CPU.
+Every other CPU's mask register stays zero while genirq considers those
+lines unmasked, permanently losing interrupts on them after resume.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210014501.2241=
+8-1-rosenp@gmail.com?part=3D2
