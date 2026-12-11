@@ -1,56 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796997781;
-	b=47XwUk6tMXRF18rIH0MQKhuCSe+QWyC36vkqAz5BmlCqBPsuDvBnDIy8hWPU208spOBt
-	 uh32AYGRBOtnH+r5G7b0LjC7EOB/o7hW7+k2jU/aBz3VW7BTcUD+XBL0c+hnSJab3fUN6
-	 xBzDpD08XIqwF+6qxMkgYSGe98CVPmvy1JSTXbVQt66CUteeNIeciMf4AWj1+Ky16sHLw
-	 8wA3j0/Luxx7QU85rsxcviRZX8Hec0wk7YmfRaLPyfTTPmp711jLc4gcEpQC4D0m0uXN7
-	 M78NLuvT2nkxf4vRD+Q8k/DggfZxc2ITmuh3dDU6wc9zz8BWCHGZa0nGIkStQ+2XYvQ==
+	t=1796998059;
+	b=vJa2LEBfTDkur8W93MIQcBTRdb5hK4jCUHtJ+uSNJJBR2k3CYUSKBhSb6FE0Jim/072t
+	 kmMT9Q37EfDvEk5YbFb6Z8XR/c2RlUTR+Dc9PmNqHN4LsKgvmwL6uykSxRDnYOzlFNf2C
+	 cegJ4CdGEkR7g2w6MMhB5/omdaI/BkJqPzZcWH1i/huKqANnexwZg32h3bIXb8ymndFkN
+	 LH3MM6WGO9OzkpwIdyBJd+g3v3Yle+2ZGX5RCM5RHf244uswlXHvYu55MG8tFxAhYEkCo
+	 3sT5d3doNVmxR3SvuKn39Nljnc5ft7dg8Gvj2jr3VYjt1V7WxvOwUIzzP1Sea+6GlhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796997781;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=BREql6t4r046ajesrkzQUk/0kjKF7N5JtEbjuatJ1o0=;
-	b=YrbVGL1KIZ+6VEPp3X4+vPSZS2BDtfRiVy7Ggyg9n6w2ym3GN8l3l72hWkZs7FHnKTb2
-	 sz4nO1PMzemj+ifNPOuWsCSR2THUbPXveOPBHLv0ah80z+RC0otz+9tQyhOVstRzvXGC9
-	 /y/avH9Tnpcru118h2u+ZSySlMwz7FykmpjzVYZHJHrry66gVZs8/6RMe3Ksw43jhfdjA
-	 1wGoiVN90YC2jeQYmhMQX6sOwR+3iLJwJGDWLuocwrxavYOJdtT6cX5e3Nn4dWuZQdRp6
-	 9UT1/AZx8iSay+FMhdwUS/cK6MPaVbFLooEItundFD2eKyqEpn3sLpp8x0Rcj/l8YUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998059;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:X-Amp-Original-Verdict:Received:Received:
+	 Received:Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=N2Q9/q/Tioj2jA5RrZY150R5Ozu+psQSNxtTpua2Ov4=;
+	b=FLTbG6dxoMxkxatip+ocQl5gUa/ECrtzYL48y7chYix5lv0zDwe5+1HImToOVPi87kEJ
+	 niwJk1CwQqUZhgZcwWONE0sxAC1ogk54JBPZr9s+ZjJC5/RP8PoKSXHfod6akYrfh48qa
+	 XAaxH7kffHGeShHa32APk5IM4h/hiFMnkzcYFYCqLt3r72XflppFnX0AHS4d63OySpB+M
+	 303wycX/L0FRcecCZ8xG9lU1EvF0ZIY3Qiy/syfMzu4yq+P05hUJ8r0HM1qyJ1iA+e9qy
+	 piN6/y+egPqi/W6WN6uIIlRLXxI9SsVtylwzMjmmeHffYLKm37qq19TS/hQ1CxHGDqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q2RfenHv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=aHjcJbGT;
+	arc=none smtp.remote-ip=68.232.154.123
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DF1E606A31D
-	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 14:03:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 327BD606A31A;
+	Fri, 11 Dec 2026 14:07:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 327BD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q2RfenHv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A82861F0092B;
-	Fri, 11 Dec 2026 14:03:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796997780;
-	bh=BREql6t4r046ajesrkzQUk/0kjKF7N5JtEbjuatJ1o0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Q2RfenHvPlsdGTKou2zVTYt5xXJgAS3Iygx9hwqDUVopYjnnJoslFz1iFZqh1Ytx5
-	 LrAn3wBwgON1QDWIdww7YG+KIiYH3Pd2cRpVv1m4QQzYVGq+Cpttq/eBgM8KVcqYm1
-	 nt31a2LaQmEp6JoLapErsaA5PPKm0O1hfZqQDFwjcMO7WD8NfRtUrG6hIt28ZpO0II
-	 W9JlNw4wMgsEwiYJLqWZPC4I7EGBofEycXJdO0e5cnf4E5xpsp84AvjPotHrgKyYnP
-	 rtHKJdztKxqnaxcWwjiINy/c0ijumj1cbRHnkb0RNBjzTKtC3W5WhmEPnMndc5VWpe
-	 J6KzQvTH2dHOA==
-Message-ID: <sashiko-outbox-263599@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] pinctrl: stm32: Unregister GPIO banks before releasing
- them
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Guangshuo Li" <liguangshuo@mail.sdu.edu.cn>
-Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261211133819.20263-1-liguangshuo@mail.sdu.edu.cn>
-References: <20261211133819.20263-1-liguangshuo@mail.sdu.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=aHjcJbGT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796998059; x=1828534059;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=jhs2zitvXYAnCMUkk8KejAWYoEcswr9vaWdaw3NVpTg=;
+  b=aHjcJbGTid2waLRqbAiA3Oz1lwuzzJ6AiXE+JmD4HdyufiY5ClWKCtJe
+   kIFsD2156YNoWz6G26RbOHdBDWQWMi7IIh+EToMezzL7fzrkERRuhTMlf
+   mAVpBCmSfaKuNDGwoOePJQkPcvf7zq3XR6k6FJ4S5TfVBDVYOVGo4/RIg
+   LWlUCKdmpa3vyEM6yNkd7X6rmIwGqpN2VAY+PbabwwJdj3gk3K7X0+09q
+   7XyL5BAKHE61DYQZbPYm38KyiCERsEvCQFlVn4iNFcO+qD3hiDC3ko4WE
+   vd1UnZQPhNBWLEYdjgqU+PwTO0xIyCkwfcPgu5htPXS8X4W8dAk8Jc8UR
+   A==;
+X-CSE-ConnectionGUID: 85cOiY4bQBqtVn/Ybvv3Qw==
+X-CSE-MsgGUID: VMtgXmeLT8KGVnRak+4rDw==
+X-IronPort-AV: E=Sophos;i="6.29,93,1794898800"; 
+   d="asc'?scan'208";a="66777080"
+X-Amp-Result: UNKNOWN
+X-Amp-Original-Verdict: FILE UNKNOWN
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:07:38 -0700
+Received: from chn-vm-ex01.mchp-main.com (10.10.87.71) by
+ chn-vm-ex3.mchp-main.com (10.10.87.32) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Fri, 11 Dec 2026 07:07:37 -0700
+Received: from wendy (10.10.85.11) by chn-vm-ex01.mchp-main.com (10.10.85.143)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
+ Transport; Fri, 11 Dec 2026 07:07:35 -0700
+Date: Fri, 11 Dec 2026 14:07:26 +0000
+From: Conor Dooley <conor.dooley@microchip.com>
+To: Ze Huang <huang.ze@linux.dev>
+CC: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Ze Huang <18771902331@163.com>, Conor Dooley <conor@kernel.org>, Paul
+ Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou
+	<aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	<linux-gpio@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>
+Subject: Re: [PATCH 1/4] dt-bindings: pinctrl: canaan,k230: Describe the APB
+ clock
+Message-ID: <20261211-party-puma-0287e137b79d@wendy>
+References: <20261209-zehuang-k230-b4-pinctrl-iomux-clk-v1-0-1412e6c93649@linux.dev>
+ <20261209-zehuang-k230-b4-pinctrl-iomux-clk-v1-1-1412e6c93649@linux.dev>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -60,204 +87,78 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 14:03:00 +0000
+Content-Type: multipart/signed; micalg=pgp-sha256;
+	protocol="application/pgp-signature"; boundary="yvdgu+gkVr0NQrcL"
+Content-Disposition: inline
+In-Reply-To: <20261209-zehuang-k230-b4-pinctrl-iomux-clk-v1-1-1412e6c93649@linux.dev>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] pinctrl: stm32: legacy range outlives gdev in
-  stm32_gpiolib_unregister_banks()
-- [Medium] pinctrl: stm32: IRQ domain outlives gdev in
-  stm32_gpiolib_unregister_banks()
-- [Medium] pinctrl: stm32: active IRQs disposed on gpiochip_add_data()
-  failure
-- [Medium] pinctrl: stm32: legacy pin range kept after gpiochip_remove()
-  during teardown
---
+--yvdgu+gkVr0NQrcL
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-commit f2ed666555fc8d57b43eee8a00917ce4bd17c8e4
-Author: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+On Wed, Dec 09, 2026 at 03:05:35AM +0800, Ze Huang wrote:
+> Describe the clock used to access the IOMUX registers. Leave it
+> optional to allow existing DTBs without a clock specifier.
 
-pinctrl: stm32: Unregister GPIO banks before releasing them
+Sounds required to me, without this the hardware won't work properly?
 
-This commit registers a devm action to unregister STM32 GPIO banks on
-unbind and disposes of each bank's legacy pin range and IRQ domain after
-removing the GPIO chip, including on probe failure.
+Can be optional in the driver of course, but here I think it should be
+made required and have a fixes tag.
 
-> diff --git a/drivers/pinctrl/stm32/pinctrl-stm32.c b/drivers/pinctrl/stm3=
-2/pinctrl-stm32.c
-> index 405ebb22c9eaf..9c1561485b1fd 100644
-> --- a/drivers/pinctrl/stm32/pinctrl-stm32.c
-> +++ b/drivers/pinctrl/stm32/pinctrl-stm32.c
-> @@ -1625,6 +1625,34 @@ static struct stm32_desc_pin *stm32_pctrl_get_desc=
-_pin_from_gpio(struct stm32_pi
->  	return NULL;
->  }
+Cheers,
+Conor.
+
+>=20
+> Signed-off-by: Ze Huang <huang.ze@linux.dev>
+> ---
+>  Documentation/devicetree/bindings/pinctrl/canaan,k230-pinctrl.yaml | 7 +=
+++++++
+>  1 file changed, 7 insertions(+)
+>=20
+> diff --git a/Documentation/devicetree/bindings/pinctrl/canaan,k230-pinctr=
+l.yaml b/Documentation/devicetree/bindings/pinctrl/canaan,k230-pinctrl.yaml
+> index 0b462eb6dfe1..e7b7cdd3d872 100644
+> --- a/Documentation/devicetree/bindings/pinctrl/canaan,k230-pinctrl.yaml
+> +++ b/Documentation/devicetree/bindings/pinctrl/canaan,k230-pinctrl.yaml
+> @@ -21,6 +21,10 @@ properties:
+>    reg:
+>      maxItems: 1
 > =20
-> +static void stm32_gpiolib_release_bank(struct stm32_pinctrl *pctl,
-> +				       struct stm32_gpio_bank *bank)
-> +{
-> +	unsigned int i;
+> +  clocks:
+> +    description: APB clock for the IOMUX registers.
+> +    maxItems: 1
 > +
-> +	if (bank->range.gc)
-> +		pinctrl_remove_gpio_range(pctl->pctl_dev, &bank->range);
-
-[Severity: Medium]
-Can removing the legacy GPIO range after gpiochip_remove() cause a
-use-after-free on bank->gpio_chip.gpiodev?
-
-Because devm_pinctrl_register() runs before devm_add_action(),
-pctl->pctl_dev is still active during unbind.  For legacy DT banks
-without a gpio-ranges property, &bank->range is added directly to
-pctl->pctl_dev->gpio_ranges, so gpiochip_remove_pin_ranges() does not
-unlink it before gpiochip_remove() clears gdev->data and frees gdev.
-
-CPU0                                  CPU1
-stm32_gpiolib_unregister_banks()
-  gpiochip_remove(&bank->gpio_chip)
-    gpiochip_set_data(gc, NULL)
-    gpio_device_put(gdev)
-                                      pinconf_pins_show()
-                                        stm32_pconf_dbg_show()
-                                          pinctrl_find_gpio_range...()
-                                          gpiochip_get_data(range->gc)
-                                            <-- use-after-free
-  stm32_gpiolib_release_bank()
-    pinctrl_remove_gpio_range(...)
-
-If an open gpiochip fd still holds a reference to gdev,
-gpiochip_get_data() returns NULL instead and stm32_pconf_dbg_show()
-dereferences a NULL bank pointer.  Registering legacy ranges via
-gc->add_pin_ranges and gpiochip_add_pin_range() would let
-gpiochip_remove() unlink them before tearing down gdev.
-
-> +
-> +	if (bank->domain) {
-> +		for (i =3D 0; i < STM32_GPIO_IRQ_LINE; i++)
-> +			irq_dispose_mapping(irq_find_mapping(bank->domain, i));
-> +		irq_domain_remove(bank->domain);
-> +	}
-> +}
-
-[Severity: Medium]
-Does tearing down bank->domain after gpiochip_remove() allow a concurrent
-request_irq() to use a freed gpio_device?
-
-Because bank->domain is created manually with
-irq_domain_create_hierarchy() rather than through gc->irq,
-gpiochip_remove() leaves it registered after
-gpiochip_free_remaining_irqs() finishes.
-
-CPU0                                  CPU1
-stm32_gpiolib_unregister_banks()
-  gpiochip_remove(&bank->gpio_chip)
-    gpiochip_free_remaining_irqs(gc)
-                                      request_irq()
-                                        stm32_gpio_irq_request_resources()
-                                          gpiochip_lock_as_irq(...)
-    gpiochip_set_data(gc, NULL)
-    gpio_device_put(gdev)
-                                      stm32_gpio_irq_trigger()
-                                        stm32_gpio_get(&bank->gpio_chip, ..=
-.)
-                                          gpiochip_get_data(...)
-                                            <-- use-after-free
-  stm32_gpiolib_release_bank()
-    irq_dispose_mapping(...)
-    irq_domain_remove(bank->domain)
-
-Once gdev is freed or gdev->data is cleared, a level-triggered IRQ unmask
-or EOI hits a use-after-free or NULL pointer dereference in
-stm32_gpio_get(), and irq_dispose_mapping() then frees an irq_desc that
-still has an active irqaction.
-
-> +
-> +static void stm32_gpiolib_unregister_banks(void *data)
-> +{
-> +	struct stm32_pinctrl *pctl =3D data;
-> +	unsigned int i =3D pctl->nbanks;
-> +
-> +	while (i--) {
-> +		struct stm32_gpio_bank *bank =3D &pctl->banks[i];
-> +
-> +		gpiochip_remove(&bank->gpio_chip);
-> +		stm32_gpiolib_release_bank(pctl, bank);
-> +	}
-> +}
-
-[Severity: Medium]
-Can stm32_gpiolib_unregister_banks() leave a legacy &bank->range
-reachable by pinctrl consumers after gpiochip_remove() tears down gdev?
-
-In the window between gpiochip_remove() and pinctrl_remove_gpio_range(),
-a concurrent pinctrl_select_state() -> stm32_pconf_group_set() ->
-stm32_pconf_parse_conf() still finds &bank->range under pctldev->mutex
-and calls gpiochip_get_data(range->gc) and
-gpiochip_line_is_valid(range->gc, offset).  This triggers a
-use-after-free on gdev, or a NULL pointer dereference on
-bank->rif_control if an open gpiochip fd keeps gdev alive with
-gdev->data cleared.
-
-[ ... ]
-
-> @@ -1721,8 +1735,24 @@ static int stm32_gpiolib_register_bank(struct stm3=
-2_pinctrl *pctl, struct fwnode
+>  patternProperties:
+>    '-pins$':
+>      type: object
+> @@ -108,9 +112,12 @@ additionalProperties: false
 > =20
->  	bank->gpio_chip.names =3D (const char * const *)names;
+>  examples:
+>    - |
+> +    #include <dt-bindings/clock/canaan,k230-clk.h>
+> +
+>      pinctrl@91105000 {
+>          compatible =3D "canaan,k230-pinctrl";
+>          reg =3D <0x91105000 0x100>;
+> +        clocks =3D <&sysclk K230_SYSCTL_IOMUX_APB_GATE>;
 > =20
-> +	if (pctl->domain) {
-> +		/* create irq hierarchical domain */
-> +		bank->fwnode =3D fwnode;
-> +
-> +		bank->domain =3D irq_domain_create_hierarchy(pctl->domain, 0, STM32_GP=
-IO_IRQ_LINE,
-> +							   bank->fwnode, &stm32_gpio_domain_ops,
-> +							   bank);
-> +
-> +		if (!bank->domain)
-> +			return -ENODEV;
-> +	}
-> +
-> +	if (range->gc)
-> +		pinctrl_add_gpio_range(pctl->pctl_dev, range);
-> +
->  	err =3D gpiochip_add_data(&bank->gpio_chip, bank);
->  	if (err) {
-> +		stm32_gpiolib_release_bank(pctl, bank);
->  		dev_err(dev, "Failed to add gpiochip(%d)!\n", bank_nr);
->  		return err;
->  	}
+>          uart2-pins {
+>              uart2-pins-cfg {
+>=20
+> --=20
+> 2.56.1
+>=20
 
-[Severity: Medium]
-Can this error path dispose of active IRQs after gpiochip_add_data()
-fails?
+--yvdgu+gkVr0NQrcL
+Content-Type: application/pgp-signature; name="signature.asc"
 
-bank->domain is published before gpiochip_add_data() runs, so once
-of_gpiochip_add() adds the pin ranges, a concurrent DT consumer can map
-and request an IRQ on bank->domain.  If gpiochip_add_data() then fails
-in gpiochip_setup_dev(), its error unwind frees gdev without calling
-gpiochip_free_remaining_irqs().
+-----BEGIN PGP SIGNATURE-----
 
-CPU0                                  CPU1
-stm32_gpiolib_register_bank()
-  irq_domain_create_hierarchy(...)
-  gpiochip_add_data(&bank->gpio_chip)
-    of_gpiochip_add(gc)
-                                      request_irq()
-                                        stm32_gpio_irq_request_resources()
-    gpiochip_setup_dev() /* fails */
-    gpio_device_put(gdev)
-                                      <hardirq>
-                                      stm32_gpio_irq_eoi()
-                                        stm32_gpio_irq_trigger()
-                                          stm32_gpio_get(...)
-                                            <-- use-after-free
-  stm32_gpiolib_release_bank()
-    irq_dispose_mapping(...)
+iHUEABYIAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxwDngAKCRB4tDGHoIJi
+0lQ9AQCVgmkNIpqzpdyO+05A4qKlt0qJSpEhxcL8C6/L/ZaDYQEAiG67bNtfk/RV
+FdrgDzdy/v+C0tsp/UfUd6PfGcjofA0=
+=/VON
+-----END PGP SIGNATURE-----
 
-A firing level-triggered interrupt then dereferences the freed gdev in
-hardirq context, and stm32_gpiolib_release_bank() calls
-irq_dispose_mapping() on an irq_desc that still has an active irqaction.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211133819.2026=
-3-1-liguangshuo@mail.sdu.edu.cn?part=3D1
+--yvdgu+gkVr0NQrcL--
