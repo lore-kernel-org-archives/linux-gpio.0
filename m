@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796996611;
-	b=F0u7fDmkP2zTQJUJ9S3JLX5mvkXh2lf0XnN1vsARdE9/bXcqEr+29slSQN08TxzoC29/
-	 8n5jg0ioPELOllwO8Y9nvBEcF+3xAQs7W4kLC5+oJASqL9a6ooLwXjGrqDBKeZcoodEQ/
-	 oJJvVqvnwrDkKhxm+lwQs7qbg11uVKIpf6EA2LcP9jOdBWlEfWASJQW6IWH8UQK5r9QYC
-	 8l+NJvvyQwX9D3WLFUCENdLVc0lDW8NtNX0QBWkcTXTo9pVVRNSvHXgGReHvBnnCvvG/E
-	 J2aMSS+rWrgnJnQIHpusWrxoxnI/4V7OTiN8ESg/Ybx9uZ1BKmLp3PaY6To/jtUQhQA==
+	t=1796997077;
+	b=Gx4wGNPriadg/dDSUH+mWqmwQ5HhenlkL6fGrGddV9AIfqD2R/NMsAANhbu5Pl6n7ro2
+	 RVZRntaPWIPUYOL9DNXBWSqo2IMqAaZYEtNJCv/4rzCodXKr0jMCwaGypMAYBQybx8oJD
+	 Jq4xB/Sgg4MdYJxb2x3/F2N+G4EAL3ojrbHzEMwsSYwGIWeyuDBkkBnszhsi9uxjg02QR
+	 g7Y5UMiUlNZl1WNCPtI++wfrb6JFZP4OBA5H5mPJwom/6WJP9094RZX0zWr1ZUftdl8zZ
+	 hmdcf5lWNdfhRh74ibcSYoM6zt4TfSlT/E7Ny+rvfToFf1w/IUBiKQkoJhNbtGo8knQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796996611;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=d3Lp339xGUKiUgkMAnA6h/LaXCfzMMoAt3ITs8PoYTc=;
-	b=XfUf0mKRT4HvVr7pOou909jgqQO4O14NioEB0/3HsWE91/mQlI5zogOK1Sdvtcvpc5eU
-	 qs6W36tulrQmckLKbpGUNx6fiQpNmuvy2F9Oy4iE5MGaaX/wqbR2BKkY9vQjC4xJzz0ex
-	 yXVRUrn/6EZ48s9+AdW2vVjsUjQ4zahicWc829LztP3W130Dkti67IKHVRUHto6WygYpV
-	 n/DagNmX5YOfjKo8aTFcoI4nuFQdqGhuZ0cqF0wge/hrgJu3ePLW5W8aCZV6iD57BxCWV
-	 +lG8PKzkXThWY0j+TtTa/3H+jfT6JKiFpCBkzTA42Gx91/6JtZPuXJvph7J0vZFwTcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796997077;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=GUGAMz1a8VTldsogERMYSedmsmyBRuLm6ve2rg+J3Ss=;
+	b=fLbt2RT7fsAxcZbFBGwVt0wrNNs3T5KPIxo/ulXxZ4/wGRM5nALgybj4NJpyOnmRfHv6
+	 BpMQ5RGZITqPXbv3fWp+aMofVeJNJvUi1Ys3QQvulOcuaH/a/kCMZd+hwVd5XA52/C+Sm
+	 GxVXUVmU46G4IJWt/jrT11N6adlxvyRnh+b75INPyfug5RlmncRTLDGy0vOxAFNMpRwPE
+	 NTpjkc6sPQwJMMvF+3Fa3btCLXiL1QAAE3uGv3oKeywBjDL7kAOFTRYWTbE2aUMQj6Ucz
+	 vvR8+rYwoXCw4h9X0x1/FQsKcYUjxUHIHspJ18wCAnC09Kcq8gTxR/QJnMoRahq64QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZssZi3B;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bfA7FJzS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 208F3606A31D
-	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 13:43:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3D8F606A33B
+	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 13:51:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZssZi3B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F141B1F0093B
-	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 13:43:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bfA7FJzS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33C031F0092B;
+	Fri, 11 Dec 2026 13:51:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796996611;
-	bh=d3Lp339xGUKiUgkMAnA6h/LaXCfzMMoAt3ITs8PoYTc=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=NZssZi3BSAOtakGcKLMm4yCuu+nmrBYB5XhJWfWCv/FmnBE0xkq71PRomdWO0jG8x
-	 sOxYwlMG40n/MwZ30N0ybUPSgBhFaedyD7/OU87gXzzewC9zyiZsomqnaoJAzOIxji
-	 8M6acOYIgWzWKJzABbXIlqTQRMx/7XOlV+0UlkV3Q4IqO0s0lWe5sttf5Jd84MipJQ
-	 U7JJ7QzE0J4iuAfP1LE8t6g7dRjz5beCUXtGZ8Ch/AhHb2Wo7zR8Ic0jVcqG3n3Dnj
-	 LJBENB66ncWCTWEQkiq8zrGsuZupO5UAYfZU6bAQOUwQHEdXLUzi7ch5ZrfGI9HKvp
-	 f+0jK5pScGFSA==
-Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3b03e9a2e78so7957581fa.1
-        for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 05:43:30 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGL6MvPKc1SH7LqAswVl9peidUoPmuBCdzo3b4D2lfRnBpuNlEfXHqRpdfsyQUth4OTtU9kQd0Lpyi/@vger.kernel.org
-X-Gm-Message-State: AB4q+uFbc7Y+OXfsbLbp9Wb6AaxXpg/soZWuMwYLaPMnrsEhr3D7x48T
-	6Hgkx/8hQd8yQXPEHwpyvowwrehAsqKul7SlD9dnaq1ao9sDNFYvvMKeJHjSe/sepclvyUE9Egc
-	Mk6mzlRjGWpd5r/2Fc2rgRSNTklE+nUE=
-X-Received: by 2002:a05:6512:3f10:b0:5c3:3b88:33bb with SMTP id
- 2adb3069b0e04-5c505462068mr641057e87.4.1796996609747; Fri, 11 Dec 2026
- 05:43:29 -0800 (PST)
+	s=k20260515; t=1796997077;
+	bh=GUGAMz1a8VTldsogERMYSedmsmyBRuLm6ve2rg+J3Ss=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=bfA7FJzSYzL/RT3khZlX/qmh/FvRcegLbtNmVIBAQa3O6FeDXT3w4G4LdnXmERop1
+	 MT4Oiuq9kH/mylmfg3MCMm5FmbDRNjlg1MueQqNofyKVnSjK5mOZN0A7l54wOdvYdI
+	 MhuETEXkwOKk9Ky5Z0IIy+F0cQwmhXqNKD7hiqlB8uwM7ueMY2PRDxAfpvrXciQImf
+	 0ahCyA51k/kYKrKM+feUwAtnDpBkB+UKhh9ao/Zzb8HxGFRSAM2AhYTcvK7Cc2o9dX
+	 qMR5QBOtxA7+TXQoJBx+v281aosQ//279Gcz4XkhrB85Xt1a2QWlypAU/z7hOwGQ+0
+	 a5IhS49uDhlTg==
+Message-ID: <sashiko-outbox-263561@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/3] gpio: rtd1625: Detach chained handlers on removal
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Guangshuo Li" <liguangshuo@mail.sdu.edu.cn>
+Cc: linux-gpio@vger.kernel.org
+In-Reply-To: <20261211133814.20226-4-liguangshuo@mail.sdu.edu.cn>
+References: <20261211133814.20226-1-liguangshuo@mail.sdu.edu.cn>
+ <20261211133814.20226-4-liguangshuo@mail.sdu.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,57 +60,115 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205165253.4264-1-25031212351@stu.xidian.edu.cn>
- <sashiko-outbox-251752@kernel.org> <irx4ye4pabhmrqzmmaxoxugndrhpwnasc3zzjh2kvq567h5evb@ikhp25gr6vow>
-In-Reply-To: <irx4ye4pabhmrqzmmaxoxugndrhpwnasc3zzjh2kvq567h5evb@ikhp25gr6vow>
-From: Linus Walleij <linusw@kernel.org>
-Date: Fri, 11 Dec 2026 14:43:16 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=MyyecUGziGZ-Lm+pEb1TdQsbnE8qvpnM_hm4mFL_6Wg@mail.gmail.com>
-X-Gm-Features: Aa3M54pe_1hmZ-r1U780jJ0jOThiBbQvlbaI8zHFEWxTbh54G7iClHVc4clbrOY
-Message-ID: <CAD++jL=MyyecUGziGZ-Lm+pEb1TdQsbnE8qvpnM_hm4mFL_6Wg@mail.gmail.com>
-Subject: Re: [PATCH] gpio: viperboard: implement .get_direction()
-To: Bartosz Golaszewski <brgl@kernel.org>
-Cc: sashiko-reviews@lists.linux.dev, 
-	YuanZhe Liu <25031212351@stu.xidian.edu.cn>, linux-gpio@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Fri, 11 Dec 2026 13:51:16 +0000
 
-On Thu, Dec 10, 2026 at 10:30=E2=80=AFAM Bartosz Golaszewski <brgl@kernel.o=
-rg> wrote:
-> On Sat, Dec 05, 2026 at 05:03:49PM +0000, sashiko-bot@kernel.org wrote:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] gpio: rtd1625: unsynchronized IRQ detach in
+  rtd1625_gpio_remove_irqs()
+- [Medium] gpio: rtd1625: premature gpio_chip registration in
+  rtd1625_gpio_probe()
+--
 
-> > [Severity: Medium]
-> > Should the WARN_ON(!gc->get_direction) regression be fixed in gpiolib
-> > instead of working around it in gpio-viperboard alone?
-> >
-> > Commit 471e998c0e31 ("gpiolib: remove redundant callback check") remove=
-d
-> > the !guard.gc->get_direction check in gpiod_get_direction() before call=
-ing
-> > gpiochip_get_direction(), exposing its WARN_ON(!gc->get_direction) to
-> > normal callers such as sysfs direction_show().
-> >
-> > Because get_direction is optional, every other GPIO driver without it (=
-for
-> > example gpio-da9052 and gpio-vx855) still hits the warning.  Returning
-> > -EOPNOTSUPP without WARN_ON in gpiochip_get_direction() fixes the core =
-bug,
-> > leaving this patch standalone without the Fixes: or Cc: stable trailers=
-.
-> >
->
-> Sigh... Maybe it's time to accept the idea of reverting 471e998c0e31
-> after all as it seems it's not possible to reliably provide
-> .get_direction() for everyone. :(
+commit 9da72c8b27f58533f72af774b71345abdefd0e4a
+Author: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 
-I think in theory everyone should either implement it if they can
-determine it from hardware, or just return what is indicated by
-test_bit(GPIOD_FLAG_IS_OUT, &flags).
+gpio: rtd1625: Detach chained handlers on removal
 
-The one valid case I can think of where the driver actually cannot
-return this is if the hardware has write-only direction registers.
-Even hardware which is input-only or output-only can return
-a constant.
+This commit collects all parent IRQs before installing chained handlers,
+registers a devm cleanup action to detach them on removal, and moves
+rtd1625_gpio_setup_irq() after devm_gpio_regmap_register() in probe.
 
-Yours,
-Linus Walleij
+> diff --git a/drivers/gpio/gpio-rtd1625.c b/drivers/gpio/gpio-rtd1625.c
+> index cf4f61603dfbf..7e404f625a8a8 100644
+> --- a/drivers/gpio/gpio-rtd1625.c
+> +++ b/drivers/gpio/gpio-rtd1625.c
+> @@ -477,6 +477,15 @@ static struct irq_chip rtd1625_iso_gpio_irq_chip =3D=
+ {
+>  	.irq_release_resources =3D rtd1625_gpio_irq_release_resources,
+>  };
+> =20
+> +static void rtd1625_gpio_remove_irqs(void *private)
+> +{
+> +	struct rtd1625_gpio *data =3D private;
+> +
+> +	for (unsigned int i =3D 0; i < ARRAY_SIZE(data->irqs); i++)
+> +		if (data->irqs[i])
+> +			irq_set_chained_handler_and_data(data->irqs[i], NULL, NULL);
+> +}
+
+[Severity: Medium]
+Can rtd1625_gpio_remove_irqs() race with an in-flight parent interrupt
+running rtd1625_gpio_irq_handle() on another CPU during device unbind?
+
+irq_set_chained_handler_and_data() clears desc->irq_common_data.handler_data
+before calling __irq_do_set_handler() to mask the IRQ and replace
+desc->handle_irq, and it does not wait for running chained handlers.
+Chained handlers run without desc->lock and without IRQD_IRQ_INPROGRESS.
+
+CPU0                                   CPU1
+rtd1625_gpio_remove_irqs()
+  irq_set_chained_handler_and_data()
+                                       generic_handle_irq_desc()
+                                         rtd1625_gpio_irq_handle()
+    handler_data =3D NULL
+                                           data =3D irq_desc_get_handler_da=
+ta()
+                                           regmap_get_device(data->regmap)
+                                             <-- NULL pointer dereference
+    __irq_do_set_handler(...)
+
+If CPU1 already loaded data before handler_data was cleared, CPU0 can also
+return from rtd1625_gpio_remove_irqs() and let devres tear down data->domai=
+n,
+data->regmap, the MMIO mapping, and data while rtd1625_gpio_irq_handle() is
+still dereferencing them, causing a use-after-free.
+
+Detaching the flow handler before clearing handler_data and waiting for
+in-flight parent hardirqs to finish before devres teardown would close both
+races.
+
+[ ... ]
+
+> @@ -588,10 +598,6 @@ static int rtd1625_gpio_probe(struct platform_device=
+ *pdev)
+>  	if (IS_ERR(data->domain))
+>  		return PTR_ERR(data->domain);
+> =20
+> -	ret =3D rtd1625_gpio_setup_irq(pdev, data);
+> -	if (ret)
+> -		return ret;
+> -
+>  	config.irq_domain =3D data->domain;
+>  	config.drvdata =3D data;
+> =20
+> @@ -601,7 +607,7 @@ static int rtd1625_gpio_probe(struct platform_device =
+*pdev)
+> =20
+>  	data->gpio_reg =3D gpio_reg;
+> =20
+> -	return 0;
+> +	return rtd1625_gpio_setup_irq(pdev, data);
+>  }
+
+[Severity: Medium]
+Does moving rtd1625_gpio_setup_irq() after devm_gpio_regmap_register()
+publish the gpio_chip and its IRQ domain too early?
+
+rtd1625_gpio_setup_irq() still calls platform_get_irq_optional() and
+platform_get_irq(), so when the parent IRQ controller has not probed yet and
+lookup returns -EPROBE_DEFER, probe transiently registers and tears down a
+live gpio_chip (creating /dev/gpiochipN and applying DT gpio-hogs).
+
+Even when probe succeeds, consumers can acquire lines and enable child GPIO
+IRQs in the window before irq_set_chained_handler_and_data() runs, causing
+missed interrupts.
+
+Collecting the parent IRQs before devm_irq_domain_instantiate() and
+devm_gpio_regmap_register(), separately from installing the chained handlers
+and devm teardown action, would avoid registering the gpio_chip before IRQ
+acquisition succeeds.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211133814.2022=
+6-1-liguangshuo@mail.sdu.edu.cn?part=3D3
