@@ -1,83 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797002643;
-	b=FiqM1lYRfG/29xButNagnqz3beoTt0LEgMrKiZ7eOINjuGd8Q6VrZoNk6fbD1GWf+9x2
-	 5H14beVdpNUfyoJLmL9hk8RQfVHCygskseQq4zlIAjOyUIeKuKINZpHJaaHcurvnb4YBx
-	 Ziec9kS4xl6hYZq5wl9WML90itAJP+mr1YRXnTndi7CcEtv35FlyNgAJN2GGMACxgafVA
-	 cF9XxqpiWWlKLVLbk4rLoGvagmRWEfPxB5S+DVxsxtZxS+M8J+ZyHsd7Ta1uys2S0hiwd
-	 ztczFwKKgyLn6YTw7hp4iIvmlc9dn/3qcR87u2VPhFhqGf8kY4E+gpI3gU+Yyk2wvzg==
+	t=1797002650;
+	b=XW7RdkPxfub5us+CZUQf7yXEWaADzcdvmWlOpQGJ7FXL/QXaxonUSeJPHA4y2Jg72/z+
+	 w70u1e+/uUBDmgxPcYuAnRWF8TV6vWH46YwmBfguzuVKRHlyowBz52Kzxf/YKbizptb9y
+	 TDB+lpxqWP3zVyGtBQalIauNPVi3CAf6cbgb+XD+PXADOQJdUY+DozIBY5OOXphLnsoi+
+	 r0kNvzppmhPo4HZvzbZ9ec8vFeNGjTY86Sj7KBitC8teC/dO9L+Nb5iRr/liPDIXKKa9b
+	 weD2HVuQNF0WiTKVi8LAWjTgiPGOdckdCIYH+kQtrPdagYLtfc39rc6sDHG2g9uAuHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797002643;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=4C01cU8Eh5YdQKt2nam/f5VMC1gmNpKLJ8y5phsg5FU=;
-	b=HFENgbS8v9Hc0Jn2kKtJhNlsgFpoR369Jh73y4EYlKzm02Cdey/T5czQUOJoRsiB39hT
-	 /P7rX2EYRrZWsccZ0O7YDyobOuPDaXJOGsEMnfjMQMzserN27iNZDPHr6WcZvz3+RP9gj
-	 Z/A6zBuI2PNnqpfqdLH86heNY0SA86qnYoKijRkPft18ahk4rp5DoPFbn8n2QNZdenPph
-	 /Wku4hVFWjho5noKXTyTiV5nPt/VrHacjUFUcKUSZILy4S2rOq4q0z8UvJTMUzM5HBUOe
-	 liJgCdmmDxQhIX4Y1gzDs78863Hcht52Y7wKRDooEjRLAtRJ8EgwcNFTvtoNMzcvfMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002650;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=RSRcHhqYWlWlse/pJM0l0PCsajI1rRU1Kt7UgC0Fmnc=;
+	b=M22W/pQtgPbDjX5+Ph13/LwM4DYuPUFtR0XlB7Z4kLE6NQCWrRxgB2/cjJCpomuReaNN
+	 hFZXowvSHpIRilhbdZWUgqBqGiCm3NQVgw8O3ywZESI7V8C5MyoFqTI9FDNH7GO04meAZ
+	 KdosMNMvEM9bUwU/KH4h0wlVQ6ki2vUMAA1TvZH9zEPr6Ukv1C8PP5fZxIC0uRobvV1jb
+	 5vzezY3EkZT5RA+73FNT7u/cSSVqf3XVRYdukuJGjUffBqt6VltktLVE+J5rlCcF9Nu6g
+	 fQ1GZ1OM6/xBl6YSF9+ZLMfcN1VSZQ7CEKWl8cI3+QnnnB82YeD2/+L8243ZsNZDgKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ldrHpu5J;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=GuVH2hUC;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD349606A31D;
-	Fri, 11 Dec 2026 15:24:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD349606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74D97606A31A;
+	Fri, 11 Dec 2026 15:24:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74D97606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ldrHpu5J
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797002643; x=1828538643;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=4C01cU8Eh5YdQKt2nam/f5VMC1gmNpKLJ8y5phsg5FU=;
-  b=ldrHpu5J7bcoqwz9V9SyRw8yFq+WqFKnhYa2MiNv+vsVX0OHKt0o/vYd
-   j6p4aKhRRSuM0t2K8I6s/Wrcf4VUTPodj8ha38ks50IrdWsS7myTs7Z9M
-   rPd3t5/KK2KlKTS2abA6AiEDuMaXwj6XF0wH8H7Q1pRO9Pqgb6pokIw8Q
-   4ja0FdxW+a0L+lrMicns2k73o647sIAzFlkF3ttOOJGZJ4aSFZUoAPWhy
-   ioAUDW+mn5v692XU1OXPP5dVq7ptY5DHw+otvcTVE+hMovh9kDwbzBDII
-   kZIAj1+dS63FPI+gv4cSvr3iQrqB/zF1t9JFlP2zlxXdb2dORIKmOrAE5
-   A==;
-X-CSE-ConnectionGUID: y75yUlTmS96RKgkIUu6DfA==
-X-CSE-MsgGUID: Ld4GurKpRJSxOZHehKXT6Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5900410"
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="5900410"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:24:02 -0800
-X-CSE-ConnectionGUID: iAz9Us2FRrGTrzl/vqp//g==
-X-CSE-MsgGUID: bRXOD4owT9aL/ZB5vOzHUA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="15938816"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.222])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:23:59 -0800
-Date: Fri, 11 Dec 2026 17:23:56 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Alexey Charkov <alchark@flipper.net>
-Cc: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Emanuele Ghidoli <emanuele.ghidoli@toradex.com>,
-	Francesco Dolcini <francesco.dolcini@toradex.com>,
-	bui duc phuc <phucduc.bui@gmail.com>,
-	Potin Lai <potin.lai.pt@gmail.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-gpio@vger.kernel.org,
-	linux-doc@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 0/6] gpio: pca953x: Re-check level-triggered
- interrupts that stay active
-Message-ID: <axwVjG6b-BKj4qwj@ashevche-desk.local>
-References: <20261211-pca953x-level-reenable-v3-0-5faa8dccbddb@flipper.net>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=GuVH2hUC
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id C05861A1A4E;
+	Fri, 11 Dec 2026 15:24:06 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 8892360223;
+	Fri, 11 Dec 2026 15:24:06 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E069411ED0B8F;
+	Fri, 11 Dec 2026 16:23:52 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797002640; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=RSRcHhqYWlWlse/pJM0l0PCsajI1rRU1Kt7UgC0Fmnc=;
+	b=GuVH2hUCuSdJY1UtpF3+EvMhicsQ3gbA7cY3WDa4teLsyXFJTL2X0901NnpTDVJoTpyXI2
+	i3LweO8lJdhYU+XjDln+0jZuhuxRl2Q4cgCUJSIkpFIu1YxXjp6QF70oe8zIjmThymyFcG
+	3kBiOGJAir21ttr5KYhm7N8MxZeUghRwglAzhoEw8uCjnX7E5i338ZgDavJe4Lemszuwe4
+	rXWEplQaXJrHspCdYRY3OXszMhc/GkX0IXxUUijEnYhL0fq3wHQE8puPBZVEs9pJSfzmDJ
+	p0KPtYoPaMuP9WDQj7hudU8lemlG4h+J6vyisyekURVzNDxEI7mvb1OQKoP7lA==
+Message-ID: <0eb8a9c2-7c28-4327-83e1-ae363dcbc675@bootlin.com>
+Date: Fri, 11 Dec 2026 16:23:51 +0100
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -87,64 +62,146 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211-pca953x-level-reenable-v3-0-5faa8dccbddb@flipper.net>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 3/4] net: dsa: lan9303: add LED support
+To: Paul Louvel <paul.louvel@bootlin.com>, Andrew Lunn <andrew@lunn.ch>,
+ Vladimir Oltean <olteanv@gmail.com>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
+ Griffin Kroah-Hartman <griffin@kroah.com>, Linus Walleij
+ <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
+ Woojung Huh <woojung.huh@microchip.com>, UNGLinuxDriver@microchip.com
+Cc: Miquel Raynal <miquel.raynal@bootlin.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ Pascal Eberhard <pascal.eberhard@se.com>, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-leds@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org
+References: <20261210-lan9303-leds-feature-v1-0-9919377d2b93@bootlin.com>
+ <20261210-lan9303-leds-feature-v1-3-9919377d2b93@bootlin.com>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261210-lan9303-leds-feature-v1-3-9919377d2b93@bootlin.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Fri, Dec 11, 2026 at 12:39:31PM +0400, Alexey Charkov wrote:
-> The pca953x-family expanders only interrupt when an input changes, so
-> the driver's emulation of level-triggered interrupts misses a level that
-> is still active once its handler has run, or once its consumer enables
-> it again. On a Rockchip RK3576 board where the interrupt of a FUSB302
-> USB PD controller goes through a TCA6416, this loses messages in most
-> USB PD negotiations. With the FUSB302 handling its interrupt in the IRQ
-> thread [1], the driver stops getting interrupts altogether after a burst
-> of USB PD messages.
-> 
-> Patch 1 fixes a deadlock that is already there: suspend calls
-> disable_irq() with i2c_lock held, which waits for the IRQ thread, which
-> takes i2c_lock to read the inputs. Sashiko found it in review of v1,
-> which made it far easier to hit, and the rest of the series relies on
-> the fix.
-> 
-> Patch 2 splits the IRQ handler and bus sync into helpers to make the
-> following fixes more digestible. Patches 3-5 are the fixes themselves, all
-> candidates for stable as one batch. Patch 6 adds a brief doc paragraph on
-> what the emulated level-triggered interrupt logic can and cannot do on
-> these chips.
-> 
-> Note that the rescan in patch 3 is deliberately uncapped. A consumer that
-> returns IRQ_HANDLED with its line still active storms on any
-> level-sensitive interrupt controller as well, and a cap would drop a level
-> that is still active, with nothing to retry it for an expander nested
-> behind another one.
-> 
-> Deliberate limitations worth mentioning:
-> If an expander resumes while another one sharing its parent interrupt
-> still keeps it disabled, it handles its active levels once, and leaves
-> one still active after that to its next interrupt. A level-triggered
-> wakeup interrupt that its consumer enables only after the expander has
-> suspended does not abort the suspend, and is re-checked on resume. Of
-> the boards in linux-next, only TQ's MBLS1028A and MBa8Mx have a
-> level-triggered interrupt (from an Ethernet PHY) on an expander sharing
-> its parent interrupt, and a PHY clears its interrupt in its handler.
-> Only two Facebook BMCs (ventura2 and rainiera6) nest expanders, and
-> nothing there takes an interrupt from a nested one.
-> 
-> Tested on a Flipper One with the FUSB302 interrupt going through a
-> TCA6416: Ping floods from another board at either power role, suspend
-> to RAM woken by a single Ping and under a Ping flood, and USB PD
-> negotiation with an iPhone 17 Pro. With a 50ms delay added after each
-> nested handler to widen the window, v1 hangs in suspend under a Ping
-> flood, and v2 and v3 do not.
+Hi Paul,
 
-It still looks much too much of AI slop per patches 2, 3, and 5. Can you
-rethink the design and try to make the approach cleaner, please?
+On 12/10/26 17:55, Paul Louvel wrote:
+> The LAN9303 and LAN9354 have six LED pins, three per external port, and
+> two for the CPU port.
+> A single global LED_FUN field selects the function of all of them.
+> 
+> Expose the pins through the LED class, which gives userspace the
+> expected interface and lets the netdev trigger offload link, activity,
+> speed and duplex indications to the switch. When the requested
+> indications do not match a hardware preset, fall back to software
+> control.
+> 
+> The two chips have different LED_FUN masks and mappings, so use the
+> detected chip kind to select the appropriate set.
+> 
+> Signed-off-by: Paul Louvel (Schneider Electric) <paul.louvel@bootlin.com>
+> ---
+>  drivers/net/dsa/Kconfig        |   9 +
+>  drivers/net/dsa/Makefile       |   1 +
+>  drivers/net/dsa/lan9303-core.c |  19 +-
+>  drivers/net/dsa/lan9303.h      |   1 +
+>  drivers/net/dsa/lan9303_leds.c | 544 +++++++++++++++++++++++++++++++++++++++++
+>  include/linux/dsa/lan9303.h    |  18 ++
+>  6 files changed, 589 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/net/dsa/Kconfig b/drivers/net/dsa/Kconfig
+> index d62f0cccf13d..8f041254367c 100644
+> --- a/drivers/net/dsa/Kconfig
+> +++ b/drivers/net/dsa/Kconfig
+> @@ -131,6 +131,15 @@ config NET_DSA_SMSC_LAN9303
+>  	  This enables support for the Microchip LAN9303/LAN9354 3 port ethernet
+>  	  switch chips.
+>  
+> +config NET_DSA_SMSC_LAN9303_LEDS
+> +	bool "LED support for Microchip LAN9303/LAN9354"
+> +	default y
+> +	depends on NET_DSA_SMSC_LAN9303
+> +	depends on LEDS_CLASS=y
+> +	help
+> +	  This enables support for the LEDs connected to the Microchip
+> +	  LAN9303/LAN9354 switch.
+> +
+>  config NET_DSA_SMSC_LAN9303_I2C
+>  	tristate "SMSC/Microchip LAN9303 3-ports 10/100 ethernet switch in I2C managed mode"
+>  	depends on I2C
+> diff --git a/drivers/net/dsa/Makefile b/drivers/net/dsa/Makefile
+> index 7e637d56b35c..763ae3fa47bd 100644
+> --- a/drivers/net/dsa/Makefile
+> +++ b/drivers/net/dsa/Makefile
+> @@ -9,6 +9,7 @@ obj-$(CONFIG_NET_DSA_MT7628) += mt7628.o
+>  obj-$(CONFIG_NET_DSA_MV88E6060) += mv88e6060.o
+>  obj-$(CONFIG_NET_DSA_RZN1_A5PSW) += rzn1_a5psw.o
+>  obj-$(CONFIG_NET_DSA_SMSC_LAN9303) += lan9303-core.o
+> +obj-$(CONFIG_NET_DSA_SMSC_LAN9303_LEDS) += lan9303_leds.o
 
--- 
-With Best Regards,
-Andy Shevchenko
+I feel like it would be easier to do like the mv88e6xxx driver does,
+and have the leds code linked into the same module as the core of
+the driver. It would avoid exporting the symbol in this code,
+and properly support the lan9303 being a module.
 
+You'd have to stub the setup function when LEDS_CLASS isn't available
+though.
 
+>  obj-$(CONFIG_NET_DSA_SMSC_LAN9303_I2C) += lan9303_i2c.o
+>  obj-$(CONFIG_NET_DSA_SMSC_LAN9303_MDIO) += lan9303_mdio.o
+>  obj-$(CONFIG_NET_DSA_VITESSE_VSC73XX) += vitesse-vsc73xx-core.o
+
+[...]
+
+> +static int __maybe_unused lan9303_led_find_preset(struct lan9303 *chip, struct lan9303_led *target,
+> +						  unsigned long requested_flags)
+
+Networking uses 80 char lines
+
+> +{
+> +	struct lan9303_led *other;
+> +	unsigned long preset_flags;
+> +	unsigned int preset, i;
+
+Reverse xmas tree please :)
+
+> +
+> +	if (!requested_flags)
+> +		return -EOPNOTSUPP;
+> +
+> +	for (preset = 0; preset < chip->led_variant->n_preset_to_flags; preset++) {
+> +		preset_flags = chip->led_variant->preset_to_flags[preset][target->led_num];
+> +
+> +		/*
+> +		 * Preset must be supported and satisfy the target LED's
+> +		 * requested function.
+> +		 */
+> +		if (!preset_flags || preset_flags != requested_flags)
+> +			continue;
+> +
+> +		for (i = 0; i < LAN9303_NBR_LEDS; i++) {
+> +			other = chip->leds[i];
+> +
+> +			/* Skip LEDs not configured, self, and those not offloaded to hardware. */
+> +			if (!other || other == target || !other->en)
+> +				continue;
+> +
+> +			preset_flags = chip->led_variant->preset_to_flags[preset][other->led_num];
+> +
+> +			/* All offloaded LEDs must be satisfied by this preset. */
+> +			if (preset_flags != other->flags)
+> +				break;
+> +		}
+> +
+> +		if (i == LAN9303_NBR_LEDS)
+> +			return preset;
+> +	}
+> +
+> +	return -EOPNOTSUPP;
+> +}
+Maxime
