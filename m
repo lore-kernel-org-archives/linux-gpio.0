@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796993750;
-	b=dYyP9SWk7H1b8gu0rhgqVpsnEczmmOYlp4OpXHNfNvKNO3ZY/kYav58hn/eaGcD97k8v
-	 SW100AvOgszICXH4TuA483hdkh/YEtx9a1Fs2SdJl489rW2J5vAck7iLmYmNZlP9Zylso
-	 Nnr1Fj0dRYUc8u9vcMTydLBjhjD7MRgs2HpWDE0PNSsCbbI22NqITt9Wlbzjarzdi4F6A
-	 emBlxstFg7+ZnCtMc/HyFvkr4UQShK/8wDj/v06CNaghgCRpT4bLQxu1N9+uEMocb2tV4
-	 aPkzJP7YuuzFkeG1iXSpUf/zOhvTlA+vSMiGFVOkOhsslU6/OJetNAodwUpCT6gqvqg==
+	t=1796993754;
+	b=BIPFm1nHE4YIRwNmDAB1bV81lHWCOqPaNdtd1K2g5vUXyh97kZfWGnf0w7g6qQUxGrvT
+	 I9bL5VDZqSL+d1VJggE7kyEoLnGOT5TDuwstPH8TC9Woi4Qh55MdySBz/7Rrb/a4uY5KX
+	 I98V0E6jnST05HTuYswY7vkNkQWcQVBx2xw2/HCUv7RIUJATZEFo6E9W86VQkrwKiqW5c
+	 jfOFgwYl9LDOPq6UAjSqSV6/D/djAOFplrUwnm4W6KJbyrbIzqzp5ZcSZ2EZg84kTkPUd
+	 u9OATmIvCgIK6MyFslZJfOHbdEgFaLea5JC7oNJHo1RU3S8ziGaJRCzMtM4kGS6DNcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796993750;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796993754;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer;
-	bh=8bDuX6GSuxWlyl7Sy9TqqNYIfoplTYZRmG65ZHRw59g=;
-	b=FNLZ90D9g7oTg6rbIRr74ZuACpBviIQiSzLkv3h92vzE5ABnNDrh64T3YDXMDswiB437
-	 1phOrRz7GMO75lMSAzFpyEPlh2M+smDah1B1zfDU0ytThPimqDl379+jLGl6lzjaY7L2l
-	 m9fzqh7ftpVxhu1cC4koMyHVwBas/NZdYBKaRoFGV5qCUzFuRzQIq8WR7KHBosv7fEZcx
-	 DTUSlGqVhBDKJJQG1k6b/Xh5rzBvK/zRMpFt61bxh6nL6zsvw2go6yr+t9jCA28/X0ONO
-	 QZMTiqBvTU9Q7kGT9+3BXUb9TetfniPrqHrPYBUe4VxGQRnXRB8Z2ltQzZw1oAojakw==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=9F/6QI8rc4stAdhJcod2nE9uK9lRY8qS/OWE0HHoOrk=;
+	b=TYdtdUQIE/YK4KiqORNmxWWagVNOP/1Myea0Kjeq853HtXZAyGxSAX4fcpntCXatK2fw
+	 yr2NEFGlQxsCXVAJxWQ78Bnc5AS17JfND+4bqfZKPfo/8G9fBolOr/NpGNMqYKGorKDdm
+	 0dF16fCXXSal5zhRGdXzXMoj6yvoLSWSNCThd3iWZvbHRIASQofFYDu4amzFcJkzdCgEZ
+	 FWn4xcQGvlhdKJnOKucB+F1qXL3aAqYGlq44t2FrfdsAhi9WKoLHPRWK+V4XrlN93eJZf
+	 8lemT6kv0KCZtQdfN1aFFLn5lHlfiozaEcJ8mi2mqiZThq4Fug7TKl2S6ntlozZQ+QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eCiTd1zt;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xQwz8XvT;
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C575606A33F
-	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 12:55:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C575606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9657606A6A5
+	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 12:55:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9657606A6A5
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eCiTd1zt
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f020d0169eso4394255ad.0
-        for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 04:55:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xQwz8XvT
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f01f296937so7658575ad.3
+        for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 04:55:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796993745; x=1797598545; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=8bDuX6GSuxWlyl7Sy9TqqNYIfoplTYZRmG65ZHRw59g=;
-        b=eCiTd1zt4o+b1GabH/uVS/2DT+5ZPLRj5VeBBZvnOKvbsDEubJmZEv1FTQyaPjT4Wn
-         Pu56F5xYFSPWDPZjOvH5iwzGGGkKiR7LJxuLL3Bp/10CHGkugloC1yATx+3XisXLsqSK
-         DFexC6JSvtHj5RvE8LNEEyKK3IJkIKnGYu7mPS1IzQrqcNdnBdoC37iOj2wToL1A6zmL
-         7LybIqersBvL8BaypW1mSVWK4g8/v23A+S85aOSRaQgf9JbJH0PwuSphxIOQJg1QbMSf
-         79dDzCydRwk8gDtEmpo6gLhcwzC8Y9NwUy8cWMp6OPUeD8ZYu0tK6rLC0WLgIe16ZMR3
-         WZGQ==
+        d=gmail.com; s=20260707; t=1796993752; x=1797598552; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9F/6QI8rc4stAdhJcod2nE9uK9lRY8qS/OWE0HHoOrk=;
+        b=xQwz8XvTGt3sk2pc3iZgbx6b8tih3SIivUgFLMNqH6z+vgu722n/+CrLhvEcKK5rco
+         ixzmWva1u1+EFiWX8RAzQrIrilrq/w5AzwdLfShi/q7TQrsyjuWFeFpIIqi/z5fz7IZr
+         DjMN2HRXKZ8ikMA5vU2Wx+rWic6oyyI7YVz3GChzBo4et/HodEbIkDF3jj9JrbJlxAbe
+         /FMLf0kgGPyoxfxS+Nexl+2La1P7YZR02kzLHBewqKJoNJR6wbR7BUI85KMQE8VnadAd
+         hQo2NNdJMX9IxgW4YOywi82+2MT86Nvc2nZczEF/JriW6GppdqswwQlNdPfTyUzo7O7U
+         Q4fA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796993745; x=1797598545;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=8bDuX6GSuxWlyl7Sy9TqqNYIfoplTYZRmG65ZHRw59g=;
-        b=Ws3vWJDa6/qQ0CAOxsA86G+tTYg3XvjxdBbq6pBeTM+XOkPLVI5VH9ZkmWNVzpKFuI
-         C1rlkfQiI1vzVYR7Tx2RAwPNce1VOrqYU1NS7wuXgb6cD2bOpIFcvYQvkO/IECsFbd1T
-         MiwnHbQF7o5jZo5o3Fu2gHzkHd/432hakoxdc/G84boagkuoDzt1ijJQL1Vs1kblWjUd
-         k2vp238L3EebD6oeUA4JDCOqGPBJ69nes4nOmpN/h/+zIZCUmF2LjemlrHDXZMue8a82
-         JnkbRgBX/02iyiIX8R8L+pU/GSaayREJhjF2mLWyWfZI0/QJid5NGVrxDNmWptGgVJVG
-         F/7g==
-X-Forwarded-Encrypted: i=1; AL+hErEBqZCPuqTF0sR52Z2eHJqhIiVnY0N3qSql37JhpX9h19GqclL8OT1+4LIqxAcxY9uAqSgpQEWWMYGQ@vger.kernel.org
-X-Gm-Message-State: AB4q+uH91y/+E40uBWz3C2L1A5W/I5CBjsJ0gx0H8o3gcbRQrT45KloY
-	XPizVapgLhHgVq0e9l5fRqMWTMmqXjS3zZJSSGUVvyKZ/5QVWppy1JRH
-X-Gm-Gg: AZFdTZccOkcf11/vb1gAKhznRZjEW9pgQE5EvgUAgaJ6/d9zS5glEfwVK8nw9AtpHvw
-	RROUfCBFdwEtunvjF1gMRNYPU8x/YiIvaG7iPSRUc1X6UTCoHaT+L6IAEsMwe8RY5hnhRGRfVan
-	7sJ2pC+f/77lfu2DeEtYI5qBHrJ0sOvyrZx/qtIxtRIWzBEPe0PztFD7ZOPTLbbngGwND51RQLe
-	TVUjY0rwfQbNZac8UWxJDQJqPH7kTMAoRdSGIQeiLYubnRtGMM/VCqDCy+ZWQ4RJcau7LOJEDZs
-	RGREsYJVAyYv/NdXpCo67FFpjc1q0zITPyhMs7/FkRAls43gx/j//iO6gWpMPgsFDVv7s3lDPkV
-	xIMtmukUoJkNhACJh0oP8e0k8zHvrMeWVoeEWW5CNlodVUneRPjZJIqFTKUisZMJaLIYECg2mR+
-	xWPy6bYtvIohVmn7UPFQWnMZloT1tqbOfg++z3EfVvo71aBUai4U6zYo0WLjEuJIzlP5kAlWbeG
-	f7Ua9G7PfwS4oqs5au5asDzFT2Fyp67GJXSwcO7PImuq//OotdjvKeX4zwMnht+/XyvN0pZECKX
-	8k9aVi9pAPAI13x26yvSeSyHsocHAg==
-X-Received: by 2002:a17:902:b90c:b0:2f4:659:860c with SMTP id d9443c01a7336-2f47bb0ffabmr20751055ad.12.1796993744372;
-        Fri, 11 Dec 2026 04:55:44 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796993752; x=1797598552;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9F/6QI8rc4stAdhJcod2nE9uK9lRY8qS/OWE0HHoOrk=;
+        b=ndBMK7tGJVuZAE1U4dEU5pf/Urm7U0bX/e8G47CxWJIXMAjWWdpTh/Yg3EZHbD3IEe
+         dcjhUez1eRoA532xDXkYHHOjwD/cSDH9Q/Lp65qs/P5T5Vk92WXF83QM5aEAk4tglEXL
+         Q3oAnn807YaatlOyhAyeu8JKRRV7rSfvx+DEnnNHcZCWYWCuH+7JnKnB5q3O/g7jYOyI
+         1AUB8Apby2Ave68UMjfTWjJpfcVHoKQuqJWcLwzh7zx3z8OFDoS+h0fCLLmsvyhxebIc
+         +XnYxMod8Ai6EUFwNdCOaMhvOYLSTU2ccd0AKaoum5RiGOkWVrItcUvXrJfPR9GWwWg+
+         OMpw==
+X-Forwarded-Encrypted: i=1; AL+hErHrXeCTZw3TrRee1cqgVS5J+TbsQhwPVD+XhVqDjDeUjAik2gTrkqEu485+UCcCOrJiUxD8nSYiKJJI@vger.kernel.org
+X-Gm-Message-State: AB4q+uGg3BnySWPRB/OfzGfFPU0Ur3DetdAq4MF8gsY8aq2Whxrv10a7
+	+GPUZQqFstqITsZmaD7KpDki32oEltzo1U4wFwIYnJBXlq4zkQ4/idmW
+X-Gm-Gg: AZFdTZe/g7zSPbx/3FfonF9Ycqf4pp4Eq4AjpWqSSbSoIHlnH97s3K67SFPiH2AKLwu
+	kAabQecFyOppUuoX8wp2wUaQZAJRNW6OqlxyC1H7cnNPo+ndnabwqnmvZQaHShzbqyzCAMnmhIV
+	ptA+rZWxYyUh3KQ8w3Pp93kR4jfxmh9Z2pKkppe328WGDFJI7anmR3Bo1+XvTO0XMtDke3rFC9H
+	YaoOY83md+IoIduQYcMV22+v/AmuXU8CZwv7bZHEwsmKNviaIAx6SKM/tjipHurxooAPRDdg0Mj
+	XbeTpBZ1adqXFTehpQrNQHhz7QI46TWhvZ90dhURJd16L4CkSFAlHSbl415m0CHb/Nt8erqlBmk
+	PPbZsKYIMm/Rfss46S4tYW1P1BEcSEeaRq3MVtRwLl/g7IuXK9ppj5j7kLQ3WmSE0CZwkNvdjYf
+	e61sd2y9CJun7CNYTZwqKN4TGl5SH0THOvjz9bsulCge0V0SN0cy6zoUy6xAskWY79owbDH5rl1
+	d6m5sUkx1id91biezGnT9sNIjPhcUI1vrhCoW+aANGgBaRIiEml7lBZxv9goT/A4kbY7KcJo4am
+	GEmy7y/i6TcVACRvCKT1MXurRhxhlHKkyOcIJSKOK42i6JQN1Kk=
+X-Received: by 2002:a17:902:f601:b0:2ef:f2b9:d1ea with SMTP id d9443c01a7336-2f47ba0eaf2mr26555075ad.39.1796993752267;
+        Fri, 11 Dec 2026 04:55:52 -0800 (PST)
 Received: from [127.0.1.1] ([150.117.174.129])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9909d8sm17664545ad.29.2026.12.11.04.55.36
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9909d8sm17664545ad.29.2026.12.11.04.55.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 04:55:43 -0800 (PST)
+        Fri, 11 Dec 2026 04:55:51 -0800 (PST)
 From: Gary Wang <is0124@gmail.com>
-Subject: [PATCH v6 0/3] upboard pinctrl support for device id INTC1055 &
- INTC1057 & INTC105E
-Date: Fri, 11 Dec 2026 20:55:29 +0800
-Message-Id: <20261211-upboard-pinctrl-add-intc1057-intc105e-support-v6-0-fbc3c9808073@gmail.com>
+Date: Fri, 11 Dec 2026 20:55:30 +0800
+Subject: [PATCH v6 1/3] pinctrl: upboard: fix I2C pinmux-select set CPLD
+ GPIO OUT not function mode
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -94,11 +94,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAMHyG2sC/5XNy2rDMBCF4VcJWneKZnSxnFXfo2Qh65IIEsvIj
- kkJfvcqgYDxzrs5s/j+JxtDSWFkx8OTlTCnMeW+Dv11YO5i+3OA5OtmxEkjkoT70GVbPAypd1O
- 5gvUeUj855Kr5HAHG+zDkMkEwTSd5QKGVZNUcSojp8e79nuq+pHHK5e+dn/H1/ZTEztKMQBBJE
- NkWtdH+53yz6frt8o29SjOtdbVXJ+DgDG/aaKLSbdzqYq3rvbqoukEvlGs7S1JvdbnWzV5dVp1
- TyxuMEhuvtrpa6YLv1VXVyVmUkncyKLfWl2X5B5lW22piAgAA
+Message-Id: <20261211-upboard-pinctrl-add-intc1057-intc105e-support-v6-1-fbc3c9808073@gmail.com>
+References: <20261211-upboard-pinctrl-add-intc1057-intc105e-support-v6-0-fbc3c9808073@gmail.com>
+In-Reply-To: <20261211-upboard-pinctrl-add-intc1057-intc105e-support-v6-0-fbc3c9808073@gmail.com>
 To: Andy Shevchenko <andy@kernel.org>, Linus Walleij <linusw@kernel.org>, 
  Thomas Richard <thomas.richard@bootlin.com>, 
  Andy Shevchenko <andriy.shevchenko@linux.intel.com>
@@ -109,66 +107,50 @@ Cc: Daniele Cleri <danielecleri@aaeon.eu>,
  stable@vger.kernel.org
 X-Mailer: b4 0.13.0
 
-Add support for "UP Xtreme ARL","UP Xtreme i14","UP Squared Pro 7000",
-"UP Squared i12","UP 7000" and missing groups and functions data for 
-INTC1055 & INTC1057 & INTC105E.
+The CPLD I2C pin mode setting through pinmux-select is not correct.
+Should be set UPBOARD_PIN_MODE_FUNCTION on AANT0F04 devices.
 
-Fix pinmux-select set CPLD GPIO OUT not function mode for I2C pins
-on the AANT0F04.
+Change UPBOARD_PIN_MODE_GPIO_OUT to UPBOARD_PIN_MODE_FUNCTION for both
+i2c0_grp and i2c1_grp. Additionally, replace the check variable `mode`
+with `modes` to prevent the value of `mode` from being 0.
 
-There are no compile-time dependencies for each file, all pin groups 
-functions data will forward to set default when pinctrl upboard probe.
-It shows an error when run-time dependencies are not mapping to right
-groups and functions.
-
-The pinctrl-upboard is provide additional driving power and pin mux 
-function through native SOC pins->FPGA/CPLD->hat pins for flexible board
-level applications. it's probe from ACPI device id AANT0F01 & AANT0F04.
-
-[1] https://git.kernel.org/pub/scm/linux/kernel/git/pinctrl/intel.git/log/?h=for-next
-
-Note: this patch must be applied to [1] for testing functionality.
-
+Cc: stable@vger.kernel.org
+Fixes: dca2f73cf19f ("pinctrl: Add pin controller driver for AAEON UP boards")
+Reviewed-by: Thomas Richard <thomas.richard@bootlin.com>
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 Signed-off-by: Gary Wang <is0124@gmail.com>
 ---
-Changes in v6:
-- Remove Intel pinctrl patches, already applied in v5.
-- Separate pinctrl upboard each logical change into a separate patch.
-- Link to v5: https://lore.kernel.org/r/20261130-upboard-pinctrl-add-intc1057-intc105e-support-v5-0-2ca1440b4e5c@gmail.com
+ drivers/pinctrl/pinctrl-upboard.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-Changes in v5:
-- Update the fix patch to use `if` statements for improved readability.
-- Link to v4: https://lore.kernel.org/r/20261128-upboard-pinctrl-add-intc1057-intc105e-support-v4-0-029071f417d5@gmail.com
+diff --git a/drivers/pinctrl/pinctrl-upboard.c b/drivers/pinctrl/pinctrl-upboard.c
+index b9af6dd93c34..bb0fd404f2b2 100644
+--- a/drivers/pinctrl/pinctrl-upboard.c
++++ b/drivers/pinctrl/pinctrl-upboard.c
+@@ -289,8 +289,8 @@ static const unsigned int upboard_up_adc0_pins[] = {
+ 
+ static const struct upboard_pingroup upboard_up_pin_groups[] = {
+ 	UPBOARD_PINGROUP("uart1_grp", upboard_up_uart1_pins, &upboard_up_uart1_modes[0]),
+-	UPBOARD_PINGROUP("i2c0_grp", upboard_up_i2c0_pins, UPBOARD_PIN_MODE_GPIO_OUT),
+-	UPBOARD_PINGROUP("i2c1_grp", upboard_up_i2c1_pins, UPBOARD_PIN_MODE_GPIO_OUT),
++	UPBOARD_PINGROUP("i2c0_grp", upboard_up_i2c0_pins, UPBOARD_PIN_MODE_FUNCTION),
++	UPBOARD_PINGROUP("i2c1_grp", upboard_up_i2c1_pins, UPBOARD_PIN_MODE_FUNCTION),
+ 	UPBOARD_PINGROUP("spi2_grp", upboard_up_spi2_pins, &upboard_up_spi2_modes[0]),
+ 	UPBOARD_PINGROUP("i2s0_grp", upboard_up_i2s0_pins, &upboard_up_i2s0_modes[0]),
+ 	UPBOARD_PINGROUP("pwm0_grp", upboard_up_pwm0_pins, UPBOARD_PIN_MODE_GPIO_OUT),
+@@ -710,7 +710,10 @@ static int upboard_pinctrl_set_mux(struct pinctrl_dev *pctldev, unsigned int fun
+ 		return -EINVAL;
+ 
+ 	for (i = 0; i < grp->grp.npins; i++) {
+-		mode = upgroups[group_selector].mode ?: upgroups[group_selector].modes[i];
++		if (upgroups[group_selector].modes)
++			mode = upgroups[group_selector].modes[i];
++		else
++			mode = upgroups[group_selector].mode;
+ 		if (mode == UPBOARD_PIN_MODE_FUNCTION) {
+ 			ret = upboard_pinctrl_set_function(pctldev, grp->grp.pins[i]);
+ 			if (ret)
 
-Changes in v4:
-- Add an index for ish_uart.
-- Update the fix patch using a better approach.
-- Link to v3: https://lore.kernel.org/r/20261126-upboard-pinctrl-add-intc1057-intc105e-support-v3-0-81d35c9ba246@gmail.com
-
-Changes in v3:
-- Update detailed description in the cover letter.
-- Update fixes patch detailed commit messgae.
-- Correct the I2C group mapping names for the UP Squared Pro 7000.
-- Link to v2: https://lore.kernel.org/r/20261125-upboard-pinctrl-add-intc1057-intc105e-support-v2-0-c8079f8f569f@gmail.com
-
-Changes in v2:
-- Add missing SoB.
-- Fix CPLD I2C pinmux-select by good method and update commit message.
-- Link to v1: https://lore.kernel.org/r/20261123-upboard-pinctrl-add-intc1057-intc105e-support-v1-2-f2322a91686d@gmail.com
-
----
-Gary Wang (3):
-      pinctrl: upboard: fix I2C pinmux-select set CPLD GPIO OUT not function mode
-      pinctrl: upboard: rename a struct variable name adl-->upxadlp
-      pinctrl: upboard: add device id INTC1055 & INTC1057 & INTC105E based UP boards support
-
- drivers/pinctrl/pinctrl-upboard.c | 111 +++++++++++++++++++++++++++++++++++---
- 1 file changed, 103 insertions(+), 8 deletions(-)
----
-base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
-change-id: 20261124-upboard-pinctrl-add-intc1057-intc105e-support-e87b40e13654
-
-Best regards,
 -- 
-Gary Wang <is0124@gmail.com>
+2.43.0
 
