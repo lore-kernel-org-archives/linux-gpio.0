@@ -1,112 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796984058;
-	b=IaodN4AksKiG19WQ2X7NKkuax9PGCrnw1OAYpkmw2CcG++lBAonBXGLAFtchUEmGPG4P
-	 mMEL7MDMiW+NJl8P8aozTJ9nouAC5EipwdDHPD/vvNEYSQJLxzDT7NOZ+sCTP7BMyx/Am
-	 NhYB8ZgaQyRLCroX60XHcI1GQoeVNVpEbg18EWISDlzvZ4b604QlYzpLjwFU6U6RS8CtS
-	 6O7uD4hYlsPtubohhGIpYGrzzbiI7AWjEzfENONSF6/oi5jhijV3kdTXm/WG9fIHlWcBl
-	 z9AmbhviANZLXgRzt5jHbzDmAQ/9W8ikkKHyK5RqCOjbb9Rm22hHEES5efrJftBv1Tg==
+	t=1796984299;
+	b=tZ8EO2JIUL61hoKKMbn1TqFpKPQuA+2ku/2t84yn2A3sjdmbb3iBPiDruuTEbBOiJPdQ
+	 eGmQcb6h2apVM7CCpkWb17XiyQ8BknJpOjdm0QqDeXu42t5X/uUMxRP26QibjEzHbjJKS
+	 T35CYWqExMza1MSlgFG+IzKf6NIrMaADFGwXRK+6ISbfa7XSFLok3tIIOaTokNfqUvxun
+	 M++pMLIJknnGCjpZLwdQSTzXv1RMIbQ4QWudxxklS34BmHQL1vC8cky6YcoyNY99QaYdh
+	 bHiWxde9WvR+Noh1zncZz2Iq7Q2Y9zIVgCZem0lPASk/aPXY50ai1RpVpgw9JpWy25w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984058;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=PwpTCDdAxJudHocFdhwCLI7yux2DwoTmuGYGN5ppWK4=;
-	b=gSfeEg9YcPBog9UmUiLN6RZ930nRpxdY/hTdUD5+ddxCIcR9ywp14BkmGN6TcwmPvI0a
-	 B5TcI0Us1UBuzpLwWHkOiIAARhZmPN3tVIeLm+0H7N3wly4oV/6pXJI1nRfEirsR1rf2d
-	 lNKoex+A6WgAydySUIZCNB5KiDdaTuj1XzcgMDMc/7L1BBJLqK+MLErSn/wSxWaKDcMI+
-	 II/E6Lc5E7aoDq0CoHsmhRiU34UTJd1Cm/p+NSDoF6XE7lKbdDK4IvGIrF6mpbXUX4Itv
-	 oh7bnPIg8cxPmCzsOEK2iR5HTU4IVeiVN6ssTDRF6kKkfN/hacg+6KnPvVDb0NKxKrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984299;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=H4ioUJvpkuzBpAQUIeVqpjpZoJCrVkgrY6mp3sfFFuo=;
+	b=e3Re5w9wamo+pio/tjCKkJQmc9O0U8ezd8CImvOyuzCU5DEe+utSbK1gCJADXx+Z1Muw
+	 AZdajb1+nGo+4pP7mxN7hEwMq4TJwToAB37RXJcD9/IrrbgmDXcJFZNyFWLcz8nqVbypv
+	 F1GDvk20CqLxtDsA/uTNLEwlEgs/oHHM3GdFBg8soonRSzjq+LscbFCkYf2+8TyLQwagR
+	 NsDniPfhd3xQq3tR70/2T/IlpYO5HklDVXmAKewh9Nhr09jhQcRMkFTPeOAXVFoevpmZk
+	 x2Zs2UxAvvOMMlm2Utwf/+IQ05qHl4Ahg6AzdRd0F3eSCX5E/xdTtruW+4Q3kdz263Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=itJNDKBq;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gn9zeDDL;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+e9lH+Z;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62734606A31D
-	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 10:14:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62734606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3318606A325
+	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 10:18:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=itJNDKBq;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gn9zeDDL
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8p5dd1483843
-	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 10:14:17 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	PwpTCDdAxJudHocFdhwCLI7yux2DwoTmuGYGN5ppWK4=; b=itJNDKBq202q0R06
-	cqF8WlMbCT6wpoWaC6xnaRLIMJABXeDOim9dhtZL4+EBpKPSJ0OLKHTxiBU+krGz
-	XnPpmbCk0x7gbgsSdf0PBlsUs9EsHUjc3KmDn+zM/egRW5n/+QI9x7xYyuhM3HGT
-	/xJX74JQQZ07i3zDbobKP63SCD7lmSQp5B9jYH1Ijy4zndkgGXnKS1ZKAzaxbdca
-	uNTYOn/8nCFiG7jCZ9aIiPwJDWaWCaWQx1HOH3aPvnhMJZl8RTuC6hOuAfTfImJ1
-	Win1puo60tJTr2vcaRWSCg+snf6Uw9M0tXK9zUMl227c71lYdsB12fbAEVwNp6nS
-	snqcZw==
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbukgtmk-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 10:14:17 +0000 (GMT)
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55e8d663d7aso27632361cf.0
-        for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 02:14:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796984057; x=1797588857; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PwpTCDdAxJudHocFdhwCLI7yux2DwoTmuGYGN5ppWK4=;
-        b=gn9zeDDL2hZ/3C3fQxNPcU75+tNETP8oM1CEP9hT8BCeB6oTNgFdKM4zQLrLDu6IH1
-         yTOX37MbpvZfo217O9XAyg3Avs5qvyFGUVfim6kSZY4xhOCkddfCuHjYRwIR/u12eIum
-         EzJl29mA4X+a9bNfkVdt5ih06q/hHqJEHUPTQSOibHZHdWCMge7IcLxdTyr5y05hKCuO
-         26/VPJS2smrOfY3mCMGz/snfvr3+arjN2Ql5a/i48ZK1VPC6GDVffA37KBI9X+rcsygM
-         yzXW4m5MQ7zglD8Ftb33uwq5QpjY9zMXsA+UOEeMmo5jnBD4IBacle3CuWOc2BXfRiVH
-         wfTA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796984057; x=1797588857;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PwpTCDdAxJudHocFdhwCLI7yux2DwoTmuGYGN5ppWK4=;
-        b=Y9LHSWUIOXxhsAZYPKf23JWAW8n79I0LlQseifrz4Av/lwGKX7X9rxp4XDcVPmG3v6
-         /lbaQazrnZ4lNKoyzGrgh3oTb3OoLe3LnaCCnkoHcORBCjqoYUVeDWTX53yWybPa+6Ad
-         C/VVKiPEwWB5W63U1TuncgEVk9gqC262S0ty9m3yK5TPKbXgMribTT5TcaoaJe6tA+LA
-         IMqtvb4a7Vs+1CAqmB2BTZvNQrZtrDwiON+KL6jGcZDBtLtt0eTmcBuFTSDAIwfltADr
-         Y+LVKuXPEbE0RVkqs01toxCvdgr9lq50sRMm6x8WM8OokNPgsOMBEYWS2MAJt43xzjKv
-         VWCQ==
-X-Gm-Message-State: APuU4Z/B/jMn7YsimYB8r4b9IHxEmAcv5Bjosikz2ggWExW7MgxUxHJK
-	HulG2BrV/n7UhCEeEut41ZvlbCHv1WDGJHCepCdyfJjuk4Wb64ZbgzHuJ09jEW0EmhyUXZ5R8Ae
-	k3dj/bMxVramL/HKDTi1BqZ1fUgmNopFKtpJdi7dMPCbR22P12I5rF9HjGsbhp8Mt
-X-Gm-Gg: AZFdTZdXkY1BwmcMFb+9VdlcnStjGZYPuGh9+GPJTMzlyUZlqwFdALzckBJ/Cd3T1al
-	QfVplr6+MMnVGDft+BzMoKHbwNVxz6Mk8fuik7NfrRWWNMGq2fYPxeMJ46Ze7TVTQeLZGRiVft7
-	1086ClAn8inR6osWDlko+s2ZI+ndpVqMRXr4XfeBpHriV1D9767gVz/b5DnKiYe6SEXeE+Ty4Xk
-	fZXl+LzrTj2jMGVLF9mSu6b1dFMnHb90ceFGwLeHhFJ4Gv15U37w+PQHjOeDJwMvuF4NsLdFaYa
-	PV26/39qFzkASF8YW4dUMuWMVaZ2mrOuK/8iQIDL5QZNjKiQXAWD7lzb1R7ItL8WjunEIXBJq6X
-	WyQ1mfSeM1XWmJVbXAV+ntp1G+iJcD9gUTK/K6piyz1K0yfneXYNuIacnb9rU5YCDpw7+yqLIm1
-	yajoOrRUtSq8yK50tXlHp5sAYZVHTItksQmZjdhqIzbZ7BtOaq18pn8NOjBQFckGwqZd6NT4FPI
-	w==
-X-Received: by 2002:ac8:5f83:0:b0:536:6586:4f93 with SMTP id d75a77b69052e-55e990c8691mr39764021cf.42.1796984056853;
-        Fri, 11 Dec 2026 02:14:16 -0800 (PST)
-X-Received: by 2002:ac8:5f83:0:b0:536:6586:4f93 with SMTP id d75a77b69052e-55e990c8691mr39763581cf.42.1796984056195;
-        Fri, 11 Dec 2026 02:14:16 -0800 (PST)
-Received: from brgl-qcom.local (2a01cb1d00dc7e0089167b9b97a26c96.ipv6.abo.wanadoo.fr. [2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27bc1a66sm30881625e9.1.2026.12.11.02.14.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 02:14:15 -0800 (PST)
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 11:14:10 +0100
-Subject: [PATCH v2 2/2] Revert "gpiolib: remove redundant callback check"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+e9lH+Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BDD81F0093B;
+	Fri, 11 Dec 2026 10:18:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796984299;
+	bh=H4ioUJvpkuzBpAQUIeVqpjpZoJCrVkgrY6mp3sfFFuo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=F+e9lH+ZtdQ6kJk0uSDRJaLiBSvODmPqlW9y/6MtdfMuwuc9/+1upPB1OjwLM+yGH
+	 L0XanWpSJ+gTY8yFXn+2ymwvZxuvYCqSg/+TWETnvaIvwCS9KaNEIdVYXBvhFjoWSK
+	 m31vFiOgLpzz2sgl38k288GXJ8N+TVUdy++SCkzjzU7hYzAuYQjYT+7GymVYf1v/ZB
+	 qX4O272NXv3CEivmKAQrB+iqzbizQ6sqv6eYbVI4TDVPddMm8fBsueZgs22tpXHaHA
+	 ITrY7Zd5JKp6p1DnlGKKgRLfoybsPpslfePW9S32iFVRMt4bzK9nKp0St9UwQoQGbU
+	 /8ZErlQWp9GWw==
+Message-ID: <sashiko-outbox-263074@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 3/6] gpio: pca953x: Re-check level-triggered lines
+ after their handlers
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexey Charkov" <alchark@flipper.net>
+Cc: linux-gpio@vger.kernel.org
+In-Reply-To: <20261211-pca953x-level-reenable-v3-3-5faa8dccbddb@flipper.net>
+References: <20261211-pca953x-level-reenable-v3-0-5faa8dccbddb@flipper.net>
+ <20261211-pca953x-level-reenable-v3-3-5faa8dccbddb@flipper.net>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -116,109 +61,157 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-gpio-get-dir-no-warn-v2-2-6da3cbf3896f@oss.qualcomm.com>
-References: <20261211-gpio-get-dir-no-warn-v2-0-6da3cbf3896f@oss.qualcomm.com>
-In-Reply-To: <20261211-gpio-get-dir-no-warn-v2-0-6da3cbf3896f@oss.qualcomm.com>
-To: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
-        YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
-        Kent Gibson <warthog618@gmail.com>,
-        Alexander Shiyan <shc_work@mail.ru>,
-        Alexandre Courbot <acourbot@nvidia.com>,
-        Andrew Jeffery <andrew@aj.id.au>,
-        Russell King <rmk+kernel@armlinux.org.uk>,
-        =?utf-8?q?Marek_Beh=C3=BAn?= <kabel@kernel.org>,
-        Arnd Bergmann <arnd@arndb.de>,
-        Jonathan Cormier <jcormier@criticallink.com>,
-        Andy Shevchenko <andy.shevchenko@gmail.com>,
-        Jerome Neanne <jneanne@baylibre.com>,
-        William Breathitt Gray <wbg@kernel.org>,
-        Michael Walle <mwalle@kernel.org>
-Cc: linux-gpio@vger.kernel.org,
-        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-        stable@vger.kernel.org
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1419;
- i=bartosz.golaszewski@oss.qualcomm.com; h=from:subject:message-id;
- bh=kOMbdiwUtbmyWtR8sNTXNKJcZAVk0EZXdC1UrSPTXjI=;
- b=owEBbQKS/ZANAwAKAQWdLsv/NoTDAcsmYgBrG8zz+wXO0DDLr2p4NEErfIFosHy1O6/oUbXdM
- Czf0RrAYSaJAjMEAAEKAB0WIQSR5RMt5bVGHXuiZfwFnS7L/zaEwwUCaxvM8wAKCRAFnS7L/zaE
- w7ETD/9+cZiih7MY4d0bNtzW8aOPyQOXxRmk+RjksTSSgMp3G9yVS6J5oKSTIW/KT47u4jKZGro
- sHBbIGVEkYqBdXJvp//Ta/UFoYPcrTwd+XeP4DiW10sWUmrUplhNnZb5dOUkoxEehHi3NHy7HsL
- /z43IbpN1i7XkWuH25C/Ph90ZkuGOHdbfGJm8QfaFrUNDl5kSi9ca9HL9T5JMw2nmTwWAi3slLM
- DyGwu1ZSZ1dP5zx6AbaOtdpUByzJX2ovOO/2wB1csjADTy4+awDawB9p/fmdBgsOGVGnSJW7hDq
- CR+y71dj1eU6I6ZidrJAe7LXUfrIP8l6wM9GXBDss0STfNmElVy22FP5zFTBe6ORScRRDP2C8yX
- gyIpXjYsuIf4E9JyVvRjwemjzp+gr9H5AjivMCYHLKG0l4Zh0x8w0fiy0pePgGnmcUrzsSSWBl3
- CzGPu2GGCyQDw/HBkx57XImWS9XaptAR9riqQV5xqMNgQDIdpbQnUclQeV3cLLr2Vlu7oXC4Vlr
- HthVlGzUdybrX1qKcqiYdbUCEz5/E973EuU5Yqsx/LqvbMLdfLkpjppPfpPBfXrmHYBqj/5r45k
- RxKrN2NVTV5meuROkgA8Fhwn3+RMCtxXR3OV/i3O2LfjO3ti30r7yM5c72N7NQudVTCVUIal1U0
- KR68zlOzfQIBBDg==
-X-Developer-Key: i=bartosz.golaszewski@oss.qualcomm.com; a=openpgp;
- fpr=169DEB6C0BC3C46013D2C79F11A72EA01471D772
-X-Proofpoint-GUID: D2kYMVisN8dh4VezPU1IaNd-DIJS8UV-
-X-Proofpoint-ORIG-GUID: D2kYMVisN8dh4VezPU1IaNd-DIJS8UV-
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0MCBTYWx0ZWRfX1Pt9zkRos/wA
- rjPetOZeF/29JQfbj1NElUlyJ9Sqwfs38sY202WBrHLUu6ss47ehKmAo61+ulmhkMhR+D5NmiDS
- 8RCFKpRuFaHR+5X/q40cbBke3gqN+TuqUvE56SSq48IsRn7s9pbH6Cc0EmzvndphbjuChqYaFAt
- oKgQmYJRO9eAXGlSg4sWvlkNXGyfAh47KQ5DeyGfuoYjDIU9C5o3I/e0ZNrtKPvdWkl3jlZM2lx
- nhitk1wdbUig2MT56FBlfIjPx+lu1E/lBLtGa41a/XzU2wDak8VywManrsopqLXZWixgH5qjYBn
- 9DZ1lx+koraoOvsLNL6fI9pSwcbmMNeWJHrWnkaCI4DJV9v4lorC4f79n0eySMLUhEloUj0wzBI
- FgTTQh1S9sgMou5ssSjBTjurqG1MiY2+fAkMWSRsVPFkKvvsLlmtlpbHo0zUcQFTm1AzZv4t48P
- 0OvICH57lzcXC2x5A0g==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0MCBTYWx0ZWRfX07A1TBEoWKEN
- ogycZhMojM2fofZguMXBci180VnMvJDxvsE8BcAGo+dDW8nFBQ5FjuYVrFRUhS6DRbV1NDC1kci
- Xz7gSKkrVVYrrLE0WF3ueRIt8WNkcTs=
-X-Authority-Analysis: v=2.4 cv=BNgmP1QG c=1 sm=1 tr=0 ts=6b1bccf9 cx=c_pps
- a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=JlS5jYRV6AchapvMYk8A:9 a=QEXdDO2ut3YA:10
- a=dawVfQjAaf238kedN5IG:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 priorityscore=1501 adultscore=0 spamscore=0
- lowpriorityscore=0 malwarescore=0 clxscore=1015 bulkscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110040
+Date: Fri, 11 Dec 2026 10:18:19 +0000
 
-This reverts commit 471e998c0e31206ff0eac7202b2659698cf9b46e.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] gpio: pca953x: nested rescan loop deadlocks parent
+  disable_irq()
+- [High] gpio: pca953x: unbounded IRQ loop starves shared peers and
+  stalls free_irq()
+- [Medium] gpio: pca953x: lost deferred level IRQ recheck on IRQF_SHARED
+  parent IRQ
+--
 
-It's become apparent that we cannot reliably provide the
-.get_direction() callback for all GPIO providers and external users of
-gpiod_get_direction() trigger kernel splats due to the WARN_ON() in
-gpiochip_get_directon().
+commit 2b5aac06eb4b7b7632595b220907bf21e686dd8f
+Author: Alexey Charkov <alchark@flipper.net>
 
-Restore the non-warning check in gpiod_get_direction(). Return -EOPNOTSUPP
-instead of the -ENOTSUPP used before, as the latter is a kernel-internal
-error code and can reach user-space via gpio-virtuser or gpio-shared-proxy.
+gpio: pca953x: Re-check level-triggered lines after their handlers
 
-Cc: stable@vger.kernel.org
-Fixes: 471e998c0e31 ("gpiolib: remove redundant callback check")
-Reported-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-Closes: https://lore.kernel.org/all/20261205165253.4264-1-25031212351@stu.xidian.edu.cn/
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
----
- drivers/gpio/gpiolib.c | 3 +++
- 1 file changed, 3 insertions(+)
+This commit loops inside pca953x_irq_handler() to rescan inputs while
+handled level-triggered lines remain enabled, stopping when the parent
+IRQ is disabled and re-waking the IRQ thread on resume.
 
-diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
-index e0262281116a881b21613014b334727915321514..2d64bda6748b549cd230cf57b10b92a29d09295d 100644
---- a/drivers/gpio/gpiolib.c
-+++ b/drivers/gpio/gpiolib.c
-@@ -487,6 +487,9 @@ int gpiod_get_direction(struct gpio_desc *desc)
- 	    test_bit(GPIOD_FLAG_IS_OUT, &flags))
- 		return 0;
- 
-+	if (!guard.gc->get_direction)
-+		return -EOPNOTSUPP;
-+
- 	ret = gpiochip_get_direction(guard.gc, offset);
- 	if (ret < 0)
- 		return ret;
+> diff --git a/drivers/gpio/gpio-pca953x.c b/drivers/gpio/gpio-pca953x.c
+> index ef560a802ecdb..28b3ec2d0061a 100644
+> --- a/drivers/gpio/gpio-pca953x.c
+> +++ b/drivers/gpio/gpio-pca953x.c
 
--- 
-2.47.3
+[ ... ]
 
+> @@ -1064,17 +1085,70 @@ static bool pca953x_irq_dispatch(struct pca953x_c=
+hip *chip, unsigned long *pendi
+
+[ ... ]
+
+>  static irqreturn_t pca953x_irq_handler(int irq, void *devid)
+>  {
+>  	struct pca953x_chip *chip =3D devid;
+>  	DECLARE_BITMAP(pending, MAX_LINE);
+> +	bool handled =3D false;
+> +	bool stop;
+> +
+> +	/* The chip only interrupts on input changes: rescan while levels stay =
+active */
+> +	do {
+> +		bitmap_zero(pending, MAX_LINE);
+> +
+> +		if (!pca953x_irq_scan(chip, pending))
+> +			break;
+> =20
+> -	bitmap_zero(pending, MAX_LINE);
+> +		/* disable_irq() waits for this handler */
+> +		stop =3D handled && irqd_irq_disabled(irq_get_irq_data(irq));
+> +		if (stop)
+> +			pca953x_irq_defer_levels(chip, pending);
+
+[Severity: High]
+Can this deadlock disable_irq() on the parent when a PCA953x expander is
+nested behind another threaded IRQ controller?
+
+When nested, pca953x_irq_handler() runs synchronously inside the parent's
+IRQ thread via handle_nested_irq(), and irq is the child nested IRQ.  If
+the parent IRQ is disabled (or suspend_device_irqs() skips the nested
+child and synchronizes the parent), IRQD_IRQ_DISABLED is only set on the
+parent descriptor, never on the child:
+
+Parent IRQ thread                   Caller / suspend
+handle_nested_irq(child_irq)
+  pca953x_irq_handler(child_irq)
+                                    disable_irq(parent_irq)
+                                      IRQD_IRQ_DISABLED set on parent_irq
+                                      synchronize_irq(parent_irq) <-- hangs
+    irqd_irq_disabled(child_irq)
+      -> false, keeps looping
+
+As long as a level-triggered line on the nested expander stays active,
+stop stays false and the parent's disable_irq() or suspend hangs
+indefinitely.
+
+> =20
+> -	if (!pca953x_irq_scan(chip, pending))
+> -		return IRQ_NONE;
+> +		handled |=3D pca953x_irq_dispatch(chip, pending);
+> +	} while (!stop && pca953x_irq_level_enabled(chip, pending));
+> =20
+> -	return IRQ_RETVAL(pca953x_irq_dispatch(chip, pending));
+> +	return IRQ_RETVAL(handled);
+>  }
+
+[Severity: High]
+Can this unbounded loop hang free_irq() on a sibling sharing client->irq?
+
+pca953x_irq_setup() requests client->irq with IRQF_ONESHOT | IRQF_SHARED.
+When a sibling sharing that IRQ calls free_irq(), __free_irq() sees
+desc->action is still non-NULL, so it skips irq_shutdown() and never sets
+IRQD_IRQ_DISABLED.
+
+__free_irq() then waits in __synchronize_irq() for desc->threads_active
+to reach zero while holding desc->request_mutex.  While a level line
+stays active, pca953x_irq_handler() never returns, hanging free_irq()
+and blocking further request_irq() or free_irq() calls on that IRQ.
+
+Because irq_finalize_oneshot() only unmasks the shared parent IRQ after
+pca953x_irq_handler() returns, the loop also starves sibling devices on
+the shared line (and sibling lines on a parent expander when nested).
+
+Since irq_thread() runs at SCHED_FIFO priority, a stuck active level line
+also polls over I2C continuously under chip->i2c_lock, starving
+normal-priority I2C and GPIO users.
+
+[ ... ]
+
+> @@ -1418,6 +1496,9 @@ static int pca953x_restore_context(struct pca953x_c=
+hip *chip)
+>  	if (chip->client->irq > 0)
+>  		enable_irq(chip->client->irq);
+> =20
+> +	/* Any re-check deferred over suspend */
+> +	pca953x_irq_level_recheck(chip);
+> +
+>  	return 0;
+>  }
+
+[Severity: Medium]
+Can deferred level-triggered interrupts be lost when client->irq is
+shared via IRQF_SHARED?
+
+When expanders A and B share client->irq, both suspend and desc->depth
+reaches 2.  If A resumes first, enable_irq() only decrements depth to 1
+and leaves IRQD_IRQ_DISABLED set, yet pca953x_irq_level_recheck() wakes
+A's IRQ thread right away:
+
+Resume                              Expander A IRQ thread
+pca953x_restore_context(A)
+  enable_irq(irq) (depth 2 -> 1)
+  irq_wake_thread(irq, A)
+                                    pass 1: scan + dispatch (handled =3D tr=
+ue)
+                                    pass 2: scan clears hardware INT pin
+                                      irqd_irq_disabled(irq) -> true
+                                      defer levels, set A->irq_level_recheck
+                                      return
+pca953x_restore_context(B)
+  enable_irq(irq) (depth 1 -> 0)
+  irq_wake_thread(irq, B)           <-- A is never woken again
+
+A's active level line then stalls until an unrelated input on A changes.
+
+The same stall happens outside suspend if any sibling sharing client->irq
+calls disable_irq() while pca953x_irq_handler() is rescanning: the scan
+clears the hardware INT pin and defers to irq_level_recheck, which never
+runs when the sibling calls enable_irq().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-pca953x-le=
+vel-reenable-v3-0-5faa8dccbddb@flipper.net?part=3D3
