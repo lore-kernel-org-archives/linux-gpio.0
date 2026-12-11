@@ -1,58 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796978978;
-	b=YbjYNBZoLpWPmB47f8t0agGBBN48LufS/FUrSnDUZlG0aPgIxO86jzUklgNw7woJLsjl
-	 g9zvT+TpmeTKSG5A3sLo47HIeT316Bv+jSD5w0ugpj5En0UkupIyIW0lHyqUmoCxalmDt
-	 IeFmYld0b8mdsTRNEUN5gcv6uFl5cGrEfyU8ZYhNqsX806JAs8HmuwHfluDeKSQ/tDaQn
-	 EqylUxpyhQS9G2sPzF1pUH/vpUbJfFKaYXXZDXlYX6VCqsGA8yKhPjPnBiQPBkM3qALoC
-	 ZzkvJTrBOI7ENP/OBhGMtvEQwLEU3inytOqRW+bpKBtL5L/eXpy5QKful2K7OvRky5w==
+	t=1796979142;
+	b=1Ytu+ueihVcy0TALaMf10bj2Uj7gvVG7lYloy80JbyW270Ceqb9GmAiaFGjTjKc9sZcq
+	 TFTjlmNqGCqUoNqsXVYPNVRXmh+gt1BtPxI2xjSlPd+pDTvkQk/Xnj2u6Qo0G5S1B/XxK
+	 3P+UqUmsfObphGHNBk6vwF2pX5Gy04dMfmLlC+LXMQddKYJD/UBGMF8T8Air6znQHWBj1
+	 1h3qp2xOxQH1Dho03KMuIFtSCN8Hocvqpf14fPaVPNmEKwe3PYI+pnidvkL9DFYe8G6az
+	 ACJfFbaulW6CSHt/jOBDaGcBnkJl2ja59IV7U67gk9m6pZBpGByalO+VDwNYJMUW9Iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796978978;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=S01FfXSvxvn6+Sn/yDITfKfBEow8fIGDMfjUWfvfkms=;
-	b=DM0jxwwhCzJJ7nkCDd4Tolrea02jm21re5ITFndUKVgNbAZjHvNbSQ1F901+Kg2S1qbd
-	 JzWZvXSWNHAdijL0L6QAsusUXR36VqOUD8P22VJmb5WFJvmyMlun19OtjkyjsRGXvmTUs
-	 v/tNWvNjTtrfEAceI96blhWktpsfhVTlPxjyr+/oYu1bjuKGz5FURBYiN+r6oICQors/Q
-	 8ZjVu76MDJtt6O60TiaZHRDmjkg/BknTt7qmcW1dkXWsXYgMbK6eFkWsq6Ayh1J2t3XWD
-	 2LYmuTn8RshJgZRSowwfR0QH8swOWNFVdNJQLrt/sHlX8lNLH4j9+usjrPe7jTkTAfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979142;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:
+	 Feedback-ID:X-SES-Outgoing;
+	bh=6yfR/z75LYhQDEPU548VknzwptsjBikZ0T9AP0lRKkE=;
+	b=haoKuXfp/QZHOfa0ssSF2PmWiUD+ozSFTNcVfZtQpEjWtqmj5Ey9v09OWy8H9mA5aH1/
+	 TzYc1umtoAfiFjaY6ENPMntZyooWPoqTEV0I+EeOek0sWJLhoq7Y0+eU14lKZLaiQPvLr
+	 69fmu4fJNIIzazpbUn2nPfYKTITlfzcvNFrn7K7EskETcNhamH/irmu6Nkt+CLIDD67mz
+	 RAVQX17Vn/CtIB+d7xTfGS0dplX53/qSjE7aRUwI+bsgADxTjoOvNyO7TKkwP3xkO4Gr1
+	 RpGXDSxHFL3EKixIJafgJsncu5UvhKP9FXWmY2As/dv56UKSdrGP5k41FH3OoFrg3Tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHbMaUI1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=chinamailservice.com;
+	spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com;
+	dkim=pass header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=DIVavHWS;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b="TYy54/T6";
+	arc=none smtp.remote-ip=23.251.234.1
+Received: from e234-1.smtp-out.ap-northeast-1.amazonses.com (e234-1.smtp-out.ap-northeast-1.amazonses.com [23.251.234.1])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 254AB606A68E;
-	Fri, 11 Dec 2026 08:49:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7844606A696
+	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 08:52:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7844606A696
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=chinamailservice.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHbMaUI1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A02371F0093B;
-	Fri, 11 Dec 2026 08:49:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796978978;
-	bh=S01FfXSvxvn6+Sn/yDITfKfBEow8fIGDMfjUWfvfkms=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CHbMaUI1mwoMFOnizwfiEZg8JEhNE8/P4QC+CtTZDSXetNBj8fK5FrObrgHLKYPar
-	 1+u9mFbbSRrMuTwDMf7u/NHHjWqbpEP1cp75sA2wQFmz2GIc9zmHKt9HQp6kfujoUe
-	 bmUcuBtpe2BuzRQjFc2sB9qNSclPPBbshgCDdjE4F5BIUqy6OE9zTLV1uMLc18GhT8
-	 Hy0X0iNCM8SLD6RuKKdABuz3LCaEyYfaV6YqqLU5eI0KUqNJoHVQLZyTYo08juL32y
-	 hOiVhKxATNhjZXEb1XpAtawBHpUG7Qw2rBVOQIMJ8hMcat3v9zI5+PILk2g3XTz2hv
-	 EfZ6uT56MrAeg==
-Date: Fri, 11 Dec 2026 08:49:34 +0000
-From: Lee Jones <lee@kernel.org>
-To: Linus Walleij <linusw@kernel.org>
-Cc: Bartosz Golaszewski <brgl@kernel.org>,
-	Janusz Krzysztofik <jmkrzyszt@gmail.com>,
-	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 5/9] gpiolib: Avoid undersized array bitmap in set
- fastpath
-Message-ID: <20261211084934.GE49569@kernel.org>
-References: <20261208143729.732005-1-lee@kernel.org>
- <20261208143729.732005-6-lee@kernel.org>
- <CAD++jLndicBW0MWF+=pun8xTW09bUX2re2C+E87BnO48gZOLeg@mail.gmail.com>
- <20261211084748.GD49569@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=DIVavHWS;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=TYy54/T6
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n; d=chinamailservice.com;
+	t=1796979140;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date;
+	bh=6yfR/z75LYhQDEPU548VknzwptsjBikZ0T9AP0lRKkE=;
+	b=DIVavHWSjEnYXNHP0t16YcJ0k0TCH22pHp47NETH/zZH/R4C57+ojqGpm6uPCqet
+	clM5gqv/S2URT6IrjpsxL0EzIKHsVwS7VDljBpBLWjyJP4ekFYhF+KvQbX8SpxqTCxL
+	GRRgoXxRLyiUDN7cllLol8xSU/O0kAiiHZdtirTid+u9KB82w9BQu3tQsHF2i1cvAm1
+	dCbEGjH1XSFKzcG+SIdFojRxsbfxqQLS9rSst93su2SEMne9zN43KvwaI+vbOYHj1U3
+	WbvoJJuTioBQa0v7tNiIKm9urcldr6Mg90oRAu8Pz9Ah3nwO6Exl3US/m8O+OVxAUTb
+	zlob3dFr1Q==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796979140;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
+	bh=6yfR/z75LYhQDEPU548VknzwptsjBikZ0T9AP0lRKkE=;
+	b=TYy54/T6WMg4/i/VH6QawLVCVAAlU+pl1w6tCrZi4OUWx24EP9so7IIO2LUL0IVS
+	VjLbf7RyPMjgVWOtdZ6X+5d7or+YoWSoWZ3+hXsOhouXq1PmW1PYL37NDNl8XErJT+2
+	wEb/K50ilaYE4p1CfqVvn0WJX1sqgVIDhx6NAZJ4=
+From: Customer Care <care@chinamailservice.com>
+To: linux-gpio@vger.kernel.org
+Subject: =?UTF-8?Q?Scheduled_suspension_of_your_AWS_account=E2=80=8D=E2=80=8D?=
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -62,22 +65,24 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211084748.GD49569@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Message-ID: <010601a2644da785-f571b30a-445d-4bba-be58-8ddaef0d7616-000000@ap-northeast-1.amazonses.com>
+Date: Fri, 11 Dec 2026 08:52:20 +0000
+Feedback-ID: ::1.ap-northeast-1.Ft7eluOYmSKQUkTcnI8PM+9Xat6Asi8qc1bS/8WgUkQ=:AmazonSES
+X-SES-Outgoing: 2026.12.11-23.251.234.1
 
-[...]
+Hello,
 
-> > You get the picture.
-> > 
-> > Something tells me this is easier to read and maintain.
-> > 
-> > Could you fix it like this?
-> 
-> Sure thing, brother!  Leave it with me.
+An unpaid balance on your AWS account has placed it in the suspension queue=
+. The suspension takes effect on 15 December 2026.
 
-Now the question is; would whoever is going to apply this like a
-full-set respin, or just this one?
+Sign in to your AWS console to settle the balance and remove the account fr=
+om suspension.
 
--- 
-Lee Jones
+Kind regards,
+Customer Care
+
+https://us-east-2-account-notice-4daf.s3.us-east-2.amazonaws.com/account/su=
+spension.html
+=E2=80=8D=E2=80=8B
