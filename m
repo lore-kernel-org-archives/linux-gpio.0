@@ -1,76 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796991402;
-	b=ezzuEe7FjjKsLWpClk6LSNhZfb7YNY6C0sVThoG4p3uZRZmiFA8xe0/zk6QIougC5CQn
-	 fPIssOU1t8FS8hSj4bqFC/c6PJ7sPKthvC2sgi1HhEqX3SOrmuKlaOsSXDe2v4dR9mnCl
-	 NUzYsAxlmJ5NPsIf8d+/kwvC0YR5FvOgU5QxOGaYwZVBby9bPjqIk5/N9tuyOFNan+ykv
-	 ZxVEtp4QZDn17SkqXYH9ytCUJHqfxm6QnTf8i8f6Jwn6Oc5RkGoPXzHEoJtbUtm9Degou
-	 EDqjCESg9LcjOatQMTwkQTbmSZZ2BOB+Vt7IsWKGq1J3G2NHQxG2nzUZKsvBNVxCOUA==
+	t=1796992537;
+	b=o6FXLvxAdwI6FLWXpV26Ize1/HfY9cPFIcSiinK+ozI5QmxoJ7VjWbK06MxOmWKIPf5R
+	 5kVwOlOT9zSQHNmvYsi3sjrxoEXvw8mXg0Gcxfz/2ejSCt8D/7H0MHk0RLeiqv8pTzc5u
+	 r9sMlfuBRDvAbMwRoB2SrznhBPDnbCKtEKDYo1oqZpx9D8vzWL+MRUQHV7EtfLI3WitD2
+	 T/jxPumby6132wr2BUqb1v5qkwZumV5xf8UxbN3g2DwAb9oC7YAjM/xpDh+FD4+RJzBGL
+	 MlhFlgjmbYds/7Ns81O/QKUfVEhicRcxLNbdoAi2PoJ6Kaeik+YK8K8GI4Bnd8Jytlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796991402;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992537;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=TtGDMxmq0Odw0KmaQDMIAO19+JCUpctbpWiIxeE7j5g=;
-	b=P9Lu4CY4WXvIE7boOJ3c8VBYu1odsyr9zWDYL9Rp8O5cBFHzYU4Xi+/7c5bdK3mf0E8v
-	 RgNlkeCs9UtlbGXZhVygLQ12NNgGr6ShlIhPSd9vlIc4+Hga8b2NTJV4VHPSdJxpXAqzC
-	 PsAkF6me0B4KQcwJy8eVsq2pcjHC9GEJRkbRUDo0io+o/tcAgPYsi0m9g8wmkGzdjWlEv
-	 zxhBmIilsPDLFS9Fhd8utZ75wjkQoonUt+ov6ujKxp7Dsi9q1lw3a0m78G9Rir1qXbNvF
-	 G4p0pGgz/HkkJSsBc/VWwRqBaAMIU/STitRmNmRWE2XgVsTOlmYnsJH6HGghwqX2eAw==
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=mUCE7EcsKuYEMDM4vdOXkSYzwcvv5LUdlW2C9/ghz6E=;
+	b=PcOC2PkkK7Hvd50gktjKdq4n8DTZsWZE7DW7d9dDyO8vizXDeZdGCgOHQ75ZEfCa0b/Q
+	 4V4MBH6aKWnqva7Lr1+VMlLeSFOFKUIVKpHcXw/i6Tz3Q6zewjGhcp4HGzXwk4aTRJbCf
+	 LigqWDIbjMiKgX16VxXpuyLTwVwIpbSwWIEyZify9DQkguX2UmvWawwZMXQPanTrZw2GF
+	 J5KGUTQxUtVssh2sN70mi9F73WisXVWYKFqwhgrszr5D5NypQv2AZQFCgrUlZEB5LhQHx
+	 DYRx6mOZTtxl4mvZCym0UZMWlBv1CkOBxwBZbzSDgQoFoSf9aFYbuSczQXFRMDiY0kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AR7b2wKW;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P5eO9naP;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09CCF606A31A;
-	Fri, 11 Dec 2026 12:16:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09CCF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C18BC606A32E;
+	Fri, 11 Dec 2026 12:35:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C18BC606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AR7b2wKW
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P5eO9naP
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796991403; x=1828527403;
+  t=1796992536; x=1828528536;
   h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=TtGDMxmq0Odw0KmaQDMIAO19+JCUpctbpWiIxeE7j5g=;
-  b=AR7b2wKWN/DzrASYL+/fXYGQiIRxyjEkVBXOOy2BLpWUxB+rDWiABUF+
-   wZ1CON0db12Im4kN3hptmUsvhUpuBG/MDIJnZwFpTitEjTgWOBaJ4II37
-   qGyBvxqt76uP4kc835EMfyv3KhlfPiYRDMOEq3rol/YBe3fLiTyZKBact
-   sF2hV/7SXsWn/77KRk+NcQ2oVQcFnt4o0svPeEupsrERMePT/7IyVRnO1
-   l0oxnurlvMKUCzuj6lNsT445wp/lK+v6RcLvuSE2LeWT1QDMyCaKPQaOb
-   yIcYQSXsc2zZ04BzJnhhRWHC32J3lF3pSi/NcV1W98+rrwt+FD0XDtMq7
-   Q==;
-X-CSE-ConnectionGUID: YUjjQoODQXyskCXvO4px5w==
-X-CSE-MsgGUID: bf7TGAybTgOXq6fCFNEl9g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5935887"
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=mUCE7EcsKuYEMDM4vdOXkSYzwcvv5LUdlW2C9/ghz6E=;
+  b=P5eO9naP/YKblcqXTZ43MjlMle7uZywzGy1jKgN1/VHBz2l68cIDPg//
+   lMYEnj6NpN0NXCfEpoRHufa9KwO535nGnhRAaaPOfaXWJRVML1gLGpiDv
+   aGndhlJ9BLYjhLFPjcHgjPN6sZ/3yVWqw5lMKyWYl5/WooAXkQPP/4YMT
+   +50Mr+/ZwklMJFml8BXWwmf8ly5ELQAEeh1k/bm63OKy5nAyTpmtLTzJC
+   Car752t43WnTcGcF4YWuqZ0o6mcC65hkdQtz0FQbk8NO2sg+2aKyg3H72
+   89b9w7LrQnknZmhWiXHGBAUOlEfDf38Jq8N5l99HSsAKSG5xpS0oZwTk3
+   g==;
+X-CSE-ConnectionGUID: NUve+rvHQKigA6DVCB3s8w==
+X-CSE-MsgGUID: TFSKq9SzS+u4lsg81yBkZw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6084459"
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5935887"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 04:16:42 -0800
-X-CSE-ConnectionGUID: 12VITZXZQHyW59sMwNQ20Q==
-X-CSE-MsgGUID: ACFPu1zuTVCc/yEwM/hxyg==
+   d="scan'208";a="6084459"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 04:34:32 -0800
+X-CSE-ConnectionGUID: 9N906TvjTn2mjP3tNLad5Q==
+X-CSE-MsgGUID: sYQlFzReRwepLUUJNVRgKg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="16401058"
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="7351143"
 Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.222])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 04:16:40 -0800
-Date: Fri, 11 Dec 2026 14:16:37 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: timurholcim@gmail.com
-Cc: Mika Westerberg <westeri@kernel.org>, Andy Shevchenko <andy@kernel.org>,
-	Linus Walleij <linusw@kernel.org>, linux-gpio@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] pinctrl: intel: Mask and clear interrupts before
- requesting the IRQ
-Message-ID: <axvppZgAWk_MKeil@ashevche-desk.local>
-References: <20261211-pinctrl-intel-mask-before-irq-v1-1-362347f5f59b@gmail.com>
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 04:34:30 -0800
+Date: Fri, 11 Dec 2026 14:34:28 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Javier MV <javiermv@gmail.com>
+Cc: correctmost <cmlists@sent.com>,
+	Mika Westerberg <mika.westerberg@linux.intel.com>,
+	dmaengine@vger.kernel.org, regressions@lists.linux.dev,
+	vkoul@kernel.org, linux-i2c@vger.kernel.org,
+	linux-gpio@vger.kernel.org
+Subject: Re: [REGRESSION][BISECTED] Lenovo IdeaPad touchpad does not work
+ when idma64 is present in initramfs
+Message-ID: <axvt1Omu2s-thviH@ashevche-desk.local>
+References: <72c71247-8b54-4820-b25d-34f659e7f957@app.fastmail.com>
+ <20260204153402.GR2275908@black.igk.intel.com>
+ <0d13a547-5f4c-4d5b-83e2-3530469d36c1@app.fastmail.com>
+ <20260205103129.GT2275908@black.igk.intel.com>
+ <1654dd48-c86b-4756-82cf-d1fec5732d60@app.fastmail.com>
+ <179648820320.14288.1822100622136732138@gmail.com>
+ <axZ9L7RaWLgN6yt8@ashevche-desk.local>
+ <179675379010.7778.4448134525128150564@gmail.com>
+ <axhU0upicWj833pC@ashevche-desk.local>
+ <CAG6q6aXQvkFjXvVHjy6ZfNCBjqOWKzB6hOx8WD31AoBcqm5S5g@mail.gmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -80,67 +92,94 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211-pinctrl-intel-mask-before-irq-v1-1-362347f5f59b@gmail.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAG6q6aXQvkFjXvVHjy6ZfNCBjqOWKzB6hOx8WD31AoBcqm5S5g@mail.gmail.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Fri, Dec 11, 2026 at 12:30:04PM +0400, Timur Mirzoev via B4 Relay wrote:
+On Tue, Dec 08, 2026 at 04:41:38PM -0300, Javier MV wrote:
+> No problem
 
-> intel_gpio_probe() requests the parent interrupt before it registers
-> the GPIO chip. The GPIO IRQ domain is created, and the pad interrupts
-> are masked and cleared by intel_gpio_irq_init_hw(), only when the chip
-> is registered. If firmware leaves a pad interrupt enabled and pending,
-> the parent interrupt fires in this window and intel_gpio_irq() calls
-> generic_handle_domain_irq() with gc->irq.domain still NULL. The hwirq
-> is then resolved in the default (x86 vector) domain and the interrupt
-> is delivered to an unrelated Linux IRQ with the same number, while the
-> pad stays pending.
-> 
-> This happens on an ASUS Vivobook Pro 15 OLED N6506MJ (Meteor Lake-H,
-> INTC1083, BIOS N6506MJ.313) after a warm reboot: the touchpad pad
-> (hwirq 130) is left enabled and pending and gets delivered to IRQ 130,
-> an NVMe queue vector. nvme_irq() returns IRQ_NONE, IRQ 14 fires about
-> 220,000 times in 38 s, the kernel reports "irq 130: nobody cared" and
-> the CPU servicing IRQ 14 hits a soft lockup. With pinctrl_meteorlake
-> built as a module, 3 of 4 warm reboots after heavy dGPU load hung.
-> 
-> Mask and clear all pad interrupts before requesting the parent IRQ.
-> Commit e986f0e602f1 ("pinctrl: intel: fix unexpected interrupt") added
-> this clearing for a similar firmware issue, but from ->init_hw(), which
-> runs only after the interrupt has been requested.
-> 
-> This was tested only on the Meteor Lake machine above. It should be
-> safe for the other platforms using this driver:
-> intel_gpio_irq_init() already runs on all of them a few lines later
-> in the same probe (from ->init_hw()) and on every resume (from
-> intel_pinctrl_resume_noirq()). It only writes the GPI_IE and GPI_IS
-> registers of this controller's own communities, which are already
-> mapped at this point. The GPIO chip is not registered yet, so no
-> consumer can have set up a GPIO interrupt that would be lost. Other
-> controllers sharing the parent interrupt are not touched.
-> 
-> Tested with a boot-time kprobe on generic_handle_domain_irq():
-> - without this patch, every boot had 19-95 calls with a NULL domain
->   (hwirq 130) during pinctrl probe;
-> - with this patch there were none, in 1 idle reboot and 2 warm
->   reboots after 10 minutes of dGPU load, and there were no hangs.
+While I'm still thinking on a better approach, can you test this one
+https://lore.kernel.org/r/20261211-pinctrl-intel-mask-before-irq-v1-1-362347f5f59b@gmail.com
+and tell if it anyhow helps in your case (it sounds familiar, but the
+case there is slightly different, I would like to sort out if these
+are for the same root cause)?
 
-...
-
->  	pctrl->chip.add_pin_ranges = intel_gpio_add_pin_ranges;
->  	pctrl->irq = irq;
->  
-> +	/*
-> +	 * Firmware may leave GPIO interrupts enabled and pending, e.g. across
-> +	 * a warm reboot. Mask and clear them before requesting the interrupt:
-> +	 * the IRQ domain does not exist until the GPIO chip is registered, so
-> +	 * the handler cannot dispatch them to the right IRQ yet.
-> +	 */
-> +	intel_gpio_irq_init(pctrl);
-
-Can't we simply register an interrupt after the GPIO controller registration?
+> On Tue, Dec 8, 2026 at 4:04 PM Andy Shevchenko
+> <andriy.shevchenko@linux.intel.com> wrote:
+> >
+> > On Tue, Dec 08, 2026 at 03:16:30PM -0300, Javier MV wrote:
+> > > On Mon, Dec 07, 2026 at 11:32:31AM +0200, Andy Shevchenko wrote:
+> > > > On Sat, Dec 05, 2026 at 01:30:03PM -0300, Javier MV wrote:
+> > > > > Two things I couldn't verify, in case someone knows or can find out:
+> > > > > whether the ITSS inverts IRQ 27, which would make the idle line read
+> > > > > as asserted, and whether the firmware routes pad 82 to the IO-APIC on
+> > > > > purpose.
+> > > >
+> > > > You can add apic=debug to the kernel command line and check the flags.
+> > >
+> > > Thanks, I did:
+> > >
+> > >   IOAPIC[0]: Preconfigured routing entry (2-27 -> IRQ 27 Level:1 ActiveLow:1)
+> > >
+> > > The IO-APIC treats a low line 27 as asserted. With RXINV = 0 on pad 82
+> > > and the touchpad's line idle high, the line can only read as asserted
+> > > if the ITSS inverts it, so that step is consistent, even though I still
+> > > can't read the ITSS bit itself.
+> > >
+> > > > A missed one:
+> > > >
+> > > >  - Push OEM to fix the BIOS (unrealistic, I think)
+> > >
+> > > I gave it a try anyway. So far I know of three Lenovo product lines
+> > > with this storm on IRQ 27, each with its own BIOS:
+> > >
+> > >   - ThinkBook 14 G4 IAP (21DH), BIOS JFCN51WW, Alder Lake-P, FocalTech
+> > >   - IdeaPad Slim 5 16IRU9 (83FW), BIOS PFCN14WW, Raptor Lake, ELAN
+> > >     (correctmost's)
+> > >   - XiaoXin 14 IAH8 (83BF), BIOS LACN42WW, Alder Lake-P, ELAN
+> > >     (runzi.wang's report in this thread, 2026-06-27)
+> > >
+> > > The changelogs of the later releases (up to JFCN51WW, PFCN19WW and
+> > > LACN44WW) don't mention the touchpad, I2C or GPIO. I asked Lenovo on
+> > > their forum to clear GPIROUTIOXAPIC on the touchpad's interrupt pad,
+> > > and asked affected users to post their model and BIOS version there:
+> > >
+> > > https://forums.lenovo.com/t5/Other-Linux-Discussions/I2C-touchpad-fails-on-Linux-irq-27-nobody-cared/m-p/10056794
+> > >
+> > > runzi.wang reported that acpi_osi=Linux fixes it on the XiaoXin. On
+> > > the ThinkBook it changes nothing: pad 82 still reads 0x80100102 at boot
+> > > and IRQ 27 is still disabled.
+> > >
+> > > > >   - The same, limited by DMI to affected models, if a general change is
+> > > > >     too risky.
+> > > >
+> > > > Maybe. But it's already quite a long list of the machines and in some
+> > > > cases the IOxAPIC RTE is not #27.
+> > >
+> > > If Lenovo doesn't act, would a DMI quirk be acceptable as a stopgap? If
+> > > so, where would you want it, and what data per machine should I collect
+> > > from the people who report?
+> > >
+> > > One caveat on any fix in pinctrl-intel at probe time: on Arch-based
+> > > distributions pinctrl_tigerlake is a module loaded from disk. In my
+> > > failing boot it probed at 2.917 s and IRQ 27 was disabled at 2.980 s,
+> > > so the routing would be cleared only ~60 ms before the line is
+> > > disabled. It would only beat the storm reliably with the pinctrl driver
+> > > in the initramfs or built in.
+> >
+> > Hmm... This doesn't sound like a nice solution, but it might be the last resort.
+> > Nevertheless, I have one idea to test. Would you able to build a custom kernel
+> > with some patches I cook and give a try in different scenarios?
+> >
+> > --
+> > With Best Regards,
+> > Andy Shevchenko
+> >
+> >
 
 -- 
 With Best Regards,
