@@ -1,103 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.133
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796977103;
-	b=pzMFe9BUSvtPDYgiAEKEVgNdS0eMWQidefzYwYGbWK6Wr1vhsDjf98+cY8T3dH4Tc7DK
-	 f13/aaA08K3IfD47uhfuNd3PrsomKHfzpyWm/wn+5EcCOsv95YqpcvIMwcGmFOkBF4mlf
-	 zgvFg1vl78KraocHsb9CIrOqD9R9yraPk4z2erbo6p3sr0DZWtfaX3ynR/oQ2sd6TU6AW
-	 QlB+vfCivbQgf/pYxIq9wuxBM32NmZTRS0QXfHydsEEOEU4suo6e66XuMs/9OJRCOhTmt
-	 KxdFILvoCkVRL9Eo/MDNpca39++vKWu9oNIGBZgRdKfuh6GCuv7LeHKRleOpQGFcbCg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796977103;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=zWr/cZMNnT2zHZ46p7HAJAFZK6xw+LlZTDKFKzHogdg=;
-	b=gb4qfHh6tSBsRQs+VTyOGUL4usdm2D7l0aerXOK4bGdjg71ChidYJmRx0JPcMD+JcMhr
-	 Yi7Y22UA65PP2ybgnI7XVcxYuR2nkGT8km5iho5qMxywZgScHZV9HQLUgkXzDbNNrhQzV
-	 HrGw5t759EEE/1O95eEApdhNsSmB3KC42eRl5szdnrVIgInTP0aAQpsknH1f+QZ6snt5p
-	 wTqj+HpChXa6SPNUY8XO3sxqLAFl3PZJfQLTzKu9qx5iv1xwkF7WHw8P0+kX1T+nDJjRX
-	 gRKZ99IHb3IdZZVD+WYFbEZtaT34b86jlMw48UN/Z1r3DbPqGsm5XbLBkpZthx70s4g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Miu8VJUV;
-	arc=none smtp.remote-ip=74.125.227.133
-Received: from mail-pj2-f5.google.com (mail-pj2-f5.google.com [74.125.227.133])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796977805;
+	b=2ukSAnZaC3GlYZAAmd4zUSfWMobA/xRxt+tWHAx4p6buDAqnFC1SkOGGHKQfmLySJqSB
+	 pDevAWcVLVvbvaG9G9nDpwjxGn3ZJW4+QIvpphYuIoWQALRlQmJdRFpmNa4feFmgcBmZG
+	 ixRcd02muUDhb0jPgHkTbhzo+rfFd1YY0Umcae5+1DqUVwCGXlg2K9gLxiiGWUY3bJ82E
+	 rLFtjHWpdLelCRpMXkIXVEjWMD0C/kNB0FYH2OipysSiVhAHoqKWk1PcAarW+jVDCCv54
+	 X+Rwl7eVQi3r9PkzdznDQnedLN0GEZbOMETvUOvnZhBmN/JmOWLhVoQX1FyyldLNCVg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796977805;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8lIPxHlSZ6/gT1gjEaeXrwKEJYyhe/bHKLhO8oFdQQM=;
+	b=wBgvi5z+UGMPf/Lmsw/RUKiFRLBPVpRDXm6Wy6UH/sOh5iW52AQjbfl89xijj4gRBXrn
+	 dP4OvMc5n5hKnCOrHXti35Jf8hGmFM4MR+3CVFonl4GqIixMQXRbmM1epVuFDX8bXc921
+	 KPWSFqoMQ16UHGJPNItHuDOx90bhaFVKBVqVwMaEmHCnzedVTmoCAYYRW35G+b5J08jS0
+	 ldl1aMotTuVrkH+EB4NHFjbdnMycygrne/fZsxENJXqKdIMR6NHpx63It7rvwsnTrhjxH
+	 kcuTJOaQg7RfscYztAoyHEiP09K2j9IKfmJFwrodLICOqoi2bQLteKsgZgLFuzClYcQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKgXaS0o;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4791D606A327;
+	Fri, 11 Dec 2026 08:30:04 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKgXaS0o
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796977804;
+	b=aSmnqAgPPAQ+gQzyjMfd0xdx0QPtnDHJpvrR3ontXJbA5uxCdCcJnQNvcEN1GBzXU3Wr
+	 h6Oq7WQJFo8whKEPAAiUf2zxCVTQ3WE6eGgFmssp4kKUZQpEeQA2ux2GerdbOJdPMNR7E
+	 hsjzV1Q/7ZlSwNeH9+5SDjJCGq/V/8/n0WiASluohn/ZRRij4HzlQf6479sbSECkD4IkB
+	 Bzxa1wMYkCDiiHq+3F8hGb4ISVuYMkSIE9ZHJwCJIYqUAn59JVbq02IhXlRa+Gbevq+91
+	 qiuB1MrM2aDMfbUUsP8eb/HD/8FQAlH3Xn2v6hQ6kTsMEU58YpXXOjI19k0N5AU0sng==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796977804;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8lIPxHlSZ6/gT1gjEaeXrwKEJYyhe/bHKLhO8oFdQQM=;
+	b=qr58py+1K67guw8wt6iY18hBqEZxzO1T7IJSXvkpm74uuIpUEX3q5H6CNCikwhwccL0O
+	 PGCM4bKBG+5Hv8GfJR0fxKmOAPyRx0aWwn+NYBMG2coAp3SDeEUMROxjhuID4i2Uywl/P
+	 fpI4RFVGD2f21wu3yIPRxfwB8az6+BG4WgamajLT8o08AJQukD+L/WhIXIKUWseb7ljhS
+	 54sJcLCs7L1il0elKcoJ1a40MyoVDvdPWpn1y3WqDiIVRky+MrE5qfZ4k0odPjG4MEXTY
+	 ogzViBiXAspvJtphtqEM2a4s7Mz64MWOUIZVnU/gpjIsmDR1lHIH8U9abhEVWvqv4Nw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A0DA606A327
-	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 08:18:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A0DA606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Miu8VJUV
-Received: by mail-pj2-f5.google.com with SMTP id d9443c01a7336-2f04158d3cbso2610925ad.0
-        for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 00:18:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796977102; x=1797581902; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zWr/cZMNnT2zHZ46p7HAJAFZK6xw+LlZTDKFKzHogdg=;
-        b=Miu8VJUVw+A0fgi/5PAHyg0nfAgLd3cGDiTqI3gZny61GEwZ4nU7vNgHItxpZnhf8f
-         VTVkuBaDyuPXhaavAMIhugykpzJGqtRgQ633yULM6sJ/1z22g/P0M4X67Tvmo5n7R1lH
-         2+/GDgKiKnXaASl8/VOTPPY/aZl7GTxUkSE8uNgYNgaahjRuLoozjHBEmlcgghB9TBd3
-         D/3b7Vw6tBd88ewnSVeg1EAGMcQnPbpSqF6V/DYpi0Wj549XYQyyTQBAQB/NumlmFqVC
-         /f/SRUxvQBVmxyT7fay7j6JEso2xIq+1w037JSBUYNp91PF/CWohs5xDXCtCMNVleHRz
-         GDmQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796977102; x=1797581902;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zWr/cZMNnT2zHZ46p7HAJAFZK6xw+LlZTDKFKzHogdg=;
-        b=rA/IoMLfVqQZx+8QjN+2eoa0CIk8UL5n8HPZnlQAnxz+xAkGVk0ahR4CYBYzk6bZbz
-         dRRNZEkFjw60owm321gWhkr/7/GUuuvKgZ94an0SlTM9GIPV7vlhqutfNFFnR7yLg/7O
-         cjjFnHQ8Gyv5QrHwmSvl12myEhumY8klrzLENDPozeWgFsNaiJBV1AUYWirTVlVTAyZF
-         CZwRdBj30bvYtembbEFK1pOV7URHhXbDwOGPa3LP3EfxEEmWqozhtxW4Q0GOpzG2naws
-         R9+6HWAWybCcrgygMJqlteDckTy5WRwOLCuIuX8yXyoIRMufQpz/h7yzOHlrWhaD91Ey
-         DeZA==
-X-Forwarded-Encrypted: i=1; AL+hErH71LSuoy12CPNNWGWIWTQVDtktD15GyhBg9JaSN5l5lJWTxaLRSDEZACpLc14cexEQ3+RJbUNn6MeD@vger.kernel.org
-X-Gm-Message-State: AB4q+uFxUysXK7aA4sGhyU7IYJ0mILrJKB7voSAMw+L0fpC2RQJ/pvqn
-	GcL5EyGayupLCaBItUkRFWdzGBS9O4YQwly5JjSYxM1ysBSI+HaV8ptP
-X-Gm-Gg: AZFdTZdh+4JUlBqESbogSmJQD5rLwjamAP7myEvvza8+s+K3/KiXyJA0EV1MvbVE3IJ
-	2zcjjgho8bNqjr+/nySS9T4+TsSRZMncw/sd1dHC0VpFfHdAY8FDCn4a0HQ3FO56M81SLjGvLNh
-	pN61BZjy/0PHkChKPI6+TVtfdcMn7v2fvhhgbfXBk9qJMewk6lLxyZTUDRFSzejbmktNZgcMyqA
-	fh4eskhjemMPT6rMCo93WvoOPFw2TJZxl0IyHKQmwYqLOO27ieulDNfZTxPE2+SnwtvAcZgyt61
-	DtodhQDlLYGf12O3CT7ZqEoyZqV3F9RmQ9HeUnpHDAfQi1ootFyoPjPKmnHR07hBcEWz6VEeS4U
-	6Ci8/dMk2gxSIKdU4vZKdbv4FPLAJnlUFpwvsFvi0d4ViZVwKEsf08sriV8j4O/ZBQGmO8o7QRT
-	N6G9JgtJVODsqxxXJzk6bEOPk/FZ+ctiwxJBlquCiABGnqY2dxgEONTMR4rxxCqKS+RIdIaZTo4
-	AIJvzKmQrvYxrBVzP4MNXKWiEUj29T614TWYX/+JrxbDhgnbDUwmYcG7AZLUZdg6eeDO6auscWd
-	hJHnybehCSBkawq0yfGO6Qm9USyk1M7Vhfpg30jO/HRUtmgzD9FVNPG1ukwAOpBpt2xvENLbp4j
-	wlu5M7NIE9/HvRjH5bnrCJ2/aRTv1W8ehwhZ1W3s+WpyFBhA8Oy0=
-X-Received: by 2002:a17:902:fd90:b0:2e8:e17d:c8c3 with SMTP id d9443c01a7336-2f47bb300dfmr18905165ad.62.1796977102294;
-        Fri, 11 Dec 2026 00:18:22 -0800 (PST)
-Received: from shan-YTG-XXX.. (ec2-46-137-213-216.ap-southeast-1.compute.amazonaws.com. [46.137.213.216])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9910f5sm11370715ad.37.2026.12.11.00.18.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 00:18:21 -0800 (PST)
-From: ShanShanZhang <shanshanzhang711@gmail.com>
-To: Paul Cercueil <paul@crapouillou.net>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	linux-mips@vger.kernel.org,
-	linux-gpio@vger.kernel.org
-Cc: bartosz.golaszewski@oss.qualcomm.com,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodms.org>,
-	stable@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev,
-	baijiaju1990@gmail.com
-Subject: [PATCH v3] pinctrl: ingenic: Use raw spinlock for regmap
-Date: Fri, 11 Dec 2026 16:18:04 +0800
-Message-ID: <20261211081804.560878-1-shanshanzhang711@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211024602.514080-1-shanshanzhang711@gmail.com>
-References: <20261211024602.514080-1-shanshanzhang711@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 072721F0092B;
+	Fri, 11 Dec 2026 08:30:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796977804;
+	bh=8lIPxHlSZ6/gT1gjEaeXrwKEJYyhe/bHKLhO8oFdQQM=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=IKgXaS0onLLVN9hw75Rtspy43SthHKfnAW9sEiKEQSc7NDDx8H6Wrfcig+CZ7k/cz
+	 xZII3wZEUL+Up7fpoox/aADNQ131UYi97wkf8LQQmJu5nsozaQQhiPoHe+qlyrq93n
+	 MWAbjcQMGBJRWJSr4id12fOi/jbpBNvGHn6Po2dSkPzFDSrfpr3hCcFinKfY8jWFec
+	 raJ5sjCBxffMa0XwrMPFe+WUUQeYmsI2K+n8c9Y8ErEWKHnV7vQHkKG3Hx+TE9tUy5
+	 ERNkJjVTdfa6XyoD8U0pxNqOoberr1bDArWYg+MnvrDdgDy+lx+0yq85qxpvMqh89q
+	 SVEG75hCPh45Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8D1B2526B7;
+	Fri, 11 Dec 2026 08:30:03 +0000 (UTC)
+From: Timur Mirzoev via B4 Relay <devnull+timurholcim.gmail.com@kernel.org>
+Date: Fri, 11 Dec 2026 12:30:04 +0400
+Subject: [PATCH] pinctrl: intel: Mask and clear interrupts before
+ requesting the IRQ
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -107,55 +83,105 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-pinctrl-intel-mask-before-irq-v1-1-362347f5f59b@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBCF4auUWTuQRGzAq4iLJJ3a0ZrWmVSE0
+ rub6vJ/PL4VlIRJ4dysIPRm5SnXsIcG0hDyjZC72uCMa62zFmfOqciInAuN+Az6wEj9JPUoL+x
+ a74M3/mjcCaoxC/X8+fmX6791iXdKZUf3RwxKGCXkNOxTBQsJbNsXDo6uqJoAAAA=
+X-Change-ID: 20261211-pinctrl-intel-mask-before-irq-d677a7073025
+To: Mika Westerberg <westeri@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
+ Linus Walleij <linusw@kernel.org>
+Cc: linux-gpio@vger.kernel.org, stable@vger.kernel.org, 
+ Timur Mirzoev <timurholcim@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796977803; l=3628;
+ i=timurholcim@gmail.com; s=20261211; h=from:subject:message-id;
+ bh=ziXE7iIVnFMw0bHG/latckWA6oq9k9lGml7YUfTPpUU=;
+ b=P5bJw263CVtytWhjTni1n1fttDZ2z00APHCj+P3RrpQxWAV891g94goZihxhehupruknwkA3m
+ 7UuB8y3OLTAB49DHap6bjZKDZfmxTMIu8HxNxjlSv4+Rvgr9sKeUKLP
+X-Developer-Key: i=timurholcim@gmail.com; a=ed25519;
+ pk=gwN1Rn+GF0XWqIwkjtdnWS5YIroip4aJECAxsgTNQhU=
+X-Endpoint-Received: by B4 Relay for timurholcim@gmail.com/20261211 with
+ auth_id=1833
+X-Original-From: Timur Mirzoev <timurholcim@gmail.com>
+Reply-To: timurholcim@gmail.com
+Content-Transfer-Encoding: 7bit
 
-The Ingenic GPIO irqchip callbacks run in atomic context: irq_mask(),
-irq_unmask(), irq_enable(), irq_disable(), irq_ack() and irq_set_type()
-are invoked by genirq with the raw interrupt descriptor lock held, and
-the chained parent handler enters the same raw context before calling
-the GPIO domain.
+From: Timur Mirzoev <timurholcim@gmail.com>
 
-These callbacks reach the MMIO regmap through ingenic_gpio_set_bit()
-and ingenic_gpio_read_reg().  On PREEMPT_RT, the default regmap
-spinlock_t is sleeping, so regmap_write(), regmap_update_bits() and
-regmap_read() can sleep in this raw atomic context.
+intel_gpio_probe() requests the parent interrupt before it registers
+the GPIO chip. The GPIO IRQ domain is created, and the pad interrupts
+are masked and cleared by intel_gpio_irq_init_hw(), only when the chip
+is registered. If firmware leaves a pad interrupt enabled and pending,
+the parent interrupt fires in this window and intel_gpio_irq() calls
+generic_handle_domain_irq() with gc->irq.domain still NULL. The hwirq
+is then resolved in the default (x86 vector) domain and the interrupt
+is delivered to an unrelated Linux IRQ with the same number, while the
+pad stays pending.
 
-Because the MMIO bus uses fast I/O, setting .use_raw_spinlock makes
-regmap use a raw spinlock.  The protected sections only perform short
-MMIO accesses; behavior on non-RT builds is unchanged.
+This happens on an ASUS Vivobook Pro 15 OLED N6506MJ (Meteor Lake-H,
+INTC1083, BIOS N6506MJ.313) after a warm reboot: the touchpad pad
+(hwirq 130) is left enabled and pending and gets delivered to IRQ 130,
+an NVMe queue vector. nvme_irq() returns IRQ_NONE, IRQ 14 fires about
+220,000 times in 38 s, the kernel reports "irq 130: nobody cared" and
+the CPU servicing IRQ 14 hits a soft lockup. With pinctrl_meteorlake
+built as a module, 3 of 4 warm reboots after heavy dGPU load hung.
 
-Fixes: e72394e2ea19 ("pinctrl: ingenic: Merge GPIO functionality")
-Cc: <stable@vger.kernel.org> # v5.15+
-Reviewed-by: Paul Cercueil <paul@crapouillou.net>
-Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+Mask and clear all pad interrupts before requesting the parent IRQ.
+Commit e986f0e602f1 ("pinctrl: intel: fix unexpected interrupt") added
+this clearing for a similar firmware issue, but from ->init_hw(), which
+runs only after the interrupt has been requested.
+
+This was tested only on the Meteor Lake machine above. It should be
+safe for the other platforms using this driver:
+intel_gpio_irq_init() already runs on all of them a few lines later
+in the same probe (from ->init_hw()) and on every resume (from
+intel_pinctrl_resume_noirq()). It only writes the GPI_IE and GPI_IS
+registers of this controller's own communities, which are already
+mapped at this point. The GPIO chip is not registered yet, so no
+consumer can have set up a GPIO interrupt that would be lost. Other
+controllers sharing the parent interrupt are not touched.
+
+Tested with a boot-time kprobe on generic_handle_domain_irq():
+- without this patch, every boot had 19-95 calls with a NULL domain
+  (hwirq 130) during pinctrl probe;
+- with this patch there were none, in 1 idle reboot and 2 warm
+  reboots after 10 minutes of dGPU load, and there were no hangs.
+
+Fixes: 193b40c8258f ("pinctrl: intel: Add support for multiple GPIO chips sharing the interrupt")
+Cc: stable@vger.kernel.org
+Closes: https://lore.kernel.org/linux-gpio/CANRTNrMwu27kejOB=G3XoTKHuD5wbwvjymyEmThWB_zFkBH6Sg@mail.gmail.com/
+Signed-off-by: Timur Mirzoev <timurholcim@gmail.com>
 ---
-Changes in v2:
-- Add Cc: stable because the fixed commit is present since v4.20.
+ drivers/pinctrl/intel/pinctrl-intel.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Changes in v3:
-- Change the stable tag to v5.15+ because regmap_config.use_raw_spinlock
-  was introduced by commit 67021f25d952 ("regmap: teach regmap to use raw
-  spinlocks if requested in the config") in v5.15.
-
-Link: https://lore.kernel.org/all/20261211024602.514080-1-shanshanzhang711@gmail.com/
-Link: https://lore.kernel.org/all/sashiko-outbox-262402@kernel.org/
----
- drivers/pinctrl/pinctrl-ingenic.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/pinctrl/pinctrl-ingenic.c b/drivers/pinctrl/pinctrl-ingenic.c
-index f4ad9bda92f2..37adf3e126fa 100644
---- a/drivers/pinctrl/pinctrl-ingenic.c
-+++ b/drivers/pinctrl/pinctrl-ingenic.c
-@@ -4394,6 +4394,7 @@ static const struct regmap_config ingenic_pinctrl_regmap_config = {
- 	.reg_bits = 32,
- 	.val_bits = 32,
- 	.reg_stride = 4,
-+	.use_raw_spinlock = true,
- };
+diff --git a/drivers/pinctrl/intel/pinctrl-intel.c b/drivers/pinctrl/intel/pinctrl-intel.c
+index 51a86975909c..28aea8722dda 100644
+--- a/drivers/pinctrl/intel/pinctrl-intel.c
++++ b/drivers/pinctrl/intel/pinctrl-intel.c
+@@ -1406,6 +1406,14 @@ static int intel_gpio_probe(struct intel_pinctrl *pctrl, int irq)
+ 	pctrl->chip.add_pin_ranges = intel_gpio_add_pin_ranges;
+ 	pctrl->irq = irq;
  
- static const struct of_device_id ingenic_gpio_of_matches[] __initconst = {
--- 
-2.43.0
++	/*
++	 * Firmware may leave GPIO interrupts enabled and pending, e.g. across
++	 * a warm reboot. Mask and clear them before requesting the interrupt:
++	 * the IRQ domain does not exist until the GPIO chip is registered, so
++	 * the handler cannot dispatch them to the right IRQ yet.
++	 */
++	intel_gpio_irq_init(pctrl);
++
+ 	/*
+ 	 * On some platforms several GPIO controllers share the same interrupt
+ 	 * line.
+
+---
+base-commit: b3b75d4f18c4fe2f2be3cb718095483d46330808
+change-id: 20261211-pinctrl-intel-mask-before-irq-d677a7073025
+
+Best regards,
+--  
+Timur Mirzoev <timurholcim@gmail.com>
+
 
