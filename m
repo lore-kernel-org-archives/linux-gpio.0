@@ -1,76 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796947602;
-	b=V1AsxvkH6OpzZjYbL44z7f5P3X8S5hO9xXFgaKDeYoPC1QRUsHALNosGflmBdFO0W+Yo
-	 z8PwyEgd3ie+BZ2dOX5YOw/t5b1hbh9YnRBdbFtntNzAlqXtiFsoSDrBDpUQ3OlexrImp
-	 tp042X/VA5JthSSr2V5kdbt6cJel1Mvfxuki/UZRKk2sekclm+irCvMPglQc7vhR2BYjU
-	 RYxStTR4d5kc3zUADhMmqLG3df55PvrB4GpDI1hbh3Mo/b+c9hIvIwdTh8nURrC2YhYzE
-	 JU1qpW1Ikt140EMwIrp7cf9sE9RZlPoUkc/DvG+5D4006noBxssf0CSKVMqXmyZYG6A==
+	t=1796947998;
+	b=mqutTx569Krwr8lcf2Phx/AezomWtVecgPDpzTloQY5Mv9SJK+StE8yCXhuh7sHiFLSG
+	 JRjhg4ce7G/Ui6JzXZchnYJffzBwNCe31PtckBeNyBgWHDcm7frglhPa8yn6tPAuNomNA
+	 ttHWPusV0bxR1DWfvg1c1TJBgPTXjJPAJkjw7tzx8s0X+pfJzxmn7++IbZ0AbGm0i4Jpp
+	 bo9zyUVx9nd4+1mgDwMImGQpS2AafDK7impLRR73uuANffeersVOCL8MTxEuF61cq7fZf
+	 yED1NX9pCJO3eGmdAhniqXqw7NZPKInJoZbTKiKpE7RbP/BJTlKsMMT6mz12Nb7UYuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796947602;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=bpQILe9SnKJFZ437Txj3iS2YSz/v745+0NNEFCA7xuA=;
-	b=uaQ6zb59HMDwvF2PDvW33rsCq1pa0gPeRJwD/PADV0ut+p5LtXC1oGonUtEAM6Mz+qIQ
-	 UkXPzWNEB0eQ0m1w1Ssof1QdE4eTw4DJFah67iJnTtwyD0Ae7RMWK2olhIv3jQIYR3A2+
-	 vc2w+7JqFEwYANkEPWuAq6i9Wep/LoEuSuuflFKnYOlllRLE6DXVqJ4yIKzTJ0q5wR8JY
-	 ToNv25wBYNKapIvK6C1AoqI+TS0IEl+dSo1cL4Rt0ss2LcwuRteXZlToXl1kH0Pwgp1TD
-	 i/rZRtXRES1NDA0AK+TcvibmsO79UFVKu+A8iiHB5xzngAPledBtGklTl7sMVuGHH2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796947998;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=3ip2veP0h2J9Z5NKG+PsJJdzl3IwxyYfWKDrv7FAlM4=;
+	b=zUh3bGY6BLFMPu+NIxhV7H1bbT5qJOsqNG4Ieh8Cf0jpvfnTbyT9ypdi58qnnhVdthI3
+	 eBUAlyAj4biskYhIr4Ghe9xD66zw1au2ANQxpanfRlS7dZZzPJer9USd+PTHZwyk/6pGX
+	 E3oRUnatQWfePUWgQ+4y3ZdGKifbPoO91XG46z78/uN71u/8Zb9l5Qizr6PNrw2PrDjbe
+	 S7+i3qeOyispQ+lqeMwyZjdsgHfyI3jq+uCLBtulWvuaRvKZQ+oRCYET4+GS+02a1qd06
+	 O+ttzmuCm6XfS3bi7ijv02tA7/o+tOv3qf7H1IKa9/O4i44pAx649Kb84udn6nsaTeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=free.fr;
-	spf=pass smtp.mailfrom=free.fr;
-	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=llx4ToOM;
-	arc=none smtp.remote-ip=212.27.42.6
-Received: from smtp6-g21.free.fr (smtp6-g21.free.fr [212.27.42.6])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ohojo+bq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBD1B606A31D;
-	Fri, 11 Dec 2026 00:06:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBD1B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DD15606A680
+	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 00:13:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=llx4ToOM
-Received: from L30177.local (unknown [IPv6:2a01:e0a:ac2:22b0:f051:2d02:32e9:bf9a])
-	(Authenticated sender: vjardin@free.fr)
-	by smtp6-g21.free.fr (Postfix) with ESMTPSA id 2B665780316;
-	Fri, 11 Dec 2026 01:06:16 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
-	s=smtp-20201208; t=1796947593;
-	bh=FF0n7r8Oon+Fd1cmEgypQjSMFsLa7xVggULRc/eb6vc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=llx4ToOMzDJPzx2D/CW7BHrVboKgVhHB3KGogs5qZzyJIG1IclQgWwSePq8s2sXct
-	 dUnwF3gZRIgoPKtTJUQKBS27iooGnNPBEhqP9rB7mIdX9EIrKC0Tza2QG8pgxJt+PW
-	 4lJQXodgSpfryovBSskjzWoiDEJmOKO9ieTe1hmyXwmVVERohtIllx8x2542sBXER6
-	 buPsWRAssDdjDxDJvDP3WcLI2Ju0bm8Kz5TbkLB9LrmYUJCshwMhMe8N75ImO1/MwR
-	 Dx/7QXjN2P7ij3549j9U5brOL0gUJR2RgNgPUl1kaDDnMcBsH6xZ1Yaz/AFpJzMZgq
-	 RHgzEgOqXdJEA==
-Date: Fri, 11 Dec 2026 01:06:14 +0100
-From: Vincent Jardin <vjardin@free.fr>
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Linus Walleij <linusw@kernel.org>, Frank Li <Frank.Li@nxp.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, devicetree@vger.kernel.org,
-	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev,
-	Vladimir Oltean <vladimir.oltean@nxp.com>,
-	Ioana Ciornei <ioana.ciornei@nxp.com>
-Subject: Re: [PATCH v6 3/5] soc: fsl: guts: add the RCW override of the pad
- muxes
-Message-ID: <axs-duckfxF24kCO@L30177.local>
-References: <20261115-for-upstream-lx2160a-rcw-pinmux-v1-v6-0-fbdce4565a5c@free.fr>
- <20261115-for-upstream-lx2160a-rcw-pinmux-v1-v6-3-fbdce4565a5c@free.fr>
- <avs4l1otw6ACW5P4@SMW015318>
- <avs9fmJqYShOIPMK@l3017729.home>
- <CAD++jLnF07h3Ng5O=xcgKhTEkV9ij2ptzktAfi2Kt45smdEjpw@mail.gmail.com>
- <awebHKtul2FHepc7@SMW015318>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ohojo+bq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37E101F00A07;
+	Fri, 11 Dec 2026 00:13:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796947998;
+	bh=3ip2veP0h2J9Z5NKG+PsJJdzl3IwxyYfWKDrv7FAlM4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Ohojo+bqnlbxD3jkvPiyJZWUcwaO2sz9diUHAQs7TOCWQpANyQMflctdZXEIGSFV1
+	 L3LuGMshXhbqwbVOrai2MLfAm3jo9/glShuRwy3q88YAzGVkIABYm6+UnX9S/FBC1P
+	 4+JbqtBlAtrYIjm9szI2Q+sHjdlgJagTGPhx0PEcmULTXgzrQ2rCkf6IOvJ5CRVbX6
+	 vCIJyk7VrZYwloZFN60DvK/enGtjyovNCCOdxh3BBus+OkMfF7OoyFB+gHGNbdN03K
+	 qrJFPyoMXSKc2MeKUOuMOctQezQ3Vbg4h8vqvhp26/86YfLuh2lKfaPaHWLP6AeI8V
+	 mm9bWOzd9DLzA==
+Message-ID: <sashiko-outbox-262241@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] gpio: tegra186: Disable unhandled interrupts instead of
+ warning forever
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexis Bouzigues" <BouziguesAlexis@JohnDeere.com>
+Cc: linux-gpio@vger.kernel.org
+In-Reply-To: <20261210-tegra186-gpio-unhandled-irq-v1-1-7447c3c964d5@JohnDeere.com>
+References: <20261210-tegra186-gpio-unhandled-irq-v1-1-7447c3c964d5@JohnDeere.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -80,21 +60,109 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <awebHKtul2FHepc7@SMW015318>
+Date: Fri, 11 Dec 2026 00:13:17 +0000
 
-Hi Frank,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] gpio: tegra186: unhandled IRQ disable accesses
+  invalid/restricted pins
+- [Medium] gpio: tegra186: unlocked RMW/TOCTOU in
+  tegra186_gpio_disable_unhandled_irq()
+--
 
-On Wed, Nov 25, 2026 at 08:36:12PM -0600, Frank Li wrote:
-> Patch 1..4 through pinctrl, after that, I can pickup 5.
+commit c0efd894502df1e883ebfeff662575604d769111
+Author: Alexis Bouzigues <BouziguesAlexis@JohnDeere.com>
 
-Linus Walleij applied patches 1 to 4 to the pinctrl tree for v7.5:
-  https://git.kernel.org/pub/scm/linux/kernel/git/linusw/linux-pinctrl.git/log/?h=devel&qt=author&q=Vincent
+gpio: tegra186: Disable unhandled interrupts instead of warning forever
 
-The two DTS patches are also rebased on imx/dt64 as a v9,
-can you pick them up ?
-  https://lore.kernel.org/all/20261211-for-upstream-lx2160a-rcw-pinmux-v1-v9-0-9a25ae5b2aa0@free.fr/
+This commit adds tegra186_gpio_disable_unhandled_irq() to mask and clear
+unmapped GPIO interrupts from tegra186_gpio_irq() instead of only logging
+a ratelimited warning.
 
-Thank you,
-  Vincent
+> diff --git a/drivers/gpio/gpio-tegra186.c b/drivers/gpio/gpio-tegra186.c
+> index 6ee18b150b5ce..3e9e908819741 100644
+> --- a/drivers/gpio/gpio-tegra186.c
+> +++ b/drivers/gpio/gpio-tegra186.c
+> @@ -658,6 +658,25 @@ static const struct irq_chip tegra186_gpio_irq_chip =
+=3D {
+>  	GPIOCHIP_IRQ_RESOURCE_HELPERS,
+>  };
+> =20
+> +static void tegra186_gpio_disable_unhandled_irq(struct tegra_gpio *gpio,
+> +						unsigned int hwirq)
+> +{
+> +	void __iomem *base;
+> +	u32 value;
+> +
+> +	base =3D tegra186_gpio_get_base(gpio, hwirq);
+> +	if (WARN_ON(base =3D=3D NULL))
+> +		return;
+> +
+> +	value =3D readl(base + TEGRA186_GPIO_ENABLE_CONFIG);
+> +	value &=3D ~TEGRA186_GPIO_ENABLE_CONFIG_INTERRUPT;
+> +	writel(value, base + TEGRA186_GPIO_ENABLE_CONFIG);
+> +	writel(1, base + TEGRA186_GPIO_INTERRUPT_CLEAR);
+> +
+> +	dev_warn_ratelimited(gpio->gpio.parent,
+> +			     "disabled unhandled interrupt, hwirq =3D %u\n", hwirq);
+> +}
+
+[Severity: Medium]
+Can tegra186_gpio_disable_unhandled_irq() touch pins that are restricted
+by VM/SCR permissions or excluded via gpio-reserved-ranges?
+
+tegra186_init_valid_mask() and gpiolib mark VM/SCR-restricted and
+reserved pins invalid in valid_mask, so they are never mapped in the IRQ
+domain.  Because tegra186_gpio_init_route_mapping() routes every pin in
+an unlocked port to IRQ 0, a set status bit for one reaches this helper.
+
+Touching TEGRA186_GPIO_ENABLE_CONFIG or TEGRA186_GPIO_INTERRUPT_CLEAR on
+a restricted pin can trigger a bus error in hardirq context, and on a
+reserved pin it masks an interrupt owned by firmware or another VM.
+Guarding this path with gpiochip_line_is_valid() would prevent that.
+
+[ ... ]
+
+> @@ -688,8 +707,8 @@ static void tegra186_gpio_irq(struct irq_desc *desc)
+>  		value =3D readl(base + TEGRA186_GPIO_INTERRUPT_STATUS(1));
+> =20
+>  		for_each_set_bit(pin, &value, port->pins) {
+> -			int ret =3D generic_handle_domain_irq(domain, offset + pin);
+> -			WARN_RATELIMIT(ret, "hwirq =3D %d", offset + pin);
+> +			if (generic_handle_domain_irq(domain, offset + pin))
+> +				tegra186_gpio_disable_unhandled_irq(gpio, offset + pin);
+>  		}
+
+[Severity: Medium]
+Can tegra186_gpio_disable_unhandled_irq() race with request_irq() and
+leave a newly requested interrupt permanently masked in hardware?
+
+struct tegra_gpio has no lock serializing TEGRA186_GPIO_ENABLE_CONFIG,
+and tegra186_irq_unmask() only holds the child irq_desc lock:
+
+CPU0                                      CPU1
+tegra186_gpio_irq()
+  generic_handle_domain_irq() -> -EINVAL
+                                          irq_create_mapping()
+                                          request_irq()
+                                            tegra186_irq_set_type()
+                                            tegra186_irq_unmask()
+  tegra186_gpio_disable_unhandled_irq()
+    readl(TEGRA186_GPIO_ENABLE_CONFIG)
+    writel(value & ~INTERRUPT)  <-- masks newly requested IRQ
+
+The IRQ core still considers the line enabled, so later interrupts are
+silently lost.
+
+The same unlocked read-modify-write also races with process-context
+GPIO and HTE callbacks such as tegra186_gpio_direction_input() and
+tegra186_gpio_en_hw_ts(), which run with IRQs enabled and can either
+lose config updates or write back a stale INTERRUPT bit after preemption.
+
+Serializing TEGRA186_GPIO_ENABLE_CONFIG accesses with a raw_spinlock_t
+and re-checking gpiochip_line_is_irq() under that lock, as pinctrl-amd
+does in do_amd_gpio_irq_handler(), would close both races.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-tegra186-g=
+pio-unhandled-irq-v1-1-7447c3c964d5@JohnDeere.com?part=3D1
