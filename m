@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.3.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797006200;
-	b=B+8BBK7XIVIKj7T6RPsdlPympiDI1n2wpdcyL/9z4Cja8V2xRpYWkZ4LCgzEqV7KQLkc
-	 EP073+4uZJqHQh3o+bZrwpZ0U/oXkHmUKJTXuCaPYJd+gBC/SqiXaPzemxwktM8HzUKoZ
-	 QVNCrjreTXhNQeyD2go9T4V8pAS1L/GYYQBrDe/UCJpheSP8EE6gS4O/c39DsyVRHfT+p
-	 x+21B7FWJ7+5uQgoZBV2ze/6UAE44kb7Mw3JGVrd5zUJa1iCwQPFGBWFhNvpjnVPLEmEr
-	 7h6QbAHpm++x9GpxggNzR0E3ebbfTbICWm1tVry5cvZTHirR8UhOjQnOtKO5/FUEYEQ==
+	b=3Xun+AX3MvteYkjA5nYfullmLzA77JqO4iWW0Xs7HvkKn/+tdwZRWV4XT7va52qVwm3h
+	 ecy8egv35s6DqqnGQuyWO1kBjlBwMELb5GCOHFULFskvOFiLdocFvu9ZD9nzd27i1cDZ0
+	 SYFzzJX03XxXkgcmq70052Ll41egnSdL7eh4vhH9aTEsMZ3xR/NL1u9TxO8b14/bGRp3O
+	 ltpp+ZOFQQ+6qfUQ1LI9pSGfkPUk/ztuntgeiauwx78KrBh+rSSMvRThlW788HtJN7CqV
+	 N1bVLdk7AJG2tnes3wreb+G9xt+juM6rCDTkfo61RA0iHZzcsCNijDuC3ROgeZ1nwjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797006200;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Virus-Scanned;
-	bh=3rcz+D3cbHzILgzMkgFdHlYm6poaH4iuUzLYMsMnn8s=;
-	b=IjgLUbzwsasIvMQC7wdVMTgCfaa9GhK1aPgjqIG0mLhSHgm3YyqAntHHNCi2pAhTPqh8
-	 s5xSHZhZYPfAezWmG3+afBh+8v9ZCN3prdxwIpkOawURAg7JhGd64ga8uKjQT6tbl6Tdt
-	 7IF9tvLvGMkP7QYWZrM1clpmT5PvL+lWIgxaNy59KbHlWpaxNBfs3Xma8idHBh95dC8fU
-	 JV7UfX7WLkX2sMGyDcV3bm1TDUdmkrVK0KStAnf2BC8TbsHpa/5vFIkFsujiPxO9/cXKh
-	 8Nuoh4Llp0cFJC7KPGBowJzLikkxeG7p+wIisxqDZZkpWNrko0mGqLb4lKofZFpHYVw==
+	bh=GphsVCHM3Nx/YbFrc/aVd2lytiOscwLoyHMqbI8xiaM=;
+	b=a3c/kyZmqjG4hSfg4o4M+7OPlcOMgcNhUuoLQa2EA3Zy55cJRM7q+mrm3gyf9FzH/LrH
+	 H41+MwccqvRe/Xc6JjwJPBtVS+j326ZxqX5SAcNpomk4tMFIQyA+iIQstXAPgh+Z4KFz0
+	 qqoVKSgA7Q1s/7mKhS+2NaH6YZ2OdjAC9FWhotFpge2LIkU6453CdB4V+e8QbPqRdMM6r
+	 l5N1UvQvCokm2doy1/9RLfPaevrWLMxS9qryWcmqP4cOHPLD2TwNxX3EukJrt6qb2P5vS
+	 ZZEkJdqtknjmex/LOadkBd6+RuLYAdaZbujeKkk+bLwbXBssIRfgRVaNeN+izPqIJqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ew.tq-group.com;
 	spf=pass smtp.mailfrom=ew.tq-group.com;
-	dkim=pass header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=I5pXoIZx;
+	dkim=pass header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=eTXPTnXe;
 	arc=none smtp.remote-ip=188.40.3.216
 Received: from www537.your-server.de (www537.your-server.de [188.40.3.216])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53F45606A325;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0916606A327;
 	Fri, 11 Dec 2026 16:23:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53F45606A325
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0916606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ew.tq-group.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ew.tq-group.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=I5pXoIZx
+	dkim=pass (2048-bit key) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=eTXPTnXe
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=ew.tq-group.com; s=default2602; h=Content-Transfer-Encoding:MIME-Version:
 	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
 	Content-Type:Content-ID:Content-Description;
-	bh=3rcz+D3cbHzILgzMkgFdHlYm6poaH4iuUzLYMsMnn8s=; b=I5pXoIZxMyQOvrbN4wlEZpM/Ix
-	Iuuq8Wr9TI9xXxofRV4sNhQAh/977I6cT+OfWjMYFVYeLrUPWT3jro4VqA477WcPh0RADi7NIOXsP
-	4CO6481AYeEGTGf6NgQUSWr7VpIfmkCTRXVsMbb/d0aANZvD9Ue9FCPPAsL6xaywmvAaveih5ThFl
-	igms30EP4OUNIOsCReDja6vD0e+Uc1dF7+j0BPNcRNl3F4FMK8loFjG+QzxocY9QUqtbHosPWDgoF
-	SbYsfat9mQFMrc+ArUysg5MOkDSOo+3QGBKRCKjk6z/rXf4FOJ9j90d9uefgokZpNJhe7emuFaW4T
-	PBd1gHaA==;
+	bh=GphsVCHM3Nx/YbFrc/aVd2lytiOscwLoyHMqbI8xiaM=; b=eTXPTnXe9cUgr/Ne4UhFsngfMn
+	QEvCUPMH5kxmELKZ4mNXZ7o1WtUvkYKAQJ8RCRT9QOPa3xixGZX2/WoXULSn0o6tJR0431Gi1W7P1
+	8+bR+GW7mMmnncuj+gVb7eTo3zGT9YAfFycI62n4H0DV/Hay+SpKEN//7ShVd5MIH620Tis8PmhuL
+	sJDeVqr9yg00UQCQxpBf+7am0ILuX+OtGRc4FppEt2EmbE74jZ4wwkOyjlAacZaseS2ex+xwwgqK0
+	B8kRe91AyPqH1GPvT+pDe/mBK0SuzUPNsIIEnXzxRQy951CYviy8DViwXEh/jWY11Slv6gac7t5aB
+	ylgo3DpQ==;
 Received: from sslproxy03.your-server.de ([88.198.220.132])
 	by www537.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.96.2)
 	(envelope-from <alexander.stein@ew.tq-group.com>)
-	id 1xc3Ov-000Dh3-1x;
+	id 1xc3Ov-000Dh8-2w;
 	Fri, 11 Dec 2026 17:23:17 +0100
 Received: from localhost ([127.0.0.1])
 	by sslproxy03.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <alexander.stein@ew.tq-group.com>)
-	id 1xc3Ov-000CG3-0g;
+	id 1xc3Ov-000CG3-1a;
 	Fri, 11 Dec 2026 17:23:17 +0100
 From: Alexander Stein <alexander.stein@ew.tq-group.com>
 To: Linus Walleij <linusw@kernel.org>,
@@ -66,9 +66,9 @@ Cc: Markus Niebel <Markus.Niebel@ew.tq-group.com>,
 	linux-gpio@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	Alexander Stein <alexander.stein@ew.tq-group.com>
-Subject: [PATCH v2 1/2] dt-bindings: gpio: pca95xx: add NXP PCAL9538
-Date: Fri, 11 Dec 2026 17:22:54 +0100
-Message-ID: <20261211162312.972957-2-alexander.stein@ew.tq-group.com>
+Subject: [PATCH v2 2/2] dt-bindings: gpio: gpio-pca95xx: Add TI TCAL9539
+Date: Fri, 11 Dec 2026 17:22:55 +0100
+Message-ID: <20261211162312.972957-3-alexander.stein@ew.tq-group.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261211162312.972957-1-alexander.stein@ew.tq-group.com>
 References: <20261211162312.972957-1-alexander.stein@ew.tq-group.com>
@@ -86,33 +86,36 @@ X-Virus-Scanned: Clear (ClamAV 1.4.7/28208/Fri Dec 11 07:28:04 2026)
 
 From: Markus Niebel <Markus.Niebel@ew.tq-group.com>
 
-The NXP PCAL9538 is a 8-bit I2C I/O expander similar to the
-PCAL9554B/C types. Document the "nxp,pcal9538" compatible string.
+The TI TCAL9539 is a 16-bit I2C I/O expander and supports similar to other
+NXP PCAL / TI TCAL latchable inputs and maskable interrupt.
+This chip is pin compatible to TI TCA9539.
+Document the "ti,tcal9539" compatible string.
 
 Signed-off-by: Markus Niebel <Markus.Niebel@ew.tq-group.com>
 Signed-off-by: Alexander Stein <alexander.stein@ew.tq-group.com>
 ---
 Changes in v2:
-* Instead of adding a new distinct compatible mark it as compatible to
-  nxp,pcal9554b
+* Instead of adding a distinct compatible, mark it compatbiel to
+  ti,tcal6416
 
- Documentation/devicetree/bindings/gpio/gpio-pca95xx.yaml | 3 +++
- 1 file changed, 3 insertions(+)
+ Documentation/devicetree/bindings/gpio/gpio-pca95xx.yaml | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/Documentation/devicetree/bindings/gpio/gpio-pca95xx.yaml b/Documentation/devicetree/bindings/gpio/gpio-pca95xx.yaml
-index d671aaf83bb7b..0e15423f16ef7 100644
+index 0e15423f16ef7..146967b06a278 100644
 --- a/Documentation/devicetree/bindings/gpio/gpio-pca95xx.yaml
 +++ b/Documentation/devicetree/bindings/gpio/gpio-pca95xx.yaml
-@@ -16,6 +16,9 @@ description: |+
- properties:
-   compatible:
-     oneOf:
-+      - items:
-+          - const: nxp,pcal9538
-+          - const: nxp,pcal9554b
+@@ -26,7 +26,9 @@ properties:
+           - const: diodes,pi4ioe5v6534q
+           - const: nxp,pcal6534
        - items:
-           - const: toradex,ecgpiol16
-           - const: nxp,pcal6416
+-          - const: kinetic,kts1622
++          - enum:
++              - kinetic,kts1622
++              - ti,tcal9539
+           - const: ti,tcal6416
+       - items:
+           - const: onnn,pca9655
 -- 
 2.55.0
 
