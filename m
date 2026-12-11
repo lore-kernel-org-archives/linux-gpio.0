@@ -1,97 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797011111;
-	b=TojGzZpPDX2jNvlg1oD886n0J+/gfgPs3p6kxC2rJhLgG0mzJgBqxhbcIIK3K7CrpuQ/
-	 XZYZlNbLJtIKUBwOqOjpKbf425uWAJvWt8LV0km4dhrjiQ+ZLVE2gZVSejrGtCSPr4YfU
-	 eAnIE0h7G6Fr/WQSXPsvohfWOji7EVuAtrffj2SgWtdNPVN6i1EHQm8YmTe8oQ3JqiLKV
-	 RpFrdck+G4SNIHlSiEHW4KL/tU/L0bsAffsoe2npTU33tA0fZ00Qk185uP3Y0hhr3qgts
-	 WZORiyoGSOumjUtSiKTJOPCHeenqaNqf8XpNulukyyXwuq+sE0WTOW/t5+zUFknUTdA==
+	t=1797011270;
+	b=gKT16nPxKOY41vgYCfsVEqlopgDeGMNwTdN4HZOSatzNVGPorobsODoGTd2NLHR6FuRh
+	 l9/kLuJ6WJNLcf08eT85KOGr7ttXKK0iCJenVR231/s1hU6gXF9EM4ZbWhzdzdUOCk+kn
+	 xBDQQGXn/3uRlgN/3kKKgP6Vhb+o2fcViCNCJ+dsntDynWcnF3aGn3lqShQ6foY5sPB3w
+	 Z6fm1QlifJbSp3ZBa0Pi3h4s0895+ndxrgDQ8P+RMRgHD36qwNCXtnhR6mM2o8oqeAbhz
+	 eud/GOrim5ICRtpOix6Ip+ny4QcRaO0BgHTGCI/RmJC0e4BWAYhf0RKaAEMRbDB794Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011111;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=JR/qW7P/ISUCsobJK2abw4FFbvL31oaswtmW0CZ7WAQ=;
-	b=diSfFxRoHFccf8sKXLBZySnYYKmtv/C0OPysx8LMJXPnLC8YYF3+2DvtWBuVpzKJDmrV
-	 8474mWVfPeC3pDUU5viGfbr3BJRvA3SC7hpE7JwhtESQaTUYWYMhyW+EnR3GlBOer4LQT
-	 /QZjFm7Af6/RvlzNViiORRbl8BR+iQybs+dr0N2KhoPtVTuTUw0jOvBudOCz6G2jOD0Zp
-	 UAt00kmg+Ixius0pwuqlBRbt5Z//c5aaLDVEW53nXtFJCO1eYVf6RtFGvrVf9s8o/pSzd
-	 Onbni+GpSnidI71RvqfWme6zrANng1GX2YDCo9rpKpbl2fhFdOiFHLSbSe0YAO0ksjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011270;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=HG81V/jHMo5hohlyeSmx0qsEd2LsJriKCmlylktgIAA=;
+	b=sM/Ve0iFNw4ZN1DRXyUlVhSUi//IefXpzJsDCIC0KgzoOd0G5MmV1E6lFl0uR62OmyQc
+	 FsES4gMVyW/n5vbMLs6ECYOg3RolNeI4V6R8iJ1fqvii2YiPJVAG59/FEdhzVMF0bqBZx
+	 GdWEeXtz/DTqmMgiw89D1aqKOeglVxAtpyCDXBRzsLIv1F3vSAvgTIl3C8uEyU5+FpNyZ
+	 y9Qs1nPsvrgr0jRohrLaRltlpIG69kWpLrxCIHxkZlnI0GwuHhainj0kucIZzv/LQSD9V
+	 UEPUSWUAXtxQXKFsjNSyA4W4GWy4ibPW5+Rrj9JKQcv2nlrx3woh99ckUubbsp5fg+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DZVJBZ3T;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hl3zkpNz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9765D606A6BC
-	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 17:45:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9765D606A6BC
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5D44606A31A;
+	Fri, 11 Dec 2026 17:47:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DZVJBZ3T
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so662253f8f.3
-        for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 09:45:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797011109; x=1797615909; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=JR/qW7P/ISUCsobJK2abw4FFbvL31oaswtmW0CZ7WAQ=;
-        b=DZVJBZ3T4yNaImg9yXub6DZtHCGNHWDex4K0MburbZ8gnNm1qUMalLbCevlWLTsOQv
-         Mb0zsLHaCyrKzSW9iM0v2z5Efw9p2HBgPgPQC+W83rHE+Y7SUOQXyx47zxZ/N18A0/mV
-         68X1455h28s+ndMMV9iPO1AiGGGDX8wjGaMionAJ81KlgZIKmFeSnnIXM+Hvj3ibdokX
-         zzuAupWBBexxYsmUsQrajL+EnM9LQHa9Z0sArZxjhyjdwxa3+3WYiqd+KSm4NduReJ9X
-         rhfGdQaJcMdyx+AEXKXx+1XJiLoSZT2Cv7W4ngSaxLRktPaIPSSBng9cbrdTjd9f7NUN
-         NQBA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797011109; x=1797615909;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JR/qW7P/ISUCsobJK2abw4FFbvL31oaswtmW0CZ7WAQ=;
-        b=wSAzIC57voCfxCRSs1lAT1KxmzLsAoYuJ54IRaY9SNrxCZisV0Tu1FfF6qIkhvk4qr
-         1NrlZmCAkK+WK7MW47MQyvFNZpHQKdFpD7I3/mjHtilFZ0lBce5oRiR4ILdqLmaLw2Fw
-         435tZFXT6xaWK+FxrujnEHEbLp2cKG65Gj9O+aNrFXxU9OoGVKefJ9J1TXVhRnODwJ8S
-         4hrrojZI8fzqqsKBDVyA4adUG/OUXD+N0DmhpJHgL/ufpUv512vQ41UsgCIsUoDe2Prd
-         gNKTZFNNqD9ND9WAjbvMbq9+0eZ8nnkiAo41SF3wk/09bMGYub9lR5v+2CleyM+xzPsb
-         76sw==
-X-Forwarded-Encrypted: i=1; AL+hErH0G+AAXl+G2Rk5PJhydlpR+JxShHaGKg+sTQZ5g+jy33S/e4C0Z2ArwR62w/oZJEajjs7WrInvJraM@vger.kernel.org
-X-Gm-Message-State: AB4q+uEyyOh4UNcaWPACqfZA5ULAaSJ/DS6995HeUAzS8J+RGJed2CwW
-	hM3vCVu5kL9LrCcEVpi6VGaUdPyQhvaHzrcasYpj0Wa+HHfaI2LUTazr
-X-Gm-Gg: AZFdTZdC2zCiCt43aM1Mzva7En8rb4d1Ykh9z+CFxniqK0eHVLxnU8h31vyqk+hgOLS
-	L2F1pDoWzA45tOR8Um/Uyyp+Wtrmr3uwGct/aZk9OWg4/V49Vno2oHdInm5sFtcOsqjcHBZLt/q
-	8pG6ulWz7bsMqh+smhXt+skXWVN6X4qZCAvroekE93zdM4M0Cvr5DWdPmt34aZybILU/eM9+hj9
-	OA6QUfm61osAKwqj+UnaGPIVRKOkWmJOFOoF6iPstU7uuiEDxbCn/Ll7QRtZpi+lwxeQ4KELZ+c
-	VF1dmRkfEYszaJkc8Szk4aVotOtJa14vosj5lhx28K6ggaJncIbKb5CNyb4rwqnkGxoHyJMxB+P
-	tVKyW5SLue6/TPlvZUr6845zZv2mbGQeQUYHUZqGUZKLLuMMTNOKT9sWIx8JPL7KSQsJ41NRaT/
-	kK023ueALkzRfHXFDT9jBBIKo+Qr5tGlZHiw/QMSODbCNsr6nXMt99zH4TF9MGo56A/horHlWCo
-	79wphahSGhkDxBnB9uCcepwMKNjnl+XAoGOrOZ6tP27MrzXUqmsgGuna+TVP2fkmObiobHU+qnX
-	KujMd5c1W8liO5l9MdicTbd2gbfUywqfyVHtHxCqWt12iU59ED+fgy6jXbQ+hRpYvw==
-X-Received: by 2002:a05:6000:2c12:b0:4b7:6a63:89b2 with SMTP id ffacd0b85a97d-4e33cc9ec33mr6580970f8f.20.1797011108856;
-        Fri, 11 Dec 2026 09:45:08 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e34243ce3esm8729620f8f.39.2026.12.11.09.45.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 09:45:08 -0800 (PST)
-Date: Fri, 11 Dec 2026 17:45:07 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Jisheng Zhang <jszhang@kernel.org>
-Cc: Linus Walleij <linusw@kernel.org>, linux-kernel@vger.kernel.org,
- linux-gpio@vger.kernel.org
-Subject: Re: [PATCH 3/5] pinctrl: berlin: add optional pinconf support
-Message-ID: <20261211174507.379335fb@pumpkin>
-In-Reply-To: <axwhnq0PREZXqCaP@xhacker>
-References: <20261210170630.7887-1-jszhang@kernel.org>
-	<20261210170630.7887-4-jszhang@kernel.org>
-	<20261211103447.794636e6@pumpkin>
-	<axwhnq0PREZXqCaP@xhacker>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hl3zkpNz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 816111F01563;
+	Fri, 11 Dec 2026 17:47:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797011270;
+	bh=HG81V/jHMo5hohlyeSmx0qsEd2LsJriKCmlylktgIAA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=hl3zkpNzxoSvjmw+AQ3dM+D7nhwOIlqdJn6uENozT2haILQabtsAcT+ppSrugQL0P
+	 YoC1Dst1sCYsoBRDrYphaMW1oWD1Ike7rYyAeIgI9Og07BLOTokfvFPor0wwc7U1uK
+	 1FBu7PTRJfpNIXXcs8iHnS6Dy/ddaBImuG8IZZxA+Zn3l5xkoYCmk48tMO9WLGnkTF
+	 rVxwvjljuJcA2Mayg54bkzaGLQHFt5yH96S2lWkGa2qvrwCwR3x1Z2O9oeQlfrfXis
+	 b4RepEj4Q8jW5fiWC4DBfcDSeDNIJebGE0liBnBsDu663FaYEjkx/iFXiopmKpEtC1
+	 aChzqTyLeYToA==
+Message-ID: <sashiko-outbox-264171@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] pinctrl: Add MStar/SigmaStar pin controller driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Angelo Compagnucci" <angelo.compagnucci@gmail.com>
+Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261211171601.2032235-3-angelo.compagnucci@gmail.com>
+References: <20261211171601.2032235-1-angelo.compagnucci@gmail.com>
+ <20261211171601.2032235-3-angelo.compagnucci@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -101,93 +60,94 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Date: Fri, 11 Dec 2026 17:47:50 +0000
 
-On Sat, 12 Dec 2026 00:15:26 +0800
-Jisheng Zhang <jszhang@kernel.org> wrote:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] pinctrl: msc313: msc313_set_mux() does not clear conflicting
+  mode fields
+- [Medium] pinctrl: msc313: missing strict flag in msc313_pmx_ops
+--
 
-> On Fri, Dec 11, 2026 at 10:34:47AM +0000, David Laight wrote:
-> > On Fri, 11 Dec 2026 01:06:24 +0800
-> > Jisheng Zhang <jszhang@kernel.org> wrote:
-> > 
-> > I spotted an odd return value, then found a few more things.
-> >   
-> > > Add pin configuration support for newer Synaptics SoCs.
-> > > 
-...
-> > >  
-> > > +#define PINCFG_DS_10BIT		GENMASK(3, 0)
-> > > +#define PINCFG_IE_10BIT		BIT(4)
-> > > +#define PINCFG_PE_10BIT		BIT(5)
-> > > +#define PINCFG_PS_10BIT		BIT(6)
-> > > +#define PINCFG_SL_10BIT		BIT(7)
-> > > +#define PINCFG_SPU_10BIT	BIT(8)
-> > > +#define PINCFG_ST_10BIT		BIT(9)
-> > > +#define PINCFG_DS_8BIT		GENMASK(2, 0)
-> > > +#define PINCFG_IE_8BIT		BIT(3)
-> > > +#define PINCFG_PD_8BIT		BIT(4)
-> > > +#define PINCFG_PU_8BIT		BIT(5)
-> > > +#define PINCFG_SL_8BIT		BIT(6)
-> > > +#define PINCFG_ST_8BIT		BIT(7)  
-> > 
-> > I'd reduce the common part of those names and expand the two
-> > characters that describe the bits.  
-> 
-> I just used HW naming, then people can match them with the HW doc
-> when reading the code.
+commit eb2b1d4f47bc43f4cf281e9f951eb21871ce5871
+Author: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 
-Most people reading the code won't have the hardware doc.
-Even people who have the hardware and are trying to use it (or fix
-something silly) may not have the docs.
+pinctrl: Add MStar/SigmaStar pin controller driver
 
-I worked out what pretty much everything means except SPU (which is
-always cleared).
-Even a comment on the definition would help.
+This commit adds a pinmux driver for the CHIPTOP block on MStar and SigmaSt=
+ar
+ARMv7 SoCs, with initial support for the SSD201 and SSD202D.
 
-...
+> diff --git a/drivers/pinctrl/pinctrl-msc313.c b/drivers/pinctrl/pinctrl-m=
+sc313.c
+> new file mode 100644
+> index 0000000000000..e788e49a86517
+> --- /dev/null
+> +++ b/drivers/pinctrl/pinctrl-msc313.c
 
-> > All the (conf_bits == 10) conditionals are a pain as well.
-> > Someone shoot the hardware designers for adding bits in the middle.  
-> 
-> I can't agree with you any more ;)
-> 
-> > 
-> > Did you try converting the 8 bit form to the 10 bit one before
-> > processing (and after for set below).  
-> 
-> The bit layout of 8bits and 10bits are different, I can unify them
-> but then I need to do some decoding, so I keep the conditionals in v2.
+[ ... ]
 
-How about:
-	if (config_bits == 8) {
-		/* Convert to 10bit format, most bits shift left one */
-		val = (val & PINCFG_ST_8BIT) << 2 | (val << 1) & 0xf0 | val & 7;
-		if (val & PINCFG_PS_10BIT)
-			val |= PINCFG_PE_10BIT;
+> +static int msc313_set_mux(struct pinctrl_dev *pctldev,
+> +			  unsigned int func_selector,
+> +			  unsigned int group_selector)
+> +{
+> +	struct msc313_pinctrl *pctl =3D pinctrl_dev_get_drvdata(pctldev);
+> +	const struct msc313_function *func =3D &pctl->data->functions[func_sele=
+ctor];
+> +	const struct msc313_group *group =3D &pctl->data->groups[group_selector=
+];
+> +	u16 val;
+> +
+> +	guard(spinlock_irqsave)(&pctl->lock);
+> +
+> +	val =3D readw(pctl->base + func->reg);
+> +	val &=3D ~func->mask;
+> +	val |=3D (group->mode << __ffs(func->mask)) & func->mask;
+> +	writew(val, pctl->base + func->reg);
+> +
+> +	return 0;
+> +}
 
-	}
-and:
-	if (config_bits == 8) {
-		/* Convert to 8bit format */
-		val = (val & PINCFG_ST_10BIT) >> 2 | (val & 0xf0) >> 1 | val & 7;
-		/* and the same for mask */
-		if (val & PINCFG_PU_8BIT)
-			val &= ~PINCFG_PD_8BIT;
-	}
-(I got lazy with the constants...)
+[Severity: Medium]
+Does msc313_set_mux() leave conflicting peripheral mode fields enabled on
+shared pads?
 
-Personally I'd always keep track of the current register value in the driver
-so avoid the (very) slow read from the device itself.
+Peripherals that share physical pads (for example fuart_mode1, spi0_mode4,
+and ej_mode1 on the fuart pads) are controlled by independent CHIPTOP mode
+fields across separate registers.
 
-My last 'day job' had a PCIe card with an fpga on it.
-The read latency was getting on for 1us (ISA bus speeds) so stalled the
-host cpu for ~3000 clocks.
-You really didn't want to do reads (single writes are async and ok).
+Because msc313_pinctrl_probe() leaves bootloader-configured mode fields
+untouched and nothing in the driver ever clears a mode field to 0, taking
+over pads from the bootloader or from an unbound driver leaves both mode
+fields non-zero.
 
-It isn't so bad for config, but you don't want to be doing reads to
-change the IE bit on the fly.
+A lingering higher-priority peripheral can then keep control of the shared
+pads and silently prevent the newly selected peripheral from working.
+Under pctl->lock, msc313_set_mux() could inspect the other functions'
+current hardware modes and clear any overlapping mode field to 0.
 
-David
+> +static const struct pinmux_ops msc313_pmx_ops =3D {
+> +	.get_functions_count =3D msc313_get_functions_count,
+> +	.get_function_name =3D msc313_get_function_name,
+> +	.get_function_groups =3D msc313_get_function_groups,
+> +	.set_mux =3D msc313_set_mux,
+> +};
 
-	
+[Severity: Medium]
+Should msc313_pmx_ops set .strict =3D true?
+
+CHIPTOP routes a pad exclusively to either a peripheral or the GPIO
+controller, and gpio-msc313 already delegates requests to pinctrl via
+gpiochip_generic_request().
+
+Without .strict =3D true, pin_request() skips the mux_usecount conflict
+check for GPIO requests, allowing a GPIO consumer to claim a pad already
+muxed to a peripheral where GPIO operations will silently have no effect.
+
+It also causes pinmux_can_be_used_for_gpio() to always return true, so
+gpiolib-cdev will not mark peripheral-claimed pins with
+GPIO_V2_LINE_FLAG_USED.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211171601.2032=
+235-1-angelo.compagnucci@gmail.com?part=3D2
