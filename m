@@ -1,100 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.178
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797002542;
-	b=S27DMfLKqI7OYZPZnET2M6Vjc4tty5egg9TSIiREfREKNOAm4rGsb8FgL2F9YnJLBvRA
-	 zW5fe05gR6Xi+x5i7IEUccS8vSl2l/IVhfRjJPqmAJSNvNt1+w/I3T+fJMaAopkkg0mxq
-	 CCnpEHid78r24ark0g05pVoE0+/w2tbPfVNRo4T2Lv3HlH4uTZ4fh5Ja40krozsT1lCk0
-	 7W71YJov3QVpSKcx5qzzAsveAO/vuflb7PZRSodlfq0XmHDcodnlJjgutRNcO24YZ49db
-	 5DKDCl8y5uAm37D8YMHliUbgLR2kzIwt8Dsmx5NSTF8+Ua0X6wmq+dmXXlv9aw8Y36A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797002542;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=mGx8iSV4qnGkCVAbrDNq5ZO92iYHkEOhTKW8NxpR5BI=;
-	b=LBoephadAM0B0Xh2hDQV+GD3nk5gFjyPud1UIo7s3VMBI1AlX3a6PW4BziqNliceYpIq
-	 KW2lkZL+HsFYqgyQNPLmNNWk7pTjBnXvCG39u5AHIfoNBCHVzgHs0y51hGTUnPe8VZzBF
-	 h/xnetc6Oohpb34LpGyMCHxNTqBSEByQgo78YpaxpvkgyAMLrtiBNShVRZqEalVhi+x6p
-	 UFvFUy0meYytEsq7UGwtWI/IETtkDt7gEaP3ySE2pBukOLTU7FIHuXrLEH3I04jW9QPei
-	 hoNL0vCovHcYDGLMVJdlrd1v1h4Ln1fU5/22D2WSpaodrrU81xh3+PFAUlgiO01uZZQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C6wYEweZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.178
-Received: from mail-yw1-f178.google.com (mail-yw1-f178.google.com [209.85.128.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797002643;
+	b=FiqM1lYRfG/29xButNagnqz3beoTt0LEgMrKiZ7eOINjuGd8Q6VrZoNk6fbD1GWf+9x2
+	 5H14beVdpNUfyoJLmL9hk8RQfVHCygskseQq4zlIAjOyUIeKuKINZpHJaaHcurvnb4YBx
+	 Ziec9kS4xl6hYZq5wl9WML90itAJP+mr1YRXnTndi7CcEtv35FlyNgAJN2GGMACxgafVA
+	 cF9XxqpiWWlKLVLbk4rLoGvagmRWEfPxB5S+DVxsxtZxS+M8J+ZyHsd7Ta1uys2S0hiwd
+	 ztczFwKKgyLn6YTw7hp4iIvmlc9dn/3qcR87u2VPhFhqGf8kY4E+gpI3gU+Yyk2wvzg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002643;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=4C01cU8Eh5YdQKt2nam/f5VMC1gmNpKLJ8y5phsg5FU=;
+	b=HFENgbS8v9Hc0Jn2kKtJhNlsgFpoR369Jh73y4EYlKzm02Cdey/T5czQUOJoRsiB39hT
+	 /P7rX2EYRrZWsccZ0O7YDyobOuPDaXJOGsEMnfjMQMzserN27iNZDPHr6WcZvz3+RP9gj
+	 Z/A6zBuI2PNnqpfqdLH86heNY0SA86qnYoKijRkPft18ahk4rp5DoPFbn8n2QNZdenPph
+	 /Wku4hVFWjho5noKXTyTiV5nPt/VrHacjUFUcKUSZILy4S2rOq4q0z8UvJTMUzM5HBUOe
+	 liJgCdmmDxQhIX4Y1gzDs78863Hcht52Y7wKRDooEjRLAtRJ8EgwcNFTvtoNMzcvfMg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ldrHpu5J;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35BC0606A31A
-	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 15:22:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35BC0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD349606A31D;
+	Fri, 11 Dec 2026 15:24:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD349606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C6wYEweZ
-Received: by mail-yw1-f178.google.com with SMTP id 00721157ae682-8b0ca1ebc8bso7184627b3.2
-        for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 07:22:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797002541; cv=none;
-        d=google.com; s=arc-20260327;
-        b=o9eOogjOY6xku98az//mFBQptVpVNKGOPT+pW+3WDTKEHv/2IoGmKQb2ORbLWz0Rrj
-         F8KYZQJ0w7p3x1vVU1xnBxc5osEoe+OMy69/MU+KTg/Qf3G5+T6lhIyCv4lZnyw5sVok
-         ccXxquyiuX0ITuUiTVUBJMZ58XxJAt2h35EHSyKl9BkAKrbgXtNXvVfMKg8Okn+UXtov
-         7Uq2H2YYlrsjhmO6naim6BgokmGufIc1N1emL5dFgRgYTNnDvJhhYcuYXnK2JYvayDeF
-         VzuZA7yxf3O5RI2Wc+x+xDyIx52GXfuycWtbbbKoqEzXmrXa6kRngQYJSyL6hQpYF07l
-         0bsQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=mGx8iSV4qnGkCVAbrDNq5ZO92iYHkEOhTKW8NxpR5BI=;
-        fh=eQAU3v6aInaZePh7GW8hPvAtPLC8eExd+fuAhcdlJR4=;
-        b=EyKh6rjchCpQelhOW36bOBksGISopfXR52IqYQurJVZXcOQXrpYg+WkDTiKH3YAXt+
-         8DqgpcvDuRKwbnG77YuqhqTNpdFSvmQGh08A0DUWNBTo1L8fpnCIhBkpjy5DlfW/sc3w
-         k46I8dQ8XeyeiZlr6CTBVxUz+JZoJ5phTuYBVgKJnBXS6ryXf+AegvvAs4M8ULzdhudQ
-         vLBOhKz4/+s9rswlvXWRB4k2azc2oyuqV1LECO7Zd4yIC/b6NMNTbI8Cso56RqXl/NM+
-         WKKv+CmYOEPNzh5ZZH1tND3uuBt6x2CzDdviLeQ/rBXn/nrsKPu7gn+m/OkB+p+EoYbs
-         7FYQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ldrHpu5J
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797002541; x=1797607341; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=mGx8iSV4qnGkCVAbrDNq5ZO92iYHkEOhTKW8NxpR5BI=;
-        b=C6wYEweZ6DXZM07EnGp08nH4oohzkZGlXIidhwEwHrRxwINsBu5ePSLYipV3+RZdX1
-         ioSbIsXXkzlu/sjDBw/RXKpfeQ8hHhrcF2fEQD2sfkghIqtCi79npzpI8LmvKUuP9x3+
-         Pzxa/tEdubZ3YiL6KgaXZsdl+cfyMDDJKSbPntbGDiCHNxWSvavbzxapiq1te7MWiRWF
-         dFC+vtoL+kHRW38TqfoHwvIlNn6iqSLRTklG7k4sgbsun8vRFDdSY5wUkbAZrmeTj2v5
-         Pguk6BJLHuDCYrsu1mwjBPvSRS0JViFI6x6pZdAA+P2Z7ehfhf+t7O4vJFWVHApPKe7X
-         h1vw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797002541; x=1797607341;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mGx8iSV4qnGkCVAbrDNq5ZO92iYHkEOhTKW8NxpR5BI=;
-        b=t4G8NSsY3iSYd4t69e8csg0FnoSKXkOe7fBY2aAaVcKTeA/eHV87tUhzJHjm3yd3NH
-         W5CzF+GPLym2VToTcLP0bpq+M0zVEiXZEoM6JWZRviD5UUBk7hbS+9xIo+ArzumFlsq2
-         e+w6Cd+whgiEacKmVxPsxKpwNRNQ0Cnjk52fHHqdIWmCVTuR6cgZBGh/vUrNMUwouPs2
-         FH+QyQLgOHJaAv15KtBfNi/8D+duBtB+xBypPV2Gmun9qzWxzafHvnL8irHTl0uDT3Nb
-         4ElUgrhMRcdw1+goH57FW7cjkWI/HvkVtRiCv1fYOc+lYGhdXa0UjYoMnNPfMoiVRZ7z
-         /oUA==
-X-Forwarded-Encrypted: i=1; AL+hErGUrAkgSG2Sise7RjP5rgzD8xA+TSSdnwa5NZhnaU7zrnNA+Ah1YYyCg0BBGlghjT9+n4yHRpbD8vf9@vger.kernel.org
-X-Gm-Message-State: AB4q+uGuOBVnZYnXzryKxOpo3uBUFRcknYqqAjRkQApwI+5x0WPmgxhD
-	jCSyT/rO+Q0njUkLuo1luVTwLyc6ssCM+WUOxBoojpf1jbCT+pAxG1mGp99aeRtZ0QGIXeKqkq0
-	/HvQJFHxs5vOKpyqV5CxMrFdCJRqy1rA=
-X-Gm-Gg: AZFdTZeMg5qj1BqfziGJDMlQrG75sjCbAe1Sw6h83wgVVyK5S+r9GNzJuXT5QTI1HhC
-	l2Wi25XDs4yopSUpjNmgZk4plIUeYpWORD9U0wSWeMcwNiwHNKpuOQUcCiPu9E5w+t/R0TvJ/Gb
-	Vkei6eyaZjmKYL+XP2o3w0QHlwbSX0lARKeEfcBpow+r1efhGUtigX9xc44YhXtzH0M1e0KqV7T
-	dEBzntVFLk+HULl5Dk0En0DDzJMUVbfEfGQmtM3vWTq+q0Q/tziONpaLnaBttCsKOFDmQiY3Ejz
-	Ta5HVN8BJrthyxP3SOjG5hc2G4xOD0tPT1UGvb8iPId9Y0+2iDkhJ3iFFPtuBVemmNTSwrxlWVx
-	sSdHXbqBNZFmqHZU9Iy2RBlTY4fo8gJQ6K+x3UQY=
-X-Received: by 2002:a05:690c:85:b0:8b4:c1ef:9666 with SMTP id
- 00721157ae682-8b75eb0d742mr20501007b3.56.1797002541258; Fri, 11 Dec 2026
- 07:22:21 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797002643; x=1828538643;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=4C01cU8Eh5YdQKt2nam/f5VMC1gmNpKLJ8y5phsg5FU=;
+  b=ldrHpu5J7bcoqwz9V9SyRw8yFq+WqFKnhYa2MiNv+vsVX0OHKt0o/vYd
+   j6p4aKhRRSuM0t2K8I6s/Wrcf4VUTPodj8ha38ks50IrdWsS7myTs7Z9M
+   rPd3t5/KK2KlKTS2abA6AiEDuMaXwj6XF0wH8H7Q1pRO9Pqgb6pokIw8Q
+   4ja0FdxW+a0L+lrMicns2k73o647sIAzFlkF3ttOOJGZJ4aSFZUoAPWhy
+   ioAUDW+mn5v692XU1OXPP5dVq7ptY5DHw+otvcTVE+hMovh9kDwbzBDII
+   kZIAj1+dS63FPI+gv4cSvr3iQrqB/zF1t9JFlP2zlxXdb2dORIKmOrAE5
+   A==;
+X-CSE-ConnectionGUID: y75yUlTmS96RKgkIUu6DfA==
+X-CSE-MsgGUID: Ld4GurKpRJSxOZHehKXT6Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5900410"
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="5900410"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:24:02 -0800
+X-CSE-ConnectionGUID: iAz9Us2FRrGTrzl/vqp//g==
+X-CSE-MsgGUID: bRXOD4owT9aL/ZB5vOzHUA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="15938816"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.222])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:23:59 -0800
+Date: Fri, 11 Dec 2026 17:23:56 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Alexey Charkov <alchark@flipper.net>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Emanuele Ghidoli <emanuele.ghidoli@toradex.com>,
+	Francesco Dolcini <francesco.dolcini@toradex.com>,
+	bui duc phuc <phucduc.bui@gmail.com>,
+	Potin Lai <potin.lai.pt@gmail.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-gpio@vger.kernel.org,
+	linux-doc@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v3 0/6] gpio: pca953x: Re-check level-triggered
+ interrupts that stay active
+Message-ID: <axwVjG6b-BKj4qwj@ashevche-desk.local>
+References: <20261211-pca953x-level-reenable-v3-0-5faa8dccbddb@flipper.net>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -104,100 +87,64 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211-pinctrl-intel-mask-before-irq-v1-1-362347f5f59b@gmail.com>
- <axvppZgAWk_MKeil@ashevche-desk.local> <CANRTNrM2gzqBQnA4wA8Cmm-X9v+zfGyMJVtSWs4A_DonLUQCkg@mail.gmail.com>
- <axwNr4B9ciab97UQ@ashevche-desk.local>
-In-Reply-To: <axwNr4B9ciab97UQ@ashevche-desk.local>
-From: Timur Mirzoev <timurholcim@gmail.com>
-Date: Fri, 11 Dec 2026 19:22:10 +0400
-X-Gm-Features: Aa3M54r9pVXseWVxScqrg5EH295P1zuRzEvQ9w6vOGb3icOAA_So6KEk_1-OLAw
-Message-ID: <CANRTNrOFiz+DRtuN5cijz53SMhUV7yBZEqfegLY4rFyGFNwV9Q@mail.gmail.com>
-Subject: Re: [PATCH] pinctrl: intel: Mask and clear interrupts before
- requesting the IRQ
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Mika Westerberg <westeri@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
-	Linus Walleij <linusw@kernel.org>, linux-gpio@vger.kernel.org, stable@vger.kernel.org, 
-	mika.westerberg@linux.intel.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211-pca953x-level-reenable-v3-0-5faa8dccbddb@flipper.net>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Fri, Dec 11, 2026 at 04:50:23PM +0200, Andy Shevchenko wrote:
-> Can you review and possibly test this one
-> https://lore.kernel.org/linux-gpio/20261126104936.GO191152@black.igk.inte=
-l.com/
-> ? It sounds like the mitigation to the issue you described.
+On Fri, Dec 11, 2026 at 12:39:31PM +0400, Alexey Charkov wrote:
+> The pca953x-family expanders only interrupt when an input changes, so
+> the driver's emulation of level-triggered interrupts misses a level that
+> is still active once its handler has run, or once its consumer enables
+> it again. On a Rockchip RK3576 board where the interrupt of a FUSB302
+> USB PD controller goes through a TCA6416, this loses messages in most
+> USB PD negotiations. With the FUSB302 handling its interrupt in the IRQ
+> thread [1], the driver stops getting interrupts altogether after a burst
+> of USB PD messages.
+> 
+> Patch 1 fixes a deadlock that is already there: suspend calls
+> disable_irq() with i2c_lock held, which waits for the IRQ thread, which
+> takes i2c_lock to read the inputs. Sashiko found it in review of v1,
+> which made it far easier to hit, and the rest of the series relies on
+> the fix.
+> 
+> Patch 2 splits the IRQ handler and bus sync into helpers to make the
+> following fixes more digestible. Patches 3-5 are the fixes themselves, all
+> candidates for stable as one batch. Patch 6 adds a brief doc paragraph on
+> what the emulated level-triggered interrupt logic can and cannot do on
+> these chips.
+> 
+> Note that the rescan in patch 3 is deliberately uncapped. A consumer that
+> returns IRQ_HANDLED with its line still active storms on any
+> level-sensitive interrupt controller as well, and a cap would drop a level
+> that is still active, with nothing to retry it for an expander nested
+> behind another one.
+> 
+> Deliberate limitations worth mentioning:
+> If an expander resumes while another one sharing its parent interrupt
+> still keeps it disabled, it handles its active levels once, and leaves
+> one still active after that to its next interrupt. A level-triggered
+> wakeup interrupt that its consumer enables only after the expander has
+> suspended does not abort the suspend, and is re-checked on resume. Of
+> the boards in linux-next, only TQ's MBLS1028A and MBa8Mx have a
+> level-triggered interrupt (from an Ethernet PHY) on an expander sharing
+> its parent interrupt, and a PHY clears its interrupt in its handler.
+> Only two Facebook BMCs (ventura2 and rainiera6) nest expanders, and
+> nothing there takes an interrupt from a nested one.
+> 
+> Tested on a Flipper One with the FUSB302 interrupt going through a
+> TCA6416: Ping floods from another board at either power role, suspend
+> to RAM woken by a single Ping and under a Ping flood, and USB PD
+> negotiation with an iPhone 17 Pro. With a 50ms delay added after each
+> nested handler to widen the window, v1 hangs in suspend under a Ping
+> flood, and v2 and v3 do not.
 
-I had a look at it.
+It still looks much too much of AI slop per patches 2, 3, and 5. Can you
+rethink the design and try to make the approach cleaner, please?
 
-As far as I can tell it addresses a different problem: it lets
-wake-capable _AEI events run their handler during s2idle and only
-wakes up if the handler reports a wakeup. It does not change when the
-_AEI interrupts are requested or freed relative to the parent handler,
-so it does not close the probe window I described. It also does not
-change the probe order in pinctrl-intel, so a stale pad left enabled
-by firmware is still dispatched to a NULL domain before the GPIO chip
-is registered.
-
-The new path is not exercised on this machine (no _AEI events are
-requested), so a test here would only show that nothing regresses. I
-can still run it if that is useful.
-
-One note on the patch itself (I may be missing something):
-pinctrl-intel enables wake on the parent IRQ in ->irq_set_wake() and
-requests it without IRQF_NO_SUSPEND. When a pad fires during s2idle,
-the armed parent IRQ is then recorded by pm_system_irq_wakeup() and
-intel_gpio_irq() does not run, so pm_wakeup_irq() returns the parent
-IRQ rather than event->irq and acpi_gpio_irq_wake() would not match on
-Intel without a change like the pinctrl-amd hunk. Mika, is that
-intended?
-
-Separately, Sashiko found two windows in my v2 [1]: _AEI pads can be
-unmasked before intel_gpio_irq() is installed at probe, and on unbind
-our handler is freed before gpiochip_remove() masks the pads. Both
-could in theory get a shared parent IRQ disabled as spurious. The v1
-approach (mask and clear before requesting the IRQ, original order)
-has neither window. Would you prefer v1 (optionally without
-->init_hw(), which then becomes redundant)?
-
-[1] https://lore.kernel.org/linux-gpio/sashiko-outbox-263724@kernel.org/
-
-Thanks,
-Timur
+-- 
+With Best Regards,
+Andy Shevchenko
 
 
-=D0=BF=D1=82, 11 =D0=B4=D0=B5=D0=BA. 2026=E2=80=AF=D0=B3. =D0=B2 18:50, And=
-y Shevchenko <andriy.shevchenko@intel.com>:
->
-> On Fri, Dec 11, 2026 at 06:31:07PM +0400, Timur Mirzoev wrote:
-> > On Fri, Dec 11, 2026 at 02:16:37 PM +0200, Andy Shevchenko wrote:
-> > > Can't we simply register an interrupt after the GPIO controller regis=
-tration?
-> >
-> > Yes, that works and it is simpler. Once devm_gpiochip_add_data() return=
-s,
-> > the IRQ domain exists and ->init_hw() has already masked and cleared
-> > all pads, so the stale interrupt from firmware is gone before the
-> > handler can run. I tested it on this machine (warm reboots with and
-> > without prior dGPU load, plus s2idle suspend/resume): no NULL-domain
-> > dispatches and no hangs.
-> >
-> > One difference I see: pad interrupts enabled during the registration
-> > itself are enabled before our handler is installed. When the driver is
-> > a module, gpiochip_add_data() requests the ACPI _AEI events right away
-> > (they are only deferred before late_initcall). If the parent line is
-> > not shared, that is harmless, it stays masked until we request it. If
-> > it is shared with another controller that is already up, an asserted
-> > level-triggered pad would be unhandled until we request ours. The
-> > window is short, so I don't think it matters in practice, but please
-> > tell me if you see it differently.
->
-> Can you review and possibly test this one
-> https://lore.kernel.org/linux-gpio/20261126104936.GO191152@black.igk.inte=
-l.com/
-> ? It sounds like the mitigation to the issue you described.
->
-> --
-> With Best Regards,
-> Andy Shevchenko
->
->
