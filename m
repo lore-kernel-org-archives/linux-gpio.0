@@ -1,57 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797010438;
-	b=ISeYcq0wz3BMzvSxtID+fVrHu5bPauVWFcJTGcI0zmohL6acxPznsnd3eyibTJpylPYd
-	 kkQ/+YSBXcfdcNy9AaGsROX/ZAID9LjIBKFxvpHF9NdMtSstxsTqbLTICyT7oDrCHg70S
-	 OjNEVKBTmkHpg5Kvdk3ANXdUP80jlw3ngRE6VqV0p20ExP/qKPIHOl2EXgQhmLVyauNxF
-	 GPiiXSNLfiGC6JcTfKpDXfICWWBRuBhgxx8JLfK5VLH2eny0yiFkiQu+/NSwsKDW5c9Js
-	 XmTGQGmSSX+JKsiz8fWUdxVwjwuVSZxrJNbIhZ+gfk0X5UX9NTQBXgaQS4SODnWV9hw==
+	t=1797010769;
+	b=wMh/M+5e5GR37v9emvskGWD3xkWY83raMfJ4zOcoUkblOsNQFrMVS1qdmjDZnLID9C7L
+	 FUj3Wz8tSthkfEv8cDbH8ZlvC3fVcLR+MuQoYYp5IjSbGzNNShHOSlZ7973rr1C4qfF+G
+	 +61Eq66sROsUbsXh+e/jZztAKDw6G+UQD+xsxIzJR8QStoHN7vWeED9q4aU2+NlStegeV
+	 bT89FGkLTFAuct9gd0sthFq2NGwWw+Ui6D1BFExH6epZyVJ8Fk1WR4P1SF1Sy3VZEpZsT
+	 MNwrvrbGRPKJTWsTjc/dsgI0UFkVxc55+ap6ymY7Pzk+ei24SmHtWk6u8+OdDHnL85g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797010438;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=YzVy39bnpw8KOJZK7RYhuzikLYccYux2nPByoJm3Wko=;
-	b=qr6bXTDNssOEaCRPNTOojxRLG6gB0tJAT8Px5dPSsabVVWbun0ff0QqOSBtSgbfmgLH8
-	 Lj0jj4CeWETH1ywMN7iYl/4y47O+2d7w6xnk+mADCkmYWR0r67BbwHwGu23D5IkYDy14s
-	 ZqTBPZqhovBK9udP9xhD7qqlddtnWTNSSvlLvbjO6NKbZCthSLFSQSDwI3tRG/3xZSWBm
-	 /VqnBLAXcXtYhUBoy5idDvKDOhbO5gba57kx7oFe1phbCPi06IsUpt6XHDVNEjLP38R+s
-	 +gq6RHB7rE13LNdF/AdrAuQTGlpnOF3shOio+3Kr5iYKlKNNoNsIfCKP+bR0LOxFXOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797010769;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=qmoOw7CLgvHOUNKxaAkL9B5TjPcJD+RStxfsCUtOhiw=;
+	b=ELn/KuRVBYCieXj2DrBXbJ3FilwtT/MYYuXnQ+Ai/z+D7HaYm5BflnilYb7Ja7OUll5Z
+	 50hbG+crZZbPZWhfO2MWnu+/pxGiH1nu1X1kYQjB+DsU6rG3gTJ+IxbWQGSgCYNyPYfFi
+	 AHmjSe+qOtMeMCmUNxttv2f5Kzlkdmbbck/840rlVltMYrF567FkqDvOFH/kCVK3K0hQA
+	 IGL9392eoFHWhvZjPfUMauRXUslhSAWvuaeW9G8/woHhYiQTOpIqbzKAiG/gZQz+oYoEx
+	 r2JgLv4c+g/lUFVz6kD67H6E1FpLr5R26AS378fHGg3Tu6eR5uRO7/ZYWAeiugb+KwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oaxfDRnm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cvjmUS+c;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8F81606A31A;
-	Fri, 11 Dec 2026 17:33:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 369B9606A31D
+	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 17:39:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 369B9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oaxfDRnm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39DD81F01562;
-	Fri, 11 Dec 2026 17:33:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797010438;
-	bh=YzVy39bnpw8KOJZK7RYhuzikLYccYux2nPByoJm3Wko=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oaxfDRnm7T2CnniCgfC1nn1k3pIv2dZLvBuruYMjLnbWSXE9u0P894rXGbM1wCaKk
-	 IqrOYPkLrEKBD6Cvijz0LT7Q/pOGtyG0DNOnXEFcbAX1U3gb9p2vW/iutKkHcRHKIe
-	 wojCrFXLyzqixwW8N3iKFjB8fzCjFli7WZh2Fg8FSCijaz/q8VtKy1kaxKQAs/Oa8+
-	 lHlm+h6uKqpYC/X/rQy35/Y33XG8H3S3o1RosMmO+UvDz+HjMhbslf8+1eLQQnZnXn
-	 8kzEHRLXxlVZ6eX+/3xsSF2a9aiYRqLt9XsucZFBVnf9SzVwkCpjLfmbaZ6Qemo71C
-	 iqkG+xNyweRxw==
-Message-ID: <sashiko-outbox-264144@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: pinctrl: Add SigmaStar SSD20xD pin
- controller
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Angelo Compagnucci" <angelo.compagnucci@gmail.com>
-Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261211171601.2032235-2-angelo.compagnucci@gmail.com>
-References: <20261211171601.2032235-1-angelo.compagnucci@gmail.com>
- <20261211171601.2032235-2-angelo.compagnucci@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cvjmUS+c
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797010768; x=1828546768;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=qmoOw7CLgvHOUNKxaAkL9B5TjPcJD+RStxfsCUtOhiw=;
+  b=cvjmUS+cFI5vDgLcSTIlHP7Gi1GUBoHDDwn5+ENWFDaxaDegLNRtye3y
+   z7yGj+StFOb4NBlLpundFwlz31Y+LtebghTeCrEqrUAJ3wA2yo3SHKpdW
+   olSQ0rB6dphMLwkcjG+hotITz9QI0DSSiYZ4cDrWuHf5oe9XbyYFkwVgM
+   9/K88B7L7NBd4v3Y7chYmmTE7apbMVZxmvpyDDp5yeGZxbR4BpbRgWv3s
+   l5VSnTQ0Xppk7ZI9eNfDh1LXtbfoHzj71SvOI/Z5rl/PtG/1ITLbqtl5D
+   Zh9/lyjj0CF/PUCIkrpuB4tuuDFjNxmX6eEinPgHHukCEpu85oMWTn8ca
+   Q==;
+X-CSE-ConnectionGUID: b2V82xWLSzOtTdjSiO/P3g==
+X-CSE-MsgGUID: miTtP0CTTxOjEd5HjeJylg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5913670"
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="5913670"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 09:39:27 -0800
+X-CSE-ConnectionGUID: k5FYvy4hQJqlNy/AOxzNng==
+X-CSE-MsgGUID: ojgDcp6hRJqYoUzdFBqNlg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="16122745"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by orviesa001.jf.intel.com with ESMTP; 11 Dec 2026 09:39:26 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1003)
+	id 99BEC9B; Fri, 11 Dec 2026 18:39:24 +0100 (CET)
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	linux-gpio@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Cc: Bartosz Golaszewski <brgl@kernel.org>,
+	Jacky Huang <ychuang3@nuvoton.com>,
+	Shan-Chun Hung <schung@nuvoton.com>
+Subject: [PATCH v4 1/4] gpio: Split fwnode_is_gpiochip() helper
+Date: Fri, 11 Dec 2026 18:37:26 +0100
+Message-ID: <20261211173923.1607892-2-andriy.shevchenko@linux.intel.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261211173923.1607892-1-andriy.shevchenko@linux.intel.com>
+References: <20261211173923.1607892-1-andriy.shevchenko@linux.intel.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -61,105 +87,37 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 17:33:57 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] dt-bindings: pinctrl: sstar,ssd20xd-pinctrl omits mode-0/gpio
-  selection
-- [Low] dt-bindings: pinctrl: wildcard compatible sstar,ssd20xd-pinctrl
---
+Many drivers repeat the same over and over. For clarity and robustness
+split fwnode_is_gpiochip() helper.
 
-commit ef63b0401bb509fbae57ec56ee6941f7514792ed
-Author: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+---
+ include/linux/gpio/driver.h | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-dt-bindings: pinctrl: Add SigmaStar SSD20xD pin controller
+diff --git a/include/linux/gpio/driver.h b/include/linux/gpio/driver.h
+index 37e552bab309..caea551802ad 100644
+--- a/include/linux/gpio/driver.h
++++ b/include/linux/gpio/driver.h
+@@ -890,9 +890,14 @@ static inline struct gpio_device *gpio_device_find_by_fwnode(const struct fwnode
+ }
+ #endif /* CONFIG_GPIOLIB */
+ 
++static inline bool fwnode_is_gpiochip(const struct fwnode_handle *fwnode)
++{
++	return fwnode_property_present(fwnode, "gpio-controller");
++}
++
+ #define for_each_gpiochip_node(dev, child)					\
+ 	device_for_each_child_node(dev, child)					\
+-		for_each_if(fwnode_property_present(child, "gpio-controller"))
++		for_each_if(fwnode_is_gpiochip(child))
+ 
+ static inline unsigned int gpiochip_node_count(struct device *dev)
+ {
+-- 
+2.50.1
 
-This commit adds a Devicetree binding schema for the CHIPTOP pin
-controller in the SigmaStar SSD201 and SSD202D SoCs.
-
-> diff --git a/Documentation/devicetree/bindings/pinctrl/sstar,ssd20xd-pinc=
-trl.yaml b/Documentation/devicetree/bindings/pinctrl/sstar,ssd20xd-pinctrl.=
-yaml
-> new file mode 100644
-> index 0000000000000..a59ba5bebb3f1
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/pinctrl/sstar,ssd20xd-pinctrl.yaml
-> @@ -0,0 +1,88 @@
-
-[ ... ]
-
-> +description: |
-> +  The CHIPTOP block of the SigmaStar SSD201 and SSD202D SoCs routes each
-> +  peripheral to one of a few sets of pads. Every peripheral has a mode
-> +  field: 0 leaves its pads to the GPIO controller, any other value selec=
-ts
-> +  one set of pads.
-> +
-> +  A function is a peripheral. A group is one mode of that peripheral and
-> +  is named <function>_mode<n>, where n is the value of its mode field.
-> +
-> +properties:
-> +  compatible:
-> +    const: sstar,ssd20xd-pinctrl
-
-[Severity: Low]
-Should this use a concrete SoC compatible instead of the wildcard
-sstar,ssd20xd-pinctrl?
-
-Documentation/devicetree/bindings/writing-bindings.rst advises against
-wildcards or device-family names in compatible strings and prefers
-SoC-specific compatibles.
-
-Because this binding enumerates package-bonded mux modes, a wildcard
-becomes permanent ABI and is ambiguous if another variant ships with
-different bonded pads.  Using a concrete compatible such as
-sstar,ssd201-pinctrl or sstar,ssd202d-pinctrl avoids that ambiguity.
-
-[ ... ]
-
-> +patternProperties:
-> +  '-pins$':
-> +    type: object
-> +    $ref: pinmux-node.yaml#
-> +    additionalProperties: false
-> +
-> +    properties:
-> +      function:
-> +        enum: [ fuart, uart0, uart1, uart2, pwm0, pwm1, pwm2, pwm3, sdio=
-, i2c0,
-> +                i2c1, pm_spicz2, spi0, bt1120, ttl, tx_mipi, eth0, eth1,=
- ej,
-> +                dmic, i2s ]
-> +
-> +      groups:
-> +        maxItems: 1
-> +        items:
-> +          enum: [ fuart_mode1, fuart_mode2, fuart_mode3, fuart_mode4,
-
-[ ... ]
-
-> +    required:
-> +      - function
-> +      - groups
-
-[Severity: Medium]
-Can a board DT select mode 0 or GPIO mode for a peripheral under this
-binding?
-
-The description notes that mode 0 leaves a peripheral's pads to the GPIO
-controller, yet every -pins node requires both function and groups,
-function has no gpio entry, and groups only lists non-zero modes.
-
-In commit "pinctrl: Add MStar/SigmaStar pin controller driver",
-msc313_pmx_ops also omits gpio_request_enable and free, so gpio-ranges
-does not clear CHIPTOP mode fields to 0 either.
-
-As a result, board DTs cannot define a gpio or recovery state for I2C
-bus recovery in i2c_gpio_init_pinctrl_recovery(), nor unmux a
-bootloader-enabled peripheral back to GPIO.  Adding a gpio function or
-mode-0 groups would let board DTs represent those states.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211171601.2032=
-235-1-angelo.compagnucci@gmail.com?part=3D1
