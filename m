@@ -1,49 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796985036;
-	b=Y0au8LyM4FnL2JwxTDEfZsd4wGz4Gc6VCZfXc+bWyay6knSzuR7v2KjKaVPbb9jJzcd7
-	 7aMGEWQXZRvzmqCTwNA4/9B6QQrQobE4L9XP0TsUTjlJ4d50tl5xwezymItbnsoLe8qKJ
-	 MWbtnPFhpsqxoqhtEPB1EOrdfR9gKa3AY1hQ5Lyi3RhskDkmv2awo4Pvgz9tnr9J3C8Dn
-	 SsANRrjH9x/FO9AKGMQwdpurp+AKkd5iuWFJzWApm3ZoKdUz17KCSZ3d0Ak1nRKjdjeUu
-	 WellZkDDrwmE6yupuH4Yq0VYrrOuPnZl8N7Ozw3OoWjmjh9WanO7e2zD+KqiDIh1J5w==
+	t=1796985241;
+	b=RW2++MuehfG1mEe0A79/88uyhiiMPprGJ/+4aqQ+ePA/qH6jbaDC6uFAPmfGEjWwhVsc
+	 ho9VXmnDaliWutkANwIjKCH9npg/ni7WW2ZJGQhm45ACa16Qf73O8LVDjuEFI0huLMtNw
+	 8AP8RN7nMgqYFsFTwaAKzJUI5JJoWT4OsjS5jWKRWjhCJ8vgbk5lM+mJJroX/345Nk07h
+	 4EDtqKkyrWdDQ1a3V/ThlvPDxPc/2MlmVqbiYOBNvp0KPhay3oVkg1wRuxjTupXWlE4dy
+	 Uag8JfX45NPcH60dCfGwBI15gLWYSA/Rsk58GGzYnBsNalkFJINhXtSam/lFV3xtmvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796985036;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=yGZhz2S6YDCtlyAbyUnAyYhjZU8tghvX5tx1HStS9Tk=;
-	b=ZZ8JupK4xvx5ZaCwZV6aaE5B5V4uMopa2pMXMIpEo2YCKH/SO8sBJiuw288M8+77Q8cV
-	 rGRjA511liGb+Cy+3FClcdqYeCxPCPdoH3Q13tPXuCH4HXpBbahv119R+8eyJZUKOxAYK
-	 13WqKpJmiYyp5JqkJkfZPpyuK6wLYOipSY53gjoI/iNIcsiZNp/dMSLC8cJoW3jR7GLBu
-	 S1AbGQNoVLNxROyueoaA/ixP54+92UXsYPnUwjfdWUMKkDL/xWjEnWTNtyJmr/uKC+mxI
-	 Q9jkdZupFCQdShTCs7+JbF3QChXFNPVLcfvNv1T/HhAFM5x7ctkwnoqr8eMHqJupU/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796985241;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=e3twXkZrBG+wSZjxCt+JmZgA1RC2CBtLDbOoGXRDw6A=;
+	b=Xj3o2WIyLVeQ7FEZcpAhIiVCzKZNvqcFmQRRtRPVWUF0dCQBF0+c6+tTiGOd1VAjETp7
+	 IpGYnTJo8MKo+15AQjLPRJoQl3aoDJhrSVa5mf26/rccA3t6g89ZhloAw0P76nKHe/Bis
+	 Hy1k07u5RIqHMwwMnP+g+Hb2UOud+7NTFvHdvacB1Qhu2/5jn2COtIKerweANuQlqoxdq
+	 +fMcLn3cbRlC2X8/guXp7DjA1bGyFlnM3oDlEDLmgwhArBiobcAssqOePRb/3K6f6ZGxX
+	 EU+lYac7Hcn0p5VlRPZ43Dxge9gREbS+6+9geYLBgwReUDBVxAgB3qDFgsgLgRR9ORA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=uEtd+dnk;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 16D76606A336;
-	Fri, 11 Dec 2026 10:30:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16D76606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MayDx1Iu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52D3A606A32D
+	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 10:34:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=uEtd+dnk
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id ADCD71476;
-	Fri, 11 Dec 2026 02:30:32 -0800 (PST)
-Received: from [192.168.178.23] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 226623F86F;
-	Fri, 11 Dec 2026 02:30:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796985035; bh=Affp5QlkZNAnG28ikVCeJgXZAJuhPTUdFnrP9wRZxvQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=uEtd+dnkIquxFoHp5ur+AkRuZjTp2sdqCywZdm8hWhj6uWioNv82zRevW1A1cUVWg
-	 7K5bb0Lt2xD6AVYswug2WxRjUe9klKr6ilkh/C0mb+bG1+JbPFBvh+YvmftzmMgmVH
-	 wSuQ+VJbSORJjNxUHQcE1SNN1xQFKUgJUp64L8tE=
-Message-ID: <9cade694-e474-4636-9022-85f5e2b8b414@arm.com>
-Date: Fri, 11 Dec 2026 11:30:30 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MayDx1Iu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0A7B1F0093B;
+	Fri, 11 Dec 2026 10:34:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796985241;
+	bh=e3twXkZrBG+wSZjxCt+JmZgA1RC2CBtLDbOoGXRDw6A=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=MayDx1IuWGhe/bhf2WRPXKJw+6uDSk2rdUSvww0WaCLQQ70Zdn1u2N52+o0LOhjK2
+	 kxqQMNzOHGzdro/gMyEZgE/83Hpl0ff0eabmRxEimE6xcAMb78iXEC+9GwJx+74WXm
+	 bwwkm+NtR5jKwsanYzHY4G3mBtXzKpPfPn0uPoMKzgPanMe3qSJxNI7qU44N9lWcsG
+	 AD6qavtQZ7ZPvIy3OrxkIujRn+pg8HtxQP9+Iioe8HRyN1JigGClY6XIeowHNwi/qF
+	 FpI3M4PCpye92Mmx247YpZAUS0o62MD++K3+6om9ME7x9VAzJTljbMvpjelGKHwSGR
+	 DG8CalFbyZvWQ==
+Message-ID: <sashiko-outbox-263104@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 4/6] gpio: pca953x: Re-check level-triggered lines
+ when enabled
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexey Charkov" <alchark@flipper.net>
+Cc: linux-gpio@vger.kernel.org
+In-Reply-To: <20261211-pca953x-level-reenable-v3-4-5faa8dccbddb@flipper.net>
+References: <20261211-pca953x-level-reenable-v3-0-5faa8dccbddb@flipper.net>
+ <20261211-pca953x-level-reenable-v3-4-5faa8dccbddb@flipper.net>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -53,80 +61,180 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] pinctrl: sunxi: use new disabled mux value on NCAT3
- controllers
-To: Alastair D'Silva <alastair@d-silva.org>, Linus Walleij
- <linusw@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
- Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland <samuel@sholland.org>
-Cc: linux-gpio@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261211090257.3110337-1-alastair@d-silva.org>
-Content-Language: en-GB
-From: Andre Przywara <andre.przywara@arm.com>
-In-Reply-To: <20261211090257.3110337-1-alastair@d-silva.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Fri, 11 Dec 2026 10:34:00 +0000
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] gpio: pca953x: premature irq_level_recheck write races with
+  pca953x_irq_scan()
+- [Medium] gpio: pca953x: pca953x_irq_bus_sync_unlock() wakes IRQ thread
+  during suspend
+- [Medium] gpio: pca953x: pca953x_restore_context() clears suspended
+  before enable_irq()
+--
 
-On 12/11/26 10:02, Alastair D'Silva wrote:
-> NCAT3 pin controllers (such as Allwinner A733) use 0xf
-> (SUN4I_FUNC_DISABLED_NEW) as the reset pin mux value, matching NCAT2.
-> 
-> sunxi_pinctrl_irq_request_resources() only checks
-> SUNXI_PINCTRL_NCAT2_REG_LAYOUT when selecting disabled_mux. On NCAT3,
-> it compares against SUN4I_FUNC_DISABLED_OLD (0x7), leaves reset pins
-> disabled, and fails gpiochip_lock_as_irq() with -ENODEV.
-> 
-> Check SUNXI_PINCTRL_NCAT3_REG_LAYOUT alongside
-> SUNXI_PINCTRL_NCAT2_REG_LAYOUT so reset pins switch to GPIO input
-> before locking as IRQs.
+commit cf09543fce4b89238f9b750398777a610b5946fc
+Author: Alexey Charkov <alchark@flipper.net>
 
-Ah, indeed, good catch!
+gpio: pca953x: Re-check level-triggered lines when enabled
 
-> Fixes: 3fa025dfe1e7 ("pinctrl: sunxi: support A733 generation MMIO register layout")
-> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+This commit adds an .irq_enable callback and updates .irq_set_type to
+schedule an IRQ thread rescan when a level-triggered line is enabled or
+switched to level triggering, while deferring rescans during suspend.
 
-Reviewed-by: Andre Przywara <andre.przywara@arm.com>
+> diff --git a/drivers/gpio/gpio-pca953x.c b/drivers/gpio/gpio-pca953x.c
+> index 28b3ec2d0061a..c030bd4996077 100644
+> --- a/drivers/gpio/gpio-pca953x.c
+> +++ b/drivers/gpio/gpio-pca953x.c
 
-Cheers,
-Andre
+[ ... ]
 
-> ---
-> Discovery & testing:
-> Discovered on OrangePi 4 Pro V1.3.2 (Allwinner A733) when requesting an
-> IRQ on reset-muxed PD9 (HW IRQ 73, PD_CFG1 reset mux 0xf) for the
-> HYM8563 RTC.
-> 
-> Before:
->    gpio gpiochip1: (2000000.pinctrl): gpiochip_lock_as_irq: cannot get GPIO direction
->    sun60i-a733-pinctrl 2000000.pinctrl: unable to lock HW IRQ 73 for IRQ
->    rtc-hym8563 1-0051: irq 195 request failed, -19
-> 
-> After (arm64 build on OrangePi 4 Pro V1.3.2):
->    PD9 switches from reset mux 0xf to GPIO input, locks as IRQ 195
->    (sunxi_pio_level, HW IRQ 73), muxes to EINT (0xe), and rtc-hym8563
->    probes cleanly.
-> 
->   drivers/pinctrl/sunxi/pinctrl-sunxi.c | 3 ++-
->   1 file changed, 2 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi.c b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
-> index 44495de02573..b33503ebf063 100644
-> --- a/drivers/pinctrl/sunxi/pinctrl-sunxi.c
-> +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
-> @@ -1137,7 +1137,8 @@ static int sunxi_pinctrl_irq_request_resources(struct irq_data *d)
->   	muxval = (readl(pctl->membase + reg) & mask) >> shift;
->   
->   	/* Change muxing to GPIO INPUT mode if at reset value */
-> -	if (pctl->flags & SUNXI_PINCTRL_NCAT2_REG_LAYOUT)
-> +	if (pctl->flags & (SUNXI_PINCTRL_NCAT2_REG_LAYOUT |
-> +			   SUNXI_PINCTRL_NCAT3_REG_LAYOUT))
->   		disabled_mux = SUN4I_FUNC_DISABLED_NEW;
->   	else
->   		disabled_mux = SUN4I_FUNC_DISABLED_OLD;
-> 
-> base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+> @@ -841,6 +842,17 @@ static bool pca953x_irq_is_level(struct pca953x_chip=
+ *chip, irq_hw_number_t hwir
+>  	       test_bit(hwirq, chip->irq_trig_level_high);
+>  }
+> =20
+> +static void pca953x_irq_enable(struct irq_data *d)
+> +{
+> +	struct gpio_chip *gc =3D irq_data_get_irq_chip_data(d);
+> +	struct pca953x_chip *chip =3D gpiochip_get_data(gc);
+> +
+> +	pca953x_irq_unmask(d);
+> +
+> +	if (pca953x_irq_is_level(chip, irqd_to_hwirq(d)))
+> +		WRITE_ONCE(chip->irq_level_recheck, true);
+> +}
+> +
+>  static int pca953x_irq_set_wake(struct irq_data *d, unsigned int on)
+>  {
+>  	struct gpio_chip *gc =3D irq_data_get_irq_chip_data(d);
 
+[Severity: Medium]
+Can setting chip->irq_level_recheck here (and in pca953x_irq_set_type())
+race with pca953x_irq_scan() and drop the pending recheck?
+
+CPU0                              CPU1
+enable_irq()
+  pca953x_irq_enable()
+    irq_level_recheck =3D true
+                                  pca953x_irq_handler()
+                                    pca953x_irq_scan()
+                                      lock(&chip->i2c_lock)
+                                      irq_level_recheck =3D false
+                                      pca953x_irq_pending()
+                                        <-- pin still output/masked
+                                      unlock(&chip->i2c_lock)
+  pca953x_irq_bus_sync_unlock()
+    pca953x_irq_bus_sync()
+      lock(&chip->i2c_lock)
+      ... update direction/mask
+      unlock(&chip->i2c_lock)
+    pca953x_irq_level_recheck()   <-- sees false, skips wakeup
+
+pca953x_irq_scan() synchronizes on chip->i2c_lock rather than
+chip->irq_lock.  If an interrupt on another pin runs pca953x_irq_scan()
+before pca953x_irq_bus_sync() acquires chip->i2c_lock, it clears
+chip->irq_level_recheck while the pin direction, PCAL953X_INT_MASK, or
+PCAL953X_IN_LATCH registers are not yet updated, so the newly enabled
+level-triggered line is missed until another input changes.
+
+Recording the recheck request under chip->irq_lock and publishing
+chip->irq_level_recheck inside pca953x_irq_bus_sync() under chip->i2c_lock
+after committing the register updates would close this window.
+
+[ ... ]
+
+> @@ -1490,6 +1514,7 @@ static int pca953x_restore_context(struct pca953x_c=
+hip *chip)
+>  			regcache_cache_only(chip->regmap, true);
+>  			return ret;
+>  		}
+> +		chip->suspended =3D false;
+>  	}
+> =20
+>  	/* Only once the IRQ thread can read the inputs */
+
+[Severity: Medium]
+Can clearing chip->suspended before enable_irq(chip->client->irq) leave an
+active level-triggered line unhandled after resume?
+
+CPU0                              CPU1
+pca953x_restore_context()
+  lock(&chip->i2c_lock)
+  chip->suspended =3D false
+  unlock(&chip->i2c_lock)
+                                  pca953x_irq_bus_sync_unlock()
+                                    irq_wake_thread()
+                                  pca953x_irq_handler()
+                                    iter 1: scans and dispatches line
+                                    iter 2: pca953x_irq_scan()
+                                      irq_level_recheck =3D false
+                                    stop =3D handled && irqd_irq_disabled()
+                                      <-- true, enable_irq() not called yet
+  enable_irq(chip->client->irq)
+  pca953x_irq_level_recheck()     <-- sees false, skips wakeup
+                                    pca953x_irq_defer_levels()
+                                      irq_level_recheck =3D true
+                                    return  <-- active line left unhandled
+
+Once chip->suspended is false, a concurrent pca953x_irq_bus_sync_unlock()
+can wake the IRQ thread while irqd_irq_disabled() is still true.  If the
+level line stays active into the second iteration, pca953x_irq_handler()
+can defer it after pca953x_restore_context() has already checked
+chip->irq_level_recheck and returned.
+
+[ ... ]
+
+> @@ -1511,6 +1536,7 @@ static void pca953x_save_context(struct pca953x_chi=
+p *chip)
+>  	/* Only now: disable_irq() waits for the IRQ thread, which takes it */
+>  	guard(mutex)(&chip->i2c_lock);
+>  	regcache_cache_only(chip->regmap, true);
+> +	chip->suspended =3D true;
+>  }
+> =20
+>  static int pca953x_suspend(struct device *dev)
+
+[Severity: Medium]
+Can pca953x_irq_bus_sync_unlock() wake the parent IRQ thread after
+disable_irq() returns and run nested handlers against a suspended expander?
+
+CPU0                              CPU1
+pca953x_save_context()
+  disable_irq(chip->client->irq)
+                                  pca953x_irq_bus_sync_unlock()
+                                    pca953x_irq_level_recheck()
+                                      irq_wake_thread()
+                                  pca953x_irq_handler()
+                                    pca953x_irq_scan()
+                                      lock(&chip->i2c_lock)
+                                      suspended is false, scans inputs
+                                      unlock(&chip->i2c_lock)
+  lock(&chip->i2c_lock)
+  regcache_cache_only(..., true)
+  chip->suspended =3D true
+  unlock(&chip->i2c_lock)
+pca953x_suspend()
+  regulator_disable(...)
+                                    pca953x_irq_dispatch()
+                                      handle_nested_irq() <-- powered off
+
+irq_wake_thread() does not check irqd_irq_disabled(), so
+pca953x_irq_bus_sync_unlock() can wake the thread between disable_irq()
+and setting chip->suspended.  On the first iteration of
+pca953x_irq_handler(), handled is false so stop is false, letting
+handle_nested_irq() run after pca953x_suspend() enables cache-only mode
+and disables the regulator.
+
+In addition, once chip->suspended and chip->irq_level_recheck are both
+true, pca953x_irq_scan() leaves irq_level_recheck set, so every later
+pca953x_irq_bus_sync_unlock() while suspended wakes the IRQ thread and
+runs irq_finalize_oneshot() on the parent IRQ controller.
+
+Setting chip->suspended before disable_irq() (or synchronizing the IRQ
+thread after setting it) and checking !chip->suspended under
+chip->i2c_lock before waking the thread would prevent both issues.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-pca953x-le=
+vel-reenable-v3-0-5faa8dccbddb@flipper.net?part=3D4
