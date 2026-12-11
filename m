@@ -1,76 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.3.216
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797005822;
-	b=dnCpXz18snuXXGvhpxcecdYcrGCLy48sQlWELPcRk+RGRAm79+VWcYD7ys1LK9C9LX/V
-	 mNyJflQhumJjorVVwcwph0IKwBs1ylZXZPcc5ZM9GemIjn+tNq2uil6vDYwiROQfk2E6f
-	 WakZLsG0/LR9i/8/j3xH++WvUORYGqklytZ91tBf+zh3kJ8v+VqPdxPqQ0kCaLUJ7/tDo
-	 PiWGh4xJLvZUTiPF+eKPGu7GjXZnbkO0zC7SBVpybN1WpA3Ge4cOR6qlf/IRehdvE9ph8
-	 Kp9k0U48Zn5gwtFLEcc0Ucp4ugy9bvZUYOFWYKNDY7SLn/baVsVre1MSiEJiParTueA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797005822;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Organization:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Virus-Scanned;
-	bh=XXQ9HxOA9+Pa2zxfJqv6F/lScncIpMl9U3Zv/Nz8EYw=;
-	b=2d8RyT84NZcnQK0HDj5qvPzci8gbF5k0lv/WGvlInMEEc6P5ROYYf5KUOFi9um9yLFsk
-	 AkgvN8vIMLfxDFpjcGOglyYidEQM8lhFvDmANk5BUMoJAQtsFWMOK3/bEtzY5Qol8M8FO
-	 FbR1LLEVn7+10jpg2G5wAf+In6Hl3QAme8SuIVyCtBYRQI3N3QAaZ2u/yG6gnnKPUYEBK
-	 mjcA0dLu2qorM54xTq0JbpXAgtdvjZYHj0puJLBbwn756TlIitehyzvmd5uqYwhI5QJ7/
-	 KySsO8eNvPnEVhKdM7xk5hP4Ewb+MpstYvwtXgWG9XfCg8JjutYlkpYqZerj4+p+jQQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ew.tq-group.com;
-	spf=pass smtp.mailfrom=ew.tq-group.com;
-	dkim=pass header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=CfvXaU2K;
-	arc=none smtp.remote-ip=188.40.3.216
-Received: from www537.your-server.de (www537.your-server.de [188.40.3.216])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797005991;
+	b=lQJc5of3wgp8GaUzkaokPruCzMsUohT+yTJQe+vAv9zlnY9ZrvHr+42ZKx0Wy11qoxwy
+	 +64IjVy8tCynk25frHxEEqrNM60e96CLLH4TgqOUnw2BaYJry4w5thzGaTvQ8raia1qPb
+	 rfZh5KeFTPwYQIy+AkkiiKNWizZV+zxQKqFVDeZ16z5JFMNQ4TcDwjAGPkT+YvY5o84I3
+	 ied86TB2JwDU5INkFzTG5f/bhOIZX2WdQ7CYEmoZ5zENnHO3lDZavNFVIpw7ZDHGIRrX4
+	 X2IH1lXpjbWIfxEjEzYK8GMyYfy/eOwUiQMoNRJxZZiiIXcgYy71gF7b7n7vEkh3ziw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797005991;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=wIVf0EBcSLAWGEIEmkYyWUBCvPGHzyXBmdsSFl+VHtY=;
+	b=E/TMov+qof2/W53i843S1HI4BVWTXg9CrgYn+K49w2/kT8hcWicPK7XOR33JhwQabwKG
+	 bG1IuMNZOzyb2ozfgMVLsLCiu8YdOpTTGK1efwuQ8N36kp582ZLGzUHbFXAZw/R2+HTqb
+	 jRN14gclhN6uvK6h2wxauhiR3Gv9wAXdeRpkdWgnp6MZexdleRLcJoM5dn1VO9oCFUIHC
+	 Zt7MwEx/XXLnno5yGt98SuVQR1Ngs/HJG5PWIHLx9/qXyAjBxGH72vESLg/dgEzjjcj6t
+	 xlgJ7Khjaeq+5yIBooyLD8+/l1dWqRcBAARN2+tFzHhLHiGvurmsonfxy4gg1nxG1Dg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=flipper.net;
+	spf=pass smtp.mailfrom=flipper.net;
+	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=7NV7TvmA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
+Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0EE6606A31D;
-	Fri, 11 Dec 2026 16:17:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0EE6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ew.tq-group.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ew.tq-group.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7D75606A334
+	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 16:19:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7D75606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=CfvXaU2K
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=ew.tq-group.com; s=default2602; h=Content-Type:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
-	:Reply-To:Content-ID:Content-Description;
-	bh=XXQ9HxOA9+Pa2zxfJqv6F/lScncIpMl9U3Zv/Nz8EYw=; b=CfvXaU2KCpyk+VGABxdyfKjuez
-	qbjzvqJr3jPH5iprmSKz+H2mcGGmJ2dnzGS1f45zuzDvFtAQWBjKIyeBsQq63ZFWxCKVSCNOKX3fp
-	7l46S1EciCh7uEoOk2QlyVk2rCcMzb0kqNssTL+VrW2yT0Ct3fW74TIcrsuAxnNAvh3l42tuHtoZE
-	o2jRaKRq34d5QYzZNWCToQsvuupEa3luNK3Kjwylrhpj0uE2WCwfxq1PRQ5O+lXmoKoKYbE6luTbj
-	zlo4xleaNzM8znqnismu9GWvKDvUjxpR7RWbQwHSQQmKm5kpMxqb928cnqyt7ADVqbixVZDVqT5GR
-	AOXZz7Gw==;
-Received: from sslproxy05.your-server.de ([78.46.172.2])
-	by www537.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96.2)
-	(envelope-from <alexander.stein@ew.tq-group.com>)
-	id 1xc3Ip-000Bo8-1A;
-	Fri, 11 Dec 2026 17:16:59 +0100
-Received: from localhost ([127.0.0.1])
-	by sslproxy05.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <alexander.stein@ew.tq-group.com>)
-	id 1xc3Ip-000CEq-19;
-	Fri, 11 Dec 2026 17:16:58 +0100
-From: Alexander Stein <alexander.stein@ew.tq-group.com>
-To: Conor Dooley <conor@kernel.org>
-Cc: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Markus Niebel <Markus.Niebel@ew.tq-group.com>,
- Krzysztof Kozlowski <krzk@kernel.org>, linux-gpio@vger.kernel.org,
- devicetree@vger.kernel.org
-Subject: Re: [PATCH 1/4] dt-bindings: gpio: pca95xx: add NXP PCAL9538
-Date: Fri, 11 Dec 2026 17:16:58 +0100
-Message-ID: <4328872.aeNJFYEL58@steina-w>
-Organization: TQ-Systems GmbH
-In-Reply-To: <20261209-groove-imperial-7ae1ca4f41f6@spud>
-References:
- <20261208092158.1474516-1-alexander.stein@ew.tq-group.com>
- <7227808.LvFx2qVVIh@steina-w> <20261209-groove-imperial-7ae1ca4f41f6@spud>
+	dkim=pass (2048-bit key, unprotected) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=7NV7TvmA
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b87a1a2babso1423537a12.0
+        for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 08:19:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797005989; cv=none;
+        d=google.com; s=arc-20260327;
+        b=nYwv6qlbrsQ9GI/1qiRKFVpH27f5AQtIGGFAJ5QoYjzILvFsvhdP9cMCXm1FYTJrI1
+         78d+9ZUlrsUpAKtpcj+/BF8v9JKdHHurVTX8JGzXYQqJ2sOBYfMjif5y/vEcXS7nasXb
+         DLNjEpIJRXfrMQkQ+oRcIuJItUTOLVkoVovxYCXxSPFT9FdNrgggNeP9XInAQSzqpxs+
+         +Qo0L94q0VfKcfNFyxZIDhMBSWxFB4eGrXRmD3QOeD7GyIq/wRhFoWYGdY1CDBgbsAjH
+         3L2gSIjZCIGiAqgKmNcO8suCsr5n97OOuW31z0oSF3u4p6j3KUMFEbizIIoI+HyM4m77
+         Ak6Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=wIVf0EBcSLAWGEIEmkYyWUBCvPGHzyXBmdsSFl+VHtY=;
+        fh=qoN07x19jdm5mgiW66Po8JcjpWIyyupS8O9nN57D4IY=;
+        b=oBqIOiftSKYRBvNqep6yKsSHydndtZ1zDsR4Uy+3twQP3uOVnBIy468zAERv6MLYUW
+         Snl4imEwYU/XM1EZWQHFouWdpiijDOrJDiAEt19HmOOA7ipeXQvXXVRf1BNRn3VFYS9+
+         AHFd4sjcDyOkmh/luVaT0BpIe/bM3RgplFC+ZRgX2VyZAWqXbuthqhogKohCc/kJWtsa
+         tM1zy98lY6XQivfWe0SgweExS4l9INVndGpMzM4Y/QlwHbm3Q6okS8e0sklkfdlzJCH7
+         wgsII7k3LDjjlgmerchnkME7gE7CKoDKAbFXbbZwJAFcwYkD4TsNFQ92jv/sx2k5V0e8
+         TPeA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=flipper.net; s=google; t=1797005989; x=1797610789; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=wIVf0EBcSLAWGEIEmkYyWUBCvPGHzyXBmdsSFl+VHtY=;
+        b=7NV7TvmAjyn2PsfKZnMGSE7f+XCDwrWqM+i0OLxF0wkBmRs1Y9QX5D50UXBiqgXYfR
+         d6S7kP9gnol/CG+HYG1sX2gRTNo0pr8klmCPO07M0Ew3R/FgZE4dw7pEorgWXM8WPMXT
+         BHhlxeJLn9u7pORv65s4xD0Aon0ceBqyCGJePiFHyr3e0/FBwCD/W8twFWgXPAXHMi9Q
+         4FANbV0Si4f/yd6n3mXrOrFSnKx8KAj14NMPbtrNtXn6DqeB6jWe7pphDnJm3NhwNIn+
+         /j1L/qz2N/kjKI6VnkIBJ9MMwWZVteOZGuSs7QTuxTzulaIzlV0cr2gBRKhweUCHL9RA
+         wHzA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797005989; x=1797610789;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wIVf0EBcSLAWGEIEmkYyWUBCvPGHzyXBmdsSFl+VHtY=;
+        b=M90jjwKxn5a4s2c7c5bZdHa4G0as1JLVx5iloz/97sDzhHTv8ppgsPIHeeGm1l1Vzp
+         yb9a5ZST/5/wD8PY6nXXfo9/8XmqF5bcoy2O92PQ2oWdrL/KFfE1AR6HI2Eb06ULsKMy
+         3CNw570UVeW4xR9SEqhNzeiSj912G7dDdF85m2QXIaqQ9+2127/bK0hQOXQEeWEcOPCM
+         sxdcHrGoQKYYGGApaTM3qYY35blElGyIN53ROCI6KQj6+i+BV7qLXurObMd/VsstsCV3
+         ubB+S+gA0/L8hd2asF7zyokpMld1q1LBvT1sHckKTN+l+YxaWEfsl6gNMm5lb+sXOfrn
+         NaIQ==
+X-Forwarded-Encrypted: i=1; AL+hErExZjLPH/1sZftLfhn0bdCoDohBrPrQhEUb8C7qcGy7dSBgzDNm1MTss86w2AUghiByvcsUmJKBfT4k@vger.kernel.org
+X-Gm-Message-State: AB4q+uEUWNDn4XYhb4nV8IE8ckF3QpEPrYSfh0keJ8eEUnjQPLdvgCuy
+	JTGVsTlEoS3X2wy1Y1INXI9JRMnJOPJWFzVhVBkU0hnLCmHfbysjCchjmPlfy+rXfHO+6eWXIWX
+	+rSS7H6gIKMYgdpklQO8c7AjUpoQYy6D9wJdXZzzgLA==
+X-Gm-Gg: AZFdTZffnB2N/PCi0EzsxTIUhVIfFOBv17fwaNDDk+jOd0nMc1qBY1EilcfM4t+qsD1
+	N46gdzEkQUr6St8tM3ZjgRKThJB11kBWWJB3xLsAcBDxAP8dyDhplDmyo+zvw/v+TmMnadCgGl7
+	pMKh94X7iC1AExjJl3JFScRK+RD7xYCnZ0NksZXal7GFKX3iiJCuv+CxioBSIOChVIdaKBIirlY
+	12FG8biAVDw50rXihziDe9VNZ9IQuqFGDh8MGsqC5oHp/xokLK5iq9uceK09m+Pw7l6jr8eHSID
+	sgnHkk+D+rKIZM/2Nt1FXf/9MkkIpjZW/qO0t6zw/tJVIKQUp/2C7OvjPlrDLXVFACr+yes2X4v
+	nQ3XYuIZ+hEwnWraP/bAfq2z1hAzVAEBiu63FNchbWxTWnGCsHq0lq099qi9B9VHTSE0Nmhpo+P
+	RVFjMnJv4Mh0tTzYA=
+X-Received: by 2002:a17:907:da5:b0:c2e:4397:7c82 with SMTP id
+ a640c23a62f3a-c55d7b2995fmr155409166b.6.1797005989151; Fri, 11 Dec 2026
+ 08:19:49 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -80,87 +105,123 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261211-pca953x-level-reenable-v3-0-5faa8dccbddb@flipper.net>
+ <20261211-pca953x-level-reenable-v3-1-5faa8dccbddb@flipper.net> <axwReOHVfbXb35LH@ashevche-desk.local>
+In-Reply-To: <axwReOHVfbXb35LH@ashevche-desk.local>
+From: Alexey Charkov <alchark@flipper.net>
+Date: Fri, 11 Dec 2026 20:19:37 +0400
+X-Gm-Features: Aa3M54p2DdJr9ujpq37yvZFVTm12hytuJk10Em7Ok5C8KmljxakML1GNJuvho_0
+Message-ID: <CAKTNdwGjdknqfip4ohvqSVuh0L0Xt9qLCm+9zWok4mAXuLpW8Q@mail.gmail.com>
+Subject: Re: [PATCH v3 1/6] gpio: pca953x: Don't wait for the IRQ thread under i2c_lock
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
+	Emanuele Ghidoli <emanuele.ghidoli@toradex.com>, 
+	Francesco Dolcini <francesco.dolcini@toradex.com>, bui duc phuc <phucduc.bui@gmail.com>, 
+	Potin Lai <potin.lai.pt@gmail.com>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	linux-gpio@vger.kernel.org, linux-doc@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Virus-Scanned: Clear (ClamAV 1.4.7/28208/Fri Dec 11 07:28:04 2026)
 
-Am Mittwoch, 9. Dezember 2026, 18:42:37 Mitteleurop=C3=A4ische Normalzeit s=
-chrieb Conor Dooley:
-> On Wed, Dec 09, 2026 at 07:39:21AM +0100, Alexander Stein wrote:
-> > Hi Conor,
-> >=20
-> > Am Dienstag, 8. Dezember 2026, 20:20:25 Mitteleurop=C3=A4ische Normalze=
-it schrieb Conor Dooley:
-> > > On Tue, Dec 08, 2026 at 10:21:54AM +0100, Alexander Stein wrote:
-> > > > From: Markus Niebel <Markus.Niebel@ew.tq-group.com>
-> > > >=20
-> > > > The NXP PCAL9538 is a 8-bit I2C I/O expander similar to the
-> > > > PCAL9554B/C types.  Document the "nxp,pcal9538" compatible string.
-> > >=20
-> > > Why can this not use a fallback to an existing device? Ditto for the
-> > > other comatible you're adding in this series.
-> >=20
-> > You mean something like this?
-> > - items:
-> >     - const: nxp,pcal9538
-> >     - const: nxp,pcal6408
-> > - items:
-> >     - const: ti,tcal9539
-> >     - const: ti,tcal6416
->=20
-> Yes, exactly that. And you'd not need driver changes in that case
-> either.
->=20
-> Thanks,
-> Conor.
-> pw-bot: changes-requested
+On Fri, Dec 11, 2026 at 7:06=E2=80=AFPM Andy Shevchenko
+<andriy.shevchenko@linux.intel.com> wrote:
+>
+> On Fri, Dec 11, 2026 at 12:39:32PM +0400, Alexey Charkov wrote:
+> > pca953x_save_context(), and pca953x_restore_context() when the register
+> > sync fails, call disable_irq() with i2c_lock held. disable_irq() waits =
+for
+> > the interrupt thread, which takes i2c_lock to read the inputs, so an
+> > interrupt that comes in between the two deadlocks suspend, or a resume
+> > that fails to sync the registers.
+> >
+> > Disable the interrupt before taking i2c_lock on suspend instead, and
+> > enable it on resume only once the registers are synced, so that a faile=
+d
+> > sync leaves it disabled rather than disabling it again. It still stays
+> > off for as long as the regmap is cache-only, and a still-asserted
+> > interrupt cannot keep the thread spinning on unreadable inputs before a
+> > failed resume disables it.
+>
+> ...
+>
+> > -     guard(mutex)(&chip->i2c_lock);
+> > +     scoped_guard(mutex, &chip->i2c_lock) {
+> > +             regcache_cache_only(chip->regmap, false);
+> > +             regcache_mark_dirty(chip->regmap);
+> > +             ret =3D pca953x_regcache_sync(chip);
+> > +             if (!ret)
+> > +                     ret =3D regcache_sync(chip->regmap);
+> > +             if (ret) {
+> > +                     regcache_cache_only(chip->regmap, true);
+> > +                     return ret;
+> > +             }
+>
+> So, this can be written in more traditional pattern
 
-Thanks for the confirmation. I'll send v2 soon.
+Indeed, this reads cleaner, thanks for the suggestion.
+
+>                 ret =3D pca953x_regcache_sync(chip);
+>                 if (ret) {
+>                         regcache_cache_only(chip->regmap, true);
+>
+> First question: do we still need this since we don't call disable_irq()? =
+Is it
+> just to restore from previously marked dirty cache?
+
+If context restoration failed, it means effectively the driver hasn't
+taken over the registers yet, so GPIO accesses should still be in the
+cache until the next resume succeeds and syncs them in the correct
+order. It's not directly related to the IRQ itself, from what I can
+tell - so yes, I believe we still need it.
+
+>                         return ret;
+>                 }
+>                 ret =3D regcache_sync(chip->regmap);
+>                 if (ret) {
+>                         regcache_cache_only(chip->regmap, true);
+>                         return ret;
+>                 }
+>
+> And second, with this, better to split the whole body to a helper and cal=
+l it
+> here as
+>
+>         scoped_guard(mutex, &chip->i2c_lock) {
+>                 // find the better name
+>                 ret =3D pca953x_restore_regcache(chip);
+>                 if (ret)
+>                         return ret;
+>         }
+
+Will do, thanks.
+
+> > +     }
+>
+> ...
+>
+> >  static void pca953x_save_context(struct pca953x_chip *chip)
+> >  {
+> > -     guard(mutex)(&chip->i2c_lock);
+> > -
+> >       /* Disable IRQ to prevent early triggering while regmap "cache on=
+ly" is on */
+> >       if (chip->client->irq > 0)
+> >               disable_irq(chip->client->irq);
+> > +
+> > +     /* Only now: disable_irq() waits for the IRQ thread, which takes =
+it */
+>
+> s/Only now/Lock now/
+
+Ack
+
+> > +     guard(mutex)(&chip->i2c_lock);
+>
+> + blank line here.
+
+Ack
+
+Thank you for your review!
 
 Best regards,
-Alexander
-
->=20
-> >=20
-> > AFAICS the registers are identical in both cases, so this looks reasona=
-ble
-> > to me.
-> >=20
-> > Best regards,
-> > Alexander
-> >=20
-> > > >=20
-> > > > Signed-off-by: Markus Niebel <Markus.Niebel@ew.tq-group.com>
-> > > > Signed-off-by: Alexander Stein <alexander.stein@ew.tq-group.com>
-> > > > ---
-> > > >  Documentation/devicetree/bindings/gpio/gpio-pca95xx.yaml | 1 +
-> > > >  1 file changed, 1 insertion(+)
-> > > >=20
-> > > > diff --git a/Documentation/devicetree/bindings/gpio/gpio-pca95xx.ya=
-ml b/Documentation/devicetree/bindings/gpio/gpio-pca95xx.yaml
-> > > > index d671aaf83bb7b..ea8aec989a8b5 100644
-> > > > --- a/Documentation/devicetree/bindings/gpio/gpio-pca95xx.yaml
-> > > > +++ b/Documentation/devicetree/bindings/gpio/gpio-pca95xx.yaml
-> > > > @@ -66,6 +66,7 @@ properties:
-> > > >                - nxp,pcal6524
-> > > >                - nxp,pcal6534
-> > > >                - nxp,pcal9535
-> > > > +              - nxp,pcal9538
-> > > >                - nxp,pcal9554b
-> > > >                - nxp,pcal9555a
-> > > >                - onnn,cat9554
-> > >=20
-> >=20
-> >=20
->=20
-
-
-=2D-=20
-TQ-Systems GmbH | M=C3=BChlstra=C3=9Fe 2, Gut Delling | 82229 Seefeld, Germ=
-any
-Amtsgericht M=C3=BCnchen, HRB 105018
-Gesch=C3=A4ftsf=C3=BChrer: Detlef Schneider, R=C3=BCdiger Stahl, Stefan Sch=
-neider
-http://www.tq-group.com/
-
-
+Alexey
