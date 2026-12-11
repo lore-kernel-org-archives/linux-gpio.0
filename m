@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796997077;
-	b=Gx4wGNPriadg/dDSUH+mWqmwQ5HhenlkL6fGrGddV9AIfqD2R/NMsAANhbu5Pl6n7ro2
-	 RVZRntaPWIPUYOL9DNXBWSqo2IMqAaZYEtNJCv/4rzCodXKr0jMCwaGypMAYBQybx8oJD
-	 Jq4xB/Sgg4MdYJxb2x3/F2N+G4EAL3ojrbHzEMwsSYwGIWeyuDBkkBnszhsi9uxjg02QR
-	 g7Y5UMiUlNZl1WNCPtI++wfrb6JFZP4OBA5H5mPJwom/6WJP9094RZX0zWr1ZUftdl8zZ
-	 hmdcf5lWNdfhRh74ibcSYoM6zt4TfSlT/E7Ny+rvfToFf1w/IUBiKQkoJhNbtGo8knQ==
+	t=1796997201;
+	b=edcsESR4HUtAd2uo7zt5NMws6Hozml8sbVfYXa8k3yTWkcD8z1+CRvHG5n4S8bnLSPXR
+	 YboePsSjS8APRoWTIh2vmiMQCjLUOgYACoDFoUgOeVaMhRYn2jv56VzRTeA/odPwwvLpW
+	 uvKmyvdUz7DvW84RF0lOEKMf4mFbQT58lNlEQLvKYluqnZooU5SPiYBCIYY5u6NtJxKjI
+	 tWC+AVjD+Fw6e9liL4han1/pVM56MiEYQjfoaOBViqGhKmVq6NBOXU8cIEsGHf59FEu4S
+	 63ZxRa8lUg0GyzufCSTOfYKBubAt48gUHc3GmB5IMworZLXkw3lCjrdHijH2SEIcfUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796997077;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796997201;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=GUGAMz1a8VTldsogERMYSedmsmyBRuLm6ve2rg+J3Ss=;
-	b=fLbt2RT7fsAxcZbFBGwVt0wrNNs3T5KPIxo/ulXxZ4/wGRM5nALgybj4NJpyOnmRfHv6
-	 BpMQ5RGZITqPXbv3fWp+aMofVeJNJvUi1Ys3QQvulOcuaH/a/kCMZd+hwVd5XA52/C+Sm
-	 GxVXUVmU46G4IJWt/jrT11N6adlxvyRnh+b75INPyfug5RlmncRTLDGy0vOxAFNMpRwPE
-	 NTpjkc6sPQwJMMvF+3Fa3btCLXiL1QAAE3uGv3oKeywBjDL7kAOFTRYWTbE2aUMQj6Ucz
-	 vvR8+rYwoXCw4h9X0x1/FQsKcYUjxUHIHspJ18wCAnC09Kcq8gTxR/QJnMoRahq64QQ==
+	bh=trYcbN3D0WOSS5IRMhE23D1gBAovLjh4+gZN0iVS3/g=;
+	b=p8RLGLcNsEcgGrz6VYhb7bwY00RH1h4Gk08kncGUy8k4cgQC82T5b4tVrFPT/O3Vi3mM
+	 0CbXlXmkMzFIE/5CfySd9DyJQ94Lg0iGS5FfjkDf2JJcRN8q4VzO+pbH2GFF3JF0vQ0Vz
+	 yqJrn2EqbO1WTXlXh+f4sy36FFWzaHOmNAOZIX7ikkDPvJHy/i3O5LNZlr4ugsDsOgsOR
+	 vblOnYc6OQM5LBtjNhHeJ0IHG8njHEz9KFEj9PUc2wklwKKple7sb/hWFax6EjQk5Lvb9
+	 el8za7k8thUenus6MApNrxQA+jMbn94Ktu59EJ0LTyqZDUcMskw6NlzuOD27v+l85yA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bfA7FJzS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+xQcflC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3D8F606A33B
-	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 13:51:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89D5E606A331
+	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 13:53:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bfA7FJzS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33C031F0092B;
-	Fri, 11 Dec 2026 13:51:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+xQcflC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DECC1F00A07;
+	Fri, 11 Dec 2026 13:53:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796997077;
-	bh=GUGAMz1a8VTldsogERMYSedmsmyBRuLm6ve2rg+J3Ss=;
+	s=k20260515; t=1796997201;
+	bh=trYcbN3D0WOSS5IRMhE23D1gBAovLjh4+gZN0iVS3/g=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bfA7FJzSYzL/RT3khZlX/qmh/FvRcegLbtNmVIBAQa3O6FeDXT3w4G4LdnXmERop1
-	 MT4Oiuq9kH/mylmfg3MCMm5FmbDRNjlg1MueQqNofyKVnSjK5mOZN0A7l54wOdvYdI
-	 MhuETEXkwOKk9Ky5Z0IIy+F0cQwmhXqNKD7hiqlB8uwM7ueMY2PRDxAfpvrXciQImf
-	 0ahCyA51k/kYKrKM+feUwAtnDpBkB+UKhh9ao/Zzb8HxGFRSAM2AhYTcvK7Cc2o9dX
-	 qMR5QBOtxA7+TXQoJBx+v281aosQ//279Gcz4XkhrB85Xt1a2QWlypAU/z7hOwGQ+0
-	 a5IhS49uDhlTg==
-Message-ID: <sashiko-outbox-263561@kernel.org>
+	b=C+xQcflCovnh6f+Iwvh9Y9SfTyYxBTj5hNZ8sG4Ilf1SkZQbPxC0Dw5QRNHAyrh41
+	 zQGt3FNpIXHuBJ6Y0tOVLDpFrhyDKw/nAyD7qbWQCjsMufYhYsWSLOgEe/D1bZDxjT
+	 nehQqeW5SnmdgegJfdojx77Kxi3VvnPoV7RPoOeM+Iuaki4o1lvY5CFR68aJxZR97R
+	 93n7w3f3A/DDoWCQnqpefNNumlOfEXv4YB+KsRVmzEqKDUjVtu9dSNFIzFCcax4JOO
+	 Nhm4sWjz0H8JYoeTmhSOqbiOk3t8ku++dgaRIBvOGKFtxbLSzLYnMOJd59R0Vd0kGT
+	 PfU3kzZoILv5w==
+Message-ID: <sashiko-outbox-263566@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] gpio: rtd1625: Detach chained handlers on removal
+Subject: Re: [PATCH 1/3] gpio: bcm-kona: Detach IRQ handlers and remove the
+ domain on unbind
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Guangshuo Li" <liguangshuo@mail.sdu.edu.cn>
 Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261211133814.20226-4-liguangshuo@mail.sdu.edu.cn>
+In-Reply-To: <20261211133814.20226-2-liguangshuo@mail.sdu.edu.cn>
 References: <20261211133814.20226-1-liguangshuo@mail.sdu.edu.cn>
- <20261211133814.20226-4-liguangshuo@mail.sdu.edu.cn>
+ <20261211133814.20226-2-liguangshuo@mail.sdu.edu.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
@@ -60,115 +61,132 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 13:51:16 +0000
+Date: Fri, 11 Dec 2026 13:53:20 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] gpio: rtd1625: unsynchronized IRQ detach in
-  rtd1625_gpio_remove_irqs()
-- [Medium] gpio: rtd1625: premature gpio_chip registration in
-  rtd1625_gpio_probe()
+- [Medium] gpio: bcm-kona: use-after-free of gpiodev in
+  bcm_kona_gpio_remove()
+- [Medium] gpio: bcm-kona: missing parent IRQ sync in
+  bcm_kona_gpio_remove()
+- [Low] gpio: bcm-kona: undisclosed spinlock init move in
+  bcm_kona_gpio_probe()
 --
 
-commit 9da72c8b27f58533f72af774b71345abdefd0e4a
+commit 307987e073a73bd289b77f8bb380df4df11af7ad
 Author: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 
-gpio: rtd1625: Detach chained handlers on removal
+gpio: bcm-kona: Detach IRQ handlers and remove the domain on unbind
 
-This commit collects all parent IRQs before installing chained handlers,
-registers a devm cleanup action to detach them on removal, and moves
-rtd1625_gpio_setup_irq() after devm_gpio_regmap_register() in probe.
+This commit adds a platform_driver remove callback to detach the parent
+chained IRQ handlers, remove the GPIO chip, dispose of the IRQ mappings,
+and remove the IRQ domain on unbind, and switches probe from
+devm_gpiochip_add_data() to gpiochip_add_data().
 
-> diff --git a/drivers/gpio/gpio-rtd1625.c b/drivers/gpio/gpio-rtd1625.c
-> index cf4f61603dfbf..7e404f625a8a8 100644
-> --- a/drivers/gpio/gpio-rtd1625.c
-> +++ b/drivers/gpio/gpio-rtd1625.c
-> @@ -477,6 +477,15 @@ static struct irq_chip rtd1625_iso_gpio_irq_chip =3D=
- {
->  	.irq_release_resources =3D rtd1625_gpio_irq_release_resources,
->  };
+> diff --git a/drivers/gpio/gpio-bcm-kona.c b/drivers/gpio/gpio-bcm-kona.c
+> index a58084fd90200..abe8b687c8da7 100644
+> --- a/drivers/gpio/gpio-bcm-kona.c
+> +++ b/drivers/gpio/gpio-bcm-kona.c
+> @@ -639,7 +639,8 @@ static int bcm_kona_gpio_probe(struct platform_device=
+ *pdev)
 > =20
-> +static void rtd1625_gpio_remove_irqs(void *private)
-> +{
-> +	struct rtd1625_gpio *data =3D private;
-> +
-> +	for (unsigned int i =3D 0; i < ARRAY_SIZE(data->irqs); i++)
-> +		if (data->irqs[i])
-> +			irq_set_chained_handler_and_data(data->irqs[i], NULL, NULL);
-> +}
+>  	bcm_kona_gpio_reset(kona_gpio);
+> =20
+> -	ret =3D devm_gpiochip_add_data(dev, chip, kona_gpio);
+> +	raw_spin_lock_init(&kona_gpio->lock);
+> +	ret =3D gpiochip_add_data(chip, kona_gpio);
 
-[Severity: Medium]
-Can rtd1625_gpio_remove_irqs() race with an in-flight parent interrupt
-running rtd1625_gpio_irq_handle() on another CPU during device unbind?
+[Severity: Low]
+Moving raw_spin_lock_init(&kona_gpio->lock) ahead of gpiochip_add_data()
+fixes a probe-time lock ordering issue (DT GPIO hogs and device setup in
+gpiochip_add_data() can acquire kona_gpio->lock), but the commit message
+does not mention it.
 
-irq_set_chained_handler_and_data() clears desc->irq_common_data.handler_data
-before calling __irq_do_set_handler() to mask the IRQ and replace
-desc->handle_irq, and it does not wait for running chained handlers.
-Chained handlers run without desc->lock and without IRQD_IRQ_INPROGRESS.
-
-CPU0                                   CPU1
-rtd1625_gpio_remove_irqs()
-  irq_set_chained_handler_and_data()
-                                       generic_handle_irq_desc()
-                                         rtd1625_gpio_irq_handle()
-    handler_data =3D NULL
-                                           data =3D irq_desc_get_handler_da=
-ta()
-                                           regmap_get_device(data->regmap)
-                                             <-- NULL pointer dereference
-    __irq_do_set_handler(...)
-
-If CPU1 already loaded data before handler_data was cleared, CPU0 can also
-return from rtd1625_gpio_remove_irqs() and let devres tear down data->domai=
-n,
-data->regmap, the MMIO mapping, and data while rtd1625_gpio_irq_handle() is
-still dereferencing them, causing a use-after-free.
-
-Detaching the flow handler before clearing handler_data and waiting for
-in-flight parent hardirqs to finish before devres teardown would close both
-races.
+It also remains after irq_domain_create_linear(), whose irq_chip
+callbacks take kona_gpio->lock.  Should this be split into its own patch
+initializing the lock before irq_domain_create_linear(), or at least
+noted in the commit message?
 
 [ ... ]
 
-> @@ -588,10 +598,6 @@ static int rtd1625_gpio_probe(struct platform_device=
- *pdev)
->  	if (IS_ERR(data->domain))
->  		return PTR_ERR(data->domain);
-> =20
-> -	ret =3D rtd1625_gpio_setup_irq(pdev, data);
-> -	if (ret)
-> -		return ret;
-> -
->  	config.irq_domain =3D data->domain;
->  	config.drvdata =3D data;
-> =20
-> @@ -601,7 +607,7 @@ static int rtd1625_gpio_probe(struct platform_device =
-*pdev)
-> =20
->  	data->gpio_reg =3D gpio_reg;
-> =20
-> -	return 0;
-> +	return rtd1625_gpio_setup_irq(pdev, data);
->  }
+> +static void bcm_kona_gpio_remove(struct platform_device *pdev)
+> +{
+> +	struct bcm_kona_gpio *kona_gpio =3D platform_get_drvdata(pdev);
+> +	unsigned int i;
+> +
+> +	for (i =3D 0; i < kona_gpio->num_bank; i++)
+> +		irq_set_chained_handler_and_data(kona_gpio->banks[i].irq, NULL, NULL);
 
 [Severity: Medium]
-Does moving rtd1625_gpio_setup_irq() after devm_gpio_regmap_register()
-publish the gpio_chip and its IRQ domain too early?
+Can an in-flight bcm_kona_gpio_irq_handler() on another CPU crash or hit
+a use-after-free during unbind?
 
-rtd1625_gpio_setup_irq() still calls platform_get_irq_optional() and
-platform_get_irq(), so when the parent IRQ controller has not probed yet and
-lookup returns -EPROBE_DEFER, probe transiently registers and tears down a
-live gpio_chip (creating /dev/gpiochipN and applying DT gpio-hogs).
+irq_set_chained_handler_and_data(irq, NULL, NULL) clears handler_data
+before replacing desc->handle_irq and does not wait for a running
+chained handler to finish:
 
-Even when probe succeeds, consumers can acquire lines and enable child GPIO
-IRQs in the window before irq_set_chained_handler_and_data() runs, causing
-missed interrupts.
+CPU0                                CPU1
+bcm_kona_gpio_remove()
+                                    bcm_kona_gpio_irq_handler()
+                                      bank =3D irq_desc_get_handler_data(..=
+.)
+  irq_set_chained_handler_and_data(
+      irq, NULL, NULL)
+  ...
+  irq_domain_remove(...)
+    kfree(domain)
+                                      generic_handle_domain_irq(
+                                          bank->kona_gpio->irq_domain, ...)
+                                        <-- use-after-free
 
-Collecting the parent IRQs before devm_irq_domain_instantiate() and
-devm_gpio_regmap_register(), separately from installing the chained handlers
-and devm teardown action, would avoid registering the gpio_chip before IRQ
-acquisition succeeds.
+If CPU1 enters the handler just before desc->handle_irq is replaced and
+reads handler_data after CPU0 sets it to NULL, bank->kona_gpio->reg_base
+triggers a NULL pointer dereference.  If CPU1 already read bank, it can
+access the freed irq_domain and devres-managed reg_base/kona_gpio.
+
+Masking the bank interrupts, calling irq_set_chained_handler(irq, NULL)
+followed by synchronize_irq(irq), and clearing handler_data afterward
+would prevent both races.
+
+> +
+> +	gpiochip_remove(&kona_gpio->gpio_chip);
+> +	for (i =3D 0; i < kona_gpio->gpio_chip.ngpio; i++)
+> +		irq_dispose_mapping(irq_find_mapping(kona_gpio->irq_domain, i));
+> +
+> +	irq_domain_remove(kona_gpio->irq_domain);
+> +}
+
+[Severity: Medium]
+Does calling gpiochip_remove() before tearing down kona_gpio->irq_domain
+leave gc->gpiodev open to a use-after-free?
+
+Because this driver manages kona_gpio->irq_domain manually instead of
+through GPIOLIB_IRQCHIP, gpiochip_remove() drops the last reference to
+gdev and frees it while mapped virqs and the domain are still live:
+
+CPU0                              CPU1
+bcm_kona_gpio_remove()
+  gpiochip_remove(...)
+    gpio_device_put(gdev)
+      gpiodev_release()
+        kfree(gdev)
+                                  request_irq(virq, ...)
+                                    bcm_kona_gpio_irq_reqres()
+                                      gpiochip_reqres_irq()
+                                        gc->gpiodev->owner
+                                          <-- use-after-free
+  irq_dispose_mapping(...)
+  irq_domain_remove(...)
+
+In addition, a concurrent irq_create_of_mapping() for an hwirq already
+passed by the disposal loop can trigger
+WARN_ON(!radix_tree_empty(&domain->revmap_tree)) in irq_domain_remove().
+
+Simply moving irq_domain_remove() ahead of gpiochip_remove() would break
+gpiochip_free_remaining_irqs() -> bcm_kona_gpio_to_irq(); converting the
+driver to struct gpio_irq_chip or setting .suppress_bind_attrs =3D true
+would avoid this teardown race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211133814.2022=
-6-1-liguangshuo@mail.sdu.edu.cn?part=3D3
+6-1-liguangshuo@mail.sdu.edu.cn?part=3D1
