@@ -1,11 +1,11 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797010769;
-	b=wMh/M+5e5GR37v9emvskGWD3xkWY83raMfJ4zOcoUkblOsNQFrMVS1qdmjDZnLID9C7L
-	 FUj3Wz8tSthkfEv8cDbH8ZlvC3fVcLR+MuQoYYp5IjSbGzNNShHOSlZ7973rr1C4qfF+G
-	 +61Eq66sROsUbsXh+e/jZztAKDw6G+UQD+xsxIzJR8QStoHN7vWeED9q4aU2+NlStegeV
-	 bT89FGkLTFAuct9gd0sthFq2NGwWw+Ui6D1BFExH6epZyVJ8Fk1WR4P1SF1Sy3VZEpZsT
-	 MNwrvrbGRPKJTWsTjc/dsgI0UFkVxc55+ap6ymY7Pzk+ei24SmHtWk6u8+OdDHnL85g==
+	b=KwqUeGrAB6iCn0UYfE57StbT7N6KispUOMe8Cz7yJk38yS9lpGo1U3+/riWIe3IIYJuw
+	 znCrLKe33WDEda9mS9hLo2VdwMFKlEBLMvgEgAodPNh+O7pKxW8m4MZvQ7x3l9DzbF3yl
+	 bjFb8nGSjk/D8CBXy9CoEXej9221qdot161PVRqJLlP0I0nYE+dBthRwhrMshfzaHqVrx
+	 pwhFx6NvDuHu56eHUJaLWY0LGdtv2s1C05yUaRPCWEaY4KIDkdfDwJtO5O+8DSiGyXNTG
+	 JUpcMC/9LPJv1bAEXkwXzeeBkYkdaYdAaYRKNwnlY+N/FK9NJLRJBCjNez1skm1DlNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797010769;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
@@ -13,56 +13,56 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=qmoOw7CLgvHOUNKxaAkL9B5TjPcJD+RStxfsCUtOhiw=;
-	b=ELn/KuRVBYCieXj2DrBXbJ3FilwtT/MYYuXnQ+Ai/z+D7HaYm5BflnilYb7Ja7OUll5Z
-	 50hbG+crZZbPZWhfO2MWnu+/pxGiH1nu1X1kYQjB+DsU6rG3gTJ+IxbWQGSgCYNyPYfFi
-	 AHmjSe+qOtMeMCmUNxttv2f5Kzlkdmbbck/840rlVltMYrF567FkqDvOFH/kCVK3K0hQA
-	 IGL9392eoFHWhvZjPfUMauRXUslhSAWvuaeW9G8/woHhYiQTOpIqbzKAiG/gZQz+oYoEx
-	 r2JgLv4c+g/lUFVz6kD67H6E1FpLr5R26AS378fHGg3Tu6eR5uRO7/ZYWAeiugb+KwQ==
+	bh=MngFOE09pQTx95vcsxU71mSH35h+tMJXa9YK0TCvsxo=;
+	b=L3cMI0AnRRJ3OnVLUuixSl8EAgSzX12Eu/lGuJ74uplkQVqcPWrIECq2iJOjutpeiYAp
+	 pnak3fhQZzxIU6mTRYtYk7PCgDpDfTb8VH18MSzT0pPvrx39/xFEH4vH75uOKSF9s1Ozo
+	 hstxviqBMDiqMZ8hiyxw9a0Vrze7RKB0fRHzWCxGgEGHQQ0SNdxagh0aeC++W9TmhJZD+
+	 BcsZfj9o6jwkSu8ZrOtQhN4u+jpu1TZXZJUKe5Lc07UNJQ/KlL14a4m+OKEl2fEOJJVB7
+	 +aKN+YfCzZCG8jkVdSYtjLuulcaKYFySntpgzS69ZqRDQdkcu7JAwsFBvS773UKi9Eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cvjmUS+c;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NHXdK85R;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 369B9606A31D
-	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 17:39:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 369B9606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35F1E606A31A
+	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 17:39:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35F1E606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cvjmUS+c
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NHXdK85R
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1797010768; x=1828546768;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=qmoOw7CLgvHOUNKxaAkL9B5TjPcJD+RStxfsCUtOhiw=;
-  b=cvjmUS+cFI5vDgLcSTIlHP7Gi1GUBoHDDwn5+ENWFDaxaDegLNRtye3y
-   z7yGj+StFOb4NBlLpundFwlz31Y+LtebghTeCrEqrUAJ3wA2yo3SHKpdW
-   olSQ0rB6dphMLwkcjG+hotITz9QI0DSSiYZ4cDrWuHf5oe9XbyYFkwVgM
-   9/K88B7L7NBd4v3Y7chYmmTE7apbMVZxmvpyDDp5yeGZxbR4BpbRgWv3s
-   l5VSnTQ0Xppk7ZI9eNfDh1LXtbfoHzj71SvOI/Z5rl/PtG/1ITLbqtl5D
-   Zh9/lyjj0CF/PUCIkrpuB4tuuDFjNxmX6eEinPgHHukCEpu85oMWTn8ca
-   Q==;
-X-CSE-ConnectionGUID: b2V82xWLSzOtTdjSiO/P3g==
-X-CSE-MsgGUID: miTtP0CTTxOjEd5HjeJylg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5913670"
+  bh=MngFOE09pQTx95vcsxU71mSH35h+tMJXa9YK0TCvsxo=;
+  b=NHXdK85R3pdOWBIuLhHQ4vAS1sTJDIMpVhREwQYmuq072nhc4ieKGOLB
+   8LV5qdg4rZ8YnsVtXWiBjvNc15tZ/HWJpn8VxNV+2kCFmyak2WifV0qqD
+   QTrr791xPkkxPuKce9pguTjLyB6iTWVPBY84PIOsR6FcRrewfGJpcpQxk
+   2J+brTVgXN7NSX8RTiL0AgkAKE89Pu9qGCteuD4vvUbVCCBpTlYuyNr5A
+   mcdAhCvNBF9b1d/aEqPFMTGX/2KYovxcujXZlXNRZ+JrqoXBM0zFEuNqx
+   b/stmLGjDRVvNsMmSJBdqCQkt6JHvuLA2wsOGUt+1oOlYV5zgpFoX9oMC
+   w==;
+X-CSE-ConnectionGUID: OUe7NJ9EQSu2wsubiCdu/A==
+X-CSE-MsgGUID: Pd+s6dI5SpC89iNk6ycMDA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5943910"
 X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="5913670"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 09:39:27 -0800
-X-CSE-ConnectionGUID: k5FYvy4hQJqlNy/AOxzNng==
-X-CSE-MsgGUID: ojgDcp6hRJqYoUzdFBqNlg==
+   d="scan'208";a="5943910"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 09:39:28 -0800
+X-CSE-ConnectionGUID: chWq/+6HRCyZRBVz4G1xcg==
+X-CSE-MsgGUID: /nmgpqNuR0K2ZHr4NH9cRg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="16122745"
+   d="scan'208";a="15881759"
 Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa001.jf.intel.com with ESMTP; 11 Dec 2026 09:39:26 -0800
+  by orviesa006.jf.intel.com with ESMTP; 11 Dec 2026 09:39:26 -0800
 Received: by black.igk.intel.com (Postfix, from userid 1003)
-	id 99BEC9B; Fri, 11 Dec 2026 18:39:24 +0100 (CET)
+	id 9E3219D; Fri, 11 Dec 2026 18:39:24 +0100 (CET)
 From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Linus Walleij <linusw@kernel.org>,
@@ -72,9 +72,9 @@ To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 Cc: Bartosz Golaszewski <brgl@kernel.org>,
 	Jacky Huang <ychuang3@nuvoton.com>,
 	Shan-Chun Hung <schung@nuvoton.com>
-Subject: [PATCH v4 1/4] gpio: Split fwnode_is_gpiochip() helper
-Date: Fri, 11 Dec 2026 18:37:26 +0100
-Message-ID: <20261211173923.1607892-2-andriy.shevchenko@linux.intel.com>
+Subject: [PATCH v4 2/4] gpio: shared: Replace open coded fwnode_is_gpiochip()
+Date: Fri, 11 Dec 2026 18:37:27 +0100
+Message-ID: <20261211173923.1607892-3-andriy.shevchenko@linux.intel.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261211173923.1607892-1-andriy.shevchenko@linux.intel.com>
 References: <20261211173923.1607892-1-andriy.shevchenko@linux.intel.com>
@@ -89,35 +89,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Many drivers repeat the same over and over. For clarity and robustness
-split fwnode_is_gpiochip() helper.
+Since GPIOLIB provides a helper, no need to open code it, hence
+replace that piece by fwnode_is_gpiochip().
 
 Reviewed-by: Linus Walleij <linusw@kernel.org>
 Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 ---
- include/linux/gpio/driver.h | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/gpio/gpiolib-shared.c | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/include/linux/gpio/driver.h b/include/linux/gpio/driver.h
-index 37e552bab309..caea551802ad 100644
---- a/include/linux/gpio/driver.h
-+++ b/include/linux/gpio/driver.h
-@@ -890,9 +890,14 @@ static inline struct gpio_device *gpio_device_find_by_fwnode(const struct fwnode
- }
- #endif /* CONFIG_GPIOLIB */
- 
-+static inline bool fwnode_is_gpiochip(const struct fwnode_handle *fwnode)
-+{
-+	return fwnode_property_present(fwnode, "gpio-controller");
-+}
-+
- #define for_each_gpiochip_node(dev, child)					\
- 	device_for_each_child_node(dev, child)					\
--		for_each_if(fwnode_property_present(child, "gpio-controller"))
-+		for_each_if(fwnode_is_gpiochip(child))
- 
- static inline unsigned int gpiochip_node_count(struct device *dev)
+diff --git a/drivers/gpio/gpiolib-shared.c b/drivers/gpio/gpiolib-shared.c
+index 7625f0ba1683..8736045ef551 100644
+--- a/drivers/gpio/gpiolib-shared.c
++++ b/drivers/gpio/gpiolib-shared.c
+@@ -153,7 +153,6 @@ static int gpio_shared_of_traverse(struct device_node *curr)
  {
+ 	struct gpio_shared_entry *entry;
+ 	size_t con_id_len, suffix_len;
+-	struct fwnode_handle *fwnode;
+ 	struct of_phandle_args args;
+ 	struct gpio_shared_ref *ref;
+ 	struct property *prop;
+@@ -187,7 +186,6 @@ static int gpio_shared_of_traverse(struct device_node *curr)
+ 			continue;
+ 
+ 		for (i = 0; i < count; i++) {
+-			struct device_node *np __free(device_node) = NULL;
+ 			char *con_id __free(kfree) = NULL;
+ 			struct fwnode_handle *curr_fwnode;
+ 
+@@ -197,9 +195,9 @@ static int gpio_shared_of_traverse(struct device_node *curr)
+ 			if (ret)
+ 				continue;
+ 
+-			np = args.np;
+-
+-			if (!of_property_present(np, "gpio-controller"))
++			struct fwnode_handle __free(fwnode_handle) *fwnode =
++				of_fwnode_handle(args.np);
++			if (!fwnode_is_gpiochip(fwnode))
+ 				continue;
+ 
+ 			/*
+@@ -216,7 +214,6 @@ static int gpio_shared_of_traverse(struct device_node *curr)
+ 			if (args.args_count != 2)
+ 				continue;
+ 
+-			fwnode = of_fwnode_handle(args.np);
+ 			offset = args.args[0];
+ 
+ 			entry = gpio_shared_find_entry(fwnode, offset);
 -- 
 2.50.1
 
