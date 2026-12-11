@@ -1,55 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998171;
-	b=3q20hX8oh0awmnCJCwrObGcMOoT+hNO0dsb9XGuWI0sEOR+gBy7eEN1wB8eA/nQ6jtGT
-	 qe5ASiRzT5N8NIhYBIyON8hRgaOnq7Y/Du/WiO+IMIU0l4v6YQNycFRBgAjAs1mBb0owc
-	 R4Z4ySYxL+N8j5QPnU+MlfGJJkkW0ml0qKU5BpbdE5nQXWBjLKU1d4kEF9dzwRq+JWuMC
-	 bCqJtQPuQVH9kKHL3jjP3WQ7Wyy68JVwAvQdQjalaLqlhB8Sr3W57WqrgUoBrcca8wKUO
-	 +7TDZuJqhTfpjIN5shZSkJq3XdOqu+BN/E21J6vX6rMzadArcodCyXk1Fg+ld6bdF+w==
+	t=1796998282;
+	b=44WAUaAokBhQr6PE0XwPId4IpR93zCx++Bq5UYk/0ei4cz+RO5A3h+4cOmKkXiApLrf7
+	 OZtezVhNpJ+y+tgtJsd8NXMOh503oAzKnrIVuZw92Q53iZs6KDxkDWGkzZApMBgF2XNhG
+	 fBy0Oan9jtLhBynxXKE5ruFnV6Ofsqg33lng1dZcF907AUes08oVTJeFY+wTdAEKk0jqa
+	 Zq23A9GgN59aro1SIvCJOZegoWmGBTySeXDFZ0DSsTVYfH0u+1i8WHyfYlqkzEJmQGnJR
+	 yaEiLEP5ZVswKxFVJAY3Wzmex3+DkL03AQGXeDRKbiDATQBUsFIMCsf4pZrvNmXNksA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998171;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=TS9aAHAYn3kN7cgnNvWsJQ4B3QEmKZGVjEkFQlxwMHQ=;
-	b=OKP2xuqEd2L8VlxEIwdXraxSXN+OcWAHFZEAmLg3ezqIBODqJxUPYJheB70YDd1MDvM9
-	 GGz+BP9Ny0bWFuVnHvfzTcJTWYTXT4reqIPYunkcH6soRhLz92YTQY4Wv04h7TPnVJfIA
-	 kkkQX0Me/SGWDe7e7MMBAcvqdXKKQKaiJ8ETlQ+iCr2IQTXlLM6k3er+XsTueLQr6zPfa
-	 UbQgLQuQSQT67GVAVzK3SbRQORsyOgvqKkN11hJTOODjqJjIYG9ZRhyPqNR/CKo9G1cNw
-	 nS4w6RHTEZJ0eb4Gwz7s+BRqZqE870JClT+U41xhNj6+5AMafCQYK79xNQlACCtngmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998282;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:X-Amp-Original-Verdict:Received:Received:
+	 Received:Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=RLfxPxFIAp3/QjZnZ1P0BNthXcEYW2QaRH9cT2Dgt0w=;
+	b=ILDu+cOhOOCzAD1F5mBR6TTXwLHEnDPS5WpsGwRFTQ76lQYutd7cpugaR+gHCB31GI3o
+	 WCkaKglquOgBRYtGz9CX+j09IKcEQVZOcIJC8tvLBjyxzqnQYNd/oXRdaBO8mO3jky2Ns
+	 X9HkBrrxm/xGhZsQPI7hiNedJZJTlq3VvFKcDNDO52SNdQ8O45eQK7WL4CJGK2RhHEtCk
+	 PSF5eBwCgw+OoFx6EGKq5rDV00u3PkLaGNZuY7fnV6q584lWmsEdpegl/QLGQM6y8taa+
+	 W1utHkKH6ZpGlIdmOlp7QAiRj9JqX9Jw+DzWvCUoSrhkAsi4nqRicDZPlqqybmymvcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GZb5azvi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b="fdsreNe/";
+	arc=none smtp.remote-ip=68.232.154.123
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 348B1606A32E
-	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 14:09:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98B71606A31A;
+	Fri, 11 Dec 2026 14:11:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98B71606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GZb5azvi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2DF91F00A1A
-	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 14:09:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796998170;
-	bh=TS9aAHAYn3kN7cgnNvWsJQ4B3QEmKZGVjEkFQlxwMHQ=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=GZb5azviC05MP/Iguw/haCXXeQ1jMfwNlkQcmylbM+hQ0kM+VT/5puo8BqECsWDBe
-	 8v9FMVzgoHXHCLPJ/yd6IvRSXpvJwMFz/Wswkt/gJLWzZVnYnGfwFAwNYyCCkcf2Ot
-	 ER4YfXG+viOQb6ndfkCbC2xhkNVJziyA1vGLREBPBrVEZzEFtlQWZe/LCPOAQA5N0i
-	 nlVImZDKgdwfs4xN0Wfx0mBELa2arO2C1OtfVMZbST88oAovxhwuLRIdQC5dMOUrC7
-	 JQ792xxP/rstyrsBedvsGFU4XdPFpeBZhLEYc7GXmRA/lpg6+DflNlM5wKqdEl5Vfr
-	 R577MHddcWiFw==
-Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3ae854fd0f5so7490081fa.3
-        for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 06:09:30 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGFe/1wWKpPMjI1QiQsEt4ZvQrUtg2J+eJCNjJGFBNWKPKutmtWrMyEDX4FiXcAJJ8lTp8vFtIpu8AG@vger.kernel.org
-X-Gm-Message-State: AB4q+uE1xLQIuuVKlgwPmOixhc7wUN8zAB1gj2y7ZSO9caiISpQoc12s
-	hUrnapxt6d9hbv+uwzHck4KExB9x1nFhYbcoy9NrPlmnr32dQF5Amznn8Ny+m7C/94GJn1h2GPK
-	ecTsiA2sHzPcMbXgKn+udeXul5zPW9vw=
-X-Received: by 2002:a05:6512:3c92:b0:5c3:ab7f:4bc2 with SMTP id
- 2adb3069b0e04-5c50555f237mr731706e87.55.1796998169420; Fri, 11 Dec 2026
- 06:09:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=fdsreNe/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796998282; x=1828534282;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=zvLTQJBnNRh1p8AmN1tEkxN1XC9sT0Yu/or3UXXmRUY=;
+  b=fdsreNe/1NR/0UVETwXTSrqm3e5v8upzo/FIb+2SYV1Eutia8Fp2CH0s
+   ip9p2BXUYt5sMWeTqefAxD3gx0JtJ+QfQyVEWQlpHQg3PnaEhgRgkqhRp
+   zjCD4Nef5HaWGBfwuyHgYl0Zsu4+qQhYZgIG3S08x+EhmwAdFAv+Jf97a
+   tjw/LJj/1+bZbVjEhd8ZEYv+sZBEDPefAQVKAisHVm6fPvxzzeu6eGEYx
+   CpyHhRCTKvavlhphbphAqbBkXzlD+7up/96DcLNi7l8xLh6LrfVwrrlq+
+   +bR7KvA16QCyE8p7IHujA6MrLzjrR5cw0y9TZqK5n2A9eRq+wQ7RmzeYq
+   Q==;
+X-CSE-ConnectionGUID: pHbWNHxFTBiBpdlhQw+Hrw==
+X-CSE-MsgGUID: IxBlEu4DRx2P5fBCORwHLQ==
+X-IronPort-AV: E=Sophos;i="6.29,93,1794898800"; 
+   d="asc'?scan'208";a="67986125"
+X-Amp-Result: UNKNOWN
+X-Amp-Original-Verdict: FILE UNKNOWN
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa2.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 11 Dec 2026 07:11:21 -0700
+Received: from chn-vm-ex04.mchp-main.com (10.10.85.152) by
+ chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Fri, 11 Dec 2026 07:11:20 -0700
+Received: from wendy (10.10.85.11) by chn-vm-ex04.mchp-main.com (10.10.85.152)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
+ Transport; Fri, 11 Dec 2026 07:11:17 -0700
+Date: Fri, 11 Dec 2026 14:11:08 +0000
+From: Conor Dooley <conor.dooley@microchip.com>
+To: Ze Huang <huang.ze@linux.dev>
+CC: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
+	Conor Dooley <conor@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>, Palmer
+ Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Alexandre
+ Ghiti <alex@ghiti.fr>, <linux-gpio@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
+	<devicetree@vger.kernel.org>
+Subject: Re: [PATCH 2/3] riscv: dts: canaan: add GPIO controllers for K230
+Message-ID: <20261211-justice-afford-360cb953ca81@wendy>
+References: <20261209-zehuang-k230-b4-gpio-v1-0-f9689c56d2f2@linux.dev>
+ <20261209-zehuang-k230-b4-gpio-v1-2-f9689c56d2f2@linux.dev>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,44 +86,55 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130142053.189002-1-shubham.paralikar@mediatek.com>
-In-Reply-To: <20261130142053.189002-1-shubham.paralikar@mediatek.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Fri, 11 Dec 2026 15:09:17 +0100
-X-Gmail-Original-Message-ID: <CAD++jLn7gXmdxE_f9JpbDtOjr3imucymZopgb7Za6fqiJRjG-w@mail.gmail.com>
-X-Gm-Features: Aa3M54rcyvUCvU0tsgC2kVVNYJmK2h_LbpmnuPw6luWUxvhDE60m22MbD24KscA
-Message-ID: <CAD++jLn7gXmdxE_f9JpbDtOjr3imucymZopgb7Za6fqiJRjG-w@mail.gmail.com>
-Subject: Re: [PATCH v5 0/1] pinctrl: mediatek: Add MT8901/MT8971 ACPI driver
-To: Shubham Paralikar <shubham.paralikar@mediatek.com>
-Cc: Sean Wang <sean.wang@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	Bartosz Golaszewski <brgl@kernel.org>, =?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <ukleinek@kernel.org>, 
-	Fred-WY.Chen@mediatek.com, Arnab.Layek@mediatek.com, 
-	linux-gpio@vger.kernel.org, linux-mediatek@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/signed; micalg=pgp-sha256;
+	protocol="application/pgp-signature"; boundary="2Ym+wZa1Bs2CIY5a"
+Content-Disposition: inline
+In-Reply-To: <20261209-zehuang-k230-b4-gpio-v1-2-f9689c56d2f2@linux.dev>
+
+--2Ym+wZa1Bs2CIY5a
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-Hi Shubham,
+On Wed, Dec 09, 2026 at 03:07:39AM +0800, Ze Huang wrote:
+> The K230 SoC contains two Synopsys DesignWare APB GPIO controllers,
+> GPIO0 at 0x9140b000 and GPIO1 at 0x9140c000, with 32 lines each.
+>=20
+> Map the lines to the pinctrl pins with gpio-ranges, so that requesting a
+> GPIO switches the pad to its GPIO function through the pinctrl driver.
+>=20
+> Signed-off-by: Ze Huang <huang.ze@linux.dev>
+> ---
+>  arch/riscv/boot/dts/canaan/k230.dtsi | 110 +++++++++++++++++++++++++++++=
+++++++
+>  1 file changed, 110 insertions(+)
+>=20
+> diff --git a/arch/riscv/boot/dts/canaan/k230.dtsi b/arch/riscv/boot/dts/c=
+anaan/k230.dtsi
+> index 6dcb628a960b..d797f3a90921 100644
+> --- a/arch/riscv/boot/dts/canaan/k230.dtsi
+> +++ b/arch/riscv/boot/dts/canaan/k230.dtsi
+> @@ -109,6 +109,116 @@ sysclk: clock-controller@91102000 {
+>  			#clock-cells =3D <1>;
+>  		};
+> =20
+> +		gpio0: gpio@9140b000 {
+> +			compatible =3D "snps,dw-apb-gpio";
 
-thanks for your patch!
+Please add a soc-specific compatible for this integration.
 
-First: look into what Andr=C3=A9 said: split up the patch it is way too big=
-.
+Thanks,
+Conor.
 
-I have some overall comment as well:
+--2Ym+wZa1Bs2CIY5a
+Content-Type: application/pgp-signature; name="signature.asc"
 
-On Mon, Nov 30, 2026 at 3:21=E2=80=AFPM Shubham Paralikar
-<shubham.paralikar@mediatek.com> wrote:
+-----BEGIN PGP SIGNATURE-----
 
-> MT8901 and MT8971 boot with ACPI firmware and both describe their
-> GPIO/pinctrl controller with the same _HID, NVDA9221. The existing
-> MediaTek Paris pinctrl drivers only probe from devicetree, so neither
-> SoC gets pin control, GPIOs or EINT interrupts.
+iHUEABYIAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxwEfAAKCRB4tDGHoIJi
+0gIqAPsGqjD5WvzAIaeyXLQT//4O6vRP2viqNZR8syFuWoJUmAEAqdoAhvnWZRKv
+OUYkVBCxg4NNjOMrV4NfxEsJwdCVUwE=
+=Xn8a
+-----END PGP SIGNATURE-----
 
-Is there a version of these SoC:s that do *not* have ACPI support
-so the drivers should actually have device tree bindings and
-.compatible fallbacks for that as well?
-
-Yours,
-Linus Walleij
+--2Ym+wZa1Bs2CIY5a--
