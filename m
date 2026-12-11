@@ -1,100 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796985643;
-	b=kZPRWuF1pNqq/PBk68PMRJEmt3BPE0I0q2xn1OOSg0PLpNfPdtYSSq0i8zkqFM0K3JlB
-	 ZjNj9Q2mn/FZW1dQgEjUn4aq6DM/5bXaKf6A6BBkgafySpjL001v1eZHXbpUYTPLOB7F2
-	 B9ya/jD/5xZQY2XRsmQeRUsK6wDbA/0BFYvqM09bTXb0XrKqRFBwPORMw907A3LlNrdur
-	 uEPfzLrk8r6jGbpJ6U2flyv3ji693hIWqKRKngmw0KdU943bjinlnfCR11C6Hj9ESRBmv
-	 4OXsnI1QigqTXomQChsITADGmnpS94FokxZzTFtE/X7rCUyZZflf9DjTLhJdSefblBg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796985643;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Qzq0Ss1fwyMBWRg2tSOvQXp0IdYKAGUCd2A9u0ni49I=;
-	b=aqPtJ11T1PJ0fVQsjT4dCQsNlKIg2OF3tjUdYbl5qLF3CpxqGr0T8jBvT85TrKy/kX3p
-	 tiDb2RpGWNbzy3IqCDctmLNyaIeIYpQcC1JrNhRI2bQTiu5/Jhcl5M8PCzHxK09Nhzg97
-	 jA7xcdkshV4Has6vVEvH0SA2HBKQ4BNxHvb8Bhc5lIhxiEPupK68qcF5+giqPgq0aAIH9
-	 x1ooq95yqVfgVHnMbdu6pWLbsb40SOMJmu92gzLtAOV+j3Gw8GzZqp0fkSRUk2p28InyO
-	 SvxWeqL7yUmzIeCRQkNlMVZB5YiWV0a24PvhSo+jSzAepq0hVKLZxTOtJVtXn/kRlHQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=flipper.net;
-	spf=pass smtp.mailfrom=flipper.net;
-	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=rWn1CgO7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
-Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796986633;
+	b=lD3odBJeI4MtKoDP2loVZTvfh1OtV4upISY3s/QkLuUFYWCl6wwWXIcnpobzemWfSghw
+	 qR5vBOSl97Qk84+ltRjSuMaRPPBJFaxUKFfbeDmaa8cXlsj3khgTCogCA/QoWAkFdvkuh
+	 JF74KM6uVNVQeGdqfJx3WOEzZ1z6HlKobkFaE8/GI08m7V9IzSctjhuCFvespqa0n3xnI
+	 QnTRfqV/U5wLwu+MCGOFy8xIhveGIFVsM+Jwi2MTpWoCoef3zMTkq3Zud75Ws7+AeS6+N
+	 7LtCHS1QyhoO2GFfAgYUPcH6OVNosM8af3kHc3bDoqRdWkISWkocdFxsAT9Xj1iwg1g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796986633;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Fzj5UQgB3vsckl97OWX9DFz76AqViAHAiLLN7DxMBZA=;
+	b=EOxfS3dduwkMtLuAo43k6gFvmJXprRyANhkcRuFfYMwzXfbQxKsBe6S3rM1u9dylM2UY
+	 8kw7MfXEnMBKn18Q6BXIsZ/a/e0wTHoUfkpnA6UZhg8FkPVScozCMMc12YRQuPhO9OLHR
+	 TW2ZuER0Y6e6tVR21fRYr3DL3MW8mjB9pf4dNEtODD14Ya5s4d71g8hM2o0C6H+b6syFd
+	 WVElwGCvX0UGJ9F3THKavlsrMn3pFbLZmcwR+nAQN6trS3cixMiu5RyL+pLKSL2EKAtHy
+	 +5uaY+QDHstC7gYB0Qxe5r0N0neXRvxcnkm1OyGVSLmmNAyJgbU3OGR2WZJmpn8ssuA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YdiwOOaA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D2E0606A31D
-	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 10:40:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D2E0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02AED606A31A
+	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 10:57:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=rWn1CgO7
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6b4bd3d98bfso905422a12.1
-        for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 02:40:42 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796985641; cv=none;
-        d=google.com; s=arc-20260327;
-        b=IdefGYtHqX12EY8v7jg01b0RDm86SvhQl1D8TlebBfgDTgeJsXT++EYEV2MMwKAINM
-         emex0YbHsCeTOOJrpcc7G6dsjFk+1U/dq13q9DTl/MPBQcbkpD5tNDfu2w9WeRGCXu4f
-         SpRiOPW9I1Ku0aFblzUi1V9gmc2tp0hOBbk76U//wI3EBv28glQxyAC5dU1/uCK8dnzO
-         6lvAv9nO5Puu4yMAd5KW+NEC5aaHkNk73daO1aYsRbOLaUU40S6XJV8eRcnRaZliyJ8I
-         TyeKd72x2vTKrEtxkl/72PiPkTnJ0ErfygpaUh3cEXcyRgZeUQMZqQhoVgS0aiOU3q2Z
-         qrPg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Qzq0Ss1fwyMBWRg2tSOvQXp0IdYKAGUCd2A9u0ni49I=;
-        fh=8s/m3WFbgYWSrFq8O6qnuwJh8MouRhxqinKYkPkfiw0=;
-        b=hr3hne3DL5kqGlGgOHXaJTjRvgN7j2BsxIxKhJLkS0WIDwEFwofyTVhHY5Ke/Kyqcl
-         kxNTGXcxRFTUvtC/49dlZJ1z/FO75H7fAYPoz0idoT1SVJMfy9fytBJSLPt8lY/QKqjM
-         NfhxM50VQFDdgZ5BdO6PHAByEWnlnoTfPDaU1s3DA/Ta5f5F3YXrzSiMtU3d8yqHo2cy
-         3lDTiULp56tO7JYYT0T/8ZhrHejjJzqZBSZ5/gDawwlN6vXXPLCITSx0TI0YrUfEksOr
-         PE5kMJ5+sk1J2yOpHP71vnzM7XF+mZtGkETRBl8jRZFaEij6WnIGwQ3lJK8z3FpPFmoy
-         1a9w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1796985641; x=1797590441; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Qzq0Ss1fwyMBWRg2tSOvQXp0IdYKAGUCd2A9u0ni49I=;
-        b=rWn1CgO7dhf4U7u1B6UdZvPmGQGV7Q+IpYDuSoRjOMF5mkzGsN0WXnUAbrFhZzuDjv
-         /S0gjJZAJKQEpIeYuzryM/U9SWLaoqpL0wM+yGkxSkLVrxzK7ZbYtNpcSZ3hZrKFueIN
-         7Dt6FSbCnqKur1uSBytjjslmBV/y7P3UJ0hMwkjgGUWzXPlExKgvp4wWrGZ0cIGl8ynE
-         KhJJxEWFQSsHqY7vkDPgwymQYBFM+Eb69NGZRw6f5mIoTF2E6leaXOfJgIX160NQJisI
-         OoBMVSHwRGlfF+gk41/HZ9ZksiiAPzfxVYGNL61or6edaIpPmlEp/eb5fXzRsaKv+IQV
-         9POQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796985641; x=1797590441;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Qzq0Ss1fwyMBWRg2tSOvQXp0IdYKAGUCd2A9u0ni49I=;
-        b=zzGYJWGuG5/6XsBFltk4O3iZL1WE5VVpVWqM/z+5PGRj+7chimabct8lRYEgS6cNQZ
-         httABjI0USX4XAWPK2vCy7Lv43zNpLqGRtoKf+Mw3G5RA1dIMVgx7054FpX0uHgwCCnK
-         HtH49Pe3p28E8Bsc27vEtXIPvPGiUO8Ri4l6vwZZ4nFZlUIKPJ9I1+MCjQJCbBtHwV9u
-         DtHUR0qq5UFjLZMsSyMRXn+5s/9cH/GnHgJ1+FwB25aY0Xk8SC1NoY2yv4yK4Lwzr3jf
-         aU6RAaT2vPkaYeMDO0rqt+E6hTN2QVeyEPLIzZvo7OwUdS2MGvp/QWijzTgGDoBAzLh9
-         5Jkg==
-X-Gm-Message-State: APuU4Z9VHNByUecnZYLk7antQY9DwL/bHh5GLkzQfVSgfX3+aES/ZKNn
-	39f2JOBM6tdkR93smt0MqVq11JfT4B0i0U+rbbJg6CX57NT1Wa2rV/zm0uf44sHq7rrrIh9bl7b
-	RLsfromPaDyn7rbe9Zx4yFJQqwETRA3ky/SVP48unVvTojlsPVW5mCi8=
-X-Gm-Gg: AZFdTZdFfW/BatPhC0TIvkUg+vFzHeqfvEwSlqRK/Qe8uxg482ftIh7aF6sA8GSMsn5
-	mYyaoeNxBf6B2sWf+olndk2sahYlZKN4brxcPQqVMr2p7CR7c6jUoCf6pa9EOcbDnHC6zl1YN/z
-	uNNHky7B/989n/9UdrVj/BzkwoXa6rnLI67UmHMEyiRv9YPlsa4w2QVIkJeZrfXXIg1WHvmNaTu
-	YnRUjK3UjcakJnGo88Xy6ZYun5alISLz97Fc/3sQlyQ603g3/QAxVl8JP/nQdBdRsg0mqtlWN5k
-	ObmW+aVM9C6UnkVXOWJSiq8PuprfQig7FhkriR1Zg5MkUmKVPW0elI4+Q+G6RDE1OAy1MhIskpn
-	JbM1eNHmkI8fp8comdSHfoEGeKzSSV1hTV52mnZPFXB/6mFPK4MbrXs0c5xk/9VbvEjXL3RPx7g
-	ANObatDxTd7XkRUH8=
-X-Received: by 2002:a17:906:630c:b0:c55:a2bc:f868 with SMTP id
- a640c23a62f3a-c55d1412982mr139377066b.48.1796985641137; Fri, 11 Dec 2026
- 02:40:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YdiwOOaA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AF101F0092B;
+	Fri, 11 Dec 2026 10:57:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796986632;
+	bh=Fzj5UQgB3vsckl97OWX9DFz76AqViAHAiLLN7DxMBZA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=YdiwOOaAdbmKIkzhlodl62Xcs0Mkx1zWcaudlyqe9tqlGyc3/lCyfhj1p7PSCkLvi
+	 OYtGg9dXUTluEQ7t53SvIjv6AATX6uF6BY7rs5Nl1qpnmg/bZ2l7r+eBMYlrptrMWG
+	 vNUjXvXfpMV+SLc1Hk14gH4KjPI+olgCVuN7yU9lLE2YlxmeDqUMbRyynDgAMfr6aV
+	 7ci4QPuMMQNz1okDq3ICom2nYiOHv3NomPZeRtg7E6iLlbAVopjYfNEzuaye0eT90A
+	 q7ehpJn2FV2wtHPP+L/J+P1Y60lSatd4bnsqITR64urtWz/5atQ+LtRb062FD2zHWb
+	 OgMpOjTqVIq7Q==
+Message-ID: <sashiko-outbox-263186@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 5/6] gpio: pca953x: Abort suspend for an active
+ level-triggered wakeup line
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexey Charkov" <alchark@flipper.net>
+Cc: linux-gpio@vger.kernel.org
+In-Reply-To: <20261211-pca953x-level-reenable-v3-5-5faa8dccbddb@flipper.net>
+References: <20261211-pca953x-level-reenable-v3-0-5faa8dccbddb@flipper.net>
+ <20261211-pca953x-level-reenable-v3-5-5faa8dccbddb@flipper.net>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -104,48 +61,235 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211-pca953x-level-reenable-v3-0-5faa8dccbddb@flipper.net>
- <20261211-pca953x-level-reenable-v3-3-5faa8dccbddb@flipper.net> <sashiko-outbox-263074@kernel.org>
-In-Reply-To: <sashiko-outbox-263074@kernel.org>
-From: Alexey Charkov <alchark@flipper.net>
-Date: Fri, 11 Dec 2026 14:40:33 +0400
-X-Gm-Features: Aa3M54oJBPyuw1WRwS6dJhSdty3vjlozJJtnWBXzBo3Vbx8TV4oQQkpxCKbB4fs
-Message-ID: <CAKTNdwErxz2-CRcszz_otoE42hwWNu4QBvT7=4_hf1epqUSsPw@mail.gmail.com>
-Subject: Re: [PATCH v3 3/6] gpio: pca953x: Re-check level-triggered lines
- after their handlers
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-gpio@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Fri, 11 Dec 2026 10:57:12 +0000
 
-On Fri, Dec 11, 2026 at 2:18=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [High] gpio: pca953x: nested rescan loop deadlocks parent
->   disable_irq()
-> - [High] gpio: pca953x: unbounded IRQ loop starves shared peers and
->   stalls free_irq()
-> - [Medium] gpio: pca953x: lost deferred level IRQ recheck on IRQF_SHARED
->   parent IRQ
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] gpio: pca953x: active level wakeup lines missed outside
+  mid-loop defer path
+- [Medium] gpio: pca953x: pca953x_irq_suspend() races and wipes
+  irq_level_active
+- [Medium] gpio: pca953x: irq_wake_thread() races with
+  pca953x_save_context() suspend
+- [Medium] gpio: pca953x: stale irq_level_active in
+  pca953x_irq_handler()
+- [Low] gpio: pca953x: pca953x_pm_ops omits poweroff_noirq and
+  freeze_noirq callbacks
+--
 
-All three are prominently pointed out throughout the series as
-deliberate limitations, and no in-tree user gets any worse off.
+commit 1165098a419e5a9a57219796607db08d03f87470
+Author: Alexey Charkov <alchark@flipper.net>
 
-On the first: the nested expander's own suspend disables its interrupt
-before its parent's does, and that stops the rescan, as
-handle_nested_irq() makes disable_irq() wait for the handler. A parent
-disabled while a consumer keeps its level active is the
-uncapped-rescan case: that consumer storms on any level-sensitive
-controller.
+gpio: pca953x: Abort suspend for an active level-triggered wakeup line
 
-The second is the same case seen from a sibling sharing the line, as
-in the documentation patch.
+This commit records level-triggered lines that are still active when
+pca953x_irq_handler() stops during suspend in a new irq_level_active
+bitmap, and adds a suspend_noirq callback that calls pm_system_wakeup()
+if any recorded line is configured as a wakeup source.
 
-The third is the shared-parent resume case in the cover, which no
-in-tree board hits with a level that stays active.
+> diff --git a/drivers/gpio/gpio-pca953x.c b/drivers/gpio/gpio-pca953x.c
+> index c030bd4996077..29e8928a2eaf4 100644
+> --- a/drivers/gpio/gpio-pca953x.c
+> +++ b/drivers/gpio/gpio-pca953x.c
 
-So, my take: disregard all three.
+[ ... ]
 
-Best regards,
-Alexey
+> @@ -1144,6 +1146,7 @@ static void pca953x_irq_defer_levels(struct pca953x=
+_chip *chip, unsigned long *p
+>  	DECLARE_BITMAP(levels, MAX_LINE);
+> =20
+>  	bitmap_or(levels, chip->irq_trig_level_low, chip->irq_trig_level_high, =
+gc->ngpio);
+> +	bitmap_and(chip->irq_level_active, pending, levels, gc->ngpio);
+>  	if (bitmap_intersects(pending, levels, gc->ngpio))
+>  		WRITE_ONCE(chip->irq_level_recheck, true);
+
+[Severity: Medium]
+Can active level-triggered wakeup lines be missed when they never reach
+pca953x_irq_defer_levels()?
+
+chip->irq_level_active is only populated in pca953x_irq_defer_levels(),
+which pca953x_irq_handler() reaches only on pass 2 or later while the
+parent IRQ is disabled.
+
+When a level-triggered wakeup consumer disables its nested IRQ during
+suspend (for example fusb302_irq_intn() calling disable_irq_nosync()
+without clearing INT_N), pass 1 reads the input register (clearing the
+hardware INT pin) and pca953x_irq_level_enabled() exits early.
+
+pca953x_irq_suspend_noirq() then sees an empty chip->irq_level_active and
+skips pm_system_wakeup(), letting the system sleep through the active
+wakeup line.
+
+Dedicated wake IRQs armed in dpm_suspend_noirq() via
+dev_pm_arm_wake_irq() -> enable_irq() hit a similar gap: pca953x_suspend()
+has already set chip->suspended =3D true, so pca953x_irq_scan() returns
+false without recording active levels.
+
+[ ... ]
+
+> @@ -1235,6 +1238,28 @@ static int pca953x_irq_setup(struct pca953x_chip *=
+chip, int irq_base)
+>  	return 0;
+>  }
+> =20
+> +static void pca953x_irq_suspend(struct pca953x_chip *chip)
+> +{
+> +	/* Filled in by the IRQ thread that disable_irq() waits for */
+> +	bitmap_zero(chip->irq_level_active, MAX_LINE);
+> +}
+
+[Severity: Medium]
+Does pca953x_irq_suspend() wipe already-deferred active wakeup lines when
+client->irq is shared?
+
+pca953x_irq_setup() requests client->irq with IRQF_SHARED.  If a peer
+device sharing the IRQ suspends first, its disable_irq() stops this
+expander's IRQ thread before pca953x_save_context() runs:
+
+CPU0 (peer suspend)           CPU1 (IRQ thread)      CPU2 (expander)
+disable_irq(shared_irq)
+  set IRQD_IRQ_DISABLED
+  synchronize_irq()           pca953x_irq_handler()
+                                pca953x_irq_defer_levels()
+                                  set irq_level_active
+                                exit
+                                                     pca953x_save_context()
+                                                       pca953x_irq_suspend()
+                                                         bitmap_zero(...)
+                                                         <-- wipes levels
+                                                       disable_irq()
+
+Because the IRQ thread has already exited, the expander's disable_irq()
+returns immediately and pca953x_irq_suspend_noirq() skips
+pm_system_wakeup().
+
+Even without a shared IRQ, bitmap_zero() in pca953x_irq_suspend() and
+bitmap_and() in pca953x_irq_defer_levels() lack synchronization and
+ordering with the lockless irqd_irq_disabled() check, allowing a data
+race on weakly ordered architectures.
+
+> +/* An active level raises no new interrupt: wake up for it right away */
+> +static void pca953x_irq_suspend_noirq(struct pca953x_chip *chip)
+> +{
+> +	struct gpio_chip *gc =3D &chip->gpio_chip;
+> +	int level;
+> +
+> +	for_each_set_bit(level, chip->irq_level_active, gc->ngpio) {
+> +		int irq =3D irq_find_mapping(gc->irq.domain, level);
+> +
+> +		if (irq > 0 && irqd_is_wakeup_set(irq_get_irq_data(irq))) {
+> +			pm_system_wakeup();
+> +			return;
+> +		}
+> +	}
+> +}
+
+[Severity: Medium]
+Can chip->irq_level_active hold stale bits and cause
+pca953x_irq_suspend_noirq() to spuriously abort suspend?
+
+While pca953x_irq_handler() is running, a concurrent
+pca953x_irq_level_recheck() -> irq_wake_thread() can re-arm
+IRQTF_RUNTHREAD and bump desc->threads_active so the IRQ thread runs a
+second time before disable_irq() returns:
+
+CPU0 (suspend)                CPU1 (IRQ thread)
+pca953x_irq_suspend()
+  bitmap_zero(...)
+disable_irq()
+  synchronize_irq()           pca953x_irq_handler() [1st run]
+                                pca953x_irq_defer_levels()
+                                  set irq_level_active
+                                return
+                              pca953x_irq_handler() [2nd run]
+                                !pca953x_irq_scan() -> break
+                                <-- irq_level_active stays set
+pca953x_irq_suspend_noirq()
+  pm_system_wakeup()  <-- spurious abort
+
+If the level wakeup line went inactive before the second scan, the early
+break skips pca953x_irq_defer_levels() and leaves the stale bit set.
+Clearing chip->irq_level_active on each pca953x_irq_scan() alongside
+irq_level_recheck would avoid stale bits.
+
+[ ... ]
+
+> @@ -1529,6 +1562,8 @@ static int pca953x_restore_context(struct pca953x_c=
+hip *chip)
+> =20
+>  static void pca953x_save_context(struct pca953x_chip *chip)
+>  {
+> +	pca953x_irq_suspend(chip);
+> +
+>  	/* Disable IRQ to prevent early triggering while regmap "cache only" is=
+ on */
+>  	if (chip->client->irq > 0)
+>  		disable_irq(chip->client->irq);
+
+[Severity: Medium]
+Can pca953x_irq_level_recheck() wake the IRQ thread after disable_irq()
+returns in pca953x_save_context()?
+
+pca953x_irq_bus_sync_unlock() calls pca953x_irq_level_recheck() ->
+irq_wake_thread(), which wakes the handler thread even when
+IRQD_IRQ_DISABLED is set:
+
+CPU0 (suspend)                CPU1 (bus_sync_unlock)  CPU2 (IRQ thread)
+pca953x_save_context()
+  disable_irq() returns
+                              irq_wake_thread()
+                                                      pca953x_irq_scan()
+                                                        clear recheck
+                                                        read inputs
+  lock(i2c_lock)
+  regcache_cache_only(true)
+  chip->suspended =3D true
+  unlock(i2c_lock)
+                                                      pca953x_irq_dispatch()
+                                                      <-- runs suspended
+                                                      pca953x_irq_scan()
+                                                        suspended -> break
+                                                      <-- levels dropped
+
+Nested child handlers can run after pca953x_suspend() completes (and
+after regulator_disable()), and pass 2 breaks out on chip->suspended
+without calling pca953x_irq_defer_levels(), losing both
+chip->irq_level_active and chip->irq_level_recheck.
+
+If chip->suspended becomes true before the woken thread scans,
+pca953x_irq_scan() exits immediately and leaves chip->irq_level_active
+empty, so pca953x_irq_suspend_noirq() fails to abort suspend.
+
+[ ... ]
+
+> @@ -1573,7 +1608,17 @@ static int pca953x_resume(struct device *dev)
+>  	return ret;
+>  }
+> =20
+> -static DEFINE_SIMPLE_DEV_PM_OPS(pca953x_pm_ops, pca953x_suspend, pca953x=
+_resume);
+> +static int pca953x_suspend_noirq(struct device *dev)
+> +{
+> +	pca953x_irq_suspend_noirq(dev_get_drvdata(dev));
+> +
+> +	return 0;
+> +}
+> +
+> +static const struct dev_pm_ops pca953x_pm_ops =3D {
+> +	SYSTEM_SLEEP_PM_OPS(pca953x_suspend, pca953x_resume)
+> +	.suspend_noirq =3D pm_sleep_ptr(pca953x_suspend_noirq),
+> +};
+
+[Severity: Low]
+Should pca953x_pm_ops also wire freeze_noirq and poweroff_noirq (for
+example via NOIRQ_SYSTEM_SLEEP_PM_OPS(pca953x_suspend_noirq, NULL))?
+
+SYSTEM_SLEEP_PM_OPS hooks freeze and poweroff to pca953x_suspend(), but
+pm_noirq_op() dispatches hibernation phases to freeze_noirq and
+poweroff_noirq rather than suspend_noirq.  Without them, an active
+level-triggered wakeup line cannot abort hibernation entry.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-pca953x-le=
+vel-reenable-v3-0-5faa8dccbddb@flipper.net?part=3D5
