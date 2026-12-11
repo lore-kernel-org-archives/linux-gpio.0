@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006550;
-	b=dkPPPPHH+xFWFLsCBbrRyJHWmOX+jYFLWuqkW21xRh7oIPP89FKKXy3TwbqERCxFbT+V
-	 AsK1+dHyX8aKTVts3jV++1ehFcg/vGdvoH2iSk9hgF6/GMYE6vsmLGqii1vsfVai05JuH
-	 u5GREBJCQpoccGFzB/VxafUR5X+GbcksBbZB+h7g+vrX+0JTsIGf1PH9Le8w3xowgEvWM
-	 WEfvU+/gdaRBjWVf6vT1nYnGixlFHDAXFS2eRQXF/+DY3El0qtqEXUtcZelupObbrufjo
-	 hh3Ps2ZT611hgJbluQmsWqAUg9ICdik4WJxGfrac41k532T80Hkh/Rmsl6ulYd/+Mtw==
+	t=1797006951;
+	b=D14mowimrAplBTf4jIcNefYeQQEz69B+/+YpNDzzpX0GiQI0EBLHA5/rI7whqHZc8oPu
+	 fMUe6g6jKtSV6iQp64PmJZUxcbJMEFkk/U6vw6wTvSER7YsfWp0iAEak1NFXRIEusAMYT
+	 NnXyWbMjY6i+1taiJCymekSAJuL1Jl2UuYg70VRiiO1tJ7THu4+/KfDVuZwg8+8DttXap
+	 QCONSyxk1I2uhJP8nsH4hjV6cp/zadXfRyktBUf5oRA8wbWV7hgmf+bWDAfcpby7gjkox
+	 cJlrwlJQQrtjQemUEl8HvPfms6Lix5SY/Y1ccuGaOg2TlvnVDKeJSJWNzSrP1uxPfWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006550;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=mh7bukFFUtJBtTdXtXETB1wrYf/PTVcQdo8DcKmMz5I=;
-	b=FK7GUk1qZ3FHRPIaci6lbV0KSXwknS8SLhs8GXXvIsAshPq0NWRQuF1bunUReBvhW8Ij
-	 q522oMF8dRgm8ohuQ07q+o1lCSrntU23DRV+FAyDRTFJBTgXi8FX1Uccnv/A4Uj0m1Kau
-	 UuqZTJukXIM1D18uN/5rNV3Aqad5Aav2loSF14fB/yelIGN8vmw59yvbaUH0c3CEl+qTl
-	 Tanwf5LQkx3BFaJ/hsjSDgCetAxrh2BX16W39ipFo6ev/3JFIEKh5+fGOXyEPOS2ANNzl
-	 DEWV3S1SzpNHEb4RGDXcMZD3DmMZpXAZg8a3kznNCEeFKlsRJD+N8n3p741KWkBj47w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006951;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=/Usg3RW/BfjiqQ8x7Vuw68uRFsclWvGZMek+uBSjHik=;
+	b=B2rf5SIFpSTvo50Pq8PzbN9XjAHJl03P9si/fFQuYLBsqG6IKIOK+z2NtCcgPYwEax2U
+	 ZDAkSmPOdAZ1L0/jHV7czl4cRkj/7fSV/so2mLAthyHDnIWY94aZJ4Xcpg8zYos8k7GbT
+	 Tz37FKoQ3mGIUmLRU+SXcrM+exotZYxBjUEupzu/1Ef9pvXTWtm16GfU1ghKq76QsRR09
+	 i5mRhmu/jdMmw+Nah3Pqw5wiNMXFQ0cN+1/pSerwEs/kPJcdC/Pb+zZOKAQ+YtAjFxchj
+	 mi08pxgkF5T6irBX7nr8cEIY0juDTyhSzkD23Xs2cPlM/NjjfWhU9Xs53wWlDW8zMzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jhW1xvaU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BJzKzoyP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7705F60A261F;
-	Fri, 11 Dec 2026 16:29:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AF58606A329;
+	Fri, 11 Dec 2026 16:35:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jhW1xvaU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47C3E1F0157E;
-	Fri, 11 Dec 2026 16:29:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BJzKzoyP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAE031F01562;
+	Fri, 11 Dec 2026 16:35:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797006550;
-	bh=mh7bukFFUtJBtTdXtXETB1wrYf/PTVcQdo8DcKmMz5I=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jhW1xvaUtA/CDa5OG5t2FPdQC8ZZvop4OyNsmBANgT52HcYHpc3YEmJGXfgKMrD4d
-	 U6RTbqJ/CVStF5wQKgnr3KaQ4GSyrIlEP+V+rmrFHCZEuXGi8EwENfxajfZa9dyH+H
-	 CVPcI26jIIk0VHjHsx+BLPa5fft4OM379uu0g973pBsuM+vUKbPW2M6nPTbbdF4oYf
-	 Y7+DyKgekG0kCQaRUYW5W0AcQR3xX3BcOTlAPj1I2BVo45UJ5DXJf2c0MNlnryn2zB
-	 0p9Tu4kK9LuHMuFOSwHBl5hfGEuvlS1nxH31uSIsF/lwAGKAo1LGFxqo9fuTlvsQD/
-	 9t5QF0NGkuzUw==
+	s=k20260515; t=1797006951;
+	bh=/Usg3RW/BfjiqQ8x7Vuw68uRFsclWvGZMek+uBSjHik=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=BJzKzoyP8m7nhsNu+BOfCscj7XGGCII1EEtU76BDzv1xv3sN0O4ujFgpHps6e5adN
+	 JuzpZB1J8xUjZ+gts2IHJK7LOk/FOr7X8kCI7CBk2AKFQE44SMGDUd4dc1P5aaT3Nb
+	 4zhAgH9ju8AHA3rW3hQHAbfYKkQAbnkWcwNud79vhBoVDRVSAnqH23ySisG5lDCJ5T
+	 tPcr/GF5IwpY73QTTLdAP7zUHdQ3QppUw5FGS78lNnQLqtY9CjRnopiad36oREjV2l
+	 x4UmOoLjRJRDvBiQ3welnU+wS0yuGlIqR/UJi4mRRDqyo2V3vV1C5CAfu3K8qLYfhO
+	 zw527YSnB9DFg==
+Date: Sat, 12 Dec 2026 00:15:26 +0800
 From: Jisheng Zhang <jszhang@kernel.org>
-To: Linus Walleij <linusw@kernel.org>
-Cc: linux-kernel@vger.kernel.org,
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Linus Walleij <linusw@kernel.org>, linux-kernel@vger.kernel.org,
 	linux-gpio@vger.kernel.org
-Subject: [PATCH v2 4/4] pinctrl: berlin: add Synaptics SL2610 pin controller support
-Date: Sat, 12 Dec 2026 00:08:36 +0800
-Message-ID: <20261211160837.9052-5-jszhang@kernel.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261211160837.9052-1-jszhang@kernel.org>
-References: <20261211160837.9052-1-jszhang@kernel.org>
+Subject: Re: [PATCH 3/5] pinctrl: berlin: add optional pinconf support
+Message-ID: <axwhnq0PREZXqCaP@xhacker>
+References: <20261210170630.7887-1-jszhang@kernel.org>
+ <20261210170630.7887-4-jszhang@kernel.org>
+ <20261211103447.794636e6@pumpkin>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -58,825 +59,433 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261211103447.794636e6@pumpkin>
 
-Add the SoC and MCU pin groups and mux functions for SL2610, together
-with their pad configuration register descriptions. Bind to the platform
-devices created by the system controller and associate pin configurations
-with the parent syscon DT node.
+On Fri, Dec 11, 2026 at 10:34:47AM +0000, David Laight wrote:
+> On Fri, 11 Dec 2026 01:06:24 +0800
+> Jisheng Zhang <jszhang@kernel.org> wrote:
+> 
+> I spotted an odd return value, then found a few more things.
+> 
+> > Add pin configuration support for newer Synaptics SoCs.
+> > 
+> > Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
+> > ---
+> >  drivers/pinctrl/berlin/Kconfig  |   1 +
+> >  drivers/pinctrl/berlin/berlin.c | 270 ++++++++++++++++++++++++++------
+> >  drivers/pinctrl/berlin/berlin.h |  18 +++
+> >  3 files changed, 237 insertions(+), 52 deletions(-)
+> > 
+> > diff --git a/drivers/pinctrl/berlin/Kconfig b/drivers/pinctrl/berlin/Kconfig
+> > index 548b9005d3cc..70458def2f00 100644
+> > --- a/drivers/pinctrl/berlin/Kconfig
+> > +++ b/drivers/pinctrl/berlin/Kconfig
+> > @@ -3,6 +3,7 @@ if (ARCH_BERLIN || COMPILE_TEST)
+> >  
+> >  config PINCTRL_BERLIN
+> >  	tristate
+> > +	select GENERIC_PINCONF
+> >  	select PINMUX
+> >  	select REGMAP_MMIO
+> >  
+> > diff --git a/drivers/pinctrl/berlin/berlin.c b/drivers/pinctrl/berlin/berlin.c
+> > index 9337de1973af..e6fd2092b29b 100644
+> > --- a/drivers/pinctrl/berlin/berlin.c
+> > +++ b/drivers/pinctrl/berlin/berlin.c
+> > @@ -7,22 +7,38 @@
+> >   * Antoine Ténart <antoine.tenart@free-electrons.com>
+> >   */
+> >  
+> > +#include <linux/bitfield.h>
+> >  #include <linux/io.h>
+> >  #include <linux/mfd/syscon.h>
+> > +#include <linux/minmax.h>
+> >  #include <linux/module.h>
+> >  #include <linux/of.h>
+> >  #include <linux/of_address.h>
+> >  #include <linux/of_device.h>
+> > +#include <linux/pinctrl/pinconf-generic.h>
+> > +#include <linux/pinctrl/pinconf.h>
+> >  #include <linux/pinctrl/pinctrl.h>
+> >  #include <linux/pinctrl/pinmux.h>
+> >  #include <linux/platform_device.h>
+> >  #include <linux/regmap.h>
+> >  #include <linux/slab.h>
+> >  
+> > -#include "../core.h"
+> > -#include "../pinctrl-utils.h"
+> >  #include "berlin.h"
+> >  
+> > +#define PINCFG_DS_10BIT		GENMASK(3, 0)
+> > +#define PINCFG_IE_10BIT		BIT(4)
+> > +#define PINCFG_PE_10BIT		BIT(5)
+> > +#define PINCFG_PS_10BIT		BIT(6)
+> > +#define PINCFG_SL_10BIT		BIT(7)
+> > +#define PINCFG_SPU_10BIT	BIT(8)
+> > +#define PINCFG_ST_10BIT		BIT(9)
+> > +#define PINCFG_DS_8BIT		GENMASK(2, 0)
+> > +#define PINCFG_IE_8BIT		BIT(3)
+> > +#define PINCFG_PD_8BIT		BIT(4)
+> > +#define PINCFG_PU_8BIT		BIT(5)
+> > +#define PINCFG_SL_8BIT		BIT(6)
+> > +#define PINCFG_ST_8BIT		BIT(7)
+> 
+> I'd reduce the common part of those names and expand the two
+> characters that describe the bits.
 
-Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
----
- drivers/pinctrl/berlin/Kconfig          |  15 +
- drivers/pinctrl/berlin/Makefile         |   1 +
- drivers/pinctrl/berlin/pinctrl-sl2610.c | 765 ++++++++++++++++++++++++
- 3 files changed, 781 insertions(+)
- create mode 100644 drivers/pinctrl/berlin/pinctrl-sl2610.c
+I just used HW naming, then people can match them with the HW doc
+when reading the code.
 
-diff --git a/drivers/pinctrl/berlin/Kconfig b/drivers/pinctrl/berlin/Kconfig
-index 70458def2f00..97ad50cca933 100644
---- a/drivers/pinctrl/berlin/Kconfig
-+++ b/drivers/pinctrl/berlin/Kconfig
-@@ -32,4 +32,19 @@ config PINCTRL_BERLIN_BG4CT
- 	depends on OF
- 	select PINCTRL_BERLIN
- 
-+config PINCTRL_SL2610
-+	tristate "Synaptics SL2610 pin controller driver"
-+	depends on OF && HAS_IOMEM
-+	select GENERIC_PINCONF
-+	select MFD_SYSCON
-+	select PINCONF
-+	select PINCTRL_BERLIN
-+	help
-+	  Support the SoC and MCU pin controllers on Synaptics SL2610 SoCs.
-+	  These provide pin multiplexing and electrical pad configuration
-+	  through their parent system control blocks.
-+
-+	  To compile this driver as a module, choose M here. The module
-+	  will be called pinctrl-sl2610 and does not support unloading.
-+
- endif
-diff --git a/drivers/pinctrl/berlin/Makefile b/drivers/pinctrl/berlin/Makefile
-index e459eab2a1f9..b88f7fc907a2 100644
---- a/drivers/pinctrl/berlin/Makefile
-+++ b/drivers/pinctrl/berlin/Makefile
-@@ -5,3 +5,4 @@ obj-$(CONFIG_PINCTRL_BERLIN_BG2CD)	+= berlin-bg2cd.o
- obj-$(CONFIG_PINCTRL_BERLIN_BG2Q)	+= berlin-bg2q.o
- obj-$(CONFIG_PINCTRL_BERLIN_BG4CT)	+= berlin-bg4ct.o
- obj-$(CONFIG_PINCTRL_AS370)		+= pinctrl-as370.o
-+obj-$(CONFIG_PINCTRL_SL2610)		+= pinctrl-sl2610.o
-diff --git a/drivers/pinctrl/berlin/pinctrl-sl2610.c b/drivers/pinctrl/berlin/pinctrl-sl2610.c
-new file mode 100644
-index 000000000000..c88dfa9a91a7
---- /dev/null
-+++ b/drivers/pinctrl/berlin/pinctrl-sl2610.c
-@@ -0,0 +1,765 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Synaptics SL2610 pinctrl driver
-+ *
-+ * Copyright (C) 2025 Synaptics Incorporated
-+ *
-+ * Author: Jisheng Zhang <jszhang@kernel.org>
-+ */
-+
-+#include <linux/init.h>
-+#include <linux/mfd/syscon.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/platform_device.h>
-+#include <linux/regmap.h>
-+
-+#include "berlin.h"
-+
-+static const struct berlin_desc_group sl2610_soc_pinctrl_groups[] = {
-+	BERLIN_PINCTRLCONF_GROUP("GPIO23", 0x8000, 0x3, 0x00,
-+			0x8800, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO23 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "tw2"), /* SCL */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "rgmii"), /* MDC */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_row0"),
-+			BERLIN_PINCTRL_FUNCTION(0x5, "spi3"), /* SS2n */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "key_col3"),
-+			BERLIN_PINCTRL_FUNCTION(0x7, "dbg")), /* OUT4 */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO24", 0x8000, 0x3, 0x03,
-+			0x8804, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO24 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "tw2"), /* SDA */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "rgmii"), /* MDIO */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_row1"),
-+			BERLIN_PINCTRL_FUNCTION(0x5, "spi3"), /* SS3n */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "key_col2"),
-+			BERLIN_PINCTRL_FUNCTION(0x7, "dbg")), /* OUT5 */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO25", 0x8000, 0x3, 0x06,
-+			0x8808, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO25 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "uart5"), /* RXD */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "gpio_trig1"),
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_row2"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "sm_uart1"), /* RXD */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "key_col1"),
-+			BERLIN_PINCTRL_FUNCTION(0x7, "dbg")), /* OUT6 */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO26", 0x8000, 0x3, 0x09,
-+			0x880c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO26 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "uart5"), /* TXD */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "rgmii"), /* PTP_PPS_O */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "sm_uart1"), /* TXD */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "usb2"), /* VBUS */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "dbg")), /* OUT7 */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO27", 0x8000, 0x3, 0x0c,
-+			0x8810, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO27 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "tw3"), /* SCL */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "uart4"), /* TXD */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "sm_uart1")), /* RTSn */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO28", 0x8000, 0x3, 0x0f,
-+			0x8814, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO28 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "tw3"), /* SDA */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "uart4"), /* RXD */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "sm_uart1")), /* CTSn */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO29", 0x8000, 0x3, 0x12,
-+			0x8818, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO29 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "uart4"), /* DE */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_row4"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "sm_uart1"), /* RXD */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "key_col4"),
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi4")), /* SDI */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO30", 0x8000, 0x3, 0x15,
-+			0x881c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO30 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "uart4"), /* REn */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_row5"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "sm_uart1"), /* TXD */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "key_col5"),
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi4")), /* SCLK */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO31", 0x8000, 0x3, 0x18,
-+			0x8820, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO31 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "rgmii"), /* MDC */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "spi5"), /* SS3n */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "spi3"), /* SS2n */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi4")), /* SS2n */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO32", 0x8000, 0x3, 0x1b,
-+			0x8824, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO32 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "rgmii"), /* MDIO */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "spi3"), /* SS3n */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi4")), /* SS3n */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO33", 0x8004, 0x3, 0x00,
-+			0x8828, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO33 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii1"), /* TD0 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "rmii1"), /* TXD0 */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "can0"), /* TX */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "spi3"), /* SS1n */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi4")), /* SS1n */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO34", 0x8004, 0x3, 0x03,
-+			0x882c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO34 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii1"), /* TD1 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "rmii1"), /* TXD1 */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "can0")), /* RX */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO35", 0x8004, 0x3, 0x06,
-+			0x8830, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO35 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii1"), /* TD2 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "rmii2"), /* TXD0 */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_col7"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "uart5"), /* RXD */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi4")), /* SS0n */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO36", 0x8004, 0x3, 0x09,
-+			0x8834, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO36 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii1"), /* TD3 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "rmii2"), /* TXD1 */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "uart5"), /* TXD */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi4")), /* SDO */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO37", 0x8004, 0x3, 0x0c,
-+			0x8838, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO37 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii1"), /* RD0 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "rmii1"), /* RXD0 */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "can1"), /* TX */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi5")), /* SDI */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO38", 0x8004, 0x3, 0x0f,
-+			0x883c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO38 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii1"), /* RD1 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "rmii1"), /* RXD1 */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "can1"), /* RX */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi5")), /* SDO */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO39", 0x8004, 0x3, 0x12,
-+			0x8840, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO39 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii1"), /* RD2 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "rmii2"), /* RXD0 */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_row6"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "uart6"), /* RXD */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "spi5"), /* SS1n*/
-+			BERLIN_PINCTRL_FUNCTION(0x6, "spi4")), /* SS3n  */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO40", 0x8004, 0x3, 0x15,
-+			0x8844, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO40 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii1"), /* RD3 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "rmii2"), /* RXD1 */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_row7"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "uart6"), /* TXD */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "spi5"), /* SS2n */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "spi4")), /* SS2n  */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO41", 0x8004, 0x3, 0x18,
-+			0x8848, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO41 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii1"), /* RXC */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "rmii1"), /* CRSDV */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi5")), /* SCLK */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO42", 0x8004, 0x3, 0x1b,
-+			0x884c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO42 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii1"), /* TXC */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "rmii2"), /* CRSDV */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_row8"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "uart7"), /* RXD */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "spi4")), /* SCLK */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO43", 0x8008, 0x3, 0x00,
-+			0x8850, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO43 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii1"), /* TXCTL */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "rmii1"), /* TXEN */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "spi4")), /* SS0n */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO44", 0x8008, 0x3, 0x03,
-+			0x8854, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO44 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii1"), /* RXCTL */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "rmii2"), /* TXEN */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_row9"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "uart7"), /* TXD */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "spi4")), /* SDI */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO45", 0x8008, 0x3, 0x06,
-+			0x8858, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO45 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii1"), /* CLKOUT */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "rmii1")), /* REFCLK */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO46", 0x8008, 0x3, 0x09,
-+			0x885c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO46 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "sdio1"), /* CDn */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "sdio2"), /* CDn */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_col0"),
-+			BERLIN_PINCTRL_FUNCTION(0x5, "sm_uart1"), /* RTSn */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "key_row9"),
-+			BERLIN_PINCTRL_FUNCTION(0x7, "dsi")), /* TE */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO47", 0x8008, 0x3, 0x0c,
-+			0x8860, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO47 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "sdio1"), /* WP */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "sdio2"), /* WP */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_col1"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "rmii2"), /* REFCLK */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "sm_uart1"), /* CTSn */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "key_row8")),
-+	BERLIN_PINCTRLCONF_GROUP("GPIO48", 0x8008, 0x3, 0x0f,
-+			0x8864, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO48 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii2"), /* TD0 */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "spi5"), /* SS0n */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "spi4"), /* SS2n */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi3")), /* SS3n */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO49", 0x8008, 0x3, 0x12,
-+			0x8868, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO49 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii2"), /* TD1 */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "spi5"), /* SDO */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "spi4"), /* SS3n */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi3")), /* SS2n */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO50", 0x8008, 0x3, 0x15,
-+			0x886c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO50 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii2"), /* TD2 */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "spi5"), /* SCLK */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi3")), /* SS1n */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO51", 0x8008, 0x3, 0x18,
-+			0x8870, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO51 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii2"), /* TD3 */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi3")), /* SS0n */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO52", 0x8008, 0x3, 0x1b,
-+			0x8874, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO52 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii2"), /* RD0 */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "spi4"), /* SS2n */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi3")), /* SDO */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO53", 0x800c, 0x3, 0x00,
-+			0x8878, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO53 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii2"), /* RD1 */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "spi4"), /* SS3n */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi3")), /* SCLK */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO54", 0x800c, 0x3, 0x03,
-+			0x887c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO54 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii2"), /* RD2 */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi3")), /* SDI */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO55", 0x800c, 0x3, 0x06,
-+			0x8880, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO55 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii2"), /* RD3 */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "spi5"), /* SDI */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi4")), /* SS1n */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO56", 0x800c, 0x3, 0x09,
-+			0x8884, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO56 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii2"), /* RXC */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi4")), /* SS0n */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO57", 0x800c, 0x3, 0x0c,
-+			0x8888, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO57 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii2"), /* TXC */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi4")), /* SDO */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO58", 0x800c, 0x3, 0x0f,
-+			0x888c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO58 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii2"), /* TXCTL */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi4")), /* SCLK */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO59", 0x800c, 0x3, 0x12,
-+			0x8890, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO59 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "rgmii2"), /* RXCTL */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi4")), /* SDI */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO0", 0x800c, 0x3, 0x15,
-+			0x8894, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO0 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "i2s1"), /* LRCK */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi3")), /* SS0n */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO1", 0x800c, 0x3, 0x18,
-+			0x8898, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO1 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "i2s1"), /* BCLK */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi3")), /* SCLK */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO2", 0x800c, 0x3, 0x1b,
-+			0x889c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO2*/
-+			BERLIN_PINCTRL_FUNCTION(0x1, "i2s1"), /* DO */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "spdif"), /* O */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi3")), /* SDO */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO3", 0x8010, 0x3, 0x00,
-+			0x88a0, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO3 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "i2s1"), /* MCLK */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi3")), /* SS1n */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO4", 0x8010, 0x3, 0x03,
-+			0x88a4, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO4 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "i2s1"), /* DI */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "spdif"), /* I */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "spi3")), /* SDI */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO5", 0x8010, 0x3, 0x06,
-+			0x88a8, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO5 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "i2s2"), /* LRCK */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "cam"), /* PIXCLK */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_row0"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "spdif"), /* I */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "key_col7")),
-+	BERLIN_PINCTRLCONF_GROUP("GPIO6", 0x8010, 0x3, 0x09,
-+			0x88ac, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO6 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "i2s2"), /* BCLK */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "cam"), /* HSYNC */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_row1"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "spdif"), /* O */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "key_col6")),
-+	BERLIN_PINCTRLCONF_GROUP("GPIO7", 0x8010, 0x3, 0x0c,
-+			0x88b0, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO7 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "i2s2"), /* DO */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_row2"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "spdif"), /* O */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "sm_pdm"), /* CLKIO */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "key_col5")),
-+	BERLIN_PINCTRLCONF_GROUP("GPIO8", 0x8010, 0x3, 0x0f,
-+			0x88b4, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO8 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "i2s2"), /* DI */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "cam"), /* VSYNC */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_row3"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "spdif"), /* I */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "key_col4")),
-+	BERLIN_PINCTRLCONF_GROUP("GPIO9", 0x8010, 0x3, 0x12,
-+			0x88b8, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO9 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "cam"), /* DATA0 */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "pdm")), /* DI1 */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO10", 0x8010, 0x3, 0x15,
-+			0x88bc, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO10 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "cam"), /* DATA1 */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "pdm"), /* DI2 */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "dsi")), /* TE */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO11", 0x8010, 0x3, 0x18,
-+			0x88c0, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO11 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "i2s2"), /* MCLK */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "cam"), /* DATA2 */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "sm_pdm"), /* CLKIO */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "dbg")), /* CLK */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO12", 0x8010, 0x3, 0x1b,
-+			0x88c4, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO12 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "i2s3"), /* LRCK */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "cam"), /* DATA3 */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "sdio2"), /* WP */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "sdio1"), /* WP */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "dbg")), /* OUT0 */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO13", 0x8014, 0x3, 0x00,
-+			0x88c8, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO13 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "i2s3"), /* BCLK */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "pdm"), /* DI1 */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "rgmii"), /* PTP_PPS_O */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "usb2"), /* VBUS */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "dbg")), /* OUT1 */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO14", 0x8014, 0x3, 0x03,
-+			0x88cc, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO14 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "i2s3"), /* DO */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "pdm"), /* DI3 */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "spdif"), /* O */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "dbg")), /* OUT2 */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO15", 0x8014, 0x3, 0x06,
-+			0x88d0, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO15 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "i2s3"), /* DI */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "cam"), /* DATA4 */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "sm_pdm"), /* DI0 */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "spdif"), /* I */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "dbg")), /* OUT3 */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO16", 0x8014, 0x3, 0x09,
-+			0x88d4, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO16 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "spi2"), /* SS0n */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "sdio2")), /* DAT3 */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO17", 0x8014, 0x3, 0x0c,
-+			0x88d8, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO17 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "spi2"), /* SS1n */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "cam"), /* DATA5 */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "sdio2"), /* DAT2 */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "dsi")), /* TE */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO18", 0x8014, 0x3, 0x0f,
-+			0x88dc, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO18 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "spi2"), /* SS2n */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "cam"), /* DATA6 */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "sdio2"), /* DAT1 */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "pdm"), /* DI2 */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "can1")), /* RX */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO19", 0x8014, 0x3, 0x12,
-+			0x88e0, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO19 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "spi2"), /* SS3n */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "cam"), /* DATA7 */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "sdio2"), /* DAT0 */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "pdm"), /* DI3 */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "can1")), /* TX */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO20", 0x8014, 0x3, 0x15,
-+			0x88e4, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO20 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "spi2"), /* SDO */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "sdio2")), /* CMD */
-+	BERLIN_PINCTRLCONF_GROUP("GPIO21", 0x8014, 0x3, 0x18,
-+			0x88e8, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO21 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "spi2"), /* SCLK */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "sdio2"), /* CLK */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "clkout")),
-+	BERLIN_PINCTRLCONF_GROUP("GPIO22", 0x8014, 0x3, 0x1b,
-+			0x88ec, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* GPIO22 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "spi2"), /* SDI */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "sdio2"), /* CDn */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "sdio1")), /* CDn */
-+};
-+
-+static const struct berlin_desc_group sl2610_sysmgr_pinctrl_groups[] = {
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO31", 0xb00, 0x3, 0x00,
-+			0xc00, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO31*/
-+			BERLIN_PINCTRL_FUNCTION(0x1, "pwm"), /* SM PWM0*/
-+			BERLIN_PINCTRL_FUNCTION(0x2, "uart1"), /* SM UART1 RXD */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_row7"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "pdm"), /* SM PDM DI0 */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "uart0"), /* SM UART0 RXD */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "can1")), /* SM CAN1 RX */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO32", 0xb00, 0x3, 0x03,
-+			0xc04, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO32 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "pwm"), /* SM PWM1 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "uart1"), /* SM UART1 TXD */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_col0"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "pdm"), /* SM PDM CLKIO */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "uart0"), /* SM UART0 TXD */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "can1")), /* SM CAN1 TX */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO33", 0xb00, 0x3, 0x06,
-+			0xc08, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO33 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "pwm"), /* SM PWM2 */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "uart2"), /* SM UART2 TXD */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "uart3"), /* SM UART3 RTSn */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "key_row5"),
-+			BERLIN_PINCTRL_FUNCTION(0x6, "uart3_de")), /* SM UART3 DE */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO34", 0xb00, 0x3, 0x09,
-+			0xc0c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO34 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "pwm"), /* SM PWM3 */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "uart2"), /* SM UART2 RXD */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "uart3"), /* SM UART3 CTSn */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "key_row4"),
-+			BERLIN_PINCTRL_FUNCTION(0x6, "uart3_ren")), /* SM UART3 REn */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO35", 0xb00, 0x3, 0x0c,
-+			0xc10, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO35 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "pwm"), /* SM PWM4 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "uart1"), /* SM UART1 RTSn */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "uart3"), /* SM UART3 TXD */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "uart2"), /* SM UART2 RTSn */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "key_row3"),
-+			BERLIN_PINCTRL_FUNCTION(0x6, "uart0")), /* SM UART0 RTSn */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO36", 0xb00, 0x3, 0x0f,
-+			0xc14, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO36 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "pwm"), /* SM PWM5 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "uart1"), /* SM UART1 CTSn */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "uart3"), /* SM UART3 RXD */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "uart2"), /* SM UART2 CTSn */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "key_row2"),
-+			BERLIN_PINCTRL_FUNCTION(0x6, "uart0")), /* SM UART0 CTSn */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO37", 0xb00, 0x3, 0x12,
-+			0xc18, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO37 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "pwm"), /* SM PWM6 */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "tw0"), /* SM TW0 SCL */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "key_row6"),
-+			BERLIN_PINCTRL_FUNCTION(0x5, "pdm")), /* SM PDM CLKIO */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO38", 0xb00, 0x3, 0x15,
-+			0xc1c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO38 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "pwm"), /* SM PWM7 */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "tw0"), /* SM TW0 SDA */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "pdm")), /* SM PDM DI0 */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO3", 0xb00, 0x3, 0x18,
-+			0xc20, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO3 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "spi1"), /* SM SPI1 SS0n */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "tw1"), /* SM TW1 SCL */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "pwm"), /* SM PWM8 */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "i3c")), /* SM I3C MS SCL */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO4", 0xb00, 0x3, 0x1b,
-+			0xc24, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO4 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "spi1"), /* SM SPI1 SS1n */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "tw1"), /* SM TW1 SDA */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "pwm"), /* SM PWM0 */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "i3c")), /* SM I3C MS SDA */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO5", 0xb04, 0x3, 0x00,
-+			0xc28, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO5 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "spi1"), /* SM SPI1 SS2n */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "pwm")), /* SM PWM1 */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO6", 0xb04, 0x3, 0x03,
-+			0xc2c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO6 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "spi1"), /* SM SPI1 SS3n */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "spi1s"), /* SM SPI1S SSn */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "pwm")), /* SM PWM2 */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO9", 0xb04, 0x3, 0x06,
-+			0xc30, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO9 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "spi1"), /* SM SPI1 SDO */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "spi1s"), /* SM SPI1S SDO */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "pwm")), /* SM PWM3 */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO10", 0xb04, 0x3, 0x09,
-+			0xc34, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO10 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "spi1"), /* SM SPI1 SCLK */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "spi1s"), /* SM SPI1S SCLK */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "pwm")), /* SM PWM4 */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO11", 0xb04, 0x3, 0x0c,
-+			0xc38, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO11 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "spi1"), /* SM SPI1 SDI */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "spi1s"), /* SM SPI1S SDI */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "pwm")), /* SM PWM5 */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO30", 0xb04, 0x3, 0x0f,
-+			0xc44, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO30 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "xspi"), /* SM XSPI DATA7 */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_col6"),
-+			BERLIN_PINCTRL_FUNCTION(0x7, "sm_clkout")),
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO29", 0xb04, 0x3, 0x12,
-+			0xc48, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO29 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "xspi"), /* SM XSPI DATA6 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "uart3"), /* SM UART3 RXD */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_col5"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "uart2"), /* SM UART2 CTSn */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "uart0"), /* SM UART0 CTSn */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "key_row2"),
-+			BERLIN_PINCTRL_FUNCTION(0x7, "uart1")), /* SM UART1 CTSn */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO28", 0xb04, 0x3, 0x15,
-+			0xc4c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO28 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "xspi"), /* SM XSPI DATA5 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "uart3"), /* SM UART3 TXD */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_col4"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "uart2"), /* SM UART2 RTSn */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "uart0"), /* SM UART0 RTSn */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "key_row3"),
-+			BERLIN_PINCTRL_FUNCTION(0x7, "uart1")), /* SM UART1 RTSn */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO27", 0xb04, 0x3, 0x18,
-+			0xc50, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO27 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "xspi"), /* SM XSPI DATA4 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "uart2"), /* SM UART2 RXD */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_col3"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "uart3"), /* SM UART3 CTSn */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "uart3_ren"), /* SM UART3 REn */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "key_row4")),
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO26", 0xb04, 0x3, 0x1b,
-+			0xc54, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO26 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "xspi"), /* SM XSPI CS1n */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "uart2"), /* SM UART2 TXD */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_col2"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "uart3"), /* SM UART3 RTSn */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "uart3_de"), /* SM UART3 DE */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "key_row5"),
-+			BERLIN_PINCTRL_FUNCTION(0x7, "sm_clkout")),
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO25", 0xb08, 0x3, 0x00,
-+			0xc58, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO25 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "xspi"), /* SM XSPI DQS */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "key_row6")),
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO24", 0xb08, 0x3, 0x03,
-+			0xc5c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO24 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "xspi")), /* SM XSPI CLKn */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO23", 0xb08, 0x3, 0x06,
-+			0xc60, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO23 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "xspi")), /* SM XSPI CLK */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO22", 0xb08, 0x3, 0x09,
-+			0xc64, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO22 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "xspi")), /* SM XSPI DATA3 */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO21", 0xb08, 0x3, 0x0c,
-+			0xc68, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO21 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "xspi")), /* SM XSPI DATA2 */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO20", 0xb08, 0x3, 0x0f,
-+			0xc6c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO20 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "xspi")), /* SM XSPI DATA1 */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO19", 0xb08, 0x3, 0x12,
-+			0xc70, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO19 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "xspi")), /* SM XSPI DATA0 */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO18", 0xb08, 0x3, 0x15,
-+			0xc74, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO18 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "xspi")), /* SM XSPI CS0n*/
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO17", 0xb08, 0x3, 0x18,
-+			0xc78, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO17 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "uart1"), /* SM UART1 TXD */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "can0"), /* SM CAN0 TX */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "pwm"), /* SM PWM8 */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "uart0")), /* SM UART0 TXD */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO15", 0xb08, 0x3, 0x1b,
-+			0xc7c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO15 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "tw1"), /* SM TW1 SDA */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "uart0"), /* SM UART0 RTSn */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "pwm"), /* SM PWM11 */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "can0"), /* SM CAN0 TX */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "uart1"), /* SM UART1 RTSn */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "dbg")), /* DBG OUT */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO14", 0xb0c, 0x3, 0x00,
-+			0xc80, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO14 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "tw1"), /* SM TW1 SCL */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "uart0"), /* SM UART0 CTSn */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "pwm"), /* SM PWM10 */
-+			BERLIN_PINCTRL_FUNCTION(0x4, "can0"), /* SM CAN0 RX */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "uart1"), /* SM UART1 CTSn */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "dbg")), /* DBG OUT */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO16", 0xb0c, 0x3, 0x03,
-+			0xc84, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO16 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "uart1"), /* SM UART1 RXD */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "can0"), /* SM CAN0 RX */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "pwm")), /* SM PWM7 */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO13", 0xb0c, 0x3, 0x06,
-+			0xc88, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO13 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "tw0"), /* SM TW0 SDA */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "i3c"), /* SM I3C MS SDA */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "sm_clkout"),
-+			BERLIN_PINCTRL_FUNCTION(0x7, "dbg")), /* DBG out */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO12", 0xb0c, 0x3, 0x09,
-+			0xc8c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO12 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "tw0"), /* SM TW0 SCL */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "i3c"), /* SM I3C MS SCL */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "pwm"), /* SM PWM6 */
-+			BERLIN_PINCTRL_FUNCTION(0x7, "dbg")), /* DBG CLK */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO8", 0xb0c, 0x3, 0x0c,
-+			0xc90, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO8 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "uart0"), /* SM UART0 TXD */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "can0"), /* SM CAN0 TX */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "sm_clkout"),
-+			BERLIN_PINCTRL_FUNCTION(0x6, "uart1")), /* SM UART0 TXD */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO7", 0xb0c, 0x3, 0x0f,
-+			0xc94, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "gpio"), /* SM GPIO7 */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "uart0"), /* SM UART0 RXD */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "can0"), /* SM CAN0 RX */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_row6"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "gpio_trig"), /* TRIG2 */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "pwm"), /* SM PWM9 */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "uart1")), /* SM UART0 RXD */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO2", 0xb0c, 0x3, 0x12,
-+			0xc98, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "jtag"), /* TDO */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "gpio"), /* SM GPIO2 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "pdm"), /* SM PDM CLKIO */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "i2s2"), /* MCLK */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "pwm")), /* SM PWM11 */
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO1", 0xb0c, 0x3, 0x15,
-+			0xc9c, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "jtag"), /* TDI */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "gpio"), /* SM GPIO1 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "uart0"), /* SM UART0 RXD */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_col1"),
-+			BERLIN_PINCTRL_FUNCTION(0x4, "gpio_trig"), /* TRIG0 */
-+			BERLIN_PINCTRL_FUNCTION(0x5, "pwm"), /* SM PWM9 */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "key_row7")),
-+	BERLIN_PINCTRLCONF_GROUP("SM_GPIO0", 0xb0c, 0x3, 0x18,
-+			0xca0, 10,
-+			BERLIN_PINCTRL_FUNCTION(0x0, "jtag"), /* TMS */
-+			BERLIN_PINCTRL_FUNCTION(0x1, "gpio"), /* SM GPIO0 */
-+			BERLIN_PINCTRL_FUNCTION(0x2, "uart0"), /* SM UART0 TXD */
-+			BERLIN_PINCTRL_FUNCTION(0x3, "key_col0"),
-+			BERLIN_PINCTRL_FUNCTION(0x5, "pdm"), /* SM PDM DI0 */
-+			BERLIN_PINCTRL_FUNCTION(0x6, "pwm")), /* SM PWM10 */
-+};
-+
-+static const u32 sl2610_drive_strengths_ua[] = {
-+	1100, 1700, 3300, 5000, 6600, 8200, 9800, 11500,
-+	13000, 14700, 16300, 17900, 19400, 21000, 22600, 24200,
-+};
-+
-+static const struct berlin_pinctrl_desc sl2610_soc_pinctrl_data = {
-+	.groups = sl2610_soc_pinctrl_groups,
-+	.ngroups = ARRAY_SIZE(sl2610_soc_pinctrl_groups),
-+	.drive_strengths_ua = sl2610_drive_strengths_ua,
-+	.num_drive_strengths = ARRAY_SIZE(sl2610_drive_strengths_ua),
-+};
-+
-+static const struct berlin_pinctrl_desc sl2610_sysmgr_pinctrl_data = {
-+	.groups = sl2610_sysmgr_pinctrl_groups,
-+	.ngroups = ARRAY_SIZE(sl2610_sysmgr_pinctrl_groups),
-+	.drive_strengths_ua = sl2610_drive_strengths_ua,
-+	.num_drive_strengths = ARRAY_SIZE(sl2610_drive_strengths_ua),
-+};
-+
-+static const struct platform_device_id sl2610_pinctrl_ids[] = {
-+	{ "sl2610-soc-pinctrl", (kernel_ulong_t)&sl2610_soc_pinctrl_data },
-+	{ "sl2610-mcu-pinctrl", (kernel_ulong_t)&sl2610_sysmgr_pinctrl_data },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(platform, sl2610_pinctrl_ids);
-+
-+static int sl2610_pinctrl_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	const struct berlin_pinctrl_desc *desc =
-+		(void *)platform_get_device_id(pdev)->driver_data;
-+	struct regmap *regmap;
-+
-+	regmap = syscon_node_to_regmap(dev->parent->of_node);
-+	if (IS_ERR(regmap))
-+		return dev_err_probe(dev, PTR_ERR(regmap), "Failed to get syscon regmap\n");
-+
-+	platform_device_set_of_node_from_dev(pdev, dev->parent);
-+
-+	return berlin_pinctrl_probe_regmap(pdev, desc, regmap);
-+}
-+
-+static struct platform_driver sl2610_pinctrl_driver = {
-+	.probe = sl2610_pinctrl_probe,
-+	.id_table = sl2610_pinctrl_ids,
-+	.driver = {
-+		.name = "sl2610-pinctrl",
-+		.suppress_bind_attrs = true,
-+	},
-+};
-+
-+static int __init sl2610_pinctrl_init(void)
-+{
-+	return platform_driver_register(&sl2610_pinctrl_driver);
-+}
-+module_init(sl2610_pinctrl_init);
-+/* Keep the controller registered while consumers hold pinctrl handles. */
-+
-+MODULE_LICENSE("GPL");
-+MODULE_AUTHOR("Jisheng Zhang <jszhang@kernel.org>");
-+MODULE_DESCRIPTION("pinctrl driver for Synaptics SL2610 SoC");
--- 
-2.55.0
+> There isn't a namespace issue since they are in a .c file (or
+> a pretty private .h file if they need to be shared.
+>  
+> > +
+> >  struct berlin_pinctrl {
+> >  	struct regmap *regmap;
+> >  	struct device *dev;
+> > @@ -47,59 +63,11 @@ static const char *berlin_pinctrl_get_group_name(struct pinctrl_dev *pctrl_dev,
+> >  	return pctrl->desc->groups[group].name;
+> >  }
+> >  
+> > -static int berlin_pinctrl_dt_node_to_map(struct pinctrl_dev *pctrl_dev,
+> > -					 struct device_node *node,
+> > -					 struct pinctrl_map **map,
+> > -					 unsigned *num_maps)
+> > -{
+> > -	struct berlin_pinctrl *pctrl = pinctrl_dev_get_drvdata(pctrl_dev);
+> > -	struct property *prop;
+> > -	const char *function_name, *group_name;
+> > -	unsigned reserved_maps = 0;
+> > -	int ret, ngroups;
+> > -
+> > -	*map = NULL;
+> > -	*num_maps = 0;
+> > -
+> > -	ret = of_property_read_string(node, "function", &function_name);
+> > -	if (ret) {
+> > -		dev_err(pctrl->dev,
+> > -			"missing function property in node %pOFn\n", node);
+> > -		return -EINVAL;
+> > -	}
+> > -
+> > -	ngroups = of_property_count_strings(node, "groups");
+> > -	if (ngroups < 0) {
+> > -		dev_err(pctrl->dev,
+> > -			"missing groups property in node %pOFn\n", node);
+> > -		return -EINVAL;
+> > -	}
+> > -
+> > -	ret = pinctrl_utils_reserve_map(pctrl_dev, map, &reserved_maps,
+> > -					num_maps, ngroups);
+> > -	if (ret) {
+> > -		dev_err(pctrl->dev, "can't reserve map: %d\n", ret);
+> > -		return ret;
+> > -	}
+> > -
+> > -	of_property_for_each_string(node, "groups", prop, group_name) {
+> > -		ret = pinctrl_utils_add_map_mux(pctrl_dev, map, &reserved_maps,
+> > -						num_maps, group_name,
+> > -						function_name);
+> > -		if (ret) {
+> > -			dev_err(pctrl->dev, "can't add map: %d\n", ret);
+> > -			return ret;
+> > -		}
+> > -	}
+> > -
+> > -	return 0;
+> > -}
+> > -
+> >  static const struct pinctrl_ops berlin_pinctrl_ops = {
+> >  	.get_groups_count	= berlin_pinctrl_get_group_count,
+> >  	.get_group_name		= berlin_pinctrl_get_group_name,
+> > -	.dt_node_to_map		= berlin_pinctrl_dt_node_to_map,
+> > -	.dt_free_map		= pinctrl_utils_free_map,
+> > +	.dt_node_to_map		= pinconf_generic_dt_node_to_map_group,
+> > +	.dt_free_map		= pinconf_generic_dt_free_map,
+> >  };
+> >  
+> >  static int berlin_pinmux_get_functions_count(struct pinctrl_dev *pctrl_dev)
+> > @@ -177,6 +145,203 @@ static const struct pinmux_ops berlin_pinmux_ops = {
+> >  	.set_mux		= &berlin_pinmux_set,
+> >  };
+> >  
+> > +static int berlin_pinconf_group_get(struct pinctrl_dev *pctrl_dev,
+> > +				    unsigned int group, unsigned long *configs)
+> > +{
+> > +	enum pin_config_param param = pinconf_to_config_param(*configs);
+> > +	struct berlin_pinctrl *pctrl = pinctrl_dev_get_drvdata(pctrl_dev);
+> > +	const struct berlin_desc_group *group_desc = pctrl->desc->groups + group;
+> > +	bool enabled;
+> > +	u32 val;
+> > +	int ret;
+> > +	u8 conf_bits = group_desc->conf_bits;
+> > +
+> > +	if (!conf_bits)
+> > +		return -ENOTSUPP;
+> > +
+> > +	ret = regmap_read(pctrl->regmap, group_desc->conf_offset, &val);
+> > +	if (ret)
+> > +		return ret;
+> > +
+> > +	switch (param) {
+> > +	case PIN_CONFIG_BIAS_DISABLE:
+> > +		if (conf_bits == 10)
+> > +			enabled = !(val & PINCFG_PE_10BIT);
+> > +		else
+> > +			enabled = !(val & (PINCFG_PD_8BIT | PINCFG_PU_8BIT));
+> > +		val = 0;
+> > +		break;
+> > +	case PIN_CONFIG_BIAS_PULL_DOWN:
+> > +		if (conf_bits == 10)
+> > +			enabled = (val & (PINCFG_PE_10BIT | PINCFG_PS_10BIT)) == PINCFG_PE_10BIT;
+> > +		else
+> > +			enabled = val & PINCFG_PD_8BIT;
+> > +		val = enabled ? 1 : 0;
+> > +		break;
+> > +	case PIN_CONFIG_BIAS_PULL_UP:
+> > +		if (conf_bits == 10)
+> > +			enabled = (val & (PINCFG_PE_10BIT | PINCFG_PS_10BIT)) ==
+> > +				  (PINCFG_PE_10BIT | PINCFG_PS_10BIT);
+> > +		else
+> > +			enabled = val & PINCFG_PU_8BIT;
+> > +		val = enabled ? 1 : 0;
+> > +		break;
+> > +	case PIN_CONFIG_DRIVE_STRENGTH_UA:
+> > +		if (!pctrl->desc->drive_strengths_ua)
+> > +			return -ENOTSUPP;
+> > +		enabled = true;
+> > +		if (conf_bits == 10)
+> > +			val = FIELD_GET(PINCFG_DS_10BIT, val);
+> > +		else
+> > +			val = FIELD_GET(PINCFG_DS_8BIT, val);
+> > +		if (val >= pctrl->desc->num_drive_strengths)
+> > +			return -EINVAL;
+> > +		val = pctrl->desc->drive_strengths_ua[val];
+> > +		break;
+> > +	case PIN_CONFIG_INPUT_ENABLE:
+> > +		if (conf_bits == 10)
+> > +			enabled = val & PINCFG_IE_10BIT;
+> > +		else
+> > +			enabled = val & PINCFG_IE_8BIT;
+> > +		val = enabled ? 1 : 0;
+> > +		break;
+> > +	case PIN_CONFIG_INPUT_SCHMITT_ENABLE:
+> > +		if (conf_bits == 10)
+> > +			enabled = val & PINCFG_ST_10BIT;
+> > +		else
+> > +			enabled = val & PINCFG_ST_8BIT;
+> > +		val = enabled ? 1 : 0;
+> > +		break;
+> > +	case PIN_CONFIG_SLEW_RATE:
+> > +		if (conf_bits == 10)
+> > +			enabled = val & PINCFG_SL_10BIT;
+> > +		else
+> > +			enabled = val & PINCFG_SL_8BIT;
+> > +		val = enabled ? 1 : 0;
+> > +		break;
+> > +	default:
+> > +		return -ENOTSUPP;
+> > +	}
+> > +
+> > +	*configs = pinconf_to_config_packed(param, val);
+> > +	return enabled ? 0 : -EINVAL;
+> 
+> That pair looks strange to me.
+> Why save the parameter value and then return an error (mostly) if the
+> parameter is zero.
 
+Fixed in v2.
+
+> 
+> All the (conf_bits == 10) conditionals are a pain as well.
+> Someone shoot the hardware designers for adding bits in the middle.
+
+I can't agree with you any more ;)
+
+> 
+> Did you try converting the 8 bit form to the 10 bit one before
+> processing (and after for set below).
+
+The bit layout of 8bits and 10bits are different, I can unify them
+but then I need to do some decoding, so I keep the conditionals in v2.
+
+> 
+> > +}
+> > +
+> > +static int berlin_pinconf_group_set(struct pinctrl_dev *pctrl_dev,
+> > +				    unsigned int group, unsigned long *configs,
+> > +				    unsigned int nconfigs)
+> > +{
+> > +	struct berlin_pinctrl *pctrl = pinctrl_dev_get_drvdata(pctrl_dev);
+> > +	const struct berlin_desc_group *group_desc = pctrl->desc->groups + group;
+> > +	u8 conf_bits = group_desc->conf_bits;
+> > +	unsigned int num_strengths;
+> > +	u32 mask = 0, val = 0;
+> > +	unsigned int i, j;
+> > +
+> > +	if (!conf_bits)
+> > +		return -ENOTSUPP;
+> > +
+> > +	for (i = 0; i < nconfigs; i++) {
+> > +		enum pin_config_param param =
+> > +					pinconf_to_config_param(configs[i]);
+> 
+> No need to split.
+
+Fixed in v2
+
+> 
+> > +		u32 arg = pinconf_to_config_argument(configs[i]);
+> > +
+> > +		switch (param) {
+> > +		case PIN_CONFIG_BIAS_DISABLE:
+> > +		case PIN_CONFIG_BIAS_PULL_DOWN:
+> > +		case PIN_CONFIG_BIAS_PULL_UP:
+> > +			if (param != PIN_CONFIG_BIAS_DISABLE && arg > 1)
+> > +				return -EINVAL;
+> > +
+> > +			if (conf_bits == 10) {
+> > +				mask |= PINCFG_PE_10BIT | PINCFG_PS_10BIT |
+> > +					PINCFG_SPU_10BIT;
+> > +				val &= ~(PINCFG_PE_10BIT | PINCFG_PS_10BIT |
+> > +					 PINCFG_SPU_10BIT);
+> > +				if (param != PIN_CONFIG_BIAS_DISABLE && arg) {
+> > +					val |= PINCFG_PE_10BIT;
+> > +					if (param == PIN_CONFIG_BIAS_PULL_UP)
+> > +						val |= PINCFG_PS_10BIT;
+> > +				}
+> > +			} else {
+> > +				mask |= PINCFG_PU_8BIT | PINCFG_PD_8BIT;
+> > +				val &= ~(PINCFG_PU_8BIT | PINCFG_PD_8BIT);
+> > +				if (param != PIN_CONFIG_BIAS_DISABLE && arg)
+> > +					val |= param == PIN_CONFIG_BIAS_PULL_UP ?
+> > +						PINCFG_PU_8BIT : PINCFG_PD_8BIT;
+> > +			}
+> > +			break;
+> > +		case PIN_CONFIG_DRIVE_STRENGTH_UA:
+> > +			if (!pctrl->desc->drive_strengths_ua)
+> > +				return -ENOTSUPP;
+> > +			num_strengths = min_t(unsigned int,
+> > +					      pctrl->desc->num_drive_strengths,
+> > +					      conf_bits == 10 ?
+> > +					      FIELD_MAX(PINCFG_DS_10BIT) + 1 :
+> > +					      FIELD_MAX(PINCFG_DS_8BIT) + 1);
+> 
+> Rather than bound the count, adjust the error test below.
+> I'd have thought that test shouldn't fail since the drive strengths
+> are (probably) hardware dependant as is the 8/10 bit config flag.
+> It there are more than 16 there is definitely a bug somewhere.
+> 
+> > +			for (j = 0; j < num_strengths; j++)
+> > +				if (pctrl->desc->drive_strengths_ua[j] == arg)
+> 
+> Would it be better to use an ordered compare?
+> (Assuming the hardware values are increasing - which I'd expect.)
+> 
+> > +					break;
+> > +			if (j == num_strengths)
+> > +				return -EINVAL;
+> > +
+> > +			if (conf_bits == 10) {
+> > +				mask |= PINCFG_DS_10BIT;
+> > +				val &= ~PINCFG_DS_10BIT;
+> > +				val |= FIELD_PREP(PINCFG_DS_10BIT, j);
+> > +			} else {
+> 
+> You could check for j > 8 here.
+
+Above three commens are addressed in v2.
+
+> 
+> > +				mask |= PINCFG_DS_8BIT;
+> > +				val &= ~PINCFG_DS_8BIT;
+> > +				val |= FIELD_PREP(PINCFG_DS_8BIT, j);
+> > +			}
+> > +			break;
+> > +		case PIN_CONFIG_INPUT_ENABLE:
+> > +			if (conf_bits == 10) {
+> > +				mask |= PINCFG_IE_10BIT;
+> > +				if (arg)
+> > +					val |= PINCFG_IE_10BIT;
+> > +			} else {
+> > +				mask |= PINCFG_IE_8BIT;
+> > +				if (arg)
+> > +					val |= PINCFG_IE_8BIT;
+> > +			}
+> > +			break;
+> > +		case PIN_CONFIG_INPUT_SCHMITT_ENABLE:
+> > +			if (conf_bits == 10) {
+> > +				mask |= PINCFG_ST_10BIT;
+> > +				if (arg)
+> > +					val |= PINCFG_ST_10BIT;
+> > +			} else {
+> > +				mask |= PINCFG_ST_8BIT;
+> > +				if (arg)
+> > +					val |= PINCFG_ST_8BIT;
+> > +			}
+> > +			break;
+> > +		case PIN_CONFIG_SLEW_RATE:
+> > +			if (conf_bits == 10) {
+> > +				mask |= PINCFG_SL_10BIT;
+> > +				if (arg)
+> > +					val |= PINCFG_SL_10BIT;
+> > +			} else {
+> > +				mask |= PINCFG_SL_8BIT;
+> > +				if (arg)
+> > +					val |= PINCFG_SL_8BIT;
+> > +			}
+> > +			break;
+> > +		default:
+> > +			return -ENOTSUPP;
+> > +		}
+> > +	}
+> > +
+> > +	return regmap_update_bits(pctrl->regmap, group_desc->conf_offset, mask, val);
+> > +}
+> > +
+> > +static const struct pinconf_ops berlin_confops = {
+> > +	.is_generic = true,
+> > +	.pin_config_group_get = berlin_pinconf_group_get,
+> > +	.pin_config_group_set = berlin_pinconf_group_set,
+> > +};
+> > +
+> >  static int berlin_pinctrl_add_function(struct berlin_pinctrl *pctrl,
+> >  				       const char *name)
+> >  {
+> > @@ -286,6 +451,7 @@ static const struct pinctrl_desc berlin_pctrl_desc = {
+> >  	.name		= "berlin-pinctrl",
+> >  	.pctlops	= &berlin_pinctrl_ops,
+> >  	.pmxops		= &berlin_pinmux_ops,
+> > +	.confops	= &berlin_confops,
+> >  	.owner		= THIS_MODULE,
+> >  };
+> >  
+> > diff --git a/drivers/pinctrl/berlin/berlin.h b/drivers/pinctrl/berlin/berlin.h
+> > index 7e7096842eda..6d9af5ea4cb8 100644
+> > --- a/drivers/pinctrl/berlin/berlin.h
+> > +++ b/drivers/pinctrl/berlin/berlin.h
+> > @@ -20,14 +20,32 @@ struct berlin_desc_group {
+> >  	u16				offset;
+> >  	u8				bit_width;
+> >  	u8				lsb;
+> > +	u16				conf_offset;
+> > +	u8				conf_bits;
+> >  	struct berlin_desc_function	*functions;
+> >  };
+> >  
+> >  struct berlin_pinctrl_desc {
+> >  	const struct berlin_desc_group	*groups;
+> >  	unsigned			ngroups;
+> > +	/* Drive current in microamps, indexed by the hardware selector. */
+> > +	const u32			*drive_strengths_ua;
+> > +	unsigned int			num_drive_strengths;
+> 
+> If you swap those over you lose two 32bit pads.
+> Probably doesn't make much difference but it is good practise.
+
+Good idea, adopted your suggestion in v2.
+
+Thanks very much for the review.
