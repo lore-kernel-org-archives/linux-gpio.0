@@ -1,79 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796947211;
-	b=BNvlfKS6r5hhsLO4hRYKLl++76Vm5G6oZf0228kPAq2CjVP2opmA53/8Bmg8I0OsLQTA
-	 aKttU4jnOFiSGF2I9NmdpzwjJmdZ0Q+NOBT+qJ5MUX4HUShyISyCBYF1GRCrxna2SverM
-	 n3IIMnK1xSUw9Cg7NKvXrC6FfjpwOu24vURbeMzsrLZ/7pXzq3x9tlHZc5UUQutLfgP3C
-	 bqhzrNVldYxrZ93Fg5iRnErUnF/fK2CRKu2wTbv8WPEVehOssZX4ptklU7idZthAIdMHD
-	 zJGdcQ3QDfWD1dxSO6N1rFzmuzQkvdj8i90W5u2/5UbKM4ljj0GS66iX32OVFkw6eWA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796947211;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hnm9Lt9PB36BF17JDGwq27PLY/EgnfI7p/nhd/AaPfY=;
-	b=LPARIHXyDXzm7C8sT37gZJyfW6ukhYHGeAvJoOQnPadDRdFEcH8PSiS6zXIn4crFVwwr
-	 tJQH3Hfa2ZPVpMTFWb3fDiejV3paN/5LX400gi6TZSCrdzZMrAhfgwXx7hS1RpH70W8nk
-	 mbmVK8Ipz4TqixaaVbLNskADEyyvHVPTe/SCfEfAyQcytvwwsomwh2kIUFCQGlHnJXXPX
-	 B0NqNPBL8ZwWtFcdh1CBxJ7zCy78sAAqzaVRIApEb/fdIzu2d7Zm/6DCIdZrXe6Mid3HE
-	 Z83ZQ13EvdT2M3lq3NYKpToCfk0UvopYD0xxv5uaT+NnVz+nphhirEHV2cmjaIHDmBA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=boYzStMH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 501B6606A329;
-	Fri, 11 Dec 2026 00:00:11 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=boYzStMH
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796947210;
-	b=cdUyFiEAD6YjNU09t8rZHqAfDcqryaxurwYwmaVlMUkT0G7VKKslo3f6f4KTREcMy9ML
-	 1IsYnPT8lFdxcU6uYKGUXO6fQnlzpbc2fQCc82ePOuAxn8lPi223laDOHiIqHogR4k7xf
-	 8a9nN86L6U1i8PLyZDhdFFnHHfYwuB3ybQ+6RSh9o/DmV/jmF05ma/1Ubs6WGXhCfmaVI
-	 YNkGaNtNXDhQ5OM7lb9W4kxBW7bT3onIHvLUziXrsjkN/DPJGLjz/mZG6hzqHKahdQcx2
-	 VBuT0Uu/dPw8l5r/hfK6JznRX30O3kH0Frn3Dc//BdLWpHOb4BDvExbXvhensAUXnXA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796947210;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=hnm9Lt9PB36BF17JDGwq27PLY/EgnfI7p/nhd/AaPfY=;
-	b=AUMDlBdXoQq5ahzFb9AEkHiRhGPjH4vj7Mo4Kt1RK+HbtR9KMlk77wrj2wE2g7Fw6gx4
-	 NMEzlue8qlkSNIcK3KOQ+FLU+qNqrhjuXbBfayIDtcIBMu1BKoK9jc4MIKF3Q6sArz7q2
-	 tHfcBGB/8RAlySE9zQMvdJNpDKzrpBdYEHdZx4Hzrv20ANJcwS/sNWOvvDP0XC3H3SUMG
-	 EROKGpZ10B/ZlFGqh7ACh8KlMySbasnhOTlJtF+qKiFfXSYCUY1hNgfDoB+ocw1lS9wLB
-	 oSK2147B8EKvHTHIhrZEMMyz6JEa0uFk2NmWNaHEVTOeEt6bKv3JTERgwPT+HzTVlNA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.6
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796947602;
+	b=V1AsxvkH6OpzZjYbL44z7f5P3X8S5hO9xXFgaKDeYoPC1QRUsHALNosGflmBdFO0W+Yo
+	 z8PwyEgd3ie+BZ2dOX5YOw/t5b1hbh9YnRBdbFtntNzAlqXtiFsoSDrBDpUQ3OlexrImp
+	 tp042X/VA5JthSSr2V5kdbt6cJel1Mvfxuki/UZRKk2sekclm+irCvMPglQc7vhR2BYjU
+	 RYxStTR4d5kc3zUADhMmqLG3df55PvrB4GpDI1hbh3Mo/b+c9hIvIwdTh8nURrC2YhYzE
+	 JU1qpW1Ikt140EMwIrp7cf9sE9RZlPoUkc/DvG+5D4006noBxssf0CSKVMqXmyZYG6A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796947602;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=bpQILe9SnKJFZ437Txj3iS2YSz/v745+0NNEFCA7xuA=;
+	b=uaQ6zb59HMDwvF2PDvW33rsCq1pa0gPeRJwD/PADV0ut+p5LtXC1oGonUtEAM6Mz+qIQ
+	 UkXPzWNEB0eQ0m1w1Ssof1QdE4eTw4DJFah67iJnTtwyD0Ae7RMWK2olhIv3jQIYR3A2+
+	 vc2w+7JqFEwYANkEPWuAq6i9Wep/LoEuSuuflFKnYOlllRLE6DXVqJ4yIKzTJ0q5wR8JY
+	 ToNv25wBYNKapIvK6C1AoqI+TS0IEl+dSo1cL4Rt0ss2LcwuRteXZlToXl1kH0Pwgp1TD
+	 i/rZRtXRES1NDA0AK+TcvibmsO79UFVKu+A8iiHB5xzngAPledBtGklTl7sMVuGHH2w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=free.fr;
+	spf=pass smtp.mailfrom=free.fr;
+	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=llx4ToOM;
+	arc=none smtp.remote-ip=212.27.42.6
+Received: from smtp6-g21.free.fr (smtp6-g21.free.fr [212.27.42.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 34BDC1F0092B;
-	Fri, 11 Dec 2026 00:00:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796947210;
-	bh=hnm9Lt9PB36BF17JDGwq27PLY/EgnfI7p/nhd/AaPfY=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=boYzStMHppqk3VRqDfvJfwqmYKKXuuUFagFSv0BNZK9Cs0MatHR2b+RbUn+/gelUx
-	 b7m8/+IMeCxtcMHIwq7h34rNz0heSV2OnhKPNfGgBY7s/EfMMD5BO/WzLiBxRgGD2v
-	 wBNElQvqooQmPFM8kWSxRYrIq5GNX1pSVmzScaqt1KvX3d9qYAMx+/JPt7nYFu50Eh
-	 /PspTM2yXLMjLimN2I0qazeaWmEhakfG8huEZhoLvnbw2UfgeZZ4c2qnxTFxLMKKG/
-	 leVU7t2AHvjysH7dhr9cjOz/rJeQ7O5f9oh7Eu5Z8iGTS2JL56EvO1LRpkHXBdPy6p
-	 bXqviFLE+rwJQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9EF4652363;
-	Fri, 11 Dec 2026 00:00:09 +0000 (UTC)
-From: Alexis Bouzigues via B4 Relay <devnull+BouziguesAlexis.JohnDeere.com@kernel.org>
-Date: Thu, 10 Dec 2026 18:00:10 -0600
-Subject: [PATCH] gpio: tegra186: Disable unhandled interrupts instead of
- warning forever
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBD1B606A31D;
+	Fri, 11 Dec 2026 00:06:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBD1B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=llx4ToOM
+Received: from L30177.local (unknown [IPv6:2a01:e0a:ac2:22b0:f051:2d02:32e9:bf9a])
+	(Authenticated sender: vjardin@free.fr)
+	by smtp6-g21.free.fr (Postfix) with ESMTPSA id 2B665780316;
+	Fri, 11 Dec 2026 01:06:16 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
+	s=smtp-20201208; t=1796947593;
+	bh=FF0n7r8Oon+Fd1cmEgypQjSMFsLa7xVggULRc/eb6vc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=llx4ToOMzDJPzx2D/CW7BHrVboKgVhHB3KGogs5qZzyJIG1IclQgWwSePq8s2sXct
+	 dUnwF3gZRIgoPKtTJUQKBS27iooGnNPBEhqP9rB7mIdX9EIrKC0Tza2QG8pgxJt+PW
+	 4lJQXodgSpfryovBSskjzWoiDEJmOKO9ieTe1hmyXwmVVERohtIllx8x2542sBXER6
+	 buPsWRAssDdjDxDJvDP3WcLI2Ju0bm8Kz5TbkLB9LrmYUJCshwMhMe8N75ImO1/MwR
+	 Dx/7QXjN2P7ij3549j9U5brOL0gUJR2RgNgPUl1kaDDnMcBsH6xZ1Yaz/AFpJzMZgq
+	 RHgzEgOqXdJEA==
+Date: Fri, 11 Dec 2026 01:06:14 +0100
+From: Vincent Jardin <vjardin@free.fr>
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Linus Walleij <linusw@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, devicetree@vger.kernel.org,
+	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev,
+	Vladimir Oltean <vladimir.oltean@nxp.com>,
+	Ioana Ciornei <ioana.ciornei@nxp.com>
+Subject: Re: [PATCH v6 3/5] soc: fsl: guts: add the RCW override of the pad
+ muxes
+Message-ID: <axs-duckfxF24kCO@L30177.local>
+References: <20261115-for-upstream-lx2160a-rcw-pinmux-v1-v6-0-fbdce4565a5c@free.fr>
+ <20261115-for-upstream-lx2160a-rcw-pinmux-v1-v6-3-fbdce4565a5c@free.fr>
+ <avs4l1otw6ACW5P4@SMW015318>
+ <avs9fmJqYShOIPMK@l3017729.home>
+ <CAD++jLnF07h3Ng5O=xcgKhTEkV9ij2ptzktAfi2Kt45smdEjpw@mail.gmail.com>
+ <awebHKtul2FHepc7@SMW015318>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -83,112 +80,21 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-tegra186-gpio-unhandled-irq-v1-1-7447c3c964d5@JohnDeere.com>
-X-B4-Tracking: v=1; b=H4sIAAk9G2sC/x3MQQqDMBBG4avIrDvgBA22VyldqPkbByTaSSuCe
- HdDlx883kEZpsj0qA4ybJp1SQVyq2ic+hTBGorJ1c6Lk5q/iNZL5zmuuvAvlSjMCKz2YRn8gHZ
- s0N0bKofV8Nb9f3++zvMC8iJWX20AAAA=
-To: Linus Walleij <linusw@kernel.org>, 
- Bartosz Golaszewski <brgl@kernel.org>, 
- Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>
-Cc: Prathamesh Shete <pshete@nvidia.com>, linux-gpio@vger.kernel.org, 
- linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Alexis Bouzigues <BouziguesAlexis@JohnDeere.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796947209; l=3056;
- i=BouziguesAlexis@JohnDeere.com; s=20260527; h=from:subject:message-id;
- bh=n3GICX9B/PhBxhYIQo9FiJVkO5DS5yZelSVI/9DC8zU=;
- b=HALTVeWo4FeXjdAAvIx+DPd/dxrm+SiuxbdPK+Og2IEYjx4l1JVI0tuIk70NHFhrwHVPYlzl9
- JOMHnc/axqGDziKwHfV8nwnYmIPYj9Pu5IgMceWnc1yAW0WN4hKOMsT
-X-Developer-Key: i=BouziguesAlexis@JohnDeere.com; a=ed25519;
- pk=5KJ7ArL00x5flpPhi9zRLC2p88V1rZXDQ5SXhpRvTDk=
-X-Endpoint-Received: by B4 Relay for BouziguesAlexis@JohnDeere.com/20260527
- with auth_id=797
-X-Original-From: Alexis Bouzigues <BouziguesAlexis@JohnDeere.com>
-Reply-To: BouziguesAlexis@JohnDeere.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <awebHKtul2FHepc7@SMW015318>
 
-From: Alexis Bouzigues <BouziguesAlexis@JohnDeere.com>
+Hi Frank,
 
-If a level interrupt's status is set but linux has not mapped it,
-tegra186_gpio_irq currently prints warnings indefinitely and stalls the
-core in hardirq context. This was encountered on an Orin, where
-a ethernet phy interrupt left pending by the crashed kernel led to the
-kdump kernel's makedumpfile userspace making almost no progress to collect
-the dump.
+On Wed, Nov 25, 2026 at 08:36:12PM -0600, Frank Li wrote:
+> Patch 1..4 through pinctrl, after that, I can pickup 5.
 
-Disable and clear such a pin from the handler, similar to what
-pinctrl-amd does since commit 0cf9e48ff22e ("pinctrl: amd: Detect and mask
-spurious interrupts"). The alternate option to mask all pins at probe is
-more intrusive to pins not owned by linux. pinctrl-amd reverted that
-approach in commit 65f6c7c91cb2 ("pinctrl: amd: Revert "pinctrl: amd:
-disable and mask interrupts on probe"").
+Linus Walleij applied patches 1 to 4 to the pinctrl tree for v7.5:
+  https://git.kernel.org/pub/scm/linux/kernel/git/linusw/linux-pinctrl.git/log/?h=devel&qt=author&q=Vincent
 
-If a driver requests the interrupt later, it is enabled back.
+The two DTS patches are also rebased on imx/dt64 as a v9,
+can you pick them up ?
+  https://lore.kernel.org/all/20261211-for-upstream-lx2160a-rcw-pinmux-v1-v9-0-9a25ae5b2aa0@free.fr/
 
-Fixes: 5b2b135a87fc ("gpio: Add Tegra186 support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Alexis Bouzigues <BouziguesAlexis@JohnDeere.com>
----
-- Tested on Orin (6.12.y kernel) by crashing with the phy
-  interrupt pending. Loading the ethernet driver afterwards worked,
-  with the link up interrupt delivered.
-- Compile tested on HEAD.
-- Clearing all interrupt enables at probe was considered, but this
-  is more intrusive in principle (see pinctrl-amd revert).
----
- drivers/gpio/gpio-tegra186.c | 23 +++++++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/gpio/gpio-tegra186.c b/drivers/gpio/gpio-tegra186.c
-index 6ee18b150b5c..3e9e90881974 100644
---- a/drivers/gpio/gpio-tegra186.c
-+++ b/drivers/gpio/gpio-tegra186.c
-@@ -658,6 +658,25 @@ static const struct irq_chip tegra186_gpio_irq_chip = {
- 	GPIOCHIP_IRQ_RESOURCE_HELPERS,
- };
- 
-+static void tegra186_gpio_disable_unhandled_irq(struct tegra_gpio *gpio,
-+						unsigned int hwirq)
-+{
-+	void __iomem *base;
-+	u32 value;
-+
-+	base = tegra186_gpio_get_base(gpio, hwirq);
-+	if (WARN_ON(base == NULL))
-+		return;
-+
-+	value = readl(base + TEGRA186_GPIO_ENABLE_CONFIG);
-+	value &= ~TEGRA186_GPIO_ENABLE_CONFIG_INTERRUPT;
-+	writel(value, base + TEGRA186_GPIO_ENABLE_CONFIG);
-+	writel(1, base + TEGRA186_GPIO_INTERRUPT_CLEAR);
-+
-+	dev_warn_ratelimited(gpio->gpio.parent,
-+			     "disabled unhandled interrupt, hwirq = %u\n", hwirq);
-+}
-+
- static void tegra186_gpio_irq(struct irq_desc *desc)
- {
- 	struct tegra_gpio *gpio = irq_desc_get_handler_data(desc);
-@@ -688,8 +707,8 @@ static void tegra186_gpio_irq(struct irq_desc *desc)
- 		value = readl(base + TEGRA186_GPIO_INTERRUPT_STATUS(1));
- 
- 		for_each_set_bit(pin, &value, port->pins) {
--			int ret = generic_handle_domain_irq(domain, offset + pin);
--			WARN_RATELIMIT(ret, "hwirq = %d", offset + pin);
-+			if (generic_handle_domain_irq(domain, offset + pin))
-+				tegra186_gpio_disable_unhandled_irq(gpio, offset + pin);
- 		}
- 
- skip:
-
----
-base-commit: 17e6e84b2d0a9fe8d44fb3bf491cfea0729ebc19
-change-id: 20261210-tegra186-gpio-unhandled-irq-1b6be5c4e894
-
-Best regards,
--- 
-Alexis Bouzigues <BouziguesAlexis@JohnDeere.com>
-
-
+Thank you,
+  Vincent
