@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796957325;
-	b=NJSA1jKsIntNxmFYn+S0iGg4cVvqKKXzUCYtjtanHxvEs2ZoZL0tnzvU20kOruYpDSgS
-	 djK7FrVmznlaxBSacI+Blt020L7kB9eDCwbJtHNEGAwqMrD84hGI268SxsQyXUvX8gBkh
-	 IVLm0pQPL65ze1G812/rhGbfC7LgncdV+olFRkwZ5wMOCy2DC228xqKzt29AUS+Nyd0kf
-	 Y5PNQhBZmO4FgFBNRd6XpfiGt7H2MM44nvdROU0kHSaVBM4cnC2TdkiMWZ6tqe/PhhjcB
-	 PPONUykDOZfQxgGNJj3NeiPVhTEwM0lcaavfKL6e24CuQF6iTPW9ctPGCA48PehzY9Q==
+	t=1796957680;
+	b=h+Lx43FpFiOlkOAI2AiGZKYZzWRsv/Df4wxW6ArALrZnqu+yJE2NZhbz44oDFk3sgc+0
+	 e0au7SDLEUeQkH2/BY3g+GvxqiQA48HGIfM6vOKUpY6t3zxrwJWaH1aWz2Gw6VtN1Qj1l
+	 f4VPu5JuaCY1VSn8B/lSxLQkQ0VTADfXuSt0Hk3Jh4LdAVbwyAiIbYbL383pFTtaq6ySB
+	 ZHrkhDb8h4IEn5oNIRzQdWt0q2S7vsIlDwuevvdudvzBR5J4ycQfOkPCobOxntzDn2Fky
+	 Me3XHFp6FTpV2OfNbbhfZbXOnQ+2oBCd8ngIRXJJJbKSwFWDcfMJzO0O6T2BLmatTmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796957325;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796957680;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Zun8RGctzSTyWLR65W4L89G4lB4Lx7vfrMmzqO3E/Sw=;
-	b=kaO/3IYNOXrdzitqbmxDDrQT4sXyiVLMkviQW+5dEYnOZlbYDM30QAJiMLm42E11h2tZ
-	 1d2W8frjNy23jFL9Uefc2XKgfcPFzkjcZssbZlxz39TW9WL9RPyuFFKRSXCzlLP8UUI6G
-	 tHx98tN202rqL6Z+tZ5rysRW87G4us7w2jioP7XaETsXEh3Dnxo7+Vs6Bv009ihwtht0M
-	 WkT9iv37SPUMiS+02elmz1aJTW8FPXlOy4ErCAYQXRWKpd4RKcJG4f2YxTrE9i9pm9HLz
-	 OucOpFroEwkesY2bc2dQYeDWOfJWWDa3kg+d9tCpNsUy5ECuFj35gt7s1mGcu2uDKTw==
+	bh=j5+cNqKZDi3+0szvZEcxICmloIDZPHIKlBGal5XS3bQ=;
+	b=Xgvf5W/Ri8fU+etIsRHd1fF0J+o3OKoWmIL9CmveQicUej8SqUgVGIrKRUVaVOnl68Ye
+	 OG5qG/UsBHXJDqz0m355R1graKauvYXTUll9Wu9lt3Jy8WFq9nsRCac97MH/WRaHArvcI
+	 2jjUFyDcJ9pVOlkwRvwA1s9iFZDlzwECkAuUG0qdqV/xbZa1YpOz8v0aV08w6VVLU8Y5z
+	 pH5r731ro7dXvmD4XWum3Knv/BO45sJuO3ka0no0NQsUrBBoXMURjCZ33Yd02hYO1dpI5
+	 EGq+UR+1tyrbeeO+9UnRl4YS+Tb1LdcXpM1kI9wYqkmK9HSAmWxRM+ivCVQyROjdHHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bgvLgwAW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dyqgpglA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E007606A68D
-	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 02:48:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 918CF606A31A;
+	Fri, 11 Dec 2026 02:54:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bgvLgwAW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B05091F00A07;
-	Fri, 11 Dec 2026 02:48:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dyqgpglA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1350D1F0092B;
+	Fri, 11 Dec 2026 02:54:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796957324;
-	bh=Zun8RGctzSTyWLR65W4L89G4lB4Lx7vfrMmzqO3E/Sw=;
+	s=k20260515; t=1796957680;
+	bh=j5+cNqKZDi3+0szvZEcxICmloIDZPHIKlBGal5XS3bQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bgvLgwAWX2Z/84/T8y0ZpwygIbSb9+/pOZqPl4wfBaPLR8IXrRTsdfSmek4aubEdM
-	 0G0+AYDYEO4tNL0Ln26+u6jrY706Qip/Gz6vbk3ratiQp8k4umaVmD870EV6TQsrk9
-	 7OTeg9VwDCsCwSMUonk2qXPjV/BBMOBhoFyXYWgU/7PvsVFu7LyT8gJMHcKmBSWYxT
-	 rLRCdiL/yvqn/buW3zlRHvBKG8IoG8c3RoWSWmDLVh2By8Jj5zkoUBeQUy8agmxHmI
-	 DeJ4b35Hz4D+5nIMCPANUwi1h5f6imnirPHC/V9emjAh45Uz+Y+lUi4YoZ2FH41uNY
-	 eYVHhOANLa4ow==
-Message-ID: <sashiko-outbox-262400@kernel.org>
+	b=dyqgpglA0f2ci+7vVEZQkZwsu1vMN7AArsZz8q+xVn1bs4SN7zXWTLGnHtqSbfP9/
+	 1DapXCXrIs7Nvpsybj57Q5d+akjuOxmhKYzNIlU8r2L+m6To353wX7qju94JgpaMZe
+	 ncbzJDwGqQ1/kYgpIlbV1ZuC/JxEXCBELBgPnYSeB2oiabKD9g77L0gqATiFXmCvWx
+	 JNf/rjdXAmfBRJecXdX0InZI2Wug3tNjV5AHNG08ETPWhNk7/cdcFDSjp7N4dp77FY
+	 Tf+UTKLiPdWaISTB1aXKB8DcNVruOdbI89bJTjqEK9/xZxsTtKlUvHOmNhCvNlJ8yU
+	 c2cGPFZduMhyQ==
+Message-ID: <sashiko-outbox-262402@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/1] pinctrl: single: Allocate context at probe time
+Subject: Re: [PATCH v2] pinctrl: ingenic: Use raw spinlock for regmap
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "XueBing Chen" <chenxb_99091@126.com>
-Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261211023451.188805-2-chenxb_99091@126.com>
-References: <20261211023451.188805-1-chenxb_99091@126.com>
- <20261211023451.188805-2-chenxb_99091@126.com>
+To: ShanShanZhang <shanshanzhang711@gmail.com>
+Cc: linux-gpio@vger.kernel.org, linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261211024602.514080-1-shanshanzhang711@gmail.com>
+References: <20261210100914.417267-1-shanshanzhang711@gmail.com>
+ <20261211024602.514080-1-shanshanzhang711@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
@@ -60,72 +60,48 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 02:48:44 +0000
+Date: Fri, 11 Dec 2026 02:54:39 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] pinctrl: single: new -ENOMEM path in pcs_probe() leaks
-  dangling OF property
-- [Low] pinctrl: single: allocate saved_vals in pcs_probe() even if
-  !CONFIG_PM_SLEEP
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] pinctrl: ingenic: Cc stable v4.20+ tag predates regmap
+  use_raw_spinlock
 --
 
-commit de4fd74cb548d914eccde2811ad25a81dc0760fc
-Author: XueBing Chen <chenxb_99091@126.com>
+commit 28683c68f1d54596a387184c8bf162fdb7090627
+Author: ShanShanZhang <shanshanzhang711@gmail.com>
 
-pinctrl: single: Allocate context at probe time
-
-This commit moves the allocation of pcs->saved_vals from
-pcs_save_context() in the noirq suspend path to pcs_probe(), using
-devm_kmalloc() with GFP_KERNEL.
-
-> diff --git a/drivers/pinctrl/pinctrl-single.c b/drivers/pinctrl/pinctrl-s=
-ingle.c
-> index e351cdf50669a..2cf68b6559f51 100644
-> --- a/drivers/pinctrl/pinctrl-single.c
-> +++ b/drivers/pinctrl/pinctrl-single.c
-
-[ ... ]
-
-> @@ -1892,6 +1879,12 @@ static int pcs_probe(struct platform_device *pdev)
->  	}
-> =20
->  	pcs->size =3D resource_size(pcs->res);
-> +	if (pcs->flags & PCS_CONTEXT_LOSS_OFF) {
-> +		pcs->saved_vals =3D devm_kmalloc(pcs->dev, pcs->size, GFP_KERNEL);
+> pinctrl: ingenic: Use raw spinlock for regmap
+>
+> The Ingenic GPIO irqchip callbacks run in atomic context: irq_mask(),
+> irq_unmask(), irq_enable(), irq_disable(), irq_ack() and irq_set_type()
+> are invoked by genirq with the raw interrupt descriptor lock held, and
+> the chained parent handler enters the same raw context before calling
+> the GPIO domain.
+>
+> These callbacks reach the MMIO regmap through ingenic_gpio_set_bit()
+> and ingenic_gpio_read_reg().  On PREEMPT_RT, the default regmap
+> spinlock_t is sleeping, so regmap_write(), regmap_update_bits() and
+> regmap_read() can sleep in this raw atomic context.
+>
+> Because the MMIO bus uses fast I/O, setting .use_raw_spinlock makes
+> regmap use a raw spinlock.  The protected sections only perform short
+> MMIO accesses; behavior on non-RT builds is unchanged.
+>
+> Fixes: e72394e2ea19 ("pinctrl: ingenic: Merge GPIO functionality")
+> Cc: <stable@vger.kernel.org> # v4.20+
+> Reviewed-by: Paul Cercueil <paul@crapouillou.net>
+> Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
 
 [Severity: Low]
-Should this guard the pcs->saved_vals allocation with
-IS_ENABLED(CONFIG_PM_SLEEP)?
+Should the stable tag be # v5.15+ instead of # v4.20+?
 
-pcs_driver sets .pm =3D pm_sleep_ptr(&pinctrl_single_pm_ops), so when
-CONFIG_PM_SLEEP is disabled, pcs_save_context() and pcs_restore_context()
-are unreachable.  Without the guard, every PCS_CONTEXT_LOSS_OFF instance
-allocates an unused buffer and adds an unnecessary probe failure path.
-
-> +		if (!pcs->saved_vals)
-> +			return -ENOMEM;
-> +	}
-
-[Severity: Medium]
-Can this early return leave pcs->missing_nr_pinctrl_cells dangling in the
-device tree and sysfs?
-
-Earlier in pcs_probe(), when CONFIG_PINCTRL_SINGLE is built-in and a DT
-node omits #pinctrl-cells, pcs_quirk_missing_pinctrl_cells() allocates
-pcs->missing_nr_pinctrl_cells via devm_kzalloc_obj() and links it into
-np->properties and OF sysfs with of_add_property().
-
-Returning -ENOMEM directly skips pcs_free_resources(), so
-devres_release_all() frees the property while it remains live in the
-device tree and sysfs.  A subsequent DT lookup or read of that sysfs
-attribute via of_node_property_read() then triggers a use-after-free.
-
-Jumping to free here is also unsafe because pcs->socdata.irq is still 0
-(so pcs_irq_free() tears down IRQ 0) and of_remove_property() moves the
-property to np->deadprops while devres still frees it.  Allocating
-pcs->saved_vals before pcs_quirk_missing_pinctrl_cells() avoids this.
+struct regmap_config gained use_raw_spinlock in v5.15 via 67021f25d952
+("regmap: teach regmap to use raw spinlocks if requested in the config").
+Cherry-picking this patch onto older stable trees like v5.10.y will fail
+to build unless that commit is also listed as a prerequisite.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211023451.1888=
-05-1-chenxb_99091@126.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211024602.5140=
+80-1-shanshanzhang711@gmail.com?part=3D1
