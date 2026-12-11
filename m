@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796995793;
-	b=R8BmHM3Ve04XwPposKR/LkgHqY6i+pbr2LtzFstNzHCzSx4JxzbzwZQa6KZhRwuxe0Rk
-	 mmneRPJrifWZZaDq3Bb24Z44TRfW0l7IXRfNW6bF7RfmnAk5P41PdQhysuRgwR9pouhUJ
-	 wb8ENU5H99vLqjcsLSW3Stz+k31rV6CGn8o4JvvYS3a12fEes4T3n5WeOVFSFdXLbPndT
-	 ANMS4KxcVrHqZay1ITRnEeQjCNZO7PLDX8SedZpxMQaW8L8bQry3OKGfvvostjQhi9nlY
-	 LzTjS7GrGtu4er3khCPQcVhegZOHXzxsv6XrGuuh8e1IB2pvnBepHSgPvDmGFMzElPA==
+	t=1796995963;
+	b=OfBkvM8TmkvuPA2fx+3lB+/Rfvbc7kG3CszphlYKkSJr59yDhwOUAS2Onkia3GKGSgc2
+	 HhSUjLa3riQh4CzY5noCKz9AweWPVLaAxwilM+urqdywWlstDK9q0kuLt1N/az6CPleHn
+	 MwbJ1Gr3wNtazkSkTz6a10TwONe0ckz29QCj3vNiTwX4ihuTW9kDvCmrSflZEKnNt9h7B
+	 LDlpzhM3P2hCp6XP8ewg24KF2/l4oRUq9CdTPYFKIhfQ//utRzosO/YTtIRlEDxSdbKhM
+	 J73ik2Vfsmd9hQFOEAmFodbIIdwCOzY3Up1vjuKdfYR5teuNTQga0ItEKLjeQTVw6ZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796995793;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=bMX6X5x+EK0ovyDdy330INH3uw/YjXbfxQ2jj5v45bM=;
-	b=A+6OwJrNuB0fLVgM/PEFjo1EaaMevzqFJR4urHXsF0qNcFSm09xGkbHOeP6qWRQELLTe
-	 uaDLwKQQpMo4Wtlob4mm4FUSmJDeWmSDK3YEPHqOK39LUUgnHeOCqTazE7N+XQQEmfaPG
-	 XunNTLMs+EKZQH2n6ukdjQAtja4l2bi23hi+hlk4k5LDXr4geqvRrHLB4mx6Jz+ZaihvN
-	 id/PJC083obE5jOn7LlwpKKy26HZxXwsK7/vMtYlQdm7sjRCc3pkPBX/oI/5qVzIidAcK
-	 T3ab7dgw1ko7oaZicC6Y3nw4KUe4s/ctC1lbm/v2fzn0joW7CRFhvQbrG2EN5SaClzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796995963;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=6AFU8Pu3yr0fZ+xviw4MHUm55RctmJphM1SLB2Oi0uQ=;
+	b=jOB3x65uRPaXO7r+L73UL9LHuhw4nQTvfA4kBrGNWZ/BmR5t7u3PZspTo7oXymKVWTV4
+	 OUkfKpoZHjU/ZhmFZTUVXN+PvaHPvIt8f2Zxn63n6TBzmH+zrQLu7viANH0oTjU62WqZ1
+	 bT6uxsLAzMFXt+6XxA8M9UuG7hNtkrsdrLEMjNpU3fxs4PXjjl2UQFsXWrBpACtowHOwo
+	 NGJTKnOmrN/XBMJYiwjBeQkRkvFNR9z6KMKE7keCwzDbW8L97h8T0AXmAIzDESmHvnSdT
+	 096ZXPQau4yUfcV71eWAq3boYLf5VHPjt1A4Pm9qNPHpSF600uKZbE4Xtq35jFHCnOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MkvjcMqH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B9+hbwNF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDA79606A335
-	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 13:29:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA4DD606A327
+	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 13:32:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MkvjcMqH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 562B31F00A07
-	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 13:29:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B9+hbwNF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B31761F0093B;
+	Fri, 11 Dec 2026 13:32:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796995793;
-	bh=bMX6X5x+EK0ovyDdy330INH3uw/YjXbfxQ2jj5v45bM=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=MkvjcMqH/Q87kLYRxVQW2T4VZd4pX5PuSSwBPXb/eowHKSAQEnRNHUcYDEOOJsilQ
-	 5S/0PmEJf6SNDHrJGEVvC6MsrJ7TstehNzuy9TcZzSkkhnUp78GGgVO/cXZTFMKB5M
-	 IW8A6kt6uuMiA6VoLgGlDBfNKQ8UlMgVljWuOxfib34JuLjzVSYf+XFU2EASHsc5Sb
-	 SujkKOafsHlYUfRIgz3EM+hnkafdwClM3zBObaV6nXkaF2Fk/AHIffrPzdHa4QhaRR
-	 Zi/tPh2n62+3amYc2YS4qvPa4tCv8EXS16/s31ZMt+lDxe1zxPmO09n1WXc1f3hUlU
-	 3zYXJADl5QGeA==
-Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3ae5ab4fcdcso8283751fa.3
-        for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 05:29:53 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEKpe2L3RhyU0ENtWHuv/i4eMUgCcv94pqemXDYBt0G3ykzPpYqGxeVJbTAamrDoNTONK9wcU6UjzYe@vger.kernel.org
-X-Gm-Message-State: AB4q+uHbZoWFaXMIB+cutXD5dxh3sXtfLnS84Talj30m/tze9uk9AW5Z
-	/5K3E4i7gnYLs6ZN9QP+ByQDwkAaPtFu5lQ+wjUsXM5O2fE97Czh/pvEz8oUdONUbZFbzyHVwGc
-	avWJCcgKDy7JGgOVE8pFL36JIFL5bCeU=
-X-Received: by 2002:a05:6512:6d5:b0:5c3:9f96:93b5 with SMTP id
- 2adb3069b0e04-5c505525756mr662185e87.49.1796995792124; Fri, 11 Dec 2026
- 05:29:52 -0800 (PST)
+	s=k20260515; t=1796995962;
+	bh=6AFU8Pu3yr0fZ+xviw4MHUm55RctmJphM1SLB2Oi0uQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=B9+hbwNFrcm3qMRqcgyaSVWQoPf38O8N2oTUqRyXmK+n8P86fb6TLB76AXrNZ9oqO
+	 44QW8t1cFv01CdC66u7mjiC8l3HpRq7QiUrXFKFMN222MGq7w4+tKjqIi7CCz64d3Y
+	 e1MHtkMxnpedgM8zSmOQULEMZr7cI65BZMonWPijVwnEJaqHS/gPcAjyiNOpeVtSFC
+	 sau7iNltd4zA0a/5DKAbGDKAcyWbPA3JqqPy7s8OEa5AeyGxWT9cxVAGROy9ku0l2S
+	 NDAnXK9KVU4aKLRcm8qlxQVdXE8XsBg6egtTv3cLBWmJ7uLk/ZhDtcb2eV12BcfHHp
+	 GyWfInx/2i0hw==
+Message-ID: <sashiko-outbox-263524@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] gpio: shared-proxy: make the module built-in if
+ building the onboard USB hub
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Bartosz Golaszewski" <bartosz.golaszewski@oss.qualcomm.com>
+Cc: linux-gpio@vger.kernel.org
+In-Reply-To: <20261211-gpio-shared-proxy-kconfig-usb-onboard-v1-1-32a31f744ddf@oss.qualcomm.com>
+References: <20261211-gpio-shared-proxy-kconfig-usb-onboard-v1-1-32a31f744ddf@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,54 +60,65 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-lan9303-leds-feature-v1-0-9919377d2b93@bootlin.com> <20261210-lan9303-leds-feature-v1-3-9919377d2b93@bootlin.com>
-In-Reply-To: <20261210-lan9303-leds-feature-v1-3-9919377d2b93@bootlin.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Fri, 11 Dec 2026 14:29:39 +0100
-X-Gmail-Original-Message-ID: <CAD++jLn7SW3LkAnn1_QdQz-hO+zU+OtGKKKUnzLLdAL8=fh_kQ@mail.gmail.com>
-X-Gm-Features: Aa3M54o1fIdRk3Wx4vsE7g1ZHbaPTMWtl1DsSoIZ6tqEkqkcsgJ9xmSf5_csPCE
-Message-ID: <CAD++jLn7SW3LkAnn1_QdQz-hO+zU+OtGKKKUnzLLdAL8=fh_kQ@mail.gmail.com>
-Subject: Re: [PATCH net-next 3/4] net: dsa: lan9303: add LED support
-To: Paul Louvel <paul.louvel@bootlin.com>
-Cc: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
-	Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
-	Griffin Kroah-Hartman <griffin@kroah.com>, Bartosz Golaszewski <brgl@kernel.org>, 
-	Woojung Huh <woojung.huh@microchip.com>, UNGLinuxDriver@microchip.com, 
-	Maxime Chevalier <maxime.chevallier@bootlin.com>, Miquel Raynal <miquel.raynal@bootlin.com>, 
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>, Pascal Eberhard <pascal.eberhard@se.com>, 
-	netdev@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-leds@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-gpio@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Fri, 11 Dec 2026 13:32:42 +0000
 
-Hi Paul,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] gpio: shared-proxy: default y if USB_ONBOARD_DEV evaluates to m
+  when modular
+- [Medium] gpio: shared-proxy: default directive does not enforce
+  built-in on old configs
+--
 
-thanks for your patch!
+commit 6f787cdf27d62aa866d601d1981677f7c14008b0
+Author: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-On Thu, Dec 10, 2026 at 5:55=E2=80=AFPM Paul Louvel <paul.louvel@bootlin.co=
-m> wrote:
+gpio: shared-proxy: make the module built-in if building the onboard USB hub
 
->  struct lan9303;
-> +struct lan9303_led;
-> +struct lan9303_led_variant;
-> +
-> +enum lan9303_chip_kind {
-> +       LAN9303_KIND_UNKNOWN,
-> +       LAN9303_KIND_9303,
-> +       LAN9303_KIND_9354,
-> +};
+This commit adds a Kconfig default to build GPIO_SHARED_PROXY into the
+kernel when USB_ONBOARD_DEV is enabled, to avoid an endless deferred probe
+loop for onboard USB hubs that use a shared reset GPIO.
 
-This naming is really a big confusion for my head, can you use
-the infix _TYPE_ or _VARIANT_ instead of _KIND_? I think
-"kind" in anglo-saxon denotes something non-technical.
+> diff --git a/drivers/gpio/Kconfig b/drivers/gpio/Kconfig
+> index 221f48e6c2768..b9fc4c1891268 100644
+> --- a/drivers/gpio/Kconfig
+> +++ b/drivers/gpio/Kconfig
+> @@ -2224,6 +2224,7 @@ config GPIO_SIM
+> =20
+>  config GPIO_SHARED_PROXY
+>  	tristate "Proxy driver for non-exclusive GPIOs"
+> +	default y if USB_ONBOARD_DEV
+>  	default m
+>  	depends on GPIO_SHARED || COMPILE_TEST
+>  	select AUXILIARY_BUS
 
-The word "kind" in german also means "child" and while I'm not even
-german this still confuses me, like "was it someones germlish
-version of child chip?"
+[Severity: High]
+Does "default y if USB_ONBOARD_DEV" actually evaluate to y when
+USB_ONBOARD_DEV is built as a module?
 
-Yours,
-Linus Walleij
+Both GPIO_SHARED_PROXY and USB_ONBOARD_DEV are tristate, so sym_calc_value()
+clamps the default to m whenever CONFIG_USB_ONBOARD_DEV=3Dm.  For example,
+arch/arm64/configs/defconfig still produces CONFIG_GPIO_SHARED_PROXY=3Dm and
+leaves the deferred probe loop unfixed.
+
+Using "default y if USB_ONBOARD_DEV !=3D n" would evaluate the condition to=
+ y
+when USB_ONBOARD_DEV is either y or m.
+
+[Severity: Medium]
+Is a default directive enough to keep GPIO_SHARED_PROXY built-in on existing
+configs?
+
+GPIO_SHARED_PROXY is a user-visible tristate symbol that has defaulted to m
+since e992d54c6f97 ("gpio: shared-proxy: implement the shared GPIO proxy
+driver"), so existing .config files already record
+CONFIG_GPIO_SHARED_PROXY=3Dm.
+
+Because Kconfig skips default properties whenever a symbol has a saved
+value, oldconfig and olddefconfig will keep it as a module alongside
+USB_ONBOARD_DEV, leaving the deferred probe loop unfixed.  Enforcing a
+built-in driver requires a Kconfig constraint rather than only a default.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-gpio-share=
+d-proxy-kconfig-usb-onboard-v1-1-32a31f744ddf@oss.qualcomm.com?part=3D1
