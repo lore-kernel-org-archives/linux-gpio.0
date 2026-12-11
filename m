@@ -1,56 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796984845;
-	b=HcrFlTlCVx4MhRwFi0VBDLMtdUcL7stWAM+y2BlCLyV2/+XuQ1tLkDUgc5xQNtFb2GkR
-	 x5tkkPfWZu5jpKiI6UOn93wR7m7Ygf8AxjL730Jq9UOQJ4mvOLtEAoqsbR10vLvjFD5vL
-	 lWMlcK6bGYBZKwq300Cn9gNXNIJ8s4fMvDJv3b/1piyfH/+ML9eYsOIRE/+cjLHBKbdI8
-	 ld6ublYK2y0BQRh47Dw7S9PeYzoZ3Vp5IVYIvfr9hdVFp+YgBDgTHyPLPiw4TN99enZt+
-	 6VhbTomWQ+w6B1s2/YBXduHi2b3KoRkT+lWQ+F7CPLJbYiQgHrfEwdWiOjF5X5N06Mg==
+	t=1796985036;
+	b=Y0au8LyM4FnL2JwxTDEfZsd4wGz4Gc6VCZfXc+bWyay6knSzuR7v2KjKaVPbb9jJzcd7
+	 7aMGEWQXZRvzmqCTwNA4/9B6QQrQobE4L9XP0TsUTjlJ4d50tl5xwezymItbnsoLe8qKJ
+	 MWbtnPFhpsqxoqhtEPB1EOrdfR9gKa3AY1hQ5Lyi3RhskDkmv2awo4Pvgz9tnr9J3C8Dn
+	 SsANRrjH9x/FO9AKGMQwdpurp+AKkd5iuWFJzWApm3ZoKdUz17KCSZ3d0Ak1nRKjdjeUu
+	 WellZkDDrwmE6yupuH4Yq0VYrrOuPnZl8N7Ozw3OoWjmjh9WanO7e2zD+KqiDIh1J5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984845;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=PNruKvS7XhjjXF0PTNmkgGzqSXEx+Yp5VFdVLMEagIg=;
-	b=2YgHcEstHcVOXUp9d67bxcUDIfuaT4TGIgPVbF8VQFI846+kedgBJRrYipU/aBsQf9hy
-	 eq0CIDItjV/namCgQt0cA3Mn5rhzAFMpcD+boeguMRt1fGOY+lOpK1wDUXfbp4jAtGb8b
-	 9NmD22U6cgf/YAoMvt6HIgRb8gxBfs/8hiylDkWokSoVXIPc7ydCU0+hotKqMIj5LlY3f
-	 oaCKdwQjgTFI7Ln98DyQIEMWGXgzVhnZ552D1gRH1v9NhZZqk4gReD/KZYBjttMBg3kU8
-	 Q1K9syy+wGp6YBA7K8cdpg1NxWP1UOIBW017+4+Qg94tLaTMLFgW3uOyWLejPCzSvcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796985036;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=yGZhz2S6YDCtlyAbyUnAyYhjZU8tghvX5tx1HStS9Tk=;
+	b=ZZ8JupK4xvx5ZaCwZV6aaE5B5V4uMopa2pMXMIpEo2YCKH/SO8sBJiuw288M8+77Q8cV
+	 rGRjA511liGb+Cy+3FClcdqYeCxPCPdoH3Q13tPXuCH4HXpBbahv119R+8eyJZUKOxAYK
+	 13WqKpJmiYyp5JqkJkfZPpyuK6wLYOipSY53gjoI/iNIcsiZNp/dMSLC8cJoW3jR7GLBu
+	 S1AbGQNoVLNxROyueoaA/ixP54+92UXsYPnUwjfdWUMKkDL/xWjEnWTNtyJmr/uKC+mxI
+	 Q9jkdZupFCQdShTCs7+JbF3QChXFNPVLcfvNv1T/HhAFM5x7ctkwnoqr8eMHqJupU/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lXmtMU7Y;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 941E3606A31A
-	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 10:27:25 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=uEtd+dnk;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 16D76606A336;
+	Fri, 11 Dec 2026 10:30:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16D76606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lXmtMU7Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E09E1F0093B;
-	Fri, 11 Dec 2026 10:27:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796984845;
-	bh=PNruKvS7XhjjXF0PTNmkgGzqSXEx+Yp5VFdVLMEagIg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lXmtMU7YKqT05wrL5q1RELF3vZD0jq8QLdTXRRVTHKvFRPxL5CuTog8qy7kBxGLby
-	 jOhuPhPEc/JXlwwR9q7IsrCQubDNDWctSqWJ8tyqX1zlW+bsjcyZpzGrgrtWYEwAdR
-	 M0z54X1Kx4wS0BS7t4DnjsImMrMUVm0eGIdxdJFpd3PMhgTq6C/Zii51x7KuWrg5Uh
-	 B0LzgFADITFOUB34+D+HFZJK/LPE8LKdheHahO/sdguSaH71fSDs9Glw8MUbALUquU
-	 0ET4nAJdVld/uz/+kefxS4vBxig2C2LbsrilMF2BheY1EZOivMs8OsdpTpbzM0QABL
-	 DEeBrtJmPovtA==
-Message-ID: <sashiko-outbox-263086@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] gpio: pcie-idio-24: mark FET outputs and isolated
- inputs as fixed-direction
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Bartosz Golaszewski" <bartosz.golaszewski@oss.qualcomm.com>
-Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261211-gpio-pcie-idio-24-fet-outputs-v1-1-c40a31513644@oss.qualcomm.com>
-References: <20261211-gpio-pcie-idio-24-fet-outputs-v1-1-c40a31513644@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=uEtd+dnk
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id ADCD71476;
+	Fri, 11 Dec 2026 02:30:32 -0800 (PST)
+Received: from [192.168.178.23] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 226623F86F;
+	Fri, 11 Dec 2026 02:30:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796985035; bh=Affp5QlkZNAnG28ikVCeJgXZAJuhPTUdFnrP9wRZxvQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=uEtd+dnkIquxFoHp5ur+AkRuZjTp2sdqCywZdm8hWhj6uWioNv82zRevW1A1cUVWg
+	 7K5bb0Lt2xD6AVYswug2WxRjUe9klKr6ilkh/C0mb+bG1+JbPFBvh+YvmftzmMgmVH
+	 wSuQ+VJbSORJjNxUHQcE1SNN1xQFKUgJUp64L8tE=
+Message-ID: <9cade694-e474-4636-9022-85f5e2b8b414@arm.com>
+Date: Fri, 11 Dec 2026 11:30:30 +0100
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -60,54 +53,80 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 10:27:24 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] pinctrl: sunxi: use new disabled mux value on NCAT3
+ controllers
+To: Alastair D'Silva <alastair@d-silva.org>, Linus Walleij
+ <linusw@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>
+Cc: linux-gpio@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20261211090257.3110337-1-alastair@d-silva.org>
+Content-Language: en-GB
+From: Andre Przywara <andre.przywara@arm.com>
+In-Reply-To: <20261211090257.3110337-1-alastair@d-silva.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found no new issues
-in this patch, but noticed 1 related pre-existing issue it does not
-introduce:
-- [High] gpio: pcie-idio-24: missing max_register for REGCACHE_FLAT in
-  idio_24_probe() [1]
---
+Hi,
 
-commit 863130da4f60606c77e58341c73501695ff3129b
-Author: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+On 12/11/26 10:02, Alastair D'Silva wrote:
+> NCAT3 pin controllers (such as Allwinner A733) use 0xf
+> (SUN4I_FUNC_DISABLED_NEW) as the reset pin mux value, matching NCAT2.
+> 
+> sunxi_pinctrl_irq_request_resources() only checks
+> SUNXI_PINCTRL_NCAT2_REG_LAYOUT when selecting disabled_mux. On NCAT3,
+> it compares against SUN4I_FUNC_DISABLED_OLD (0x7), leaves reset pins
+> disabled, and fails gpiochip_lock_as_irq() with -ENODEV.
+> 
+> Check SUNXI_PINCTRL_NCAT3_REG_LAYOUT alongside
+> SUNXI_PINCTRL_NCAT2_REG_LAYOUT so reset pins switch to GPIO input
+> before locking as IRQs.
 
-gpio: pcie-idio-24: mark FET outputs and isolated inputs as fixed-direction
+Ah, indeed, good catch!
 
-This patch marks lines 0-47 (FET outputs and isolated inputs) as having
-a fixed direction in idio_24_probe() when configuring gpio-regmap.
+> Fixes: 3fa025dfe1e7 ("pinctrl: sunxi: support A733 generation MMIO register layout")
+> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
 
-> diff --git a/drivers/gpio/gpio-pcie-idio-24.c b/drivers/gpio/gpio-pcie-id=
-io-24.c
-> index 8fb34398053dc..b1667a7975a52 100644
-> --- a/drivers/gpio/gpio-pcie-idio-24.c
-> +++ b/drivers/gpio/gpio-pcie-idio-24.c
+Reviewed-by: Andre Przywara <andre.przywara@arm.com>
 
-[ ... ]
+Cheers,
+Andre
 
-> @@ -298,6 +300,8 @@ static int idio_24_probe(struct pci_dev *pdev, const =
-struct pci_device_id *id)
->  	const size_t pci_bar_index =3D 2;
->  	const char *const name =3D pci_name(pdev);
->  	struct gpio_regmap_config gpio_config =3D {};
-> +	DECLARE_BITMAP(fixed_direction_output, IDIO_24_NGPIO);
-> +	DECLARE_BITMAP(fixed_direction_mask, IDIO_24_NGPIO);
->  	void __iomem *pex8311_regs;
->  	void __iomem *idio_24_regs;
->  	struct regmap *intcsr_map;
+> ---
+> Discovery & testing:
+> Discovered on OrangePi 4 Pro V1.3.2 (Allwinner A733) when requesting an
+> IRQ on reset-muxed PD9 (HW IRQ 73, PD_CFG1 reset mux 0xf) for the
+> HYM8563 RTC.
+> 
+> Before:
+>    gpio gpiochip1: (2000000.pinctrl): gpiochip_lock_as_irq: cannot get GPIO direction
+>    sun60i-a733-pinctrl 2000000.pinctrl: unable to lock HW IRQ 73 for IRQ
+>    rtc-hym8563 1-0051: irq 195 request failed, -19
+> 
+> After (arm64 build on OrangePi 4 Pro V1.3.2):
+>    PD9 switches from reset mux 0xf to GPIO input, locks as IRQ 195
+>    (sunxi_pio_level, HW IRQ 73), muxes to EINT (0xe), and rtc-hym8563
+>    probes cleanly.
+> 
+>   drivers/pinctrl/sunxi/pinctrl-sunxi.c | 3 ++-
+>   1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi.c b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
+> index 44495de02573..b33503ebf063 100644
+> --- a/drivers/pinctrl/sunxi/pinctrl-sunxi.c
+> +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
+> @@ -1137,7 +1137,8 @@ static int sunxi_pinctrl_irq_request_resources(struct irq_data *d)
+>   	muxval = (readl(pctl->membase + reg) & mask) >> shift;
+>   
+>   	/* Change muxing to GPIO INPUT mode if at reset value */
+> -	if (pctl->flags & SUNXI_PINCTRL_NCAT2_REG_LAYOUT)
+> +	if (pctl->flags & (SUNXI_PINCTRL_NCAT2_REG_LAYOUT |
+> +			   SUNXI_PINCTRL_NCAT3_REG_LAYOUT))
+>   		disabled_mux = SUN4I_FUNC_DISABLED_NEW;
+>   	else
+>   		disabled_mux = SUN4I_FUNC_DISABLED_OLD;
+> 
+> base-commit: 0caf783ff13f7742f816097f9beab830026a5983
 
-[Severity: High]
-This problem wasn't introduced by this patch, but does idio_24_probe()
-fail before reaching the updated gpio-regmap setup [1] because
-idio_24_regmap_config uses REGCACHE_FLAT without setting .max_register?
-
-During devm_regmap_init_mmio(), map->max_register_is_set stays false
-since .max_register, .max_register_is_0, and .num_reg_defaults_raw are
-all unset.  regcache_flat_init() returns -EINVAL in that case, preventing
-the driver from binding to any supported card.
-
-[1] https://sashiko.dev/#/bug/linux-935a4d5e-2a01-40d1-be7e-9575cda13a37
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-gpio-pcie-=
-idio-24-fet-outputs-v1-1-c40a31513644@oss.qualcomm.com?part=3D1
