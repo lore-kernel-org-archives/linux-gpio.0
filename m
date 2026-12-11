@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796994320;
-	b=gvTSgyB0V2UnRktze6W1bispD9LVck5ZQvaEFgvGKKbFFWAGjy6YirB1k27odHiMA9xt
-	 vK8HgTm38teTGuOyf664VhaDdwfKJPZpCGJ9sop6K5nKZ93ndslWQODhtRZbt4yyqZQU4
-	 GsFrjp+YFcz+/+Z3g+lT8Y5NUVhtL6TcuDXZIZ5XO9ruznuLoPNL9EnNG9lnJtuN69rHQ
-	 5SjbymhhSXmbT1I8yqpBfUdIBXf9n2FcwKfGVmNmRpNXEL7ETUsei9jHOvXh1mCVRS2pS
-	 7epUKRiSzJw9DlsbbVaIwnkRkzQAg0j6fffOKF9yWxX1N5lNtJn4zC1EzzEz9GlT04g==
+	t=1796994414;
+	b=VT9bgQAc2/EAYVxwvZ6lYJ6EUlCsRTBZIU8a+1UesFyvZ1S72ej+QgRrhEx0lM4i9ro+
+	 tL1k4FJtr3gyxKhCtCUGA14HVMdU24kNQ5JdbDUSlZXZO20sCzY3X7BdR1H1adlw8wMQy
+	 qTKWlz5oNorgQRDqKsvdbEeOIkDhuzfPBmbfGAFfZExUj301kTA14KAgZzEQZXEGcdU2l
+	 Ke3vv8FfTrNnBOkcLiq4E6AfIg4D5g9Uqa5k1z6Px4DnDOAbjz/yN0DFa4hfnAhj4Hf9S
+	 nG7SRF2lNk49WgEPlAELgZt5RNduiQPt36epIN+RS3ieJ3SMg4F9UDY1hz7MVV9zyxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796994320;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796994414;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=oxMo/sNyQk5n67WIQxEsemyRKo9eXqp3RUI97mChb4M=;
-	b=EijsJtw+IEJInWgVaoI9IFY0GH79ohvZx4U062L/XZdhQDOXIon/i19eDimQVtQ1ViVL
-	 rpoLhtpDh9L+yS5VU66wF7AaQQ1Kw1xM0UKWRZ2avhcGNx9d7qRScheqiycNJo/nrUul2
-	 cIZSpU7zoLKUa45yF16elJhKlhqdpBo6OeZNqlZfDLgjfdZpKL7mr/KkDZLYfibnKfB8Q
-	 qIBj8Alfxb+DrT6YADjngYHWnezdyZ6ddxRRPZ8nJFxAfdbHptGHsiqf2e5MdqdZtuaWe
-	 WuIcD4lmzKQ/hRiNioF28cwMxz4JEwZOrbUYydnFLMelSGu8pVK91z2ZcAsEiNMh+TA==
+	bh=pn5PjOlr3ZZUidU1kBmZZy5UsvgHRkS1XkFyg+H1K3Q=;
+	b=bRjRUykKaWDYQngaNcS7rHERa3pIIgUw7nOLTTJsXqL1WD+nG5Ji2U1pNVBQrELrnMkg
+	 bYECgYW+QRPfdgkOwwA6F37X7SsKxkXYj3r6D/Ea4+psd4TFFdxQO5KvOpgBUsueDM+PU
+	 oqPuULBnWWFw4N3aJUHnV2gJQyoUNbMxG/ZTkthfJKH43r70BFmO6SjnVDuDS+NikbF8d
+	 j+lXjuhKY0gYIvATVA9zXaJBP3Vy+wsP94oSqXbckRb8fuKRI+c7a0AfXLTUV3QYb13rx
+	 gqH5QP7/BzLy6Hf50XvB0wIiAPpPFZIwQ200+czlvMPkB6SeulDemZkO34zTdDczIuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PkMZQJAe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fwN2/U0Q";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDCE4606A329
-	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 13:05:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07730606A32F
+	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 13:06:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PkMZQJAe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 901971F0092B
-	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 13:05:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fwN2/U0Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA2271F00A1E
+	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 13:06:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796994320;
-	bh=oxMo/sNyQk5n67WIQxEsemyRKo9eXqp3RUI97mChb4M=;
+	s=k20260515; t=1796994413;
+	bh=pn5PjOlr3ZZUidU1kBmZZy5UsvgHRkS1XkFyg+H1K3Q=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=PkMZQJAeDCTKOqN/lHFKZPAsTcRkkPIJeaF8OSxyPmuQNUbzrY0gAHdTwGoXitUKT
-	 N8gPWfcFeEsNAw+AbgARQIkxT4i5Ovlr+rBHxk5Fn9Lj6nCSKL5oXhFp1KExZSEazD
-	 qKq9Rrg5+HNe4oVXkFFuXKd7iYOK6aAEEc2m06Q9y7OcAcQFbkdI4qEVxpiqu1BGQJ
-	 g4vry7duuXWcMmOQdIa3ZImF8P+B+f13d7ZLF3TvJWbnZorPanUtgjA8zWRgab4U5c
-	 rbYEc2TGlqIV1Yjw4yeONw5izm5EATqb7wGIvR99OVODlvbRSwV/DysaZKl/m2BYaK
-	 KT1Z3yoBqJ/pw==
-Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5c3a381c84eso594303e87.3
-        for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 05:05:20 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHfbUyUPg65abB80Fk+5RPrmTGL8088OAilM9KtFfMD5rvdeuHuIjTgE0+y5URn36iMLA2nT4qv/bQC@vger.kernel.org
-X-Gm-Message-State: AB4q+uGtTLvBBCS1TYdbJ4V0isERW3ImPH+8os3NFWCqYSJ6LtYrdzxZ
-	tmnDbb7JhYpzPgw/u9zPU6sc+TKs/cTKrDt9jrv0lEV9JCyb033G/Yt9Mx+6tfWPrRoSbSxmacd
-	K6IMicpEB5BpigPiJYCpofMhrcMTe39Q=
-X-Received: by 2002:a05:6512:3e08:b0:5c3:a778:9d06 with SMTP id
- 2adb3069b0e04-5c505561c6fmr690327e87.64.1796994319286; Fri, 11 Dec 2026
- 05:05:19 -0800 (PST)
+	b=fwN2/U0QEZmwV8A+65oE7BXVYPKINQes2lRGZFFwt4qWCCkPWfBnMEA9+cPEu6S43
+	 rgFWa5tSD5mLAPzU9tT4+KXhws+bLgEwiF8gf/Vhi7KUPsk5c71OG73dkkaBB4RUhE
+	 Hz5DY5AeiSQKfMk9aOng3YH/8ktixm2Yyoc3Q89WZ5vzLdasZONpmIjKRWD8IMrJ5J
+	 CVnGzniQvlNIK+qEjRRA2aPVhwrT6IsogLo1gwfwEXRoKwvqfRUr2sbjVJtEbvpWE4
+	 Xk6haZnwHVqZKr4nnBSI76eyo86AWQR8u5AvNHjtJltfU5Yr1uCwM59VoWidjnZ6Cm
+	 0X0T8tAX7FwkQ==
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c37939f91fso524934e87.0
+        for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 05:06:53 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGF+N3/GFsj1+pJdP/WjLlSQTm+5ccdIj33PnhKCjTYX1cAjCygo0RjbHu1cTzguKDG0s7NmyAEkgYx@vger.kernel.org
+X-Gm-Message-State: AB4q+uEHxIrOd6twjGhQttAYqlGJioEvgWTCgiK31Mg+t9OHq1a9VK8b
+	j0BAqCZ6SQTBtm2VzH9QY8YOx6UlsBImsHKST01ryM/2AlTyNFPOMTJpu/47PYx9gb7gNo40gAf
+	W3Qy2y/qOZ4iuX/O7NmXO79d9OsFeqdc=
+X-Received: by 2002:a05:6512:3d26:b0:5c3:98ac:329f with SMTP id
+ 2adb3069b0e04-5c50a84ad1bmr336660e87.0.1796994412466; Fri, 11 Dec 2026
+ 05:06:52 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,52 +59,42 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210182619.377618-1-pmazzini@gmail.com> <CAD++jL=C5ygECzaQ=VK8OTpnDt+dtjvw=FnzpOP0YuzDn6jvTw@mail.gmail.com>
-In-Reply-To: <CAD++jL=C5ygECzaQ=VK8OTpnDt+dtjvw=FnzpOP0YuzDn6jvTw@mail.gmail.com>
+References: <20261211090257.3110337-1-alastair@d-silva.org>
+In-Reply-To: <20261211090257.3110337-1-alastair@d-silva.org>
 From: Linus Walleij <linusw@kernel.org>
-Date: Fri, 11 Dec 2026 14:05:05 +0100
-X-Gmail-Original-Message-ID: <CAD++jLn=iwGBV9OJiU485FzdpzQbuOEf8hu6A85NzEwWnwjqYw@mail.gmail.com>
-X-Gm-Features: Aa3M54oxQWYdoPswsyPquOOkWIERfI8zfpYicTrpzfZlAirMKZJch8xHmBuDg48
-Message-ID: <CAD++jLn=iwGBV9OJiU485FzdpzQbuOEf8hu6A85NzEwWnwjqYw@mail.gmail.com>
-Subject: Re: [PATCH RESEND v5 0/3] pinctrl: sunxi: number the IRQ banks from
- the first one that has IRQs
-To: Pablo Mazzini <pmazzini@gmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
-	Andre Przywara <andre.przywara@arm.com>, "Alastair D'Silva" <alastair@d-silva.org>, 
-	Norman Herms <dockseed@proton.me>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev
+Date: Fri, 11 Dec 2026 14:06:38 +0100
+X-Gmail-Original-Message-ID: <CAD++jLkxmt-S3oaZA9dY=WeAm6wrhe0pBD67xHg9Pwio5tQchQ@mail.gmail.com>
+X-Gm-Features: Aa3M54oCBitlwbiPjXHsXWuxIQQDufbzUdLpiSbhJt_LhhgggSPpug-6ScFb57c
+Message-ID: <CAD++jLkxmt-S3oaZA9dY=WeAm6wrhe0pBD67xHg9Pwio5tQchQ@mail.gmail.com>
+Subject: Re: [PATCH] pinctrl: sunxi: use new disabled mux value on NCAT3 controllers
+To: "Alastair D'Silva" <alastair@d-silva.org>
+Cc: Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, Andre Przywara <andre.przywara@arm.com>, linux-gpio@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 11, 2026 at 2:03=E2=80=AFPM Linus Walleij <linusw@kernel.org> w=
-rote:
-> On Thu, Dec 10, 2026 at 7:26=E2=80=AFPM Pablo Mazzini <pmazzini@gmail.com=
-> wrote:
->
-> > The DT pinctrl helper numbers the first IRQ bank 1 on SoCs without
-> > PortA. The A523 got a DT interrupt for its unimplemented PA bank to wor=
-k
-> > around that, the A733 would need the same, and on both PK is written
-> > past the end of irq_array.
-> >
-> > Number the IRQ banks from the first one that has IRQs, map them to the
-> > hardware with irq_bank_map on the A523 and A733, and drop the PA
-> > interrupt from the binding and the A523 DT. The B288 (IRQ banks on PB,
-> > PD, PF and PG) then needs no made-up interrupt.
-> >
-> > v5 RESEND:
-> > - rebased on the pinctrl fixes branch (Andre), so 1/3 and 2/3 no longer
-> >   carry the V861 context
-> > - add Chen-Yu's ack on 3/3
->
-> This v5 version applied for fixes!
+On Fri, Dec 11, 2026 at 10:03=E2=80=AFAM Alastair D'Silva <alastair@d-silva=
+.org> wrote:
 
-BTW I queued patch 3/3 with the DTS fix as well, I suppose this is what
-you want and means less trouble for anyone as well as long as there
-are no conflicts.
+> NCAT3 pin controllers (such as Allwinner A733) use 0xf
+> (SUN4I_FUNC_DISABLED_NEW) as the reset pin mux value, matching NCAT2.
+>
+> sunxi_pinctrl_irq_request_resources() only checks
+> SUNXI_PINCTRL_NCAT2_REG_LAYOUT when selecting disabled_mux. On NCAT3,
+> it compares against SUN4I_FUNC_DISABLED_OLD (0x7), leaves reset pins
+> disabled, and fails gpiochip_lock_as_irq() with -ENODEV.
+>
+> Check SUNXI_PINCTRL_NCAT3_REG_LAYOUT alongside
+> SUNXI_PINCTRL_NCAT2_REG_LAYOUT so reset pins switch to GPIO input
+> before locking as IRQs.
+>
+> Fixes: 3fa025dfe1e7 ("pinctrl: sunxi: support A733 generation MMIO regist=
+er layout")
+> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+
+Patch applied for fixes.
 
 Yours,
 Linus Walleij
