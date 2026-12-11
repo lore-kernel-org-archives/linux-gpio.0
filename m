@@ -1,109 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.129
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796966262;
-	b=0J0xzetL8BJCfYwekjQN7g0FySKdZ2WdrHYrfHSFdw39cEa7i+TPr3aTFpD2NkO9r9fq
-	 /w+EVNicIaW1BPB6xGVqcePeCrITxXuPLuIEdKLM73NVhCeZyN14CmnYn6iqPNdy6vztV
-	 rHVhNW8+c2bwZBFumjjSfdRoPDLoNLyL4bUUxXdFc51r/oEK90+bJ7Ojb9ppNK1+WPc6G
-	 kkvs4tZEKM/jb2g4eSpbWs6JbOAI6yxuBvUlsuZRz34k9+DFbR8ekkLDlgu+oEZu7xuo0
-	 UZYnspcPj3HtiYleFfM4rcuVgvkTzh0DS4q62IBjjsGrcOBn92r+SRuQg0kUCx2sRKw==
+	t=1796969875;
+	b=xXKqJ+5R8YpCGjgbL32t278bY1MPENVc5/C1iict5x//f6VG+GTbEKzewHGsi2icEl0y
+	 tBLz84x8oc0rZUdW/VvRIHsi4Iwawe1IpO1VHUNcmeKSq+3NXIg8CL1NCA6mRY3OAMDQf
+	 OY3NbH7ZWG8rehPcMRec0zk41L9qeapb8mO3/RFrTttT3XUHD+e3GYrV1DN+ww89Iqg+w
+	 H5qmzjZb4VYL1j2T9+vR9CY/esukO7iYlNGzarZDrR4YChdfthtPwoeNYjPafeD2EeGNi
+	 T23VfLLbWfJja99hLRlIYt8+r3QA3wn/y0LSPnj8/hmkBvCnoklNqbGzmt+jD8TUV7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796966262;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796969875;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=rLeMlzLUyH1B0BgIZOnGAvIKwFQpe46q6zRlnLQ0cXM=;
-	b=tLrIzz1DhbSodc+HYnYneX4lN1Jz7fspsUWrMKp4H799kS8EqrZlaKp0MXCCdnJWrbiU
-	 sYC9VrJWTXVxSuqex/XEsM5u5JPUbMjOOeF1Y7aErO/aOe89WMyL+gHA6dIEB9IE8BWV4
-	 bLj3k77oVR1ipTNbD8PKEIoLxeiW4Wr4TQspa+5s/eZUaYkrkrzGEKiDhWZrhbl5OYS3R
-	 hbfJi27SxJQHMsgbXadpBrO0nLicaPo52LR47/5keKN41TAG6XRkwv4A45rwovrzf9iub
-	 6AFmg9Ku8FYTmCbMTtJwNc0ASC2MoqK6txz7rzFX3zxrEV+0ZC1QfSNsk0OlrjEM0pg==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=mmVdB3LSvDE9Khdxt+ZS3saqyMxy9P0w6iG5ox15+Ao=;
+	b=ncLdt71qlF+U8UI8NnPXD5PqJvo8qSToSLA7D4wyNZNsDrgqltqs8j9vfkDaO32mMyZv
+	 IYZyCc+vf2af6G3Uqo23r4trhYMH3wFKz+xk26k2sz8vMxtlNTEFyQADYR/4MjJb4yr+Q
+	 OTYV22iwZ++r1UV3U2nqJk2kfupqxwc1Gh0yQLjpuHl3DCzku0EpiutknBO9XissQP+mk
+	 A5NiP51C3U6WPDxLBjHwoO1x2u/O0l+9vITRIqgCm3RRG+0Pi39R90qE5kkYVDptNoXge
+	 Efl9Obr/BYIz3R+bgf32L/NTSOOKLQl2/mgSkUNLzO4H0m8ryf3DJfnE0aUiMKhwbmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S22rexVv;
-	arc=none smtp.remote-ip=74.125.229.129
-Received: from mail-dl2-f1.google.com (mail-dl2-f1.google.com [74.125.229.129])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=npsQkmoS;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 905B8606A329
-	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 05:17:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 905B8606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9948F606A680
+	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 06:17:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9948F606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S22rexVv
-Received: by mail-dl2-f1.google.com with SMTP id a92af1059eb24-1b56273f6d0so69189c88.1
-        for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 21:17:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=npsQkmoS
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-3866a784546so708746eec.0
+        for <linux-gpio@vger.kernel.org>; Thu, 10 Dec 2026 22:17:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796966262; x=1797571062; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rLeMlzLUyH1B0BgIZOnGAvIKwFQpe46q6zRlnLQ0cXM=;
-        b=S22rexVvVsFzULPtPSUq+PJPbpCwrBc2K2D/rmEwJMJqjwpSkntAGYe6X5vKQrVI4C
-         fjlf9bfz+FlD9SY94nArVWUBZFtfhYcSaiMMhvxD3UY8krurw/VjV7IB/rqAY+Udr/Mi
-         Wbq51H8/KgBH8qL+UgFBPxUR2jEGPcZF/7oGy2tmlfJFsQqnWSB6vilZKn9Z14o1+7dP
-         97MCShwIykSgGO+xZNSSbDkAPqmzWs6fxQ5yFSkgKl+aqNuoijDevdd62xfcOwH1cg6F
-         GVp/z80M8dTCF7DmLEv5VCBLRQsiLfV9qWAaRbC7ijYCkydUgIk9KLyCBwELpuqqmB9U
-         Oj5g==
+        d=gmail.com; s=20260707; t=1796969873; x=1797574673; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mmVdB3LSvDE9Khdxt+ZS3saqyMxy9P0w6iG5ox15+Ao=;
+        b=npsQkmoS6erBFB6x99NXBtHYPkIS2AnVgLhbvO77vKyRnLgwdiuh/cZhe1AZR2DvWa
+         sENjeeuddWbfTHKJXWCCwBlbjpoiw+fnDPUDbDWUFnlgZviKrns47yaZLLAUEb6ZlXun
+         /k0MJqygml87AfCHeDikDYX1jY2gIRrW1kiLsdT+OTVGos9P3y3vDT1eC+MdgFAwOwTI
+         T64TWRC0eXPLAvN0LRi2P/n6uT0zC8trlHQ/1GFHViMrbcEXrvou5f3mZnjlgYb0iOyj
+         VEfsHOLRcAIpp13zLjLYAqoaTh3OtG3nf7epFEqfumZBDaZwmqdKNU4motHv3Ng+wTZB
+         oXfQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796966262; x=1797571062;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rLeMlzLUyH1B0BgIZOnGAvIKwFQpe46q6zRlnLQ0cXM=;
-        b=mUPKzDY0epuYIRL+p+5a7KaDrQdR1FbFcqj3hffbLgjclZHBmEAiVjTKVTYzErHn91
-         4e+TEI6Xb0rPmxP2OF2S1nofmc9kZVuM/xxk37h59kZtQA8TaAalnyzgwJKZISt8Sirs
-         MzP0u3psVezSD+KQZ5tEzj36aYYDtLd5UwAKoiGT6+r0EIyaIqxb2psGkEJbWsBMrCdr
-         Bn2StXE67pMYwP3pSwt8i3how4OVePNBO+YBNDaCtDDxFNTM3lDtDOxn+uy23semwYqA
-         5j12j+/+TYn4SV5nnVm0CFoRv9A+/ql4+qyoq8qnd40gSeXXJcM9H3vd1qoSe4k3gqpf
-         BT1w==
-X-Forwarded-Encrypted: i=1; AL+hErHpydP29VbJubc2kXn7FSAwauy3giOKdtnGZelslFrFt/eDRf0/TRPpV+UW+1gPUIudhHiBnootJ1wx@vger.kernel.org
-X-Gm-Message-State: APuU4Z8H/lOpPRh5H41K1X2AGEfAbKe/vdWAgDPGR+PIgdK+JGjj9loY
-	EWS/B5zMMJYoo39c3mjcpG+67cuWDnmkKKlyPvsbxVmNm4ulpD1XNXHB
-X-Gm-Gg: AZFdTZcphLJ0UiAuY1AVLqTbcwrnhhrcyVc/0CoH1lnLr29M0KPVGSOxWInMlhzu35Y
-	zwIgZ7OHwhYg4Ea6TPO5DHts9LBXQLrwpOMjXKYD86bjNQFOQTP1k8IVRJCYw8T4B3uXof9xQcm
-	2cuGG4KkAaIROwSOsPEsN78va2HbFFX1PidQF+3JnmGOlrPNnv5edG0wMC5P7Uzpm9pn9wCNayf
-	QTqH9JXp1X4irgipH2/+liPaC1hYFsMb1P0j2gqIAEOF87RwG1liirHoILhTI9TMWawJFUh2zhs
-	Oq0ZGI6K5ta1n7HVLTMsnLXaek4uBtSG1khkCVZEnc7oRbXZjC5w/CGF4GiA1P5s1pEFFDxTiVH
-	bWNliHnV5bJ/k+UaIgELDa2IAx9OxznNEPXQFOMXSgkrbLXW8Qtluhd6g7a5h4kabzypaH0HS0Z
-	TvCCaQmZFlUzIZDznXt6iveJ+QroEsEC/q+B8fwdeE7KhuCywB0BGJWsmXiAHx0miWOML0Fu2GY
-	0aCruW9sTuulRUd/9+H7ZpCCO7EfS99ILiBIAzTn3IoeE/Cer2shsxpLAzwcn3ZqLWVwgATKecD
-	DF5azchAI/03RWNucOc78QjiHFONegLGzimK6l026NTr0oQwmE2Wk2e3aEaglc2zRf+kZ8N9aYJ
-	ZletscQ7LkQLlMv6vlwfYVsdI9k7QEw==
-X-Received: by 2002:a05:701b:4203:20b0:1b5:49da:b969 with SMTP id a92af1059eb24-1b614e06fbbmr1445234c88.36.1796966261451;
-        Thu, 10 Dec 2026 21:17:41 -0800 (PST)
-Received: from shan-YTG-XXX.. (ec2-46-137-213-216.ap-southeast-1.compute.amazonaws.com. [46.137.213.216])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618941210sm2221900c88.2.2026.12.10.21.17.33
+        d=1e100.net; s=20260707; t=1796969873; x=1797574673;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mmVdB3LSvDE9Khdxt+ZS3saqyMxy9P0w6iG5ox15+Ao=;
+        b=pYKTqXYbNtPi165aH9L4i9D4XXtNgb/ORqilhW25faMVuOuyAs4rTA2wjxLDHxzTSP
+         xeH0pIRrKXhaNHcvsh6X1+Rs1ZLXgwLrbfFRL4+94maPZt0c8dY8QakxZY8+FPy7wm4w
+         49k0mgWE7y8yV3DkR6TMphSAhIoSToMn9dcGTuERYv+LXIfHRkm15omo9/I7Vcxiw4uu
+         KKxzmUKkG8gMurNUgVBiGpcovJWxd4b7r4saRrCTmmssyafUdljD5AObNMX9szACKDuV
+         xkYcJPEhOWkkJTcGYzcw0dvRqT7N2JG6vT8qKbeAjyr6lH9tBxbIXII/9TKP4juOUcmF
+         t+uA==
+X-Forwarded-Encrypted: i=1; AL+hErEZ8NoJHiP4OvovY++Gykc+3Q8ORTaWRWEvw3moj2qX4SgvaxbL+otyeYODOFhvI1SWxgfwZJOKq7MF@vger.kernel.org
+X-Gm-Message-State: AB4q+uGQt7AcclhgIYOGGTHiHWtqqgVj5dn04JaRlzlztqRESKKyFR8k
+	2fS4fhk30sIAljxibjj0vFF72ori8lY0r/g1+lOmZ4R2R7oerAxUixFA
+X-Gm-Gg: AZFdTZf1Svt53khMMQKwzNCu4aAsBxtZeNqJ+nJZEN6VPzOzNXQlsNaQApgWCfU8zr+
+	27PEyyaR5N8+zxqiBNQCDRzayAgU2jG5NmTM1EKGEBbSDwUtGN6zjBq5/oIWdewu//49F3pkkSe
+	iD+BxnvLED0Ne1GkDABrQDcOQkW1T5p3Xy/xf9RiuWIg/a32KVOA7s10KjMCkN6+B0exr70FK/S
+	Ur/zk83GQTzTAjaAm6FC164MVaN5dEiPHw2e9AFUcGq1msy0delxvMkOCGhWHN3Z0VVLYXBP6ew
+	yQzw+7mbKOxhs0jqqUqwL1Dw642TTJnyku4/4Rn2OGXWpZuiO7jK4MI3XoEMid2X3djbGryfV1S
+	sOFnA7d4SJIdE0aSXhx5ldf6wFRjUOWxwhHzZA0XW3k8eqKjIwtWDU4elT6lYjD7KoUSpDBKNxh
+	boVnSQh5DFco3lO2qYieBhIttNHK2ifMZJOzvkMMiij2RFoPLMYAgK2kxb/LczNgK1ZvDrA3KFn
+	xyIos0ynb9p+Zt+OI3u1HToQY+mihjbfKqY5mLCBCo3wUw/F1aigKsky9Ay0l3KIEjQsJShdKy+
+	pfrdb8cZhszTUAfsj+8xKHzGZVtrpbe7LJsfnFUeceeAbOfA29myWHSp1X6bqE14ua2LiePxrt0
+	8Q/CYPo2AFDC5TH98KqjOJZ7KjNW9wg2B6bM83xvpoTGWnv9+V1Pcz+3uptA6jc1oDE2vZCO+a3
+	qJsNrKc4ZX66tsUPaGsGMzgipZb3M6mT8wDBBsExGmabVKSUvBcSAC+tupGLU=
+X-Received: by 2002:a05:7300:b58c:b0:387:43ad:1d4c with SMTP id 5a478bee46e88-389e35ab37dmr1542437eec.7.1796969872466;
+        Thu, 10 Dec 2026 22:17:52 -0800 (PST)
+Received: from ryzen.lan ([2601:644:8000:37f::e34])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e7798af3sm2410207eec.21.2026.12.10.22.17.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 21:17:41 -0800 (PST)
-From: ShanShanZhang <shanshanzhang711@gmail.com>
-To: Lee Jones <lee@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	linux-kernel@vger.kernel.org
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodms.org>,
-	Mikhail Kshevetskiy <mikhail.kshevetskiy@iopsys.eu>,
-	Christian Marangi <ansuelsmth@gmail.com>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Benjamin Larsson <benjamin.larsson@genexis.eu>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
-	stable@vger.kernel.org,
-	mfd@lists.linux.dev,
-	linux-gpio@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev,
-	baijiaju1990@gmail.com
-Subject: [PATCH v3] soc: airoha: Add EN7581 GPIO system controller provider
-Date: Fri, 11 Dec 2026 13:17:29 +0800
-Message-ID: <20261211051729.542007-1-shanshanzhang711@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261210074442.386124-1-shanshanzhang711@gmail.com>
-References: <20261210074442.386124-1-shanshanzhang711@gmail.com>
+        Thu, 10 Dec 2026 22:17:52 -0800 (PST)
+From: Rosen Penev <rosenp@gmail.com>
+To: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Ralph Sennhauser <ralph.sennhauser@gmail.com>,
+	Thierry Reding <thierry.reding@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Rosen Penev <rosenp@gmail.com>
+Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	linux-gpio@vger.kernel.org
+Subject: [PATCH v2 1/2] gpio: mvebu: report the PWM polarity in .get_state()
+Date: Thu, 10 Dec 2026 22:17:42 -0800
+Message-ID: <20261211061743.887745-2-rosenp@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261211061743.887745-1-rosenp@gmail.com>
+References: <20261211061743.887745-1-rosenp@gmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -113,226 +105,35 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The EN7581 GPIO system controller is described as a generic syscon.
-The pinctrl and PWM children fetch their shared regmap from the parent
-DT node. Child probe order therefore determines which driver creates
-the regmap.
+mvebu_pwm_get_state() fills in the period, duty cycle and enable state
+but never sets state->polarity, so callers that do not clear the state
+first read whatever their stack held. The "actual configuration" line
+in /sys/kernel/debug/pwm is one of them and shows the PWMs with inverse
+polarity, while the hardware only generates normal polarity output and
+mvebu_pwm_apply() rejects anything else.
 
-The pinctrl driver calls device_node_to_regmap() on its parent node.
-The IRQ core holds the raw interrupt descriptor lock and then calls
-the GPIO irq_chip callbacks. Those callbacks use regmap update, clear
-and write helpers, so the access path is:
+Report PWM_POLARITY_NORMAL.
 
-  raw desc->lock
-    -> airoha_irq_unmask()/airoha_irq_mask()/airoha_irq_ack()
-      -> regmap helpers
-        -> generic syscon regmap lock
-
-The pinctrl GPIO IRQ callbacks run in atomic context, but the generic
-syscon regmap uses a sleeping lock under PREEMPT_RT. Creating the raw
-regmap only in the pinctrl probe is not robust: any child can create
-the generic regmap first, in which case
-of_syscon_register_regmap() fails with -EEXIST.
-
-Add a dedicated SoC provider driver and register a raw-spinlock regmap
-before the pinctrl and PWM platform drivers probe. Force its probe to
-be synchronous and select it from the EN7581 pinctrl so disabling the
-provider cannot silently restore the broken generic map. Restrict the
-driver to ARM64 Airoha platforms to avoid enabling it for unrelated
-32-bit Airoha SoCs.
-
-Keep the generic syscon DT ABI by accepting any reg window of at least
-one 32-bit register and deriving max_register from its actual size
-instead of requiring exactly 0xc0 bytes.
-
-Cc: stable@vger.kernel.org
-Fixes: 1c8ace2d0725 ("pinctrl: airoha: Add support for EN7581 SoC")
-Suggested-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
-Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+Fixes: 757642f9a584 ("gpio: mvebu: Add limited PWM support")
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
 ---
-Changes in v3:
-- Accept DT reg windows other than 0xc0 bytes and derive max_register
-  from the actual resource size.
-- Move the regmap-only provider to drivers/soc/airoha/.
-- Add HAS_IOMEM to the selected EN7581 pinctrl dependency.
-- Include linux/ioport.h directly.
+ drivers/gpio/gpio-mvebu.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Link: https://lore.kernel.org/all/20261210074442.386124-1-shanshanzhang711@gmail.com/
-Link: https://lore.kernel.org/all/sashiko-outbox-260471@kernel.org/
----
- drivers/pinctrl/airoha/Kconfig                |  2 +
- drivers/soc/Kconfig                           |  1 +
- drivers/soc/Makefile                          |  1 +
- drivers/soc/airoha/Kconfig                    | 13 +++
- drivers/soc/airoha/Makefile                   |  3 +
- .../soc/airoha/airoha-en7581-gpio-sysctl.c    | 87 +++++++++++++++++++
- 6 files changed, 107 insertions(+)
- create mode 100644 drivers/soc/airoha/Kconfig
- create mode 100644 drivers/soc/airoha/Makefile
- create mode 100644 drivers/soc/airoha/airoha-en7581-gpio-sysctl.c
-
-diff --git a/drivers/pinctrl/airoha/Kconfig b/drivers/pinctrl/airoha/Kconfig
-index 0f0986c81219..172678e65d9f 100644
---- a/drivers/pinctrl/airoha/Kconfig
-+++ b/drivers/pinctrl/airoha/Kconfig
-@@ -33,7 +33,9 @@ config PINCTRL_AIROHA_AN7563
- config PINCTRL_AIROHA_AN7581
- 	tristate "AN7581 pinctrl"
- 	depends on ARM64 || COMPILE_TEST
-+	depends on HAS_IOMEM
- 	depends on PINCTRL_AIROHA
-+	select AIROHA_EN7581_SYSCTL
- 	help
- 	  Say yes here to support pin controller and gpio driver
- 	  on Airoha AN7581, AN7566, AN7551 and other compatible SoCs.
-diff --git a/drivers/soc/Kconfig b/drivers/soc/Kconfig
-index 483cbdcae153..5bf95fb61972 100644
---- a/drivers/soc/Kconfig
-+++ b/drivers/soc/Kconfig
-@@ -2,6 +2,7 @@
- menu "SOC (System On Chip) specific Drivers"
+diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
+index bfe4721eaa9a..0757a784b3a5 100644
+--- a/drivers/gpio/gpio-mvebu.c
++++ b/drivers/gpio/gpio-mvebu.c
+@@ -721,6 +721,7 @@ static int mvebu_pwm_get_state(struct pwm_chip *chip,
  
- source "drivers/soc/amlogic/Kconfig"
-+source "drivers/soc/airoha/Kconfig"
- source "drivers/soc/apple/Kconfig"
- source "drivers/soc/aspeed/Kconfig"
- source "drivers/soc/atmel/Kconfig"
-diff --git a/drivers/soc/Makefile b/drivers/soc/Makefile
-index 5a3efd68355c..af315899dfed 100644
---- a/drivers/soc/Makefile
-+++ b/drivers/soc/Makefile
-@@ -4,6 +4,7 @@
- #
+ 	regmap_read(mvchip->regs, GPIO_BLINK_EN_OFF + mvchip->offset, &u);
+ 	state->enabled = !!(u & BIT(pwm->hwpwm));
++	state->polarity = PWM_POLARITY_NORMAL;
  
- obj-y				+= apple/
-+obj-y				+= airoha/
- obj-y				+= aspeed/
- obj-$(CONFIG_ARCH_AT91)		+= atmel/
- obj-y				+= bcm/
-diff --git a/drivers/soc/airoha/Kconfig b/drivers/soc/airoha/Kconfig
-new file mode 100644
-index 000000000000..587f805026fa
---- /dev/null
-+++ b/drivers/soc/airoha/Kconfig
-@@ -0,0 +1,13 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+
-+config AIROHA_EN7581_SYSCTL
-+	bool "Airoha EN7581 GPIO system controller"
-+	depends on OF && HAS_IOMEM && ((ARM64 && ARCH_AIROHA) || COMPILE_TEST)
-+	select MFD_SYSCON
-+	select REGMAP_MMIO
-+	default ARM64 && ARCH_AIROHA
-+	help
-+	  Register the EN7581 GPIO system controller as a regmap provider
-+	  before the pinctrl and PWM child drivers probe. The shared regmap
-+	  uses a raw spinlock so it can also be reached from GPIO interrupt
-+	  callbacks on PREEMPT_RT kernels.
-diff --git a/drivers/soc/airoha/Makefile b/drivers/soc/airoha/Makefile
-new file mode 100644
-index 000000000000..2173aa01d0ff
---- /dev/null
-+++ b/drivers/soc/airoha/Makefile
-@@ -0,0 +1,3 @@
-+# SPDX-License-Identifier: GPL-2.0
-+
-+obj-$(CONFIG_AIROHA_EN7581_SYSCTL) += airoha-en7581-gpio-sysctl.o
-diff --git a/drivers/soc/airoha/airoha-en7581-gpio-sysctl.c b/drivers/soc/airoha/airoha-en7581-gpio-sysctl.c
-new file mode 100644
-index 000000000000..0223d2c28b3e
---- /dev/null
-+++ b/drivers/soc/airoha/airoha-en7581-gpio-sysctl.c
-@@ -0,0 +1,87 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Airoha EN7581 GPIO system controller
-+ *
-+ * Copyright (C) 2026 ShanShanZhang <shanshanzhang711@gmail.com>
-+ */
-+
-+#include <linux/init.h>
-+#include <linux/io.h>
-+#include <linux/ioport.h>
-+#include <linux/mfd/syscon.h>
-+#include <linux/module.h>
-+#include <linux/platform_device.h>
-+#include <linux/regmap.h>
-+
-+static int airoha_en7581_gpio_sysctl_probe(struct platform_device *pdev)
-+{
-+	const struct resource *res;
-+	struct regmap *regmap;
-+	void __iomem *base;
-+	resource_size_t size;
-+
-+	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-+	if (!res)
-+		return -EINVAL;
-+
-+	size = resource_size(res);
-+	if (size < sizeof(u32))
-+		return -EINVAL;
-+
-+	base = devm_ioremap_resource(&pdev->dev, res);
-+	if (IS_ERR(base))
-+		return PTR_ERR(base);
-+
-+	const struct regmap_config config = {
-+		.name = "airoha-gpio-sysctl",
-+		.reg_bits = 32,
-+		.reg_stride = 4,
-+		.val_bits = 32,
-+		.max_register = size - sizeof(u32),
-+		.max_register_is_0 = size == sizeof(u32),
-+		.fast_io = true,
-+		.use_raw_spinlock = true,
-+	};
-+
-+	regmap = devm_regmap_init_mmio(&pdev->dev, base, &config);
-+	if (IS_ERR(regmap))
-+		return PTR_ERR(regmap);
-+
-+	/*
-+	 * The pinctrl and PWM children fetch the parent regmap. Registering
-+	 * it here makes the lock type independent of child probe order and
-+	 * lets the GPIO interrupt callbacks run on PREEMPT_RT.
-+	 */
-+	return of_syscon_register_regmap(pdev->dev.of_node, regmap);
-+}
-+
-+static const struct of_device_id airoha_en7581_gpio_sysctl_of_match[] = {
-+	{ .compatible = "airoha,en7581-gpio-sysctl" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, airoha_en7581_gpio_sysctl_of_match);
-+
-+static struct platform_driver airoha_en7581_gpio_sysctl_driver = {
-+	.probe = airoha_en7581_gpio_sysctl_probe,
-+	.driver = {
-+		.name = "airoha-en7581-gpio-sysctl",
-+		.probe_type = PROBE_FORCE_SYNCHRONOUS,
-+		.of_match_table = airoha_en7581_gpio_sysctl_of_match,
-+		.suppress_bind_attrs = true,
-+	},
-+};
-+
-+/*
-+ * Register before the pinctrl and PWM platform drivers probe. The forced
-+ * synchronous probe type keeps the provider ahead of any child that can
-+ * create a generic regmap for the same node.
-+ */
-+static int __init airoha_en7581_gpio_sysctl_init(void)
-+{
-+	return platform_driver_register(&airoha_en7581_gpio_sysctl_driver);
-+}
-+subsys_initcall(airoha_en7581_gpio_sysctl_init);
-+
-+MODULE_DESCRIPTION("Airoha EN7581 GPIO system controller");
-+MODULE_AUTHOR("ShanShanZhang <shanshanzhang711@gmail.com>");
-+MODULE_LICENSE("GPL");
+ 	spin_unlock_irqrestore(&mvpwm->lock, flags);
+ 
 -- 
-2.43.0
+2.56.1
 
