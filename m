@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796992537;
-	b=o6FXLvxAdwI6FLWXpV26Ize1/HfY9cPFIcSiinK+ozI5QmxoJ7VjWbK06MxOmWKIPf5R
-	 5kVwOlOT9zSQHNmvYsi3sjrxoEXvw8mXg0Gcxfz/2ejSCt8D/7H0MHk0RLeiqv8pTzc5u
-	 r9sMlfuBRDvAbMwRoB2SrznhBPDnbCKtEKDYo1oqZpx9D8vzWL+MRUQHV7EtfLI3WitD2
-	 T/jxPumby6132wr2BUqb1v5qkwZumV5xf8UxbN3g2DwAb9oC7YAjM/xpDh+FD4+RJzBGL
-	 MlhFlgjmbYds/7Ns81O/QKUfVEhicRcxLNbdoAi2PoJ6Kaeik+YK8K8GI4Bnd8Jytlg==
+	t=1796993750;
+	b=dYyP9SWk7H1b8gu0rhgqVpsnEczmmOYlp4OpXHNfNvKNO3ZY/kYav58hn/eaGcD97k8v
+	 SW100AvOgszICXH4TuA483hdkh/YEtx9a1Fs2SdJl489rW2J5vAck7iLmYmNZlP9Zylso
+	 Nnr1Fj0dRYUc8u9vcMTydLBjhjD7MRgs2HpWDE0PNSsCbbI22NqITt9Wlbzjarzdi4F6A
+	 emBlxstFg7+ZnCtMc/HyFvkr4UQShK/8wDj/v06CNaghgCRpT4bLQxu1N9+uEMocb2tV4
+	 aPkzJP7YuuzFkeG1iXSpUf/zOhvTlA+vSMiGFVOkOhsslU6/OJetNAodwUpCT6gqvqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992537;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=mUCE7EcsKuYEMDM4vdOXkSYzwcvv5LUdlW2C9/ghz6E=;
-	b=PcOC2PkkK7Hvd50gktjKdq4n8DTZsWZE7DW7d9dDyO8vizXDeZdGCgOHQ75ZEfCa0b/Q
-	 4V4MBH6aKWnqva7Lr1+VMlLeSFOFKUIVKpHcXw/i6Tz3Q6zewjGhcp4HGzXwk4aTRJbCf
-	 LigqWDIbjMiKgX16VxXpuyLTwVwIpbSwWIEyZify9DQkguX2UmvWawwZMXQPanTrZw2GF
-	 J5KGUTQxUtVssh2sN70mi9F73WisXVWYKFqwhgrszr5D5NypQv2AZQFCgrUlZEB5LhQHx
-	 DYRx6mOZTtxl4mvZCym0UZMWlBv1CkOBxwBZbzSDgQoFoSf9aFYbuSczQXFRMDiY0kw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796993750;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer;
+	bh=8bDuX6GSuxWlyl7Sy9TqqNYIfoplTYZRmG65ZHRw59g=;
+	b=FNLZ90D9g7oTg6rbIRr74ZuACpBviIQiSzLkv3h92vzE5ABnNDrh64T3YDXMDswiB437
+	 1phOrRz7GMO75lMSAzFpyEPlh2M+smDah1B1zfDU0ytThPimqDl379+jLGl6lzjaY7L2l
+	 m9fzqh7ftpVxhu1cC4koMyHVwBas/NZdYBKaRoFGV5qCUzFuRzQIq8WR7KHBosv7fEZcx
+	 DTUSlGqVhBDKJJQG1k6b/Xh5rzBvK/zRMpFt61bxh6nL6zsvw2go6yr+t9jCA28/X0ONO
+	 QZMTiqBvTU9Q7kGT9+3BXUb9TetfniPrqHrPYBUe4VxGQRnXRB8Z2ltQzZw1oAojakw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P5eO9naP;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eCiTd1zt;
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C18BC606A32E;
-	Fri, 11 Dec 2026 12:35:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C18BC606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C575606A33F
+	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 12:55:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C575606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P5eO9naP
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eCiTd1zt
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f020d0169eso4394255ad.0
+        for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 04:55:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796992536; x=1828528536;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=mUCE7EcsKuYEMDM4vdOXkSYzwcvv5LUdlW2C9/ghz6E=;
-  b=P5eO9naP/YKblcqXTZ43MjlMle7uZywzGy1jKgN1/VHBz2l68cIDPg//
-   lMYEnj6NpN0NXCfEpoRHufa9KwO535nGnhRAaaPOfaXWJRVML1gLGpiDv
-   aGndhlJ9BLYjhLFPjcHgjPN6sZ/3yVWqw5lMKyWYl5/WooAXkQPP/4YMT
-   +50Mr+/ZwklMJFml8BXWwmf8ly5ELQAEeh1k/bm63OKy5nAyTpmtLTzJC
-   Car752t43WnTcGcF4YWuqZ0o6mcC65hkdQtz0FQbk8NO2sg+2aKyg3H72
-   89b9w7LrQnknZmhWiXHGBAUOlEfDf38Jq8N5l99HSsAKSG5xpS0oZwTk3
-   g==;
-X-CSE-ConnectionGUID: NUve+rvHQKigA6DVCB3s8w==
-X-CSE-MsgGUID: TFSKq9SzS+u4lsg81yBkZw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6084459"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="6084459"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 04:34:32 -0800
-X-CSE-ConnectionGUID: 9N906TvjTn2mjP3tNLad5Q==
-X-CSE-MsgGUID: sYQlFzReRwepLUUJNVRgKg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="7351143"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.222])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 04:34:30 -0800
-Date: Fri, 11 Dec 2026 14:34:28 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Javier MV <javiermv@gmail.com>
-Cc: correctmost <cmlists@sent.com>,
-	Mika Westerberg <mika.westerberg@linux.intel.com>,
-	dmaengine@vger.kernel.org, regressions@lists.linux.dev,
-	vkoul@kernel.org, linux-i2c@vger.kernel.org,
-	linux-gpio@vger.kernel.org
-Subject: Re: [REGRESSION][BISECTED] Lenovo IdeaPad touchpad does not work
- when idma64 is present in initramfs
-Message-ID: <axvt1Omu2s-thviH@ashevche-desk.local>
-References: <72c71247-8b54-4820-b25d-34f659e7f957@app.fastmail.com>
- <20260204153402.GR2275908@black.igk.intel.com>
- <0d13a547-5f4c-4d5b-83e2-3530469d36c1@app.fastmail.com>
- <20260205103129.GT2275908@black.igk.intel.com>
- <1654dd48-c86b-4756-82cf-d1fec5732d60@app.fastmail.com>
- <179648820320.14288.1822100622136732138@gmail.com>
- <axZ9L7RaWLgN6yt8@ashevche-desk.local>
- <179675379010.7778.4448134525128150564@gmail.com>
- <axhU0upicWj833pC@ashevche-desk.local>
- <CAG6q6aXQvkFjXvVHjy6ZfNCBjqOWKzB6hOx8WD31AoBcqm5S5g@mail.gmail.com>
+        d=gmail.com; s=20260707; t=1796993745; x=1797598545; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=8bDuX6GSuxWlyl7Sy9TqqNYIfoplTYZRmG65ZHRw59g=;
+        b=eCiTd1zt4o+b1GabH/uVS/2DT+5ZPLRj5VeBBZvnOKvbsDEubJmZEv1FTQyaPjT4Wn
+         Pu56F5xYFSPWDPZjOvH5iwzGGGkKiR7LJxuLL3Bp/10CHGkugloC1yATx+3XisXLsqSK
+         DFexC6JSvtHj5RvE8LNEEyKK3IJkIKnGYu7mPS1IzQrqcNdnBdoC37iOj2wToL1A6zmL
+         7LybIqersBvL8BaypW1mSVWK4g8/v23A+S85aOSRaQgf9JbJH0PwuSphxIOQJg1QbMSf
+         79dDzCydRwk8gDtEmpo6gLhcwzC8Y9NwUy8cWMp6OPUeD8ZYu0tK6rLC0WLgIe16ZMR3
+         WZGQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796993745; x=1797598545;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=8bDuX6GSuxWlyl7Sy9TqqNYIfoplTYZRmG65ZHRw59g=;
+        b=Ws3vWJDa6/qQ0CAOxsA86G+tTYg3XvjxdBbq6pBeTM+XOkPLVI5VH9ZkmWNVzpKFuI
+         C1rlkfQiI1vzVYR7Tx2RAwPNce1VOrqYU1NS7wuXgb6cD2bOpIFcvYQvkO/IECsFbd1T
+         MiwnHbQF7o5jZo5o3Fu2gHzkHd/432hakoxdc/G84boagkuoDzt1ijJQL1Vs1kblWjUd
+         k2vp238L3EebD6oeUA4JDCOqGPBJ69nes4nOmpN/h/+zIZCUmF2LjemlrHDXZMue8a82
+         JnkbRgBX/02iyiIX8R8L+pU/GSaayREJhjF2mLWyWfZI0/QJid5NGVrxDNmWptGgVJVG
+         F/7g==
+X-Forwarded-Encrypted: i=1; AL+hErEBqZCPuqTF0sR52Z2eHJqhIiVnY0N3qSql37JhpX9h19GqclL8OT1+4LIqxAcxY9uAqSgpQEWWMYGQ@vger.kernel.org
+X-Gm-Message-State: AB4q+uH91y/+E40uBWz3C2L1A5W/I5CBjsJ0gx0H8o3gcbRQrT45KloY
+	XPizVapgLhHgVq0e9l5fRqMWTMmqXjS3zZJSSGUVvyKZ/5QVWppy1JRH
+X-Gm-Gg: AZFdTZccOkcf11/vb1gAKhznRZjEW9pgQE5EvgUAgaJ6/d9zS5glEfwVK8nw9AtpHvw
+	RROUfCBFdwEtunvjF1gMRNYPU8x/YiIvaG7iPSRUc1X6UTCoHaT+L6IAEsMwe8RY5hnhRGRfVan
+	7sJ2pC+f/77lfu2DeEtYI5qBHrJ0sOvyrZx/qtIxtRIWzBEPe0PztFD7ZOPTLbbngGwND51RQLe
+	TVUjY0rwfQbNZac8UWxJDQJqPH7kTMAoRdSGIQeiLYubnRtGMM/VCqDCy+ZWQ4RJcau7LOJEDZs
+	RGREsYJVAyYv/NdXpCo67FFpjc1q0zITPyhMs7/FkRAls43gx/j//iO6gWpMPgsFDVv7s3lDPkV
+	xIMtmukUoJkNhACJh0oP8e0k8zHvrMeWVoeEWW5CNlodVUneRPjZJIqFTKUisZMJaLIYECg2mR+
+	xWPy6bYtvIohVmn7UPFQWnMZloT1tqbOfg++z3EfVvo71aBUai4U6zYo0WLjEuJIzlP5kAlWbeG
+	f7Ua9G7PfwS4oqs5au5asDzFT2Fyp67GJXSwcO7PImuq//OotdjvKeX4zwMnht+/XyvN0pZECKX
+	8k9aVi9pAPAI13x26yvSeSyHsocHAg==
+X-Received: by 2002:a17:902:b90c:b0:2f4:659:860c with SMTP id d9443c01a7336-2f47bb0ffabmr20751055ad.12.1796993744372;
+        Fri, 11 Dec 2026 04:55:44 -0800 (PST)
+Received: from [127.0.1.1] ([150.117.174.129])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9909d8sm17664545ad.29.2026.12.11.04.55.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 04:55:43 -0800 (PST)
+From: Gary Wang <is0124@gmail.com>
+Subject: [PATCH v6 0/3] upboard pinctrl support for device id INTC1055 &
+ INTC1057 & INTC105E
+Date: Fri, 11 Dec 2026 20:55:29 +0800
+Message-Id: <20261211-upboard-pinctrl-add-intc1057-intc105e-support-v6-0-fbc3c9808073@gmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -92,97 +92,83 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAG6q6aXQvkFjXvVHjy6ZfNCBjqOWKzB6hOx8WD31AoBcqm5S5g@mail.gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAMHyG2sC/5XNy2rDMBCF4VcJWneKZnSxnFXfo2Qh65IIEsvIj
+ kkJfvcqgYDxzrs5s/j+JxtDSWFkx8OTlTCnMeW+Dv11YO5i+3OA5OtmxEkjkoT70GVbPAypd1O
+ 5gvUeUj855Kr5HAHG+zDkMkEwTSd5QKGVZNUcSojp8e79nuq+pHHK5e+dn/H1/ZTEztKMQBBJE
+ NkWtdH+53yz6frt8o29SjOtdbVXJ+DgDG/aaKLSbdzqYq3rvbqoukEvlGs7S1JvdbnWzV5dVp1
+ TyxuMEhuvtrpa6YLv1VXVyVmUkncyKLfWl2X5B5lW22piAgAA
+To: Andy Shevchenko <andy@kernel.org>, Linus Walleij <linusw@kernel.org>, 
+ Thomas Richard <thomas.richard@bootlin.com>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Daniele Cleri <danielecleri@aaeon.eu>, 
+ JunYingLai <junyinglai@aaeon.com.tw>, Louis Chen <louischen@aaeon.com.tw>, 
+ BillyChou <BillyChou@aaeon.com.tw>, linux-gpio@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Gary Wang <is0124@gmail.com>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.13.0
 
-On Tue, Dec 08, 2026 at 04:41:38PM -0300, Javier MV wrote:
-> No problem
+Add support for "UP Xtreme ARL","UP Xtreme i14","UP Squared Pro 7000",
+"UP Squared i12","UP 7000" and missing groups and functions data for 
+INTC1055 & INTC1057 & INTC105E.
 
-While I'm still thinking on a better approach, can you test this one
-https://lore.kernel.org/r/20261211-pinctrl-intel-mask-before-irq-v1-1-362347f5f59b@gmail.com
-and tell if it anyhow helps in your case (it sounds familiar, but the
-case there is slightly different, I would like to sort out if these
-are for the same root cause)?
+Fix pinmux-select set CPLD GPIO OUT not function mode for I2C pins
+on the AANT0F04.
 
-> On Tue, Dec 8, 2026 at 4:04 PM Andy Shevchenko
-> <andriy.shevchenko@linux.intel.com> wrote:
-> >
-> > On Tue, Dec 08, 2026 at 03:16:30PM -0300, Javier MV wrote:
-> > > On Mon, Dec 07, 2026 at 11:32:31AM +0200, Andy Shevchenko wrote:
-> > > > On Sat, Dec 05, 2026 at 01:30:03PM -0300, Javier MV wrote:
-> > > > > Two things I couldn't verify, in case someone knows or can find out:
-> > > > > whether the ITSS inverts IRQ 27, which would make the idle line read
-> > > > > as asserted, and whether the firmware routes pad 82 to the IO-APIC on
-> > > > > purpose.
-> > > >
-> > > > You can add apic=debug to the kernel command line and check the flags.
-> > >
-> > > Thanks, I did:
-> > >
-> > >   IOAPIC[0]: Preconfigured routing entry (2-27 -> IRQ 27 Level:1 ActiveLow:1)
-> > >
-> > > The IO-APIC treats a low line 27 as asserted. With RXINV = 0 on pad 82
-> > > and the touchpad's line idle high, the line can only read as asserted
-> > > if the ITSS inverts it, so that step is consistent, even though I still
-> > > can't read the ITSS bit itself.
-> > >
-> > > > A missed one:
-> > > >
-> > > >  - Push OEM to fix the BIOS (unrealistic, I think)
-> > >
-> > > I gave it a try anyway. So far I know of three Lenovo product lines
-> > > with this storm on IRQ 27, each with its own BIOS:
-> > >
-> > >   - ThinkBook 14 G4 IAP (21DH), BIOS JFCN51WW, Alder Lake-P, FocalTech
-> > >   - IdeaPad Slim 5 16IRU9 (83FW), BIOS PFCN14WW, Raptor Lake, ELAN
-> > >     (correctmost's)
-> > >   - XiaoXin 14 IAH8 (83BF), BIOS LACN42WW, Alder Lake-P, ELAN
-> > >     (runzi.wang's report in this thread, 2026-06-27)
-> > >
-> > > The changelogs of the later releases (up to JFCN51WW, PFCN19WW and
-> > > LACN44WW) don't mention the touchpad, I2C or GPIO. I asked Lenovo on
-> > > their forum to clear GPIROUTIOXAPIC on the touchpad's interrupt pad,
-> > > and asked affected users to post their model and BIOS version there:
-> > >
-> > > https://forums.lenovo.com/t5/Other-Linux-Discussions/I2C-touchpad-fails-on-Linux-irq-27-nobody-cared/m-p/10056794
-> > >
-> > > runzi.wang reported that acpi_osi=Linux fixes it on the XiaoXin. On
-> > > the ThinkBook it changes nothing: pad 82 still reads 0x80100102 at boot
-> > > and IRQ 27 is still disabled.
-> > >
-> > > > >   - The same, limited by DMI to affected models, if a general change is
-> > > > >     too risky.
-> > > >
-> > > > Maybe. But it's already quite a long list of the machines and in some
-> > > > cases the IOxAPIC RTE is not #27.
-> > >
-> > > If Lenovo doesn't act, would a DMI quirk be acceptable as a stopgap? If
-> > > so, where would you want it, and what data per machine should I collect
-> > > from the people who report?
-> > >
-> > > One caveat on any fix in pinctrl-intel at probe time: on Arch-based
-> > > distributions pinctrl_tigerlake is a module loaded from disk. In my
-> > > failing boot it probed at 2.917 s and IRQ 27 was disabled at 2.980 s,
-> > > so the routing would be cleared only ~60 ms before the line is
-> > > disabled. It would only beat the storm reliably with the pinctrl driver
-> > > in the initramfs or built in.
-> >
-> > Hmm... This doesn't sound like a nice solution, but it might be the last resort.
-> > Nevertheless, I have one idea to test. Would you able to build a custom kernel
-> > with some patches I cook and give a try in different scenarios?
-> >
-> > --
-> > With Best Regards,
-> > Andy Shevchenko
-> >
-> >
+There are no compile-time dependencies for each file, all pin groups 
+functions data will forward to set default when pinctrl upboard probe.
+It shows an error when run-time dependencies are not mapping to right
+groups and functions.
 
+The pinctrl-upboard is provide additional driving power and pin mux 
+function through native SOC pins->FPGA/CPLD->hat pins for flexible board
+level applications. it's probe from ACPI device id AANT0F01 & AANT0F04.
+
+[1] https://git.kernel.org/pub/scm/linux/kernel/git/pinctrl/intel.git/log/?h=for-next
+
+Note: this patch must be applied to [1] for testing functionality.
+
+Signed-off-by: Gary Wang <is0124@gmail.com>
+---
+Changes in v6:
+- Remove Intel pinctrl patches, already applied in v5.
+- Separate pinctrl upboard each logical change into a separate patch.
+- Link to v5: https://lore.kernel.org/r/20261130-upboard-pinctrl-add-intc1057-intc105e-support-v5-0-2ca1440b4e5c@gmail.com
+
+Changes in v5:
+- Update the fix patch to use `if` statements for improved readability.
+- Link to v4: https://lore.kernel.org/r/20261128-upboard-pinctrl-add-intc1057-intc105e-support-v4-0-029071f417d5@gmail.com
+
+Changes in v4:
+- Add an index for ish_uart.
+- Update the fix patch using a better approach.
+- Link to v3: https://lore.kernel.org/r/20261126-upboard-pinctrl-add-intc1057-intc105e-support-v3-0-81d35c9ba246@gmail.com
+
+Changes in v3:
+- Update detailed description in the cover letter.
+- Update fixes patch detailed commit messgae.
+- Correct the I2C group mapping names for the UP Squared Pro 7000.
+- Link to v2: https://lore.kernel.org/r/20261125-upboard-pinctrl-add-intc1057-intc105e-support-v2-0-c8079f8f569f@gmail.com
+
+Changes in v2:
+- Add missing SoB.
+- Fix CPLD I2C pinmux-select by good method and update commit message.
+- Link to v1: https://lore.kernel.org/r/20261123-upboard-pinctrl-add-intc1057-intc105e-support-v1-2-f2322a91686d@gmail.com
+
+---
+Gary Wang (3):
+      pinctrl: upboard: fix I2C pinmux-select set CPLD GPIO OUT not function mode
+      pinctrl: upboard: rename a struct variable name adl-->upxadlp
+      pinctrl: upboard: add device id INTC1055 & INTC1057 & INTC105E based UP boards support
+
+ drivers/pinctrl/pinctrl-upboard.c | 111 +++++++++++++++++++++++++++++++++++---
+ 1 file changed, 103 insertions(+), 8 deletions(-)
+---
+base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
+change-id: 20261124-upboard-pinctrl-add-intc1057-intc105e-support-e87b40e13654
+
+Best regards,
 -- 
-With Best Regards,
-Andy Shevchenko
-
+Gary Wang <is0124@gmail.com>
 
