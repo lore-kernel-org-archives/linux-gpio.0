@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796995678;
-	b=VApcUufkAyyhY362VHOX1FswN6t3JwZBdCu9S4GCRD1wMrSayrB7HrnAoB5DaCOWJ9HN
-	 l3XIbXRgyrewlXeh7aQ1RafNRe99ns3I1+ks0fggBWh61zxe35K6CkT5Wd3rOIdx1u5b5
-	 KjA80qmzbsQv9tFn4hbjlFDxY/zoAvEL3lDSTr8dP09Z5JpKiD/J+bciT7oFLW46eQHXj
-	 ER/01fcQb9H8DplYbeBOlhVEfeuPdpdNoXqJD84uNS4jJIJbfnXBq3XXa5CmBmBcZ3H5X
-	 Hn7pQH55iJ3HOl8FyJO9BQSlSMzQOZgE6nXedw3nw9h8btb45dJagtXwHvEFcE2Va1Q==
+	t=1796995793;
+	b=R8BmHM3Ve04XwPposKR/LkgHqY6i+pbr2LtzFstNzHCzSx4JxzbzwZQa6KZhRwuxe0Rk
+	 mmneRPJrifWZZaDq3Bb24Z44TRfW0l7IXRfNW6bF7RfmnAk5P41PdQhysuRgwR9pouhUJ
+	 wb8ENU5H99vLqjcsLSW3Stz+k31rV6CGn8o4JvvYS3a12fEes4T3n5WeOVFSFdXLbPndT
+	 ANMS4KxcVrHqZay1ITRnEeQjCNZO7PLDX8SedZpxMQaW8L8bQry3OKGfvvostjQhi9nlY
+	 LzTjS7GrGtu4er3khCPQcVhegZOHXzxsv6XrGuuh8e1IB2pvnBepHSgPvDmGFMzElPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796995678;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=5tvhNJ84kjtpz4z9q0Gz3Rp94ZcL2v35CRfYpddPFoI=;
-	b=fhyeu+1vRjdDJZyV8N8Ehtl9ZG0M2XElvmo//bPyTGuvXmc0ick5fCyO9FYxzA5oCTw6
-	 8O4ziYscj44fttRLo7B6rcjGC5IrpMaMuTpespFtgp1h/3Iuwfy4+PECJMyxQQAOeLJGa
-	 K95CDLTH7dtVy5fQChIYQgEXRaJ1FkR+xVdE96sbzcD606NzLCEInnltMDJcpweYGm1Gw
-	 8/53hjBrGOEuZneaUul0Km9E0Z2EGZCrnp34Od9pAR7RyXkH9Cgc+44gO0NaTrt8GCEtj
-	 c6PKfRTnh58hQ3GOg9Z3M8M6SyUTRO13lPpjKkaC4zBOHX2WfnEWevqJtMdCl2A787g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796995793;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=bMX6X5x+EK0ovyDdy330INH3uw/YjXbfxQ2jj5v45bM=;
+	b=A+6OwJrNuB0fLVgM/PEFjo1EaaMevzqFJR4urHXsF0qNcFSm09xGkbHOeP6qWRQELLTe
+	 uaDLwKQQpMo4Wtlob4mm4FUSmJDeWmSDK3YEPHqOK39LUUgnHeOCqTazE7N+XQQEmfaPG
+	 XunNTLMs+EKZQH2n6ukdjQAtja4l2bi23hi+hlk4k5LDXr4geqvRrHLB4mx6Jz+ZaihvN
+	 id/PJC083obE5jOn7LlwpKKy26HZxXwsK7/vMtYlQdm7sjRCc3pkPBX/oI/5qVzIidAcK
+	 T3ab7dgw1ko7oaZicC6Y3nw4KUe4s/ctC1lbm/v2fzn0joW7CRFhvQbrG2EN5SaClzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="Ab/ZCSaq";
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MkvjcMqH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBC80606A695;
-	Fri, 11 Dec 2026 13:27:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBC80606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDA79606A335
+	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 13:29:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Ab/ZCSaq
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 709d029bb;
-	Fri, 11 Dec 2026 21:27:50 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	linux-gpio@vger.kernel.org
-Cc: Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] gpio: mt7621: install chained handler after probing the banks
-Date: Fri, 11 Dec 2026 21:27:48 +0800
-Message-ID: <20261211132749.1379614-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MkvjcMqH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 562B31F00A07
+	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 13:29:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796995793;
+	bh=bMX6X5x+EK0ovyDdy330INH3uw/YjXbfxQ2jj5v45bM=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=MkvjcMqH/Q87kLYRxVQW2T4VZd4pX5PuSSwBPXb/eowHKSAQEnRNHUcYDEOOJsilQ
+	 5S/0PmEJf6SNDHrJGEVvC6MsrJ7TstehNzuy9TcZzSkkhnUp78GGgVO/cXZTFMKB5M
+	 IW8A6kt6uuMiA6VoLgGlDBfNKQ8UlMgVljWuOxfib34JuLjzVSYf+XFU2EASHsc5Sb
+	 SujkKOafsHlYUfRIgz3EM+hnkafdwClM3zBObaV6nXkaF2Fk/AHIffrPzdHa4QhaRR
+	 Zi/tPh2n62+3amYc2YS4qvPa4tCv8EXS16/s31ZMt+lDxe1zxPmO09n1WXc1f3hUlU
+	 3zYXJADl5QGeA==
+Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3ae5ab4fcdcso8283751fa.3
+        for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 05:29:53 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEKpe2L3RhyU0ENtWHuv/i4eMUgCcv94pqemXDYBt0G3ykzPpYqGxeVJbTAamrDoNTONK9wcU6UjzYe@vger.kernel.org
+X-Gm-Message-State: AB4q+uHbZoWFaXMIB+cutXD5dxh3sXtfLnS84Talj30m/tze9uk9AW5Z
+	/5K3E4i7gnYLs6ZN9QP+ByQDwkAaPtFu5lQ+wjUsXM5O2fE97Czh/pvEz8oUdONUbZFbzyHVwGc
+	avWJCcgKDy7JGgOVE8pFL36JIFL5bCeU=
+X-Received: by 2002:a05:6512:6d5:b0:5c3:9f96:93b5 with SMTP id
+ 2adb3069b0e04-5c505525756mr662185e87.49.1796995792124; Fri, 11 Dec 2026
+ 05:29:52 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,80 +59,54 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26549e33203a1kunm9bbb8584def0e
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSh8ZVhoYTBpNGkNJTEoaTlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=Ab/ZCSaq3Cfn8oe0SRCYbip1y+I3j2IlrNqagn9mfmRLJ/Cpah1VgGN7nmpRFU/7RWd0VrRT1/binTtaNRpECBHLH+BSCFeHlM4/s78SqGZq6ausj3IrljmEwR6HY8Qd5KCeOjQKHZo0JOO/sKHVU8GWrNW9x4EHEPp+xWGkLIU=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=5tvhNJ84kjtpz4z9q0Gz3Rp94ZcL2v35CRfYpddPFoI=;
-	h=date:mime-version:subject:message-id:from;
+References: <20261210-lan9303-leds-feature-v1-0-9919377d2b93@bootlin.com> <20261210-lan9303-leds-feature-v1-3-9919377d2b93@bootlin.com>
+In-Reply-To: <20261210-lan9303-leds-feature-v1-3-9919377d2b93@bootlin.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Fri, 11 Dec 2026 14:29:39 +0100
+X-Gmail-Original-Message-ID: <CAD++jLn7SW3LkAnn1_QdQz-hO+zU+OtGKKKUnzLLdAL8=fh_kQ@mail.gmail.com>
+X-Gm-Features: Aa3M54o1fIdRk3Wx4vsE7g1ZHbaPTMWtl1DsSoIZ6tqEkqkcsgJ9xmSf5_csPCE
+Message-ID: <CAD++jLn7SW3LkAnn1_QdQz-hO+zU+OtGKKKUnzLLdAL8=fh_kQ@mail.gmail.com>
+Subject: Re: [PATCH net-next 3/4] net: dsa: lan9303: add LED support
+To: Paul Louvel <paul.louvel@bootlin.com>
+Cc: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+	Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+	Griffin Kroah-Hartman <griffin@kroah.com>, Bartosz Golaszewski <brgl@kernel.org>, 
+	Woojung Huh <woojung.huh@microchip.com>, UNGLinuxDriver@microchip.com, 
+	Maxime Chevalier <maxime.chevallier@bootlin.com>, Miquel Raynal <miquel.raynal@bootlin.com>, 
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>, Pascal Eberhard <pascal.eberhard@se.com>, 
+	netdev@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-leds@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-gpio@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-mt7621_gpio_probe() installs mt7621_gpio_irq_handler as the chained
-handler of the parent interrupt before mt7621_gpio_bank_probe() fills
-in bank->parent_priv for the three banks. If the parent interrupt
-fires in that window, mt7621_gpio_irq_bank_handler() dereferences the
-NULL parent_priv and the kernel crashes in hardirq context.
+Hi Paul,
 
-Keep creating the IRQ domain before the GPIO chips are registered,
-but install the chained handler only after all banks have been
-initialized.
+thanks for your patch!
 
-The crash seen when the parent interrupt arrives during the window:
+On Thu, Dec 10, 2026 at 5:55=E2=80=AFPM Paul Louvel <paul.louvel@bootlin.co=
+m> wrote:
 
- BUG: KASAN: null-ptr-deref in mt7621_gpio_irq_handler+0x95/0x2a0
- Read of size 8 at addr 0000000000000010 by task swapper/1
- Call Trace:
-  <IRQ>
-  kasan_report+0x96/0xd0
-  mt7621_gpio_irq_handler+0x95/0x2a0 [gpio_mt7621_ev]
-  handle_irq_desc+0x60/0x80
-  irq_work_single+0x94/0x110
+>  struct lan9303;
+> +struct lan9303_led;
+> +struct lan9303_led_variant;
+> +
+> +enum lan9303_chip_kind {
+> +       LAN9303_KIND_UNKNOWN,
+> +       LAN9303_KIND_9303,
+> +       LAN9303_KIND_9354,
+> +};
 
-Fixes: 0e024f58291d ("gpio: mt7621: be sure IRQ domain is created before exposing GPIO chips")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
- drivers/gpio/gpio-mt7621.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+This naming is really a big confusion for my head, can you use
+the infix _TYPE_ or _VARIANT_ instead of _KIND_? I think
+"kind" in anglo-saxon denotes something non-technical.
 
-Tested on a v7.3 kernel (x86_64, KASAN + LOCKDEP) with the unmodified
-driver built as a module and bound to a stub platform device (virtual
-parent IRQ, memmap register page). Injecting the parent interrupt
-between irq_set_chained_handler_and_data() and the bank setup
-dereferences the NULL parent_priv in mt7621_gpio_irq_bank_handler()
-(3/3 runs); with this change applied all three banks are initialized
-before the handler is installed and the same PoC produces no warning.
-Both builds are clean with W=1; checkpatch --strict passes.
+The word "kind" in german also means "child" and while I'm not even
+german this still confuses me, like "was it someones germlish
+version of child chip?"
 
-diff --git a/drivers/gpio/gpio-mt7621.c b/drivers/gpio/gpio-mt7621.c
-index e6a7f98656c8..2220649a7c18 100644
---- a/drivers/gpio/gpio-mt7621.c
-+++ b/drivers/gpio/gpio-mt7621.c
-@@ -359,10 +359,6 @@ mt7621_gpio_irq_setup(struct platform_device *pdev,
- 		return -ENXIO;
- 	}
- 
--	irq_set_chained_handler_and_data(priv->gpio_irq,
--					 mt7621_gpio_irq_handler, priv);
--	irq_set_status_flags(priv->gpio_irq, IRQ_DISABLE_UNLAZY);
--
- 	return 0;
- }
- 
-@@ -482,6 +478,12 @@ mt7621_gpio_probe(struct platform_device *pdev)
- 			return ret;
- 	}
- 
-+	if (mtk->gpio_irq > 0) {
-+		irq_set_chained_handler_and_data(mtk->gpio_irq,
-+						 mt7621_gpio_irq_handler, mtk);
-+		irq_set_status_flags(mtk->gpio_irq, IRQ_DISABLE_UNLAZY);
-+	}
-+
- 	return 0;
- }
- 
+Yours,
+Linus Walleij
