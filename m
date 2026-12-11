@@ -1,84 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797001599;
-	b=vE6Mi/ZOUtA5uFLK5xB34Ja8FyQlLE25jR+NEwu5QN8O2aaFI2vQO0YixdX/m9qvGHQq
-	 Y/elNiuoxCM5E9bpOp00qtD+NG0O1+1a9ub07sXXO2HWv/aMj/13SpNmEBJn3/vKms/xk
-	 nWeAmoxk9dXoKhqNnqxpPY77HmkDrMksrPx8nngE+XDa0CEvrB0CSIGJQjNpFN9luaa2L
-	 stfCvX8S/f9Un71JhhTulgbcnD6U4H2fhoyasRbeC1jNyj049kwOxepBi1AVkm8F8PTvz
-	 7kSpY61Bd5V1DvzzJ3j7vcUXh/3/x+qfKTAZkdfDicJH7N0kECNlia7lexqIXayS81w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001599;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=mkn8L56/A24tLKySagZo3m0aUxvpA3mQMLWJhJCc0+w=;
-	b=nLp4psHwulxLn2JqToTJVCf1P+s/8in66Ua7Cj0ly2Rj3DI7C0/tgG7a5tTilSvFIzEk
-	 lA7+A0WlCoITxbzcis81WewJ7hF9ptSRxK3OUQM7QPQv1Kfi7JA8mn7s7Rz8n5dGmKoZH
-	 Uu3rm/Z/v3I7LLMiampAAp41cfjK3C7R2I6l6yMORgeC8utLGxgPJ+JdYNAcqyXT5x95f
-	 na13A1WQUSm1qWabIgJSx+cNmPiIvrIeqa4oMfepGGN/Jy/a3bcIsd8BP4lfnwcbm0C7r
-	 UGbhsvsDC0qQKcVJl5gweXzJFt01ibu0bOxZRZy8/n+MR7xqmvcGRNNrqGLz2RzNgpw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S5nx6vbG;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.178
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797002542;
+	b=S27DMfLKqI7OYZPZnET2M6Vjc4tty5egg9TSIiREfREKNOAm4rGsb8FgL2F9YnJLBvRA
+	 zW5fe05gR6Xi+x5i7IEUccS8vSl2l/IVhfRjJPqmAJSNvNt1+w/I3T+fJMaAopkkg0mxq
+	 CCnpEHid78r24ark0g05pVoE0+/w2tbPfVNRo4T2Lv3HlH4uTZ4fh5Ja40krozsT1lCk0
+	 7W71YJov3QVpSKcx5qzzAsveAO/vuflb7PZRSodlfq0XmHDcodnlJjgutRNcO24YZ49db
+	 5DKDCl8y5uAm37D8YMHliUbgLR2kzIwt8Dsmx5NSTF8+Ua0X6wmq+dmXXlv9aw8Y36A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002542;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=mGx8iSV4qnGkCVAbrDNq5ZO92iYHkEOhTKW8NxpR5BI=;
+	b=LBoephadAM0B0Xh2hDQV+GD3nk5gFjyPud1UIo7s3VMBI1AlX3a6PW4BziqNliceYpIq
+	 KW2lkZL+HsFYqgyQNPLmNNWk7pTjBnXvCG39u5AHIfoNBCHVzgHs0y51hGTUnPe8VZzBF
+	 h/xnetc6Oohpb34LpGyMCHxNTqBSEByQgo78YpaxpvkgyAMLrtiBNShVRZqEalVhi+x6p
+	 UFvFUy0meYytEsq7UGwtWI/IETtkDt7gEaP3ySE2pBukOLTU7FIHuXrLEH3I04jW9QPei
+	 hoNL0vCovHcYDGLMVJdlrd1v1h4Ln1fU5/22D2WSpaodrrU81xh3+PFAUlgiO01uZZQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C6wYEweZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.178
+Received: from mail-yw1-f178.google.com (mail-yw1-f178.google.com [209.85.128.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29581606A329;
-	Fri, 11 Dec 2026 15:06:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29581606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35BC0606A31A
+	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 15:22:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35BC0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S5nx6vbG
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C6wYEweZ
+Received: by mail-yw1-f178.google.com with SMTP id 00721157ae682-8b0ca1ebc8bso7184627b3.2
+        for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 07:22:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797002541; cv=none;
+        d=google.com; s=arc-20260327;
+        b=o9eOogjOY6xku98az//mFBQptVpVNKGOPT+pW+3WDTKEHv/2IoGmKQb2ORbLWz0Rrj
+         F8KYZQJ0w7p3x1vVU1xnBxc5osEoe+OMy69/MU+KTg/Qf3G5+T6lhIyCv4lZnyw5sVok
+         ccXxquyiuX0ITuUiTVUBJMZ58XxJAt2h35EHSyKl9BkAKrbgXtNXvVfMKg8Okn+UXtov
+         7Uq2H2YYlrsjhmO6naim6BgokmGufIc1N1emL5dFgRgYTNnDvJhhYcuYXnK2JYvayDeF
+         VzuZA7yxf3O5RI2Wc+x+xDyIx52GXfuycWtbbbKoqEzXmrXa6kRngQYJSyL6hQpYF07l
+         0bsQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=mGx8iSV4qnGkCVAbrDNq5ZO92iYHkEOhTKW8NxpR5BI=;
+        fh=eQAU3v6aInaZePh7GW8hPvAtPLC8eExd+fuAhcdlJR4=;
+        b=EyKh6rjchCpQelhOW36bOBksGISopfXR52IqYQurJVZXcOQXrpYg+WkDTiKH3YAXt+
+         8DqgpcvDuRKwbnG77YuqhqTNpdFSvmQGh08A0DUWNBTo1L8fpnCIhBkpjy5DlfW/sc3w
+         k46I8dQ8XeyeiZlr6CTBVxUz+JZoJ5phTuYBVgKJnBXS6ryXf+AegvvAs4M8ULzdhudQ
+         vLBOhKz4/+s9rswlvXWRB4k2azc2oyuqV1LECO7Zd4yIC/b6NMNTbI8Cso56RqXl/NM+
+         WKKv+CmYOEPNzh5ZZH1tND3uuBt6x2CzDdviLeQ/rBXn/nrsKPu7gn+m/OkB+p+EoYbs
+         7FYQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797001599; x=1828537599;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=mkn8L56/A24tLKySagZo3m0aUxvpA3mQMLWJhJCc0+w=;
-  b=S5nx6vbGKIAgftXIpujgOhOknfGwdGLzCYc4NyNddgPiWfH5u5IK2nIH
-   dKxm8JhfsX8vbxgdhVP41OTzFSt35iXzt0ZcsTeMIlpux3lmH7IdyUke7
-   zA4lcSpnSal3L+K7vRoC3zPkagnktEBbOnwYziZS0xdzHGifU85WvFvTo
-   8ynca3OALydOeSWeT/MwUoW9meKRrghxfR9Y+Wz+EaFp4328+kkhfV5De
-   1mpq77zjckxw0HuMT/3CDrSRTE5IgNYoHbMTrQUveJhFcrGcuSQPCXVPB
-   bz6pwNvQAfuWtZNrT7XldGEWVP8u8I1o/jE9dslb+JXJLe6zOOT38UGtO
-   A==;
-X-CSE-ConnectionGUID: /NaArO4nSzGKWlWFG3OOuA==
-X-CSE-MsgGUID: mqjBKZ1YRYy3g2zDnJL02A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6097450"
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="6097450"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:06:38 -0800
-X-CSE-ConnectionGUID: B6mbpO19TKOzFRE5GQ7IJA==
-X-CSE-MsgGUID: 2N88BmZgQbiK+MPA8g3YeQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="16052990"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.222])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:06:35 -0800
-Date: Fri, 11 Dec 2026 17:06:32 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Alexey Charkov <alchark@flipper.net>
-Cc: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Emanuele Ghidoli <emanuele.ghidoli@toradex.com>,
-	Francesco Dolcini <francesco.dolcini@toradex.com>,
-	bui duc phuc <phucduc.bui@gmail.com>,
-	Potin Lai <potin.lai.pt@gmail.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-gpio@vger.kernel.org,
-	linux-doc@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 1/6] gpio: pca953x: Don't wait for the IRQ thread
- under i2c_lock
-Message-ID: <axwReOHVfbXb35LH@ashevche-desk.local>
-References: <20261211-pca953x-level-reenable-v3-0-5faa8dccbddb@flipper.net>
- <20261211-pca953x-level-reenable-v3-1-5faa8dccbddb@flipper.net>
+        d=gmail.com; s=20260707; t=1797002541; x=1797607341; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mGx8iSV4qnGkCVAbrDNq5ZO92iYHkEOhTKW8NxpR5BI=;
+        b=C6wYEweZ6DXZM07EnGp08nH4oohzkZGlXIidhwEwHrRxwINsBu5ePSLYipV3+RZdX1
+         ioSbIsXXkzlu/sjDBw/RXKpfeQ8hHhrcF2fEQD2sfkghIqtCi79npzpI8LmvKUuP9x3+
+         Pzxa/tEdubZ3YiL6KgaXZsdl+cfyMDDJKSbPntbGDiCHNxWSvavbzxapiq1te7MWiRWF
+         dFC+vtoL+kHRW38TqfoHwvIlNn6iqSLRTklG7k4sgbsun8vRFDdSY5wUkbAZrmeTj2v5
+         Pguk6BJLHuDCYrsu1mwjBPvSRS0JViFI6x6pZdAA+P2Z7ehfhf+t7O4vJFWVHApPKe7X
+         h1vw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797002541; x=1797607341;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mGx8iSV4qnGkCVAbrDNq5ZO92iYHkEOhTKW8NxpR5BI=;
+        b=t4G8NSsY3iSYd4t69e8csg0FnoSKXkOe7fBY2aAaVcKTeA/eHV87tUhzJHjm3yd3NH
+         W5CzF+GPLym2VToTcLP0bpq+M0zVEiXZEoM6JWZRviD5UUBk7hbS+9xIo+ArzumFlsq2
+         e+w6Cd+whgiEacKmVxPsxKpwNRNQ0Cnjk52fHHqdIWmCVTuR6cgZBGh/vUrNMUwouPs2
+         FH+QyQLgOHJaAv15KtBfNi/8D+duBtB+xBypPV2Gmun9qzWxzafHvnL8irHTl0uDT3Nb
+         4ElUgrhMRcdw1+goH57FW7cjkWI/HvkVtRiCv1fYOc+lYGhdXa0UjYoMnNPfMoiVRZ7z
+         /oUA==
+X-Forwarded-Encrypted: i=1; AL+hErGUrAkgSG2Sise7RjP5rgzD8xA+TSSdnwa5NZhnaU7zrnNA+Ah1YYyCg0BBGlghjT9+n4yHRpbD8vf9@vger.kernel.org
+X-Gm-Message-State: AB4q+uGuOBVnZYnXzryKxOpo3uBUFRcknYqqAjRkQApwI+5x0WPmgxhD
+	jCSyT/rO+Q0njUkLuo1luVTwLyc6ssCM+WUOxBoojpf1jbCT+pAxG1mGp99aeRtZ0QGIXeKqkq0
+	/HvQJFHxs5vOKpyqV5CxMrFdCJRqy1rA=
+X-Gm-Gg: AZFdTZeMg5qj1BqfziGJDMlQrG75sjCbAe1Sw6h83wgVVyK5S+r9GNzJuXT5QTI1HhC
+	l2Wi25XDs4yopSUpjNmgZk4plIUeYpWORD9U0wSWeMcwNiwHNKpuOQUcCiPu9E5w+t/R0TvJ/Gb
+	Vkei6eyaZjmKYL+XP2o3w0QHlwbSX0lARKeEfcBpow+r1efhGUtigX9xc44YhXtzH0M1e0KqV7T
+	dEBzntVFLk+HULl5Dk0En0DDzJMUVbfEfGQmtM3vWTq+q0Q/tziONpaLnaBttCsKOFDmQiY3Ejz
+	Ta5HVN8BJrthyxP3SOjG5hc2G4xOD0tPT1UGvb8iPId9Y0+2iDkhJ3iFFPtuBVemmNTSwrxlWVx
+	sSdHXbqBNZFmqHZU9Iy2RBlTY4fo8gJQ6K+x3UQY=
+X-Received: by 2002:a05:690c:85:b0:8b4:c1ef:9666 with SMTP id
+ 00721157ae682-8b75eb0d742mr20501007b3.56.1797002541258; Fri, 11 Dec 2026
+ 07:22:21 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -88,92 +104,100 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211-pca953x-level-reenable-v3-1-5faa8dccbddb@flipper.net>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+References: <20261211-pinctrl-intel-mask-before-irq-v1-1-362347f5f59b@gmail.com>
+ <axvppZgAWk_MKeil@ashevche-desk.local> <CANRTNrM2gzqBQnA4wA8Cmm-X9v+zfGyMJVtSWs4A_DonLUQCkg@mail.gmail.com>
+ <axwNr4B9ciab97UQ@ashevche-desk.local>
+In-Reply-To: <axwNr4B9ciab97UQ@ashevche-desk.local>
+From: Timur Mirzoev <timurholcim@gmail.com>
+Date: Fri, 11 Dec 2026 19:22:10 +0400
+X-Gm-Features: Aa3M54r9pVXseWVxScqrg5EH295P1zuRzEvQ9w6vOGb3icOAA_So6KEk_1-OLAw
+Message-ID: <CANRTNrOFiz+DRtuN5cijz53SMhUV7yBZEqfegLY4rFyGFNwV9Q@mail.gmail.com>
+Subject: Re: [PATCH] pinctrl: intel: Mask and clear interrupts before
+ requesting the IRQ
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Mika Westerberg <westeri@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
+	Linus Walleij <linusw@kernel.org>, linux-gpio@vger.kernel.org, stable@vger.kernel.org, 
+	mika.westerberg@linux.intel.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 11, 2026 at 12:39:32PM +0400, Alexey Charkov wrote:
-> pca953x_save_context(), and pca953x_restore_context() when the register
-> sync fails, call disable_irq() with i2c_lock held. disable_irq() waits for
-> the interrupt thread, which takes i2c_lock to read the inputs, so an
-> interrupt that comes in between the two deadlocks suspend, or a resume
-> that fails to sync the registers.
-> 
-> Disable the interrupt before taking i2c_lock on suspend instead, and
-> enable it on resume only once the registers are synced, so that a failed
-> sync leaves it disabled rather than disabling it again. It still stays
-> off for as long as the regmap is cache-only, and a still-asserted
-> interrupt cannot keep the thread spinning on unreadable inputs before a
-> failed resume disables it.
+On Fri, Dec 11, 2026 at 04:50:23PM +0200, Andy Shevchenko wrote:
+> Can you review and possibly test this one
+> https://lore.kernel.org/linux-gpio/20261126104936.GO191152@black.igk.inte=
+l.com/
+> ? It sounds like the mitigation to the issue you described.
 
-...
+I had a look at it.
 
-> -	guard(mutex)(&chip->i2c_lock);
-> +	scoped_guard(mutex, &chip->i2c_lock) {
-> +		regcache_cache_only(chip->regmap, false);
-> +		regcache_mark_dirty(chip->regmap);
-> +		ret = pca953x_regcache_sync(chip);
-> +		if (!ret)
-> +			ret = regcache_sync(chip->regmap);
-> +		if (ret) {
-> +			regcache_cache_only(chip->regmap, true);
-> +			return ret;
-> +		}
+As far as I can tell it addresses a different problem: it lets
+wake-capable _AEI events run their handler during s2idle and only
+wakes up if the handler reports a wakeup. It does not change when the
+_AEI interrupts are requested or freed relative to the parent handler,
+so it does not close the probe window I described. It also does not
+change the probe order in pinctrl-intel, so a stale pad left enabled
+by firmware is still dispatched to a NULL domain before the GPIO chip
+is registered.
 
-So, this can be written in more traditional pattern
+The new path is not exercised on this machine (no _AEI events are
+requested), so a test here would only show that nothing regresses. I
+can still run it if that is useful.
 
-		ret = pca953x_regcache_sync(chip);
-		if (ret) {
-			regcache_cache_only(chip->regmap, true);
+One note on the patch itself (I may be missing something):
+pinctrl-intel enables wake on the parent IRQ in ->irq_set_wake() and
+requests it without IRQF_NO_SUSPEND. When a pad fires during s2idle,
+the armed parent IRQ is then recorded by pm_system_irq_wakeup() and
+intel_gpio_irq() does not run, so pm_wakeup_irq() returns the parent
+IRQ rather than event->irq and acpi_gpio_irq_wake() would not match on
+Intel without a change like the pinctrl-amd hunk. Mika, is that
+intended?
 
-First question: do we still need this since we don't call disable_irq()? Is it
-just to restore from previously marked dirty cache?
+Separately, Sashiko found two windows in my v2 [1]: _AEI pads can be
+unmasked before intel_gpio_irq() is installed at probe, and on unbind
+our handler is freed before gpiochip_remove() masks the pads. Both
+could in theory get a shared parent IRQ disabled as spurious. The v1
+approach (mask and clear before requesting the IRQ, original order)
+has neither window. Would you prefer v1 (optionally without
+->init_hw(), which then becomes redundant)?
 
-			return ret;
-		}
-		ret = regcache_sync(chip->regmap);
-		if (ret) {
-			regcache_cache_only(chip->regmap, true);
-			return ret;
-		}
+[1] https://lore.kernel.org/linux-gpio/sashiko-outbox-263724@kernel.org/
 
-And second, with this, better to split the whole body to a helper and call it
-here as
-
-	scoped_guard(mutex, &chip->i2c_lock) {
-		// find the better name
-		ret = pca953x_restore_regcache(chip);
-		if (ret)
-			return ret;
-	}
-
-> +	}
-
-...
-
->  static void pca953x_save_context(struct pca953x_chip *chip)
->  {
-> -	guard(mutex)(&chip->i2c_lock);
-> -
->  	/* Disable IRQ to prevent early triggering while regmap "cache only" is on */
->  	if (chip->client->irq > 0)
->  		disable_irq(chip->client->irq);
-> +
-> +	/* Only now: disable_irq() waits for the IRQ thread, which takes it */
-
-s/Only now/Lock now/
-
-> +	guard(mutex)(&chip->i2c_lock);
-
-+ blank line here.
-
->  	regcache_cache_only(chip->regmap, true);
->  }
-
--- 
-With Best Regards,
-Andy Shevchenko
+Thanks,
+Timur
 
 
+=D0=BF=D1=82, 11 =D0=B4=D0=B5=D0=BA. 2026=E2=80=AF=D0=B3. =D0=B2 18:50, And=
+y Shevchenko <andriy.shevchenko@intel.com>:
+>
+> On Fri, Dec 11, 2026 at 06:31:07PM +0400, Timur Mirzoev wrote:
+> > On Fri, Dec 11, 2026 at 02:16:37 PM +0200, Andy Shevchenko wrote:
+> > > Can't we simply register an interrupt after the GPIO controller regis=
+tration?
+> >
+> > Yes, that works and it is simpler. Once devm_gpiochip_add_data() return=
+s,
+> > the IRQ domain exists and ->init_hw() has already masked and cleared
+> > all pads, so the stale interrupt from firmware is gone before the
+> > handler can run. I tested it on this machine (warm reboots with and
+> > without prior dGPU load, plus s2idle suspend/resume): no NULL-domain
+> > dispatches and no hangs.
+> >
+> > One difference I see: pad interrupts enabled during the registration
+> > itself are enabled before our handler is installed. When the driver is
+> > a module, gpiochip_add_data() requests the ACPI _AEI events right away
+> > (they are only deferred before late_initcall). If the parent line is
+> > not shared, that is harmless, it stays masked until we request it. If
+> > it is shared with another controller that is already up, an asserted
+> > level-triggered pad would be unhandled until we request ours. The
+> > window is short, so I don't think it matters in practice, but please
+> > tell me if you see it differently.
+>
+> Can you review and possibly test this one
+> https://lore.kernel.org/linux-gpio/20261126104936.GO191152@black.igk.inte=
+l.com/
+> ? It sounds like the mitigation to the issue you described.
+>
+> --
+> With Best Regards,
+> Andy Shevchenko
+>
+>
