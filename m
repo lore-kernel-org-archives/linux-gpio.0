@@ -1,78 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000628;
-	b=cQRqqn2vWB+JLTLMt2vyqkmEkPiD8lNKtOCjjW86riUX32L77J6c5DNn684oIewsO7t9
-	 LoV9KAULDDJ84kUXmbkWKci0MWgpPrIyDzYWS93Ed8qPUaxMnI2XC5m48dDNhrKVlOqoG
-	 8ZD7Ay1DzkpENqsyvx/uBeeOFkthokPdHZ9diOy2sqkJSvJklzEL0kfxTLWuLnwsN6XpA
-	 v1FwoDUi6/+AuI7g2GG6rBsIrI5+mzbI4MKjbrBEp6MCI1smbyHalE8BWp6lKVMri25Do
-	 vScVYeYTDaJ0Ma1WulOobPMduKJx5mFGOqIlVCsgQ0IhTGDmNoSfuaaH+K2w0gV/A8g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000628;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=C12xFnIOK1p3F6Ik/TBWMVNOyPK4HfTTl4sPD39aLBc=;
-	b=UNzaTn/1a/dpn1OVU/xJKiOxNxgHiw6mAN/d4orj7ez6Z5kqIgM2/AkWgLJfzDGrYscY
-	 iiycMzVge8GjjqrYGK/NpxvgSvD8ni72BEUIkDOiLxzMOKKV4dSOD9ccWeAmYKriQlFn5
-	 TDdP89wu7uVMXvK73ZLkehLyLKarbgbl2V1hBwR2yhZrTqdZ8Aic96hHhW72IYQgfhsx3
-	 8JXVBc3G7IYXkzGZ70JpQUz38r++ignknlgBG6i9O70qQe/HZd9cpSfMhywXRcEhWZW5D
-	 ofkUiefLKbITnuURDXGaEM+oruolCrZ6kNuvofCRM5xLQ4Hos8NdbtclwDf1GqXPlTw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=X7KzrXAu;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797001237;
+	b=qv40z3CaXdqCUKSJUjnxWIihkXIgKnVvWou/LDs+9JFoKY6BblBp2iDeZDjNOidqsWE7
+	 bCprO79IRG7UiJPJ//eiCuVYoMoVoz9ywgi6HNRc8ST0SQaq2XWIl5cb7FS6D0AexL918
+	 b8yaAsXjgQWoNfAD9PacF6cORcTu5OKS1rMe29pNX2SCCLgG4gOAE0qWRk9+ZQDGMdyz2
+	 s9HVKf8jsuQD90VNtnboU4YThxT2db4nYXe+1mkmcP5WSX/b2c3gwJeICllewFyDRak+H
+	 IGUpujQQBO4GFXXpOppMvu/mwqI+eWYU1UXZvmtmZ3mj2R02iDsJm1trmvNvPGT9xQg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797001237;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=qXstZVWtG8eD+329nRPIq23O/W6zVbnPGDHA0o/sBmw=;
+	b=gG6VWMAE5Ymj+aufr+I0rZ5t4uSfD1r3rYJbn32cH30ybhE2Ltj/4VqdNU04mF8GDikO
+	 mllEzN4Ovx4Yji4aN9NpMIjB6K6PgGq0Vo9bpopO5SaxMdQkM9BBlGR672GKneY/qSRtN
+	 xmAxYxa5n+Wwo2lIO6bVuHr7bB4zSD7Wf0mFAgD+Mv79/OUB+E00Tn3dSx8abiorzg3zS
+	 0ZN7/s+igufmoyH5FkOgVxBh/zqKQ5S44CSPUtkgijIyge1ZKdeHYUWyRqYB97TeG/hWu
+	 /UT2H3zxdqDFIui0ub9DxwsZ4XfgrPGUS2mQm7BQClB9HOTPoPLY2Qx+5CZvYWI1c1w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RphYzLny;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E139606A31A;
-	Fri, 11 Dec 2026 14:50:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E139606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4095D606A684
+	for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 15:00:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4095D606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=X7KzrXAu
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RphYzLny
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f11330e550so5785945ad.0
+        for <linux-gpio@vger.kernel.org>; Fri, 11 Dec 2026 07:00:37 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797001237; cv=none;
+        d=google.com; s=arc-20260327;
+        b=JDwgf35Opnof7DsRsy/FO+ae2OB54msq6eU6qIsAT5sfHmm1K8icbRjMwCp8UWlxwZ
+         lx0uYsiFWEbAMkpij8+DwIqSTWjTphn3QvE8+UD65MqwXvH2vITqvjNlHFDvSEn0RJ1e
+         8kcVM9F5iVa3Nzbf2wpb4I37LiUkYifuozFYOjrXEFy1BJhAfKBNGBtvA3UwTPVseDDb
+         uMIJDAiiglt0GEAPY7zB+4MNcuOkLsyok61WzZyyWC2RxCzXZymcmxWLLFm0One5RVlc
+         b5dGPP7vtbcYCfCWEoqO4vzXzcSZd40qkgjdiSbb/xDyzkm+pK2VbLJoj18CO/qOaULY
+         9FDQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=qXstZVWtG8eD+329nRPIq23O/W6zVbnPGDHA0o/sBmw=;
+        fh=uUYppxjArt672k6TpKBRT2i2samRISucztP1UbcWCTk=;
+        b=SB0GnmNJ2EJiD1J8CWJ7ZkVdcA4GTUHetrQ9kdFENEU0RPXSgzYqZswgvyuCC8/ttz
+         6EaQWAeIsRfPn02UI3mVcUjp69n+N8k+cc2IPj6pvRTthPM/ja9R2so0FkBlZhA3qbpx
+         kZ12sRXYNAYrbjjSoYPV15u+mVXtnP7s/pxXaUgJh+IuupDHN3VAgg3Giewbw1wat6lF
+         608PtimcBbjEAmnTNjhJrUUX+4Kn69+dSBAGKpedTCNw40IPNzproc6T8CRAt3Rm/4tr
+         8VKsrqkx9LDFEJCr81NIIw2sY0DNOBlRyL76gNHqIyfFnRzkAi2FsVK91958F/yBGMdN
+         MD8Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797000628; x=1828536628;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=C12xFnIOK1p3F6Ik/TBWMVNOyPK4HfTTl4sPD39aLBc=;
-  b=X7KzrXAugBMWrfh2wNSqvfPJRQyH3/+uCNTKm38rvPUg9qNZ2c2xP4Y2
-   kxOoGVD4ypYFIWXsthzCeHDOXlAIyLFw4eH7cUGaVutdxtobAQHSwbbx5
-   jYe6dlMpwa9SEp3WbUyL4N2RlhUWMlvVkKn4S2jFGIW2Dk9NSlf1u4v46
-   vblDtC+9zKT8U8jq6P9wUJYWqheGGiXG74iVdz5VlBIoPKaL+H4oftQkp
-   u6eo9xlf3RC04Cy8ivm1Q/GZfPGy4L3lJPiwUURU8QcvU8x9ilfaK0ZtD
-   07FvJJ+zQQR8NbiHQgQ+JvMBzTDo0EztAWbDYUYC/7cWGtuCLZx8++qqr
-   g==;
-X-CSE-ConnectionGUID: Viu94hVLSBuW0l3VqPLTlA==
-X-CSE-MsgGUID: TAuMY4eBTNeHDZ1Ujm63RQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6020023"
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="6020023"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 06:50:28 -0800
-X-CSE-ConnectionGUID: vXEbWeu1Sv6bkQMoLushyQ==
-X-CSE-MsgGUID: TcpU2VMSR7+u7LglvE80Ig==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="15772048"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.222])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 06:50:26 -0800
-Date: Fri, 11 Dec 2026 16:50:23 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Timur Mirzoev <timurholcim@gmail.com>
-Cc: Mika Westerberg <westeri@kernel.org>, Andy Shevchenko <andy@kernel.org>,
-	Linus Walleij <linusw@kernel.org>, linux-gpio@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] pinctrl: intel: Mask and clear interrupts before
- requesting the IRQ
-Message-ID: <axwNr4B9ciab97UQ@ashevche-desk.local>
-References: <20261211-pinctrl-intel-mask-before-irq-v1-1-362347f5f59b@gmail.com>
- <axvppZgAWk_MKeil@ashevche-desk.local>
- <CANRTNrM2gzqBQnA4wA8Cmm-X9v+zfGyMJVtSWs4A_DonLUQCkg@mail.gmail.com>
+        d=gmail.com; s=20260707; t=1797001237; x=1797606037; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qXstZVWtG8eD+329nRPIq23O/W6zVbnPGDHA0o/sBmw=;
+        b=RphYzLnyPnH9gN1oHnxcpFDuhYm4mqqg1+WAkid+LA/7ANNG+TSGopqU96MqIjg9HB
+         2cYS5245tJ0VZ1u2TkT/r0mkhReOSEpE5MPZQ1gULYlQ6k082EN7gAGXaFMJe6jlkxuJ
+         GwEp4+mrQ3l8SUCRlJG657iRtbgxGefWVmgcwnFB9k7SpqIfdkt0blwLGyQQz5JxNEtp
+         MYbiV/Cpnf1WiaMfCe3LOEC4NuqYoIIg/yQvo/eloviqHR6+AwDS5TWRGBDDYDb0VNP1
+         ROotaA+pIXJ96wQFAWVz/lps4YiJCcElnwjssvPbhNJ9ziAxhCkDxIMm05td/Jzo2lAn
+         Z2Ng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797001237; x=1797606037;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qXstZVWtG8eD+329nRPIq23O/W6zVbnPGDHA0o/sBmw=;
+        b=McSKiqLGFf+wMeVHiWDN2QcAOfUkyB8kc6cauyN+FPvreiqV7BL65wvHMtF011jlqa
+         VpoL1FNGpv60H4jPnWgwqdZ6b/XJOPB5FIlZTwltdv4T2iONI0S7xtlNPYKaKmwS9oNJ
+         WNOVcYDJUa5oc7D8nDCxmIlekR0ZxqixfwqqtIKYk30tAo69INSdnd8vdknL3DdaE/uF
+         xNxBjvi6BQCBwcEmrBiaj0LWqboqA3FbD+ccAuV5zGxq1aM3N6g5z4Zy8xYmiFvsV6+8
+         iavdMwOU2uGKNSty9vXkIpKADbLzJfvDJckQJCZVV73W4H3y3vf1J2hshYtcdEx0i2wv
+         iUag==
+X-Forwarded-Encrypted: i=1; AL+hErHe8B8FOMI2pbtc1xESeuffiimWmmN33jYK9VYRtDXETPtEGJ2fLEIzToQy27EHEw3GrFh+0W1e1DWR@vger.kernel.org
+X-Gm-Message-State: AB4q+uEbs1ivLmU5EszCb8S5t6L7cnGP59eH1GBO/Uzi8omJtSy1FGrO
+	V9sMSDNcXsci1praAoOakpLOxnUaIPEihsRrtIFN+ZP2gOYRr/w96H6W5cPAN8dHLVz6UDtCnZX
+	QZz1d47fpY6ACO11TIxuBgAYyn/uKtIk=
+X-Gm-Gg: AZFdTZcaxrA5eVQ0WHz4R3kaowytZ/R43p0H7MHyhokJ/ga6keBYn2rRnujqaA1zqvK
+	Myu2CcIy+p6Zoe6C8GQgR0NqmxzKuRKCsg7p15bjD3y2wlftGsChHKIBoBn1Oc/IJA8FzNkLRoX
+	8QNvI+OgfcvMpAvnbt95XlW4d14zkXizUuVX/6n6feQxh21z0nRnQxamSJYTY2tc4okvOLV9XvT
+	PjiBsD45CUkBLn2ZxeaoR3UYSudOs5PrpXhkuAy1ntmv5cwZhL3oG3eZgxZgagqX89e1ypTT+X8
+	c2PgzeltGuaDHRR7e09qff3GTecPQ+DZdJ61qajb2dh02Ej1rrx9XLc1UNsJeFQRyS5FyJ3wol5
+	DZomh+aR0mc6n0M7dw+d/RBJBcOz1RnJ4k+7dMlZigS0khgnO/kYDH1+buFLiVGw7wGtjX8nylo
+	vy80h1/V0ChMja
+X-Received: by 2002:a17:902:cf4a:b0:2e9:4175:3065 with SMTP id
+ d9443c01a7336-2f47b59a41amr33430595ad.4.1797001236353; Fri, 11 Dec 2026
+ 07:00:36 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -82,39 +105,66 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CANRTNrM2gzqBQnA4wA8Cmm-X9v+zfGyMJVtSWs4A_DonLUQCkg@mail.gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+References: <20261210182619.377618-1-pmazzini@gmail.com> <CAD++jL=C5ygECzaQ=VK8OTpnDt+dtjvw=FnzpOP0YuzDn6jvTw@mail.gmail.com>
+ <CAD++jLn=iwGBV9OJiU485FzdpzQbuOEf8hu6A85NzEwWnwjqYw@mail.gmail.com>
+In-Reply-To: <CAD++jLn=iwGBV9OJiU485FzdpzQbuOEf8hu6A85NzEwWnwjqYw@mail.gmail.com>
+From: Pablo Mazzini <pmazzini@gmail.com>
+Date: Fri, 11 Dec 2026 15:00:26 +0000
+X-Gm-Features: Aa3M54qDVwpvd2aI_FGf3sqMFvgVwRFqIFo64t6d5RKl9c2VUfEniEPkBsndBtY
+Message-ID: <CAAxh=ju7vNgcDOCcNF6fr0bOUyy8TFfuEcH8-qKm3MBzJVerEg@mail.gmail.com>
+Subject: Re: [PATCH RESEND v5 0/3] pinctrl: sunxi: number the IRQ banks from
+ the first one that has IRQs
+To: Linus Walleij <linusw@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
+	Andre Przywara <andre.przywara@arm.com>, "Alastair D'Silva" <alastair@d-silva.org>, 
+	Norman Herms <dockseed@proton.me>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 11, 2026 at 06:31:07PM +0400, Timur Mirzoev wrote:
-> On Fri, Dec 11, 2026 at 02:16:37 PM +0200, Andy Shevchenko wrote:
-> > Can't we simply register an interrupt after the GPIO controller registration?
-> 
-> Yes, that works and it is simpler. Once devm_gpiochip_add_data() returns,
-> the IRQ domain exists and ->init_hw() has already masked and cleared
-> all pads, so the stale interrupt from firmware is gone before the
-> handler can run. I tested it on this machine (warm reboots with and
-> without prior dGPU load, plus s2idle suspend/resume): no NULL-domain
-> dispatches and no hangs.
-> 
-> One difference I see: pad interrupts enabled during the registration
-> itself are enabled before our handler is installed. When the driver is
-> a module, gpiochip_add_data() requests the ACPI _AEI events right away
-> (they are only deferred before late_initcall). If the parent line is
-> not shared, that is harmless, it stays masked until we request it. If
-> it is shared with another controller that is already up, an asserted
-> level-triggered pad would be unhandled until we request ours. The
-> window is short, so I don't think it matters in practice, but please
-> tell me if you see it differently.
+On Fri, Dec 11, 2026 at 2:05 PM Linus Walleij <linusw@kernel.org> wrote:
+> BTW I queued patch 3/3 with the DTS fix as well, I suppose this is what
+> you want
 
-Can you review and possibly test this one
-https://lore.kernel.org/linux-gpio/20261126104936.GO191152@black.igk.intel.com/
-? It sounds like the mitigation to the issue you described.
+Yes, thanks.
 
--- 
-With Best Regards,
-Andy Shevchenko
+Pablo
 
-
+On Fri, Dec 11, 2026 at 1:05=E2=80=AFPM Linus Walleij <linusw@kernel.org> w=
+rote:
+>
+> On Fri, Dec 11, 2026 at 2:03=E2=80=AFPM Linus Walleij <linusw@kernel.org>=
+ wrote:
+> > On Thu, Dec 10, 2026 at 7:26=E2=80=AFPM Pablo Mazzini <pmazzini@gmail.c=
+om> wrote:
+> >
+> > > The DT pinctrl helper numbers the first IRQ bank 1 on SoCs without
+> > > PortA. The A523 got a DT interrupt for its unimplemented PA bank to w=
+ork
+> > > around that, the A733 would need the same, and on both PK is written
+> > > past the end of irq_array.
+> > >
+> > > Number the IRQ banks from the first one that has IRQs, map them to th=
+e
+> > > hardware with irq_bank_map on the A523 and A733, and drop the PA
+> > > interrupt from the binding and the A523 DT. The B288 (IRQ banks on PB=
+,
+> > > PD, PF and PG) then needs no made-up interrupt.
+> > >
+> > > v5 RESEND:
+> > > - rebased on the pinctrl fixes branch (Andre), so 1/3 and 2/3 no long=
+er
+> > >   carry the V861 context
+> > > - add Chen-Yu's ack on 3/3
+> >
+> > This v5 version applied for fixes!
+>
+> BTW I queued patch 3/3 with the DTS fix as well, I suppose this is what
+> you want and means less trouble for anyone as well as long as there
+> are no conflicts.
+>
+> Yours,
+> Linus Walleij
