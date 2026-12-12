@@ -1,75 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797095067;
-	b=EaTpywmOAEOLxDSHyvCR0/w7dBzL5h3zbUuY/WYbgN859Id9LhCR3ijEI3wfk8zFCGKu
-	 l8wCRvgesqs+0Qi/rgAmgHWdvo47vAtnAfhh7SKa6ntrjcfaD3vTJQtQ6uRz3S8tH0fYb
-	 30xyxKxb/vttrpD7wDc2t87a279XANdk5sQLvKVq/KKGgrxhcY0JKdL6SYlqsNKn0fxCH
-	 GoQooESqqggQxpVIjnj3H+8JvayBT4lT0E/C4aLUpgsKRgOL8Vyi/R8TRIaeEnkZ2edg+
-	 w4bdoSE63EM6HtsTuQFwtZ741rrEIQOO4abrQirl+FELtindXoIg4zH7vw2IytN4Xug==
+	t=1797095068;
+	b=2g6vVzE4OpNo9ywUrd0uc1UXpQiGwuVxHtqX5UReoGU66x0sB2E4aecQHSXFGLhrKJv2
+	 dvH9EhA2SEOyCqE3h1Z+4GnFOKBmSE4Zm2Y3/S9IUStcFY1eANAItW2pzH8sW+PTNtyLD
+	 UfMGfK5Ai3hIdtCMYX2kGYUI9OfrlayCMjyZtEprrJYuH+N14DdG3WWjcFFZA6yMyvA5c
+	 m4EFiI6eGe7RyEUitPObG+HFm3Ad7rCVoBr+HB1SXJO+kYIWpXKkgMRmu275cKMKXZZYW
+	 ku7jszB4h2jcjnwMkAWs6u16N6wpZdWDPyt0pRuSrOVf0nNTjuL3JrfNPe3lCS3pl0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797095067;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797095068;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=VMaguHa4qPgI1cIcY3k0VHXUDo2m4JrOzUGFzLU0tTI=;
-	b=f3VIToJyMxwZO+xhw5CwXbq2iIAXhpzxBBtWpVmyYCNXaBx7F4MfcHWn89NmRcPXUlmJ
-	 t8PNDIvz0ylifEe/d8ROc+eZnYLpXk/yw9XiDfv/Rw9UpFPgjMDBRE4bWrBnBNphvm0wa
-	 oJ2TTZkUV7eBK+26fN9uxCvPlrIavw7wWqf3TbC3197LbGVGilEutC7M75xe1vhcd2zPU
-	 XVcwhugIa6+nsFn96wRqiWHuy4kRc4Qr9cdzktathX0k/P0dg+3mB+fqm2YX76BRVb9Oq
-	 5pN2pPt25kP6rOzYFDPEenPNuqlpfjIgzr8hmTXq9viU79jjQa9Dum5Qpd54oQimdvg==
+	bh=FAt6bz8a/FURvIZa2VTvm/MkIKYQjZri3fcp1Jf03aA=;
+	b=4pj6ecPDr/Hd54aUzllkzl52Sag68qDtsqBGy7yuUlHEYPEjw2wIk3q/Tvv50dDqA3/a
+	 nSRl0Dz54hjhhgxBy/p7S7BqHAv4WGI+sVSNMcak3nEcnC0+Gt0e9kUHb1XDh0+V96fd5
+	 S6qthxIGCkH4epCgO9JqzMLgfSIDnlOmtO60qMgk8nrWW0WQcLahGVg/9V6WYDN3hRre0
+	 gMStY3Rkn7vmkUCsU8DKfmtmHwUjjF5qz7maK9/ub641oCg2Qbj2vjktBPvAYHgC7iNew
+	 VG8tSwO9Su6iFs7Oqk/y5xGIsrX40RUk85OVNesMnqoL4g7jYeOvskFsuu+mL87NYWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jmdu9NrH;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="F/YAoXQe";
 	arc=none smtp.remote-ip=192.198.163.6
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2533D606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61B14606A31A
 	for <linux-gpio@vger.kernel.org>; Sat, 12 Dec 2026 17:04:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2533D606A32D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61B14606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jmdu9NrH
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=F/YAoXQe
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1797095068; x=1828631068;
   h=date:from:to:cc:subject:message-id;
-  bh=N4bNyYBKfo8IuV2IIjARrFqoWiOQhu6Za6VBP294ojw=;
-  b=Jmdu9NrHgG9jiJigk9KTfEmwLDBLhmh4RZoB/Eynj5vS55v++E4+CuJk
-   mSwx6ECp+TVjpq7GOrnWU3TwNQhadJb5vXfDqmCvdcF1Dc8i8vRMbQzZZ
-   8jbtg75CcddhoSaxpAoN4ct05sWJiQjHSGqGhFXV7bbTBtl+52qyIw+Ph
-   dMTFuZev53CvXLtwvVEHb8bpQwggFfUt/2nrrgM67ymIfMlOF/6+OEjKS
-   c4XPzwNlmzP9a58CIevgjpS++wP5h1+psPyGIZRQG7n+Ibbnnp0Ab/ChN
-   KEXX1H55kgaa3Vl3ClHTWrnjEdMzL8JxUO5v4Dq0FGY6SvT0Z4LfkbB3K
-   A==;
-X-CSE-ConnectionGUID: W03wF7VKSGWeW8EDGM/Geg==
-X-CSE-MsgGUID: ceH0z0y2TRegBtV3ym7u3A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="112419"
+  bh=bl4xHHBzLfpuzSBVYXMnWyFLsei1Cz/fsx3MNl19HpQ=;
+  b=F/YAoXQelvWnWZSRSQTrLLkEDjXF/CL+hognbS17AHDNieIBD4lwZhTn
+   R908r1y9Hjryje2vN6sZk47wPtIYDPOaKizzOR2uzRHojvxmVyoxtawXd
+   tbkn7LrxWEkcQ4dpT7FZWLOrdTIvKwgu6UUOUT6vE4r64D8uCO814CIEK
+   WAheEU0S1CUw1cwXX8Ra8wERT8Xp5qX5Q5c1ev+l/CxCNF83Ob9cZymd3
+   JyZBpyToHJykiY5Rt3Bx/cDhq3DQ5Z0i9cD23H/Z//S7jDukbIyYCFA3/
+   RCdgIIbySZQrGU6N//9jh8jMADksFOvItHyuVzajHyfdmIv7sZ6wX9A2e
+   w==;
+X-CSE-ConnectionGUID: FoiV6KzPQQGPTbenIs7tEA==
+X-CSE-MsgGUID: uMsQNjF/RlG5Ved+YSuaQw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="112421"
 X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="112419"
+   d="scan'208";a="112421"
 Received: from fmviesa013.fm.intel.com ([10.60.135.153])
   by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 09:04:26 -0800
-X-CSE-ConnectionGUID: 3mls5WVuQNq/MBkzIe2bjw==
-X-CSE-MsgGUID: 5ih12CwZST6aLwFd7TRuaw==
+X-CSE-ConnectionGUID: VcaSnPoNT+en8lom4WhHMg==
+X-CSE-MsgGUID: X5hZ7xFUQV2ioHpHZ6mydg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="18111976"
+   d="scan'208";a="18111978"
 Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
   by fmviesa013.fm.intel.com with ESMTP; 12 Dec 2026 09:04:24 -0800
 Received: from kbuild by 3622045badba with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xcQWD-00000000DIp-2xxG;
+	id 1xcQWD-00000000DIw-36nn;
 	Sat, 12 Dec 2026 17:04:21 +0000
-Date: Sun, 13 Dec 2026 01:03:50 +0800
+Date: Sun, 13 Dec 2026 01:04:00 +0800
 From: kernel test robot <lkp@intel.com>
 To: Linus Walleij <linusw@kernel.org>
 Cc: linux-gpio@vger.kernel.org
-Subject: [linusw-pinctrl:devel] BUILD SUCCESS
- c0bfcf2e2b6af52df7b28ad3ba5b63b42cddba7d
-Message-ID: <20261213010350.ndwg1PBj-lkp@intel.com>
+Subject: [linusw-pinctrl:for-next] BUILD REGRESSION
+ 88af039582e5ac3100a9735a2e90270ffd20da98
+Message-ID: <20261213010400.SwAflD9U-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
@@ -80,16 +80,150 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 
-tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/linusw/linux-pinctrl.git devel
-branch HEAD: c0bfcf2e2b6af52df7b28ad3ba5b63b42cddba7d  pinctrl: mcp23s08: Protect temporary masking from concurrent enable/disable
+tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/linusw/linux-pinctrl.git for-next
+branch HEAD: 88af039582e5ac3100a9735a2e90270ffd20da98  Merge branch 'devel' into for-next
+
+Unverified Error/Warning (likely false positive, kindly check if interested):
+
+    https://lore.kernel.org/oe-kbuild/20261212023425.pMF71JRA-lkp@intel.com
+
+    Documentation/devicetree/bindings/pinctrl/allwinner,sun55i-a523-pinctrl.yaml: error loading YAML: while scanning a simple key
+    Documentation/devicetree/bindings/pinctrl/allwinner,sun55i-a523-pinctrl.yaml: ignoring, error parsing file
+    Documentation/devicetree/bindings/pinctrl/allwinner,sun55i-a523-pinctrl.yaml:68:13: [error] syntax error: could not find expected ':' (syntax)
+    Documentation/devicetree/bindings/pinctrl/allwinner,sun55i-a523-pinctrl.yaml:68:13: could not find expected ':'
+    make[3]: *** [Documentation/devicetree/bindings/Makefile:26: Documentation/devicetree/bindings/pinctrl/allwinner,sun55i-a523-pinctrl.example.dts] Error 1
+
+Error/Warning ids grouped by kconfigs:
+
+recent_errors
+|-- arc-allnoconfig
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:could-not-find-expected:
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-loading-YAML:while-scanning-a-simple-key
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-syntax-error:could-not-find-expected:(syntax)
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:ignoring-error-parsing-file
+|   `-- make:Documentation-devicetree-bindings-Makefile:Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.example.dts-Error
+|-- arm64-allnoconfig
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-a527-cubie-a5e.dtb:mmc0-pins:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-a527-cubie-a5e.dtb:mmc1-pins:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-a527-cubie-a5e.dtb:mmc2-pins:allwinner-pinmux:b-x00-x00-x00-x03-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-a527-cubie-a5e.dtb:rgmii0-pins:allwinner-pinmux:b-x00-x00-x00-x05-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-a527-cubie-a5e.dtb:rgmii1-pins:allwinner-pinmux:b-x00-x00-x00-x05-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-a527-cubie-a5e.dtb:r-i2c-pins:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-a527-cubie-a5e.dtb:soc-pinctrl:failed-to-match-any-schema-with-compatible:allwinner-sun55i-a523-pinctrl
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-a527-cubie-a5e.dtb:soc-pinctrl:failed-to-match-any-schema-with-compatible:allwinner-sun55i-a523-r-pinctrl
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-a527-cubie-a5e.dtb:uart0-pb-pins:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-h728-x96qpro-.dtb:mmc0-pins:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-h728-x96qpro-.dtb:mmc1-pins:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-h728-x96qpro-.dtb:mmc2-pins:allwinner-pinmux:b-x00-x00-x00-x03-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-h728-x96qpro-.dtb:rgmii0-pins:allwinner-pinmux:b-x00-x00-x00-x05-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-h728-x96qpro-.dtb:rgmii1-pins:allwinner-pinmux:b-x00-x00-x00-x05-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-h728-x96qpro-.dtb:r-i2c-pins:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-h728-x96qpro-.dtb:r-ir-rx-pl-pin:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-h728-x96qpro-.dtb:soc-pinctrl:failed-to-match-any-schema-with-compatible:allwinner-sun55i-a523-pinctrl
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-h728-x96qpro-.dtb:soc-pinctrl:failed-to-match-any-schema-with-compatible:allwinner-sun55i-a523-r-pinctrl
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-h728-x96qpro-.dtb:spdif-ph-pin:allwinner-pinmux:b-x00-x00-x00-x04-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-h728-x96qpro-.dtb:uart0-pb-pins:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-avaota-a1.dtb:ir-rx-pi-pin:allwinner-pinmux:b-x00-x00-x00-x03-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-avaota-a1.dtb:ledc-ph-pin:allwinner-pinmux:b-x00-x00-x00-x05-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-avaota-a1.dtb:mmc0-pins:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-avaota-a1.dtb:mmc1-pins:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-avaota-a1.dtb:mmc2-pins:allwinner-pinmux:b-x00-x00-x00-x03-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-avaota-a1.dtb:rgmii0-pins:allwinner-pinmux:b-x00-x00-x00-x05-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-avaota-a1.dtb:rgmii1-pins:allwinner-pinmux:b-x00-x00-x00-x05-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-avaota-a1.dtb:r-i2c-pins:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-avaota-a1.dtb:soc-pinctrl:failed-to-match-any-schema-with-compatible:allwinner-sun55i-a523-pinctrl
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-avaota-a1.dtb:soc-pinctrl:failed-to-match-any-schema-with-compatible:allwinner-sun55i-a523-r-pinctrl
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-avaota-a1.dtb:spi0-cs0-pj-pin:allwinner-pinmux:b-x00-x00-x00-x05-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-avaota-a1.dtb:spi0-hold-pj-pin:allwinner-pinmux:b-x00-x00-x00-x05-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-avaota-a1.dtb:spi0-pj-pins:allwinner-pinmux:b-x00-x00-x00-x05-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-avaota-a1.dtb:spi0-wp-pj-pin:allwinner-pinmux:b-x00-x00-x00-x05-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-avaota-a1.dtb:uart0-pb-pins:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-orangepi-4a.dtb:mmc0-pins:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-orangepi-4a.dtb:mmc1-pins:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-orangepi-4a.dtb:mmc2-pins:allwinner-pinmux:b-x00-x00-x00-x03-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-orangepi-4a.dtb:rgmii0-pins:allwinner-pinmux:b-x00-x00-x00-x05-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-orangepi-4a.dtb:rgmii1-pins:allwinner-pinmux:b-x00-x00-x00-x05-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-orangepi-4a.dtb:r-i2c-pins:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-orangepi-4a.dtb:soc-pinctrl:failed-to-match-any-schema-with-compatible:allwinner-sun55i-a523-pinctrl
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-orangepi-4a.dtb:soc-pinctrl:failed-to-match-any-schema-with-compatible:allwinner-sun55i-a523-r-pinctrl
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-orangepi-4a.dtb:spi0-cs0-pc-pin:allwinner-pinmux:b-x00-x00-x00-x04-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-orangepi-4a.dtb:spi0-pc-pins:allwinner-pinmux:b-x00-x00-x00-x04-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-orangepi-4a.dtb:uart0-pb-pins:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-orangepi-4a.dtb:uart1-pins:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
+|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-orangepi-4a.dtb:uart1-rts-cts-pins:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:could-not-find-expected:
+|   `-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-loading-YAML:while-scanning-a-simple-key
+|-- arm-allnoconfig
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:could-not-find-expected:
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-loading-YAML:while-scanning-a-simple-key
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-syntax-error:could-not-find-expected:(syntax)
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:ignoring-error-parsing-file
+|   `-- make:Documentation-devicetree-bindings-Makefile:Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.example.dts-Error
+|-- csky-allnoconfig
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:could-not-find-expected:
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-loading-YAML:while-scanning-a-simple-key
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-syntax-error:could-not-find-expected:(syntax)
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:ignoring-error-parsing-file
+|   `-- make:Documentation-devicetree-bindings-Makefile:Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.example.dts-Error
+|-- loongarch-allnoconfig
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:could-not-find-expected:
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-loading-YAML:while-scanning-a-simple-key
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-syntax-error:could-not-find-expected:(syntax)
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:ignoring-error-parsing-file
+|   `-- make:Documentation-devicetree-bindings-Makefile:Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.example.dts-Error
+|-- microblaze-allnoconfig
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:could-not-find-expected:
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-loading-YAML:while-scanning-a-simple-key
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-syntax-error:could-not-find-expected:(syntax)
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:ignoring-error-parsing-file
+|   `-- make:Documentation-devicetree-bindings-Makefile:Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.example.dts-Error
+|-- mips-allnoconfig
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:could-not-find-expected:
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-loading-YAML:while-scanning-a-simple-key
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-syntax-error:could-not-find-expected:(syntax)
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:ignoring-error-parsing-file
+|   `-- make:Documentation-devicetree-bindings-Makefile:Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.example.dts-Error
+|-- nios2-allnoconfig
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:could-not-find-expected:
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-loading-YAML:while-scanning-a-simple-key
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-syntax-error:could-not-find-expected:(syntax)
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:ignoring-error-parsing-file
+|   `-- make:Documentation-devicetree-bindings-Makefile:Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.example.dts-Error
+|-- openrisc-allnoconfig
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:could-not-find-expected:
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-loading-YAML:while-scanning-a-simple-key
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-syntax-error:could-not-find-expected:(syntax)
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:ignoring-error-parsing-file
+|   `-- make:Documentation-devicetree-bindings-Makefile:Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.example.dts-Error
+|-- powerpc-allnoconfig
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:could-not-find-expected:
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-loading-YAML:while-scanning-a-simple-key
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-syntax-error:could-not-find-expected:(syntax)
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:ignoring-error-parsing-file
+|   `-- make:Documentation-devicetree-bindings-Makefile:Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.example.dts-Error
+|-- riscv-allnoconfig
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:could-not-find-expected:
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-loading-YAML:while-scanning-a-simple-key
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-syntax-error:could-not-find-expected:(syntax)
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:ignoring-error-parsing-file
+|   `-- make:Documentation-devicetree-bindings-Makefile:Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.example.dts-Error
+|-- sh-allnoconfig
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:could-not-find-expected:
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-loading-YAML:while-scanning-a-simple-key
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-syntax-error:could-not-find-expected:(syntax)
+|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:ignoring-error-parsing-file
+|   `-- make:Documentation-devicetree-bindings-Makefile:Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.example.dts-Error
+`-- xtensa-allnoconfig
+    |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:could-not-find-expected:
+    |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-loading-YAML:while-scanning-a-simple-key
+    |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-syntax-error:could-not-find-expected:(syntax)
+    |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:ignoring-error-parsing-file
+    `-- make:Documentation-devicetree-bindings-Makefile:Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.example.dts-Error
 
 elapsed time: 1574m
 
-configs tested: 542
-configs skipped: 13
-
-The following configs have been built successfully.
-More configs may be tested in the coming days.
+configs tested: 543
+configs skipped: 16
 
 tested configs:
 alpha                        allnoconfig    gcc-16.2.0
@@ -105,6 +239,7 @@ alpha          randconfig-r2104-20261211    gcc-12.5.0 cocci
 alpha          randconfig-r2105-20261211    gcc-14.4.0 cocci
 alpha          randconfig-r2301-20261211    clang-17   sparse
 arc                          allnoconfig    gcc-16.2.0
+arc                         allyesconfig    gcc-16.2.0
 arc                     axs101_defconfig    gcc-16.2.0
 arc                            defconfig    gcc-16.2.0
 arc                    haps_hs_defconfig    gcc-16.2.0
