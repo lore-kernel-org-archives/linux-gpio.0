@@ -1,66 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797089336;
-	b=shTm84RNo2P68n/SezHsvlMWD1jMYP2l30MEOSyo9X31H4yPvrX380CWYQsWie5qtEF0
-	 xZcWhaAe0VtCf+eWFQNvualuGjZ3seRh3ceDfWmCQ/PWyvr463dSA6ZrKRfUwckz8oDdu
-	 8jEoCvzFVN/lQGfP4Y7tR66YN+KyYGrMpAWTMUK/V4vroyjaWRvEjHFmzvPBRmxX0E6oc
-	 TS1bw7c/h5Wvxb2jVxiD9kCvt9+OTOhgFcmdslv81dXBxDvs6KKOQaMa86VLuK/fwqZpL
-	 8P9CcCoxjV9vTduyBDhUjbeFhhHXjqEbXGIqHpAjcxkzOUFqe3djFu/EXmuRvUcZq0g==
+	t=1797089563;
+	b=FA+iavJWbLXVY9xzM7duFvXSc0yD4gP9P3x/NAgz4FHQ83Np2MvR6KpArxvYXlTRiDBu
+	 4bkRspJYabl/uT7nG3mk2G47wRSncMjv43pAZ3sFBSK81JYQjMGHu4ozeydlBVzF87m50
+	 OM0q34v4m+cpk+JuPjxl46jQBCN8O0j/mIwV+c3d89V2H1S9OQthXWH6Ms0c72enqpJ/P
+	 DMPRb0ddjwtfRQesszCqtzP9rtLk5AifXdQv7bFvkr0XAP7D1sPkk+ws2ppwZ8Wxx0JlN
+	 EUBaUAMhDmNmHxH9Cc8Wuv0NfIOaGq9o35vGSXOrgom7bAusNV4L+ljD0s87svYWo8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797089336;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dwThVCITnVeMcP9VQf2Ji3YU2MPib8foS0UihKWhcRo=;
-	b=wMQyvgorX7c8CdBBecajJFALsjl8me9b5LoX8nyuTF0NPpCXCWKJNhBQheKiOgtiBjAj
-	 ps6kcKfqWZ+h6mlMT4OXio/iHJMgmlv7UTRjABeSMQa/5e3ioPMHZGf7HoRwsBwYgo8FC
-	 DLaodGqijt9Z1AMvIr2fYuTyztLAZoM0rm3cP1eEj1N9slwP8K3c5Jkzh3vBePeiVevLB
-	 9aooju9FlgEMBQgiE3wtvvu1hu/I8t3sbuq0zCClumWL8vDUMWwDHaVDlqdEZ6iSBpuuZ
-	 ijvswWDzgFNrb/uThJWLVLZ/4L/J62JT/QDO5UzsoG8DhKn1bisF5wAkY5ZMsy1f+pg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797089563;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=GUpzs/y7fETFxC/01eRusSowa37QPFPF4hODM55U+LA=;
+	b=T1wARDHaIxPAi0uz8Dsk/a6uffMQ1PG6EQyQtwYeA4JuFtQtYsbz08Jf5OHq4QUDc4F8
+	 G4mnMB/J413LTxy9eDZspjF+O6zdVt7kIDos/v9fHFE+WADD6w9CU1AsGlMhaOEQU2CtX
+	 e1jQr3x5wRTgQ1OtwwEnLRojohDXEYtpEM2VBB0+HsDtnP4mRS1sKtn6428jGHUvj/bH1
+	 mBwHmP1mGOPrAIqN1/s7i4lgyIm1EoBsWfUHuHWJ/3eowJ/mmvkayFSNJ41/vHUp1AzXg
+	 2FpBuHHSK0+XTrfDg3HyiUFLIGk+F4DfyqyIyzjM5XGtZOjN6WRLeGfW8MoIz2/rb5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fb5b1h+p;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=heUK1nUy;
+	arc=none smtp.remote-ip=209.85.167.47
+Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9B10606A33E;
-	Sat, 12 Dec 2026 15:28:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A81B606A325
+	for <linux-gpio@vger.kernel.org>; Sat, 12 Dec 2026 15:32:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A81B606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fb5b1h+p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 845701F00936;
-	Sat, 12 Dec 2026 15:28:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797089336;
-	bh=dwThVCITnVeMcP9VQf2Ji3YU2MPib8foS0UihKWhcRo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Fb5b1h+p+7QKt212YPNVojbOrDCxUdUkpY8uxnAnDJaDMCYgzxf++MvOcCDBdJq8/
-	 AMW59txOspTHbYqhdKwBKQ3uex1qe+fky/LfNWhv2vjcFcL1OEKx0Id3DoW1iog+gZ
-	 nuU7/tCVGXnjTd5ep7zXPNuepysTT5GbAFdaY24mcagOCFM5YkaGZFcbOeikSonQKa
-	 oqxoUDPi+UEFaLgOPpB4P3WbBI17s2LIFl5jITMLV5iQUP9uOHReTO1j5gOnmUXS3j
-	 NLozfAgYK/MjEkOgbpbd4ScnqEyUWNd0PeRLNsWOlsm+F/htxubd4OlsJLIjxwZPjT
-	 58qkEApBIseOA==
-Date: Sat, 12 Dec 2026 16:28:47 +0100
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
-	Kees Cook <kees@kernel.org>, Steven Rostedt <rostedt@goodmis.org>
-Cc: linux-hardening@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
-	"Maciej W. Rozycki" <macro@orcam.me.uk>, Geert Uytterhoeven <geert@linux-m68k.org>, 
-	Andreas Schwab <schwab@linux-m68k.org>, Bartosz Golaszewski <brgl@kernel.org>, 
-	Daniel Scally <djrscally@gmail.com>, Danilo Krummrich <dakr@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Hans Verkuil <hverkuil-cisco@xs4all.nl>, 
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
-	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
-	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Saravana Kannan <saravanak@kernel.org>, Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, 
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-gpio@vger.kernel.org
-Subject: Ping^2: [PATCH v8 0/4] Add strprefix() and fix a bug with it
-Message-ID: <ax1nWvlI-uZIE6DF@devuan>
-References: <cover.1793876837.git.alx@kernel.org>
- <cover.1795695151.git.alx@kernel.org>
- <axKxwhUiNoSqZ4kt@devuan>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=heUK1nUy
+Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5be3ed646a5so2265428e87.1
+        for <linux-gpio@vger.kernel.org>; Sat, 12 Dec 2026 07:32:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797089561; x=1797694361; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GUpzs/y7fETFxC/01eRusSowa37QPFPF4hODM55U+LA=;
+        b=heUK1nUy07qSKaeBc1FgyISmx0iQxWXku5lcfc8vqfVz+mhTNiDtQvoP4J29SuJgVi
+         UfeZg6MY4TzGb4znr1zbBTn69WqYSGcCoppySpj4TW7cxOajS4u2eTTmHugmTJpR+Kop
+         6h0QuBblZe3BxMqhdicw1kecXacLhQd13pc0oG0+1RubWDgqaDpRnog9HK8ArDiD/dMP
+         w9Vkrt4Wik42bccD8PaC8SogUPof/17u/jcNJ4BlwOl3qfrYuticneZugupo0nJ7K0Aq
+         LQcUOpL2kNfSlIBaFXEKWrNNXyVdu7/p1bB5E3Ew8yf4+NFSK5wJ6IJOLwxjlrOxzaVC
+         KxjQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797089561; x=1797694361;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :references:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GUpzs/y7fETFxC/01eRusSowa37QPFPF4hODM55U+LA=;
+        b=Ct9c26OqrhVgXiiF2FHttc1tJJJyIwToF+M5Y1K256vdDfeNFF+BTu2FFkFdH+ZGhF
+         lEwJ/khjn1Zu0m4lrKEuDhsBL7eEKDu3wTVHUjA183G1CTrW1IjPCuKN+/Ex0iKm8PCp
+         YjmFBgJxQZlejFuwo9F7z2DCYBXCfDeOoQdlgKR39y6tPUlc4OxUwJLr7Zdpjwi+88XS
+         r8r05XZC16dgfJ6pdvVEC1f7I3idDnKYEPss8f/4TG3qlDLLRSLD0t63UIoTdC6fkHPF
+         e/f/C3mmbRaBXvfgdjCs/0Xpts8lrpG0lxkanznXGlEUJYOTArD3XgW/oP6XANsPicSL
+         2AmQ==
+X-Forwarded-Encrypted: i=1; AL+hErGH8yLGXQNVmx7jyvQrNJQeXKWbQgIAC6YtJbhdgB40cbGRQ9GEVA+iDiGppgJIj+U9oUQpl4X9koqV@vger.kernel.org
+X-Gm-Message-State: AB4q+uH+Juz5no886FtGA1JRNfgAS7F5ujipI/MWsRU8Ke0JpAz1g5NY
+	WqIai2l8c1C51jrkDrcGyH8hKhzOQoTMW4COvbOg7ApC0tcNn2oZeQ30
+X-Gm-Gg: AZFdTZchINQgvt1bXOKAURDXpE255nlwQJex/LkTb+ttOWguB//W0E680Jd/zT+IBhE
+	QasWcpsyT52X3xVNd32c6Mu5bKDPoOiq60z/XeAK4d8SB3M5XDOUyBfqaXpblQqRzPup9wphuHQ
+	PkyQvUYdYsbmmBghkM47OjkkddmFTyRf09naebVUgO+lCiplXdpZtbY10Dq2mF5h5BwqSDm+PvJ
+	u5jcBt16gX1JmBKujgWPEol5fUtzKow/hFSeFuwdORHDWnyNYq91B7j07/IdSgolcqrhRihXw5D
+	oRiHcId0cTgRdFnS3h58JGEn3umUhD9U1HUBkwer5SHmHmk16tiw9LeF+LGXhgh1xwccW9yk/ZU
+	U36yL6/JnbQWGSlle3BetSXLlA18SF0u8ceQmunHl/+k01GEHgmT6+ihETYLArK5lIpHq8Uha34
+	yPLQrfothxjPnZA2+aunKOLWGKq80pIKW0Sg3ouUdUq74j0Fc4CY6KoL4lXEdFvySGFu+efkTIJ
+	UPyGnC+C6X0I18ENAUw57q/qWHA7ab8OUj+Wx5pIfoLszviLIbVddTEdvLmxQdhec3CtaB8g2R9
+	cGa1lkIUcEVRqplDgBhaa3pFBywKn3rtqhd0+Ng+gNOd9vQL7GdP08O0zX4AgBWNBqmBdDV3qZw
+	d
+X-Received: by 2002:a05:6512:2c90:b0:5c3:9d02:116d with SMTP id 2adb3069b0e04-5c518484922mr318391e87.3.1797089561125;
+        Sat, 12 Dec 2026 07:32:41 -0800 (PST)
+Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c51af8a5bfsm152131e87.18.2026.12.12.07.32.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 07:32:40 -0800 (PST)
+From: Fil Dunsky <filipp.dunsky@gmail.com>
+To: Brian Masney <masneyb@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
+ Stephen Boyd <sboyd@kernel.org>, Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org,
+ linux-gpio@vger.kernel.org
+Subject: Re: [PATCH v7 3/6] clk: Add Cortina Systems CS7542 clocks
+In-Reply-To:
+ <179706512247.4.6828433271457472473.cs7542-clock-dividers@gmail.com>
+References: <20261208-cs7542-syscon-v7-0-94bc3b586968@gmail.com>
+ <20261208-cs7542-syscon-v7-3-94bc3b586968@gmail.com>
+ <179685725722.364129.13176771017870447526.b4-review@b4>
+ <179706512247.4.6828433271457472473.cs7542-clock-dividers@gmail.com>
+Date: Sat, 12 Dec 2026 18:32:09 +0300
+Message-ID: <179708952929.5.17479795124274054889.cs7542-pcie-enable@gmail.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -70,76 +109,41 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="kqk5htd3kjchfvjj"
-Content-Disposition: inline
-In-Reply-To: <axKxwhUiNoSqZ4kt@devuan>
 
+Hi Brian,
 
---kqk5htd3kjchfvjj
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
-	Kees Cook <kees@kernel.org>, Steven Rostedt <rostedt@goodmis.org>
-Cc: linux-hardening@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
-	"Maciej W. Rozycki" <macro@orcam.me.uk>, Geert Uytterhoeven <geert@linux-m68k.org>, 
-	Andreas Schwab <schwab@linux-m68k.org>, Bartosz Golaszewski <brgl@kernel.org>, 
-	Daniel Scally <djrscally@gmail.com>, Danilo Krummrich <dakr@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Hans Verkuil <hverkuil-cisco@xs4all.nl>, 
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
-	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
-	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Saravana Kannan <saravanak@kernel.org>, Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, 
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-gpio@vger.kernel.org
-Subject: Ping^2: [PATCH v8 0/4] Add strprefix() and fix a bug with it
-Message-ID: <ax1nWvlI-uZIE6DF@devuan>
-References: <cover.1793876837.git.alx@kernel.org>
- <cover.1795695151.git.alx@kernel.org>
- <axKxwhUiNoSqZ4kt@devuan>
-MIME-Version: 1.0
-In-Reply-To: <axKxwhUiNoSqZ4kt@devuan>
+I tried your divider model on Almond+. Registering CPU and APB early
+and AXI at subsys_initcall time worked with the A9 timer. I'll keep
+the PCIe enables out of the initial clock series.
 
-Ping^2
+For a follow-up, I measured serialized reads of the local root port
+ID (DBI) and wrapper status (APP) on all three ports. These are A9
+cycles per additional read including the interconnect and a DSB.
+The AXI ratios come from the firmware tables.
 
-Hi Kees, Andy, Steven,
+  CPU MHz   CPU/APB   CPU/AXI     DBI     APP
+      400         4         3    80.7   144.1
+      600         6         4    98.6   186.9
+      700         7         5   116.6   226.0
+      750         5         5   117.0   226.7
 
-Are there any issues with the patch set?  Or is it just lack of
-maintainer/reviewer's time?
+The register path tracks AXI, but the enables also affect the link.
+In a RAM kernel at 750 MHz, with both Wi-Fi drivers unloaded and bus
+mastering disabled on both endpoints, I cleared GLOBAL_CONFIG bit 10
+or 12 for 180 us and restored it before reading any PCIe registers.
+I left PCIe2 (USB) enabled throughout.
 
-I wouldn't normally be concerned with my patch taking time to get
-merged, but since Bartosz's patch set depends on mine, I'm a bit nervous
-about it (I don't want to be blocking Bartosz's work).
+Over each 192 us observation window the selected port counted only
+2 incoming SKP ordered sets, versus 37 on the other Wi-Fi port. The
+selected ports counted 19 and 20 TS1s respectively, versus zero on
+the other port. On PCIe0 I caught Recovery.RcvrLock with rdlh_link_up
+still set. I stopped the test there. The subsequent reboot stalled
+and I had to power-cycle the board.
 
+I can't tell whether each enable gates several clocks or the AXI
+latency comes from the interconnect alone. Is there a way you would
+recommend representing this control in CCF without claiming an
+unverified parent or rate?
 
-Have a lovely day!
-Alex
-
---=20
-<https://www.alejandro-colomar.es>
-
---kqk5htd3kjchfvjj
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsdaC8ACgkQ64mZXMKQ
-wqmdew/+LoiDeqt99ZNF62XIUN6EmJLPNMzjw+H0p5w8WiJlZNcFLcpe4Icsstg+
-+k/UuFLq8KXSPFDpXkfamvIC9xf/Ssi04ryDsRGohKNNjoRdPzQXzvXkpdlghLJt
-O2WsnhiLlGshIvEId/6lBn2BS3henMm5s4jN3S9yKcNgmhHCgeKbWNmKMsvFcwZQ
-3Hq2+nn2Ae+pW7FNRRLQovzugBf03HGBZ7bEauF9vtzkKJufjByoUcf38MEpBh2e
-zZqRcd7R8ctXhEDZIe/lx8kLQtl45zru0Eirk6mQ8NAyzQtwxkidi5K3Q2zavsBm
-Aa//dHJ7VTe6Tj4dyoovsPcDXF61i0EhNPSJ/VFoSvlYpLcuXZymyj+pp3j0Y0OL
-FZVp2buFElWrwgt2mCkNkLx8OGfZtnLzjJGhL9ivSezN9svq1zVnAOwldHUwO7X5
-/JA2t1pwX5RDrYYj7nI4qg95Rtv12gqCSoK4hj7HFGvA+WalreKpIp6vkCxez5CT
-Btv0te+dleRJZISaK1iL12AKgo9QeaHw+rSvLabbRKRZWOepQ0TEoqXGhIdP/0Ap
-5k5pKWI24ZJqHWUH93LO3HwZotLSu6gtW4TQbg9Nfmi1TuZYfR5pomiWtsJO9G38
-Ni3AaHzr/MakT2vEF4/SYhOaF0FlJMOB6d72sWMvRyO26UKv2rI=
-=vB3c
------END PGP SIGNATURE-----
-
---kqk5htd3kjchfvjj--
+Thanks,
+Fil
