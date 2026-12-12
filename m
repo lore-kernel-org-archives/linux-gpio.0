@@ -1,76 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797095068;
-	b=2g6vVzE4OpNo9ywUrd0uc1UXpQiGwuVxHtqX5UReoGU66x0sB2E4aecQHSXFGLhrKJv2
-	 dvH9EhA2SEOyCqE3h1Z+4GnFOKBmSE4Zm2Y3/S9IUStcFY1eANAItW2pzH8sW+PTNtyLD
-	 UfMGfK5Ai3hIdtCMYX2kGYUI9OfrlayCMjyZtEprrJYuH+N14DdG3WWjcFFZA6yMyvA5c
-	 m4EFiI6eGe7RyEUitPObG+HFm3Ad7rCVoBr+HB1SXJO+kYIWpXKkgMRmu275cKMKXZZYW
-	 ku7jszB4h2jcjnwMkAWs6u16N6wpZdWDPyt0pRuSrOVf0nNTjuL3JrfNPe3lCS3pl0A==
+	t=1797112954;
+	b=YqC6lu+vXk6+20j/L54yy9ZmZWU8HG9RAJNACGPQ/v8FUsJgmwvpKciGEWEAyee2LSle
+	 uNtHse4gDtB2jHIgSoUHe+x7DBgwcGK7qnm85reWpjNf/lURu9YJMMPgGdA/QNYiXoJ6W
+	 f+HhJGcZe0th69G7wm8CZaCEzpvW17wjYXrJWAk6E2aeWTmuRYGLHjYoxxjrovkjp0yxv
+	 w5p2UAEv+I2LuWUGRv6FohnfrN86L6tINSxiiCYIYdj/9TFyBLaVMvQxNqv72+81LChnC
+	 31RzSsqYXakyr2o8GZL4nAhFfAAXz3RSIqYJdq9RhpUQ8uOPNF+jcPM6mmMQJLmjtqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797095068;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=FAt6bz8a/FURvIZa2VTvm/MkIKYQjZri3fcp1Jf03aA=;
-	b=4pj6ecPDr/Hd54aUzllkzl52Sag68qDtsqBGy7yuUlHEYPEjw2wIk3q/Tvv50dDqA3/a
-	 nSRl0Dz54hjhhgxBy/p7S7BqHAv4WGI+sVSNMcak3nEcnC0+Gt0e9kUHb1XDh0+V96fd5
-	 S6qthxIGCkH4epCgO9JqzMLgfSIDnlOmtO60qMgk8nrWW0WQcLahGVg/9V6WYDN3hRre0
-	 gMStY3Rkn7vmkUCsU8DKfmtmHwUjjF5qz7maK9/ub641oCg2Qbj2vjktBPvAYHgC7iNew
-	 VG8tSwO9Su6iFs7Oqk/y5xGIsrX40RUk85OVNesMnqoL4g7jYeOvskFsuu+mL87NYWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797112954;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=gsR4eixYCSjHoOyzg20/td8yvmLuzbbLNAWE0Fjy8I0=;
+	b=FG0cGdvy/SnynTwOlufA+AMrdBqDU4HEa+c8gBa6rrJCp8gKSeOQWRwu7pDvojd20UUY
+	 mm0uxWXTgHO3qdOvMBaKNikKt/eAh1zyNpeHNZQ/MsNPo2JTpf3GyP9IS65FHeDZcixAP
+	 7UY3Dr4HIo3InL9JFycZVDXmkv9Gnn7BW/fUkyF55DLPDnzh17kZm4DrSR+BEVdRTCM5O
+	 ut6/q8P0IwBSBBxKhxEHO2Ty9/8MQqcr93qZpY+KQTJ8B6zjJA2n1DIpxFqFKot0kubMv
+	 6iffgiGa/kcSOHswuwvW6v6ZDSjL9IeLwhS5srKhTpp6Xa53x0+CV2lsIUcZBEoKgtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="F/YAoXQe";
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yHSn6nwZ;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61B14606A31A
-	for <linux-gpio@vger.kernel.org>; Sat, 12 Dec 2026 17:04:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61B14606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22370606A327
+	for <linux-gpio@vger.kernel.org>; Sat, 12 Dec 2026 22:02:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22370606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=F/YAoXQe
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797095068; x=1828631068;
-  h=date:from:to:cc:subject:message-id;
-  bh=bl4xHHBzLfpuzSBVYXMnWyFLsei1Cz/fsx3MNl19HpQ=;
-  b=F/YAoXQelvWnWZSRSQTrLLkEDjXF/CL+hognbS17AHDNieIBD4lwZhTn
-   R908r1y9Hjryje2vN6sZk47wPtIYDPOaKizzOR2uzRHojvxmVyoxtawXd
-   tbkn7LrxWEkcQ4dpT7FZWLOrdTIvKwgu6UUOUT6vE4r64D8uCO814CIEK
-   WAheEU0S1CUw1cwXX8Ra8wERT8Xp5qX5Q5c1ev+l/CxCNF83Ob9cZymd3
-   JyZBpyToHJykiY5Rt3Bx/cDhq3DQ5Z0i9cD23H/Z//S7jDukbIyYCFA3/
-   RCdgIIbySZQrGU6N//9jh8jMADksFOvItHyuVzajHyfdmIv7sZ6wX9A2e
-   w==;
-X-CSE-ConnectionGUID: FoiV6KzPQQGPTbenIs7tEA==
-X-CSE-MsgGUID: uMsQNjF/RlG5Ved+YSuaQw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="112421"
-X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="112421"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 09:04:26 -0800
-X-CSE-ConnectionGUID: VcaSnPoNT+en8lom4WhHMg==
-X-CSE-MsgGUID: X5hZ7xFUQV2ioHpHZ6mydg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="18111978"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa013.fm.intel.com with ESMTP; 12 Dec 2026 09:04:24 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xcQWD-00000000DIw-36nn;
-	Sat, 12 Dec 2026 17:04:21 +0000
-Date: Sun, 13 Dec 2026 01:04:00 +0800
-From: kernel test robot <lkp@intel.com>
-To: Linus Walleij <linusw@kernel.org>
-Cc: linux-gpio@vger.kernel.org
-Subject: [linusw-pinctrl:for-next] BUILD REGRESSION
- 88af039582e5ac3100a9735a2e90270ffd20da98
-Message-ID: <20261213010400.SwAflD9U-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yHSn6nwZ
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so1050011f8f.0
+        for <linux-gpio@vger.kernel.org>; Sat, 12 Dec 2026 14:02:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797112952; x=1797717752; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gsR4eixYCSjHoOyzg20/td8yvmLuzbbLNAWE0Fjy8I0=;
+        b=yHSn6nwZTH8rHT+HRn6W97HuooHme51krBOcb0dB9rkOn61QFmRULmrE7PgmdhYIlj
+         vIupU8SEH7r2c6RLdP39iEHei5ryoIe3sfwAtEkMHa5Jv/N+4z2+kcmQhfv35fwogoIn
+         ubVEnGYF2jrdP1uGGvz3BVcXfMomNsIxvMPkg/cryzYYiPdYkcfiYuxYDGIlGTeZwqVH
+         DGZ7p7gLFGTkU1HshZGq4GdEfxbDhti99VMOiP7yR2ruQGnpNPGUxiLsxiSpXWV+eUuS
+         T1T/9Sg3p6HRh7Px5sXn25BZ1JN10jQQ49xMefJJidLQtAfIvcffv64M0287ASrHtgJj
+         u/7Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797112952; x=1797717752;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gsR4eixYCSjHoOyzg20/td8yvmLuzbbLNAWE0Fjy8I0=;
+        b=lXTR8ikUwEfrvEk466x4Kr+8qcR2xYcmyV+odC/eSZiQaw24HIuBQOkKeYJdAcpoyw
+         e7YU1c31cWGSaEE03zj6SquDmPw3CiY4x+mJx/9Hi5xVsEzXow56HbDeEWhA1szGs5i9
+         jhB8rEXkPWYaFc6dQjNvX0hVAs8tkc+HvZK8vixHzA2V++SgQlyb5sNnIXaomKvONEWZ
+         O1r4q/DA1axih3rdkZxktyHeiIs03Ig1rQo61h10tL3XvxSPko3yzDdSOzExbtPWqW2C
+         o6Hc7Wo0JkglVj174Gbeb+Hzc79F5x0nIhO0z4+CKAOoPU6BV11PwopZWKx6T2cCWG9C
+         pfDw==
+X-Forwarded-Encrypted: i=1; AL+hErGoMrdaM81zMbX3P1VAfI/Hjbit5PDmBlvaQhLHf3GqSiJYeziA4/vxSZTnxZruyyMcyU05l61cFSYM@vger.kernel.org
+X-Gm-Message-State: AB4q+uFa4KI255kGlEoIJ08NP3fjtMF15WGfQMI0Pb5qU79CfYYu2YFB
+	YkVB8RLhrjW+YOu2KcmpJQKNBsa+nsNY9qROr1jX5lxlw9r/TlXBMou1yGjKTeH+
+X-Gm-Gg: AZFdTZdP/sdmvEBqeFUx6IDrd6qNWr0eOJybzj1Fg8fnenqqE64rN6P2rBDKV2xU5zL
+	Wkx3xtx1eyxj3HXLKViPytrYR8v3TTMFj8f90N05rVbRA/TefklDkRtR9n/D3Xl2B+9HmLEgxZx
+	up+42j0AzlFSrwC0KQEYl+aHRgwbwVcq2fCEHP6kWUCwOZRwKrXX5VIhRdQyezAQKQpLfF58DzH
+	wFGBK6rgvAgn8oz8POn18nTfju909FfdDJDQ4hbC1VbfmmXzE5qTq41iRkE9ZDbXPamJQeKTwl7
+	IbFw785jT8z53ExcqygopeST091C5LMMoG8xdhmOC6RkFWS9tix70YaQEjRPvc11uBVHixzePEs
+	wfq9u0nFhcNr2vml1xxDYvamRgSby69AO8nzi/7mVYQdkXrkgvaCrKNSjnMdCmery8hbyU5Keym
+	dxshWqdD5sMVWXnvGAOJcDCHe6eAqPo9QiYkMd/5JoIimLSLyoO9lhSsDCFlMMhHJEHbtEgeN+s
+	e/+8WD1xnAaurccKOXY6mUFg4HnvbJB4Ub92KViSAUvJ5IW/DQ7w3bXngHw27Pomfc6bcWyvOy5
+	zh+oXpnex/9rtvpzetlJMaKUm3OyZa/eshreTesysyggzY06rA==
+X-Received: by 2002:a05:6000:4b0d:b0:4af:e519:cce5 with SMTP id ffacd0b85a97d-4e4b198db79mr6706901f8f.3.1797112952204;
+        Sat, 12 Dec 2026 14:02:32 -0800 (PST)
+Received: from m2.. ([37.142.157.219])
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e64c6d92a3sm32466f8f.21.2026.12.12.14.02.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 14:02:31 -0800 (PST)
+From: Michael Zaidman <michael.zaidman@gmail.com>
+To: Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Raman Varabets <kernel-linux-20260610-80b7ab08@raman.v1.sg>,
+	Germain Hebert <germain.hebert@ca.abb.com>,
+	Christina Quast <contact@christina-quast.de>,
+	Rio Liu <rio@r26.me>,
+	Bruno Giacomazzi <brunoceg1@gmail.com>,
+	linux-input@vger.kernel.org,
+	linux-serial@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	linux-i2c@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Michael Zaidman <michael.zaidman@gmail.com>,
+	Maarten Brock <Maarten.Brock@sttls.nl>
+Subject: [PATCH v5 00/16] HID: ft260: add UART and GPIO support, plus I2C fixes
+Date: Sun, 13 Dec 2026 00:02:06 +0200
+Message-ID: <20261212220222.26874-1-michael.zaidman@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -79,697 +108,148 @@ List-Subscribe: <mailto:linux-gpio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/linusw/linux-pinctrl.git for-next
-branch HEAD: 88af039582e5ac3100a9735a2e90270ffd20da98  Merge branch 'devel' into for-next
+Mainline supports only the FT260's I2C bridge. This series adds the
+UART/TTY interface and GPIO on top of it, and carries the I2C fixes
+made alongside them [1].
 
-Unverified Error/Warning (likely false positive, kindly check if interested):
+Patch 1 is Christina Quast's v4 serial driver, ported to the current
+I2C code. Patch 2 holds the fixes it needed on hardware and the fixes
+for the review findings in the patch 1 code. As agreed with Jiri, the
+series keeps the order in which the code was developed, and each patch
+keeps its own author. So the UART work is split: patches 7 and 8 add
+flow control and the modem pins after the GPIO and I2C patches.
 
-    https://lore.kernel.org/oe-kbuild/20261212023425.pMF71JRA-lkp@intel.com
+The v1, v2, v3 and v4 threads:
+https://lore.kernel.org/linux-input/20260822213941.98882-1-michael.zaidman@gmail.com/T/#t
+https://lore.kernel.org/linux-input/20261030223637.86907-1-michael.zaidman@gmail.com/T/#t
+https://lore.kernel.org/linux-input/20261114230800.1344401-1-michael.zaidman@gmail.com/T/#t
+https://lore.kernel.org/linux-input/20261117200423.19561-1-michael.zaidman@gmail.com/T/#t
 
-    Documentation/devicetree/bindings/pinctrl/allwinner,sun55i-a523-pinctrl.yaml: error loading YAML: while scanning a simple key
-    Documentation/devicetree/bindings/pinctrl/allwinner,sun55i-a523-pinctrl.yaml: ignoring, error parsing file
-    Documentation/devicetree/bindings/pinctrl/allwinner,sun55i-a523-pinctrl.yaml:68:13: [error] syntax error: could not find expected ':' (syntax)
-    Documentation/devicetree/bindings/pinctrl/allwinner,sun55i-a523-pinctrl.yaml:68:13: could not find expected ':'
-    make[3]: *** [Documentation/devicetree/bindings/Makefile:26: Documentation/devicetree/bindings/pinctrl/allwinner,sun55i-a523-pinctrl.example.dts] Error 1
+Changes in v5:
 
-Error/Warning ids grouped by kconfigs:
+After the review of Linus Walleij [3], v5 drops the four sysfs files
+of patch 3 that selected the pin functions: gpio2_func, gpioa_func,
+gpiog_func and uart_dcd_ri. The gpiochip enables GPIO2, GPIOA and
+GPIOG only when the chip reports them as GPIO at probe.
 
-recent_errors
-|-- arc-allnoconfig
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:could-not-find-expected:
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-loading-YAML:while-scanning-a-simple-key
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-syntax-error:could-not-find-expected:(syntax)
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:ignoring-error-parsing-file
-|   `-- make:Documentation-devicetree-bindings-Makefile:Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.example.dts-Error
-|-- arm64-allnoconfig
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-a527-cubie-a5e.dtb:mmc0-pins:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-a527-cubie-a5e.dtb:mmc1-pins:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-a527-cubie-a5e.dtb:mmc2-pins:allwinner-pinmux:b-x00-x00-x00-x03-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-a527-cubie-a5e.dtb:rgmii0-pins:allwinner-pinmux:b-x00-x00-x00-x05-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-a527-cubie-a5e.dtb:rgmii1-pins:allwinner-pinmux:b-x00-x00-x00-x05-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-a527-cubie-a5e.dtb:r-i2c-pins:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-a527-cubie-a5e.dtb:soc-pinctrl:failed-to-match-any-schema-with-compatible:allwinner-sun55i-a523-pinctrl
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-a527-cubie-a5e.dtb:soc-pinctrl:failed-to-match-any-schema-with-compatible:allwinner-sun55i-a523-r-pinctrl
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-a527-cubie-a5e.dtb:uart0-pb-pins:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-h728-x96qpro-.dtb:mmc0-pins:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-h728-x96qpro-.dtb:mmc1-pins:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-h728-x96qpro-.dtb:mmc2-pins:allwinner-pinmux:b-x00-x00-x00-x03-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-h728-x96qpro-.dtb:rgmii0-pins:allwinner-pinmux:b-x00-x00-x00-x05-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-h728-x96qpro-.dtb:rgmii1-pins:allwinner-pinmux:b-x00-x00-x00-x05-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-h728-x96qpro-.dtb:r-i2c-pins:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-h728-x96qpro-.dtb:r-ir-rx-pl-pin:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-h728-x96qpro-.dtb:soc-pinctrl:failed-to-match-any-schema-with-compatible:allwinner-sun55i-a523-pinctrl
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-h728-x96qpro-.dtb:soc-pinctrl:failed-to-match-any-schema-with-compatible:allwinner-sun55i-a523-r-pinctrl
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-h728-x96qpro-.dtb:spdif-ph-pin:allwinner-pinmux:b-x00-x00-x00-x04-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-h728-x96qpro-.dtb:uart0-pb-pins:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-avaota-a1.dtb:ir-rx-pi-pin:allwinner-pinmux:b-x00-x00-x00-x03-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-avaota-a1.dtb:ledc-ph-pin:allwinner-pinmux:b-x00-x00-x00-x05-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-avaota-a1.dtb:mmc0-pins:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-avaota-a1.dtb:mmc1-pins:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-avaota-a1.dtb:mmc2-pins:allwinner-pinmux:b-x00-x00-x00-x03-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-avaota-a1.dtb:rgmii0-pins:allwinner-pinmux:b-x00-x00-x00-x05-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-avaota-a1.dtb:rgmii1-pins:allwinner-pinmux:b-x00-x00-x00-x05-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-avaota-a1.dtb:r-i2c-pins:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-avaota-a1.dtb:soc-pinctrl:failed-to-match-any-schema-with-compatible:allwinner-sun55i-a523-pinctrl
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-avaota-a1.dtb:soc-pinctrl:failed-to-match-any-schema-with-compatible:allwinner-sun55i-a523-r-pinctrl
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-avaota-a1.dtb:spi0-cs0-pj-pin:allwinner-pinmux:b-x00-x00-x00-x05-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-avaota-a1.dtb:spi0-hold-pj-pin:allwinner-pinmux:b-x00-x00-x00-x05-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-avaota-a1.dtb:spi0-pj-pins:allwinner-pinmux:b-x00-x00-x00-x05-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-avaota-a1.dtb:spi0-wp-pj-pin:allwinner-pinmux:b-x00-x00-x00-x05-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-avaota-a1.dtb:uart0-pb-pins:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-orangepi-4a.dtb:mmc0-pins:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-orangepi-4a.dtb:mmc1-pins:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-orangepi-4a.dtb:mmc2-pins:allwinner-pinmux:b-x00-x00-x00-x03-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-orangepi-4a.dtb:rgmii0-pins:allwinner-pinmux:b-x00-x00-x00-x05-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-orangepi-4a.dtb:rgmii1-pins:allwinner-pinmux:b-x00-x00-x00-x05-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-orangepi-4a.dtb:r-i2c-pins:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-orangepi-4a.dtb:soc-pinctrl:failed-to-match-any-schema-with-compatible:allwinner-sun55i-a523-pinctrl
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-orangepi-4a.dtb:soc-pinctrl:failed-to-match-any-schema-with-compatible:allwinner-sun55i-a523-r-pinctrl
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-orangepi-4a.dtb:spi0-cs0-pc-pin:allwinner-pinmux:b-x00-x00-x00-x04-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-orangepi-4a.dtb:spi0-pc-pins:allwinner-pinmux:b-x00-x00-x00-x04-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-orangepi-4a.dtb:uart0-pb-pins:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-orangepi-4a.dtb:uart1-pins:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
-|   |-- arch-arm64-boot-dts-allwinner-sun55i-t527-orangepi-4a.dtb:uart1-rts-cts-pins:allwinner-pinmux:b-x00-x00-x00-x02-is-not-of-type-object-integer-array-boolean-null
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:could-not-find-expected:
-|   `-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-loading-YAML:while-scanning-a-simple-key
-|-- arm-allnoconfig
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:could-not-find-expected:
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-loading-YAML:while-scanning-a-simple-key
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-syntax-error:could-not-find-expected:(syntax)
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:ignoring-error-parsing-file
-|   `-- make:Documentation-devicetree-bindings-Makefile:Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.example.dts-Error
-|-- csky-allnoconfig
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:could-not-find-expected:
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-loading-YAML:while-scanning-a-simple-key
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-syntax-error:could-not-find-expected:(syntax)
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:ignoring-error-parsing-file
-|   `-- make:Documentation-devicetree-bindings-Makefile:Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.example.dts-Error
-|-- loongarch-allnoconfig
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:could-not-find-expected:
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-loading-YAML:while-scanning-a-simple-key
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-syntax-error:could-not-find-expected:(syntax)
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:ignoring-error-parsing-file
-|   `-- make:Documentation-devicetree-bindings-Makefile:Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.example.dts-Error
-|-- microblaze-allnoconfig
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:could-not-find-expected:
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-loading-YAML:while-scanning-a-simple-key
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-syntax-error:could-not-find-expected:(syntax)
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:ignoring-error-parsing-file
-|   `-- make:Documentation-devicetree-bindings-Makefile:Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.example.dts-Error
-|-- mips-allnoconfig
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:could-not-find-expected:
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-loading-YAML:while-scanning-a-simple-key
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-syntax-error:could-not-find-expected:(syntax)
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:ignoring-error-parsing-file
-|   `-- make:Documentation-devicetree-bindings-Makefile:Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.example.dts-Error
-|-- nios2-allnoconfig
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:could-not-find-expected:
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-loading-YAML:while-scanning-a-simple-key
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-syntax-error:could-not-find-expected:(syntax)
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:ignoring-error-parsing-file
-|   `-- make:Documentation-devicetree-bindings-Makefile:Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.example.dts-Error
-|-- openrisc-allnoconfig
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:could-not-find-expected:
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-loading-YAML:while-scanning-a-simple-key
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-syntax-error:could-not-find-expected:(syntax)
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:ignoring-error-parsing-file
-|   `-- make:Documentation-devicetree-bindings-Makefile:Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.example.dts-Error
-|-- powerpc-allnoconfig
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:could-not-find-expected:
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-loading-YAML:while-scanning-a-simple-key
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-syntax-error:could-not-find-expected:(syntax)
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:ignoring-error-parsing-file
-|   `-- make:Documentation-devicetree-bindings-Makefile:Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.example.dts-Error
-|-- riscv-allnoconfig
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:could-not-find-expected:
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-loading-YAML:while-scanning-a-simple-key
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-syntax-error:could-not-find-expected:(syntax)
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:ignoring-error-parsing-file
-|   `-- make:Documentation-devicetree-bindings-Makefile:Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.example.dts-Error
-|-- sh-allnoconfig
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:could-not-find-expected:
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-loading-YAML:while-scanning-a-simple-key
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-syntax-error:could-not-find-expected:(syntax)
-|   |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:ignoring-error-parsing-file
-|   `-- make:Documentation-devicetree-bindings-Makefile:Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.example.dts-Error
-`-- xtensa-allnoconfig
-    |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:could-not-find-expected:
-    |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-loading-YAML:while-scanning-a-simple-key
-    |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:error-syntax-error:could-not-find-expected:(syntax)
-    |-- Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.yaml:ignoring-error-parsing-file
-    `-- make:Documentation-devicetree-bindings-Makefile:Documentation-devicetree-bindings-pinctrl-allwinner-sun55i-a523-pinctrl.example.dts-Error
+All 6 issues that Sashiko reported on v4 are fixed. The v5 note of
+each patch lists its changes. In short:
 
-elapsed time: 1574m
+Patch 1:
+The two I2C log changes are left out of this patch. Jiri Slaby
+suggested a separate patch: patch 6 makes the pr_info() change, and
+the hid_err() stays.
 
-configs tested: 543
-configs skipped: 16
+Patch 2:
+Fixes for the issues reported by Sashiko on this patch, all in code
+that comes from patch 1:
+- TTY_DRIVER_RESET_SAVED_TERMIOS set, so a replugged chip starts at
+  9600 8N1.
+- xmit_fifo_lock taken with spin_lock_irqsave() at all sites, and
+  write_room() and chars_in_buffer() read the FIFO under it.
+- ft260_uart_install() calls tty_port_install(), and the port is
+  added just before the tty is registered.
 
-tested configs:
-alpha                        allnoconfig    gcc-16.2.0
-alpha                       allyesconfig    gcc-16.2.0
-alpha                          defconfig    gcc-16.2.0
-alpha           randconfig-2000-20261211    gcc-8.5.0
-alpha           randconfig-2000-20261212    gcc-8.5.0
-alpha           randconfig-2001-20261211    gcc-8.5.0
-alpha           randconfig-2001-20261212    gcc-8.5.0
-alpha           randconfig-2200-20261211    gcc-8.5.0  smatch
-alpha           randconfig-2200-20261212    gcc-10.5.0 smatch
-alpha          randconfig-r2104-20261211    gcc-12.5.0 cocci
-alpha          randconfig-r2105-20261211    gcc-14.4.0 cocci
-alpha          randconfig-r2301-20261211    clang-17   sparse
-arc                          allnoconfig    gcc-16.2.0
-arc                         allyesconfig    gcc-16.2.0
-arc                     axs101_defconfig    gcc-16.2.0
-arc                            defconfig    gcc-16.2.0
-arc                    haps_hs_defconfig    gcc-16.2.0
-arc                   nsim_700_defconfig    clang-17
-arc                nsimosci_hs_defconfig    gcc-16.2.0
-arc             randconfig-2000-20261211    gcc-8.5.0
-arc             randconfig-2000-20261212    gcc-14.4.0
-arc             randconfig-2001-20261211    gcc-8.5.0
-arc             randconfig-2001-20261212    gcc-14.4.0
-arc             randconfig-2002-20261211    gcc-8.5.0
-arc             randconfig-2002-20261212    gcc-14.4.0
-arc             randconfig-2003-20261211    gcc-8.5.0
-arc             randconfig-2003-20261212    gcc-14.4.0
-arc             randconfig-2004-20261211    gcc-8.5.0
-arc             randconfig-2004-20261212    gcc-14.4.0
-arc             randconfig-2005-20261211    gcc-8.5.0
-arc             randconfig-2005-20261212    gcc-14.4.0
-arc             randconfig-2006-20261211    clang-19
-arc             randconfig-2006-20261212    gcc-8.5.0
-arc             randconfig-2007-20261211    clang-19
-arc             randconfig-2007-20261212    gcc-8.5.0
-arc             randconfig-2200-20261211    gcc-9.5.0  smatch
-arc             randconfig-2200-20261212    gcc-8.5.0  smatch
-arc            randconfig-r2103-20261211    gcc-14.4.0 cocci
-arc            randconfig-r2104-20261211    gcc-14.4.0 cocci
-arm                          allnoconfig    gcc-16.2.0
-arm                    bcm2835_defconfig    clang-17
-arm                davinci_all_defconfig    gcc-16.2.0
-arm                            defconfig    gcc-16.2.0
-arm                     ep93xx_defconfig    gcc-16.2.0
-arm                 footbridge_defconfig    gcc-16.2.0
-arm                   keystone_defconfig    gcc-16.2.0
-arm                    mv78xx0_defconfig    gcc-16.2.0
-arm             randconfig-2000-20261211    clang-21
-arm             randconfig-2000-20261212    gcc-9.5.0
-arm             randconfig-2001-20261211    clang-21
-arm             randconfig-2001-20261212    gcc-9.5.0
-arm             randconfig-2002-20261211    clang-21
-arm             randconfig-2002-20261212    gcc-9.5.0
-arm             randconfig-2003-20261211    clang-19
-arm             randconfig-2003-20261212    gcc-8.5.0
-arm             randconfig-2004-20261211    clang-19
-arm             randconfig-2004-20261212    gcc-8.5.0
-arm             randconfig-2005-20261211    clang-19
-arm             randconfig-2005-20261212    gcc-8.5.0
-arm             randconfig-2006-20261211    clang-19
-arm             randconfig-2006-20261212    gcc-8.5.0
-arm             randconfig-2200-20261211    gcc-8.5.0  smatch
-arm             randconfig-2200-20261212    clang-17   smatch
-arm            randconfig-r2111-20261211    gcc-11.5.0 cocci
-arm            randconfig-r2303-20261211    clang-17   sparse
-arm                        rpc_defconfig    gcc-16.2.0
-arm                   vexpress_defconfig    gcc-16.2.0
-arm               vt8500_v6_v7_defconfig    gcc-16.2.0
-arm64                        allnoconfig    gcc-16.2.0
-arm64                          defconfig    gcc-16.2.0
-arm64           randconfig-2000-20261211    clang-21
-arm64           randconfig-2000-20261212    gcc-9.5.0
-arm64           randconfig-2001-20261211    clang-21
-arm64           randconfig-2001-20261212    gcc-9.5.0
-arm64           randconfig-2002-20261211    clang-21
-arm64           randconfig-2002-20261212    gcc-9.5.0
-arm64           randconfig-2003-20261211    gcc-9.5.0
-arm64           randconfig-2003-20261212    gcc-14.4.0
-arm64           randconfig-2004-20261211    gcc-9.5.0
-arm64           randconfig-2004-20261212    gcc-14.4.0
-arm64           randconfig-2005-20261211    gcc-9.5.0
-arm64           randconfig-2005-20261212    gcc-14.4.0
-arm64           randconfig-2006-20261211    gcc-9.5.0
-arm64           randconfig-2006-20261212    gcc-14.4.0
-arm64           randconfig-2200-20261212    gcc-8.5.0  smatch
-arm64          randconfig-r2100-20261212    gcc-11.5.0 cocci
-arm64          randconfig-r2102-20261212    gcc-11.5.0 cocci
-csky                         allnoconfig    gcc-16.2.0
-csky                           defconfig    gcc-16.2.0
-csky            randconfig-2000-20261211    gcc-11.5.0
-csky            randconfig-2000-20261212    gcc-16.2.0
-csky            randconfig-2001-20261211    gcc-11.5.0
-csky            randconfig-2001-20261212    gcc-16.2.0
-csky            randconfig-2002-20261211    gcc-9.5.0
-csky            randconfig-2002-20261212    gcc-14.4.0
-csky            randconfig-2003-20261211    gcc-9.5.0
-csky            randconfig-2003-20261212    gcc-14.4.0
-csky            randconfig-2200-20261211    gcc-9.5.0  smatch
-csky            randconfig-2200-20261212    gcc-10.5.0 smatch
-csky           randconfig-r2102-20261211    gcc-14.4.0 cocci
-csky           randconfig-r2103-20261211    gcc-12.5.0 cocci
-csky           randconfig-r2105-20261211    gcc-12.5.0 cocci
-csky           randconfig-r2305-20261212    gcc-11.5.0 sparse
-hexagon                     allmodconfig    gcc-16.2.0
-hexagon                      allnoconfig    gcc-16.2.0
-hexagon                        defconfig    gcc-16.2.0
-hexagon         randconfig-2000-20261211    gcc-11.5.0
-hexagon         randconfig-2000-20261212    gcc-16.2.0
-hexagon         randconfig-2001-20261211    gcc-11.5.0
-hexagon         randconfig-2001-20261212    gcc-16.2.0
-hexagon         randconfig-2002-20261211    clang-24
-hexagon         randconfig-2002-20261212    clang-24
-hexagon         randconfig-2003-20261211    clang-24
-hexagon         randconfig-2003-20261212    clang-24
-hexagon         randconfig-2200-20261211    clang-20   smatch
-hexagon         randconfig-2200-20261212    clang-24   smatch
-i386                         allnoconfig    gcc-16.2.0
-i386                           defconfig    gcc-16.2.0
-i386            randconfig-2000-20261211    clang-22
-i386            randconfig-2000-20261212    clang-22
-i386            randconfig-2001-20261211    clang-22
-i386            randconfig-2001-20261212    clang-22
-i386            randconfig-2002-20261211    clang-22
-i386            randconfig-2002-20261212    clang-22
-i386            randconfig-2003-20261211    clang-22
-i386            randconfig-2003-20261212    clang-22
-i386            randconfig-2004-20261211    clang-22
-i386            randconfig-2004-20261212    clang-22
-i386            randconfig-2005-20261211    clang-22
-i386            randconfig-2005-20261212    clang-22
-i386            randconfig-2006-20261211    gcc-14
-i386            randconfig-2006-20261212    clang-22
-i386            randconfig-2006-20261212    clang-23
-i386            randconfig-2007-20261211    gcc-14
-i386            randconfig-2007-20261212    clang-22
-i386            randconfig-2007-20261212    clang-23
-i386            randconfig-2008-20261211    gcc-14
-i386            randconfig-2008-20261212    clang-22
-i386            randconfig-2008-20261212    clang-23
-i386            randconfig-2009-20261211    gcc-14
-i386            randconfig-2009-20261212    clang-22
-i386            randconfig-2009-20261212    clang-23
-i386            randconfig-2010-20261211    gcc-14
-i386            randconfig-2010-20261212    clang-22
-i386            randconfig-2010-20261212    clang-23
-i386            randconfig-2011-20261211    gcc-14
-i386            randconfig-2011-20261212    clang-22
-i386            randconfig-2011-20261212    clang-23
-i386            randconfig-2012-20261211    gcc-14
-i386            randconfig-2012-20261212    clang-22
-i386            randconfig-2012-20261212    clang-23
-i386            randconfig-2100-20261211    clang-22   cocci
-i386            randconfig-2100-20261212    clang-22   cocci
-i386            randconfig-2101-20261211    clang-22   cocci
-i386            randconfig-2101-20261212    clang-22   cocci
-i386            randconfig-2102-20261211    clang-22   cocci
-i386            randconfig-2102-20261212    clang-22   cocci
-i386            randconfig-2103-20261211    clang-22   cocci
-i386            randconfig-2103-20261212    clang-22   cocci
-i386            randconfig-2104-20261211    clang-22   cocci
-i386            randconfig-2104-20261212    clang-22   cocci
-i386            randconfig-2105-20261211    clang-22   cocci
-i386            randconfig-2105-20261212    clang-22   cocci
-i386            randconfig-2200-20261211    clang-22   smatch
-i386            randconfig-2200-20261211    clang-23   smatch
-i386            randconfig-2200-20261212    gcc-14     smatch
-i386            randconfig-2300-20261211    gcc-14     sparse
-i386            randconfig-2300-20261212    clang-22   sparse
-i386            randconfig-2301-20261211    gcc-14     sparse
-i386            randconfig-2301-20261212    clang-22   sparse
-i386            randconfig-2302-20261211    gcc-14     sparse
-i386            randconfig-2302-20261212    clang-22   sparse
-i386           randconfig-r2103-20261212    gcc-11.5.0 cocci
-i386           randconfig-r2105-20261212    gcc-11.5.0 cocci
-loongarch                    allnoconfig    gcc-16.2.0
-loongarch                      defconfig    clang-22
-loongarch                      defconfig    clang-24
-loongarch           loongson64_defconfig    gcc-16.2.0
-loongarch       randconfig-2000-20261211    gcc-9.5.0
-loongarch       randconfig-2000-20261212    gcc-10.5.0
-loongarch       randconfig-2001-20261211    gcc-9.5.0
-loongarch       randconfig-2001-20261212    gcc-10.5.0
-loongarch       randconfig-2002-20261211    clang-24
-loongarch       randconfig-2002-20261212    clang-24
-loongarch       randconfig-2003-20261211    clang-24
-loongarch       randconfig-2003-20261212    clang-24
-loongarch       randconfig-2200-20261211    clang-21   smatch
-loongarch       randconfig-2200-20261212    clang-24   smatch
-loongarch      randconfig-r2106-20261211    gcc-11.5.0 cocci
-loongarch      randconfig-r2108-20261211    gcc-11.5.0 cocci
-loongarch      randconfig-r2109-20261211    gcc-16.2.0 cocci
-loongarch      randconfig-r2302-20261211    clang-17   sparse
-loongarch      randconfig-r2305-20261211    clang-17   sparse
-m68k                         allnoconfig    gcc-16.2.0
-m68k                    amcore_defconfig    gcc-16.2.0
-m68k                           defconfig    clang-22
-m68k                           defconfig    clang-24
-m68k                     hp300_defconfig    gcc-16.2.0
-m68k                  m5275evb_defconfig    gcc-16.2.0
-m68k                  m5329evb_defconfig    clang-17
-m68k            randconfig-2000-20261211    gcc-8.5.0
-m68k            randconfig-2000-20261212    gcc-8.5.0
-m68k            randconfig-2001-20261211    gcc-8.5.0
-m68k            randconfig-2001-20261212    gcc-8.5.0
-m68k            randconfig-2200-20261211    gcc-16.2.0 smatch
-m68k            randconfig-2200-20261212    gcc-15.3.0 smatch
-m68k           randconfig-r2101-20261212    gcc-11.5.0 cocci
-m68k           randconfig-r2111-20261212    gcc-8.5.0  cocci
-microblaze                   allnoconfig    gcc-16.2.0
-microblaze                     defconfig    clang-22
-microblaze                     defconfig    clang-24
-microblaze      randconfig-2000-20261211    gcc-8.5.0
-microblaze      randconfig-2000-20261212    gcc-8.5.0
-microblaze      randconfig-2001-20261211    gcc-8.5.0
-microblaze      randconfig-2001-20261212    gcc-8.5.0
-microblaze      randconfig-2200-20261211    gcc-9.5.0  smatch
-microblaze      randconfig-2200-20261212    gcc-8.5.0  smatch
-microblaze     randconfig-r2100-20261211    gcc-12.5.0 cocci
-microblaze     randconfig-r2107-20261211    gcc-11.5.0 cocci
-microblaze     randconfig-r2300-20261211    clang-17   sparse
-mips                         allnoconfig    gcc-16.2.0
-mips                 maltaaprp_defconfig    clang-17
-mips             maltasmvp_eva_defconfig    gcc-16.2.0
-mips            randconfig-2000-20261211    gcc-15.3.0
-mips            randconfig-2000-20261212    clang-22
-mips            randconfig-2001-20261211    gcc-15.3.0
-mips            randconfig-2001-20261212    clang-22
-mips            randconfig-2002-20261211    gcc-15.3.0
-mips            randconfig-2002-20261212    clang-22
-mips            randconfig-2200-20261211    clang-24   smatch
-mips            randconfig-2200-20261212    clang-20   smatch
-mips           randconfig-r2107-20261212    clang-18   cocci
-mips           randconfig-r2110-20261212    gcc-8.5.0  cocci
-mips                    rt305x_defconfig    gcc-16.2.0
-nios2                       allmodconfig    clang-20
-nios2                       allmodconfig    clang-24
-nios2                        allnoconfig    clang-24
-nios2                          defconfig    clang-22
-nios2                          defconfig    clang-24
-nios2           randconfig-2000-20261211    gcc-9.5.0
-nios2           randconfig-2000-20261212    gcc-10.5.0
-nios2           randconfig-2001-20261211    gcc-9.5.0
-nios2           randconfig-2001-20261212    gcc-10.5.0
-nios2           randconfig-2002-20261211    clang-24
-nios2           randconfig-2002-20261212    clang-24
-nios2           randconfig-2003-20261211    clang-24
-nios2           randconfig-2003-20261212    clang-24
-nios2           randconfig-2200-20261211    gcc-8.5.0  smatch
-nios2           randconfig-2200-20261212    gcc-10.5.0 smatch
-nios2          randconfig-r2107-20261212    gcc-8.5.0  cocci
-nios2          randconfig-r2108-20261211    gcc-16.2.0 cocci
-openrisc                    allmodconfig    clang-20
-openrisc                    allmodconfig    clang-24
-openrisc                     allnoconfig    clang-24
-openrisc              de0_nano_defconfig    gcc-16.2.0
-openrisc    de0_nano_multicore_defconfig    gcc-16.2.0
-openrisc                       defconfig    gcc-16.2.0
-openrisc        randconfig-2000-20261211    gcc-15.3.0
-openrisc        randconfig-2000-20261212    clang-22
-openrisc        randconfig-2001-20261211    gcc-15.3.0
-openrisc        randconfig-2001-20261212    clang-22
-openrisc        randconfig-2002-20261211    gcc-15.3.0
-openrisc        randconfig-2002-20261212    clang-22
-openrisc        randconfig-2200-20261211    gcc-9.5.0  smatch
-openrisc        randconfig-2200-20261212    gcc-14.4.0 smatch
-openrisc       randconfig-r2106-20261212    clang-18   cocci
-openrisc       randconfig-r2109-20261211    gcc-11.5.0 cocci
-openrisc       randconfig-r2110-20261211    gcc-16.2.0 cocci
-openrisc       randconfig-r2302-20261212    gcc-11.5.0 sparse
-parisc                       allnoconfig    clang-24
-parisc                      allyesconfig    clang-17
-parisc                      allyesconfig    clang-24
-parisc                         defconfig    gcc-16.2.0
-parisc          randconfig-2000-20261211    gcc-9.5.0
-parisc          randconfig-2000-20261212    gcc-10.5.0
-parisc          randconfig-2001-20261211    gcc-9.5.0
-parisc          randconfig-2001-20261212    gcc-10.5.0
-parisc          randconfig-2002-20261211    gcc-10.5.0
-parisc          randconfig-2002-20261212    clang-24
-parisc          randconfig-2003-20261211    gcc-10.5.0
-parisc          randconfig-2003-20261212    clang-24
-parisc          randconfig-2200-20261211    gcc-15.3.0 smatch
-parisc          randconfig-2200-20261212    gcc-12.5.0 smatch
-parisc64                       defconfig    clang-22
-parisc64                       defconfig    clang-24
-powerpc                      allnoconfig    clang-24
-powerpc            canyonlands_defconfig    gcc-16.2.0
-powerpc                 ppc64e_defconfig    clang-17
-powerpc         randconfig-2000-20261211    gcc-16.2.0
-powerpc         randconfig-2000-20261212    gcc-8.5.0
-powerpc         randconfig-2001-20261211    gcc-16.2.0
-powerpc         randconfig-2001-20261212    gcc-8.5.0
-powerpc         randconfig-2002-20261211    gcc-16.2.0
-powerpc         randconfig-2002-20261212    gcc-8.5.0
-powerpc         randconfig-2003-20261211    gcc-10.5.0
-powerpc         randconfig-2003-20261212    clang-24
-powerpc         randconfig-2004-20261211    gcc-10.5.0
-powerpc         randconfig-2004-20261212    clang-24
-powerpc         randconfig-2200-20261211    clang-17   smatch
-powerpc        randconfig-r2108-20261212    gcc-8.5.0  cocci
-powerpc        randconfig-r2110-20261211    gcc-11.5.0 cocci
-powerpc                sequoia_defconfig    gcc-16.2.0
-powerpc                tqm8555_defconfig    clang-17
-powerpc                tqm8555_defconfig    gcc-16.2.0
-powerpc                   warp_defconfig    clang-17
-powerpc                   warp_defconfig    gcc-16.2.0
-powerpc64       randconfig-2000-20261211    gcc-16.2.0
-powerpc64       randconfig-2000-20261212    gcc-8.5.0
-powerpc64       randconfig-2001-20261211    gcc-16.2.0
-powerpc64       randconfig-2001-20261212    gcc-8.5.0
-powerpc64       randconfig-2002-20261211    gcc-16.2.0
-powerpc64       randconfig-2002-20261212    gcc-8.5.0
-powerpc64       randconfig-2003-20261211    gcc-10.5.0
-powerpc64       randconfig-2003-20261212    clang-24
-powerpc64       randconfig-2004-20261211    gcc-10.5.0
-powerpc64       randconfig-2004-20261212    clang-24
-powerpc64       randconfig-2200-20261211    clang-24   smatch
-powerpc64       randconfig-2200-20261212    gcc-8.5.0  smatch
-powerpc64      randconfig-r2106-20261211    gcc-16.2.0 cocci
-powerpc64      randconfig-r2106-20261212    gcc-8.5.0  cocci
-powerpc64      randconfig-r2109-20261211    gcc-11.5.0 cocci
-powerpc64      randconfig-r2109-20261212    clang-18   cocci
-powerpc64      randconfig-r2111-20261212    clang-18   cocci
-riscv                        allnoconfig    clang-24
-riscv                          defconfig    gcc-16.2.0
-riscv           randconfig-2000-20261211    clang-24
-riscv           randconfig-2000-20261212    gcc-11.5.0
-riscv           randconfig-2001-20261211    clang-24
-riscv           randconfig-2001-20261212    gcc-11.5.0
-riscv           randconfig-2002-20261211    clang-24
-riscv           randconfig-2002-20261212    gcc-11.5.0
-riscv           randconfig-2003-20261211    clang-24
-riscv           randconfig-2003-20261212    gcc-11.5.0
-riscv           randconfig-2004-20261211    clang-24
-riscv           randconfig-2004-20261212    gcc-11.5.0
-riscv           randconfig-2005-20261211    clang-24
-riscv           randconfig-2005-20261212    gcc-11.5.0
-riscv           randconfig-2006-20261211    clang-24
-riscv           randconfig-2006-20261212    gcc-11.5.0
-riscv           randconfig-2007-20261211    clang-24
-riscv           randconfig-2007-20261212    gcc-11.5.0
-riscv           randconfig-2200-20261211    gcc-12.5.0 smatch
-riscv           randconfig-2200-20261212    gcc-15.3.0 smatch
-riscv          randconfig-r2101-20261211    gcc-12.5.0 cocci
-riscv          randconfig-r2104-20261212    gcc-11.5.0 cocci
-riscv          randconfig-r2108-20261211    gcc-11.5.0 cocci
-s390                        allmodconfig    clang-17
-s390                        allmodconfig    clang-24
-s390                         allnoconfig    clang-24
-s390                     debug_defconfig    clang-17
-s390                           defconfig    gcc-16.2.0
-s390            randconfig-2000-20261211    gcc-14.4.0
-s390            randconfig-2000-20261212    gcc-13.5.0
-s390            randconfig-2001-20261211    gcc-14.4.0
-s390            randconfig-2001-20261212    gcc-13.5.0
-s390            randconfig-2002-20261211    gcc-14.4.0
-s390            randconfig-2002-20261212    gcc-13.5.0
-s390            randconfig-2003-20261211    gcc-14.4.0
-s390            randconfig-2003-20261212    gcc-13.5.0
-s390            randconfig-2004-20261211    gcc-14.4.0
-s390            randconfig-2004-20261212    gcc-13.5.0
-s390            randconfig-2005-20261211    gcc-14.4.0
-s390            randconfig-2005-20261212    gcc-13.5.0
-s390            randconfig-2006-20261211    clang-24
-s390            randconfig-2006-20261212    gcc-11.5.0
-s390            randconfig-2007-20261211    clang-24
-s390            randconfig-2007-20261212    gcc-11.5.0
-s390            randconfig-2200-20261211    gcc-8.5.0  smatch
-s390            randconfig-2200-20261212    clang-19   smatch
-s390           randconfig-r2100-20261211    gcc-14.4.0 cocci
-s390           randconfig-r2107-20261211    gcc-11.5.0 cocci
-sh                          allmodconfig    gcc-16.2.0
-sh                           allnoconfig    clang-24
-sh                          allyesconfig    clang-17
-sh                          allyesconfig    clang-24
-sh                             defconfig    gcc-14
-sh                     r7785rp_defconfig    gcc-16.2.0
-sh              randconfig-2000-20261211    gcc-16.2.0
-sh              randconfig-2000-20261212    gcc-16.2.0
-sh              randconfig-2001-20261211    gcc-16.2.0
-sh              randconfig-2001-20261212    gcc-16.2.0
-sh              randconfig-2002-20261211    gcc-16.2.0
-sh              randconfig-2002-20261212    gcc-16.2.0
-sh              randconfig-2003-20261211    gcc-16.2.0
-sh              randconfig-2003-20261212    gcc-16.2.0
-sh              randconfig-2004-20261211    gcc-16.2.0
-sh              randconfig-2004-20261212    gcc-16.2.0
-sh              randconfig-2005-20261211    gcc-16.2.0
-sh              randconfig-2005-20261212    gcc-16.2.0
-sh              randconfig-2006-20261211    clang-24
-sh              randconfig-2006-20261212    gcc-11.5.0
-sh              randconfig-2007-20261211    clang-24
-sh              randconfig-2007-20261212    gcc-11.5.0
-sh              randconfig-2200-20261211    gcc-13.5.0 smatch
-sh              randconfig-2200-20261212    gcc-10.5.0 smatch
-sh             randconfig-r2108-20261212    clang-18   cocci
-sh                      se7619_defconfig    gcc-16.2.0
-sh                      se7722_defconfig    gcc-16.2.0
-sh             sh7785lcr_32bit_defconfig    gcc-16.2.0
-sh                         ul2_defconfig    gcc-16.2.0
-sparc                        allnoconfig    clang-24
-sparc                          defconfig    gcc-16.2.0
-sparc           randconfig-2000-20261211    clang-24
-sparc           randconfig-2000-20261212    gcc-8.5.0
-sparc           randconfig-2001-20261211    clang-24
-sparc           randconfig-2001-20261212    gcc-8.5.0
-sparc           randconfig-2002-20261211    clang-24
-sparc           randconfig-2002-20261212    clang-24
-sparc           randconfig-2003-20261211    clang-24
-sparc           randconfig-2003-20261212    clang-24
-sparc           randconfig-2200-20261211    gcc-13.5.0 smatch
-sparc          randconfig-r2102-20261211    gcc-12.5.0 cocci
-sparc          randconfig-r2110-20261212    clang-18   cocci
-sparc                  sparc64_defconfig    gcc-16.2.0
-sparc64                     allmodconfig    clang-20
-sparc64                     allmodconfig    clang-24
-sparc64                        defconfig    gcc-14
-sparc64         randconfig-2000-20261211    clang-24
-sparc64         randconfig-2000-20261212    gcc-8.5.0
-sparc64         randconfig-2001-20261211    clang-24
-sparc64         randconfig-2001-20261212    gcc-8.5.0
-sparc64         randconfig-2002-20261211    clang-24
-sparc64         randconfig-2002-20261212    clang-24
-sparc64         randconfig-2003-20261211    clang-24
-sparc64         randconfig-2003-20261212    clang-24
-sparc64         randconfig-2200-20261211    gcc-16.2.0 smatch
-sparc64         randconfig-2200-20261212    clang-20   smatch
-sparc64         randconfig-2200-20261212    clang-24   smatch
-sparc64        randconfig-r2106-20261211    gcc-11.5.0 cocci
-sparc64        randconfig-r2107-20261211    gcc-16.2.0 cocci
-sparc64        randconfig-r2111-20261211    gcc-16.2.0 cocci
-sparc64        randconfig-r2300-20261212    gcc-11.5.0 sparse
-sparc64        randconfig-r2303-20261212    gcc-11.5.0 sparse
-sparc64        randconfig-r2305-20261211    clang-17   sparse
-um                          allmodconfig    clang-17
-um                          allmodconfig    clang-24
-um                           allnoconfig    clang-24
-um                          allyesconfig    gcc-16.2.0
-um                             defconfig    gcc-14
-um                        i386_defconfig    gcc-14
-um              randconfig-2000-20261211    clang-24
-um              randconfig-2000-20261212    gcc-8.5.0
-um              randconfig-2001-20261211    clang-24
-um              randconfig-2001-20261212    gcc-8.5.0
-um              randconfig-2002-20261211    clang-24
-um              randconfig-2002-20261212    clang-24
-um              randconfig-2003-20261211    clang-24
-um              randconfig-2003-20261212    clang-24
-um              randconfig-2200-20261211    gcc-14     smatch
-um              randconfig-2200-20261212    clang-24   smatch
-um             randconfig-r2101-20261211    gcc-14.4.0 cocci
-um             randconfig-r2300-20261211    clang-17   sparse
-um             randconfig-r2301-20261211    clang-17   sparse
-um             randconfig-r2304-20261211    clang-17   sparse
-um             randconfig-r2304-20261212    gcc-11.5.0 sparse
-um                      x86_64_defconfig    gcc-14
-x86_64                       allnoconfig    clang-24
-x86_64                         defconfig    gcc-14
-x86_64                             kexec    clang-22
-x86_64                             kexec    clang-23
-x86_64          randconfig-2000-20261211    gcc-14
-x86_64          randconfig-2000-20261212    clang-22
-x86_64          randconfig-2001-20261211    gcc-14
-x86_64          randconfig-2001-20261212    clang-22
-x86_64          randconfig-2002-20261211    gcc-14
-x86_64          randconfig-2002-20261212    clang-22
-x86_64          randconfig-2003-20261211    gcc-14
-x86_64          randconfig-2003-20261212    clang-22
-x86_64          randconfig-2004-20261211    gcc-14
-x86_64          randconfig-2004-20261212    clang-22
-x86_64          randconfig-2005-20261211    gcc-14
-x86_64          randconfig-2005-20261212    clang-22
-x86_64          randconfig-2006-20261211    clang-22
-x86_64          randconfig-2006-20261212    clang-22
-x86_64          randconfig-2007-20261211    clang-22
-x86_64          randconfig-2007-20261212    clang-22
-x86_64          randconfig-2008-20261211    clang-22
-x86_64          randconfig-2008-20261212    clang-22
-x86_64          randconfig-2009-20261211    clang-22
-x86_64          randconfig-2009-20261212    clang-22
-x86_64          randconfig-2010-20261211    clang-22
-x86_64          randconfig-2010-20261212    clang-22
-x86_64          randconfig-2011-20261211    clang-22
-x86_64          randconfig-2011-20261212    clang-22
-x86_64          randconfig-2100-20261211    gcc-14     cocci
-x86_64          randconfig-2100-20261212    clang-22   cocci
-x86_64          randconfig-2100-20261212    clang-23   cocci
-x86_64          randconfig-2101-20261211    gcc-14     cocci
-x86_64          randconfig-2101-20261212    clang-22   cocci
-x86_64          randconfig-2101-20261212    clang-23   cocci
-x86_64          randconfig-2102-20261211    gcc-14     cocci
-x86_64          randconfig-2102-20261212    clang-22   cocci
-x86_64          randconfig-2102-20261212    clang-23   cocci
-x86_64          randconfig-2103-20261211    gcc-14     cocci
-x86_64          randconfig-2103-20261212    clang-22   cocci
-x86_64          randconfig-2103-20261212    clang-23   cocci
-x86_64          randconfig-2104-20261211    gcc-14     cocci
-x86_64          randconfig-2104-20261212    clang-22   cocci
-x86_64          randconfig-2104-20261212    clang-23   cocci
-x86_64          randconfig-2105-20261211    gcc-14     cocci
-x86_64          randconfig-2105-20261212    clang-22   cocci
-x86_64          randconfig-2105-20261212    clang-23   cocci
-x86_64          randconfig-2200-20261211    gcc-14     smatch
-x86_64          randconfig-2200-20261212    clang-23   smatch
-x86_64          randconfig-2300-20261211    gcc-14     sparse
-x86_64          randconfig-2300-20261212    clang-22   sparse
-x86_64          randconfig-2301-20261211    gcc-14     sparse
-x86_64          randconfig-2301-20261212    clang-22   sparse
-x86_64          randconfig-2302-20261211    gcc-14     sparse
-x86_64          randconfig-2302-20261212    clang-22   sparse
-x86_64         randconfig-r2109-20261212    gcc-8.5.0  cocci
-x86_64         randconfig-r2303-20261211    clang-17   sparse
-x86_64                          rhel-9.4    clang-22
-x86_64                          rhel-9.4    clang-23
-x86_64                      rhel-9.4-bpf    clang-22
-x86_64                      rhel-9.4-bpf    gcc-14
-x86_64                     rhel-9.4-func    clang-22
-x86_64                     rhel-9.4-func    clang-23
-x86_64               rhel-9.4-kselftests    clang-22
-x86_64               rhel-9.4-kselftests    clang-23
-x86_64                    rhel-9.4-kunit    clang-22
-x86_64                    rhel-9.4-kunit    gcc-14
-x86_64                      rhel-9.4-ltp    clang-22
-x86_64                      rhel-9.4-ltp    gcc-14
-x86_64                     rhel-9.4-rust    clang-22
-xtensa                      alldefconfig    gcc-16.2.0
-xtensa                       allnoconfig    clang-24
-xtensa                      allyesconfig    clang-20
-xtensa                      allyesconfig    clang-24
-xtensa                  common_defconfig    gcc-16.2.0
-xtensa          randconfig-2000-20261211    gcc-11.5.0
-xtensa          randconfig-2000-20261212    gcc-16.2.0
-xtensa          randconfig-2001-20261211    gcc-11.5.0
-xtensa          randconfig-2001-20261212    gcc-16.2.0
-xtensa          randconfig-2002-20261211    clang-24
-xtensa          randconfig-2002-20261212    clang-24
-xtensa          randconfig-2003-20261211    clang-24
-xtensa          randconfig-2003-20261212    clang-24
-xtensa          randconfig-2200-20261211    gcc-8.5.0  smatch
-xtensa          randconfig-2200-20261212    gcc-8.5.0  smatch
-xtensa         randconfig-r2111-20261211    gcc-11.5.0 cocci
-xtensa         randconfig-r2301-20261212    gcc-11.5.0 sparse
-xtensa         randconfig-r2304-20261211    clang-17   sparse
+Changes suggested by Jiri Slaby in his review of patch 1:
+- Sorted and direct includes.
+- port.xmit_fifo in place of an own kfifo.
+- An XArray in place of the sorted port list. When all tty indexes
+  are in use, the probe fails with -EBUSY in place of -ENOSPC.
 
+Patch 3:
+Fix for the issue reported by Sashiko:
+- No dev->gpio cache.
+
+ft260_gpio_set() uses BIT(offset), as Maarten Brock reported for
+ft260_gpio_output_cfg() in patch 8.
+
+Patch 6:
+Takes the pr_info() change from patch 1. The transport error keeps
+hid_err(), with the text "failed with %d". The subject names the
+transfer trace too.
+
+Patch 8:
+ft260_gpio_output_cfg() uses BIT(offset) (reported by Maarten Brock).
+TIOCMSET reads the FT260_GPIO report, because patch 3 has no
+dev->gpio cache (issue reported by Sashiko on patch 3).
+
+Patch 9:
+gpio2_func, gpioa_func, gpiog_func and uart_dcd_ri are not in its
+attribute groups, because patch 3 no longer adds them. The other
+changes are in the context lines.
+
+Patch 11:
+Fix for the issue reported by Sashiko:
+- The reset work waits for the running probes of the chip before it
+  unbinds the interfaces, and a probe that starts while a reset is
+  pending fails with -ENODEV.
+
+Patch 15:
+Takes chip->gpio_lock around the FT260_GPIO read and write (issue
+reported by Sashiko on patch 3).
+
+Patch 16:
+The spin_lock_irqsave() pairs and the tty_port_tty_get() and
+tty_kref_put() pairs use guards too (suggested by Jiri Slaby).
+
+Patches 4 and 13 change only in the context lines that patches 2 and
+3 changed. Patches 5, 7, 10, 12 and 14 are unchanged from v4.
+
+Testing:
+
+The kernel is built from hid/for-next 720806515cb6 with KASAN,
+PROVE_LOCKING and DEBUG_ATOMIC_SLEEP. The driver is built as a module
+from the last patch.
+
+The pytest suite [2] passed: 189 tests passed and 55 were skipped,
+with no KASAN or lockdep report. 26 of the skipped tests need fault
+injection; they passed with a test-only build of the driver that adds
+it.
+
+For the TN_189 workaround, a HW setup that resets the FT260 chip by
+its RESETN pin ran 14,601 cycles. 180 of them hit the endpoint STALL.
+178 recovered with one USB reset, and 2 with two (details in patch
+11). The run used the driver before the four sysfs files were
+dropped; the drop does not touch the TN_189 code.
+
+Every patch builds with W=1 without warnings. checkpatch --strict
+reports no errors. It warns once, in patch 15, for a quoted kernel log
+line.
+
+[1] https://github.com/MichaelZaidman/hid-ft260
+[2] https://github.com/MichaelZaidman/hid-ft260/tree/main/tests
+[3] https://lore.kernel.org/all/CAD++jLm3C1VZU5OSQ8OV03B-L=f=MjMnH5Sr9DF00cZ-jXKuGQ@mail.gmail.com/
+
+Christina Quast (1):
+  HID: ft260: add serial driver
+
+Michael Zaidman (15):
+  HID: ft260: uart: fix serial driver
+  HID: ft260: add GPIO support
+  HID: ft260: i2c: reduce driver module loading time
+  HID: ft260: fix sysfs store failure notice for big numbers
+  HID: ft260: i2c: reduce bus errors and transfer traces print severity
+  HID: ft260: uart: enable flow control
+  HID: ft260: uart: add modem pins control via ioctl
+  HID: ft260: group sysfs attrs per HID interface
+  HID: ft260: i2c: fix large write transaction failure
+  HID: ft260: workaround for TN_189 errata endpoint STALL after
+    enumeration
+  HID: ft260: i2c: abort in-flight transfers with STOP before reset
+  HID: ft260: i2c: reject an I2C clock outside the supported range
+  HID: ft260: i2c: fix i2c_reset sysfs store return value
+  HID: ft260: i2c: recover a bus held by a slave
+  HID: ft260: use lock guards
+
+ drivers/hid/Kconfig     |   10 +-
+ drivers/hid/hid-ft260.c | 2621 ++++++++++++++++++++++++++++++++++-----
+ 2 files changed, 2332 insertions(+), 299 deletions(-)
+
+
+base-commit: 720806515cb6921ab05caaa6f470f7054b56385e
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.43.0
+
