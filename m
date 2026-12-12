@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797112968;
-	b=g3h08yTVUyK6qClJfL4anDoM95ZKtAtSg2qrzWGY+PAasYJyTdAmW/u94s10UCMBpdob
-	 spiPQ7jkpEqNmhTLk9f8OpsgGohCFZQSOXa6WoPoJAlKz5c1+aMthJMChmjXjHjyeHiLf
-	 MV4TLuTxl4XOF0LiVlacHV5n7n1KZoCcaHmRbHyaN5sIPglfVL0AkMxSUYiE5sbWrJ6FF
-	 4DB0eUkK72U9TA30/UuVPU5ffDMiSkCzTbGxlrd4NB5kaGxhcKGj1dZs8TI7rgQkDFLx+
-	 0RvN20A46V/BDDULZUJ/6M0eBHedMxXcxFpbp56dXIxsvUu3NxlthygLTkNyLpLMIFA==
+	t=1797112973;
+	b=YbSBkkIQMzYdq/sSf86ZbAVy3Nv6l7bN30FxDEt7KWAqGrfHQofNo9BeOhHqlZUteNtI
+	 p+zj0emnM5NnYBPlJh3tlP1JbxBWF87lUB5NXzDFHPsXxh2D2esEP6b8ZoK8pIMCHKQtK
+	 1P2TCgxXY3xeDvnUimi2BzW/5qSUrC5nxBmon/nuNOIDi+yrKrUQtAyOUg73wnDXJH54I
+	 RkV0au/FBhAzXIMWJEVupbcsrfrVXRUS8syHL2Xrz6FOqX66nW8oXIlIuF6ttm66N/tK6
+	 CG6CzN0RxQ9pqiS2VFnZIW85i0Cjf3xI0lPVD3sbeqI1PgXtUWW/XMnjRJiclRplwgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797112968;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797112973;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0e2Cb37sgMDOJTevOMsrLKapJyEluBO3TXvyweDv4LQ=;
-	b=CrJgfFHeNOSNfUEjx4SHezmFe/xiHUoqFpE5AY+TgNaee03ycNq5WB5rwv7A9GoZLaeQ
-	 33uDKLwbNHz/invP1cm/54XfpAcmtjzwPgok/75UB2rM19ew1XpgN3aAaAKR7aGz3iNqP
-	 SxJODQan/Q2ODmeeLUmllodwc0Or6huuBVvxGgun3FWPu/Zap/U4Wl55Rpcy4SnwOZVMK
-	 x47AUvJjwr/2a1blMgC+2XkfkEPNFfUSnaCWHUKPBg3Z1aQaxsiLCuEu3K96B/0bUbOn6
-	 rW9TRIK2sFsQGl0DjvSwmBH+3trpT3zuo0aPd+kvh+TlANlOLNvDPSMQOduPSK0MJJw==
+	bh=AagiKGaxNu1ldZpWcUH6KpzJPBAsCYQWigbCCmz07p0=;
+	b=dz3MvkgZYdaBgiOjZGBZ1ME5HcZo+vScaudtCS/JUppYkAzYNH9PWGqQBUEhOM8vr3I1
+	 nHUhQ/DupuYp0K81YRDRL4xOCxZf7nklEn9BBEojhtsEDQ6EOm6j8hr6KxcIcvOT1DYk3
+	 /GDM8aKLu+qxtwSyXuBCERBh6LxVvWGztAFg0gDtfFSebLuONrU0xg2SZxHuDX7u/nCi/
+	 kc8iMCo4JIrQU+a4jxiH90Lb4HptqFmisxozHZVxC9/Y02pLL50tHfHrxtNsuuQ5RoasV
+	 6QDap0KTENh4Jiy+LlWl3uMatMEJtlXeCsRMZN/xyoJcBCUf/wMKfI8mnQWG0yfeRtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pa+DnBGp;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WjgRON1b;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DDDE606A32C
-	for <linux-gpio@vger.kernel.org>; Sat, 12 Dec 2026 22:02:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DDDE606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B022D606A6B1
+	for <linux-gpio@vger.kernel.org>; Sat, 12 Dec 2026 22:02:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B022D606A6B1
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pa+DnBGp
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bc28257948so18701485e9.3
-        for <linux-gpio@vger.kernel.org>; Sat, 12 Dec 2026 14:02:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WjgRON1b
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-490d59c3f0aso1027399f8f.1
+        for <linux-gpio@vger.kernel.org>; Sat, 12 Dec 2026 14:02:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797112967; x=1797717767; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797112971; x=1797717771; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0e2Cb37sgMDOJTevOMsrLKapJyEluBO3TXvyweDv4LQ=;
-        b=Pa+DnBGpg3lVMpgW5zMDaz41u50bIB8Y8rbF1brMf8jkzvjlT4YLkzjiBbjPc76aDA
-         iSMyfJ2MlyJUyUwCiaNV5JHlDBszU3JI2eSNUFtzGL5PfXeaxs1oZx5X54nfb2aNzcCR
-         80/1kzy111chQd9jznyUVqn1nxSDG/IO/BqD+38pWXnBit6Z+40ok8fu2L3pScPalUt3
-         9iYJB9vKt8Y+sCTbEfIlv6qKh2HI75pTm+10R6Vwn0Sm9sCPGh/aVXR3Ee96A4fZqpAD
-         OqW/0IEsIOIkr0WQJ4vQv01TLBx06j8orO5UUb6u2shUl8dqwKG+JplvIj2VAOmIAtDl
-         nFrQ==
+        bh=AagiKGaxNu1ldZpWcUH6KpzJPBAsCYQWigbCCmz07p0=;
+        b=WjgRON1bSYflcC9QM+2x3HUpw0/hp2mn+s82HG4aNDn9hTcu/9eSsgScgdp/JmXZvs
+         7kerjaN/aA5G5kdUtrgWr35SYHHGd33d4lvmEb4O2qeUUUBO3rP2BkjywusrmIt1zhJE
+         H11/7/MiP/efw1x8qf6TPjBtsyUX44BLg2O4tGb34C8YsaOx2kz0o2AiclXsXF8jxADW
+         zHpYIDw1/LWwj+RltIv+5v+XgzvVyl840TLKgTtKLttW8m17J/oaipSX2XAqnpbKpkwy
+         mBBxjjQDCde/otjL2MgvsviJNiXH1M19PMOj/DWd1utznjds9BujnhLfrrZt7/u/tEJq
+         sqRg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797112967; x=1797717767;
+        d=1e100.net; s=20260707; t=1797112971; x=1797717771;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0e2Cb37sgMDOJTevOMsrLKapJyEluBO3TXvyweDv4LQ=;
-        b=2nkXFq/CNxCrwiy/JSxOHAUfkgRj1RvfOhTDIHv4ARjQ3QhqLcyuB/ZBhbqwwKDUxt
-         f1sj+D14OA1xMFE/NYMwEmg9ZZwFhmQqW/UftJFderzl0RpZIJ21neDaMB+tmj99DsaQ
-         1wRj2ufpg6EYFQn195WbF/G5H4ke64ocf+fbIU+GS/mmy6w1gXpSdmcIAUJsHcjgeBhQ
-         KFaWnFz/LOIZz3CJvQ5Q4lZiKvW93C/B7CXTwPhzTDjNoNZXdEtnPu96K8UTew1Tsryy
-         T2/hfOlcBRdC2K3Ve/b8BDPbH0t9h2DgrOTvqlidne3wh33chDE1VskpI8hPlCqhw7Vg
-         WDyA==
-X-Forwarded-Encrypted: i=1; AL+hErEyejhFo1Fb3zalSgPFGkJ5QrmdXJP70KHrlcAjN+2Y8+nzt85WLkiKEfhPHPhuHebMzk19jsj+O1gy@vger.kernel.org
-X-Gm-Message-State: APuU4Z/O3/OUsEDF8lAwH2fWjGyvqlxGaJe3Ubh3LI7+tI8jNh07nE1I
-	5Pd3paHRqzF1t4fuDBQCXMEJRujnGkaT96XtNVc9FdA6PI+J9fqkeOVC
-X-Gm-Gg: AZFdTZdoMBYzzDBd1LW8qyTlOtm2FePtJrnCVEhMGLdU2hoG90DLnur1tsOKwujsfij
-	DS6NeYcWipPGsZxjqbmchHRAkh+sg0qRCevAL2EQwdwySHOda9HAyyzvv6ygB5PyCp2ENuMkflu
-	fCyS5Dp3lTUnldBMeoZc3+DMg9RobwtIeVVFqrmsoMY9sMjqwaIKEmty4QTE/iI1P4+yWBfzTxq
-	uEgIzV/yw6YZfcjzNLAeqHaRV5XByCw6tK1kL1LFz2UR+HdnWD6cbWV7UsZjl+hC0y0q/uYVx4b
-	pWQlvZ6zxZ9r4KU9frimuS52Eq0teFjrxlCa2mpW9WBSR9K0N5fzxOJz/GD5D+M4NtvdGSIwz7j
-	7shufMbAXx0TfEbWBdrYaElUNKrF/Y5rWxyiRU8GkjL/B5IHuneUJk7j5h/zCiTIEJylDuIm7PL
-	7mrk0BLTTJENnYtDbkHkG+9XEsI/gbhgNWiQG8oFNlkC7O4XzPKRatOMHjUsC9Z2c4fMOH36U7F
-	FVl7m1mH4VLykU0GXpUByCOWfPxYX79cv00OpgZg44/VuoIBeZ39klh2i1gMClVvPh5llFEIxaZ
-	vo2zwklw4GFyBQcUIEBAupuHKlOt887/rTqawK7e5EU3O0h/vA==
-X-Received: by 2002:a05:600c:1989:b0:4bc:1525:74a7 with SMTP id 5b1f17b1804b1-4bc3507fd98mr46240945e9.35.1797112966581;
-        Sat, 12 Dec 2026 14:02:46 -0800 (PST)
+        bh=AagiKGaxNu1ldZpWcUH6KpzJPBAsCYQWigbCCmz07p0=;
+        b=DyfYRZsy+DdT/CzBbxHLEIbNOl5TQCTFA6jVD13bkMLLAuJaXOD5P5QztA/5mottLD
+         RavxtMImPi7D3JK2IBuOZgbiu4WG5EvPSeC08Xw2rhRkK89Qb2bwjy/MK9wN59EFir5j
+         IpZWEu+3s4cyzy8a3qKh+NSTEldsHbveR9WXSCvxuHG1dfP5AjRERl9ekeZ3sdzc5DIN
+         RjC1AXEizwYEDzr5m9MlVlOnR/IFwQwajhTDVHWLiQTxoqxkCHxDCLd7hlKLsopm4nxr
+         tslg1UNWwq83pKEyaab2huvJhdKVbCnP0DVGP7DG2K/we41M74rW2iZC6VXarXNf323Q
+         MzlQ==
+X-Forwarded-Encrypted: i=1; AL+hErF4DRrp01eYCoSa7gyZP1xQ/TcCM2+KsfE+0GJNCEA353DEndlureS7uRtLe6U49by6X3MWP8rkiY56@vger.kernel.org
+X-Gm-Message-State: AB4q+uFZOPiDd4wD+5sX1N6Hm6bFdPRN0IS63V15+WdIgjNPvgBPo1qI
+	8+2UvckAbr8IH+wu43nfcdZE6GbrCsoEXYglQ26UlyC0e0PmWWYnpyJD
+X-Gm-Gg: AZFdTZc8h6cvbnlB0UX9uB8yGF54ogQcIX09qWw+R3RjeE0qO1jq624ZRd49bVXVPOj
+	920o5Si60ioMErPJMLbapyPbna4Yvx2alVQTOWcCmaTRQ8elG9/PAQBjzAkHMjHWMJkOdB2SvAR
+	LTpibyOBpAIre4LtBxjd3+W/gHvCLTseI6Opqvmjk1fnSldOQeZXV9VEeTVEL/C9dSGDrzXCZxa
+	0Mdg1QSZOl9AZM30cuWDzA6OoZxeyAUDzmnj3SdEahEIiejlPqna0rGneW0j5u2cSSQ8xBIe8jI
+	7WERlixUrs9MZKvllFvny5pKRRc3HN/QgW+z6E8ypQ3o/I9Zf3dorTIrImJw0B5o4XAjaMmNfk3
+	VZHC765o7arelS9TNsMOA9hepA2Cj851R/Y93pQ0QcF+730LrRlC9imclJTvjWcY5FV9Unsvf1P
+	Vy0svFxgk14epLMc1HDdk5bLzctdOlBd0SYekfI1VzzRtAcZjqfm41dTjCbUfUSReyPCDkMFXqj
+	jjI44Zl4hCK/GJZY906V7MqlBAnIO0YlLCa1xf/FkRQ1ZC7Po9s3OS+zd3CFiS2hl9+a8FJOYWk
+	BHJOC50G3zn8N5ZRtaVzzC74L798DNzOCWmBmoVpvQ+rVbMo2Kk=
+X-Received: by 2002:adf:e011:0:20b0:4ab:f0ca:853e with SMTP id ffacd0b85a97d-4e4e472a540mr3342574f8f.10.1797112970598;
+        Sat, 12 Dec 2026 14:02:50 -0800 (PST)
 Received: from m2.. ([37.142.157.219])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e64c6d92a3sm32466f8f.21.2026.12.12.14.02.44
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e64c6d92a3sm32466f8f.21.2026.12.12.14.02.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 14:02:46 -0800 (PST)
+        Sat, 12 Dec 2026 14:02:50 -0800 (PST)
 From: Michael Zaidman <michael.zaidman@gmail.com>
 To: Jiri Kosina <jikos@kernel.org>,
 	Benjamin Tissoires <bentiss@kernel.org>
@@ -96,9 +96,9 @@ Cc: Linus Walleij <linusw@kernel.org>,
 	linux-i2c@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Michael Zaidman <michael.zaidman@gmail.com>
-Subject: [PATCH v5 07/16] HID: ft260: uart: enable flow control
-Date: Sun, 13 Dec 2026 00:02:13 +0200
-Message-ID: <20261212220222.26874-8-michael.zaidman@gmail.com>
+Subject: [PATCH v5 09/16] HID: ft260: group sysfs attrs per HID interface
+Date: Sun, 13 Dec 2026 00:02:15 +0200
+Message-ID: <20261212220222.26874-10-michael.zaidman@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261212220222.26874-1-michael.zaidman@gmail.com>
 References: <20261212220222.26874-1-michael.zaidman@gmail.com>
@@ -113,51 +113,159 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The FT260 is a full-speed USB device. Interrupt transfers poll at 1 ms
-with a 64-byte max packet size, so the theoretical UART payload ceiling
-is about 60 kB/s (~600 kbaud in 8N1). The chip advertises baud rates
-above 1M and small transfers can work there, but large transfers are not
-reliable above 460800 baud without flow control.
+Split the single sysfs attribute group into per-interface groups based
+on chip mode (DCNF0/DCNF1):
 
-Stop forcing FT260_UART_CFG_FLOW_CTRL_NONE after termios setup. Honor
-CRTSCTS (RTS/CTS) and IXON/IXOFF (XON/XOFF) when configuring the UART.
+- I2C-only (mode 1): I2C and GPIO attributes on the I2C HID interface
+- Dual mode (0/3): hid_over_i2c_en, i2c_reset and clock on the I2C
+  interface; GPIO and UART attrs on the UART interface
+- UART-only (mode 2): GPIO and UART attrs on the UART interface
 
-Tested at 1500000 baud both directions against an FT2232H with XON/XOFF
-and with RTS/CTS (~2.9 MB transfers, no data corruption).
+i2c_enable is GPIO-related too: it switches GPIO0 and GPIO1 between I2C
+and GPIO, and its store updates gpio_en of its own interface. So it is
+on the interface with the gpiochip, the UART interface in modes 0 and 3.
+
+i2c_reset is an I2C attribute, so it is only on the I2C interface and
+not in the UART group, which holds the GPIO and UART attributes.
 
 Signed-off-by: Michael Zaidman <michael.zaidman@gmail.com>
+
 ---
- drivers/hid/hid-ft260.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+v2:
+Fixes for the issues reported by Sashiko:
+- The i2c_enable attribute was missing in modes 0 and 3; it is now in
+  the UART group, with the gpiochip.
+- The i2c_reset attribute, an I2C attribute, is no longer in the UART
+  group.
+
+v3:
+The err_register_tty path, which patch 3 adds to ft260_uart_probe(),
+removes the UART attribute group of this patch.
+---
+ drivers/hid/hid-ft260.c | 58 ++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 49 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/hid/hid-ft260.c b/drivers/hid/hid-ft260.c
-index 7c3245a76b89..412efa4ca84b 100644
+index 36b921b8deca..4c6b37452860 100644
 --- a/drivers/hid/hid-ft260.c
 +++ b/drivers/hid/hid-ft260.c
-@@ -1860,8 +1860,12 @@ static int ft260_uart_change_speed(struct ft260_device *port,
+@@ -1563,7 +1563,7 @@ static ssize_t i2c_reset_store(struct device *kdev,
+ }
+ static DEVICE_ATTR_WO(i2c_reset);
  
- 	if (termios->c_cflag & CRTSCTS)
- 		req.flow_ctrl = FT260_UART_CFG_FLOW_CTRL_RTS_CTS;
-+	else if (termios->c_iflag & (IXON | IXOFF))
-+		req.flow_ctrl = FT260_UART_CFG_FLOW_CTRL_XON_XOFF;
- 	else
--		req.flow_ctrl = FT260_UART_CFG_FLOW_CTRL_OFF;
-+		req.flow_ctrl = FT260_UART_CFG_FLOW_CTRL_NONE;
+-static const struct attribute_group ft260_attr_group = {
++static const struct attribute_group ft260_i2c_chip_mode_1_attr_group = {
+ 	.attrs = (struct attribute *[]) {
+ 		  &dev_attr_chip_mode.attr,
+ 		  &dev_attr_pwren_status.attr,
+@@ -1571,7 +1571,6 @@ static const struct attribute_group ft260_attr_group = {
+ 		  &dev_attr_hid_over_i2c_en.attr,
+ 		  &dev_attr_power_saving_en.attr,
+ 		  &dev_attr_i2c_enable.attr,
+-		  &dev_attr_uart_mode.attr,
+ 		  &dev_attr_clock_ctl.attr,
+ 		  &dev_attr_i2c_reset.attr,
+ 		  &dev_attr_clock.attr,
+@@ -1579,6 +1578,28 @@ static const struct attribute_group ft260_attr_group = {
+ 	}
+ };
+ 
++static const struct attribute_group ft260_i2c_chip_mode_0_3_attr_group = {
++	.attrs = (struct attribute *[]) {
++		  &dev_attr_hid_over_i2c_en.attr,
++		  &dev_attr_i2c_reset.attr,
++		  &dev_attr_clock.attr,
++		  NULL
++	}
++};
 +
-+	req.breaking = FT260_UART_CFG_BREAKING_NO;
++static const struct attribute_group ft260_uart_chip_mode_0_2_3_attr_group = {
++	.attrs = (struct attribute *[]) {
++		  &dev_attr_chip_mode.attr,
++		  &dev_attr_pwren_status.attr,
++		  &dev_attr_suspend_status.attr,
++		  &dev_attr_power_saving_en.attr,
++		  &dev_attr_i2c_enable.attr,
++		  &dev_attr_uart_mode.attr,
++		  &dev_attr_clock_ctl.attr,
++		  NULL
++	}
++};
++
+ static DEFINE_XARRAY_ALLOC(ft260_uart_ports);
+ static DEFINE_MUTEX(ft260_uart_ports_lock);
  
- 	ft260_dbg("configured termios: flow control: %d, baudrate: %d, ",
- 		  req.flow_ctrl, baud);
-@@ -1869,9 +1873,6 @@ static int ft260_uart_change_speed(struct ft260_device *port,
- 		  req.data_bit, req.parity,
- 		  req.stop_bit, req.breaking);
+@@ -2289,11 +2310,20 @@ static int ft260_i2c_probe(struct ft260_device *dev,
+ 		if (ret)
+ 			goto err_i2c_free;
  
--	req.flow_ctrl = FT260_UART_CFG_FLOW_CTRL_NONE;
--	req.breaking = FT260_UART_CFG_BREAKING_NO;
--
- 	ret = ft260_hid_feature_report_set(hdev, (u8 *)&req, sizeof(req));
- 	if (ret < 0)
- 		hid_err(hdev, "failed to change termios: %d\n", ret);
+-		ret = sysfs_create_group(&hdev->dev.kobj, &ft260_attr_group);
++		ret = sysfs_create_group(&hdev->dev.kobj,
++					 &ft260_i2c_chip_mode_1_attr_group);
+ 		if (ret < 0) {
+ 			hid_err(hdev, "failed to create sysfs attrs\n");
+ 			goto err_gpio_remove;
+ 		}
++	} else if (cfg->chip_mode == FT260_MODE_ALL ||
++		   cfg->chip_mode == FT260_MODE_BOTH) {
++		ret = sysfs_create_group(&hdev->dev.kobj,
++					 &ft260_i2c_chip_mode_0_3_attr_group);
++		if (ret < 0) {
++			hid_err(hdev, "failed to create sysfs attrs\n");
++			goto err_i2c_free;
++		}
+ 	}
+ 
+ 	return 0;
+@@ -2344,12 +2374,14 @@ static int ft260_uart_probe(struct ft260_device *dev,
+ 	cfg->uart_mode = FT260_UART_CFG_FLOW_CTRL_NONE;
+ 
+ 	if (dev->chip_mode & FT260_MODE_UART ||
+-	    dev->chip_mode == FT260_MODE_ALL) {
++	    dev->chip_mode == FT260_MODE_ALL ||
++	    dev->chip_mode == FT260_MODE_BOTH) {
+ 		ret = ft260_gpio_init(dev, cfg);
+ 		if (ret)
+ 			goto err_hid_report;
+ 
+-		ret = sysfs_create_group(&hdev->dev.kobj, &ft260_attr_group);
++		ret = sysfs_create_group(&hdev->dev.kobj,
++					 &ft260_uart_chip_mode_0_2_3_attr_group);
+ 		if (ret < 0) {
+ 			hid_err(hdev, "failed to create sysfs attrs\n");
+ 			goto err_gpio_remove;
+@@ -2378,7 +2410,8 @@ static int ft260_uart_probe(struct ft260_device *dev,
+ 
+ err_register_tty:
+ 	if (dev->gc.parent)
+-		sysfs_remove_group(&hdev->dev.kobj, &ft260_attr_group);
++		sysfs_remove_group(&hdev->dev.kobj,
++				   &ft260_uart_chip_mode_0_2_3_attr_group);
+ err_gpio_remove:
+ 	if (dev->gc.parent)
+ 		gpiochip_remove(&dev->gc);
+@@ -2486,11 +2519,18 @@ static void ft260_remove(struct hid_device *hdev)
+ 					   dev->index);
+ 		ft260_uart_port_remove(dev);
+ 		if (dev->chip_mode & FT260_MODE_UART ||
+-		    dev->chip_mode == FT260_MODE_ALL)
+-			sysfs_remove_group(&hdev->dev.kobj, &ft260_attr_group);
++		    dev->chip_mode == FT260_MODE_ALL ||
++		    dev->chip_mode == FT260_MODE_BOTH)
++			sysfs_remove_group(&hdev->dev.kobj,
++					   &ft260_uart_chip_mode_0_2_3_attr_group);
+ 	} else {
+ 		if (dev->chip_mode == FT260_MODE_I2C)
+-			sysfs_remove_group(&hdev->dev.kobj, &ft260_attr_group);
++			sysfs_remove_group(&hdev->dev.kobj,
++					   &ft260_i2c_chip_mode_1_attr_group);
++		else if (dev->chip_mode == FT260_MODE_ALL ||
++			 dev->chip_mode == FT260_MODE_BOTH)
++			sysfs_remove_group(&hdev->dev.kobj,
++					   &ft260_i2c_chip_mode_0_3_attr_group);
+ 		i2c_del_adapter(&dev->adap);
+ 	}
+ 
 -- 
 2.43.0
 
