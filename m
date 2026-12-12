@@ -1,52 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.168
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797081732;
-	b=efODf6HjWX2yjWUPDv3wsreilPSbgeqD2r4oBEk1kyAZ0ztR1d77VPQXPWrQyVWgAPh7
-	 Z5kxG4uQ0Z2wiHnKaBnK/vd3Gswp/WjmX+SisUiTi8ImGA0TjqPVgu5iOzjZst2MnrsoS
-	 UcMDJlXqaj2UZFUDQyjj5KKaObcVW1ro6BZUXUxEio5ogceDlCZFvVis3YxFY1uWiCme9
-	 U4tIVUXXWVwThzknCbvw6ARYJZqC9U1eeidZIQtEYsX4v7Y+Kvi5Th+b6q0BVzu7qDPVI
-	 MuVmtu+tOUlw52E9TAr5HwiRFTVvt5x4dcjL7TvINUOYc/lhYA4mkIE8oZxNoBkjd+w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797081732;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:From:To:Cc:Subject:X-Mailer:References:
-	 In-Reply-To;
-	bh=h8L/KFgVqzWa5bdN3LdvVY90Xx6L2bRNphrVesIV1yA=;
-	b=AtvS9uFxpSAw2oGYqmikal9sbetnE2wGEyIBIAp84AZ2Aqo9yrCJ7VZR6qXl8fNwpH1Z
-	 vBsvq/b7FanWtx/P97L5NgAYYp44oJkB3lw5IPLM8HVC3/3mP6WZmwHsjNzkfNghDrit8
-	 ZhR1vLIXvy++mZfH/dz04d4SQ4RXfFtCYfjxZgX5NMc0FrXN3l+kl/MYacaJk8Et9w54Z
-	 wWSKIbWNb+ecz/fbbv5yxxzNhKjk+E3EIrGx0/aAqF0Nro0hUWoMwddNddPDrqp6i/ZG7
-	 3AzLAOmpw5ad2A6qtZLNT1kZj1zOG/9MzSilU2UGMUYNNS2Z1ZZ8oyrSnzib6d+IM1Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZxzQr7X3;
-	arc=none smtp.remote-ip=95.215.58.168
-Received: from mta1.migadu.com (out-168.mta1.migadu.com [95.215.58.168])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797085529;
+	b=tmQUd6sSTEcbSYRrE2JKG2VRGDogWR/h8jn0ZoZNNPSGb8xd5UyCqgyfDO0isgO4sFxk
+	 4QVKhTAfKQfqcQ7NK24Ebd9VwdpVEUEPGNPFtkXge9eJGxUFJgRjlGcmT2pTBoYjtNpFS
+	 VavaH13jdJG06fj1naQUPJnJkzTnj/gk16wTnsQnrMeC5ustJNdqbUJNLGKNNO/FFGjOS
+	 8/0P6vbGTMiDewMoa9QU1z4ETE3H/yOtiNxmC/U2Qu6JNJRuAVIGbDCl63jq+4Cw3xQIZ
+	 7inM5zPFrlb8G4ADpM+9jC2uqbAWnBOAoR1RE/rCKB1n9z2MF5M0ynWBKNmOcUonfUA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797085529;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=qgtQoF5qyMBjYRXy5z5k9OF6RMLq3tiq0LHjy9/Qdl0=;
+	b=Y/J1TECqlYSgUTvrbgMnv/i8IM4E1oRMHfdaf1g/AXRHGLch5c10IBakzOL8dll3LBSA
+	 C8+hCzMKXSNz+tbbtM0GOCTftC6W7JMNIaWeOjDtCjQ0OueAAHFtC4bNJXImyjtJD0o9E
+	 /Iplstii0Vs/+M+nteCeMjZsX1zhL89s+YNs09TZa+FWIf+HvZ9HatfY2tM6JeEx1DGoE
+	 JEmguiL8DznHvvA1ZIpvi+pS5zFwqkn0HIoFiVHcxioDkFFrhCk0u55Gh/XMiu5sxKLqX
+	 U1LwksxPN2vS8O7yIlPQ2BsoK4Cwul8GOVr05oOLnb8ejpHw45A78j5u9Rvun2w2kUA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L2pV9Qkg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 619CA606A32E;
+	Sat, 12 Dec 2026 14:25:29 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L2pV9Qkg
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797085529;
+	b=q/x+myLuhNZ7n4La+Yzzf8NLQZUuJfJaEY6wHQUT1oHDszenKFgA22GpzzpU4lSrWM6P
+	 Gcc6ackaeJmPdseiKhlIHmIWEUiGzTJi0D/pIhjgQIaXleP35si12CPJus5azgF6JfCyF
+	 8KE2KOHEdO/wXA8rksrs+5NkNrjqGTeV7ci2VXsC2VN1+L8wxZ4wQsOv6bv7zwLjXAfWr
+	 hrCYYVvWjFOlFBPb/iupGMsyEfExiWllUo7PKiCaxxDPJUmpjlQCf8cC59Gk/9veV7Tzw
+	 Pw9ntSdC6z6QUoqRIXmqvO468bGXclhKV1eSmtvgzl66QCzJXMNqOo86MGzm1iL02Uw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797085529;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=qgtQoF5qyMBjYRXy5z5k9OF6RMLq3tiq0LHjy9/Qdl0=;
+	b=qffXHesNzlxEkMXMq3uvalCIOVI8EsdDA7IGjhkdyIw1ocF9RWug6zBogaOzyKPNoDRn
+	 dzEuVE41uc7HZvN69WhNrJoHVEgXQsvDECkudSVcg3zQcEPRKvQeUm99CEcakMI9oFKjF
+	 M43wHyDVCp/qra5OA35wdbHi0QxAeI+0QAMKFRmrrfWgsUGxPnx8nMo/NHKK5Zf4DpCak
+	 Ec+wg+0tPd9wlAg2d/Ytq9SiUMDuePCZqlUpJfbBVFd2Y7AyMv6hc/la2Fhm7kw5GavkX
+	 8I6i3+3eIHCi7SKZdoB84U2aaKuNELL/tpqBz0mPIWvDUB2y8RxwWOXxyL8teIw3jqg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DB5E606A329
-	for <linux-gpio@vger.kernel.org>; Sat, 12 Dec 2026 13:22:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DB5E606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZxzQr7X3
-X-Envelope-To: linux-gpio@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=rfUi8PHl4WXwX9xh87gIYiGwTt5EQ4f89DObLa3Z04s=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797081729; v=1; x=1797686529;
- b=ZxzQr7X3+qf0heMA9M04bPvAeR34JzZNIW4RpuM85SIrPINgvAUN0EhnGaQbkyENUTH81MDl
- yZpGEw8zZ1Ajuu7M4v3Ta1pD8oYoW8MLKRmwKgUZfD89U8PlTCf7G/xGxjrIHQocMpA9sS4DSYZ
- Ae+NvRAVLMq6T73uPb4DFLO8=
-X-Envelope-To: linux-gpio@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id dc3501a5c57c8756;
-	Sat, 12 Dec 2026 13:22:09 +0000
-X-Mizu-Trace-ID: dc3501a5c57c8756
-X-Migadu-Flow: FLOW_OUT
+	by smtp.kernel.org (Postfix) with ESMTPS id A01101F01565;
+	Sat, 12 Dec 2026 14:25:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797085529;
+	bh=qgtQoF5qyMBjYRXy5z5k9OF6RMLq3tiq0LHjy9/Qdl0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=L2pV9QkgNGyeEiERXBAUhbHoTqSiPyDSc/gfr55u1PhufAh19U7kb0GaG8dje9/Zk
+	 bm+4hCP2YWKayHZ2be9qIX+uGDVFRlH/lUFThLVwFsrQvfaX0nRY0NsEcRfgkbCNoE
+	 cbZO59c/AuvgxzausP7PqB0BUjIXaHUFbIdVPktEziY6KbR3/3A/Irbg60yAny7DhJ
+	 rbBrbFX5GxSkIhlQLFWfDATtD/YnPhauJl2IBHDB0H0ogNd8r7XCq8s8Xk3AOJQGL+
+	 gWioIYPJP8CIvlYf7F0LQ/4F4YVRj2vEbmSoRYrG3Zm3s8VE6EG1yDnPwitwfgHplU
+	 0U+lMQy7j0D/g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2C33C52EF5;
+	Sat, 12 Dec 2026 14:25:28 +0000 (UTC)
+From: Joachim Eastwood via B4 Relay <devnull+joachim.eastwood.gmail.com@kernel.org>
+Date: Sat, 12 Dec 2026 15:24:58 +0100
+Subject: [PATCH v5 1/3] dt-bindings: pinctrl: rockchip: Add
+ input-schmitt-disable property
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -55,91 +82,58 @@ List-Subscribe: <mailto:linux-gpio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 12 Dec 2026 21:21:41 +0800
-Message-Id: <DNISAOOAWIPL.3OGKB7XMHB0LD@linux.dev>
-From: "Ze Huang" <huang.ze@linux.dev>
-To: "Conor Dooley" <conor.dooley@microchip.com>, "Ze Huang"
- <huang.ze@linux.dev>
-Cc: "Linus Walleij" <linusw@kernel.org>, "Rob Herring" <robh@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley"
- <conor+dt@kernel.org>, "Ze Huang" <18771902331@163.com>, "Conor Dooley"
- <conor@kernel.org>, "Paul Walmsley" <pjw@kernel.org>, "Palmer Dabbelt"
- <palmer@dabbelt.com>, "Albert Ou" <aou@eecs.berkeley.edu>, "Alexandre
- Ghiti" <alex@ghiti.fr>, <linux-gpio@vger.kernel.org>,
- <devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux-riscv@lists.infradead.org>
-Subject: Re: [PATCH 1/4] dt-bindings: pinctrl: canaan,k230: Describe the APB
- clock
-X-Mailer: aerc 0.22.1.r2.gd81c772c
-References: <20261209-zehuang-k230-b4-pinctrl-iomux-clk-v1-0-1412e6c93649@linux.dev> <20261209-zehuang-k230-b4-pinctrl-iomux-clk-v1-1-1412e6c93649@linux.dev> <20261211-party-puma-0287e137b79d@wendy>
-In-Reply-To: <20261211-party-puma-0287e137b79d@wendy>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261212-dw-hdmi-qp-bridge_attach-v5-1-7cd2428bc15c@gmail.com>
+References: <20261212-dw-hdmi-qp-bridge_attach-v5-0-7cd2428bc15c@gmail.com>
+In-Reply-To: <20261212-dw-hdmi-qp-bridge_attach-v5-0-7cd2428bc15c@gmail.com>
+To: Heiko Stuebner <heiko@sntech.de>, Linus Walleij <linusw@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Alexey Charkov <alchark@gmail.com>, 
+ Viktor Oreshkin <imselfish@stek29.rocks>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, linux-gpio@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, 
+ Joachim Eastwood <joachim.eastwood@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797085527; l=761;
+ i=joachim.eastwood@gmail.com; s=20260701; h=from:subject:message-id;
+ bh=jHkRB7OoK/8tXRFC1jtryilqc6xq3Yqf/IauMjlWxCA=;
+ b=Kh1gxbJqcv1mwP7zsuqDe45i64Jcsq/u8xzoMOAIVouHNFMXKIRokZIcjm6TixGpouX9nh9pB
+ Rxj+KCc1DhaBbWMDuETjU8WW+RZZdmp3Jpu9nAoJ18y0oPpqFpv8k2k
+X-Developer-Key: i=joachim.eastwood@gmail.com; a=ed25519;
+ pk=ZN/8xWtdYaSd5oEfloYSZ1a+/ri0n0VZqjlEeHlbXFU=
+X-Endpoint-Received: by B4 Relay for joachim.eastwood@gmail.com/20260701
+ with auth_id=846
+X-Original-From: Joachim Eastwood <joachim.eastwood@gmail.com>
+Reply-To: joachim.eastwood@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Fri Dec 11, 2026 at 10:07 PM CST, Conor Dooley wrote:
-> On Wed, Dec 09, 2026 at 03:05:35AM +0800, Ze Huang wrote:
->> Describe the clock used to access the IOMUX registers. Leave it
->> optional to allow existing DTBs without a clock specifier.
->
-> Sounds required to me, without this the hardware won't work properly?
->
+From: Joachim Eastwood <joachim.eastwood@gmail.com>
 
-Yes, if we turn off APB clock, pin controller cannot mux pin funtions.
+Property is already supported by the Rockchip pinctrl driver.
 
-> Can be optional in the driver of course, but here I think it should be
-> made required and have a fixes tag.
+Signed-off-by: Joachim Eastwood <joachim.eastwood@gmail.com>
+---
+ Documentation/devicetree/bindings/pinctrl/rockchip,pinctrl.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Will make the clock required in dt-bindings
+diff --git a/Documentation/devicetree/bindings/pinctrl/rockchip,pinctrl.yaml b/Documentation/devicetree/bindings/pinctrl/rockchip,pinctrl.yaml
+index 81747bb530569..d3284fec7cf40 100644
+--- a/Documentation/devicetree/bindings/pinctrl/rockchip,pinctrl.yaml
++++ b/Documentation/devicetree/bindings/pinctrl/rockchip,pinctrl.yaml
+@@ -109,6 +109,8 @@ patternProperties:
+ 
+       input-enable: true
+ 
++      input-schmitt-disable: true
++
+       input-schmitt-enable: true
+ 
+       output-high: true
 
->
-> Cheers,
-> Conor.
-
-Thanks,
-Ze
-
->
->>=20
->> Signed-off-by: Ze Huang <huang.ze@linux.dev>
->> ---
->>  Documentation/devicetree/bindings/pinctrl/canaan,k230-pinctrl.yaml | 7 =
-+++++++
->>  1 file changed, 7 insertions(+)
->>=20
->> diff --git a/Documentation/devicetree/bindings/pinctrl/canaan,k230-pinct=
-rl.yaml b/Documentation/devicetree/bindings/pinctrl/canaan,k230-pinctrl.yam=
-l
->> index 0b462eb6dfe1..e7b7cdd3d872 100644
->> --- a/Documentation/devicetree/bindings/pinctrl/canaan,k230-pinctrl.yaml
->> +++ b/Documentation/devicetree/bindings/pinctrl/canaan,k230-pinctrl.yaml
->> @@ -21,6 +21,10 @@ properties:
->>    reg:
->>      maxItems: 1
->> =20
->> +  clocks:
->> +    description: APB clock for the IOMUX registers.
->> +    maxItems: 1
->> +
->>  patternProperties:
->>    '-pins$':
->>      type: object
->> @@ -108,9 +112,12 @@ additionalProperties: false
->> =20
->>  examples:
->>    - |
->> +    #include <dt-bindings/clock/canaan,k230-clk.h>
->> +
->>      pinctrl@91105000 {
->>          compatible =3D "canaan,k230-pinctrl";
->>          reg =3D <0x91105000 0x100>;
->> +        clocks =3D <&sysclk K230_SYSCTL_IOMUX_APB_GATE>;
->> =20
->>          uart2-pins {
->>              uart2-pins-cfg {
->>=20
->> --=20
->> 2.56.1
->>=20
+-- 
+2.56.1
 
 
