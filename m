@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797112978;
-	b=WHJJGnE3gv2nA8WVkJH/71KQ+BbTuY9V5YjfsY2CsAFYXB/5tJPdsLPe5C+bkZo2lZCp
-	 MeCOYRiALCgyO1IiD7rW47eoFd3+xMlPl2XsA9DoxwoTc34rtkRaMC3UOyn5OKUIPkmyz
-	 Yeh/pgiBhhzuLoYZdRg85w9O/Ny+k/3JHtEOnYWQddGGNpfYwfzteF0/+cGHizL5+Yrk2
-	 gDVjRqMUuHOqT9PXulZpw0Cri5WsXX0IYJ9ogMrKl+cxJziaCClGToLSlO68CdT0PrwkN
-	 7cxgH7EL/waXT7eaMR+V4CMl6GMTgBT8RYU5nDH2VCfWohQmFuNYivAo+DHQ8yMJgvw==
+	t=1797112980;
+	b=GPhsZETUeRZ9KtW/BSswACieYhkZkXLaR1H7N9d6xFX9YoeimQ2mIpPnwEptgrbV8eKv
+	 yzeRS046U0HEaPjxjd5ALTW/vLrkR+3PQB5YxuS8dxEbofUAU2r7raUrIbuZzG9oREQX+
+	 MNC5AdAyZuEdApYe8PM1/CaLCESO2IQWwzNgmzCNV+1cgJ3CfN73cqZLi+oexCQFDRQJL
+	 +EjqilbVsGtuBZlmQFzNaYzYwZB7npYkWa/ovThZzvfRmZDwAGXGgauxQW0wUEqBWv70j
+	 vU74iJRt4R5gdIobUL5lfah2BH8vNWMsHwT1c3Ed5mV5f7427Po5gqvtD5B/wI1Lr0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797112978;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797112980;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XmYJs9VaGyUPr63ClYrEYz0Qkrr7995HZIJGA85fBfE=;
-	b=F/m/ewzupqTtkDwQhePYv3Yakb7y+ErYtLDYa38kXayI+XtrwuHyMXTBgNp3TtD+5Hr5
-	 BY4dcQvJm2G7yeXiwDZQKCCFON80PFkriCqQy+72AHPkCsJjo0YoJ4vsmTYteiNcqEnTZ
-	 qxYaeGYQBzQGqmZyw9t2aMEi34yNMgRykXuyh6UNyRNamI1kyT2+L52AjNxtT0+L6OnPy
-	 FZXRzfq6N80CEvB444lNzBRSSfbIC3DHx4aVo5EjZjvAro6K93zgQhPYKun/OSF7PCR2a
-	 OHYTe+LKRvwTfsb35w/mVw1JU1jPpfqnM74gO/bC+2e3VgksyzxVhzT92shU+J5LVFg==
+	bh=Piw0p/ilb3PzocBnInxDYYD7ofSvxwoRzpq/apjK8ZM=;
+	b=fxQQZHLDfSWkCbww+P4Do/vRrcH5/i/vAWEJpb34tcJba0LAzuQgneSQevC8MI4QWVv9
+	 uVoMJhn3UsB2yaIdHfN5NbPrlmpDZQlYXvlNEcn7rl8Cuihv3tY5E26AnMRFylqtWn/9d
+	 VzBCdtCL638hA5DBxsa2Lm0UGkW2EMaCxZRLmJdSz84JZHR0hkj6DGbOmrEsSjwK3IS1T
+	 V/pDlPPP5cPZG2pYcqo4HXCKANrvX54H7sy7o/h2hqth0im+MCEyoZRTlrsg8IMskOuOq
+	 mL3Hsz45PbnJFTUSm1jr2aTf4mZPwOjUFYl89SnR4TdFx/0IvzaBlCkAI17N8X12eIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c0ejEXZa;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vVrhs51z;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 267DE60A2600
-	for <linux-gpio@vger.kernel.org>; Sat, 12 Dec 2026 22:02:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 267DE60A2600
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17FD2606A33E
+	for <linux-gpio@vger.kernel.org>; Sat, 12 Dec 2026 22:03:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17FD2606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c0ejEXZa
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4a358881793so1241018f8f.0
-        for <linux-gpio@vger.kernel.org>; Sat, 12 Dec 2026 14:02:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vVrhs51z
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a32576da88so1207003f8f.3
+        for <linux-gpio@vger.kernel.org>; Sat, 12 Dec 2026 14:03:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797112977; x=1797717777; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797112979; x=1797717779; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=XmYJs9VaGyUPr63ClYrEYz0Qkrr7995HZIJGA85fBfE=;
-        b=c0ejEXZagHVlRA/J2hl4hzwh+hIP0vNqytJKqpQhu32JTjAjMu0ErcrMs4DDs2OdyG
-         rhaFiwYxA3zJFzrGyu/F1dVRQnOIuV/n5i66vhWWTx/s1wua3mQbRAFtciRrC3pdJcpL
-         ss3/SV08jk9WXVvI4fX7iVnUZHn6fr2+G4RG49sUMeHl+9WIqHCh2uzLhahsqKM3bdA8
-         +VbZ5WZH9vQb8ixmx+kiB8lzdcBxrspaLyWlHqcGmun0H02XF7zZfLHt3noYUkgiPNOs
-         msfju73aJcdYq5awls4MIntTdOrA63NynQshuEm4wOHmyaSEjaMLo0BvsPfdj/dgQbPo
-         YWUA==
+        bh=Piw0p/ilb3PzocBnInxDYYD7ofSvxwoRzpq/apjK8ZM=;
+        b=vVrhs51z9XYPMO+KClJN++gll3Mrr/K/o1ZXFAACEypPUBECzynKCescBOn12IGvbb
+         cMcap+mSQ3CqmVw2D9S1o+L4QGd471g4qsEmsDUOq7XZMvBOf4Ew6jQXFyEOzd3nHH+Q
+         ruvTk+uUpR1+CC9FeltTz9zIs1uypaLeaj7FBfD8RdmeJgYlpk7U4bvnQZ1iAIltjzR6
+         2m7ErBb6tXfk4DfLMNOZeewdSMPADFNt2Dw82v1feMZzIUPagJF/iO2dLzINDLuyxIqz
+         9tY5sFm9EbRd/LcZuQcmdazTRaE3TQRFIDi8XXypl40Uh2eZ3Bv/CxWmXzvpew5d9I3y
+         p0VA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797112977; x=1797717777;
+        d=1e100.net; s=20260707; t=1797112979; x=1797717779;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XmYJs9VaGyUPr63ClYrEYz0Qkrr7995HZIJGA85fBfE=;
-        b=ECX1t3EMQm4Tyde0CVXh1xw75CmuSrAN6+rliwVBNofDTEpY546XONtwVRFuOziScp
-         7/n6UfvwMXJ1bpJlmE5A1kGkqno736f5UStlLA7PoWSpUVAVsJpwtpgQ5RmsHwIQtRc+
-         wp3qMq2yaalj7JIwSYweYM111jpoEkEHWVK3ACwsn2EMwdQg2daPtMzlCp+yQybg8MmN
-         8gRlSckpmirq6CwZelx9v+/HoYbCdJP669kAZYPTNaCypk7vS2QS2IsFgl/62yQvjw3a
-         xLAXLSGUh1tFe3gp3FseIm+b6OWD+1B5n1R+UHnKC0iSFdFx9FqY/kldQ27svM256SDD
-         aDWg==
-X-Forwarded-Encrypted: i=1; AL+hErFt4HAFQ5IzGk8288RwUwRjhk7O6ReAJbloZr60B6WQvHnEDutQM0PnXrJGCmCGV2x+d31dNrbdX3BC@vger.kernel.org
-X-Gm-Message-State: AB4q+uHqZ5xMK534NhT31In33QtbEj10QsNIK7cXpa1FhQnbfWqdNn5s
-	pcVujlmUGuvLQBKPT1cR9MPtmAFhwXUtRO4QWzrzxAjn0AMhoFZT5l9m
-X-Gm-Gg: AZFdTZeJudH4eWmwbdsUVCswJqsnY7St1WiokADdxb30JsmqlFnKeYVmtPFyXUpsjcv
-	cLJr7/4xK992KsOOXYMZeyUQhu5X7uiwiWXhr0tBpY7ykvXwQWCKTbL/NrG3Nb/ikIIRcVtjJUQ
-	mFVLo5wGVtCLWIgIFp6yhOB3518A+wvMGCp+q2TnvvrjvrJJ7yU43EsdO1FsXKrrD83tGn/Hq/j
-	QlT5oqGOZyPp/knnpNOVC9+ZBahO6uYDMDKsq0IYE5zwX8H56PbqF67OpqqepSa0xYxOC/zm+Q3
-	34vominSjlOXewhjmF6d5+8fRHDAd2YzMr0mJJoiw4WdI7bG2CIE8NJqgdd3M2ofkqdTHNrvCo7
-	pn7X0KJy2rgl2Tw3Vw+oh8zf1HXtYm6EvXtoUi7/GBxvlyhmiN3S75JvC4d2AsS2BkvM/eowGAM
-	a50UITaFpyE/qYd6LtTf08zl4bCXnbwKgkpxLYpWz8PFH3Onv+qhpv36RiTp4gyhXGEfpQxwdvk
-	/THfI6gjTJCbMnvIKGpgfJmXMSyZvyaiip0fpcwXkIVYmzXNTIWnNtUl9Q+URT4XIgf1041soJd
-	bFi948JxViPSmWpKnT0Ssv4cOflPuvroiQn4ffUe8EBN2ZwTyg==
-X-Received: by 2002:a05:6000:2407:b0:4d8:d2c2:eef9 with SMTP id ffacd0b85a97d-4e4e25a8dd2mr6097637f8f.5.1797112976567;
-        Sat, 12 Dec 2026 14:02:56 -0800 (PST)
+        bh=Piw0p/ilb3PzocBnInxDYYD7ofSvxwoRzpq/apjK8ZM=;
+        b=M3LZs8V7K4lRCOjNkTox0CuNiKpbSOwP6EBc5q0ovFufFfbVAouFTzZqCZUd0r1i4g
+         15YZfKHVpboC2m1v6qxLx1aNzSeaby64hfkwDnByVxcfYK8oBXSnmLlMIYANScceRUQQ
+         rjL5Kb9DyRI4dtEs84OCI9MveSy0gpNaKZmzUD8md+7THZHsyeN7DTFg9CDofmXSPjYM
+         SDRy/ihNAeAvH++k0fzq45M5/mi162Oyks8zPcWY9zKvVQQ76oLbb1vLxKTbbqbQp8ag
+         FU8lMrxamTueKuXmVwvz3GUrXMQd/Mi3fQuSvF8Ff5esQzk3Tq5FfstuTTwNpr/BYEe0
+         KV1A==
+X-Forwarded-Encrypted: i=1; AL+hErGP9QqiaSQz2mfrJYY1aDcMlbidNQhO4tWn76TB5g+NYsCkCsV9FIW3dN3/rOqtyFenqrcJGPDLohV4@vger.kernel.org
+X-Gm-Message-State: AB4q+uG2juQM7XYN/3aepaoAbEkI90eBtPlNGh0DfD54/sk3OkAFM/N2
+	75zNzisUq+mqZzaPJ4jvG55onyFihsOM99RUdYQkAFIR682pPP6uTKp1
+X-Gm-Gg: AZFdTZeG6aCmkmVtuqGiUQRU0WaDIvYK4rMFFEQ4UGcqm3GiUFrNybSunUWSAb9Qete
+	rTJ1BKIMMBJ8vA3UOPOBvvvBGraTF+46N25YOWu8KfzicmT/4ymZgQay1/p/JD0D1bAFan1ES2/
+	pl9qvZ7ibNGUU9nYske2GYj+R0BcZX4QlpyPpkEjUc9uPlgTqLiRKzFyvzGu9imx4kaXW3+oVgo
+	dQU8TAxlPvi3iuKDGb1EmEWWKKDw4EQCUSbdtcvJdWJz+BQmfjllr9eXKF62QjaqpvR37wQurEg
+	F9NkTrEKKcRMPXmvNz9MhCNYgNI/MjJTWgJWT26oguvFSrMdHQ0qlNZeGpT3ZbBa9D3lG4aakUU
+	iCE8A6qk6zDCCbR6EuSG2pzQvtDMOLkyigZ96AO+6tUj8vaAWiX2bpMD5WH1TV5vLHhdALw/Bf+
+	6ij59NRJ9HunTokwmO7lRbf/3YE7WYF/ki8uLSnUtBpg5KOSDS0tzV1pNO55jpRDu2Ai30g4wR4
+	XbCH96apSVp+ZY8Rpmk/3++ApECmGg1EwvGM30PcydFnxM7hdXTQCGkYtgnaJbkjRhkUxgu6bec
+	1vC3vJrAbO6cHPXBWOtmnbMKJ2AQChwalnJsvP1D2Ooyb5vAEQHQFInZWOwhDTvxLWubEUI=
+X-Received: by 2002:a05:6000:1acb:b0:4b7:6dcb:e92f with SMTP id ffacd0b85a97d-4e55ad99808mr3187622f8f.21.1797112978571;
+        Sat, 12 Dec 2026 14:02:58 -0800 (PST)
 Received: from m2.. ([37.142.157.219])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e64c6d92a3sm32466f8f.21.2026.12.12.14.02.54
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e64c6d92a3sm32466f8f.21.2026.12.12.14.02.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 14:02:56 -0800 (PST)
+        Sat, 12 Dec 2026 14:02:58 -0800 (PST)
 From: Michael Zaidman <michael.zaidman@gmail.com>
 To: Jiri Kosina <jikos@kernel.org>,
 	Benjamin Tissoires <bentiss@kernel.org>
@@ -96,9 +96,9 @@ Cc: Linus Walleij <linusw@kernel.org>,
 	linux-i2c@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Michael Zaidman <michael.zaidman@gmail.com>
-Subject: [PATCH v5 12/16] HID: ft260: i2c: abort in-flight transfers with STOP before reset
-Date: Sun, 13 Dec 2026 00:02:18 +0200
-Message-ID: <20261212220222.26874-13-michael.zaidman@gmail.com>
+Subject: [PATCH v5 13/16] HID: ft260: i2c: reject an I2C clock outside the supported range
+Date: Sun, 13 Dec 2026 00:02:19 +0200
+Message-ID: <20261212220222.26874-14-michael.zaidman@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261212220222.26874-1-michael.zaidman@gmail.com>
 References: <20261212220222.26874-1-michael.zaidman@gmail.com>
@@ -113,142 +113,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A transfer that ends without STOP leaves the FT260 I2C controller
-with BUS_BUSY set. I2C reset (AN_394 section 4.4.15) restarts the
-master but, with the driver still bound, status stays 0x60
-(CTRL_IDLE | BUS_BUSY) even when SCL and SDA are pulled up. The
-next START then fails with 0x72 (arbitration lost + error) and
-further resets do not recover; only a USB replug did.
+The clock sysfs attribute passes any 16-bit value to the chip. The chip
+accepts it, reports it back in the I2C status report that clock_show
+reads, and runs the bus at the 100 kHz default. A read of 2048 bytes
+takes the same 0.298 s after writing 50, 3500 or 65535 as it does after
+writing 100, while 60 and 3400 give 0.387 s and 0.058 s. Userspace has
+no way to see that the value was not applied.
 
-Add ft260_i2c_abort(): a STOP-only write (flag 0x04, zero payload)
-then FT260_SET_I2C_RESET. Use it wherever the host tears down an
-open transaction:
+Refuse a value outside the 60-3400 kHz range named in the datasheet
+section 4.4.16. ft260_uart_change_speed() checks the baud rate against
+FT260_UART_CFG_BAUD_MIN and FT260_UART_CFG_BAUD_MAX, but termios has no
+error return, so it falls back to 9600. A sysfs store can return an
+error, so the clock store refuses the value.
 
-  - read wait timeout
-  - read status check failure after the HID report arrived
-  - write status poll failure after the report was sent
-  - SMBus block read with an invalid count (count phase has no STOP)
-
-Leave ft260_i2c_reset() alone for HID output failure (the request
-may never have reached the controller), sysfs i2c_reset, and probe.
-
-Tested on a UMFT260EV1A with a 24LC512 at 0x51. Five 1 ms read
-timeouts each followed by STOP+reset left bus_status 0x20; raising
-the timeout to 25 ms on the same loaded module then read 16 bytes
-successfully.
-
-This matters more with the 25/75 ms completion timeout from
-"HID: ft260: i2c: reduce driver module loading time", which makes
-read timeouts more likely than mainline's 5000 ms wait.
+FT260_WORD_ATTR_STORE() takes the parse function as a parameter now, so
+a word attribute with no range of its own keeps passing kstrtou16.
 
 Signed-off-by: Michael Zaidman <michael.zaidman@gmail.com>
 ---
- drivers/hid/hid-ft260.c | 43 ++++++++++++++++++++++++++++++++++-------
- 1 file changed, 36 insertions(+), 7 deletions(-)
+ drivers/hid/hid-ft260.c | 31 ++++++++++++++++++++++++++++---
+ 1 file changed, 28 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/hid/hid-ft260.c b/drivers/hid/hid-ft260.c
-index 8a623efee649..597ab6fe21a5 100644
+index 597ab6fe21a5..ab6cf2539ee5 100644
 --- a/drivers/hid/hid-ft260.c
 +++ b/drivers/hid/hid-ft260.c
-@@ -593,6 +593,33 @@ static int ft260_i2c_reset(struct hid_device *hdev)
- 	return ret;
+@@ -85,6 +85,11 @@ MODULE_PARM_DESC(debug, "Toggle FT260 debugging messages");
+ 
+ #define FT260_WR_I2C_DATA_MAX 60
+ #define FT260_WR_UART_DATA_MAX 60
++
++/* I2C bus clock range in kHz, see the FT260 datasheet section 4.4.16 */
++#define FT260_I2C_CLOCK_MIN 60
++#define FT260_I2C_CLOCK_MAX 3400
++
+ #define FT260_GPIO_0_5_COUNT 6
+ #define FT260_GPIO_A_H_COUNT 8
+ #define FT260_GPIO_TOTAL (FT260_GPIO_0_5_COUNT + FT260_GPIO_A_H_COUNT)
+@@ -1546,6 +1551,25 @@ static void ft260_attr_dummy_func(struct hid_device *hdev, u8 req, u16 value)
+ {
  }
  
-+static int ft260_hid_output_report(struct hid_device *hdev, u8 *data,
-+				   size_t len);
-+
 +/*
-+ * STOP with no START and no payload. Used by ft260_i2c_abort() when
-+ * tearing down an in-flight transfer: I2C reset alone can leave
-+ * BUS_BUSY set even when SCL/SDA are idle, and the next START then
-+ * fails with arbitration lost.
++ * The chip takes any 16-bit value and reports it back in the I2C status
++ * report, but runs the bus at the 100 kHz default when the value is
++ * outside the documented range. The report gives no way to tell the two
++ * cases apart, so refuse the value here.
 + */
-+static int ft260_i2c_stop(struct hid_device *hdev, u8 addr)
++static int ft260_i2c_clock_parse(const char *buf, unsigned int base, u16 *clock)
 +{
-+	u8 buf[4] = {
-+		FT260_I2C_REPORT_MIN,
-+		addr,
-+		FT260_FLAG_STOP,
-+		0,
-+	};
++	int ret = kstrtou16(buf, base, clock);
 +
-+	return ft260_hid_output_report(hdev, buf, sizeof(buf));
++	if (ret)
++		return ret;
++
++	if (*clock < FT260_I2C_CLOCK_MIN || *clock > FT260_I2C_CLOCK_MAX)
++		return -EINVAL;
++
++	return 0;
 +}
 +
-+static int ft260_i2c_abort(struct hid_device *hdev, u8 addr)
-+{
-+	ft260_i2c_stop(hdev, addr);
-+	return ft260_i2c_reset(hdev);
-+}
-+
- static int ft260_xfer_status(struct ft260_device *dev, u8 bus_busy)
- {
- 	struct hid_device *hdev = dev->hdev;
-@@ -662,7 +689,8 @@ static int ft260_hid_output_report(struct hid_device *hdev, u8 *data,
- }
+ #define FT260_ATTR_SHOW(name, reptype, id, type, func)			       \
+ 	static ssize_t name##_show(struct device *kdev,			       \
+ 				   struct device_attribute *attr, char *buf)   \
+@@ -1603,9 +1627,9 @@ static void ft260_attr_dummy_func(struct hid_device *hdev, u8 req, u16 value)
+ 		FT260_ATTR_STORE(name, reptype, FT260_SYSTEM_SETTINGS, req,    \
+ 				 u8, kstrtou8, func, FT260_STORE_NATIVE)
  
- static int ft260_hid_output_report_check_status(struct ft260_device *dev,
--						u8 *data, int len, u8 bus_busy)
-+						u8 *data, int len, u8 addr,
-+						u8 bus_busy)
- {
- 	int ret, usec, try = 100;
- 	struct hid_device *hdev = dev->hdev;
-@@ -691,7 +719,7 @@ static int ft260_hid_output_report_check_status(struct ft260_device *dev,
- 	if (ret == 0)
- 		return 0;
+-#define FT260_WORD_ATTR_STORE(name, reptype, req, func)			       \
++#define FT260_WORD_ATTR_STORE(name, reptype, req, strtou, func)		       \
+ 		FT260_ATTR_STORE(name, reptype, FT260_SYSTEM_SETTINGS, req,    \
+-				 u16, kstrtou16, func, cpu_to_le16)
++				 u16, strtou, func, cpu_to_le16)
  
--	ft260_i2c_reset(hdev);
-+	ft260_i2c_abort(hdev, addr);
- 	return -EIO;
- }
+ FT260_SSTAT_ATTR_SHOW(chip_mode);
+ static DEVICE_ATTR_RO(chip_mode);
+@@ -1639,7 +1663,8 @@ static DEVICE_ATTR_RW(clock_ctl);
  
-@@ -730,7 +758,8 @@ static int ft260_i2c_write(struct ft260_device *dev, u8 addr, u8 *data,
- 			  rep->flag, data[0]);
+ FT260_I2CST_ATTR_SHOW(clock);
+ FT260_WORD_ATTR_STORE(clock, ft260_set_i2c_speed_report,
+-		      FT260_SET_I2C_CLOCK_SPEED, ft260_attr_dummy_func);
++		      FT260_SET_I2C_CLOCK_SPEED, ft260_i2c_clock_parse,
++		      ft260_attr_dummy_func);
+ static DEVICE_ATTR_RW(clock);
  
- 		ret = ft260_hid_output_report_check_status(dev, (u8 *)rep,
--							   wr_len + 4, bus_busy);
-+							   wr_len + 4, addr,
-+							   bus_busy);
- 		if (ret < 0) {
- 			ft260_dbg("failed with %d\n", ret);
- 			return ret;
-@@ -771,7 +800,7 @@ static int ft260_smbus_write(struct ft260_device *dev, u8 addr, u8 cmd,
- 	ft260_dbg("rep %#02x addr %#02x cmd %#02x datlen %d replen %d\n",
- 		  rep->report, addr, cmd, rep->length, len);
- 
--	ret = ft260_hid_output_report_check_status(dev, (u8 *)rep, len,
-+	ret = ft260_hid_output_report_check_status(dev, (u8 *)rep, len, addr,
- 						   (flag & FT260_FLAG_STOP) ?
- 						   FT260_I2C_STATUS_BUS_BUSY : 0);
- 	if (ret < 0)
-@@ -839,7 +868,7 @@ static int ft260_i2c_read(struct ft260_device *dev, u8 addr, u8 *data,
- 		timeout_jiffies = msecs_to_jiffies(timeout);
- 		if (!wait_for_completion_timeout(&dev->wait, timeout_jiffies)) {
- 			ret = -ETIMEDOUT;
--			ft260_i2c_reset(hdev);
-+			ft260_i2c_abort(hdev, addr);
- 			goto ft260_i2c_read_exit;
- 		}
- 
-@@ -853,7 +882,7 @@ static int ft260_i2c_read(struct ft260_device *dev, u8 addr, u8 *data,
- 		ret = ft260_xfer_status(dev, bus_busy);
- 		if (ret < 0) {
- 			ret = -EIO;
--			ft260_i2c_reset(hdev);
-+			ft260_i2c_abort(hdev, addr);
- 			goto ft260_i2c_read_exit;
- 		}
- 
-@@ -1037,7 +1066,7 @@ static int ft260_smbus_xfer(struct i2c_adapter *adapter, u16 addr, u16 flags,
- 				hid_warn(hdev,
- 					 "smbus block read: invalid count %u from slave 0x%02x\n",
- 					 count, addr);
--				ft260_i2c_reset(hdev);
-+				ft260_i2c_abort(hdev, addr);
- 				ret = -EPROTO;
- 				goto smbus_exit;
- 			}
+ static ssize_t i2c_reset_store(struct device *kdev,
 -- 
 2.43.0
 
