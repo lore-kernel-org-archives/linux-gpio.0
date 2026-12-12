@@ -1,57 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797085930;
-	b=sbE0zE9LWPAExNEp4Syq98K/nm8zydiHlmciEM9FrUi+5yAyD3XYL6zIeEMR4NffDphh
-	 MlkDbwNnGQnqAKh8OJqBix7+wCaEz7mvGT5hrZBII//vpZ7mIjuBZuFwVdmsewnEtDkiJ
-	 g5repnCO84H0M4vsnD1Yr+1Rn2VQDAKG29QvqgHC9Ui+AhLm6X93yX7NvdtOLo+oYdMAs
-	 w4RjWTMTosznm1FpRwQQa+jKkX16Wx4vCQd5+7SmS3JJ41fRzne3rSDJfyZ+xKgy37xnl
-	 AFDSIb+C4gO6mfV7e0scTEbnNqCaNvmy25HPWdKjrHkatBCJliad0feeBuzVTviN01A==
+	t=1797089336;
+	b=shTm84RNo2P68n/SezHsvlMWD1jMYP2l30MEOSyo9X31H4yPvrX380CWYQsWie5qtEF0
+	 xZcWhaAe0VtCf+eWFQNvualuGjZ3seRh3ceDfWmCQ/PWyvr463dSA6ZrKRfUwckz8oDdu
+	 8jEoCvzFVN/lQGfP4Y7tR66YN+KyYGrMpAWTMUK/V4vroyjaWRvEjHFmzvPBRmxX0E6oc
+	 TS1bw7c/h5Wvxb2jVxiD9kCvt9+OTOhgFcmdslv81dXBxDvs6KKOQaMa86VLuK/fwqZpL
+	 8P9CcCoxjV9vTduyBDhUjbeFhhHXjqEbXGIqHpAjcxkzOUFqe3djFu/EXmuRvUcZq0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797085930;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=XoJJ376s9V78D9AcpSckr9ut2cJgJO8/h6Z1xGhx5n0=;
-	b=1DWFVMF8VpR2FtTAaw/kBhV2JQvBeXVFgRpG/zpRUZzglDYpPyFi7vhlmtbkKOhTbhlv
-	 b3jOOo8/eW3gtY2auFhvZuhbdHVD1041TgdGt5Th7Et63qLQWgRjka0omUjUc0ZtsaYtk
-	 4OBQ/TSeM2umHWAs0JY5GuP2bYOvoGGuqAQGWFLlJgMSc+Y8f1cffoeFJ3s6jwtMuQqkQ
-	 I0sF3H76ITTHmFLE64GYnTPdBCliElpARvW8GxdAWF9kn5BlLzgy6qpk2rxQnzIn2vu6i
-	 ZFNFhYwkS8MNbq1nrX0IvshPiqv7tonxVQevpkLyonqT+h+lrSGldgzGALz4f+1hx7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797089336;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=dwThVCITnVeMcP9VQf2Ji3YU2MPib8foS0UihKWhcRo=;
+	b=wMQyvgorX7c8CdBBecajJFALsjl8me9b5LoX8nyuTF0NPpCXCWKJNhBQheKiOgtiBjAj
+	 ps6kcKfqWZ+h6mlMT4OXio/iHJMgmlv7UTRjABeSMQa/5e3ioPMHZGf7HoRwsBwYgo8FC
+	 DLaodGqijt9Z1AMvIr2fYuTyztLAZoM0rm3cP1eEj1N9slwP8K3c5Jkzh3vBePeiVevLB
+	 9aooju9FlgEMBQgiE3wtvvu1hu/I8t3sbuq0zCClumWL8vDUMWwDHaVDlqdEZ6iSBpuuZ
+	 ijvswWDzgFNrb/uThJWLVLZ/4L/J62JT/QDO5UzsoG8DhKn1bisF5wAkY5ZMsy1f+pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i7nDuKMj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fb5b1h+p;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A915F606A31A;
-	Sat, 12 Dec 2026 14:32:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9B10606A33E;
+	Sat, 12 Dec 2026 15:28:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i7nDuKMj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 156A01F00936;
-	Sat, 12 Dec 2026 14:32:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fb5b1h+p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 845701F00936;
+	Sat, 12 Dec 2026 15:28:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797085930;
-	bh=XoJJ376s9V78D9AcpSckr9ut2cJgJO8/h6Z1xGhx5n0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=i7nDuKMjnb2sUJMHt+RdHQXOtfsjzefcEH4ynbJob7BdAo7c50I6vWo2vVx60wtdh
-	 kvjBhDMewaK8VfUNwWU6LjJzzHgFVaGARp2tAFLGD3dw3baxySaioDyzkXKPnMTYUr
-	 XB9CfS2+MkBm37KBstknyz1Cxz9aVd7x21ovllIKJIlL2+UlfykNNM7HlNRCXA0rBs
-	 5Kalk7IDrU2UKOsNkFmoH5vKzN/bnRxyHrhkcpC/CziL7xizs5DtVU4p8h3/0kmM7+
-	 2Cq+uaHCeja8kRAUeOIEXL7YTLyDPlaVq18oKpr3rONlMcoQu8TShtby3fuF/4/S6a
-	 PuNRf4YXv+jqw==
-Message-ID: <sashiko-outbox-265655@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 2/3] arm64: dts: rockchip: fix hdmi ddc on
- rk3588-h96-max-v58
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Joachim Eastwood" <joachim.eastwood@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-gpio@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261212-dw-hdmi-qp-bridge_attach-v5-2-7cd2428bc15c@gmail.com>
-References: <20261212-dw-hdmi-qp-bridge_attach-v5-0-7cd2428bc15c@gmail.com>
- <20261212-dw-hdmi-qp-bridge_attach-v5-2-7cd2428bc15c@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797089336;
+	bh=dwThVCITnVeMcP9VQf2Ji3YU2MPib8foS0UihKWhcRo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Fb5b1h+p+7QKt212YPNVojbOrDCxUdUkpY8uxnAnDJaDMCYgzxf++MvOcCDBdJq8/
+	 AMW59txOspTHbYqhdKwBKQ3uex1qe+fky/LfNWhv2vjcFcL1OEKx0Id3DoW1iog+gZ
+	 nuU7/tCVGXnjTd5ep7zXPNuepysTT5GbAFdaY24mcagOCFM5YkaGZFcbOeikSonQKa
+	 oqxoUDPi+UEFaLgOPpB4P3WbBI17s2LIFl5jITMLV5iQUP9uOHReTO1j5gOnmUXS3j
+	 NLozfAgYK/MjEkOgbpbd4ScnqEyUWNd0PeRLNsWOlsm+F/htxubd4OlsJLIjxwZPjT
+	 58qkEApBIseOA==
+Date: Sat, 12 Dec 2026 16:28:47 +0100
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
+	Kees Cook <kees@kernel.org>, Steven Rostedt <rostedt@goodmis.org>
+Cc: linux-hardening@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
+	"Maciej W. Rozycki" <macro@orcam.me.uk>, Geert Uytterhoeven <geert@linux-m68k.org>, 
+	Andreas Schwab <schwab@linux-m68k.org>, Bartosz Golaszewski <brgl@kernel.org>, 
+	Daniel Scally <djrscally@gmail.com>, Danilo Krummrich <dakr@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Hans Verkuil <hverkuil-cisco@xs4all.nl>, 
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, 
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
+	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
+	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Saravana Kannan <saravanak@kernel.org>, Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, 
+	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-gpio@vger.kernel.org
+Subject: Ping^2: [PATCH v8 0/4] Add strprefix() and fix a bug with it
+Message-ID: <ax1nWvlI-uZIE6DF@devuan>
+References: <cover.1793876837.git.alx@kernel.org>
+ <cover.1795695151.git.alx@kernel.org>
+ <axKxwhUiNoSqZ4kt@devuan>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -61,39 +70,76 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 14:32:09 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="kqk5htd3kjchfvjj"
+Content-Disposition: inline
+In-Reply-To: <axKxwhUiNoSqZ4kt@devuan>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] arm64: dts: rockchip: wrong Fixes commit for hdmim0_tx0_scl
-  Schmitt trigger
---
 
-commit 5cae5bc007355eff239fc8ba5427e3099168099e
-Author: Joachim Eastwood <joachim.eastwood@gmail.com>
+--kqk5htd3kjchfvjj
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
+	Kees Cook <kees@kernel.org>, Steven Rostedt <rostedt@goodmis.org>
+Cc: linux-hardening@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
+	"Maciej W. Rozycki" <macro@orcam.me.uk>, Geert Uytterhoeven <geert@linux-m68k.org>, 
+	Andreas Schwab <schwab@linux-m68k.org>, Bartosz Golaszewski <brgl@kernel.org>, 
+	Daniel Scally <djrscally@gmail.com>, Danilo Krummrich <dakr@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Hans Verkuil <hverkuil-cisco@xs4all.nl>, 
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, 
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
+	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
+	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Saravana Kannan <saravanak@kernel.org>, Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, 
+	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-gpio@vger.kernel.org
+Subject: Ping^2: [PATCH v8 0/4] Add strprefix() and fix a bug with it
+Message-ID: <ax1nWvlI-uZIE6DF@devuan>
+References: <cover.1793876837.git.alx@kernel.org>
+ <cover.1795695151.git.alx@kernel.org>
+ <axKxwhUiNoSqZ4kt@devuan>
+MIME-Version: 1.0
+In-Reply-To: <axKxwhUiNoSqZ4kt@devuan>
 
-> arm64: dts: rockchip: fix hdmi ddc on rk3588-h96-max-v58
->
-> Fix HDMI EDID reading by removing Schmitt trigger input on DDC SCL pin.
-> With Schmitt trigger disabled reading EDID works fine on two tested TVs.
-> Exactly why this is necessary for this board is not known. But there
-> must be some kinda design flaw and/or signal integrity issue.
->
-> Fixes: b53864811b35 ("arm64: dts: rockchip: Add H96 Max V58 TV Box based =
-on RK3588 SoC")
-> Tested-by: Viktor Oreshkin <imselfish@stek29.rocks>
-> Suggested-by: Viktor Oreshkin <imselfish@stek29.rocks>
-> Signed-off-by: Joachim Eastwood <joachim.eastwood@gmail.com>
+Ping^2
 
-[Severity: Low]
-Should the Fixes tag cite af9feb0b85f9 ("arm64: dts: rockchip: Adjust the
-HDMI DDC IO driver strength for rk3588") instead?
+Hi Kees, Andy, Steven,
 
-At b53864811b35 ("arm64: dts: rockchip: Add H96 Max V58 TV Box based on
-RK3588 SoC"), hdmim0_tx0_scl used pcfg_pull_none without Schmitt trigger
-or drive-strength 5.  Citing that commit can trigger invalid backports to
-stable trees where pcfg_pull_none_drv_level_5_smt does not exist.
+Are there any issues with the patch set?  Or is it just lack of
+maintainer/reviewer's time?
+
+I wouldn't normally be concerned with my patch taking time to get
+merged, but since Bartosz's patch set depends on mine, I'm a bit nervous
+about it (I don't want to be blocking Bartosz's work).
+
+
+Have a lovely day!
+Alex
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-dw-hdmi-qp=
--bridge_attach-v5-0-7cd2428bc15c@gmail.com?part=3D2
+<https://www.alejandro-colomar.es>
+
+--kqk5htd3kjchfvjj
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsdaC8ACgkQ64mZXMKQ
+wqmdew/+LoiDeqt99ZNF62XIUN6EmJLPNMzjw+H0p5w8WiJlZNcFLcpe4Icsstg+
++k/UuFLq8KXSPFDpXkfamvIC9xf/Ssi04ryDsRGohKNNjoRdPzQXzvXkpdlghLJt
+O2WsnhiLlGshIvEId/6lBn2BS3henMm5s4jN3S9yKcNgmhHCgeKbWNmKMsvFcwZQ
+3Hq2+nn2Ae+pW7FNRRLQovzugBf03HGBZ7bEauF9vtzkKJufjByoUcf38MEpBh2e
+zZqRcd7R8ctXhEDZIe/lx8kLQtl45zru0Eirk6mQ8NAyzQtwxkidi5K3Q2zavsBm
+Aa//dHJ7VTe6Tj4dyoovsPcDXF61i0EhNPSJ/VFoSvlYpLcuXZymyj+pp3j0Y0OL
+FZVp2buFElWrwgt2mCkNkLx8OGfZtnLzjJGhL9ivSezN9svq1zVnAOwldHUwO7X5
+/JA2t1pwX5RDrYYj7nI4qg95Rtv12gqCSoK4hj7HFGvA+WalreKpIp6vkCxez5CT
+Btv0te+dleRJZISaK1iL12AKgo9QeaHw+rSvLabbRKRZWOepQ0TEoqXGhIdP/0Ap
+5k5pKWI24ZJqHWUH93LO3HwZotLSu6gtW4TQbg9Nfmi1TuZYfR5pomiWtsJO9G38
+Ni3AaHzr/MakT2vEF4/SYhOaF0FlJMOB6d72sWMvRyO26UKv2rI=
+=vB3c
+-----END PGP SIGNATURE-----
+
+--kqk5htd3kjchfvjj--
