@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797112982;
-	b=scC4bFFHLTGYHHza/jlmmky8AFHdOEu9t/8AdjoRHPlv11Ugv+gzqqcl+EiwAgMuYqsx
-	 1vwJaSnlq3akOO8GGEiwzyJd98iHhkQwKxF3NS/EVyFE9DYTZhcE2lRgBgJd61GTfAo35
-	 CsUbLdzn76KZYt0Ax/RDwPNR4PjdRfaSTCxEEmTQZ9dhDpR6/JBBozoVWLM1IGBsPP5IK
-	 m4g52vEfXPZivWvaDvB3xZEAJ2VRC0FdWMQLDVwvsxkG5mi83iNrPgKWDEF0+TSYZF8dq
-	 emSWdxCePVRBAjW/g9bbgePJL5gJwpnVKl2vVY+wj7BgBQhOnS5NEPnjqCJwLnpAv3w==
+	t=1797112985;
+	b=QcP7cSGkxix1YANYD0tfwN6O9GusWmFtVRVYF9ZkKLydGm/x0lXGqM735i9qw32r3nqL
+	 vR5g2T1bmFJSz8yui5buhkjhK5uuiWajnmhfUNe3bbbHjhJ2RYJ8znboGtoQb+7SFin+P
+	 tRmn7RvG33wQ0brmfYV63rVc4neQ58JWzVWNdrZ0VPxZUnrVd8m/ONdaq+WPiDQPjt/kO
+	 i1FZ4K48ncfW6jhvXyUlH3xTc5caPMly/cRvx8XwkCZG7BfGObpfxKSQT/yYcngvTJjNI
+	 5MfLQC6HBPZbM2TK1lUkxo1/LDpy+kf5ULBTQrmmTmOnmQwkAIMWzCNgZYUQ0ywtMDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797112982;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797112985;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QPBKyc7DV1zZYEd7qSwd11jAlxQWaGFeHO68anUhyxg=;
-	b=sohNVsN15rLanxE4okd3RrWcSeCMCByK0jtdUDrJ5r6MG03pKri10UDCUbQO7nETet1w
-	 xZ8xnn/pcbhmur9GtVtP2ZDb9TvgGdVBpmL9Q5qnREhVCikOrlDLwpl5xLZ1n143BNtj1
-	 A2KtGlI78ylwFmA5efmr52H4hL5tXz5oxTuLPYT1V+pAsAHGbwaJxtl5hqiWPf/JOofEv
-	 J07SNqUT/+2DBlxmMzpras1zczYPBz6J0J1k38q1dScCE9hog1kTw3XE4vE1BTvPZzK0b
-	 GEX+A5xmiWKpRkw38cfyji3Kqwx0E6QoV3R4QQBNw8TJl8xDzpajCmk0Uj/91N/jLag==
+	bh=08tO0xnqjERlA5sK5c76Ax0vMwXDDm2YUhpRex7r4fE=;
+	b=3ITt8aFZHRobFFYwdNK3I36Ls6v3JLz+gHR0x+76glCqMy5JGtE6ZX9PEeTmwphvqYfn
+	 doo/oll5PV4/t3ce1Qm+ly31dgI/FHEr4pemw400xygsxQHepXz8CfdlkwEiD60BkwkJH
+	 M1p60RCtn7u3lp9Hq3utP/UKouCnT4ZHnrNk/CSIGTazU3HI0G9uYZghbj043/eTMjoHK
+	 KHZjCkZYGmldUPom24D6tASzxn/xFaahTBdud89lhxhZ5xtGYnc6/qqGRIRB3U/LOHMbb
+	 XtG2GFZkDUby6wvlMjFlovMpSen/xCncac28guqIfgb6KcHCb7BG8kVPfcVqKRdNDDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wUu0rdM6;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eZhFQ0n3;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DA32606A6B6
-	for <linux-gpio@vger.kernel.org>; Sat, 12 Dec 2026 22:03:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DA32606A6B6
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1103160A260B
+	for <linux-gpio@vger.kernel.org>; Sat, 12 Dec 2026 22:03:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1103160A260B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wUu0rdM6
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so1320721f8f.0
-        for <linux-gpio@vger.kernel.org>; Sat, 12 Dec 2026 14:03:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eZhFQ0n3
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so1166720f8f.1
+        for <linux-gpio@vger.kernel.org>; Sat, 12 Dec 2026 14:03:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797112980; x=1797717780; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797112982; x=1797717782; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QPBKyc7DV1zZYEd7qSwd11jAlxQWaGFeHO68anUhyxg=;
-        b=wUu0rdM6YHf5e5+kSn1TELuVyFyTPFQuVhqyTa0W8WzNG8DjB1ycdZUlxG6LtT7IKg
-         MrUYJ/a8YftMr8vQsJ2mX2ERqaDAE50aNMcEKIYi9K9TGkOXfL7L24sacHvYmtGmeq1B
-         VS0WOOpJ80J9uAMSZJ7tG4kcRsp0XlvtIw7KZtgp2EGkUPuZ2D0A4RgVR+Ha31QToVUb
-         5l6Rr7JVu0k2pt0hS1ob6wE/Lz8FLUq4xdR7gTBpEzztPgS7ZJW97/XCxQ8xJQDzUNzh
-         tniG7D06jXHd9HNLuxtgf7g+5/ptTH9neiB9UxOU9Dr/xZ6aaiC7Zk7z4rMieNTq3bYj
-         Gz+g==
+        bh=08tO0xnqjERlA5sK5c76Ax0vMwXDDm2YUhpRex7r4fE=;
+        b=eZhFQ0n3xm5ROcRxSK9D1znmcHky5hCOviQbPBCnvDwuNSzNzFn9nTCbRMSJ35ZL4t
+         CjJIC39I0jt/0vkTEnPzTm9thO0OkPzCpZYK+Fh4887q0XFRWSb2KOMWtBdSS+h6grC7
+         z+IGAA845+PzgBfnzmF2Ezms+4sZT3J/p7yxikGAomLivxL24Ou9WPjW+GZVZA9RSY3/
+         uX4o53f99W6oGNoD9m4DjKgVGRlewGHGQr2HyAIGg25eTePJoSxpjl82myLU0782UG0n
+         EdeQxGiGkcorYUOIzm0KfBkCV8tycd1uMxvC9ep4i4eLcPZtmSES+IHNG8n+8D+uYO8O
+         Owhg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797112980; x=1797717780;
+        d=1e100.net; s=20260707; t=1797112982; x=1797717782;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QPBKyc7DV1zZYEd7qSwd11jAlxQWaGFeHO68anUhyxg=;
-        b=fFvLqDOURabef8Nf5sOxqJ/4mjApdYT4sJF3xqeJVexopKSrDogkqg2MhHv8XVN/jV
-         qIVq5ECYXFMG4uPCWtgZdalZpiWB4fpo2bkXeQ5z3V6qrTgIo/cR6WVAzVo6KzMOpsoB
-         eDMwGHmy7zPicNKjidGSk3l/fylhmCNsUNzXO4f01VxIpsjp2NeTu2n57fvf9XoX5RCo
-         24kdAMohdhX/S7oxnclZHlH+R31mdSXH+rjyDkR2WGTZonBNBU1wgdrVKJTgbESxqyLy
-         ZSPZeDLTHjJJhNz+QoWe75uMM6OYva5LpAYEn7ZT8nB5dzkmZT3oNpto8H0e/pQdJf2b
-         M4cQ==
-X-Forwarded-Encrypted: i=1; AL+hErH+30hISXhba2xzYOShcXRCeGCVA2EhX+NTAt5kBkLn+poY7T7H3r/eV4zT0103r4adNoe7bft8nDCO@vger.kernel.org
-X-Gm-Message-State: AB4q+uEI5rsB6NdQV9R4KA+hK43nBgBt8SHtlM0hyS6M8Fiwz1IBgaxX
-	jaSGPAfYTyCZhpKluZ0SmbkKf7fbcrK29yNzmVWb4u0j7tL3UdOBpxJP
-X-Gm-Gg: AZFdTZf/NNVuN/XjHsRf2s//lcsWBjAUK7EmfT9QmWDE+M8ra7s6biWe7bFaS/XWBSM
-	R/r+LDtilnyIh6/YxizH5tc40z/PwAnd9sH1hZKVBGd0APps3XoUbRMpVLIrL+vPTWF7vwpfFQU
-	XKh2uQZF/Zc9sd4XZeXSmnH4oxUFBEMMafXZcJ4INnxYvTpYNudryHcMD4FBhWGdpcu+XA2vtSO
-	dRixWXn1TL5MqPnzYWEJYAi7OfrMncTNfqmuDNrRpCJf5QwPQcDYHS34VKGuaCPxxtZGMt3m6+q
-	8y8I6CVxgWjMFSP6o6JXputpQIEpytwYJ8suidCtcWXGdq/MWe5VlLO0e+wHgowQE/3wm8NykJN
-	R1SQNVtSCrxxP3khEH2GTKyGZiX6p3pU4TTljJDotJ6SVTXBndL3sfE7Uz/Cq22Fg00Qxl2uHrw
-	68CMkH2N9/6jg+DF4pJzCQ7+jR0cksVxrtYkAVsy6oYl+8BAPATsI7oKNYk7BdRrZToWk+2u7sT
-	jUpX0YfTj5or/Y212L5s7sncGzTvAXEdaazI47afKdTER5GcCeFwZ4KHAohfuYHKqN4WDtCkNMO
-	tuAgxMtRFisD9Qjt6t3XQNJoQtVuNSCC4Tkxh4h/Mnx9IY/0Iw==
-X-Received: by 2002:a05:6000:2484:b0:4e2:b959:d45 with SMTP id ffacd0b85a97d-4e55823f46cmr3213959f8f.29.1797112980509;
-        Sat, 12 Dec 2026 14:03:00 -0800 (PST)
+        bh=08tO0xnqjERlA5sK5c76Ax0vMwXDDm2YUhpRex7r4fE=;
+        b=lI9l2k8b/ysGsMerffGASX5i3apqE1lxWWuo3E8B9YWo3vS4hmWFTLzUGaTh6SzqkB
+         ZHdoKMxKZ3Oqzp2PbX7whqo4e0/Jp49wWuMgAPuzMoKq9ddTSd/UQrfKW1NN4S/0imzR
+         OyYNcJSmlRLIS4ru9Q9X5dH+lx+n/HznCmsUBBS1W6FkJbH8nEDroK0Vng3/0EVSYNSO
+         n5RoNohIOd/eTf7MuhNKN3tyGMRs5zlPrxzcSRJid167Z8Siz33x/w40PGG/KVPeZzUf
+         6zy0KviLEAzycOvpj1OlFnyxQ5oLaUvPW9EVvZGaSa6RIXWnO447hdJOZFsnkKmZVmiv
+         4YFg==
+X-Forwarded-Encrypted: i=1; AL+hErFSLzzjYxxZQyoRuYr+wFJj+0SYhbdEodIfwbiQq9qPJz5/JuHdTCKcXc0krVS6aU6vQ3jBQCnsj6Zg@vger.kernel.org
+X-Gm-Message-State: AB4q+uG08EeYOuJsvE2aNnc8cZJ+ETa1Nbted7Jm/tQJ9iz11k+FR6Qk
+	ZgKpi3a11C7eCSpcwlqTyMJUNVbyWJeLE3e5mkgK9figBAefxl5FLGFY
+X-Gm-Gg: AZFdTZdxhmlgo2r3kbEEcJrz8ZqdagpZBF/OMvHVWisKcFPg0dXiJgyhsy11I90XVIz
+	pw3SGjeyU9AnQFc9eCDsOtm8rC5O8ieUQtowowgybpu0DB+ughP4ytc1dWAKVzDKv39Y85F2xCW
+	KgdTeHmhvMTlxfwTXuVHHEAGxE8fuT933fy7H6vYAh+fAJi2w9JD2rtKMIXyj1bvpjCRiiUBIPR
+	7cAhfB8RQuRSGojgfraST+hiRjx3RyfwDAbuBFRx1kLDSNpOpbiUROHkecogvjecerkvNQXAXEz
+	cUVBCgwd45aGCJBFh4p1OcFcnMTGus/ZvXLFyVd61GSHvln8OXhLiP2Pdhdm2ki23i7B2E8clAd
+	hx8wzvM5OmxncGWi8vEhwDUHIm2WJx0KTIav3P+AioxsZiqoqF9SweaOIRx1Fl67ctyJ3pWLx1F
+	Xdoh12B1Y2nb4bjRlN920vdL/KWszOhL4DiiIZ5DUTb8kmtyaxaKDN2MvuPg4WsSOUTBT+6BD4I
+	lEfo/es+trmq2S6X+/r6I9yVZ9Bzk4rc+ktmug5I//e8l4L0ESXbt3LSlnelkLzwSfKSaGAwMVV
+	rWdmzIdDnBY0175sAt/8xJjLHsU59spn7vAnmdHzET0H5D2Ygw==
+X-Received: by 2002:a05:6000:4817:b0:490:39ba:4359 with SMTP id ffacd0b85a97d-4e4e6f5f4d1mr4643434f8f.23.1797112982358;
+        Sat, 12 Dec 2026 14:03:02 -0800 (PST)
 Received: from m2.. ([37.142.157.219])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e64c6d92a3sm32466f8f.21.2026.12.12.14.02.58
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e64c6d92a3sm32466f8f.21.2026.12.12.14.03.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 14:03:00 -0800 (PST)
+        Sat, 12 Dec 2026 14:03:02 -0800 (PST)
 From: Michael Zaidman <michael.zaidman@gmail.com>
 To: Jiri Kosina <jikos@kernel.org>,
 	Benjamin Tissoires <bentiss@kernel.org>
@@ -96,9 +96,9 @@ Cc: Linus Walleij <linusw@kernel.org>,
 	linux-i2c@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Michael Zaidman <michael.zaidman@gmail.com>
-Subject: [PATCH v5 14/16] HID: ft260: i2c: fix i2c_reset sysfs store return value
-Date: Sun, 13 Dec 2026 00:02:20 +0200
-Message-ID: <20261212220222.26874-15-michael.zaidman@gmail.com>
+Subject: [PATCH v5 15/16] HID: ft260: i2c: recover a bus held by a slave
+Date: Sun, 13 Dec 2026 00:02:21 +0200
+Message-ID: <20261212220222.26874-16-michael.zaidman@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261212220222.26874-1-michael.zaidman@gmail.com>
 References: <20261212220222.26874-1-michael.zaidman@gmail.com>
@@ -113,45 +113,490 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A sysfs store must return the number of bytes it consumed. kernfs
-hands that value straight to write(2). i2c_reset_store() returns
-whatever ft260_i2c_reset() returns, which is the length of the
-feature report it sent, 2, not 0. The "return count" below it never
-runs, so every write to i2c_reset returns 2 whatever its size.
+An SMBus block read takes the first byte the slave sends as the block
+length. An EEPROM has no length byte, it answers with stored data, and
+ft260_smbus_xfer() rejects a value above I2C_SMBUS_BLOCK_MAX. That
+count phase carries no STOP, so the slave keeps SDA low while it waits
+for the next clock. FT260_SET_I2C_RESET restarts the controller but
+does not clock the bus, the chip cannot put a STOP on the line, and
+every later START ends in arbitration lost.
 
-A write of two bytes is right by coincidence, because the report is
-two bytes long. A caller that leaves out the newline, as C and Python
-code usually does, writes one byte and gets 2 back, which is more
-than it asked for:
+A 24c02 holds 0x68 at offset 0x80, so on that bus
 
-  echo -n 1 > i2c_reset   1 byte, write() returns 2, bash ignores it
-  printf 1  > i2c_reset   1 byte, dash reports an I/O error
-  echo 1    > i2c_reset   2 bytes, correct by coincidence
+  i2cget -y 0 0x50 0x80 s
+  ft260 0003:0403:6030.0011: smbus block read: invalid count 104 from slave 0x50
 
-Return 0 from ft260_i2c_reset() on success. The value is discarded by
-its other callers, ft260_hid_output_report_check_status(),
-ft260_i2c_probe() and ft260_i2c_abort(), whose own four callers
-discard it as well.
+killed the bus: every transfer after it failed with bus_status 0x72
+(bus busy, controller idle, arbitration lost, error). The sysfs
+i2c_reset, unbind and bind of the HID interface, and rmmod followed by
+insmod all left the status at 0x72.
 
-Fixes: 6a82582d9fa4 ("HID: ft260: add usb hid to i2c host bridge driver")
+The fix is the I2C bus recovery: nine SCL pulses let the slave clock
+out the rest of its byte and release SDA. The I2C controller of the
+FT260 cannot send them, but SCL and SDA are GPIO0 and GPIO1 of the
+chip. ft260_i2c_prepare_recovery() switches the I2C controller off,
+which turns the two pins into GPIOs, and i2c_generic_scl_recovery()
+drives them to make the pulses and a STOP.
+ft260_i2c_unprepare_recovery() switches the controller on again.
+
+ft260_i2c_abort() starts the recovery after the controller reset if
+the bus status still has BUS_BUSY set. It does not test the error bit,
+because the reset clears it: right after the reset the chip reports
+0x60 (bus busy, controller idle).
+
+Split ft260_gpio_pin_set() out of ft260_gpio_direction_set() and
+ft260_gpio_read_all() out of ft260_gpio_get_all(). The recovery needs
+them without the gpio_en check and without dev->lock: SCL and SDA are
+not GPIOs while I2C runs, and the abort path already holds dev->lock.
+
+In chip modes 0 and 3 the recovery runs on the I2C interface, and the
+gpiochip and the modem lines run on the UART interface. Each interface
+has its own ft260_device and lock, and both read, change and write the
+chip-wide FT260_GPIO report. The two interfaces of one chip already
+share an ft260_chip for the TN_189 reset; it now also holds a lock for
+that report. The recovery changes the report from the I2C interface, so
+tiocmset() reads and writes it under this lock.
+
+With the patch, the same i2cget still fails with -EPROTO, because the
+count is invalid, but the bus is free again: a plain read of the same
+EEPROM, i2ctransfer -y 0 w1@0x50 0x00 r4, succeeds. A read from an
+address that no slave answers (an address NAK) does not start the
+recovery: a full i2cdetect scan of 112 addresses logs no "recovering"
+line.
+
+Fixes: 2d68d67151eb ("HID: ft260: fix SMBus block read protocol handling")
 Signed-off-by: Michael Zaidman <michael.zaidman@gmail.com>
+
 ---
- drivers/hid/hid-ft260.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+v3:
+Recovery info per adapter in struct ft260_device, not one static
+copy, because i2c_init_recovery() writes into it for each adapter.
+
+Fix for the issue reported by Sashiko:
+- GPIO report lock in the ft260_chip, shared by the I2C and UART
+  interfaces of one chip, so a GPIO write from one interface is not
+  lost by a write from the other; tiocmset() reads the report.
+
+v5:
+tiocmset() reads the FT260_GPIO report since patch 8, so this patch
+only takes chip->gpio_lock around the read and the write (issue
+reported by Sashiko on patch 3).
+---
+ drivers/hid/hid-ft260.c | 225 +++++++++++++++++++++++++++++++++-------
+ 1 file changed, 187 insertions(+), 38 deletions(-)
 
 diff --git a/drivers/hid/hid-ft260.c b/drivers/hid/hid-ft260.c
-index ab6cf2539ee5..67b56e7c1273 100644
+index 67b56e7c1273..26571fa349fb 100644
 --- a/drivers/hid/hid-ft260.c
 +++ b/drivers/hid/hid-ft260.c
-@@ -595,7 +595,7 @@ static int ft260_i2c_reset(struct hid_device *hdev)
- 	}
+@@ -198,6 +198,8 @@ enum {
+ 	FT260_GPIO_DIRECTION		= 0x01,
+ 	FT260_GPIO_DIR_INPUT		= 0x00,
+ 	FT260_GPIO_DIR_OUTPUT		= 0x01,
++	FT260_GPIO_SCL_OFFSET		= 0,	/* GPIO0 */
++	FT260_GPIO_SDA_OFFSET		= 1,	/* GPIO1 */
+ };
  
- 	ft260_dbg("done\n");
--	return ret;
+ /* GPIO bit masks */
+@@ -447,6 +449,8 @@ MODULE_DEVICE_TABLE(hid, ft260_devices);
+ 
+ struct ft260_device {
+ 	struct i2c_adapter adap;
++	/* Per adapter: i2c_init_recovery() writes into it */
++	struct i2c_bus_recovery_info rinfo;
+ 	struct hid_device *hdev;
+ 	int chip_mode;
+ 	int iface_type;
+@@ -484,7 +488,8 @@ struct ft260_device {
+ /*
+  * The I2C and the UART interface of one chip are two HID devices, each
+  * with its own ft260_device. They share one ft260_chip, so that only
+- * one of them queues the TN_189 reset.
++ * one of them queues the TN_189 reset. Both also read, change and write
++ * the chip-wide FT260_GPIO report.
+  */
+ struct ft260_chip {
+ 	struct list_head list;
+@@ -495,6 +500,8 @@ struct ft260_chip {
+ 	/* ft260_probe() calls that passed the reset_pending check */
+ 	atomic_t probes;
+ 	wait_queue_head_t probe_wq;
++	/* Serializes the read-modify-write of the FT260_GPIO report */
++	struct mutex gpio_lock;
+ };
+ 
+ static LIST_HEAD(ft260_chip_list);
+@@ -517,6 +524,7 @@ static struct ft260_chip *ft260_chip_get(struct usb_device *udev)
+ 		kref_init(&chip->kref);
+ 		chip->udev = usb_get_dev(udev);
+ 		init_waitqueue_head(&chip->probe_wq);
++		mutex_init(&chip->gpio_lock);
+ 		list_add_tail(&chip->list, &ft260_chip_list);
+ 	}
+ out:
+@@ -530,6 +538,7 @@ static void ft260_chip_release(struct kref *kref)
+ 
+ 	list_del(&chip->list);
+ 	usb_put_dev(chip->udev);
++	mutex_destroy(&chip->gpio_lock);
+ 	kfree(chip);
+ }
+ 
+@@ -598,6 +607,22 @@ static int ft260_i2c_reset(struct hid_device *hdev)
+ 	return 0;
+ }
+ 
++/*
++ * Enable or disable the I2C controller. With the controller disabled
++ * GPIO0 and GPIO1 carry their GPIO function instead of SCL and SDA.
++ */
++static int ft260_i2c_set_mode(struct hid_device *hdev, u8 enable)
++{
++	struct ft260_set_i2c_mode_report report;
++
++	report.report = FT260_SYSTEM_SETTINGS;
++	report.request = FT260_SET_I2C_MODE;
++	report.i2c_enable = enable;
++
++	return ft260_hid_feature_report_set(hdev, (u8 *)&report,
++					    sizeof(report));
++}
++
+ static int ft260_hid_output_report(struct hid_device *hdev, u8 *data,
+ 				   size_t len);
+ 
+@@ -619,10 +644,46 @@ static int ft260_i2c_stop(struct hid_device *hdev, u8 addr)
+ 	return ft260_hid_output_report(hdev, buf, sizeof(buf));
+ }
+ 
+-static int ft260_i2c_abort(struct hid_device *hdev, u8 addr)
++static int ft260_i2c_bus_status(struct ft260_device *dev)
++{
++	struct ft260_get_i2c_status_report report;
++	int ret;
++
++	ret = ft260_hid_feature_report_get(dev->hdev, FT260_I2C_STATUS,
++					   (u8 *)&report, sizeof(report));
++	if (ret < 0)
++		return ret;
++
++	return report.bus_status;
++}
++
++/*
++ * I2C reset does not clock the bus. A slave left in the middle of a
++ * byte keeps SDA low, the chip cannot put a STOP on the bus, and every
++ * later START fails with arbitration lost. The chip reports this as
++ * BUS_BUSY once the reset is done; only driving SCL as a GPIO frees the
++ * slave, so fall back to bus recovery.
++ */
++static int ft260_i2c_abort(struct ft260_device *dev, u8 addr)
+ {
+-	ft260_i2c_stop(hdev, addr);
+-	return ft260_i2c_reset(hdev);
++	int ret;
++
++	ft260_i2c_stop(dev->hdev, addr);
++
++	ret = ft260_i2c_reset(dev->hdev);
++	if (ret < 0)
++		return ret;
++
++	ret = ft260_i2c_bus_status(dev);
++	if (ret < 0)
++		return ret;
++
++	if (ret & FT260_I2C_STATUS_BUS_BUSY) {
++		ft260_dbg("bus_status %#02x, recovering\n", ret);
++		return i2c_recover_bus(&dev->adap);
++	}
++
 +	return 0;
  }
  
- static int ft260_hid_output_report(struct hid_device *hdev, u8 *data,
+ static int ft260_xfer_status(struct ft260_device *dev, u8 bus_busy)
+@@ -724,7 +785,7 @@ static int ft260_hid_output_report_check_status(struct ft260_device *dev,
+ 	if (ret == 0)
+ 		return 0;
+ 
+-	ft260_i2c_abort(hdev, addr);
++	ft260_i2c_abort(dev, addr);
+ 	return -EIO;
+ }
+ 
+@@ -873,7 +934,7 @@ static int ft260_i2c_read(struct ft260_device *dev, u8 addr, u8 *data,
+ 		timeout_jiffies = msecs_to_jiffies(timeout);
+ 		if (!wait_for_completion_timeout(&dev->wait, timeout_jiffies)) {
+ 			ret = -ETIMEDOUT;
+-			ft260_i2c_abort(hdev, addr);
++			ft260_i2c_abort(dev, addr);
+ 			goto ft260_i2c_read_exit;
+ 		}
+ 
+@@ -887,7 +948,7 @@ static int ft260_i2c_read(struct ft260_device *dev, u8 addr, u8 *data,
+ 		ret = ft260_xfer_status(dev, bus_busy);
+ 		if (ret < 0) {
+ 			ret = -EIO;
+-			ft260_i2c_abort(hdev, addr);
++			ft260_i2c_abort(dev, addr);
+ 			goto ft260_i2c_read_exit;
+ 		}
+ 
+@@ -1071,7 +1132,7 @@ static int ft260_smbus_xfer(struct i2c_adapter *adapter, u16 addr, u16 flags,
+ 				hid_warn(hdev,
+ 					 "smbus block read: invalid count %u from slave 0x%02x\n",
+ 					 count, addr);
+-				ft260_i2c_abort(hdev, addr);
++				ft260_i2c_abort(dev, addr);
+ 				ret = -EPROTO;
+ 				goto smbus_exit;
+ 			}
+@@ -1228,11 +1289,13 @@ static int ft260_gpio_set(struct gpio_chip *gc, u32 offset, int value)
+ 		goto exit;
+ 	}
+ 
++	mutex_lock(&dev->chip->gpio_lock);
++
+ 	ret = ft260_hid_feature_report_get(hdev, FT260_GPIO, (u8 *)&buf,
+ 					   sizeof(buf));
+ 	if (unlikely(ret < 0)) {
+ 		hid_err(hdev, "%s: cannot get GPIO: %d\n", __func__, ret);
+-		goto exit;
++		goto unlock;
+ 	}
+ 
+ 	rep.report = FT260_GPIO;
+@@ -1258,43 +1321,37 @@ static int ft260_gpio_set(struct gpio_chip *gc, u32 offset, int value)
+ 	ret = ft260_hid_feature_report_set(hdev, (u8 *)&rep, sizeof(rep));
+ 	if (unlikely(ret < 0)) {
+ 		hid_err(hdev, "%s: cannot set GPIO: %d\n", __func__, ret);
+-		goto exit;
++		goto unlock;
+ 	}
+ 
+ 	ret = 0;
++unlock:
++	mutex_unlock(&dev->chip->gpio_lock);
+ exit:
+ 	mutex_unlock(&dev->lock);
+ 	return ret;
+ }
+ 
+-static int ft260_gpio_direction_set(struct gpio_chip *gc, u32 offset,
+-				    int value, int direction)
++/*
++ * Set the direction and the value of one pin. Takes only
++ * chip->gpio_lock and does not look at gpio_en, so the I2C bus recovery
++ * can drive SCL and SDA while it holds dev->lock and while the pins are
++ * not GPIOs.
++ */
++static int ft260_gpio_pin_set(struct ft260_device *dev, u32 offset,
++			      int value, int direction)
+ {
+ 	int ret;
+ 	struct ft260_gpio_read_request_report buf;
+ 	struct ft260_gpio_write_request_report *rep;
+-	struct ft260_device *dev = gpiochip_get_data(gc);
+ 	struct hid_device *hdev = dev->hdev;
+ 
+-	if (offset >= FT260_GPIO_TOTAL) {
+-		hid_err(hdev, "%s: invalid offset %d\n", __func__, offset);
+-		return -EINVAL;
+-	}
+-
+-	ft260_dbg("offset %d val %d direction %d\n", offset, value, direction);
+-
+-	mutex_lock(&dev->lock);
+-
+-	if (!(dev->gpio_en & BIT(offset))) {
+-		hid_err(hdev, "%s: wrong pin function %d\n", __func__, offset);
+-		ret = -EIO;
+-		goto exit;
+-	}
++	mutex_lock(&dev->chip->gpio_lock);
+ 
+ 	ret = ft260_hid_feature_report_get(hdev, FT260_GPIO, (u8 *)&buf, sizeof(buf));
+ 	if (unlikely(ret < 0)) {
+ 		hid_err(hdev, "%s: cannot get GPIO: %d\n", __func__, ret);
+-		goto exit;
++		goto unlock;
+ 	}
+ 
+ 	rep = (struct ft260_gpio_write_request_report *)&buf;
+@@ -1328,11 +1385,38 @@ static int ft260_gpio_direction_set(struct gpio_chip *gc, u32 offset,
+ 	ret = ft260_hid_feature_report_set(hdev, (u8 *)rep, sizeof(*rep));
+ 	if (unlikely(ret < 0)) {
+ 		hid_err(hdev, "%s: cannot set GPIO: %d\n", __func__, ret);
+-		goto exit;
++		goto unlock;
+ 	}
+ 
+ 	ret = 0;
+-exit:
++unlock:
++	mutex_unlock(&dev->chip->gpio_lock);
++	return ret;
++}
++
++static int ft260_gpio_direction_set(struct gpio_chip *gc, u32 offset,
++				    int value, int direction)
++{
++	int ret;
++	struct ft260_device *dev = gpiochip_get_data(gc);
++	struct hid_device *hdev = dev->hdev;
++
++	if (offset >= FT260_GPIO_TOTAL) {
++		hid_err(hdev, "%s: invalid offset %d\n", __func__, offset);
++		return -EINVAL;
++	}
++
++	ft260_dbg("offset %d val %d direction %d\n", offset, value, direction);
++
++	mutex_lock(&dev->lock);
++
++	if (!(dev->gpio_en & BIT(offset))) {
++		hid_err(hdev, "%s: wrong pin function %d\n", __func__, offset);
++		ret = -EIO;
++	} else {
++		ret = ft260_gpio_pin_set(dev, offset, value, direction);
++	}
++
+ 	mutex_unlock(&dev->lock);
+ 	return ret;
+ }
+@@ -1350,11 +1434,10 @@ static int ft260_gpio_direction_input(struct gpio_chip *gc, u32 offset)
+ 					FT260_GPIO_DIR_INPUT);
+ }
+ 
+-static int ft260_gpio_get_all(struct gpio_chip *gc, int item)
++static int ft260_gpio_read_all(struct ft260_device *dev, int item)
+ {
+ 	int ret;
+ 	struct ft260_gpio_read_request_report rep;
+-	struct ft260_device *dev = gpiochip_get_data(gc);
+ 	struct hid_device *hdev = dev->hdev;
+ 
+ 	ret = ft260_hid_feature_report_get(hdev, FT260_GPIO, (u8 *)&rep, sizeof(rep));
+@@ -1371,6 +1454,11 @@ static int ft260_gpio_get_all(struct gpio_chip *gc, int item)
+ 	return ret;
+ }
+ 
++static int ft260_gpio_get_all(struct gpio_chip *gc, int item)
++{
++	return ft260_gpio_read_all(gpiochip_get_data(gc), item);
++}
++
+ static int ft260_gpio_get_direction(struct gpio_chip *gc, u32 offset)
+ {
+ 	int ret = ft260_gpio_get_all(gc, FT260_GPIO_DIRECTION);
+@@ -1389,6 +1477,56 @@ static int ft260_gpio_get(struct gpio_chip *gc, u32 offset)
+ 	return (ret >> offset) & 1;
+ }
+ 
++/*
++ * I2C bus recovery. Turning the I2C controller off gives GPIO0 and
++ * GPIO1 back their GPIO function, so i2c_generic_scl_recovery() can
++ * clock the slave out of the byte it holds and put a STOP on the bus.
++ * A pin is released by making it an input, the bus pull-ups then drive
++ * it high.
++ */
++static void ft260_i2c_set_pin(struct i2c_adapter *adap, u32 offset, int val)
++{
++	struct ft260_device *dev = i2c_get_adapdata(adap);
++
++	ft260_gpio_pin_set(dev, offset, 0,
++			   val ? FT260_GPIO_DIR_INPUT : FT260_GPIO_DIR_OUTPUT);
++}
++
++static void ft260_i2c_set_scl(struct i2c_adapter *adap, int val)
++{
++	ft260_i2c_set_pin(adap, FT260_GPIO_SCL_OFFSET, val);
++}
++
++static void ft260_i2c_set_sda(struct i2c_adapter *adap, int val)
++{
++	ft260_i2c_set_pin(adap, FT260_GPIO_SDA_OFFSET, val);
++}
++
++static int ft260_i2c_get_scl(struct i2c_adapter *adap)
++{
++	struct ft260_device *dev = i2c_get_adapdata(adap);
++	int ret = ft260_gpio_read_all(dev, FT260_GPIO_VALUE);
++
++	if (ret < 0)
++		return ret;
++
++	return (ret >> FT260_GPIO_SCL_OFFSET) & 1;
++}
++
++static void ft260_i2c_prepare_recovery(struct i2c_adapter *adap)
++{
++	struct ft260_device *dev = i2c_get_adapdata(adap);
++
++	ft260_i2c_set_mode(dev->hdev, 0);
++}
++
++static void ft260_i2c_unprepare_recovery(struct i2c_adapter *adap)
++{
++	struct ft260_device *dev = i2c_get_adapdata(adap);
++
++	ft260_i2c_set_mode(dev->hdev, 1);
++}
++
+ static int ft260_gpio_init(struct ft260_device *dev,
+ 			   struct ft260_get_system_status_report *cfg)
+ {
+@@ -2146,12 +2284,14 @@ static int ft260_uart_tiocmset(struct tty_struct *tty,
+ 		return 0;
+ 	}
+ 
++	mutex_lock(&port->chip->gpio_lock);
++
+ 	ret = ft260_hid_feature_report_get(hdev, FT260_GPIO, (u8 *)&buf,
+ 					   sizeof(buf));
+ 	if (unlikely(ret < 0)) {
+ 		hid_err(hdev, "%s: cannot get GPIO: %d\n", __func__, ret);
+-		mutex_unlock(&port->lock);
+-		return -EIO;
++		ret = -EIO;
++		goto unlock;
+ 	}
+ 
+ 	rep.report = FT260_GPIO;
+@@ -2173,13 +2313,15 @@ static int ft260_uart_tiocmset(struct tty_struct *tty,
+ 	ret = ft260_hid_feature_report_set(hdev, (u8 *)&rep, sizeof(rep));
+ 	if (unlikely(ret < 0)) {
+ 		hid_err(hdev, "%s: cannot set GPIO: %d\n", __func__, ret);
+-		mutex_unlock(&port->lock);
+-		return -EIO;
++		ret = -EIO;
++		goto unlock;
+ 	}
+ 
++	ret = 0;
++unlock:
++	mutex_unlock(&port->chip->gpio_lock);
+ 	mutex_unlock(&port->lock);
+-
+-	return 0;
++	return ret;
+ }
+ 
+ static int ft260_uart_install(struct tty_driver *driver, struct tty_struct *tty)
+@@ -2408,6 +2550,13 @@ static int ft260_i2c_probe(struct ft260_device *dev,
+ 	dev->adap.class = I2C_CLASS_HWMON;
+ 	dev->adap.algo = &ft260_i2c_algo;
+ 	dev->adap.quirks = &ft260_i2c_quirks;
++	dev->rinfo.recover_bus = i2c_generic_scl_recovery;
++	dev->rinfo.set_scl = ft260_i2c_set_scl;
++	dev->rinfo.get_scl = ft260_i2c_get_scl;
++	dev->rinfo.set_sda = ft260_i2c_set_sda;
++	dev->rinfo.prepare_recovery = ft260_i2c_prepare_recovery;
++	dev->rinfo.unprepare_recovery = ft260_i2c_unprepare_recovery;
++	dev->adap.bus_recovery_info = &dev->rinfo;
+ 	dev->adap.dev.parent = &hdev->dev;
+ 	snprintf(dev->adap.name, sizeof(dev->adap.name),
+ 		 "FT260 usb-i2c bridge");
 -- 
 2.43.0
 
