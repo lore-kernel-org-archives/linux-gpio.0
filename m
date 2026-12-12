@@ -1,57 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797064458;
-	b=BJZZe+CNtpNuUlE+VGUjgPfSaYctsbDLNW/CVKfmNICjt0jUjRRmBzSn+cBf9N5YqK3a
-	 C/zppkaf2lXbfARtPgnE//ozULxwQrDNQZPauBeREIflgML81G0FmG93gD2eosA2HkuB3
-	 z0IN/2F4bryiu4llXO1rBFCenwv3PFDXJQ4aMtQ4cVogF2LsjU6fWVzByONUPw5vnNZN0
-	 0ske4DANHMnXWjibuNdysd8hOEKwyo0umQ32K/+Xu4GCeldG7SOT0bDzaxCW4CaoVhyav
-	 uxAi900T26OmCWqBlwbEWqWIb0+Mej37l2/SDgs2PIJWIgtywOAnOHL9NKmHordofyQ==
+	t=1797065140;
+	b=WB62oTxePKamVmiKeRld7LrHOxIsB7f6t0ORPKjOcu37YJoIlB2xwRKihT0Gvo3DrguK
+	 WpDFIjDb4UThQddMw1T3us9gP4oeMhNpq///ds4x0GIalfR7A841R9+5bJeVcIV2PfjWL
+	 1+shrOqiOv13JlQGgD19Z1M1zpQfhIAFTrQaoaNKYFUwIFh5/Njyox5QpJu8ys07HQe0p
+	 cw+56h8zZGvzF0arF3DvWjxN9ps5MV0zmWi+GPapu+UV8UsiOo3Y7fiWYW2g7mbeNlTwe
+	 vxzGijwTE1N7xLCYW3grOtufouVib57TA84ksZimFyQhXDKYP6XjxyRkHH91uXrMWpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797064458;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Yo8klh3gUP872ILRQBPToXaaInqPuN/aQyZqQ6ip6cI=;
-	b=K8AeXaPgPJPxnSqgIbutANsIoGVfgpNLiDpVNZACEUuSDRgCPqQPq53Oj1pz6RBwLa0y
-	 Cg29VP0LNzbf1ksN5SjAiO8V4DM/in/vip5ugwjoOc9EnedYT/H4tqEWcPSKWLkiTaLff
-	 31PCeofAMItnd4/U5iAtPGf508TNUo3c1Aeu2cMMb003XiE0CAD1g0AHvW9g46WxSJxNE
-	 Hj+LcAIpi4UgQmEAj7U8gNMsWMMVz5LvNbORC8E18pilK9fIi4Tju1Amm6qh0VwZrMRrp
-	 wiq313D85/333T+440LL3vUtUI9pOf07m54miQHAe/KidB30dKdI+bYd7TP3j6p+J1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065140;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:References:Content-Type:Date:
+	 Message-ID;
+	bh=aIsZJXI5Lo8+PdPjRJD0pmSaBhJe4j7wUZ+UtDA9w08=;
+	b=CNqqivTrytN9Kn2lukKkP7v9RpmKmrI56EQY8ill/zzuethHXcwbHIKu0wHWce5NZ0G9
+	 l8TyORj5yFv2Bm/aKa1XylJl5KwA9IXFsIpC1CcyCd99gGsFOWIqqWj/58mFCV0XN4Ooo
+	 u9URBktHXRs4HxiyPyXOTPW51AOSA71IYSlRcwABE4hQjjvBV/44kgET2qqK9Qq5vKb5E
+	 wAcBmAiFSPYH2ogtAviMpnAUE5ZVFx+7KPKXbwhZRiCCqcMDuhQ75AlwLu6e8n7TPwVob
+	 DGZKv/fBHvzhQFkHyeOUihvqBSAU7+Ibcf3lmhccdInVoLMAikcfEnKwKgGg2DEPhyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aFBQEKwX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=usGbu5Cc;
+	arc=none smtp.remote-ip=209.85.208.179
+Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F0D7606A31A;
-	Sat, 12 Dec 2026 08:34:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2BB1606A31D
+	for <linux-gpio@vger.kernel.org>; Sat, 12 Dec 2026 08:45:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2BB1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aFBQEKwX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A81FE1F00936;
-	Sat, 12 Dec 2026 08:34:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797064457;
-	bh=Yo8klh3gUP872ILRQBPToXaaInqPuN/aQyZqQ6ip6cI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aFBQEKwXpENbm3EUZf6G9KEF7di5+X1cz+c3K9YRFYwL9t4IVnSw44wprWWg4DNS+
-	 I7tVEQQPUSzs1PV9DtGNO/GYS0Ht/8TyH5inOLQffn+HSY4bUign2u3oXSx8ma0axT
-	 zUBdLIEoNvhCADcNi91XskQgFI10wpgd0VevevBfhIWKxQw2NE0gCx4efSXVJN7CwC
-	 6N7Oln4g+n1I3xLZoEcQAO2f/uDM+8WK6qbgfUm3k9T/Z9egWyyOkUrWJXyHZHI8ju
-	 4Z2CPN6lQYNfLhZih3M2TGloO8KgId7yTaSktoQbCu35uO5QMva4UARSR0cNJ6K+jK
-	 v0mpLuTzw7eRQ==
-Message-ID: <sashiko-outbox-265224@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/3] pwm: adp5585: Clamp on/off counters to the 16
- bit register range
-Reply-To: sashiko-reviews@lists.linux.dev
-To: shao.mingyin@zte.com.cn, linux-pwm@vger.kernel.org
-Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261212161902018XXrcJyH1qdPnOABF3LXkb@zte.com.cn>
-References: <202612121618573235BlUtLoTVRlI-1A9g_Rlx@zte.com.cn>
- <20261212161902018XXrcJyH1qdPnOABF3LXkb@zte.com.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=usGbu5Cc
+Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3b02ef6d489so18435711fa.0
+        for <linux-gpio@vger.kernel.org>; Sat, 12 Dec 2026 00:45:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797065138; x=1797669938; darn=vger.kernel.org;
+        h=message-id:date:content-type:references:in-reply-to:subject:cc:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aIsZJXI5Lo8+PdPjRJD0pmSaBhJe4j7wUZ+UtDA9w08=;
+        b=usGbu5Ccj96xELMCElijd5J2hE9yiQvnqaPvB5WAC8SQwMJf/juNKjuBvCvcWHV2wO
+         y7wnFeaOrOLrugbkX4YxazYlNK+2TB6kFTOaGh0bRB+JnRl/w+cIjYtM6Yx7vXLT2hcG
+         U6hcQk94ViosvepfcMH7PNW4VTu0AEaMwaar4XbszA1H7CNZ3xt/zjDVdnrer2auMzKu
+         6J0xWekT2/5pOkK2Y/4Z9CJSRBs9XT0wqyJ4CYMdbEftRzLhkSwVkd1CV5v/6Rnd5h29
+         lC0PePQNCxz5uAnq4YWOihxGtBXAxNOmHemkXx/QSmtLnc7Sp6RGlXxceRvZoGaInfF5
+         YNnQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797065138; x=1797669938;
+        h=message-id:date:content-type:references:in-reply-to:subject:cc:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=aIsZJXI5Lo8+PdPjRJD0pmSaBhJe4j7wUZ+UtDA9w08=;
+        b=vmWmolumEsBy1H9BBMwjO03CErWOFAa0CB5GR0F+Y/gnvsJ/xGvKi75bzCXKuWEbNR
+         EgIi33zTq5ez4ZV58FNqUJ+VIqOicYNvXyKf+aL9/4iopIjHoamrjfPU/PJtv8IHLlJH
+         NBV8wG+Fs4InuwtUgUWw/p7Gyhai5s22xaIYYKiXR9qnROK+/IG/oeSqfZLqlJWmA2NQ
+         tdK//kn6WC2E9fLDt1oEgi1JCZEtxQIrDXptHpYGB6oNodq5BSZhx2d4ybhUdk2p2CS8
+         LXH4gcuv8Snh9dthmX+Fp/QL5nz0sq2Sid8mCfXm98MxWmJkeqU+Moj4h8AoUDN21WWV
+         Rqtw==
+X-Forwarded-Encrypted: i=1; AL+hErE7qRdrUyyIw+eanDqJ9/35tY6pdjmkucNCUWKTkCcERGSVp2qYFZZ6Ma0ZKepijZ2dgoNLI8FdfK0v@vger.kernel.org
+X-Gm-Message-State: AB4q+uFTc++LBPd9G+DF+LK49pAV7jf3TRPHlgmLMlCEOmnwuUjNEfxB
+	Y0gbT8xzJcX0vRjvQJS17LX5IdGasb69qSJ/ETuYx97pybr9jfbVrr8W
+X-Gm-Gg: AZFdTZfmnbbpgenKRhHf/AdA9FRNiLq5rI6/lkyO0HKpLkqZC2ezX4LryLyiVvXIOby
+	1uJW+1nxAa8JMJ/0rEtLOl2Xw1d2k4Xwzcl8UMDu5qNIAw8fqnUL7tORULg6fhcIfNocZVQ4kyU
+	4AWvcaCwRmTlY09ROr8YguojXTJF1AQH2NFmZJ0DiWCOx1DJotU/DRc5mfNkprLQZ/1cEvX+BpI
+	OCzkxRxTW+FouAKuDtW8Qehemwo+yMTv7VwhFXstuyTV2m/fH9B6nkHANYXfrVpJwz7/HRVF8uo
+	L0pj3EuCJ6jtYxRqxaIMZ6Y2ITkCJR+Z0KYLkLi+VGTjtngyMeoYARilV3MmWNyfb2yMJtykJDx
+	s6ELar2sT9n8FpXrLN9i13MTe7GSnzcXrF1s5xTEK37fuwWmX2JzhThSSpGmQ42K7U/FKDVSG4N
+	F/tTcyDcRUVR+KTs0/n3d4XfmVklFgVdFNDhDa3SrEoi9uxbS1BWAj+6Qf0YmGPy1RW25mfalcU
+	7dL4skAAi/740d5rYaMQGGuegf5iGo4rKhn1AZ33qyxgOOWk6yimFlacHCZSBEkZVcT4RxX3kZS
+	8dAli94hKgRC7pq2COhCChoMSUaFjWIzPxt1rdq+u8MBOkGFOLpn2T4=
+X-Received: by 2002:a05:6512:b93:b0:5c1:ace3:1313 with SMTP id 2adb3069b0e04-5c5189507demr102465e87.29.1797065137838;
+        Sat, 12 Dec 2026 00:45:37 -0800 (PST)
+Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c518f36a01sm58709e87.11.2026.12.12.00.45.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 00:45:37 -0800 (PST)
+From: Fil Dunsky <filipp.dunsky@gmail.com>
+To: Brian Masney <masneyb@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
+ Stephen Boyd <sboyd@kernel.org>, Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org,
+ linux-gpio@vger.kernel.org
+Subject: Re: [PATCH v7 3/6] clk: Add Cortina Systems CS7542 clocks
+In-Reply-To: <179685725722.364129.13176771017870447526.b4-review@b4>
+References: <20261208-cs7542-syscon-v7-0-94bc3b586968@gmail.com>
+ <20261208-cs7542-syscon-v7-3-94bc3b586968@gmail.com>
+ <179685725722.364129.13176771017870447526.b4-review@b4>
+Content-Type: text/plain; charset=UTF-8
+Date: Sat, 12 Dec 2026 11:45:22 +0300
+Message-ID: <179706512247.4.6828433271457472473.cs7542-clock-dividers@gmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -60,63 +102,31 @@ List-Subscribe: <mailto:linux-gpio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 08:34:17 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] pwm: adp5585: pwm_adp5585_apply() clamping violates PWM
-  period rounding
---
+Hi Brian,
 
-commit 2eee412d404ba8659d9d42a00fa1124f8e587770
-Author: Shao Mingyin <shao.mingyin@zte.com.cn>
+I made the provider selectable on ARM without ARCH_CORTINA_ACCESS
+and kept COMPILE_TEST for other architectures.
 
-pwm: adp5585: Clamp on/off counters to the 16 bit register range
+I also checked all seven strap values in both GPL trees [1, 2].
+The nominal APB rate matches CPU divided by 4, 6, 7, 8, 9, 5 and 5,
+respectively. AXI matches CPU divided by 3, 4, 5, 5, 6, 5 and 6
+when rounded to the nearest Hz. The standard fixed-factor helper
+would report 141666666 Hz for strap 6 instead of 141666667 Hz.
 
-This commit clamps the computed on and off counter values in
-pwm_adp5585_apply() to 0xffff before writing them to the 16-bit hardware
-registers with cpu_to_le16().
+I can account for the rates, but I have not found a description of
+the physical parent. The code only reads one strap field. APB is
+needed for the system timer before CPU and AXI are published.
+Using CPU as the APB parent would require bringing up that parent
+early as well.
 
-> diff --git a/drivers/pwm/pwm-adp5585.c b/drivers/pwm/pwm-adp5585.c
-> index 9a1dbba75bc14..da83fcd35e1d7 100644
-> --- a/drivers/pwm/pwm-adp5585.c
-> +++ b/drivers/pwm/pwm-adp5585.c
-> @@ -96,6 +96,13 @@ static int pwm_adp5585_apply(struct pwm_chip *chip,
->  	on =3D div_u64(duty_cycle, NSEC_PER_SEC / ADP5585_PWM_OSC_FREQ_HZ);
->  	off =3D div_u64(period, NSEC_PER_SEC / ADP5585_PWM_OSC_FREQ_HZ) - on;
-> =20
-> +	/*
-> +	 * The on/off registers are 16 bits wide, clamp the counter values so
-> +	 * that cpu_to_le16() below can't silently truncate them.
-> +	 */
-> +	on =3D min_t(u32, on, 0xffff);
-> +	off =3D min_t(u32, off, 0xffff);
+Do you know of a reference that distinguishes a divider on the CPU
+clock from separate outputs of a shared PLL? Would it be reasonable
+to keep the nominal rates until we can verify that relationship?
 
-[Severity: Medium]
-Does clamping on and off independently here violate the PWM period-first
-rounding contract when period exceeds 65,535,000 ns?
+[1] https://github.com/futuretekinc/cortina/blob/aafa3821f0934eebe8137726d4e6d5994c1ac3fa/linux-2.6.36/arch/arm/mach-goldengate/core.c#L272
+[2] https://github.com/futuretekinc/cortina/blob/aafa3821f0934eebe8137726d4e6d5994c1ac3fa/linux-3.8.0/arch/arm/mach-goldengate/core.c#L272
 
-ADP5585_PWM_MAX_PERIOD_NS allows periods up to 2 * 0xffff ticks, while
-pwm_adp5585_get_state() reports period as (on + off) * 1000 ns.  With
-period =3D 100,000,000 ns and duty_cycle =3D 90,000,000 ns, off is computed
-before clamping on, programming 75,535,000 ns instead of 100,000,000 ns.
+Thanks,
+Fil
 
-Clamping off for small duty cycles (such as 10,000,000 ns in a 100,000,000 =
-ns
-period) likewise shortens the period to 75,535,000 ns and raises the duty
-ratio.  Under CONFIG_PWM_DEBUG, transitioning from a 50,000,000 /
-100,000,000 ns state to either case triggers dev_warn() in pwm_apply_debug(=
-).
-
-Capping ADP5585_PWM_MAX_PERIOD_NS to 0xffff ticks (65,535,000 ns) would
-ensure every duty cycle up to period is representable without violating
-PWM rounding rules.
-
-Also, the commit message only mentions on exceeding 0xffff for large duty
-cycles, whereas off also exceeds 0xffff for small duty cycles and shortens
-the period when clamped.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/202612121618573235B=
-lUtLoTVRlI-1A9g_Rlx@zte.com.cn?part=3D2
