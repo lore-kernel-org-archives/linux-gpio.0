@@ -1,112 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.240.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797154393;
-	b=pL2mTFPryi+cgTsyZFLCQoMI7b+mGeWeYb7s/7Zdm53b7HiektbuesH99FwYTnxf8p1A
-	 OlmLLc+4x5W8gwbpAhrwQrOv1jAyGn9Xqqpt9hexK7EHKT6oI5VOJ7s1+5OtzxXpLSrak
-	 0fs490bzBUseVuNw1NEZxzqTwKVk9DjpeaWzyV/jkHk6e+PkSH/2Oy6WSCK4gd6pnClsX
-	 C9RZjVhBTTvG2RmTHLZ3S6ZeXT+Jt/OWMezMvSWNpqPErXvdT78TxXsqhnmu172jGWiB1
-	 MmI/zjXU15xNfDyZJ//umCmfFkWcUVxOVTUqngLLirovru+MHVka0ifyPhG0Erflsrw==
+	t=1797162834;
+	b=HY6PzLPZUkMHBuXINXMjKPrC9LBCS49haq2lcRdYqyq8N4aKVRRkSXs5xUM9mojsvCf9
+	 FxJZgt5xhFzmS5twFwxsl02sFMTXaT2zq8n/FrwShVD18ZHj0Jj4LoX7KBVtSUvwJ2uyn
+	 58x55hkYznz5uIiEyxr2TNB9C8Dv5C3VTT2OosYZs8AHXdWO1M3mazztr8xXiq0bjmOww
+	 0uf8AFt50KaA3LSubxpUPnSsmPFvJyYkR4JXCRPXbom86yPvBmo/mpAb7EPzI2i1/L/r1
+	 TCKn5Cd4RZh/VzX3PQM6ByT8qn79g7Q2WGSOVDEuDB1f0zdGVlUOYpnqPOaprzhqE/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797154393;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=cm9AL7NuKECKMauqaj/Q1fP0KIz6xhA/0fKN5KgqNxg=;
-	b=r0STuZkvtbmlml//305QMH854yRlHmgSKNCyYPXk9jmSAUPoQkPLDNNBu26ftvirRKL1
-	 YnCzHyJ0D7S3cwHAD1AFJJxA9UbUWdhcRB3nMtRXfKnB2YdahPR8s964KTdFHtthtiV9P
-	 +JRpyHyT7nh5P3HmPhoAdEj+B/W5PZSIveJ65rtJPWXLI3AOVyZ/3DhyzEAIXshBQmWd4
-	 qSyrZVgvoaA3Wj0H9kqdKp/fLfnWOomP00H1boZtRTJLdod3S1FYRNSGth8oFvnuw4Lm5
-	 IwVfFTga89ZIpW4wWd4evhaJkST8pSmWkeBTOPpQeVQ1lFhsdsJpVLucCPQLohtF75Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797162834;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=SthzkecRDK64CrdA4Ris36r2Zyb5fYSfpt9GMlIR2jE=;
+	b=ujdaVy7/KSasgLHvUyhpljfvicouJwPOXBV4+AeLkDDfYJHS1jPWiO9nAP+hpCeKWQM5
+	 OMvwBziHfLj8yfnTkZlznhP93OSBAhJm2PNgzN7a3rJ20kAS1Nb5xieUQk0pTzBf3C56N
+	 odkgxUo26kJhpoKrrGFoEBY+6bRDUW6dx0yp1jq8MZBmcowoXHVzVa2S8G7ovqFp9uNu6
+	 cEfZcchbrc6r0WnuzT++UvZq49/uG35DwS6oWjsa9JuOlttRYznw1ZajdudonGtqBgxix
+	 YvX4ZEwyWIZaMBCHyLMEF3iGcB02XM9BnoCJiwVsYdzp0mlpa8RG8q/z2GspgjevAJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b="QGXDq/4b";
-	arc=none smtp.remote-ip=106.10.240.145
-Received: from sonic314-21.consmr.mail.sg3.yahoo.com (sonic314-21.consmr.mail.sg3.yahoo.com [106.10.240.145])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MnA0HcWH;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FDE7606A687
-	for <linux-gpio@vger.kernel.org>; Sun, 13 Dec 2026 09:33:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FDE7606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14470606A31D
+	for <linux-gpio@vger.kernel.org>; Sun, 13 Dec 2026 11:53:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14470606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=QGXDq/4b
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797154390; bh=cm9AL7NuKECKMauqaj/Q1fP0KIz6xhA/0fKN5KgqNxg=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
- b=QGXDq/4b2g4WIFc41Mr54pg2NYnIIdei19p4tYG4TF6RHdi1OOQ+R4z2hQWqihD7kVguvLtYNrz
- a402Xqa1rJCjYvdh2SyGOnmRXNXzBZS+bC4N6iblmJPMI9sIrmhQqCX9cxL/bTbfZlFF04RO2tWqT
- aq8rekdsGcU+DjGCrdtmNN0AowmH9UzIS/PZsagt10EKb5i0iMNCRRQWiOIIiNHSC82E2vg6OOB1K
- jpqmxfXyJ3WNh7fii/Cu7InJ+Sxg3WBfdSIW9MN8aS0KwfZHiVe9eZFGeIObQ0i05MRfcTP7hgeCE
- 1gLkvQDfBW/Qcma1euv73AAKVg/LZ70lt/yg==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797154390; bh=jwggohjzecODWzpk73ooVoBdw3kYZ10syf47NYcRAOX=;
- h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=jkrLYuXGyE1+/xcIp4to5/NySmb
- DCXk8rCVhvrb/IKpwi9aVnE9LZlKprXocLdjXab1leN63ReNIIIZQOes/mvkdjJjMjpNCeArfoB/P
- XGx2VSVJ1sQSqBCzmpbxwYCWwbi4LTUeVtpepKVtBdr6rDJzZ5nRb476FEeWyZN00kX1wRtLG7KDC
- eL1pQ/bfLp1vNlAym6z4k6tv+bx0gUkyXVZOv8+6ZL2c5bJpjCt3jN6fsYpKkp8ih3ojUf6jO6mtx
- 5w5whiwmZ3tNcCY/U5txBV4AlqUjI2j+XBhDxvJpwtE0YyXtMNdmz8fopXF3kRqpmNVKKW7W+3FHW
- 0ogN00A==
-X-YMail-OSG: stVW9EoVM1mHGs1pHDcuacc0MDQK_C9DlqoxrzMc5uix5jGvaCqY2N4b1sDsaYS
- FxDSInaZw4_kxHC_ks4U4f1tXICadEwU843I.ef.8ioarULnDhv1u_QnkHUCc0iWAKytaLjYd4zR
- LPwSZpZa11wNBDMHqJhtHsp1INGoD7yp8loFcxJgh9M9TVFWlI8ysM1JJaobLmi1HgvLbqCj2j39
- 45gVyn3GG4KOZU2NtVVPnpP.biKQJnHZYahbhXhazwkQoZBgUWsS2UltKugtitvAEX_LxHa7pn16
- xpc6YPpGwZ0GKC7oWFGtJ0Vgbd411568ICXsQDri9y_YX2Gs93D_LwjcKYzjC8BBqYQkLTL45Acy
- 3tsHrKxSeT5uE_KkycvD2S9Yrddd.iTkJEk_AMdUYa6KertkC6iBabLJnEDqIxT714XeuDvbQtKI
- x_qf3JG5ltu6AGx5TERnrAa8ugR9McgNBCIyZ.njCyJWWMfHmHEqV8KgRLyL4SRc5RuP2bPnBKi3
- x8CInsY6eBLwxtLOJMP59ibDCtDtnnt5gWC4IvI7i2ZI6cCIBzUCWrUA1Y44QCw73lE8XkUPW0fE
- mRIEfFGu5on_othCvvICcNQySaDQp32K_IoY5oRoQ4NAIDhC8pNUaHoujxQuLnK2uQ9bTYzeJjjV
- oJhViI2uoKStNnyAjX2KXZ529vq8LDviPgpxKs.QnYjgy9NXJO652nUMnU2gyyYCW8JcP0nf7U1j
- wu6icoJWsqprojxJLkB9LiItPJSWhcUBq5HBWi8h287eLwbwdhvvHEL2dBgFr4mJ0y7gqJhW54Na
- eg2tB6mkbCPTq0uOAeEFS1f2Ws4YDa7J_R83wpIpN1NAUTh5frmK6sHF6M5gC38Ug6XlGsz74ySv
- RLZbZy1bC6XgkOmyXUuCZMqOMmrib8gfrJw8LOSLDCxHoRMQNVBLUN1ZmebB2yT7nUfs0SvtSNVz
- uUl6ynVUxI0gtaZz36qBQSlCs7LTqpAppwjumiC96wl2rBf3FmWmu29W5SAX8UMU3j2.1Yh3FiTf
- bnCW3OY9tTeen.JaHfkUSJDvQGffIlV62NjFfcGjkhmLfEFBvSOSNNMC6ai8O6TduRsMHPH_8QO2
- C4Ago4iNKBaFCM264VxSet.TVGAWFdohHGjXXFzosKtB4LHiXWuUA.axfQsD7iYnBku8_n.RjBbC
- .ixJzFnccp1G9sBp2Ym7Sc27.HY7SDiKBwTMVOh1kwVoiqMmZBJ4jbVMQ43KHFtz0T1XwYezvAzD
- sY4Y1YTMTKeuodykOhYJbJ4Z82erRdSojru0vXZb_KRdMxED2KUOxVBBk3BUTXMJYwDoHbDsbPum
- kgaFJOysodUno7Pfqe41ojUT41ifQTRI2NJpvn._ITo7BmRQ2aRCIJLhqO70xLnVJk8kmBHlQ9ym
- dlGTwfk7AM05RDd2G4jlwfgGpr3C6UImYkG5eliuZTmZhwawikJtlF3NYxozvJmsDhqJhIpZwAsY
- fJVogxENGI33txvmihVTQ_l88uIoO1YVy_noepnZ7J0OFylwuEZrD3gYWdHYHqTUVG8XDalPxNd6
- 9i54AuGUi8pxjYWArvOw3DuiWZq7IF.jHgfpuIVaJKS3DstRDSDazzezYqmZWhRxw4Zry1HS2_B_
- LRDw8VpO5OL8Le2ALCA6D3DxgFNOt9aonbTJO99SWirKOZWYtkmN2GaHk1wwo7StZ7O2r5_DREJC
- fFWDbIdSWduXPC1jkpjtDCDqrwDeM8ASBYfvf0uDOdlCAkWXta_nH5epzTgPBkRN.98xRtxu888J
- cTMtjGYfmfeGttqDpT1yNCMukfSBGwPYo_EIpacrnwEbIjD7R8QtCbfvVdCuyVuoXitL3FeerDs2
- nmWrtpLsVLI7cl4lhvmKQC_JSE.u0svpx16IGqkc4uCKlCJoC0PM3l47lNLCsLNnJD_HF2nE5GeH
- LHSOQeqZDz6hAakIqIJ5UMWwAZ1vX0ne134rCIiyY3EZVSDnvZwGoyEKkPVIAHnpVZ5LCuSUxAoN
- SSaJKL_3_mHddrbRw7zihZ3D1_ciNzJCTycGM5yDS91D4xV.m7GbRM_2iwqdzt5X8mHILlkjDNY1
- xLw1WwEK7ZmStFcyj_wZRp1QMHnxxW6TjpUtWSKXqdZNMGqM0GULH3fRlvvl58B1PPvoTI1VyPgm
- J9esuT3.cc1pwwfDuYvLgqVwFISRob0nAqv1rS7hd0q3U8T2ILHZq148hktoZGO2LeKjiMxCtTd1
- IJnLJR0QZoDumB0g2CKypT4FcYyomaDuYLgr9fdZOJu.Jhp1ejczfqdsSndh0zUc-
-X-Sonic-MF: <venkat.yadlapati@yahoo.com>
-X-Sonic-ID: 6fd5b30a-9bd6-403b-94d9-cae8f9e244e0
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic314.consmr.mail.sg3.yahoo.com with HTTP; Sun, 13 Dec 2026 09:33:10 +0000
-Received: by hermes--production-sg3-5ff9d6888d-cf5wf (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID efc9050a4d651135436c58886ab7d880;
-          Sun, 13 Dec 2026 09:33:08 +0000 (UTC)
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-To: Linus Walleij <linusw@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Alexander Letuchiy <asalde.le1@gmail.com>,
-	Sean Wang <sean.wang@kernel.org>,
-	linux-gpio@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH 3/3] pinctrl: mediatek: Add MT6983 pin controller driver
-Date: Sun, 13 Dec 2026 15:03:02 +0530
-Message-ID: <20261213093305.1123493-1-venkat.yadlapati@yahoo.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <DPr0baoT_dxupIABb9rM33mA4kCWRHUej7-HB30A1cXO9eltkuCwyHPPpED4T3stogsDjVxjudAxpYpq0jciLKjzrm0WSxtwX3StBJ7UfnU=@protonmail.com>
-References: <20261213-aries-pinctrl-v1-0-1fa6a7131699@yahoo.com> <20261213-aries-pinctrl-v1-3-1fa6a7131699@yahoo.com> <DPr0baoT_dxupIABb9rM33mA4kCWRHUej7-HB30A1cXO9eltkuCwyHPPpED4T3stogsDjVxjudAxpYpq0jciLKjzrm0WSxtwX3StBJ7UfnU=@protonmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MnA0HcWH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797162834; x=1828698834;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=SthzkecRDK64CrdA4Ris36r2Zyb5fYSfpt9GMlIR2jE=;
+  b=MnA0HcWH2PiAbcTRXFd9fw4prhJouSeVkYZPWf4bSfD/s30rxT9Ycjfj
+   XcmcV+myvUD9oDQoMYqzT5IZuJEL9ECvSlPc5XDZu9CQOk13Y5sU8WaXH
+   OibAq5Gf+p8LE0Zdpe/89VV/Ri1JLqzjApwQjKd8s8wnokaeklzNnrFBZ
+   hmwcI19WxNrEmLIAFkW3ZZFAzE1I6+l2l87i4YTlSxic/im+Y9+grpbje
+   1o/NBlBxHGhdf4GVu+5qOQjf77JWaZRDURMnmIUXkFHjtlonA1791kit+
+   3E2WxaXEyGnSYUO9/lA69ZiZrqUiKSx5wrcRFPIFpZLyL78WUY5fKBsFu
+   g==;
+X-CSE-ConnectionGUID: sEv/vkSJQKeA5UH7cPBTWg==
+X-CSE-MsgGUID: HFLYi3phQNCJobfmiMc07w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="6095489"
+X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
+   d="scan'208";a="6095489"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 03:53:53 -0800
+X-CSE-ConnectionGUID: IDVxtMo2T12YZTRVnqX5wg==
+X-CSE-MsgGUID: f7VU2Qp/SlGuHVySCUVkHg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
+   d="scan'208";a="16548442"
+Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.96])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 03:53:50 -0800
+Date: Sun, 13 Dec 2026 13:53:48 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: BillyChou =?utf-8?B?5ZGo5Y2a5YCr?= <BillyChou@aaeon.com.tw>
+Cc: Thomas Richard <thomas.richard@bootlin.com>,
+	GaryWang <is0124@gmail.com>,
+	JunYingLai =?utf-8?B?6LO05L+K56mO?= <JunYingLai@aaeon.com.tw>,
+	"linux-gpio@vger.kernel.org" <linux-gpio@vger.kernel.org>,
+	JasonHuang =?utf-8?B?6buD5LuB5p2w?= <JasonHuang@aaeon.com.tw>
+Subject: Re: Up Squared Pro 7000 (UPN-ADLN01) broken BIOS?
+Message-ID: <ax6HTCwSlrKjenjy@ashevche-desk.local>
+References: <aoadazG84iGSWCuI@ashevche-desk.local>
+ <aoadmbnFae8C4y3q@ashevche-desk.local>
+ <KL1PR02MB7239A0882DE535296B4ED5249FA42@KL1PR02MB7239.apcprd02.prod.outlook.com>
+ <aqRF9CrO42-_nwMO@ashevche-desk.local>
+ <034a8506-f158-4fe1-af61-ff821744a63c@bootlin.com>
+ <KL1PR02MB72391D5102537DE71532B1A79F832@KL1PR02MB7239.apcprd02.prod.outlook.com>
+ <KL1PR02MB7239585570C627FDA1BDAA7C9F572@KL1PR02MB7239.apcprd02.prod.outlook.com>
+ <axcDx5s-EBzDcTNm@ashevche-desk.local>
+ <bd0e922f-da59-41fd-ba9d-0d6901e6ed7c@bootlin.com>
+ <KL1PR02MB72392FA77821AC87D0F155C69F552@KL1PR02MB7239.apcprd02.prod.outlook.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -116,33 +91,115 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <KL1PR02MB72392FA77821AC87D0F155C69F552@KL1PR02MB7239.apcprd02.prod.outlook.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hi Roman,
+On Wed, Dec 09, 2026 at 02:38:31AM +0000, BillyChou 周博倫 wrote:
+> > -----Original Message-----
+> > From: Thomas Richard <thomas.richard@bootlin.com>
+> > Sent: Tuesday, December 8, 2026 4:18 PM
+> > On 12/7/26 8:07 PM, Andy Shevchenko wrote:
+> > > On Mon, Dec 07, 2026 at 11:27:50AM +0000, BillyChou 周博倫 wrote:
+> > >>> -----Original Message-----
+> > >>> From: BillyChou 周博倫
+> > >>> Sent: Tuesday, September 22, 2026 11:30 PM
+> > >>>> -----Original Message-----
+> > >>>> From: Thomas Richard <thomas.richard@bootlin.com>
+> > >>>> Sent: Monday, September 14, 2026 4:01 PM On 9/11/26 8:18 PM, Andy
+> > >>>> Shevchenko wrote:
+> > >>>>> On Thu, Aug 20, 2026 at 10:04:13AM +0000, BillyChou 周博倫 wrote:
+> > >>>>>>> On Thu, Aug 20, 2026 at 09:23:43AM +0300, Andy Shevchenko wrote:
+> > >>>>>>>> On Thu, Aug 20, 2026 at 05:19:06AM +0000, BillyChou 周博倫 wrote:
+> > >>>>>>>>>> On Mon, Aug 10, 2026 at 04:17:43AM +0000, BillyChou 周博倫 wrote:
+> > >>>>>>>>>>>
+> > >>>>>>>>>>> Thank you for your feedback, and we sincerely apologize for
+> > >>>>>>>>>>> the delay.
+> > >>>>>>>>>>>
+> > >>>>>>>>>>> We are currently updating the BIOS to configure the HAT
+> > >>>>>>>>>>> connector pins to GPIO/GPO mode, which will ensure interrupt
+> > >>>>>>>>>>> support on the OS side.
+> > >>>>>>>>>>> We will update the BIOS as soon as possible and share it
+> > >>>>>>>>>>> with you for testing.
+> > >>>>>>>>>>>
+> > >>>>>>>>>>> Thanks again for your patience and support.
+> > >>>>>>>>>>
+> > >>>>>>>>>> Thanks for the good news, I'm looking forward to test it!
+> > >>>>>>>>>>
+> > >>>>>>>>> The updated BIOS for the UPN-ADLN01 project with the HAT
+> > >>>>>>>>> connector pin configurations is ready. Kindly download it here
+> > >>>>>>>>> for testing:
+> > >>>>
+> > >>>>>>>> Hmm... I can't login there with my @intel.com account. I
+> > >>>>>>>> suppose that share is only for your company. Maybe MS Teams will
+> > >>>>>>>> work better?
+> > >>>>>>>
+> > >>>>>>> Or just sent an archive privately to my @intel.com address?
+> > >>>>>>>
+> > >>>>>> Sorry about that! I’ve updated the download link and fixed the
+> > >>>> permissions. Could you please give it another try? Thanks!
 
-On Sun, Dec 13, 2026 at 09:02 UTC, Roman Vivchar wrote:
->> +	PIN_FIELD_BASE(0, 7, 0, 0x0300, 0x10, 0, 4),
->> +	PIN_FIELD_BASE(8, 15, 0, 0x0310, 0x10, 0, 4),
-> Why it can't be PIN_FIELD_BASE(0, 233, 0, 0x300, 0x10, 0, 4)?
+> > >>>>> Thank you!
 
-No reason, it can. The mode, dir, di and do registers are contiguous,
-so in v2 each becomes a single PIN_FIELD() entry, as in mt6895 and
-mt6878.
+> > >>>>> Sorry for the delayed reply (for the record I have updated BIOS
+> > >>>>> more than two weeks ago, but haven't had time actually perform any
+> > >>>>> tests).
 
-> Is this a downstream driver? Please make sure to review downstream
-> drivers if you're sending them.
+> > >>>>> Today I tried to use so called GPIO 11 and GPIO 12 (on 40-pin HAT
+> > >>>>> connector) as input for the event generation. It works nicely.
+> > >>>>> Also I have briefly looked at the 'pins' file for the pins 205 and
+> > >>>>> 208 (Is that correct mapping? I took it from the _CRS of the
+> > >>>>> respective Device object in DSDT), and also checked the whole list at
+> > >>>>> a glance.  All seems much better now — no [ACPI], no [LOCKED *] flags
+> > >>>>> were set, which is the goal. TL;DR: I can confirm it works for me!
+> > >>>>> Would this be an official one or should I wait for the official
+> > >>>>> release and re-test?
+> > >>>>>
+> > >>>> I have a Up Squared Pro 7000, so I'm also interested by this fix.
+> > >>>> Please let me know once the official release is available.
+> > >
+> > >>> Andy,
+> > >>> Thanks for the update and for re-testing.
+> > >>> The BIOS you tested is a pre-release/engineering version.
+> > >>> We will provide the official BIOS release as soon as possible.
+> > >>> Thomas,
+> > >>> Thanks for your interest. The same BIOS fix will also be applied to
+> > >>> the UP Squared Pro 7000.
+> > >>> We will provide the official BIOS release as soon as possible.
+> > >>> Thanks again for the testing and confirmation.
+> > >
+> > >> The official BIOS release for UP SQUARED PRO 7000 is now available.
+> > >> Please note that this BIOS supports both Intel Alder Lake-N (ADL-N) and
+> > >> Twin Lake (TWL) platforms.
+> > >> BIOS Version: UNTWAM15
 
-Yes, the pin, function and EINT tables were converted from the
-MediaTek downstream driver, and I left them in the downstream layout.
-For v2 I'll go through the whole file rather than just converting it:
-merge the per-pin entries where the layout allows, and drop anything
-the upstream core doesn't use.
+> > >> Please give it a try and let us know if you encounter any issues.
+> > >
+> > > Yes I encounter an issue. It may not be flashed, it complains "ROM
+> > > file ROMID is not compatible with the existing BIOS ROMID". Note, I
+> > > have previously flashed your tested BIOS. Maybe you haven't tested an
+> > > update from it to this version?
+> > > Or is there any other steps I need to follow in order to make this flashable?
+> > >
+> > Got the same issue.
+> > BIOS version: UNADAM21
+> > BIOS release: 5.26
 
-> Take a look at mt6797 pinctrl (with recently merged changes). It has
-> more readable table.
+> Sorry for the inconvenience.
+> Under UEFI, please try flashing the BIOS using the following command:
+> AfuEfix64_5.15.03.0081.efi UNTWAM15.bin /P /N /B /ME /RLC:M /X
+> The additional /X parameter tells AFU to skip the ROM ID check, which should
+> resolve the ROM ID compatibility issue and allow the BIOS to be flashed
+> successfully.
 
-Thanks, I'll use that style: range initializers for the pull type
-table and pin-name comments on the IOCFG entries.
+It doesn't help much, there is another error 3: ROM file size doesn't match.
+Please, can somebody on your side test it first?
 
-Thanks,
-Venkat
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
