@@ -1,62 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797193470;
-	b=LqktipaFb05I3OT6b40HhH1H1zP+yejKd1K60HrFxqtUK82AyU4WKPqFg0y8fmpI+LKt
-	 CGZ5/pPf7eKYLaEMYQQZ5tTcMW+PeskMvL0OAqk7BewET0/eHh86+P3+31l56bbSHofPb
-	 6/zf7iOwwqYEIF7znfK+jQSji/V9IwyvySSqGMrx86EFnpAcnCaKBnXQeaYIUoLV4Dnv1
-	 EGdPGn7zmnA02dPluNdsVau+77nTArZkUZLYMm7WmoEQetDfbGxvJoyBnwhguhRq+T/Bs
-	 hAvJdhIpaB52WBR7LVyuS0xldRJGf/ZivPWbSsmBEXwUF2QxLv1/4A8Y/iDWPzEJFPA==
+	t=1797193554;
+	b=z/qeXtiH8JOwtNPyuKWJBdMl5V0v/pMjuK05rz3fcWcBsCcfxGMxL4zqRZ/tNaxwqfHO
+	 2Ai6wXk022QHGaN9IhabIHmT7+RXNBhRVyooKa9OSRuwatT9IjeF/NJkP6Fy/Gf6zvT1A
+	 QIPtroLigSIr4ot2/IJO38tabVrFuyVJR9kKMkIMzasWXV9VL1Gs84tpYWjF+19QsAy/4
+	 YYmVgmxc+yFglYqiHl9Ke2MMJA7tDcs2mFDqGjCw4fNHS9eXhcdLKuolnFsb9hhdkpvSp
+	 evoz7Pvy0w+UWgvgzoRAwXG2Vs3jJvJT4xjul6iHmRT7OluFAsf/OGeXkj9YCXhqh6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797193470;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-WP-MailID:X-WP-AV:X-WP-SPAM;
-	bh=ktjBZ4qabB0I3WXtTaU51I64n/d2aE7/HkXY62DkA8c=;
-	b=L0IOgAQOiQGAksy0X/UYetWuULIyAhFsODULBwxR20BfOtnbw/Uf21QhiE/WT4nvvOXG
-	 ecmyQkryUzRW1RFpGFIOV7yFDj0dtTX9EYkqiHg8yYGfOsagyh4X9tTWrISQlpH8pn7FO
-	 Jn/j2+inY8izADBAtWL880eFGxWC6IoHvzGOspDWrUOEQrsYSOy7X5vx92a05PkTrO2RK
-	 s0Y2HN0ZqXbXa5f6fUWFXNLC+gGZDM9ojwe7TlNwzC7SgeLr0hKqY7WUBx5/xjE5pYuG8
-	 FTIWNlnz1sVi+JcngIvepFpsgBKvGJKCFXz9Wib0cCDiNjizf4PdZRXihvyWIrzzpTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797193554;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=kIMvCC9nkrtakLMxu0AyjRW3mEKx1lo6HHdA79er8/4=;
+	b=5FgsHkmtTecAWSk/KwEQKb7zFVEhK7SBQEnxfFiXGRn07P4cnrryUCEazGeLSlPV3UUg
+	 lyM7yAvUOpDCGagdFs3I4z+ypCR5gvkZPO5v9fcVw5GG0JWRRNNDWIjZ9BsZ1//YYEDW2
+	 QZWxFX2r3mvRMNCq8tg/PZ250KZmCPEvJI1Vwk40ZqIrDBu1JSP5+WsnLrA4DV8leGOce
+	 uiuRcPLYcjWHLuNmni3iIGc+tZ8CJfpIph7yXpYzf6H4HunJrMma9618X1hLR+QuhoRK+
+	 jcZ8sh3zKs/a+mFR17JSyVRfN/Eu4bhUWoj86O9Ps7Su27yroeXF9K/ICz4WLwICW0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wp.pl;
-	spf=pass smtp.mailfrom=wp.pl;
-	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=Mr2iQ6ZQ;
-	arc=none smtp.remote-ip=212.77.101.10
-Received: from mx3.wp.pl (mx3.wp.pl [212.77.101.10])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fyCAohrz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D4F5606A31D
-	for <linux-gpio@vger.kernel.org>; Sun, 13 Dec 2026 20:24:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D4F5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88AE1606A31D;
+	Sun, 13 Dec 2026 20:25:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=Mr2iQ6ZQ
-Received: (wp-smtpd smtp.wp.pl 38478 invoked from network); 13 Dec 2026 21:24:20 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
-          t=1797193461; bh=ktjBZ4qabB0I3WXtTaU51I64n/d2aE7/HkXY62DkA8c=;
-          h=From:To:Subject;
-          b=Mr2iQ6ZQ0/vX9BXa/fPHv1K79cFPPswjGi9R7SyzxBJs+QQWt60Oo0jaO7T+Ws6W3
-           uSPq1fU1oqrxdDf5fhEmNLQi1/JL2BtzPJdtWtlQAhEzSVEwLImwarUsMsqawtJfsl
-           Ji7XUE/QMpfxpcyy5SGZOkUc5AObl0ZAh7H5PsWVTgLfxa9FBFyV4+x9w879VVbn0W
-           1KrGg9dkM//rmDnv6k23GsyQCXN6+y8VykUPrYmphqh83tOd3/ThzvvU1RtO3n1CGe
-           CX7TGUFYdjldcH9ijYDcdjULNjqD0+6SprjHTji2Ua3AgyuzupPBIFGV2sIG+DekuT
-           q1XppjDBMgDHA==
-Received: from abajkowski.lan (83.24.124.80.ipv4.supernova.orange.pl [83.24.124.80])
-          (envelope-sender <olek2@wp.pl>)
-          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP
-          for <linusw@kernel.org>; 13 Dec 2026 21:24:20 +0100
-From: Aleksander Jan Bajkowski <olek2@wp.pl>
-To: linusw@kernel.org,
-	brgl@kernel.org,
-	gregd72002@gmail.com,
-	olek2@wp.pl,
-	linux-gpio@vger.kernel.org
-Subject: [PATCH] gpio: stp-xway: properly mask reserved gpio on ar10 and grx390
-Date: Sun, 13 Dec 2026 21:20:41 +0100
-Message-ID: <20261213202409.1152181-1-olek2@wp.pl>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fyCAohrz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 771711F00936;
+	Sun, 13 Dec 2026 20:25:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797193554;
+	bh=kIMvCC9nkrtakLMxu0AyjRW3mEKx1lo6HHdA79er8/4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=fyCAohrz9cW+vIjzaLHRn48N2T0eupm4NZHbGO43qgMyBJ7WVyHe1Wf1fAh0D7z89
+	 07Bc1Y4Ea8rfu3nx/jQJqSyFcFG3PR+wk3LkBV9MGxh9ixGM3MxQPlPWHaEYvXSznC
+	 bFFS8tCnKZS/8x3TNkZQHCftefMP404NBdboBl3NgiQ2SeTuDgqlJ8cG4phdt5C880
+	 JbavmVvBxduwOfDUoSmPXw7Q2sxIWxvclNAY227YpsGrPEyNKfOxkqjxtVnmFo4rvU
+	 DsAs1qb3ryAuJkbMMaNj8YrNGu2+plcwsdN3qj+dptMhBqZm0tNropvyCIdczLMJrp
+	 9KlGBLQNez1VA==
+From: Sasha Levin <sashal@kernel.org>
+To: Linus Walleij <linusw@kernel.org>
+Cc: Sasha Levin <sashal@kernel.org>,
+	Pablo Mazzini <pmazzini@gmail.com>,
+	Han Gao <gaohan@iscas.ac.cn>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Andre Przywara <andre.przywara@arm.com>,
+	Alastair D'Silva <alastair@d-silva.org>,
+	Norman Herms <dockseed@proton.me>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Mark Brown <broonie@kernel.org>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-sunxi@lists.linux.dev,
+	linux-next@vger.kernel.org
+Subject: Re: [PATCH RESEND v5 0/3] pinctrl: sunxi: number the IRQ banks from the first one that has IRQs
+Date: Sun, 13 Dec 2026 15:25:51 -0500
+Message-ID: <20261213202551.3974476-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261213173918.1574091-1-sashal@kernel.org>
+References: <20261210182619.377618-1-pmazzini@gmail.com> <CAD++jL=C5ygECzaQ=VK8OTpnDt+dtjvw=FnzpOP0YuzDn6jvTw@mail.gmail.com> <20261213173918.1574091-1-sashal@kernel.org>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -68,41 +78,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-WP-MailID: 9fc9b789cc804a59098ea8d597b11d0a
-X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
-X-WP-SPAM: NO 0000001 [QdKX]                               
 
-Expand the reserved gpio mask to u32. In the ar10 and grx390 families, bits
-8–10 and 17–19 may also be masked. u8 is not sufficient here.
+On Sun, Dec 13, 2026 at 12:39:17PM -0500, Sasha Levin wrote:
+> 88af039582e5 ("Merge branch 'devel' into for-next") resolves the
+> conflict between this and 42d8300b7057 ("pinctrl: sunxi: allow a
+> per-controller IRQ register base") in sunxi_irq_base_reg() like this:
 
-Fixes: 329afb94e005 ("gpio: stp-xway: automatically drive GPHY leds on ar10 and grx390")
-Signed-off-by: Aleksander Jan Bajkowski <olek2@wp.pl>
----
- drivers/gpio/gpio-stp-xway.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+One more thing in that merge: allwinner,sun55i-a523-pinctrl.yaml still
+has the conflict markers in it. Under input-debounce:
 
-diff --git a/drivers/gpio/gpio-stp-xway.c b/drivers/gpio/gpio-stp-xway.c
-index 477f956844eb..02f1e541558a 100644
---- a/drivers/gpio/gpio-stp-xway.c
-+++ b/drivers/gpio/gpio-stp-xway.c
-@@ -88,7 +88,7 @@ struct xway_stp {
- 	u8 phy2;	/* 3 bits can be driven by phy2 */
- 	u8 phy3;	/* 3 bits can be driven by phy3 */
- 	u8 phy4;	/* 3 bits can be driven by phy4 */
--	u8 reserved;	/* mask out the hw driven bits in gpio_request */
-+	u32 reserved;	/* mask out the hw driven bits in gpio_request */
- };
- 
- /**
-@@ -152,7 +152,7 @@ static int xway_stp_request(struct gpio_chip *gc, unsigned gpio)
- {
- 	struct xway_stp *chip = gpiochip_get_data(gc);
- 
--	if ((gpio < 8) && (chip->reserved & BIT(gpio))) {
-+	if (chip->reserved & BIT(gpio)) {
- 		dev_err(gc->parent, "GPIO %d is driven by hardware\n", gpio);
- 		return -ENODEV;
- 	}
+	    $ref: /schemas/types.yaml#/definitions/uint32-array
+	<<<<<<< HEAD
+	    minItems: 2
+	    maxItems: 10
+	=======
+	    minItems: 1
+	    maxItems: 11
+	>>>>>>> devel
+
+and in the a523/a733 block under allOf:
+
+	        interrupts:
+	<<<<<<< HEAD
+	          minItems: 10
+	          maxItems: 10
+	=======
+	          minItems: 11
+	          maxItems: 11
+	        input-debounce:
+	          minItems: 2
+	>>>>>>> devel
+
+The file no longer parses, which is the dt_binding_check error in the
+kernel test robot report on for-next [1]. It is not a false positive.
+
+The merge made "interrupts" at the top of the file 1 to 10, so I'd
+expect the same for input-debounce:
+
+	    minItems: 1
+	    maxItems: 10
+
+and for the second one:
+
+	        interrupts:
+	          minItems: 10
+	          maxItems: 10
+	        input-debounce:
+	          minItems: 2
+
+With those two the file parses again and is the devel version plus the
+three 11 -> 10 changes from f66cf5452334 ("dt-bindings: pinctrl:
+sun55i-a523: one interrupt per implemented bank"). I don't have dtschema
+here, so I have not run dt_binding_check on it.
+
+[1] https://lore.kernel.org/all/20261213010400.SwAflD9U-lkp@intel.com/
+
 -- 
-2.55.0
-
+Thanks,
+Sasha
