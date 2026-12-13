@@ -1,55 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.9
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797194980;
-	b=bihh4AczOrzL8X43sni+6cL1f+TFTi/iSaDPcHfaknyySsOBr7XIs6BHadhkUYmz1DH/
-	 Vo5yAVcOcpO52W4m+FLeFCvaHELQcyj3LDK6CVoSXaaKt+xjprZgVXC9Pjiz4T/G70xP1
-	 H5kmbDxnobYi/ofnnJm/AD3wtsZrvX8fBRQHVD09d0/HF8gG16OeOBRszlqX46B+Mtrxw
-	 lkd8m9rRl5Y9p1Hj8xRPv9x842XbebVNDmbkZudyYIiS0S8PC0BYsfFJaFHnv7T7HtKNv
-	 ITN7Uyloo7UdecE5/Ov5CRcTLI5KqwWLfcCMGER0yWLAjA7IUsFEVmDBTPyGB2XdYAA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797194980;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:References:Content-Language:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-WP-MailID:
-	 X-WP-AV:X-WP-SPAM;
-	bh=pzkCmF/EPaJipH71zs4kcvdX5ybPrfI60rndzy8xbcE=;
-	b=zEzEv4Zay2jdEkKrNMbLKdfVMxahZLrCCK1vQmT/T3nRZGN66hKBuhIAMvsT/e7ImjxU
-	 NWz0UZHp3a7YP2M9bsRjCuf0h79LkkV91gPaps2/O4k+19raz2uPA4drzbGMXG76LdWvn
-	 Gq3a0eAdlIG/KgtdKw7Gq/KhknCyVhoxAwkIFyUbM5twVSPVSl8S6FDEhQSqRENRCGGyN
-	 qjauSzcJFcn4mQm9bAa8/rV18hRfnyp8CdqKlsAQecjO9+SmadvDTh5kr7Q4rb/LGq+Ec
-	 j8OnpJAm2R1fz3HZ8q6xJoMJOdTKdhn70I8QBeObN8/zA0aykcnOWnYj+b64TqYVM9w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wp.pl;
-	spf=pass smtp.mailfrom=wp.pl;
-	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=n0YkHxoE;
-	arc=none smtp.remote-ip=212.77.101.9
-Received: from mx3.wp.pl (mx3.wp.pl [212.77.101.9])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.19
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797196427;
+	b=rEW7/OTqO//FNNE3WATtEznKzA70p6zkTum+ZSaQvnvmSldvV4m+os5wMNPK+5A6+liW
+	 O/W0vx3a98C6sPV7ihyEAmtj3jvvosyfoHJ+cfb/UtSAfy6uqcy//cuMPSf29U0AbDLBt
+	 8Li9I26WLgdKzAXhUsuAKHYxWpvRojB6w+KaUeMglYuRtNRc3z13HS5joSmS5IDSLvTUd
+	 Xu4mStkPmIQhANV39AcC4O6eiBFiL++NyL+JEh6LmvVyK/OmpwfdOW+u7iz5Oed3EJ35M
+	 /w7fn8t+P2mMrLlXQpbIelioFfpcOczJKpSPIUbOYJ4bX+ZDV8xRyo0sD8Pp7mR8YUw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797196427;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Q8pLVtMtZN7UI/b+QxXL00/A4V+KdZWyd4JrO0s+cys=;
+	b=1dUE2GGtnP0ED7R6HNqwYkDORzl9FBtvHcB/bXyQk6avygBjSE8Ls79Ik0ORgnkAh94W
+	 apwNmrFJLYm9Ynq1yxSXbd19H1lDqCQlw6lBOqdwY9EPoN6UUbQ4TQ10srVph7wcL10hY
+	 qdfs0+elmixPm8IuulRvR6QmhVVYe92JX50Sd898B/uGDABWTZTc9H5y9gnhwWtW7PiX9
+	 5kb2xrOkLrIQzodpoPyXyGAMC8W2IxT2F14ySjYGfc38Qpv6l7CBl3TOHaeOpdzdlDwx2
+	 DVtMxQUtICEgSZcecGjJTQiXZmvLbUX86d/Qt3EEe2iE/W9CNeFQWvXXdIWjEjfhZTQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redaril.me;
+	spf=pass smtp.mailfrom=redaril.me;
+	dkim=pass header.d=redaril.me header.i=@redaril.me header.a=rsa-sha256 header.s=zmail header.b=Un1pCxl9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.19
+Received: from sender-op-o19.zoho.eu (sender-op-o19.zoho.eu [136.143.169.19])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CD17606A31D
-	for <linux-gpio@vger.kernel.org>; Sun, 13 Dec 2026 20:49:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CD17606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87D85606A31D;
+	Sun, 13 Dec 2026 21:13:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87D85606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redaril.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redaril.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=n0YkHxoE
-Received: (wp-smtpd smtp.wp.pl 19468 invoked from network); 13 Dec 2026 21:49:30 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
-          t=1797194970; bh=pzkCmF/EPaJipH71zs4kcvdX5ybPrfI60rndzy8xbcE=;
-          h=Subject:To:From;
-          b=n0YkHxoENcGNtLpFWp1IEvn85Yzw3n6dPDXMz9VYS64NuF7BDEicPpfi9ufNdX03N
-           fERQPtp0q1g4OcQeIwzr+5nt6rnOFuKb8sxJn6/tkh74VjaynKVeIlb5mJfagGbFyl
-           pjoJdaJfTrn06nB4oOj+w2V4zEL9aVAKKmjzrT8fCzoNcfqqJZvyK0s1OAxYszuxvo
-           XyirSr+GmrIskf1YQkIjsrY1Ed7cHefUUiVdoNRZaeSsc/0CNs1ewejN9nIb4hJx8u
-           tyuvcaoEAM7hlFBb1imEtt3ZXTDyvl+VfT8AP2WlSSN6DmaDE6qql13qOR+HwERMDy
-           0aYWToNo+RbKw==
-Received: from [192.168.3.224] (83.24.124.80.ipv4.supernova.orange.pl [83.24.124.80])
-          (envelope-sender <olek2@wp.pl>)
-          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP
-          for <sashiko-reviews@lists.linux.dev>; 13 Dec 2026 21:49:30 +0100
-Message-ID: <93569a1b-ee9a-4212-964e-2a5cceff60c9@wp.pl>
-Date: Sun, 13 Dec 2026 21:49:29 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=redaril.me header.i=@redaril.me header.a=rsa-sha256 header.s=zmail header.b=Un1pCxl9
+ARC-Seal: i=1; a=rsa-sha256; t=1797196397; cv=none; 
+	d=zohomail.eu; s=zohoarc; 
+	b=FRQbiMioTZZm/LmX96fm1UZ0lIvo7Ta15rTI+9qLDi0hFuRXFZn98c0DaMntujhK2BQ55AnVzSoXHcIvgfiZwonkqxQcuI1tKhBVfd1YaEOZ1kHkXgZk/+YEq0PXUzoYFRJBzj7dMAvLkEyCKnX94NPfMvrgNYspN1SWe5mwEYQ=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
+	t=1797196397; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=Q8pLVtMtZN7UI/b+QxXL00/A4V+KdZWyd4JrO0s+cys=; 
+	b=Z011tVb/v8V+ogArv1I64Od3Ko0wTheeR8Qq+Eqm2WQg+BUGvwfYRw3JKovZwf99DdMt2lJBzBwsz8NqoOmaHjno8BoNWZRVshHCgFuQK4UxpME/w5E69YKdLzM128diQYff3ewaPxakqA0CHH0gP3g8gY75WKARdl5c5d2UWb0=
+ARC-Authentication-Results: i=1; mx.zohomail.eu;
+	dkim=pass  header.i=redaril.me;
+	spf=pass  smtp.mailfrom=fabio@redaril.me;
+	dmarc=pass header.from=<fabio@redaril.me>
+DKIM-Signature: a=rsa-sha256; b=Un1pCxl9IitP7TEClgcGTBJk34oaL/fivtVDNGcBjdfs7E3JLfOTXuqGxfnM5OlvyYtlELBbgd8+P9m3pqbDXmep6aNFSpkph+On7yizAWNlGJKnZU5Mh5ENkKiO31+vYKv/jc/C0aMcxuq6ZRfmx4Sp5ieBvFNrbQzYrruM++s=; c=relaxed/relaxed; s=zmail; d=redaril.me; v=1; bh=Q8pLVtMtZN7UI/b+QxXL00/A4V+KdZWyd4JrO0s+cys=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.eu with SMTPS id 1797196395764596.739131831169;
+	Sun, 13 Dec 2026 22:13:15 +0100 (CET)
+Message-ID: <d157dd38-a3de-449d-9ee7-44f5f3aef597@redaril.me>
+Date: Sun, 13 Dec 2026 22:13:14 +0100
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -60,93 +59,62 @@ List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] gpio: stp-xway: properly mask reserved gpio on ar10 and
- grx390
-To: sashiko-reviews@lists.linux.dev, linux-gpio@vger.kernel.org
-References: <20261213202409.1152181-1-olek2@wp.pl>
- <sashiko-outbox-267218@kernel.org>
-Content-Language: pl
-From: Aleksander Jan Bajkowski <olek2@wp.pl>
-In-Reply-To: <sashiko-outbox-267218@kernel.org>
+Subject: Re: [PATCH v5 0/3] Migrate the multiplexer subsystem to fwnode
+To: =?UTF-8?Q?Alvin_=C5=A0ipraga?= <alvin.sipraga@analog.com>,
+ Fabio Forni <development@redaril.me>
+Cc: Peter Rosin <peda@lysator.liu.se>, Linus Walleij <linusw@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jonathan Cameron <jic23@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
+ linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org, xu.yang_2@nxp.com
+References: <20261128-mux_fwnode-v5-0-6689b52f3800@redaril.me>
+ <ax7mnet6cQsOLw0v@analog.com>
+Content-Language: en-US
+From: Fabio <fabio@redaril.me>
+In-Reply-To: <ax7mnet6cQsOLw0v@analog.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-WP-MailID: b925b30dce8e72e44d43190da48a8583
-X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
-X-WP-SPAM: NO 000000A [ERNU]                               
+Content-Transfer-Encoding: 8bit
 
-Hi,
+Hi Alvin!
 
-On 13/12/2026 21:31, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] gpio: stp-xway: wrong phy4 shift in xway_stp_hw_init() masks
->    wrong GPIOs
-> --
->
-> commit 5419c702190cde85ff011c66f791f553b1b011aa
-> Author: Aleksander Jan Bajkowski <olek2@wp.pl>
->
-> gpio: stp-xway: properly mask reserved gpio on ar10 and grx390
->
-> This commit widens struct xway_stp::reserved from u8 to u32 and removes
-> the gpio < 8 check in xway_stp_request() so that hardware-driven GPIO
-> bits above 7 can be masked.
->
->> diff --git a/drivers/gpio/gpio-stp-xway.c b/drivers/gpio/gpio-stp-xway.c
->> index 78d6c78d4aab5..942ccfc16e26a 100644
->> --- a/drivers/gpio/gpio-stp-xway.c
->> +++ b/drivers/gpio/gpio-stp-xway.c
->> @@ -88,7 +88,7 @@ struct xway_stp {
->>   	u8 phy2;	/* 3 bits can be driven by phy2 */
->>   	u8 phy3;	/* 3 bits can be driven by phy3 */
->>   	u8 phy4;	/* 3 bits can be driven by phy4 */
->> -	u8 reserved;	/* mask out the hw driven bits in gpio_request */
->> +	u32 reserved;	/* mask out the hw driven bits in gpio_request */
->>   };
->>   
->>   /**
->> @@ -152,7 +152,7 @@ static int xway_stp_request(struct gpio_chip *gc, unsigned gpio)
->>   {
->>   	struct xway_stp *chip = gpiochip_get_data(gc);
->>   
->> -	if ((gpio < 8) && (chip->reserved & BIT(gpio))) {
->> +	if (chip->reserved & BIT(gpio)) {
->>   		dev_err(gc->parent, "GPIO %d is driven by hardware\n", gpio);
->>   		return -ENODEV;
->>   	}
-> [Severity: High]
-> Does xway_stp_hw_init() also need to shift chip->phy4 by 17 instead of 11?
->
-> drivers/gpio/gpio-stp-xway.c:xway_stp_hw_init() {
-> 	...
-> 	chip->reserved = (chip->phy4 << 11) | (chip->phy3 << 8) | (chip->phy2 << 5)
-> 		| (chip->phy1 << 2) | chip->dsl;
-> 	...
-> }
->
-> Previously chip->reserved was u8 and xway_stp_request() checked gpio < 8,
-> so the shifted phy4 bits were truncated.  With this change, a lantiq,grx390
-> board setting lantiq,phy4 will reject requests for GPIOs 11-13 with -ENODEV
-> while leaving the PHY4 GPIOs 17-19 unmasked.
+> Hi Fabio,
+> 
+> Sorry for ignoring your patches but I thought I had already reviewed
+> it. Checking again now I see that I didn't reply. But I think this is
+> good. You might need to resubmit if it doesn't apply though.
+> 
+> I sent another patch which could be better based on top of your changes,
+> as Linus points out:
+> 
+> https://lore.kernel.org/all/20261212-stub-devm_mux_state_get_from_np-v1-1-3e85df1e4b49@analog.com/
 
-Yep. This is another bug and it will be fixed in a separate commit.
-GPHY to STP GPIO mapping looks like this:
-vr9:
-phy1 -> GPIO 5-7 (swapped),
-phy2 -> GPIO 2-4 (swapped).
+No worries, and thanks for mentioning my patch series.
 
-ar10:
-phy1 -> GPIO 2-4 (ok),
-phy2 -> GPIO 5-7 (ok),
-phy3 -> GPIO 8-10 (ok).
+> On Sat, Nov 28, 2026 at 11:43:09AM +0100, Fabio Forni wrote:
+>> This patch migrates the multiplexer subsystem from using the of_*
+>> family of functions and structs, to the more generic fwnode framework.
+>>                                                                             
+>> It is a rebase of a single commit[1] contained in a old patch series[2]
+>> submitted by Xu Yang. The original commit plus follow-up comments were
+>> tested on kernel v6.12 on an arm64-based board, but this current rebase
+>> isn't tested yet.
+>>
+>> While at it, a use-after-free bug was fixed in mux_get(), as suggested by
+>> Alvin Šipraga.
+>>
+>> v5 is a rebase against most recent master branch, plus a resend, as v4 was
+>> neither acked not nacked.
+>>                                                                             
+>> Link: https://lore.kernel.org/all/20220823195429.1243516-3-xu.yang_2@nxp.com [1]
+>> Link: https://lore.kernel.org/all/20220823195429.1243516-1-xu.yang_2@nxp.com [2]
+>>
+>> Signed-off-by: Fabio Forni <development@redaril.me>
+> 
+> For the series:
+> 
+> Reviewed-by: Alvin Šipraga <alvin.sipraga@analog.com>
 
-grx390:
-phy1 -> GPIO 2-4 (ok),
-phy2 -> GPIO 5-7 (ok),
-phy3 -> GPIO 8-10 (ok),
-phy4 -> GPIO 17-19 (wrong).
+Thank you for your review! I applied this patch series onto
+e1a93c191830 ("Merge tag 'bootconfig-fixes-v7.4-rc7' of git://git.kernel.org/pub/scm/linux/kernel/git/trace/linux-trace")
+successfully, so I won't submit another revision for now.
 
-
-Best regards,
-Aleksander
-
+Fabio.
