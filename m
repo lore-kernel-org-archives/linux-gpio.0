@@ -1,101 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.240.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797154272;
-	b=bSG0Xhu0G0YxtKsLsYJ56xBIMAYre64n1Q9C+S65A2SLLo/9/9Xlcn05zSQn4rfs6FgH
-	 T/zVZl3NrhJzUsTdPW29mCqqeRjRKH9zolJSYQvInd4816J4C75qBAjf8T3xe9BGz/Tw0
-	 sVj6SYzmIoD2pPUjUXRfoeBlglN+IgLqpM/fPf8nWtjWAeJ2wp482TxFIayEQzE1zZiYs
-	 ejPGyJ9VTUPcvdX36cU8VkgjTLG5z2DEijUqQ05Gd6WqpyigKD6gGhTmC43psj/Sn1Sx3
-	 Y7vU926pAGhMx4ptDTIKVD2713ni6uniPPML7b/zIcfTtVbpWTrk/gatCT/MMGxHVyw==
+	t=1797154393;
+	b=pL2mTFPryi+cgTsyZFLCQoMI7b+mGeWeYb7s/7Zdm53b7HiektbuesH99FwYTnxf8p1A
+	 OlmLLc+4x5W8gwbpAhrwQrOv1jAyGn9Xqqpt9hexK7EHKT6oI5VOJ7s1+5OtzxXpLSrak
+	 0fs490bzBUseVuNw1NEZxzqTwKVk9DjpeaWzyV/jkHk6e+PkSH/2Oy6WSCK4gd6pnClsX
+	 C9RZjVhBTTvG2RmTHLZ3S6ZeXT+Jt/OWMezMvSWNpqPErXvdT78TxXsqhnmu172jGWiB1
+	 MmI/zjXU15xNfDyZJ//umCmfFkWcUVxOVTUqngLLirovru+MHVka0ifyPhG0Erflsrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797154272;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797154393;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=uDfNkYkBocVQ2wYDEw2JgD7lxg1u9J3PJWwLB1BAgks=;
-	b=3N4Xj5T3/sTZfHMXutkpl+2zvMyou+0a6I8UzxcOU3cenUEbUC8jHMiSOUfTgV8cMhS7
-	 Q6l9vNNbEDmwJ0+CZoLvfTaEayciOeuAAsW2Bz3IMIQnoe4JCj4anTu5gCqz0juJ61qU+
-	 aPpTY5p0fQE+88s5XIU44VzUnp1d41dhRe7dQJd50Sk1ZamExTFDwXvMSvq80FbDKVeHv
-	 mBBKbfYxUJ7gWJ8BeDP8BDI0EYUJ3TQd1ohl8XdlnippLT4MSLDZuxRQ+D0g/trfRVn8k
-	 NAhgbmW+2dRZITn6sr1PghaA8kt4PfBqzw6u6tjewcz9jjrIbJEqng4G8WuTW2g/zxA==
+	bh=cm9AL7NuKECKMauqaj/Q1fP0KIz6xhA/0fKN5KgqNxg=;
+	b=r0STuZkvtbmlml//305QMH854yRlHmgSKNCyYPXk9jmSAUPoQkPLDNNBu26ftvirRKL1
+	 YnCzHyJ0D7S3cwHAD1AFJJxA9UbUWdhcRB3nMtRXfKnB2YdahPR8s964KTdFHtthtiV9P
+	 +JRpyHyT7nh5P3HmPhoAdEj+B/W5PZSIveJ65rtJPWXLI3AOVyZ/3DhyzEAIXshBQmWd4
+	 qSyrZVgvoaA3Wj0H9kqdKp/fLfnWOomP00H1boZtRTJLdod3S1FYRNSGth8oFvnuw4Lm5
+	 IwVfFTga89ZIpW4wWd4evhaJkST8pSmWkeBTOPpQeVQ1lFhsdsJpVLucCPQLohtF75Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wt3ypkd6;
-	arc=none smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b="QGXDq/4b";
+	arc=none smtp.remote-ip=106.10.240.145
+Received: from sonic314-21.consmr.mail.sg3.yahoo.com (sonic314-21.consmr.mail.sg3.yahoo.com [106.10.240.145])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B09F8606A329
-	for <linux-gpio@vger.kernel.org>; Sun, 13 Dec 2026 09:31:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B09F8606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FDE7606A687
+	for <linux-gpio@vger.kernel.org>; Sun, 13 Dec 2026 09:33:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FDE7606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wt3ypkd6
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f037bc348dso19322995ad.0
-        for <linux-gpio@vger.kernel.org>; Sun, 13 Dec 2026 01:31:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797154271; x=1797759071; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uDfNkYkBocVQ2wYDEw2JgD7lxg1u9J3PJWwLB1BAgks=;
-        b=Wt3ypkd6gMof2g8h7Pv78xfu5kbUlsarfheW5jZb2hMXoRT4lYgrmXdDSuk5e/k3xi
-         5j+R4rkOkvGYqpBYeGrsVeeCLYmYTr+XHfAExLuuc9t+ydDae0xw2Ut0y6xanSr9Y87W
-         Wgmknjx2vnRBD76qZOfm8jXvoRRLbY7j4Ll1KSz7mcybidZeMT+ANZ2s+utfP8aFrDwe
-         HhWwhthlubHYJbR73MRLv91/FP6ltSOe1ZxBbAOD3Z3hM/H83o3LSWD2t9vI/D3a86l6
-         eJHmLdOViwSxL0CdA42/BdfIlP/AHTlmQMjWOVkI1ojRhu3ibmYxasIjW2UiF8K6btqT
-         /XWQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797154271; x=1797759071;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uDfNkYkBocVQ2wYDEw2JgD7lxg1u9J3PJWwLB1BAgks=;
-        b=y7SN7rldHIOt0s5f9JRmSIm+LTXnj/R1pQIVzOQ7uuAMlPRF1iU94VUNZl07tFPIyg
-         ZaCSenw9eilkjBnCi7SGTWe5Kbtt9vkyQdFgDf632SZcAABEY/wFC9Er2uW6p2y+jxII
-         WrJIOvfsOezfadgKdD7ypIwrbcyctuDtw3vr7mDYbDC2mn2eA3CG186IDI/8J/mgCwrf
-         QU/OPK6hxfTHI2fwybox0jL/jroZQ0qY/sK9gXnIgqKEdC7uSiPDEeFtuUqeF80aIKnn
-         ZyTwBVRqFpnDFMRsdiWdBF80GmUhimK92+idiJa/oGkaA4mFcGHDGwjF4aibl+Iu8F+h
-         qq/w==
-X-Forwarded-Encrypted: i=1; AL+hErGwa5O4WNI+gyxbT1flN22245t8rzfxbvQa4yPe5/zg8gaeolyhkKlhpN8V3WYBE6ptK8WjRvCoWB/4@vger.kernel.org
-X-Gm-Message-State: AB4q+uHvFUNR01wbEXnyTMVkhfG6UNDdGcU5pp7GUFtmidqed80aeUbQ
-	HyaaCJzV8JPNLup7t0A2BJEfeLcSMNQYRhj05BRDEyEeRzT1Pko0Y0e0
-X-Gm-Gg: AZFdTZcUJX3ohDFXlBRN6Ki1IvXbDJCQCkJ62N+ypzoluOSJ1Wlz7zHfHWSvytCkTiO
-	hiawbEEPj0mXL421og1DNhxUc/YIheiLkS2+EaztzIV+9HRX8JniGjgG4/UA+C8YD0qIawNs/9/
-	X1i5rBFw5tuzta3Lu9Y3tuovLoy0QRJhIfyVYtQadp3t34sTOk2jMFKKWr0mwlCMpaOcLcDXzxO
-	4ITHJR3b7rJ0A3JxYbvgaPGAUs84L9cXtOws7JoGFfpFUuDzRxGSL547xs3BqzrWSxaXdmPTPxP
-	mNToSLkiZUiBmA28rqWU+irhFGnsghkSTvTvicVTf8439ersamlWacyy9s4yavWP2g4XetyffdQ
-	T4KQBDaT5k6sLm/UkixYKRX2okJUhW+gzaYLO12Le2hbRNfYmeIyQVqHACVg1AvUe2sP+/2hcLk
-	zijRzouH69he4pZOOMxb/VfsQk1Gk2ss3gLvWo3KSTNW87F4Lg0OVkCLloiR9S1QQteU7rcHkFJ
-	YckzPjx16tUA8J39Dj8phx0WW68zClmnxRQ0w/6V+59pGoiPCTmikyKjfqAjKit/IgQ1qNjD84n
-	xFeOF4pLQznpz1cmWZs9WcyFtOFPF8oxcQP3B79uD28SSNQ88lS8FoTZna9q6st2BcAfxkE/l+Y
-	tzjaRjx4SyTJwRfpwiGI=
-X-Received: by 2002:a17:903:3888:b0:2f1:950d:f7df with SMTP id d9443c01a7336-2f49f388df0mr28249505ad.1.1797154270949;
-        Sun, 13 Dec 2026 01:31:10 -0800 (PST)
-Received: from shan-YTG-XXX.. (ec2-16-106-84-210.ap-east-1.compute.amazonaws.com. [16.106.84.210])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b9c320sm15794825ad.64.2026.12.13.01.31.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 01:31:10 -0800 (PST)
-From: ShanShanZhang <shanshanzhang711@gmail.com>
-To: linusw@kernel.org,
-	brgl@kernel.org
-Cc: hayashi.kunihiko@socionext.com,
-	mhiramat@kernel.org,
-	bigeasy@linutronix.de,
-	clrkwllms@kernel.org,
-	rostedt@goodmis.org,
-	yamada.masahiro@socionext.com,
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=QGXDq/4b
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797154390; bh=cm9AL7NuKECKMauqaj/Q1fP0KIz6xhA/0fKN5KgqNxg=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
+ b=QGXDq/4b2g4WIFc41Mr54pg2NYnIIdei19p4tYG4TF6RHdi1OOQ+R4z2hQWqihD7kVguvLtYNrz
+ a402Xqa1rJCjYvdh2SyGOnmRXNXzBZS+bC4N6iblmJPMI9sIrmhQqCX9cxL/bTbfZlFF04RO2tWqT
+ aq8rekdsGcU+DjGCrdtmNN0AowmH9UzIS/PZsagt10EKb5i0iMNCRRQWiOIIiNHSC82E2vg6OOB1K
+ jpqmxfXyJ3WNh7fii/Cu7InJ+Sxg3WBfdSIW9MN8aS0KwfZHiVe9eZFGeIObQ0i05MRfcTP7hgeCE
+ 1gLkvQDfBW/Qcma1euv73AAKVg/LZ70lt/yg==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797154390; bh=jwggohjzecODWzpk73ooVoBdw3kYZ10syf47NYcRAOX=;
+ h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=jkrLYuXGyE1+/xcIp4to5/NySmb
+ DCXk8rCVhvrb/IKpwi9aVnE9LZlKprXocLdjXab1leN63ReNIIIZQOes/mvkdjJjMjpNCeArfoB/P
+ XGx2VSVJ1sQSqBCzmpbxwYCWwbi4LTUeVtpepKVtBdr6rDJzZ5nRb476FEeWyZN00kX1wRtLG7KDC
+ eL1pQ/bfLp1vNlAym6z4k6tv+bx0gUkyXVZOv8+6ZL2c5bJpjCt3jN6fsYpKkp8ih3ojUf6jO6mtx
+ 5w5whiwmZ3tNcCY/U5txBV4AlqUjI2j+XBhDxvJpwtE0YyXtMNdmz8fopXF3kRqpmNVKKW7W+3FHW
+ 0ogN00A==
+X-YMail-OSG: stVW9EoVM1mHGs1pHDcuacc0MDQK_C9DlqoxrzMc5uix5jGvaCqY2N4b1sDsaYS
+ FxDSInaZw4_kxHC_ks4U4f1tXICadEwU843I.ef.8ioarULnDhv1u_QnkHUCc0iWAKytaLjYd4zR
+ LPwSZpZa11wNBDMHqJhtHsp1INGoD7yp8loFcxJgh9M9TVFWlI8ysM1JJaobLmi1HgvLbqCj2j39
+ 45gVyn3GG4KOZU2NtVVPnpP.biKQJnHZYahbhXhazwkQoZBgUWsS2UltKugtitvAEX_LxHa7pn16
+ xpc6YPpGwZ0GKC7oWFGtJ0Vgbd411568ICXsQDri9y_YX2Gs93D_LwjcKYzjC8BBqYQkLTL45Acy
+ 3tsHrKxSeT5uE_KkycvD2S9Yrddd.iTkJEk_AMdUYa6KertkC6iBabLJnEDqIxT714XeuDvbQtKI
+ x_qf3JG5ltu6AGx5TERnrAa8ugR9McgNBCIyZ.njCyJWWMfHmHEqV8KgRLyL4SRc5RuP2bPnBKi3
+ x8CInsY6eBLwxtLOJMP59ibDCtDtnnt5gWC4IvI7i2ZI6cCIBzUCWrUA1Y44QCw73lE8XkUPW0fE
+ mRIEfFGu5on_othCvvICcNQySaDQp32K_IoY5oRoQ4NAIDhC8pNUaHoujxQuLnK2uQ9bTYzeJjjV
+ oJhViI2uoKStNnyAjX2KXZ529vq8LDviPgpxKs.QnYjgy9NXJO652nUMnU2gyyYCW8JcP0nf7U1j
+ wu6icoJWsqprojxJLkB9LiItPJSWhcUBq5HBWi8h287eLwbwdhvvHEL2dBgFr4mJ0y7gqJhW54Na
+ eg2tB6mkbCPTq0uOAeEFS1f2Ws4YDa7J_R83wpIpN1NAUTh5frmK6sHF6M5gC38Ug6XlGsz74ySv
+ RLZbZy1bC6XgkOmyXUuCZMqOMmrib8gfrJw8LOSLDCxHoRMQNVBLUN1ZmebB2yT7nUfs0SvtSNVz
+ uUl6ynVUxI0gtaZz36qBQSlCs7LTqpAppwjumiC96wl2rBf3FmWmu29W5SAX8UMU3j2.1Yh3FiTf
+ bnCW3OY9tTeen.JaHfkUSJDvQGffIlV62NjFfcGjkhmLfEFBvSOSNNMC6ai8O6TduRsMHPH_8QO2
+ C4Ago4iNKBaFCM264VxSet.TVGAWFdohHGjXXFzosKtB4LHiXWuUA.axfQsD7iYnBku8_n.RjBbC
+ .ixJzFnccp1G9sBp2Ym7Sc27.HY7SDiKBwTMVOh1kwVoiqMmZBJ4jbVMQ43KHFtz0T1XwYezvAzD
+ sY4Y1YTMTKeuodykOhYJbJ4Z82erRdSojru0vXZb_KRdMxED2KUOxVBBk3BUTXMJYwDoHbDsbPum
+ kgaFJOysodUno7Pfqe41ojUT41ifQTRI2NJpvn._ITo7BmRQ2aRCIJLhqO70xLnVJk8kmBHlQ9ym
+ dlGTwfk7AM05RDd2G4jlwfgGpr3C6UImYkG5eliuZTmZhwawikJtlF3NYxozvJmsDhqJhIpZwAsY
+ fJVogxENGI33txvmihVTQ_l88uIoO1YVy_noepnZ7J0OFylwuEZrD3gYWdHYHqTUVG8XDalPxNd6
+ 9i54AuGUi8pxjYWArvOw3DuiWZq7IF.jHgfpuIVaJKS3DstRDSDazzezYqmZWhRxw4Zry1HS2_B_
+ LRDw8VpO5OL8Le2ALCA6D3DxgFNOt9aonbTJO99SWirKOZWYtkmN2GaHk1wwo7StZ7O2r5_DREJC
+ fFWDbIdSWduXPC1jkpjtDCDqrwDeM8ASBYfvf0uDOdlCAkWXta_nH5epzTgPBkRN.98xRtxu888J
+ cTMtjGYfmfeGttqDpT1yNCMukfSBGwPYo_EIpacrnwEbIjD7R8QtCbfvVdCuyVuoXitL3FeerDs2
+ nmWrtpLsVLI7cl4lhvmKQC_JSE.u0svpx16IGqkc4uCKlCJoC0PM3l47lNLCsLNnJD_HF2nE5GeH
+ LHSOQeqZDz6hAakIqIJ5UMWwAZ1vX0ne134rCIiyY3EZVSDnvZwGoyEKkPVIAHnpVZ5LCuSUxAoN
+ SSaJKL_3_mHddrbRw7zihZ3D1_ciNzJCTycGM5yDS91D4xV.m7GbRM_2iwqdzt5X8mHILlkjDNY1
+ xLw1WwEK7ZmStFcyj_wZRp1QMHnxxW6TjpUtWSKXqdZNMGqM0GULH3fRlvvl58B1PPvoTI1VyPgm
+ J9esuT3.cc1pwwfDuYvLgqVwFISRob0nAqv1rS7hd0q3U8T2ILHZq148hktoZGO2LeKjiMxCtTd1
+ IJnLJR0QZoDumB0g2CKypT4FcYyomaDuYLgr9fdZOJu.Jhp1ejczfqdsSndh0zUc-
+X-Sonic-MF: <venkat.yadlapati@yahoo.com>
+X-Sonic-ID: 6fd5b30a-9bd6-403b-94d9-cae8f9e244e0
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic314.consmr.mail.sg3.yahoo.com with HTTP; Sun, 13 Dec 2026 09:33:10 +0000
+Received: by hermes--production-sg3-5ff9d6888d-cf5wf (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID efc9050a4d651135436c58886ab7d880;
+          Sun, 13 Dec 2026 09:33:08 +0000 (UTC)
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+To: Linus Walleij <linusw@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Alexander Letuchiy <asalde.le1@gmail.com>,
+	Sean Wang <sean.wang@kernel.org>,
 	linux-gpio@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rt-devel@lists.linux.dev,
+	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	baijiaju1990@gmail.com
-Subject: [PATCH] gpio: uniphier: Use raw spinlock for register updates
-Date: Sun, 13 Dec 2026 17:31:03 +0800
-Message-ID: <20261213093103.176418-1-shanshanzhang711@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH 3/3] pinctrl: mediatek: Add MT6983 pin controller driver
+Date: Sun, 13 Dec 2026 15:03:02 +0530
+Message-ID: <20261213093305.1123493-1-venkat.yadlapati@yahoo.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <DPr0baoT_dxupIABb9rM33mA4kCWRHUej7-HB30A1cXO9eltkuCwyHPPpED4T3stogsDjVxjudAxpYpq0jciLKjzrm0WSxtwX3StBJ7UfnU=@protonmail.com>
+References: <20261213-aries-pinctrl-v1-0-1fa6a7131699@yahoo.com> <20261213-aries-pinctrl-v1-3-1fa6a7131699@yahoo.com> <DPr0baoT_dxupIABb9rM33mA4kCWRHUej7-HB30A1cXO9eltkuCwyHPPpED4T3stogsDjVxjudAxpYpq0jciLKjzrm0WSxtwX3StBJ7UfnU=@protonmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -107,60 +118,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The UniPhier GPIO IRQ chip implements .irq_mask(), .irq_unmask(), and
-.irq_set_type(). These callbacks run with the IRQ descriptor raw spin
-lock held. uniphier_gpio_reg_update() then takes priv->lock with
-spin_lock_irqsave(), which is a sleeping lock on PREEMPT_RT and causes
-an invalid wait context.
+Hi Roman,
 
-Protect register updates with a raw spinlock. The lock only protects
-short MMIO read-modify-write operations, so it is safe in atomic
-context.
+On Sun, Dec 13, 2026 at 09:02 UTC, Roman Vivchar wrote:
+>> +	PIN_FIELD_BASE(0, 7, 0, 0x0300, 0x10, 0, 4),
+>> +	PIN_FIELD_BASE(8, 15, 0, 0x0310, 0x10, 0, 4),
+> Why it can't be PIN_FIELD_BASE(0, 233, 0, 0x300, 0x10, 0, 4)?
 
-Fixes: dbe776c2ca54 ("gpio: uniphier: add UniPhier GPIO controller driver")
+No reason, it can. The mode, dir, di and do registers are contiguous,
+so in v2 each becomes a single PIN_FIELD() entry, as in mt6895 and
+mt6878.
 
-Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
----
- drivers/gpio/gpio-uniphier.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> Is this a downstream driver? Please make sure to review downstream
+> drivers if you're sending them.
 
-diff --git a/drivers/gpio/gpio-uniphier.c b/drivers/gpio/gpio-uniphier.c
-index cafbd5f957d6..7a55b7acfe7f 100644
---- a/drivers/gpio/gpio-uniphier.c
-+++ b/drivers/gpio/gpio-uniphier.c
-@@ -29,7 +29,7 @@ struct uniphier_gpio_priv {
- 	struct irq_chip irq_chip;
- 	struct irq_domain *domain;
- 	void __iomem *regs;
--	spinlock_t lock;
-+	raw_spinlock_t lock;
- 	u32 saved_vals[];
- };
- 
-@@ -62,12 +62,12 @@ static void uniphier_gpio_reg_update(struct uniphier_gpio_priv *priv,
- 	unsigned long flags;
- 	u32 tmp;
- 
--	spin_lock_irqsave(&priv->lock, flags);
-+	raw_spin_lock_irqsave(&priv->lock, flags);
- 	tmp = readl(priv->regs + reg);
- 	tmp &= ~mask;
- 	tmp |= mask & val;
- 	writel(tmp, priv->regs + reg);
--	spin_unlock_irqrestore(&priv->lock, flags);
-+	raw_spin_unlock_irqrestore(&priv->lock, flags);
- }
- 
- static void uniphier_gpio_bank_write(struct gpio_chip *chip, unsigned int bank,
-@@ -374,7 +374,7 @@ static int uniphier_gpio_probe(struct platform_device *pdev)
- 	if (IS_ERR(priv->regs))
- 		return PTR_ERR(priv->regs);
- 
--	spin_lock_init(&priv->lock);
-+	raw_spin_lock_init(&priv->lock);
- 
- 	chip = &priv->chip;
- 	chip->label = dev_name(dev);
--- 
-2.43.0
+Yes, the pin, function and EINT tables were converted from the
+MediaTek downstream driver, and I left them in the downstream layout.
+For v2 I'll go through the whole file rather than just converting it:
+merge the per-pin entries where the layout allows, and drop anything
+the upstream core doesn't use.
 
+> Take a look at mt6797 pinctrl (with recently merged changes). It has
+> more readable table.
+
+Thanks, I'll use that style: range initializers for the pull type
+table and pin-name comments on the IOCFG entries.
+
+Thanks,
+Venkat
