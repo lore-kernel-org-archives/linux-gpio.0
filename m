@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797190931;
-	b=aFLvxFnX+X+XTe/9xAnOgZrFv4dRJT1YATbWYcZOa2j0dpKcnwc2CUCvIuPE7KDyhtnF
-	 J0euZG7V9O2yKrpJdZZ04vvUJ+VYN3jstgvezWenGY25+tHHWTsz4XN6WXKnkPinfOJ24
-	 3m+xA1ch0Yqpi6+gczlNMEX76x4x1WvVia+7LrZl0achCEGv2qFcx3utj13GVS5FBrvzk
-	 1c/LOO90ZsXyH/DuW1Xgra1j6LMX1DWNw0I+P7rpWJG+HcKyYkNbjv/2Mca4zdG9cFiz7
-	 zNsgKCrFB6RVMTrVLecSix1xDWUS4vUpTOUe4YMpN0KqyAm8siqVimn082axfpVpacg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797190931;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LKjgDeNaJMTcGvWn1AxuBd3WyHIZNP/XFZTeK2b6A48=;
-	b=XjdQ2ZKMzNsoUg0iS/GuULCjxWy/0FSq5iL6mdhpqA5y1jq1EpHLPhC9/9SFxxSFgk+8
-	 hAD+7rvZTOumvoQfD8oV5nvAVIkzCqrPRBTwsRVCJiX9uygOoZCbgUkaLX+uiUJwa46o8
-	 U+rXNhLvwkfLJjAWXLN2SuJ10x/QVgCLcVH/VPC5AW0UFvAPyrcIS/f4LPUYJ4CI7HLmd
-	 CeheNuZox/WjxgopIdx8CHPQ9QJ3n45yroDRqDj7aUHuO2lfgOFJNkRyuFTuLJ3/H3j4T
-	 xSr3QUxe0XAmLB+aab9rBJw3gyaNfeU274LQiAYWr9im2Gbv7jXZ6o3eT7jN9cNsgeQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l2utCV2z;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797191049;
+	b=HhnNzwZy8MagMBU9TYvzdDXCxAXIc8b9pGBM0owBuYO2/qrQFWdVA8BQ2fQyzl/EQdEg
+	 pZB/hX0ql+xLuGaxEMLcZbGP+kjHyF/VdRhjvK5DQzaBHnRox/l3DtZX1YDkDpMCn7Uq3
+	 RaDYtDrs9N5RoenudaNoy/JqdsUoY4u4ADJ/uBbpim/ygFGeUe4qZW5F+0/r9TTjy5QEU
+	 Tv2b9i6SG/1Z5Gu3SHs2B+3unJmZm1zAa3FMGpSRRZ2S87vl8iL22GGbKNxw8NoDejplZ
+	 Jj5X8Z99SbT2E1sFn3mynrsu3H/hxIZPUQ4iGCd3eyLpGOsdc6UCcqdYVcanY4JEdDg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797191049;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=C54SyIpo974l8+35ChYX0KyWIUlXc39+qbGITD2/K0Y=;
+	b=f3OOpVIWSAZnN3x7o4xniEfzMGk1zMYsTICAoy6CS8RddgjOAIH4+QEluh4heOkW87Ng
+	 qAhPonm/J6MS9R6cz+ItBILF2SeKDTi0S+8K91qMTl6j94OFj8VU4vzKOQgzN8TRTLEao
+	 DciSE+2cUs3w66Oeskd9/4JwnMXlZztpX907ISpZK2XfPbg2dP5inJ1Jks/j23YKLPSq6
+	 vCIH6+rZSY7N7ereHICNNv9Bd9DHuARIVQxF+VsUfCYjfBqg1gGMQc+xda1ePk+OsLEFB
+	 efNjPzDDMWZY8L3t2m0XHVRoi+Hu9VXJ27eBSq6+nYziYbfUjkOOUL/T+voN3HoVIDA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=geJeGvRI;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B0EE606A33A;
-	Sun, 13 Dec 2026 19:42:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1850606A327
+	for <linux-gpio@vger.kernel.org>; Sun, 13 Dec 2026 19:44:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l2utCV2z
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797190931;
-	b=1GoChS8IqfTFSI2yDiEByrxmPYRwmfe7YhJnSxV9E8jlt0qMO63kT7OYfje5ywCa5sr1
-	 Bt6aGpOEfBy7kIsdA2SE//xOjHijUT9W26o9p2akLYz83Qif+IGnWERTGD/a8SmzbyTdH
-	 Iu7RC+VJu6INvO4yifC5vL0Xf4+PaEUspCbHKFqWHAsqqyLgBdm4NQbfFIl4NFhZ80D8Q
-	 bJ2DEVPXi6VdSPJIFwLQdQmoBtSo4o60t0/eYWrkSvb3aWJLMIH/wlTOTZU9pWR73iLAx
-	 yuvcRyHpXGk66OjZxXTuaWAqwgyfmwRJEilfOZKx1FHUSUbNhD0edEgBHehzImqvUvg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797190931;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LKjgDeNaJMTcGvWn1AxuBd3WyHIZNP/XFZTeK2b6A48=;
-	b=Nuw1cgltUrI8kntY8FsUHrpyr/ImGxIxciVl4mI2aH35DWWcw4iyNKgTXApUwjQtcVKu
-	 8Mavl+aadashPJ99hemDPS7Ks7u2iu/fD2M/7gbVZBQh96BLXq8mcTY2m8yoLG0ZK3qYF
-	 0ynZ0eGOEexVZKWMLWqgNPfSO/Mgf2z3tVJvU5IL/vm2DJdlG3Z3LFWxO3EFd8/nCWWPY
-	 0ZnVsmPZDcsczvYfhj/Q7V1R2UhbzzVwzPgKOUlVPr0Yd40wuhAmib/sSubdJr8Nj2BYH
-	 KkG3+EuQpDSfN61PG2w1lJxEiJ82wE1ccTnzqYodxbFYGxq2vzYtyTLz2UYofrh6p/g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A9F471F01567;
-	Sun, 13 Dec 2026 19:42:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=geJeGvRI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F91E1F00936;
+	Sun, 13 Dec 2026 19:44:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797190931;
-	bh=LKjgDeNaJMTcGvWn1AxuBd3WyHIZNP/XFZTeK2b6A48=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=l2utCV2z2JDbyFzmJ7XnNARuDjqkqjKZrZDIAWtYHOAzo7+3Trtmd38HfEtfRp0f5
-	 eagrexJuxU7sjop7dC16uB+qkJSPbCOFCRXCsN6t3ZlR7rILZr/4kykjeNcxa6X6Pj
-	 qU1ctY/oFAufeyZvWkx8or6XVzd1puSi5ibXGGjmlsI4FdRxEYFvGaZBsWtuJcsYnC
-	 6tz8c82CgGm5l+0Hl/LmsfLa9vDLbL+S4yJeYlmTxkQKIUzsp0qiEq8GSApjRtPcAZ
-	 aayiTLKcTkeEpl5+aU6VtFlKC3jfd8excmURbhCbFJ7syqqzC4b1qIHHJjuPN3FpL6
-	 hKbF1ACXRm4jw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 33C625367A;
-	Sun, 13 Dec 2026 19:42:10 +0000 (UTC)
-From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Sun, 13 Dec 2026 22:42:10 +0300
-Subject: [PATCH RFC 2/2] gpio: cs75xx: Request the bank interrupt through
- gpiolib
+	s=k20260515; t=1797191049;
+	bh=C54SyIpo974l8+35ChYX0KyWIUlXc39+qbGITD2/K0Y=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=geJeGvRIFPDt1iPzXykgTQVMOdwHbpoWk4EZAHOx2svIEJJ13kHPAlC5IYglM38zu
+	 LKUUGflpYXsySzM6D4uebOJEH2saWvP2NT9+paLEyWM9A0vGINNSlQHwKYY4iy3e8O
+	 3estJxD2723iDtw2a8KMSBBsc1M2UkCuqZo5teWplvfPJKJo3b9rmVkJznExrPFNMd
+	 GnsmyFtYVoUyd79nPPiqUtCsV3baMYeXzqoIIlC4mIPq6LcYdqO0c+rQc/+zez/7T1
+	 ANp0FFIVaLbKukl9jpdkXNEpIyK93WIPSU5nLn3+zQA3X80FzJ1qtZ8jB4n2JMSWuP
+	 Wg8AdWpxZ7HLA==
+Message-ID: <sashiko-outbox-267202@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 3/4] hte: tegra194: correlate captured timestamps to
+ CLOCK_REALTIME
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Eli Gavril" <eli.gavril@gmail.com>
+Cc: linux-gpio@vger.kernel.org
+In-Reply-To: <20261213193127.2934478-4-eli.gavril@gmail.com>
+References: <20261213193127.2934478-1-eli.gavril@gmail.com>
+ <20261213193127.2934478-4-eli.gavril@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -83,96 +61,118 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-cs75xx-gpio-parent-irq-v1-2-3df4e9476594@gmail.com>
-References: <20261213-cs75xx-gpio-parent-irq-v1-0-3df4e9476594@gmail.com>
-In-Reply-To: <20261213-cs75xx-gpio-parent-irq-v1-0-3df4e9476594@gmail.com>
-To: Linus Walleij <linusw@kernel.org>, 
- Bartosz Golaszewski <brgl@kernel.org>, linux-gpio@vger.kernel.org
-Cc: Thomas Gleixner <tglx@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797190928; l=2401;
- i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=R2ETKsWxbKFHG1y8VWscea2TGItZb7C+Wm/8KTyFGro=;
- b=xDB+lAPaIv1vY8ZyxNH9m7SbT+n9v33Ya4a2bvkmTXDs6ig++xohBpVOWlLwNGNUiwgonTY3/
- NLitw7MOcAZA8yuO84aEffaKaCJQGTiIh5fI48GE3UFeLiPVFe4fuoG
-X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
- pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
-X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
- auth_id=1085
-X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
-Reply-To: filipp.dunsky@gmail.com
-Content-Transfer-Encoding: 7bit
+Date: Sun, 13 Dec 2026 19:44:08 +0000
 
-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] hte: tegra194: tegra_hte_snapshot() assumes physical TSC and
+  fixed rate
+- [Medium] hte: tegra194: tegra_hte_read_fifo() ignores NTP slew and
+  clock steps
+- [Medium] hte: tegra194: integer underflow and rollover bug in
+  realtime_ns math
+- [Medium] hte: tegra194: repeated ktime_get_snapshot_id() in hardirq
+  inner loop
+--
 
-Each CS75xx bank has its own level interrupt and masks all sources
-before registering the GPIO chip. Use the dedicated parent action
-so the IRQ core can wait for a running handler on driver removal.
+commit 537d67cf0bdd764063c85c76c61c30d2a9f47e61
+Author: Eli Gavril <eli.gavril@gmail.com>
 
-Take the IRQ domain directly from the action data, dispatch enabled
-sources and leave parent masking and acknowledgment to the IRQ
-core. Keep the existing edge and level handling on the child IRQs.
+hte: tegra194: correlate captured timestamps to CLOCK_REALTIME
 
-Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
----
- drivers/gpio/gpio-cs75xx.c | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+This commit adds HTE_TS_REALTIME support to the Tegra GPIO GTE driver so
+captured hardware timestamps are correlated to CLOCK_REALTIME using
+ktime_get_snapshot_id() in tegra_hte_read_fifo().
 
-diff --git a/drivers/gpio/gpio-cs75xx.c b/drivers/gpio/gpio-cs75xx.c
-index 7332844448e5..3515bb9cdd77 100644
---- a/drivers/gpio/gpio-cs75xx.c
-+++ b/drivers/gpio/gpio-cs75xx.c
-@@ -190,23 +190,21 @@ static const struct irq_chip cs75xx_gpio_irq_chip = {
- 	.flags			= IRQCHIP_IMMUTABLE | IRQCHIP_MASK_ON_SUSPEND,
- };
- 
--static void cs75xx_gpio_irq_handler(struct irq_desc *desc)
-+static irqreturn_t cs75xx_gpio_irq_handler(int irq, void *data)
- {
--	struct gpio_chip *gc = irq_desc_get_handler_data(desc);
-+	struct irq_domain *domain = data;
-+	struct gpio_chip *gc = domain->host_data;
- 	struct cs75xx_gpio *g = gpiochip_get_data(gc);
--	struct irq_chip *chip = irq_desc_get_chip(desc);
- 	unsigned long pending;
- 	unsigned int offset;
- 
--	chained_irq_enter(chip, desc);
--
- 	pending = readl(g->base + CS75XX_GPIO_INT) &
- 		  readl(g->base + CS75XX_GPIO_IE);
- 
- 	for_each_set_bit(offset, &pending, gc->ngpio)
--		generic_handle_domain_irq(gc->irq.domain, offset);
-+		generic_handle_domain_irq(domain, offset);
- 
--	chained_irq_exit(chip, desc);
-+	return IRQ_RETVAL(pending);
- }
- 
- static int cs75xx_gpio_probe(struct platform_device *pdev)
-@@ -251,7 +249,7 @@ static int cs75xx_gpio_probe(struct platform_device *pdev)
- 
- 	girq = &g->chip.gc.irq;
- 	gpio_irq_chip_set_chip(girq, &cs75xx_gpio_irq_chip);
--	girq->parent_handler = cs75xx_gpio_irq_handler;
-+	girq->parent_irq_handler = cs75xx_gpio_irq_handler;
- 	girq->num_parents = 1;
- 	girq->parents = devm_kcalloc(dev, 1, sizeof(*girq->parents),
- 				     GFP_KERNEL);
-@@ -279,5 +277,6 @@ static struct platform_driver cs75xx_gpio_driver = {
- };
- module_platform_driver(cs75xx_gpio_driver);
- 
-+MODULE_AUTHOR("Fil Dunsky <filipp.dunsky@gmail.com>");
- MODULE_DESCRIPTION("Cortina Systems CS75xx GPIO driver");
- MODULE_LICENSE("GPL");
+> diff --git a/drivers/hte/hte-tegra194.c b/drivers/hte/hte-tegra194.c
+> index a2d17590400fd..8a6b917fb7e1f 100644
+> --- a/drivers/hte/hte-tegra194.c
+> +++ b/drivers/hte/hte-tegra194.c
 
--- 
-2.53.0
+[ ... ]
 
+> @@ -653,6 +654,13 @@ static int tegra_hte_disable(struct hte_chip *chip, =
+u32 line_id)
+>  	return tegra_hte_en_dis_common(chip, line_id, false);
+>  }
+> =20
+> +/* Usable only while the clocksource is the counter the GTE timestamps w=
+ith. */
+> +static bool tegra_hte_snapshot(struct system_time_snapshot *snap)
+> +{
+> +	ktime_get_snapshot_id(CLOCK_REALTIME, snap);
+> +	return snap->valid && snap->cs_id =3D=3D CSID_ARM_ARCH_COUNTER;
+> +}
 
+[Severity: Medium]
+Does checking CSID_ARM_ARCH_COUNTER guarantee that snap.cycles matches the
+physical SoC TSC that the GTE latches?
+
+In arch_counter_register(), clocksource_counter reads CNTVCT_EL0 at EL1 or
+with virtual timer PPIs.  With non-zero CNTVOFF_EL2 under a hypervisor,
+subtracting physical GTE cycles from virtual snap.cycles shifts every
+el.realtime_ns by CNTVOFF_EL2 << tsc_ns_shift instead of failing the reques=
+t.
+
+tegra_hte_snapshot() also never checks arch_timer_get_rate() against
+gs->prov_data->tsc_clkrate_hz before scaling snap.cycles with tsc_ns_shift.
+
+[ ... ]
+
+> @@ -771,6 +787,12 @@ static void tegra_hte_read_fifo(struct tegra_hte_soc=
+ *gs)
+>  				continue;
+>  			el.tsc =3D tsc << tsc_ns_shift;
+>  			el.raw_level =3D tegra_hte_get_level(gs, line_id);
+> +			el.realtime_ns =3D 0;
+> +			if (gs->line_data &&
+> +			    (gs->line_data[line_id].flags & HTE_TS_REALTIME) &&
+> +			    tegra_hte_snapshot(&snap))
+> +				el.realtime_ns =3D ktime_to_ns(snap.systime) -
+> +					((snap.cycles << tsc_ns_shift) - el.tsc);
+>  			hte_push_ts_ns(gs->chip, line_id, &el);
+>  		}
+>  		tegra_hte_writel(gs, HTE_TECMD, HTE_TECMD_CMD_POP);
+
+[Severity: Medium]
+Can FIFO dwell time cause el.realtime_ns to drift under NTP slew or apply
+post-step wall-clock time to pre-step edges?
+
+tegra_hte_probe() honors nvidia,int-threshold up to 256, so events can sit
+in the hardware FIFO before tegra_hte_isr() runs.  Subtracting an unslewed
+cycle delta drifts from the slewed snap.systime by up to 500 us per second
+of residency.
+
+Ignoring snap.clock_was_set_seq and snap.cs_was_changed_seq also lets a
+CLOCK_REALTIME step or transient clocksource switch silently correlate
+pre-step events against post-step time instead of reporting realtime_ns 0.
+
+[Severity: Medium]
+Can this subtraction underflow u64 or mishandle sub-64-bit counter wrap?
+
+ktime_to_ns(snap.systime) returns s64, which is promoted to u64 by the
+unsigned delta.  If CLOCK_REALTIME is negative or smaller than the delta
+(for example, booting without an RTC battery near epoch 0), el.realtime_ns
+wraps near U64_MAX instead of staying 0.
+
+On Tegra194/234 the TSC and arch_sys_counter are 56 bits wide (61 bits at
+1 GHz on Tegra264).  Shifting snap.cycles and tsc before subtracting
+without masking to the counter width jumps el.realtime_ns forward by
+2^61 ns on wraparound, and snap.cycles < tsc wraps into a future timestamp.
+
+[Severity: Medium]
+Should tegra_hte_snapshot() be hoisted out of the inner while (acv) loop?
+
+tegra_hte_read_fifo() runs in hardirq context from tegra_hte_isr() and can
+drain up to 256 FIFO entries with up to 32 simultaneous lines per slice.
+Calling ktime_get_snapshot_id() on every inner iteration repeats the
+tk_core.seq loop, ISB/counter read, and mono/raw conversions unnecessarily.
+
+It can also give slightly different realtime_ns offsets to simultaneous
+edges that share the same hardware tsc.  Taking one lazy snapshot per
+tegra_hte_read_fifo() call (refreshing only if a later entry has
+tsc > snap.cycles) avoids both issues.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213193127.2934=
+478-1-eli.gavril@gmail.com?part=3D3
