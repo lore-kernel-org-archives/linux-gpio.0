@@ -1,61 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797171674;
-	b=hup+J1WvlPe09DvZGNk4caLYWt3KvNcQPgDkiqXOUFDBhMwQmYFnCKX4+bbvMUvgj8CV
-	 YBhqM3NBcAri0lGGwFQ8RCqlmOespdpDAg9Qb2DMmp+Bvm0m+HG5/mIbjg18MklpIU2HV
-	 Rd8sL3EqZJ9HAE63vDfVocAK4wZNDSoEMwLpxOKe/GY58nP0fr0doZtGEtaU+NiILmmNs
-	 TQvBLeX0SFJPu3PfqQ8tXmfz7cgMd2WOfbPwu+kocoxUukxs17TRl1VlYMohIEV+M7McV
-	 EQo/NmTgOWLwC0TLQsqc6G5ASU+vDATv6Sv5i5KXzgz32OeFxRELyIr2TGmJ0MUFlzQ==
+	t=1797172243;
+	b=O1kft5IWNOmZzkbwKyytlUDvOxtiqVuPXbsb1pECcovmFuAXVEd3fyk4nfqZJ73LqMMY
+	 GL2klIKIJlZ6iK6BtD4PMTcEdnR2756XWw5L23fPFzPpMQJUv1ER85p4855vIFTpdIJ4Y
+	 KgOq4/bwLhmXRNEUSFDwUzQlI4fIxwbJ3b+LG0cXiKZxwrq+LDO1onYRDA8+95SGkHGNb
+	 A7tzT5XIVC550Fqkku0UgL8YPq+6U+kCzIA/OPGeh1MiIeS0ENrfw3UHBprORn4liI1H/
+	 WRQJNoED3NrvoodseyCHDIoyOYuVYFIVO8l5mfkOF6JIG4DE1xZUZZhCwWnEypJkd5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797171674;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=0Mb7gY1ZMxfVchQ1pj2811j9OFC9p0hjlJQDZ6jK+eM=;
-	b=QNclppmaIpHvK2pbxr28PfxdjE60MUstvUmVUB8ayOkDV3/piKKIfU5mIQMXqQdbZOMD
-	 Ed8PnF6KDojDVxv3LgJe7qRESycUXjQs4nfdOvuB7d78Pah3QDDPBP9fscqNHxnLdRoSf
-	 Cf3y3XKKDPQ/vBpUh41LaSBrE5mXCSVTzzMrQuWVreKmEL65krlEHWmJ/Cbf8kZ88X49k
-	 8gd5TU0auJ4YY01dsTpDxmpeSMFdZA70iwU4FqzKzuLCFBOxOgH4KHZS3K+nGwumSjvgA
-	 6sXc9DyskYJrMUCHDA5q6iAQ1amVY3MMCCJnxrF3QicNwqW9k0brnNQz9aiW/r5IFHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797172243;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=3Sp1LmDcTq/LEyM3+2JWqsgbDrjhVdocp2d3ueawn+U=;
+	b=IkMzXjcdzMI3aq5CxQoJzyppqoqmqewcG4+pSESrlODb/hQYi/xqPE+qKEyqsvXON6W7
+	 DzIY5W+99Q0OWXdJPwgVIjyq9WFKhwDPXbrN4zfsOXrhAR1FFO4aU7SMzYojeBN9j07zm
+	 pJUsNo9PI7e2rd0H6I+y8LpiYz523A6TXWuf144IeEexoROA/o0hLqV9LXJ4FYivLxDYi
+	 RRRaQtMZiS6z0hQDsgkU7fM+sheo31QDMlmPl+RL91GC+jduJZNfTMW+7jlds2DomTkgm
+	 u4Mxhl5Qs24gf0VaIYNUzbbhwFISW0kaaw5zEMUhG91oxYgtVAffmJs8pvKhNaaAC0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fwHOr+PF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="AEFR8s/U";
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB57C606A32E;
-	Sun, 13 Dec 2026 14:21:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38470606A32C;
+	Sun, 13 Dec 2026 14:30:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38470606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fwHOr+PF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC7B11F00936;
-	Sun, 13 Dec 2026 14:21:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797171674;
-	bh=0Mb7gY1ZMxfVchQ1pj2811j9OFC9p0hjlJQDZ6jK+eM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fwHOr+PFtZHgAaX2fDp79ZdB7KJ5tNF662yAcH18Ohtl3kyI9usdZXhj7T5s+PqjW
-	 WFh1LtRyahBWZPFMJohMdG4/AuteCUmCFwTmMGz3b9B231SCYfC/HJBJ2FMOK3DqCd
-	 1DnD7i/SVOLeRNr0SLG8Oh+mpr88FkWf/af3/qXOBzyId+PfAtSFCkjbgFlSXVMPCq
-	 Zm5S+WGjRM2JHJ10YoPyfe8V7eZuSJ6sr1ADdUoYcELaHydhslU2srF6pLrXQJFzg4
-	 M7xRtKCYRzAmaSYBiq/A6RQ+uZ59FJzm0ktCGs5qdvS/gZMjmb0KHtlywqZa3pZz6J
-	 KtS6r02NGNOlQ==
-Date: Sun, 13 Dec 2026 14:21:07 +0000
-From: Lee Jones <lee@kernel.org>
-To: Linus Walleij <linusw@kernel.org>
-Cc: Bartosz Golaszewski <brgl@kernel.org>,
-	Janusz Krzysztofik <jmkrzyszt@gmail.com>,
-	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 5/9] gpiolib: Avoid undersized array bitmap in set
- fastpath
-Message-ID: <20261213142107.GA4353@kernel.org>
-References: <20261208143729.732005-1-lee@kernel.org>
- <20261208143729.732005-6-lee@kernel.org>
- <CAD++jLndicBW0MWF+=pun8xTW09bUX2re2C+E87BnO48gZOLeg@mail.gmail.com>
- <20261211084748.GD49569@kernel.org>
- <20261211084934.GE49569@kernel.org>
- <CAD++jL=ijCqCY4wQSjdWU=iee8+FS+kLUfRZo6i5yP+XdMzQQw@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AEFR8s/U
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797172243; x=1828708243;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=3Sp1LmDcTq/LEyM3+2JWqsgbDrjhVdocp2d3ueawn+U=;
+  b=AEFR8s/UAODoaz20/zQIYcUU3Xgbrznyybphe6Wudo3XHzSf+X5GPK58
+   1nWwzMau58hY+xcC2xD7MEfhRAvioszIGJkxCiLbChjRgLyhw9RSm4wOa
+   LzyN5MiUvU5ElHJaJS24EsXtDm7jLeLK875Cj87MB+2NtN14eaYKSME08
+   XhQvofAntR2xuYTbeO5jJ2NzYBJS/BpX1aTWVl9WMZCIdwp0M+6PqMUeW
+   u/OcQmsxutB+uPiPrpmrpBwFP1pD2soH+AWwt8t4KX5J3t+sVrWK0YfI/
+   L+9tywmybMKD33/d34ujHDZD9AELDbxAVj1jc9LnU+ct8B+jEVk/q3+3c
+   A==;
+X-CSE-ConnectionGUID: rOxvQmPTRFiizsR65arLBg==
+X-CSE-MsgGUID: McSEWvFHRd+LcFxQF4PAnA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6061346"
+X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
+   d="scan'208";a="6061346"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 06:30:42 -0800
+X-CSE-ConnectionGUID: J5jD3HfTQ+u8HRM7E36+Xg==
+X-CSE-MsgGUID: /tZ6Q0UCTgmYRDPnrc4g7A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
+   d="scan'208";a="16462650"
+Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.96])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 06:30:40 -0800
+Date: Sun, 13 Dec 2026 16:30:37 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Theodore Winterbottom <TheodoreWinterbottom20661@outlook.com>
+Cc: "linux-acpi@vger.kernel.org" <linux-acpi@vger.kernel.org>,
+	"linux-gpio@vger.kernel.org" <linux-gpio@vger.kernel.org>,
+	"rafael@kernel.org" <rafael@kernel.org>,
+	"lenb@kernel.org" <lenb@kernel.org>,
+	"mika.westerberg@linux.intel.com" <mika.westerberg@linux.intel.com>,
+	"andy@kernel.org" <andy@kernel.org>
+Subject: Re: [BUG] ACPI: Persistent GPE 0x6F interrupt storm on ASUS N6506MJ
+ (Meteor Lake), two pending GPIO SCI sources
+Message-ID: <ax6sDfTWg6xmFj29@ashevche-desk.local>
+References: <BY5PR12MB5511DCDA81590EB57E7F9F40F9512@BY5PR12MB5511.namprd12.prod.outlook.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -65,32 +83,32 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAD++jL=ijCqCY4wQSjdWU=iee8+FS+kLUfRZo6i5yP+XdMzQQw@mail.gmail.com>
+In-Reply-To: <BY5PR12MB5511DCDA81590EB57E7F9F40F9512@BY5PR12MB5511.namprd12.prod.outlook.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Fri, 11 Dec 2026, Linus Walleij wrote:
+On Sun, Dec 13, 2026 at 09:07:35AM +0000, Theodore Winterbottom wrote:
 
-> On Fri, Dec 11, 2026 at 9:49 AM Lee Jones <lee@kernel.org> wrote:
-> > [...]
-> >
-> > > > You get the picture.
-> > > >
-> > > > Something tells me this is easier to read and maintain.
-> > > >
-> > > > Could you fix it like this?
-> > >
-> > > Sure thing, brother!  Leave it with me.
-> >
-> > Now the question is; would whoever is going to apply this like a
-> > full-set respin, or just this one?
-> 
-> Bartosz does the application so it's up to him, but I think
-> it's hard to keep track of split patch series so I'd just resend it
-> all.
+> I am investigating a persistent ACPI GPE 0x6F interrupt storm on an ASUS
+> Vivobook Pro 15 N6506MJ. I have narrowed the issue down to two pending and
+> enabled GPIO events that the firmware's routing logic maps to GPE 0x6F.
+> I would appreciate assistance from the ACPI and Intel pinctrl maintainers in
+> determining the underlying cause and whether a safe kernel-level workaround
+> is feasible.
 
-Got it, thanks both.  Wilco.
+Isn't this the same that was reported earlier
+https://lore.kernel.org/linux-gpio/CANRTNrMwu27kejOB=G3XoTKHuD5wbwvjymyEmThWB_zFkBH6Sg@mail.gmail.com/
+?
+
+The patch is available in my tree
+8e5ea87931e7 ("pinctrl: intel: Mask and clear interrupts before requesting the IRQ")
+(in the browser you can get it here https://git.kernel.org/torvalds/c/8e5ea87931e7)
+and will be passed to v7.5-rc1.
 
 -- 
-Lee Jones
+With Best Regards,
+Andy Shevchenko
+
+
