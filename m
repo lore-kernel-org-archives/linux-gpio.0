@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797181196;
-	b=XNW1Ho0behYlpoY6d73O3J1W2896AOxyqG5kPNk7K4ucCDEI0rZ4meKhIGbtlIfa5eJu
-	 sGY5JHGJNgt+LG/xiZQ942Fiig4s2+Gxjz7kk8s+3MLsSoaZfek6Y3wnVJ2XAlksp+M3i
-	 1vVcFEJ0RMt1/ic7K452e6Ml8dYxci74urod0dz1YimNV9AaP2D0FkAfw4Hucocfu+xQA
-	 D+pcMNPCye5nMBLvnLUsFyDTgRAcwU0jF8rl4wES/pxdGQq6j8WORuPd+2oA2NjEQPQ3C
-	 o9NynMQ7nAyuZjxINQNNj5hoBpiPjYXhktJ4z8JtwM1BMvds+j6bP+K+LtXIi1MtEww==
+	t=1797181771;
+	b=mjmzgCM3LpU9tlsEgHvYgaPgNyiEreKr1TwIRzQyWUXGUngbtngYniBIjShzR09KnWwa
+	 31VbyKoNndSdgxIaGisVD01I295/7w6jxZus4ukCdfX00bqJzOPKfUUSyq/0ysOYiS8yK
+	 +T5QrDuS08nE1UwiByL+UMEe+5cidVk5PU4aflY1Gal0Jq2FWdRroJUqyrWpcmFmK7PbR
+	 NRx/DtTgKsXpAdYAxNpzUpR6y+opoXCHQBDCwmdcagRFI9f+pqLUvefMwqm3/gQLQ6iLN
+	 M6WOR5n+bhcgfknhXcURn6H5HamEsNAesshToNfqd6qaNUaBRuYbbeWrAEwahtcMXNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797181196;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797181771;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=1I1itJWCl9E7lpfj/u9q5UqdS0w40W9lqg5hgywz0IM=;
-	b=f4dL8pX1fsbOTmphgbJ05kI+8Xa84dt84vgvt9UAPLXFP3KHC9oG/scl0FWYcBcEOu8T
-	 SkyDL/BnzKca9cgxFWF37ZhQYS/ss7qtdTi77I2Y72PdnsV1GVnBLbZ4WCuXHMwrq6Fkj
-	 aq8Gxjj04ZrenZW4jhmaKiU7mBt/81DbT2nZnvCv+1H4Pxyn+ddYbk3U/252pOJaULW3+
-	 wMLPMT/wE6hpw3eN1VxPZcBaV0t5K+Hc2tZ6cyjHAwhB9Yc7rho0hZve73WYgBjm/8lAC
-	 W1XQZ05xhqJ6IC/InGlqk00W+gr732Y5tgVbNdx9qPCOe1QzhqD8SnyzAzTJMjlSDGw==
+	bh=MvxlFIoda4PTgKLWVD/RGlxc9QR19ov2LbeO2ycIXh4=;
+	b=v9+ZeYfC3W+0uvwvXI0fdRb38isnrTMx2vO7B3mGyiYsUbwSy4SE76bXB3Kw6wtFxbLY
+	 6wI+MjH28zSRWwOJizxfWxRHtyvrKgVK9Ds6Hjl8PUuwx+X4NOCsfaJ8XjcXaL0QZOhMJ
+	 hyid6jjSQRKwneUkViCyXrlQTDIwtEe4PEQC1/WFs/x2yDPkqnsyJp4V+8HF1koa/NbqP
+	 ptaH0tkM0uf0wLyU2iD2+/EZk2u4QeAicboMHrtUh0270cxrU+ugUhZIjh+DPbEHe3OvL
+	 MFfGGSBF7BoONbRUkcCecgbUuB0OtbGgLSfx4Rt0jeSS1zEvQAKhV/kpd9Q1OqugjJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vj64fdLK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nG2JjueL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DD9B606A31D
-	for <linux-gpio@vger.kernel.org>; Sun, 13 Dec 2026 16:59:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 493AD606A327;
+	Sun, 13 Dec 2026 17:09:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vj64fdLK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25CFD1F01562;
-	Sun, 13 Dec 2026 16:59:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nG2JjueL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E39D51F01566;
+	Sun, 13 Dec 2026 17:09:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797181196;
-	bh=1I1itJWCl9E7lpfj/u9q5UqdS0w40W9lqg5hgywz0IM=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=Vj64fdLKpXgTNlJuABusMfsIrCqpKge0+b0qo0m+sVrlNyzKyKPntIuWKevVvBqKi
-	 ulOr1BK9rtIu1D0WODuL8Sn2Ho7nTaivKpbBMVCUrauxPRdQw0ION+OC05/Sjr/t2y
-	 0ILA9Tqcw/WpfJU/+FZbrQ09g6mUf3lnqHhhJgBt0ohZ1Y+xPycFj004AOXJKWHrGv
-	 QUDJBjGVZPVZv7Prguf9CElnMTDmAdQRos+Iy5yP4NNmGkszB1st2cttAXjtCZYufz
-	 TMcd9kE9dFZJHdmYgeXrABIjyAcJk4a6x+u4CDARvPUNhNZaVAONV2PgTJFdT707dF
-	 SiyfzR8BUg4+A==
-Message-ID: <sashiko-outbox-267012@kernel.org>
+	s=k20260515; t=1797181771;
+	bh=MvxlFIoda4PTgKLWVD/RGlxc9QR19ov2LbeO2ycIXh4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nG2JjueLkmE+E6VxsCFWRQbMoQB4ZrPpxK03H4EWq7GEwIcy4lsk0cKqFcEVLdB3o
+	 APGrVH9CQoO2QG0Jx+Leitcg58DAL/EHt06gYMicMlvpadQF0y6cvEOjw1bH7oEDU1
+	 ZCF1L6nwBjjh7J/hQOovX8DszC4R3UetT+GJ1gtp63PpRZ5NLb+NPM6nnBcB4swPL5
+	 vxdORSMf5elyTBq9PtOQruY3Q+3KeMnb1X6iiL+a067kXDJiNDBAcMYws0cr8Nu649
+	 /f1CdA/m70LxUNxpaIiwc5c/SFDUAf5nWRxe+Tb6/Wqxur7qSbxS/LCCDCY3CxjWSW
+	 rdOnMzH60tx/g==
+Message-ID: <sashiko-outbox-267042@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/9] gpio: mvebu: Clear and synchronise chained IRQ
- handlers on unbind
+Subject: Re: [PATCH v2 1/3] dt-bindings: pinctrl: mediatek,mt6895-pinctrl:
+ Add MT6983
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lee Jones" <lee@kernel.org>, linux-gpio@vger.kernel.org
-In-Reply-To: <20261213164134.3360665-4-lee@kernel.org>
-References: <20261213164134.3360665-1-lee@kernel.org>
- <20261213164134.3360665-4-lee@kernel.org>
+To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
+Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261213-aries-pinctrl-v2-1-73445c27e3f6@yahoo.com>
+References: <20261213-aries-pinctrl-v2-0-73445c27e3f6@yahoo.com>
+ <20261213-aries-pinctrl-v2-1-73445c27e3f6@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
@@ -60,103 +61,58 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 16:59:55 +0000
+Date: Sun, 13 Dec 2026 17:09:30 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] gpio: mvebu: chained handler detach races with
-  chained_irq_exit()
-- [Medium] gpio: mvebu: unlocked mask writes leave stale mask_cache_priv
-  on unbind
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] dt-bindings: pinctrl: mt6895: missing minItems breaks MT6983
+  gpio-line-names
 --
 
-commit 1ee9a9ce0104276e1e94aab3a2deaaac6ab56af7
-Author: Lee Jones <lee@kernel.org>
+commit bf5d97d61bd048d10d03d144c574b37f62646931
+Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-gpio: mvebu: Clear and synchronise chained IRQ handlers on unbind
+dt-bindings: pinctrl: mediatek,mt6895-pinctrl: Add MT6983
 
-This commit factors out mvebu_gpio_mask_irqs() and registers a devm cleanup
-action to mask GPIO interrupts, detach the chained bank IRQ handlers, wait
-for in-flight handlers with synchronize_rcu(), re-mask the GPIO interrupts,
-and clear handler_data on unbind or probe error.
+This commit adds the mediatek,mt6983-pinctrl compatible to the MT6895 pin
+controller binding and limits its gpio-line-names property to 245 entries.
 
-> diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
-> index 4273d0957cd8c..8fed5ba8fe29c 100644
-> --- a/drivers/gpio/gpio-mvebu.c
-> +++ b/drivers/gpio/gpio-mvebu.c
-> @@ -1218,6 +1218,72 @@ static void mvebu_gpio_remove_irq_domain(void *dat=
-a)
+> diff --git a/Documentation/devicetree/bindings/pinctrl/mediatek,mt6895-pi=
+nctrl.yaml b/Documentation/devicetree/bindings/pinctrl/mediatek,mt6895-pinc=
+trl.yaml
+> index e3ecfffc084ec..01bbb23ddc741 100644
+> --- a/Documentation/devicetree/bindings/pinctrl/mediatek,mt6895-pinctrl.y=
+aml
+> +++ b/Documentation/devicetree/bindings/pinctrl/mediatek,mt6895-pinctrl.y=
+aml
 
 [ ... ]
 
-> +static void mvebu_gpio_remove_chained_handlers(void *data)
-> +{
-> +	struct mvebu_gpio_chip *mvchip =3D data;
-> +
-> +	mvebu_gpio_mask_irqs(mvchip);
-> +
-> +	for (unsigned int i =3D 0; i < ARRAY_SIZE(mvchip->bank_irq); i++) {
-> +		if (mvchip->bank_irq[i] > 0)
-> +			irq_set_chained_handler(mvchip->bank_irq[i], NULL);
-> +	}
-> +
-> +	/* Wait for any in-flight hardirq chained handlers to complete. */
-> +	synchronize_rcu();
+> @@ -168,6 +171,16 @@ required:
+>    - '#gpio-cells'
+>    - gpio-ranges
+> =20
+> +allOf:
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          const: mediatek,mt6983-pinctrl
+> +    then:
+> +      properties:
+> +        gpio-line-names:
+> +          maxItems: 245
 
 [Severity: Medium]
-Can an in-flight mvebu_gpio_irq_handler() re-unmask the parent bank IRQ
-after irq_set_chained_handler(..., NULL) masks it?
+Does this make gpio-line-names unsatisfiable for mediatek,mt6983-pinctrl?
 
-irq_set_chained_handler(irq, NULL) masks the parent bank IRQ, drops its PM
-reference via irq_chip_pm_put(), and installs handle_bad_irq without waiting
-for running handlers.  On Armada XP (MPIC) and MV78200 (orion-intc), the
-parent irq_chip lacks irq_eoi, so chained_irq_exit() calls chip->irq_unmask=
-():
+Top-level properties.gpio-line-names sets maxItems: 247 without a minItems
+value, so dtschema infers minItems: 247.  When combined with maxItems: 245
+here, any MT6983 devicetree that defines gpio-line-names fails dtbs_check.
 
-CPU0                                 CPU1
-mvebu_gpio_remove_chained_handlers()
-                                     mvebu_gpio_irq_handler()
-                                       ... (unmasks asserted level line)
-  irq_set_chained_handler(..., NULL)
-    mask_ack_irq(desc)
-    irq_chip_pm_put(...)
-    desc->handle_irq =3D handle_bad_irq
-  synchronize_rcu()
-                                       chained_irq_exit(chip, desc)
-                                         chip->irq_unmask(...) <-- unmasked
-                                     handle_bad_irq() <-- loops on bank IRQ
-
-Because mvebu_gpio_remove_chained_handlers() never re-masks the parent bank
-IRQ after synchronize_rcu() and handle_bad_irq() does not mask it in
-hardware, an asserted level line re-enabled by the in-flight handler can
-trigger a hardirq storm that stalls synchronize_rcu().
-
-Even without an asserted line, the parent bank IRQ stays unmasked in
-hardware out of sync with genirq state.  On FastEOI parent controllers such
-as A8K GIC, chip->irq_eoi() also runs after irq_chip_pm_put().
-
-> +
-> +	/*
-> +	 * Re-mask GPIO interrupts in case an in-flight handler unmasked a
-> +	 * level interrupt before synchronize_rcu() completed.
-> +	 */
-> +	mvebu_gpio_mask_irqs(mvchip);
-
-[Severity: Medium]
-Does calling mvebu_gpio_mask_irqs() without gc->lock or clearing
-ct->mask_cache_priv allow child IRQ callbacks to re-enable masked GPIO line=
-s?
-
-mvebu_gpio_remove_chained_handlers() runs while mvchip->domain and its
-irq_chip callbacks are still live.  Each mask/unmask callback updates one
-bit in ct->mask_cache_priv under gc->lock and writes the full cache back to
-hardware, so irq_remove_generic_chip() re-enables stale lines per pin.
-
-In addition, synchronize_rcu() does not wait for threaded child IRQs or
-concurrent enable_irq()/free_irq() callers.  On MV78200 and Armada XP, mask
-writes target only the current CPU, so a callback running on another CPU can
-leave that CPU's per-CPU mask register unmasked after unbind.
+Adding an explicit minItems to the top-level gpio-line-names property (such
+as minItems: 1, or minItems: 245 with an else branch for MT6895) would
+avoid the conflict.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213164134.3360=
-665-1-lee@kernel.org?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-pinc=
+trl-v2-0-73445c27e3f6@yahoo.com?part=3D1
