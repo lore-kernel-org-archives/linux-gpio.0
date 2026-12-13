@@ -1,57 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797191219;
-	b=I4Ah+hyPwEwRusOY2WINKrzfKBBy46GkKJiBowkcpdJaVrSzWLOlb4xGUDs/0XRRqnTz
-	 GFDnJfvg+UDPme4dvQNqbP+0adMh1YqWs9Qq+LVk/Mu/b5mVdTbJsZe+xZakBPznRohHj
-	 LtktX6GC3u+5EPDqEJDuvqmzepF080L4lJj2Naz6/FcvAmXKmBtw14W/AVdRyf1SnWFJP
-	 gkLIgmvjBaIzdBeLgmQ45tlRqNXMeF+TQ9Ld+mshdhwnHM7UOKjWy8YrQg9zPlOdJuSWX
-	 jay0j6vl7SIL6oNZq8jDkud0jsBlnau07TnX4k1Aw+uZl6HdYuyMWEffbPu5dfdCN4Q==
+	t=1797193470;
+	b=LqktipaFb05I3OT6b40HhH1H1zP+yejKd1K60HrFxqtUK82AyU4WKPqFg0y8fmpI+LKt
+	 CGZ5/pPf7eKYLaEMYQQZ5tTcMW+PeskMvL0OAqk7BewET0/eHh86+P3+31l56bbSHofPb
+	 6/zf7iOwwqYEIF7znfK+jQSji/V9IwyvySSqGMrx86EFnpAcnCaKBnXQeaYIUoLV4Dnv1
+	 EGdPGn7zmnA02dPluNdsVau+77nTArZkUZLYMm7WmoEQetDfbGxvJoyBnwhguhRq+T/Bs
+	 hAvJdhIpaB52WBR7LVyuS0xldRJGf/ZivPWbSsmBEXwUF2QxLv1/4A8Y/iDWPzEJFPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797191219;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=oOnHdJhr3sNmet//US6DbXZzGpG9Uq8M9Qy98eWiZ4M=;
-	b=F8YjS0XAcGeiEbv0k3rWkMJUdBzx9OLWCm45wZhHdsHALPqf8n/zX1TD35PZ4osmfWcO
-	 2gNXX1CelQwz/MDI/WFr3v/8lypDLt13uFnfdlREJEhuI2m4YWWvqralq1KGnf9gJkpa+
-	 xMmd5D/jx4IkJGnsZnrZHfb4v3jpZK1O0IcWZOeNTaMz7A5+IXAsRKGYLPFD2eTfOXdDj
-	 2Q5gIIFWiTDlNlBdqRCv6eGjTNuUYJt6qWgZ2d5Z4rSc0sAC4fpDMGDlT2scaCVHkIV7t
-	 eN8knLn5jVLXh4Wx+/zgyfFh37gGUc/xEpAP7bf8b2HJd30fTLYdeDATM0A1RBE4O2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797193470;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-WP-MailID:X-WP-AV:X-WP-SPAM;
+	bh=ktjBZ4qabB0I3WXtTaU51I64n/d2aE7/HkXY62DkA8c=;
+	b=L0IOgAQOiQGAksy0X/UYetWuULIyAhFsODULBwxR20BfOtnbw/Uf21QhiE/WT4nvvOXG
+	 ecmyQkryUzRW1RFpGFIOV7yFDj0dtTX9EYkqiHg8yYGfOsagyh4X9tTWrISQlpH8pn7FO
+	 Jn/j2+inY8izADBAtWL880eFGxWC6IoHvzGOspDWrUOEQrsYSOy7X5vx92a05PkTrO2RK
+	 s0Y2HN0ZqXbXa5f6fUWFXNLC+gGZDM9ojwe7TlNwzC7SgeLr0hKqY7WUBx5/xjE5pYuG8
+	 FTIWNlnz1sVi+JcngIvepFpsgBKvGJKCFXz9Wib0cCDiNjizf4PdZRXihvyWIrzzpTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ks8RBK9o;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=wp.pl;
+	spf=pass smtp.mailfrom=wp.pl;
+	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=Mr2iQ6ZQ;
+	arc=none smtp.remote-ip=212.77.101.10
+Received: from mx3.wp.pl (mx3.wp.pl [212.77.101.10])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00D8B606A31D
-	for <linux-gpio@vger.kernel.org>; Sun, 13 Dec 2026 19:46:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D4F5606A31D
+	for <linux-gpio@vger.kernel.org>; Sun, 13 Dec 2026 20:24:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D4F5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ks8RBK9o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8D2E1F00936;
-	Sun, 13 Dec 2026 19:46:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797191218;
-	bh=oOnHdJhr3sNmet//US6DbXZzGpG9Uq8M9Qy98eWiZ4M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ks8RBK9oumLCIcUjf+udPY6uRa3KaFJrmPY121wiqwp5Wf3QGp+ssmMmtn2Pcyxij
-	 hs6Ku6GPTMscUrsySeD9RcjVCrbgD0Ow1rcp2W9vkOW+UzTFnxLLwbgnzDfHs30lk2
-	 OH5Wv69QFMNfhPb7QmxwwsixQrNv67oHLZHjd6Uv9TUhm9XUmA0KWJwtC2ihp+P6L6
-	 S5y/u+UVhTxjJl7/8qT5SdETW0TdBgzhe6+u3vmzQRDUI+TiOEjzWvFkSJGIB8C5q0
-	 uasJ6qk3bjFGbQyXCtjQrMaiId8cxQ7C1rM9YbLoHWeK5TNYgATnLEhM5eIJ10P7KW
-	 DWSM6f/NE116A==
-Message-ID: <sashiko-outbox-267203@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/6] hte: tegra194: drop timestamps captured before a
- GPIO line is enabled
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Eli Gavril" <eli.gavril@gmail.com>
-Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261213192910.2934104-4-eli.gavril@gmail.com>
-References: <20261213192910.2934104-1-eli.gavril@gmail.com>
- <20261213192910.2934104-4-eli.gavril@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=Mr2iQ6ZQ
+Received: (wp-smtpd smtp.wp.pl 38478 invoked from network); 13 Dec 2026 21:24:20 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
+          t=1797193461; bh=ktjBZ4qabB0I3WXtTaU51I64n/d2aE7/HkXY62DkA8c=;
+          h=From:To:Subject;
+          b=Mr2iQ6ZQ0/vX9BXa/fPHv1K79cFPPswjGi9R7SyzxBJs+QQWt60Oo0jaO7T+Ws6W3
+           uSPq1fU1oqrxdDf5fhEmNLQi1/JL2BtzPJdtWtlQAhEzSVEwLImwarUsMsqawtJfsl
+           Ji7XUE/QMpfxpcyy5SGZOkUc5AObl0ZAh7H5PsWVTgLfxa9FBFyV4+x9w879VVbn0W
+           1KrGg9dkM//rmDnv6k23GsyQCXN6+y8VykUPrYmphqh83tOd3/ThzvvU1RtO3n1CGe
+           CX7TGUFYdjldcH9ijYDcdjULNjqD0+6SprjHTji2Ua3AgyuzupPBIFGV2sIG+DekuT
+           q1XppjDBMgDHA==
+Received: from abajkowski.lan (83.24.124.80.ipv4.supernova.orange.pl [83.24.124.80])
+          (envelope-sender <olek2@wp.pl>)
+          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP
+          for <linusw@kernel.org>; 13 Dec 2026 21:24:20 +0100
+From: Aleksander Jan Bajkowski <olek2@wp.pl>
+To: linusw@kernel.org,
+	brgl@kernel.org,
+	gregd72002@gmail.com,
+	olek2@wp.pl,
+	linux-gpio@vger.kernel.org
+Subject: [PATCH] gpio: stp-xway: properly mask reserved gpio on ar10 and grx390
+Date: Sun, 13 Dec 2026 21:20:41 +0100
+Message-ID: <20261213202409.1152181-1-olek2@wp.pl>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -61,148 +66,43 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 19:46:58 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-WP-MailID: 9fc9b789cc804a59098ea8d597b11d0a
+X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
+X-WP-SPAM: NO 0000001 [QdKX]                               
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] hte: tegra194: tegra_hte_resume_early() restores TETEN
-  without updating en_tsc
-- [Medium] hte: tegra194: arch_timer_read_counter() virtual counter
-  mismatches GTE TSC
-- [Low] hte: tegra194: tegra_hte_disable() omits synchronize_irq() for
-  in-flight ISR
-- [Low] hte: tegra194: unflushed gpio_aon MMIO write before en_tsc
-  capture
---
+Expand the reserved gpio mask to u32. In the ar10 and grx390 families, bits
+8–10 and 17–19 may also be masked. u8 is not sufficient here.
 
-commit a773cc79761f3b693ed6d1fa4f3ebcfbb661cd7a
-Author: Eli Gavril <eli.gavril@gmail.com>
+Fixes: 329afb94e005 ("gpio: stp-xway: automatically drive GPHY leds on ar10 and grx390")
+Signed-off-by: Aleksander Jan Bajkowski <olek2@wp.pl>
+---
+ drivers/gpio/gpio-stp-xway.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-hte: tegra194: drop timestamps captured before a GPIO line is enabled
+diff --git a/drivers/gpio/gpio-stp-xway.c b/drivers/gpio/gpio-stp-xway.c
+index 477f956844eb..02f1e541558a 100644
+--- a/drivers/gpio/gpio-stp-xway.c
++++ b/drivers/gpio/gpio-stp-xway.c
+@@ -88,7 +88,7 @@ struct xway_stp {
+ 	u8 phy2;	/* 3 bits can be driven by phy2 */
+ 	u8 phy3;	/* 3 bits can be driven by phy3 */
+ 	u8 phy4;	/* 3 bits can be driven by phy4 */
+-	u8 reserved;	/* mask out the hw driven bits in gpio_request */
++	u32 reserved;	/* mask out the hw driven bits in gpio_request */
+ };
+ 
+ /**
+@@ -152,7 +152,7 @@ static int xway_stp_request(struct gpio_chip *gc, unsigned gpio)
+ {
+ 	struct xway_stp *chip = gpiochip_get_data(gc);
+ 
+-	if ((gpio < 8) && (chip->reserved & BIT(gpio))) {
++	if (chip->reserved & BIT(gpio)) {
+ 		dev_err(gc->parent, "GPIO %d is driven by hardware\n", gpio);
+ 		return -ENODEV;
+ 	}
+-- 
+2.55.0
 
-This commit records a per-line counter cutoff when enabling or disabling a
-GPIO line in the Tegra194 HTE driver so that tegra_hte_read_fifo() drops
-spurious timestamps generated by register writes, and synchronizes the GTE
-IRQ on line release.
-
-> diff --git a/drivers/hte/hte-tegra194.c b/drivers/hte/hte-tegra194.c
-> index dea5f9e790059..d77588851cba7 100644
-> --- a/drivers/hte/hte-tegra194.c
-> +++ b/drivers/hte/hte-tegra194.c
-
-[ ... ]
-
-> @@ -609,7 +611,23 @@ static int tegra_hte_en_dis_common(struct hte_chip *=
-chip, u32 line_id, bool en)
->  		val =3D val | (1 << line_bit);
->  	else
->  		val =3D val & (~(1 << line_bit));
-> +	/*
-> +	 * Writing to the enable register can make the GTE capture a timestamp
-> +	 * for the line. tegra_hte_read_fifo() drops timestamps <=3D en_tsc, so
-> +	 * U64_MAX drops all of them until an enable sets the cutoff below.
-> +	 */
-> +	if (gs->line_data)
-> +		WRITE_ONCE(gs->line_data[line_id].en_tsc, U64_MAX);
->  	tegra_hte_writel(gs, reg, val);
-> +	if (en && gs->line_data) {
-> +		/*
-> +		 * Flush the write to the GTE, then take the cutoff from the
-> +		 * system counter, which the GTE timestamps with.
-> +		 */
-> +		tegra_hte_readl(gs, reg);
-
-[Severity: Low]
-Does this readback flush the earlier GPIO controller write from
-tegra_hte_request()?
-
-tegra_hte_request() calls gpiod_enable_hw_timestamp_ns() ->
-tegra186_gpio_en_hw_ts(), which performs a posted writel() to
-TEGRA186_GPIO_ENABLE_CONFIG in the separate gpio_aon peripheral without
-reading it back.  On ARM64 Device-nGnRE mappings, reading HTE_SLICE0_TETEN
-from hte_aon does not guarantee that the gpio_aon write has completed.
-
-If the gpio_aon write takes effect after arch_timer_read_counter() is
-sampled and triggers a transition on the GPIO-to-GTE signal, the GTE will
-stamp it with tsc > en_tsc and tegra_hte_read_fifo() will deliver the
-spurious event.
-
-> +		WRITE_ONCE(gs->line_data[line_id].en_tsc,
-> +			   arch_timer_read_counter());
-> +	}
-
-[Severity: Medium]
-Can arch_timer_read_counter() return a different counter domain from the
-GTE hardware TSC?
-
-In drivers/clocksource/arm_arch_timer.c:arch_counter_register(),
-arch_timer_read_counter reads the virtual counter CNTVCT_EL0 whenever
-Linux boots at EL1 without hyp mode or uses a virtual PPI, whereas the GTE
-latches the physical SoC TSC (CNTPCT_EL0).
-
-When CNTVOFF_EL2 is non-zero, comparing raw physical GTE timestamps against
-en_tsc either fails to drop spurious enable timestamps or silently drops
-all real GPIO edges.
-
-> =20
->  	spin_unlock(&gs->sl[slice].s_lock);
-
-[Severity: Medium]
-Should tegra_hte_resume_early() also update en_tsc when restoring
-HTE_SLICE0_TETEN?
-
-tegra_hte_resume_early() restores HTE_TECTRL and writes gs->sl[i].r_val
-directly to HTE_SLICE0_TETEN for every slice without setting en_tsc to
-U64_MAX first, flushing the write, or refreshing en_tsc for re-enabled
-GPIO lines.
-
-If the system counter keeps running across suspend, a spurious timestamp
-captured during resume exceeds the stale pre-suspend en_tsc and is
-delivered as a phantom edge.  If the counter resets across suspend, the
-stale en_tsc silently drops real post-resume GPIO edges until the counter
-catches up.
-
-[ ... ]
-
-> @@ -687,7 +705,12 @@ static int tegra_hte_release(struct hte_chip *chip, =
-struct hte_ts_desc *desc,
->  		gs->line_data[line_id].flags =3D 0;
->  	}
-> =20
-> -	return tegra_hte_en_dis_common(chip, line_id, false);
-> +	ret =3D tegra_hte_en_dis_common(chip, line_id, false);
-> +	/* wait for a handler that accepted a timestamp before the disable */
-> +	if (!ret)
-> +		synchronize_irq(gs->hte_irq);
-> +
-> +	return ret;
->  }
-
-[Severity: Low]
-Does tegra_hte_disable() also need synchronize_irq(gs->hte_irq)?
-
-tegra_hte_disable() only calls tegra_hte_en_dis_common(chip, line_id,
-false) and returns without waiting for an in-flight handler.
-hte_ts_dis_en_common() invokes ops->disable() in sleepable context with
-ei->slock released, so a disable followed by a re-enable can race with
-tegra_hte_read_fifo():
-
-CPU0 (hte_irq)                     CPU1
-tegra_hte_read_fifo()
-  tsc > READ_ONCE(en_tsc)
-  tegra_hte_get_level()
-                                   hte_disable_ts()
-                                     tegra_hte_disable()
-                                       en_tsc =3D U64_MAX; clear TETEN
-                                     set_bit(HTE_TS_DISABLE, ...)
-                                   hte_enable_ts()
-                                     tegra_hte_enable()
-                                     clear_bit(HTE_TS_DISABLE, ...)
-  hte_push_ts_ns()  <-- delivers stale pre-disable timestamp
-
-Because HTE_TS_DISABLE is clear again when CPU0 enters hte_push_ts_ns(),
-the consumer callback receives the stale pre-disable timestamp.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213192910.2934=
-104-1-eli.gavril@gmail.com?part=3D3
