@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797180127;
-	b=GolRyOMC/htQ08FQt45QWE16Z5fQnhWKJxGwbXjvidNa0kQcTeoiVUjXx046HCJc+Y9S
-	 fuVlajrW4OSWEmLv/HeViI7rh35r5ge/7svynckAwwQTU/CpebN4Yyq8GWagJ0XnunTci
-	 IA43PZ9uwlqwMEBypCzl4OA1ctulpI0VGHz4CRbkpPiQHZa4gn4fV3Ip/DA577gh4aeAh
-	 on0I0g+rLRqby+gYeaiM7lsjwUcCjgKOnL742kleuhDinzZrRQ8IzU2+mL/eP7DCmZ1sU
-	 +bOAsrfSTqjlPa5bUxs/qIodQrPoe29xJfqePmDlnq5iz3VyfAR0T7chevVVYpRBDWw==
+	t=1797180134;
+	b=Sf+oFf5BPU3zcY2eDNjFLewL/naoarG81nGVCjrHOShQAo1AOI4j6sjqj+tdiJM0bKv8
+	 tegnGBhFZxHbq+SCtuAPNdxb99SmUPvn3sdr/OkP3XY6KcAjKjXrPnPY7rvDtLX5VoG92
+	 7EdcFJU6+D5bJjJKo2uqG/XTj0Jq6ybfxDeooHTyym5NPCSrXEzAIXbo5iEGLjJsUMVdA
+	 /eB3WEuCZcsgTvIT9YdtVHI5Yv4yQkifqlbZdh0k51XinzQDMuMDCA5t6pD8KdkPKaFUX
+	 htCX0uWVnoHkkX46QHDuHRn4kliMBkwiKLXIkFPq5oFSypXnl5FwwI68zNuo8A0v91Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797180127;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797180134;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=JGXOtB8JbJ58Qzg3a8LT4+412PjyMqIFhhfR4cvIpgo=;
-	b=TvK0cYDS+gSx4vYxxVLjVtsjcQBNcK6lGOLdRhwp41mgb0poJkotYnmE4J1SFxHlxMnc
-	 CNqzw58D60kxNL5MLJRQf89fY4+mV8vYA4j4rPQqCfwVv3zpnxJ9Lv8a5TZFKpLF7pidA
-	 OVVEHNMvY32MYdE8o9zJfOllkE6PoXob4BgbzfQM078kHUzgId6CzrrqJSKJO50LI4rce
-	 Fi2ytSC0C6nT0b3O0ASxXeJwPlMh1/g7ms0W/QPFu1vDmRonIS8JvvNh2k4V8kBI7y4OS
-	 EJQu5haQtTx3915/nMj6s0RcI2CBzl1HlXOOlS3ON6Bf+o7gF/jBPIt0Qe1YDI2m+9w==
+	bh=A0LMDI2kMKRSyUvlB0FeWU4PgDwNOBFBmAWx37LUT+8=;
+	b=su1iB+d/qG8CKQDI7emdmzTZI1Dj622Lf2MobmXOWP7XFY/OTWsj56GjibyBXLbN0oIC
+	 TnhQwHl5xyAKBiH2I1fXwHUICOA5g86v/TMrTzgGUgqPvxAbaEC3hmO6HKPD/uOudV9Pf
+	 jEsD6SJPa7vCr1iSQu36K2cLbRnEQ4rFkDN05LBtaXz4P2pfFApe3iRyoA+qbXMDCYqQN
+	 PjKfxYuddlBt7lCec7tThfc9LFkIflnZ6RKYuRPztVi7uT+QSwoxsOiVphT31X/HOzKR1
+	 N68fxYZxXr/mFAwXtVO0neqhBxkTUm0OssqBTPoVTAdvYDPZcuG6aGPe+UV80fUopYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="W0VMQ7v/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hRPrXybz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 338B2606A31D;
-	Sun, 13 Dec 2026 16:42:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37A39606A32C;
+	Sun, 13 Dec 2026 16:42:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W0VMQ7v/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16BDA1F00936;
-	Sun, 13 Dec 2026 16:42:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hRPrXybz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 416A61F01566;
+	Sun, 13 Dec 2026 16:42:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797180126;
-	bh=JGXOtB8JbJ58Qzg3a8LT4+412PjyMqIFhhfR4cvIpgo=;
+	s=k20260515; t=1797180134;
+	bh=A0LMDI2kMKRSyUvlB0FeWU4PgDwNOBFBmAWx37LUT+8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=W0VMQ7v/BpaXKN1znV5hchomU+3RMg8ld89g/yJIgyTV1SDskxPyngt5VMg1Z2bKS
-	 XAs7O4YyoKX5ISF6XaUvv/RVCEUxzaNnSnrzTPlCrlnW/OpkZzW1jNg3n6ZCFgM3o8
-	 F+AmdOwf63rx7ZtDGxK0O8+6d+nPTDAsTwW4P9EgMPTdG0CBjOJ/wMG7ta6dRJKLDp
-	 Quat0GbXmEUBNCveBmVoQFzZxp7kKg1XIombMiS2MDryn1VXZpxAOTFtwL8o+Eg9Ap
-	 rMLmULLx3D+vTMyMI18l8HKjIIx9/NF2IXPYiUZDOw2pLzpRdQgZazhXoUYWSvluWu
-	 16ZOhCsDuSu4A==
+	b=hRPrXybzWRtwMWHsCrFHmLSSmRkkn6k/7Jnbhu0yi6akeGkYuzN15bS6c2bMGmJK0
+	 qUrzp9EsgyOHxEEILwexsbdBRpHblKiQ+UhHQ9zKeZcC/B4zdbahGOZisNCvqHHEiY
+	 D34mwVAhGNZI1fQGuIqPipX8NJFtXGCkGjONotqUtqnZ+Iz9krpj+LwokXQGALD07b
+	 NrC6qksLdeVYFvA23g59BljgqzU8htSVA9F4zkguvOVzyP41IzZ40B6X7HsQtSvAfP
+	 b3DIiXo8qk53rWgAJuxxOzz26sG88c2Meq5OmiTq9Krbha+Z2qV+DUVLfnRpSApFUq
+	 DPzxEDkUSdECQ==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Mika Westerberg <westeri@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
 	Linus Walleij <linusw@kernel.org>,
 	Bartosz Golaszewski <brgl@kernel.org>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>,
-	linux-gpio@vger.kernel.org,
-	linux-acpi@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 2/9] gpiolib: acpi: Hold gpio_device reference in acpi_dev_gpio_irq_wake_get_by()
-Date: Sun, 13 Dec 2026 16:40:29 +0000
-Message-ID: <20261213164134.3360665-3-lee@kernel.org>
+	Rosen Penev <rosenp@gmail.com>,
+	Thomas Petazzoni <thomas.petazzoni@free-electrons.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Jason Cooper <jason@lakedaemon.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	linux-gpio@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Subject: [PATCH v3 3/9] gpio: mvebu: Clear and synchronise chained IRQ handlers on unbind
+Date: Sun, 13 Dec 2026 16:40:30 +0000
+Message-ID: <20261213164134.3360665-4-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261213164134.3360665-1-lee@kernel.org>
 References: <20261213164134.3360665-1-lee@kernel.org>
@@ -67,84 +68,172 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-acpi_dev_gpio_irq_wake_get_by() obtains a descriptor from
-__acpi_find_gpio() without holding gpio_devices_srcu or acquiring a
-reference to desc->gdev.  Because acpi_get_gpiod() releases its
-gpio_device reference before returning, a concurrent GPIO controller
-unbind can free gdev and gdev->descs before gpiod_to_irq() and the
-subsequent descriptor configuration helpers run.
+mvebu_gpio_probe() installs chained IRQ handlers via
+irq_set_chained_handler_and_data() for up to four bank IRQs, but the
+driver never removes them on unbind or probe error.  When devres frees
+mvchip and tears down mvchip->domain, any subsequent or in-flight
+interrupt invokes mvebu_gpio_irq_handler() with a dangling mvchip
+pointer, causing a use-after-free.
 
-Expose gpio_devices_srcu internally within gpiolib, guard the
-__acpi_find_gpio() lookup with gpio_devices_srcu, and acquire a scoped
-gpio_device reference via gpio_device_get() before leaving the SRCU
-read-side critical section.
+Factor out mvebu_gpio_mask_irqs() and register a devm cleanup action
+to mask all GPIO interrupts, detach each chained bank IRQ handler with
+irq_set_chained_handler(..., NULL), wait for any in-flight hardirq
+handlers with synchronize_rcu() while handler_data remains valid for
+chained_irq_exit(), re-mask the GPIO interrupts in case an in-flight
+handler re-enabled a level line, and then clear handler_data with
+irq_set_handler_data(..., NULL).
 
-Fixes: e348544f7994 ("gpio: protect the list of GPIO devices with SRCU")
-Closes: https://sashiko.dev/#/bug/linux-97d822c4-1532-47ad-ab8d-717448607bc1
-Cc: stable@vger.kernel.org
+Fixes: fefe7b092345 ("gpio: introduce gpio-mvebu driver for Marvell SoCs")
+Closes: https://sashiko.dev/#/bug/linux-c18819e9-083d-4361-86c2-a791751387d9
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
 v2 => v3:
  - Rebase onto latest linux-next (no functional change)
 
- drivers/gpio/gpiolib-acpi-core.c | 15 +++++++++++----
- drivers/gpio/gpiolib.c           |  2 +-
- drivers/gpio/gpiolib.h           |  2 ++
- 3 files changed, 14 insertions(+), 5 deletions(-)
+ drivers/gpio/gpio-mvebu.c | 108 +++++++++++++++++++++++++-------------
+ 1 file changed, 71 insertions(+), 37 deletions(-)
 
-diff --git a/drivers/gpio/gpiolib-acpi-core.c b/drivers/gpio/gpiolib-acpi-core.c
-index f94f456dbe5f..4737963e9acb 100644
---- a/drivers/gpio/gpiolib-acpi-core.c
-+++ b/drivers/gpio/gpiolib-acpi-core.c
-@@ -1029,10 +1029,17 @@ int acpi_dev_gpio_irq_wake_get_by(struct acpi_device *adev, const char *con_id,
- 		struct acpi_gpio_info info = {};
- 		struct gpio_desc *desc;
+diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
+index 4273d0957cd8..8fed5ba8fe29 100644
+--- a/drivers/gpio/gpio-mvebu.c
++++ b/drivers/gpio/gpio-mvebu.c
+@@ -1218,6 +1218,72 @@ static void mvebu_gpio_remove_irq_domain(void *data)
+ 	irq_domain_remove(domain);
+ }
  
--		/* Ignore -EPROBE_DEFER, it only matters if idx matches */
--		desc = __acpi_find_gpio(fwnode, con_id, i, true, &info);
--		if (IS_ERR(desc) && PTR_ERR(desc) != -EPROBE_DEFER)
--			return PTR_ERR(desc);
-+		struct gpio_device *gdev __free(gpio_device_put) = NULL;
-+		scoped_guard(srcu, &gpio_devices_srcu) {
-+			desc = __acpi_find_gpio(fwnode, con_id, i, true, &info);
-+			if (IS_ERR(desc)) {
-+				/* Ignore -EPROBE_DEFER, it only matters if idx matches */
-+				if (PTR_ERR(desc) != -EPROBE_DEFER)
-+					return PTR_ERR(desc);
-+			} else {
-+				gdev = gpio_device_get(desc->gdev);
-+			}
++static void mvebu_gpio_mask_irqs(struct mvebu_gpio_chip *mvchip)
++{
++	switch (mvchip->soc_variant) {
++	case MVEBU_GPIO_SOC_VARIANT_ORION:
++	case MVEBU_GPIO_SOC_VARIANT_A8K:
++		regmap_write(mvchip->regs,
++			     GPIO_EDGE_CAUSE_OFF + mvchip->offset, 0);
++		regmap_write(mvchip->regs,
++			     GPIO_EDGE_MASK_OFF + mvchip->offset, 0);
++		regmap_write(mvchip->regs,
++			     GPIO_LEVEL_MASK_OFF + mvchip->offset, 0);
++		break;
++	case MVEBU_GPIO_SOC_VARIANT_MV78200:
++		regmap_write(mvchip->regs, GPIO_EDGE_CAUSE_OFF, 0);
++		for (int cpu = 0; cpu < 2; cpu++) {
++			regmap_write(mvchip->regs,
++				     GPIO_EDGE_MASK_MV78200_OFF(cpu), 0);
++			regmap_write(mvchip->regs,
++				     GPIO_LEVEL_MASK_MV78200_OFF(cpu), 0);
 +		}
- 
- 		if (info.gpioint && idx++ == index) {
- 			unsigned long lflags = GPIO_LOOKUP_FLAGS_DEFAULT;
-diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
-index fe2d67c5f8a4..972d1efd36af 100644
---- a/drivers/gpio/gpiolib.c
-+++ b/drivers/gpio/gpiolib.c
-@@ -102,7 +102,7 @@ static LIST_HEAD(gpio_devices);
- /* Protects the GPIO device list against concurrent modifications. */
- static DEFINE_MUTEX(gpio_devices_lock);
- /* Ensures coherence during read-only accesses to the list of GPIO devices. */
--DEFINE_STATIC_SRCU(gpio_devices_srcu);
-+DEFINE_SRCU(gpio_devices_srcu);
- 
- const char *const gpio_suffixes[] = { "gpios", "gpio", NULL };
- 
-diff --git a/drivers/gpio/gpiolib.h b/drivers/gpio/gpiolib.h
-index d5eb47e5c517..258db09ca02a 100644
---- a/drivers/gpio/gpiolib.h
-+++ b/drivers/gpio/gpiolib.h
-@@ -283,6 +283,8 @@ int gpiochip_get_ngpios(struct gpio_chip *gc, struct device *dev);
- struct gpio_desc *gpiochip_get_desc(struct gpio_chip *gc, unsigned int hwnum);
- const char *gpiod_get_label(struct gpio_desc *desc);
- 
-+extern struct srcu_struct gpio_devices_srcu;
++		break;
++	case MVEBU_GPIO_SOC_VARIANT_ARMADAXP:
++		regmap_write(mvchip->regs, GPIO_EDGE_CAUSE_OFF, 0);
++		regmap_write(mvchip->regs, GPIO_EDGE_MASK_OFF, 0);
++		regmap_write(mvchip->regs, GPIO_LEVEL_MASK_OFF, 0);
++		for (int cpu = 0; cpu < 4; cpu++) {
++			regmap_write(mvchip->percpu_regs,
++				     GPIO_EDGE_CAUSE_ARMADAXP_OFF(cpu), 0);
++			regmap_write(mvchip->percpu_regs,
++				     GPIO_EDGE_MASK_ARMADAXP_OFF(cpu), 0);
++			regmap_write(mvchip->percpu_regs,
++				     GPIO_LEVEL_MASK_ARMADAXP_OFF(cpu), 0);
++		}
++		break;
++	default:
++		WARN_ON_ONCE(1);
++		break;
++	}
++}
 +
- /* With descriptor prefix */
++static void mvebu_gpio_remove_chained_handlers(void *data)
++{
++	struct mvebu_gpio_chip *mvchip = data;
++
++	mvebu_gpio_mask_irqs(mvchip);
++
++	for (unsigned int i = 0; i < ARRAY_SIZE(mvchip->bank_irq); i++) {
++		if (mvchip->bank_irq[i] > 0)
++			irq_set_chained_handler(mvchip->bank_irq[i], NULL);
++	}
++
++	/* Wait for any in-flight hardirq chained handlers to complete. */
++	synchronize_rcu();
++
++	/*
++	 * Re-mask GPIO interrupts in case an in-flight handler unmasked a
++	 * level interrupt before synchronize_rcu() completed.
++	 */
++	mvebu_gpio_mask_irqs(mvchip);
++
++	for (unsigned int i = 0; i < ARRAY_SIZE(mvchip->bank_irq); i++) {
++		if (mvchip->bank_irq[i] > 0)
++			irq_set_handler_data(mvchip->bank_irq[i], NULL);
++	}
++}
++
+ static int mvebu_gpio_probe(struct platform_device *pdev)
+ {
+ 	struct mvebu_gpio_chip *mvchip;
+@@ -1227,7 +1293,7 @@ static int mvebu_gpio_probe(struct platform_device *pdev)
+ 	unsigned int ngpios;
+ 	bool have_irqs;
+ 	int soc_variant;
+-	int i, cpu, id;
++	int i, id;
+ 	int err;
  
- #define __gpiod_pr(level, desc, fmt, ...) \
+ 	soc_variant = (unsigned long)device_get_match_data(&pdev->dev);
+@@ -1292,41 +1358,7 @@ static int mvebu_gpio_probe(struct platform_device *pdev)
+ 	/*
+ 	 * Mask and clear GPIO interrupts.
+ 	 */
+-	switch (soc_variant) {
+-	case MVEBU_GPIO_SOC_VARIANT_ORION:
+-	case MVEBU_GPIO_SOC_VARIANT_A8K:
+-		regmap_write(mvchip->regs,
+-			     GPIO_EDGE_CAUSE_OFF + mvchip->offset, 0);
+-		regmap_write(mvchip->regs,
+-			     GPIO_EDGE_MASK_OFF + mvchip->offset, 0);
+-		regmap_write(mvchip->regs,
+-			     GPIO_LEVEL_MASK_OFF + mvchip->offset, 0);
+-		break;
+-	case MVEBU_GPIO_SOC_VARIANT_MV78200:
+-		regmap_write(mvchip->regs, GPIO_EDGE_CAUSE_OFF, 0);
+-		for (cpu = 0; cpu < 2; cpu++) {
+-			regmap_write(mvchip->regs,
+-				     GPIO_EDGE_MASK_MV78200_OFF(cpu), 0);
+-			regmap_write(mvchip->regs,
+-				     GPIO_LEVEL_MASK_MV78200_OFF(cpu), 0);
+-		}
+-		break;
+-	case MVEBU_GPIO_SOC_VARIANT_ARMADAXP:
+-		regmap_write(mvchip->regs, GPIO_EDGE_CAUSE_OFF, 0);
+-		regmap_write(mvchip->regs, GPIO_EDGE_MASK_OFF, 0);
+-		regmap_write(mvchip->regs, GPIO_LEVEL_MASK_OFF, 0);
+-		for (cpu = 0; cpu < 4; cpu++) {
+-			regmap_write(mvchip->percpu_regs,
+-				     GPIO_EDGE_CAUSE_ARMADAXP_OFF(cpu), 0);
+-			regmap_write(mvchip->percpu_regs,
+-				     GPIO_EDGE_MASK_ARMADAXP_OFF(cpu), 0);
+-			regmap_write(mvchip->percpu_regs,
+-				     GPIO_LEVEL_MASK_ARMADAXP_OFF(cpu), 0);
+-		}
+-		break;
+-	default:
+-		BUG();
+-	}
++	mvebu_gpio_mask_irqs(mvchip);
+ 
+ 	err = devm_gpiochip_add_data(&pdev->dev, &mvchip->chip, mvchip);
+ 	if (err)
+@@ -1407,7 +1439,9 @@ static int mvebu_gpio_probe(struct platform_device *pdev)
+ 		mvchip->bank_irq[i] = irq;
+ 	}
+ 
+-	return 0;
++	return devm_add_action_or_reset(&pdev->dev,
++					mvebu_gpio_remove_chained_handlers,
++					mvchip);
+ }
+ 
+ static struct platform_driver mvebu_gpio_driver = {
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
