@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797191049;
-	b=HhnNzwZy8MagMBU9TYvzdDXCxAXIc8b9pGBM0owBuYO2/qrQFWdVA8BQ2fQyzl/EQdEg
-	 pZB/hX0ql+xLuGaxEMLcZbGP+kjHyF/VdRhjvK5DQzaBHnRox/l3DtZX1YDkDpMCn7Uq3
-	 RaDYtDrs9N5RoenudaNoy/JqdsUoY4u4ADJ/uBbpim/ygFGeUe4qZW5F+0/r9TTjy5QEU
-	 Tv2b9i6SG/1Z5Gu3SHs2B+3unJmZm1zAa3FMGpSRRZ2S87vl8iL22GGbKNxw8NoDejplZ
-	 Jj5X8Z99SbT2E1sFn3mynrsu3H/hxIZPUQ4iGCd3eyLpGOsdc6UCcqdYVcanY4JEdDg==
+	t=1797191219;
+	b=I4Ah+hyPwEwRusOY2WINKrzfKBBy46GkKJiBowkcpdJaVrSzWLOlb4xGUDs/0XRRqnTz
+	 GFDnJfvg+UDPme4dvQNqbP+0adMh1YqWs9Qq+LVk/Mu/b5mVdTbJsZe+xZakBPznRohHj
+	 LtktX6GC3u+5EPDqEJDuvqmzepF080L4lJj2Naz6/FcvAmXKmBtw14W/AVdRyf1SnWFJP
+	 gkLIgmvjBaIzdBeLgmQ45tlRqNXMeF+TQ9Ld+mshdhwnHM7UOKjWy8YrQg9zPlOdJuSWX
+	 jay0j6vl7SIL6oNZq8jDkud0jsBlnau07TnX4k1Aw+uZl6HdYuyMWEffbPu5dfdCN4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797191049;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797191219;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=C54SyIpo974l8+35ChYX0KyWIUlXc39+qbGITD2/K0Y=;
-	b=f3OOpVIWSAZnN3x7o4xniEfzMGk1zMYsTICAoy6CS8RddgjOAIH4+QEluh4heOkW87Ng
-	 qAhPonm/J6MS9R6cz+ItBILF2SeKDTi0S+8K91qMTl6j94OFj8VU4vzKOQgzN8TRTLEao
-	 DciSE+2cUs3w66Oeskd9/4JwnMXlZztpX907ISpZK2XfPbg2dP5inJ1Jks/j23YKLPSq6
-	 vCIH6+rZSY7N7ereHICNNv9Bd9DHuARIVQxF+VsUfCYjfBqg1gGMQc+xda1ePk+OsLEFB
-	 efNjPzDDMWZY8L3t2m0XHVRoi+Hu9VXJ27eBSq6+nYziYbfUjkOOUL/T+voN3HoVIDA==
+	bh=oOnHdJhr3sNmet//US6DbXZzGpG9Uq8M9Qy98eWiZ4M=;
+	b=F8YjS0XAcGeiEbv0k3rWkMJUdBzx9OLWCm45wZhHdsHALPqf8n/zX1TD35PZ4osmfWcO
+	 2gNXX1CelQwz/MDI/WFr3v/8lypDLt13uFnfdlREJEhuI2m4YWWvqralq1KGnf9gJkpa+
+	 xMmd5D/jx4IkJGnsZnrZHfb4v3jpZK1O0IcWZOeNTaMz7A5+IXAsRKGYLPFD2eTfOXdDj
+	 2Q5gIIFWiTDlNlBdqRCv6eGjTNuUYJt6qWgZ2d5Z4rSc0sAC4fpDMGDlT2scaCVHkIV7t
+	 eN8knLn5jVLXh4Wx+/zgyfFh37gGUc/xEpAP7bf8b2HJd30fTLYdeDATM0A1RBE4O2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=geJeGvRI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ks8RBK9o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1850606A327
-	for <linux-gpio@vger.kernel.org>; Sun, 13 Dec 2026 19:44:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00D8B606A31D
+	for <linux-gpio@vger.kernel.org>; Sun, 13 Dec 2026 19:46:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=geJeGvRI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F91E1F00936;
-	Sun, 13 Dec 2026 19:44:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ks8RBK9o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8D2E1F00936;
+	Sun, 13 Dec 2026 19:46:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797191049;
-	bh=C54SyIpo974l8+35ChYX0KyWIUlXc39+qbGITD2/K0Y=;
+	s=k20260515; t=1797191218;
+	bh=oOnHdJhr3sNmet//US6DbXZzGpG9Uq8M9Qy98eWiZ4M=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=geJeGvRIFPDt1iPzXykgTQVMOdwHbpoWk4EZAHOx2svIEJJ13kHPAlC5IYglM38zu
-	 LKUUGflpYXsySzM6D4uebOJEH2saWvP2NT9+paLEyWM9A0vGINNSlQHwKYY4iy3e8O
-	 3estJxD2723iDtw2a8KMSBBsc1M2UkCuqZo5teWplvfPJKJo3b9rmVkJznExrPFNMd
-	 GnsmyFtYVoUyd79nPPiqUtCsV3baMYeXzqoIIlC4mIPq6LcYdqO0c+rQc/+zez/7T1
-	 ANp0FFIVaLbKukl9jpdkXNEpIyK93WIPSU5nLn3+zQA3X80FzJ1qtZ8jB4n2JMSWuP
-	 Wg8AdWpxZ7HLA==
-Message-ID: <sashiko-outbox-267202@kernel.org>
+	b=ks8RBK9oumLCIcUjf+udPY6uRa3KaFJrmPY121wiqwp5Wf3QGp+ssmMmtn2Pcyxij
+	 hs6Ku6GPTMscUrsySeD9RcjVCrbgD0Ow1rcp2W9vkOW+UzTFnxLLwbgnzDfHs30lk2
+	 OH5Wv69QFMNfhPb7QmxwwsixQrNv67oHLZHjd6Uv9TUhm9XUmA0KWJwtC2ihp+P6L6
+	 S5y/u+UVhTxjJl7/8qT5SdETW0TdBgzhe6+u3vmzQRDUI+TiOEjzWvFkSJGIB8C5q0
+	 uasJ6qk3bjFGbQyXCtjQrMaiId8cxQ7C1rM9YbLoHWeK5TNYgATnLEhM5eIJ10P7KW
+	 DWSM6f/NE116A==
+Message-ID: <sashiko-outbox-267203@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/4] hte: tegra194: correlate captured timestamps to
- CLOCK_REALTIME
+Subject: Re: [PATCH 3/6] hte: tegra194: drop timestamps captured before a
+ GPIO line is enabled
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Eli Gavril" <eli.gavril@gmail.com>
 Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261213193127.2934478-4-eli.gavril@gmail.com>
-References: <20261213193127.2934478-1-eli.gavril@gmail.com>
- <20261213193127.2934478-4-eli.gavril@gmail.com>
+In-Reply-To: <20261213192910.2934104-4-eli.gavril@gmail.com>
+References: <20261213192910.2934104-1-eli.gavril@gmail.com>
+ <20261213192910.2934104-4-eli.gavril@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
@@ -61,118 +61,148 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 19:44:08 +0000
+Date: Sun, 13 Dec 2026 19:46:58 +0000
 
 Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] hte: tegra194: tegra_hte_snapshot() assumes physical TSC and
-  fixed rate
-- [Medium] hte: tegra194: tegra_hte_read_fifo() ignores NTP slew and
-  clock steps
-- [Medium] hte: tegra194: integer underflow and rollover bug in
-  realtime_ns math
-- [Medium] hte: tegra194: repeated ktime_get_snapshot_id() in hardirq
-  inner loop
+- [Medium] hte: tegra194: tegra_hte_resume_early() restores TETEN
+  without updating en_tsc
+- [Medium] hte: tegra194: arch_timer_read_counter() virtual counter
+  mismatches GTE TSC
+- [Low] hte: tegra194: tegra_hte_disable() omits synchronize_irq() for
+  in-flight ISR
+- [Low] hte: tegra194: unflushed gpio_aon MMIO write before en_tsc
+  capture
 --
 
-commit 537d67cf0bdd764063c85c76c61c30d2a9f47e61
+commit a773cc79761f3b693ed6d1fa4f3ebcfbb661cd7a
 Author: Eli Gavril <eli.gavril@gmail.com>
 
-hte: tegra194: correlate captured timestamps to CLOCK_REALTIME
+hte: tegra194: drop timestamps captured before a GPIO line is enabled
 
-This commit adds HTE_TS_REALTIME support to the Tegra GPIO GTE driver so
-captured hardware timestamps are correlated to CLOCK_REALTIME using
-ktime_get_snapshot_id() in tegra_hte_read_fifo().
+This commit records a per-line counter cutoff when enabling or disabling a
+GPIO line in the Tegra194 HTE driver so that tegra_hte_read_fifo() drops
+spurious timestamps generated by register writes, and synchronizes the GTE
+IRQ on line release.
 
 > diff --git a/drivers/hte/hte-tegra194.c b/drivers/hte/hte-tegra194.c
-> index a2d17590400fd..8a6b917fb7e1f 100644
+> index dea5f9e790059..d77588851cba7 100644
 > --- a/drivers/hte/hte-tegra194.c
 > +++ b/drivers/hte/hte-tegra194.c
 
 [ ... ]
 
-> @@ -653,6 +654,13 @@ static int tegra_hte_disable(struct hte_chip *chip, =
-u32 line_id)
->  	return tegra_hte_en_dis_common(chip, line_id, false);
->  }
-> =20
-> +/* Usable only while the clocksource is the counter the GTE timestamps w=
-ith. */
-> +static bool tegra_hte_snapshot(struct system_time_snapshot *snap)
-> +{
-> +	ktime_get_snapshot_id(CLOCK_REALTIME, snap);
-> +	return snap->valid && snap->cs_id =3D=3D CSID_ARM_ARCH_COUNTER;
-> +}
+> @@ -609,7 +611,23 @@ static int tegra_hte_en_dis_common(struct hte_chip *=
+chip, u32 line_id, bool en)
+>  		val =3D val | (1 << line_bit);
+>  	else
+>  		val =3D val & (~(1 << line_bit));
+> +	/*
+> +	 * Writing to the enable register can make the GTE capture a timestamp
+> +	 * for the line. tegra_hte_read_fifo() drops timestamps <=3D en_tsc, so
+> +	 * U64_MAX drops all of them until an enable sets the cutoff below.
+> +	 */
+> +	if (gs->line_data)
+> +		WRITE_ONCE(gs->line_data[line_id].en_tsc, U64_MAX);
+>  	tegra_hte_writel(gs, reg, val);
+> +	if (en && gs->line_data) {
+> +		/*
+> +		 * Flush the write to the GTE, then take the cutoff from the
+> +		 * system counter, which the GTE timestamps with.
+> +		 */
+> +		tegra_hte_readl(gs, reg);
+
+[Severity: Low]
+Does this readback flush the earlier GPIO controller write from
+tegra_hte_request()?
+
+tegra_hte_request() calls gpiod_enable_hw_timestamp_ns() ->
+tegra186_gpio_en_hw_ts(), which performs a posted writel() to
+TEGRA186_GPIO_ENABLE_CONFIG in the separate gpio_aon peripheral without
+reading it back.  On ARM64 Device-nGnRE mappings, reading HTE_SLICE0_TETEN
+from hte_aon does not guarantee that the gpio_aon write has completed.
+
+If the gpio_aon write takes effect after arch_timer_read_counter() is
+sampled and triggers a transition on the GPIO-to-GTE signal, the GTE will
+stamp it with tsc > en_tsc and tegra_hte_read_fifo() will deliver the
+spurious event.
+
+> +		WRITE_ONCE(gs->line_data[line_id].en_tsc,
+> +			   arch_timer_read_counter());
+> +	}
 
 [Severity: Medium]
-Does checking CSID_ARM_ARCH_COUNTER guarantee that snap.cycles matches the
-physical SoC TSC that the GTE latches?
+Can arch_timer_read_counter() return a different counter domain from the
+GTE hardware TSC?
 
-In arch_counter_register(), clocksource_counter reads CNTVCT_EL0 at EL1 or
-with virtual timer PPIs.  With non-zero CNTVOFF_EL2 under a hypervisor,
-subtracting physical GTE cycles from virtual snap.cycles shifts every
-el.realtime_ns by CNTVOFF_EL2 << tsc_ns_shift instead of failing the reques=
-t.
+In drivers/clocksource/arm_arch_timer.c:arch_counter_register(),
+arch_timer_read_counter reads the virtual counter CNTVCT_EL0 whenever
+Linux boots at EL1 without hyp mode or uses a virtual PPI, whereas the GTE
+latches the physical SoC TSC (CNTPCT_EL0).
 
-tegra_hte_snapshot() also never checks arch_timer_get_rate() against
-gs->prov_data->tsc_clkrate_hz before scaling snap.cycles with tsc_ns_shift.
+When CNTVOFF_EL2 is non-zero, comparing raw physical GTE timestamps against
+en_tsc either fails to drop spurious enable timestamps or silently drops
+all real GPIO edges.
+
+> =20
+>  	spin_unlock(&gs->sl[slice].s_lock);
+
+[Severity: Medium]
+Should tegra_hte_resume_early() also update en_tsc when restoring
+HTE_SLICE0_TETEN?
+
+tegra_hte_resume_early() restores HTE_TECTRL and writes gs->sl[i].r_val
+directly to HTE_SLICE0_TETEN for every slice without setting en_tsc to
+U64_MAX first, flushing the write, or refreshing en_tsc for re-enabled
+GPIO lines.
+
+If the system counter keeps running across suspend, a spurious timestamp
+captured during resume exceeds the stale pre-suspend en_tsc and is
+delivered as a phantom edge.  If the counter resets across suspend, the
+stale en_tsc silently drops real post-resume GPIO edges until the counter
+catches up.
 
 [ ... ]
 
-> @@ -771,6 +787,12 @@ static void tegra_hte_read_fifo(struct tegra_hte_soc=
- *gs)
->  				continue;
->  			el.tsc =3D tsc << tsc_ns_shift;
->  			el.raw_level =3D tegra_hte_get_level(gs, line_id);
-> +			el.realtime_ns =3D 0;
-> +			if (gs->line_data &&
-> +			    (gs->line_data[line_id].flags & HTE_TS_REALTIME) &&
-> +			    tegra_hte_snapshot(&snap))
-> +				el.realtime_ns =3D ktime_to_ns(snap.systime) -
-> +					((snap.cycles << tsc_ns_shift) - el.tsc);
->  			hte_push_ts_ns(gs->chip, line_id, &el);
->  		}
->  		tegra_hte_writel(gs, HTE_TECMD, HTE_TECMD_CMD_POP);
+> @@ -687,7 +705,12 @@ static int tegra_hte_release(struct hte_chip *chip, =
+struct hte_ts_desc *desc,
+>  		gs->line_data[line_id].flags =3D 0;
+>  	}
+> =20
+> -	return tegra_hte_en_dis_common(chip, line_id, false);
+> +	ret =3D tegra_hte_en_dis_common(chip, line_id, false);
+> +	/* wait for a handler that accepted a timestamp before the disable */
+> +	if (!ret)
+> +		synchronize_irq(gs->hte_irq);
+> +
+> +	return ret;
+>  }
 
-[Severity: Medium]
-Can FIFO dwell time cause el.realtime_ns to drift under NTP slew or apply
-post-step wall-clock time to pre-step edges?
+[Severity: Low]
+Does tegra_hte_disable() also need synchronize_irq(gs->hte_irq)?
 
-tegra_hte_probe() honors nvidia,int-threshold up to 256, so events can sit
-in the hardware FIFO before tegra_hte_isr() runs.  Subtracting an unslewed
-cycle delta drifts from the slewed snap.systime by up to 500 us per second
-of residency.
+tegra_hte_disable() only calls tegra_hte_en_dis_common(chip, line_id,
+false) and returns without waiting for an in-flight handler.
+hte_ts_dis_en_common() invokes ops->disable() in sleepable context with
+ei->slock released, so a disable followed by a re-enable can race with
+tegra_hte_read_fifo():
 
-Ignoring snap.clock_was_set_seq and snap.cs_was_changed_seq also lets a
-CLOCK_REALTIME step or transient clocksource switch silently correlate
-pre-step events against post-step time instead of reporting realtime_ns 0.
+CPU0 (hte_irq)                     CPU1
+tegra_hte_read_fifo()
+  tsc > READ_ONCE(en_tsc)
+  tegra_hte_get_level()
+                                   hte_disable_ts()
+                                     tegra_hte_disable()
+                                       en_tsc =3D U64_MAX; clear TETEN
+                                     set_bit(HTE_TS_DISABLE, ...)
+                                   hte_enable_ts()
+                                     tegra_hte_enable()
+                                     clear_bit(HTE_TS_DISABLE, ...)
+  hte_push_ts_ns()  <-- delivers stale pre-disable timestamp
 
-[Severity: Medium]
-Can this subtraction underflow u64 or mishandle sub-64-bit counter wrap?
-
-ktime_to_ns(snap.systime) returns s64, which is promoted to u64 by the
-unsigned delta.  If CLOCK_REALTIME is negative or smaller than the delta
-(for example, booting without an RTC battery near epoch 0), el.realtime_ns
-wraps near U64_MAX instead of staying 0.
-
-On Tegra194/234 the TSC and arch_sys_counter are 56 bits wide (61 bits at
-1 GHz on Tegra264).  Shifting snap.cycles and tsc before subtracting
-without masking to the counter width jumps el.realtime_ns forward by
-2^61 ns on wraparound, and snap.cycles < tsc wraps into a future timestamp.
-
-[Severity: Medium]
-Should tegra_hte_snapshot() be hoisted out of the inner while (acv) loop?
-
-tegra_hte_read_fifo() runs in hardirq context from tegra_hte_isr() and can
-drain up to 256 FIFO entries with up to 32 simultaneous lines per slice.
-Calling ktime_get_snapshot_id() on every inner iteration repeats the
-tk_core.seq loop, ISB/counter read, and mono/raw conversions unnecessarily.
-
-It can also give slightly different realtime_ns offsets to simultaneous
-edges that share the same hardware tsc.  Taking one lazy snapshot per
-tegra_hte_read_fifo() call (refreshing only if a later entry has
-tsc > snap.cycles) avoids both issues.
+Because HTE_TS_DISABLE is clear again when CPU0 enters hte_push_ts_ns(),
+the consumer callback receives the stale pre-disable timestamp.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213193127.2934=
-478-1-eli.gavril@gmail.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213192910.2934=
+104-1-eli.gavril@gmail.com?part=3D3
