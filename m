@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150816;
-	b=uipUH16/a9AH+/tomqqgt5M0IN502Q8ZhmdzyITz07wE2mXVVcHYGWF9g6NVpbJrpiTZ
-	 xRBNeRntVkI8Onl6AEQ+z8rmprWPP+qO0QcHKL4diWTJMJZ4Oyr8mxUQsgoo5J8T2XLyI
-	 qTfd5hk8rC+GAm4T1i6IvgYAkJMrrxMHxiAJ6B4NdkPA5Tzdhz5b5/RUgxnj+wxS1V2bU
-	 t+pUbq1Jl1fOOS7IWzQp9QHie99GyYMYM0Nq6Jv6HWdfH2gNZPm7tIUUWe3UA2tLJftQA
-	 et9JEe9xZzjKcXBbCFWhwyhVOuGu5Q2fDaJOeJijVRmOsO8G6f/E0B4bclBPfXw5+dw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150816;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=HxopceCNjhJoOg/YoXs9hwoTiXxz0zqG1HhPwM66mVI=;
-	b=zmvx4sAA9wOxwLiFAi7OTpVf48JLsOQbQD+6+1WnkmQkbFVRZ10hpZcFG7IdaUt8n0O8
-	 NX+49XEWkBIdR7qOCUB5/S7aL31wQ3ElMayBtEdODD0K/lboGm9HNiT3MvK4Lhk9WzRt+
-	 xW8EB3MqKUXrzJmDj2wq3+GBr1HJugZmPz/pvYVnwA81hj4PRtiTKHKHrrWkKUm5ignbk
-	 YjuYjwQEK/wrNZRP95zNHouP88U4fC70E9oIc7WyMhx40PuRbh7cRa7wnRPD4AOg7uhjd
-	 ZqqVdqfOaa1jOUx7rwNZZ+ItNj9+BMxg5Cr70xnzvq4nSnCseGjRpKjl42eC7gGHpFw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CWMDD2w9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797151444;
+	b=reiIsWV7/cqf9OEvo3JtSwLd6s/4Po2tqk0Z2PTqm3EY+izZu152Sn0k8LRZ4niH5Son
+	 8nJepWx7c6b5Ug0cF2RFdpc0t5/ks5/KqcbRuwM6FmMby+5OU36F6wMCE50UW5TuOqrsB
+	 yOSoBAg8q30jM0Bjm0UUhLhQk2ne0RxvTMBVPErN73sjCacyaET284idna4eHa1y9d/gi
+	 zrCaX0vwXR9hJeXtcjQzVBMscU7ibHDqXK/TQ1s5oulALjNORrY3Yj1sVytfCKwovN2Bc
+	 3Bu74oDxBcr94+X9wiZEHo2mJ8ss/GOFsJ8M54Gy1YmQLdwKra6eJO6rgTtOEplcSHA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797151444;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=8CgJ2DB97HadE4h59IMvELEjPvTRvS2BxzH9JowNTUw=;
+	b=U5gj9dYhZkaetW3rLAp3yWJdehC/qmq+VtktMGGXmue6/pICXpawXVtzoiQ+nExj5xzN
+	 jyseZheAT/HkCaGcFP8Lvv8zVDsNJcSRcbHRa8sBxHD/UtiVr6dJxSpN+OZ1r8m7nj8mH
+	 L23MzjHligAtbbluh+KPJrgwDZqsTaYZojpCSertbWaO+R/cuGQmSW+1uSwbhMDRQ+9+S
+	 87lPct6QlleFp363qnwg4as4L1RJhvfQePsHdrlkA3paRF+Qub1ZwJ7tDn1ilFcIzjBOq
+	 daquf1SOz3YwMB+k6UIS0ECmOMM1j6axh2Df92VZa73H1VQNSF+Nn3eAhLiSwxyPTbw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fl72bWAw;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7A94606A680;
-	Sun, 13 Dec 2026 08:33:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C955D606A31D;
+	Sun, 13 Dec 2026 08:44:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CWMDD2w9
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150816;
-	b=xt9JrXnlXGOAH79FewFpca8uNGvFKznZL5MjB9edYsRJ21qxU73eGNr2aswv+1bmyCYR
-	 O3vpduV9nhkuGkyscnPTFXCy6l4ydOzQfeVb/FZTnEHfGEwec2qNbbOwLWg9v4D5dnTpQ
-	 RjTJd6LXdPQL+Hm12bMxvOFd/YBAky6Ls00OeUEwf8E/4hDJU4cd+0eyj/jCtT7VChiXA
-	 Rp1koonZDzRpiDGnygSyXrLZDc9BUGdgJz9OXjE5wETl21jmpo3Ml9c8W7ZzrhBz6q/V/
-	 kWju+EZjU5kB4qe+lV0RJMXiF9QB2KlbyxPmvU0XgJUVJIQZvw+wwRHR8LV+dSim9ug==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150816;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=HxopceCNjhJoOg/YoXs9hwoTiXxz0zqG1HhPwM66mVI=;
-	b=RVMZTc1Y9zpjEdkucHdMjKbgNtI3YjXnyQu8BODAtgX0vKWvjzFtarzjghEgqxyJQBLr
-	 PmZNu81JY2CBh1gwzGURu/A/ZoTv4/xc5RMbZnacN6zgl3QaX12Cs7NlSPefMPwtS0T+8
-	 VIybl1B+s7TiBEeTszmwBx8eAUkW++FqUeW8GrhthoBhKU/oRPfV5+sIs4V5+98viJpqc
-	 VEcY0AGi0cUbenkRsMbWi+Zp1VVihGBiPYXHoIOcX0i5VPPp0u+Qm/HtFbW6sKDaJXUGa
-	 abBs8V4WeselSjmZ9C4XblVXmxvcG9qjYJkKhgyqosrge+Il02Ec88YlscKAVyMIKdA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1731B1F0157F;
-	Sun, 13 Dec 2026 08:33:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fl72bWAw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 264201F01562;
+	Sun, 13 Dec 2026 08:44:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150816;
-	bh=HxopceCNjhJoOg/YoXs9hwoTiXxz0zqG1HhPwM66mVI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=CWMDD2w9lbXoavwSME7H0phpVTMcR2wWsbQZ9O7W9bB6prL/S9Sl5nXGItfgQGyZe
-	 xHN2IL3qAooBkiHms4gf+1lUrnfG01BNuzgRSByJhOmO49sUgnia4BdhJFJjiIlMEc
-	 8Xnylknb5pPGAjQjE3kHVIaEnZPL+07O51Q+CvgpmQOmaVC1OX8/qDLmlVNkcVWmG6
-	 9GHU4I5a2BMOvz2GvPnHTbSzCWF8LdruHbgR12aRoDH9qcXFZVynL+W4RMXghJWbc+
-	 cPuKJooIxykt69vo89Zzitp/asuNFhf7CIZq4571R9T9Sh50bNQIulanolA1Sq2/SP
-	 FPdOrMtyRcRmA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 982DC532C6;
-	Sun, 13 Dec 2026 08:33:34 +0000 (UTC)
-From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:03:33 +0530
-Subject: [PATCH 2/3] pinctrl: mediatek: eint: Size the instance tables by
- the highest index
+	s=k20260515; t=1797151444;
+	bh=8CgJ2DB97HadE4h59IMvELEjPvTRvS2BxzH9JowNTUw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Fl72bWAwMVYlr39oHUrbOLygUpcXT3h/PtmUJIH7jOXar8zmgGd5ptmEPCM7elmeZ
+	 KBiQ+ckpgNH8fu4SOf3m+izN+TxZj52XIMcbZdH5uF5eww9JPtFdzrSyRL5KaBsnpR
+	 qMvNVDyT6nt2USfJVv3KT4XKcF0iG1LTUrPiHRu4VsSPwuLytEcarWADbZOLmgJ3R4
+	 rAYVW3hDH/3kkkbZ4P9juxkVv0YOcgn1MqDbtgRNxJpYV/MoF5E22/AfEhaFmubAi2
+	 hE81pWxUtF1sU+zvUugnb8m+6Vr+0ItJz2KJ4yuWf6fLHusYUJihz3FFizxjJlPAko
+	 wP7LM+4jIeWUg==
+Message-ID: <sashiko-outbox-266454@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/3] dt-bindings: pinctrl: mediatek,mt6895-pinctrl: Add
+ MT6983
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
+Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261213-aries-pinctrl-v1-1-1fa6a7131699@yahoo.com>
+References: <20261213-aries-pinctrl-v1-0-1fa6a7131699@yahoo.com>
+ <20261213-aries-pinctrl-v1-1-1fa6a7131699@yahoo.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -83,71 +61,66 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-pinctrl-v1-2-1fa6a7131699@yahoo.com>
-References: <20261213-aries-pinctrl-v1-0-1fa6a7131699@yahoo.com>
-In-Reply-To: <20261213-aries-pinctrl-v1-0-1fa6a7131699@yahoo.com>
-To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Alexander Letuchiy <asalde.le1@gmail.com>, Sean Wang <sean.wang@kernel.org>
-Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
- Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150811; l=1418;
- i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=c6ovbZRRW+/AAYDjfkDsw03l1pZ1t67hPZDfsDQa06g=;
- b=NNCpo73lsjl1okP+eOYeHVcLitL6xYmx9hO3qkUkvWZjfni8qAgcForL0EqiAsLvtaQaa8X/m
- k3ZolKETLBnCP8KdQlQrNanlpzhgc0UeVYxCfxHSVk4FqnP1Lg6ap6g
-X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
- pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
-X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
- with auth_id=1303
-X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Reply-To: venkat.yadlapati@yahoo.com
-Content-Transfer-Encoding: 7bit
+Date: Sun, 13 Dec 2026 08:44:03 +0000
 
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: pinctrl: mt6895: wrong gpio-line-names maxItems for
+  MT6983
+--
 
-mtk_eint_do_init() sizes the per-instance pin tables by counting the pins
-of each EINT instance. That assumes the indices within an instance are
-contiguous, which they are not on the MT6983: its instance 4 has eleven
-pins, with indices up to 17. The pin_list entries of the highest indices
-are then written past the end of their table.
+commit bb5261c24d6ab97c1ce7feadc27f5aceaa82c3b2
+Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Size each table by the highest index used in the instance instead. Nothing
-changes on the SoCs whose indices are contiguous.
+dt-bindings: pinctrl: mediatek,mt6895-pinctrl: Add MT6983
 
-Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
----
- drivers/pinctrl/mediatek/mtk-eint.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+This commit adds the mediatek,mt6983-pinctrl compatible string and pinfunc
+header reference to the MT6895 pin controller DT binding schema.
 
-diff --git a/drivers/pinctrl/mediatek/mtk-eint.c b/drivers/pinctrl/mediatek/mtk-eint.c
-index 1ee1ec309f38..18a9f3796ae9 100644
---- a/drivers/pinctrl/mediatek/mtk-eint.c
-+++ b/drivers/pinctrl/mediatek/mtk-eint.c
-@@ -557,7 +557,13 @@ int mtk_eint_do_init(struct mtk_eint *eint, struct mtk_eint_pin *eint_pin)
- 			inst = eint->pins[i].instance;
- 			if (inst >= eint->nbase)
- 				continue;
--			eint->base_pin_num[inst]++;
-+			/*
-+			 * The indices within an instance are not necessarily
-+			 * contiguous, size the per-instance tables by the
-+			 * highest one.
-+			 */
-+			eint->base_pin_num[inst] = max_t(u16, eint->base_pin_num[inst],
-+							 eint->pins[i].index + 1);
- 		}
- 	} else {
- 		size = eint->hw->ap_num * sizeof(struct mtk_eint_pin);
+> diff --git a/Documentation/devicetree/bindings/pinctrl/mediatek,mt6895-pi=
+nctrl.yaml b/Documentation/devicetree/bindings/pinctrl/mediatek,mt6895-pinc=
+trl.yaml
+> index e3ecfffc084ec..ba8b5da1f3181 100644
+> --- a/Documentation/devicetree/bindings/pinctrl/mediatek,mt6895-pinctrl.y=
+aml
+> +++ b/Documentation/devicetree/bindings/pinctrl/mediatek,mt6895-pinctrl.y=
+aml
+> @@ -4,17 +4,19 @@
+>  $id: http://devicetree.org/schemas/pinctrl/mediatek,mt6895-pinctrl.yaml#
+>  $schema: http://devicetree.org/meta-schemas/core.yaml#
+> =20
+> -title: MediaTek MT6895 Pin Controller
+> +title: MediaTek MT6895 and MT6983 Pin Controller
+> =20
+>  maintainers:
+>    - Alexander Letuchiy <asalde.le1@gmail.com>
+> =20
+>  description:
+> -  The MediaTek MT6895 Pin controller is used to control SoC pins.
+> +  The MediaTek MT6895 and MT6983 Pin controllers are used to control SoC=
+ pins.
+> =20
+>  properties:
+>    compatible:
+> -    const: mediatek,mt6895-pinctrl
+> +    enum:
+> +      - mediatek,mt6895-pinctrl
+> +      - mediatek,mt6983-pinctrl
 
--- 
-2.56.1
+[Severity: Low]
+Should gpio-line-names still allow maxItems: 247 for mediatek,mt6983-pinctr=
+l?
 
+That limit matches MT6895 (227 physical GPIOs plus 20 virtual EINT pins),
+whereas MT6983 has 245 pins (234 physical GPIOs plus 11 virtual EINT pins)
+and commit "pinctrl: mediatek: Add MT6983 pin controller driver" sets
+chip->ngpio to 245.
 
+An MT6983 device tree with 246 or 247 gpio-line-names entries would pass
+dtbs_check and have the trailing entries silently truncated by
+gpiochip_set_names().  Constraining gpio-line-names per compatible in an
+allOf block (247 for MT6895 and 245 for MT6983) would match both SoCs.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-pinc=
+trl-v1-0-1fa6a7131699@yahoo.com?part=3D1
