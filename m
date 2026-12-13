@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797185839;
-	b=NrNQ8EDueEHSc+HWs3OD6nbbV27mPaD4nO9ixDQL5/vpmHtPXUx15XT5niACM22K314L
-	 Us5e4aICQK2YJBPvvoR6aFFSFzFSXBkUlpgmParI2apEEGOssOXdPZQqFhfIiR3ehtocv
-	 0WTdB/FFDS6o9gMjdIl3kyIJJDzxW3dy9kUIo1ljX8N38d5r+jyAVWqqdTSeQQpTRJu31
-	 mxetzLbXSvKU4DSf8akC2ul2JfMiUyZpQ2uWre5YwtVne14iMI8lnsW5WYZXP53Mbdo3K
-	 mgfZ/FEi+/veGlsKKOSb9eLgc7mg1dywia1Pe50i5jRjGqFRllpxi0Jg/BG+dXABYqw==
+	t=1797185943;
+	b=V0RIGg6OCkX+bnEp591EsC45ChUe9q9K6bi2Uk7mSmsyh0Tv8hH7bdRgGBQ05cCMTmg8
+	 /uBL2v/bB7kwmP7q/pfT14iGIYEsXnZ1C2HKd/TFMeMKlhiZbfP8IftyOlU5Zxf6zO8Zh
+	 hb3pRThy4LLYvMDl4Xf3LRsWquPu7NGFo/KxIrtb2RC7zc55DLOmlZ9EQoBtIaOwFjjcN
+	 E3ldIanHN/YfJr2Kyk3q0vyxDUFnG+bBfwsJH+zIS3qdTGMVReGlry+ZHoga+KRX2fQEK
+	 uoqxyPruJIsVlURFSDw1HkH1xhVxsuhnu2Cb+k8zRRGZQTGhwGpk28nB1aUTpoiRvSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797185839;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797185943;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=pTcUzVUabxHF1baf1WC9SPewouWpvFe/4cM3AXIHHOI=;
-	b=TKIgZ7m7oVxAXboRwy1bXuE1tgfe5+LbIndre2nDh+6sCRo0iRaeBsPdhsnZe1DahYFx
-	 iOuwZVfF5qhVX70QYazh1XcQ5KkadzWsb4Rr4T3cTPxOvKsI/9Iig5UHj5LPZaQDAexVb
-	 Mu01TlaD2ekYL6mRUod9PcSpPfEWn1zHWW/OkPGHbPP8ulAqnYY4jqw9qjmAeiHEsNqZN
-	 u++ET8Cqr8LffmLHdZvOMTck5qtxaDkJ+zsU0HCK9K4lNLjlr0bO3oX/CXOBFLX1K9hsK
-	 bpcRfflyyz0DIULKuChKQb4kyabHQkCUAgUDWYoRv6JCvRcIPGV9Bo4mBjwkn6mPROg==
+	bh=4HkbraVOyeTbTeHZXzDSzwJaBdS0l86SAYQsY1OXLYI=;
+	b=i+7fT1gOZI6+v3iptEu+8szHbyijyNlGII0AE+fhUnlAZSP+hzXjm4EiN6E40YL8UhjY
+	 5tORZaEXkGQ8J5g+Oio2aUDqsdDkEqLEd0DaAlD+8DrQWIM+uCILKVFtb9KvQntyYspL1
+	 Xm+NITIA/TBVZqkQVybAViGUfHw38g1RbGreJ1tjqfFUMdvFgbxxrQxTHsnoPBsaGTwej
+	 E7XcPzhHjlpLay0QOhTPyL6W5J5ymF1idJgBgrGhY9n7CFAzqvpFMkAhDvPI/dqX9CS5x
+	 LODzllw0TOYdyN9UFcj4lRLN9E3XiUSgMl0vyAWdJqYyg5W9YsjhuEWLgI9JxMFYTGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L6KQ/NPK";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NMQETUI2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70FB6606A31D
-	for <linux-gpio@vger.kernel.org>; Sun, 13 Dec 2026 18:17:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2032C606A32C
+	for <linux-gpio@vger.kernel.org>; Sun, 13 Dec 2026 18:19:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L6KQ/NPK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 472871F0156A
-	for <linux-gpio@vger.kernel.org>; Sun, 13 Dec 2026 18:17:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NMQETUI2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD6ED1F01568
+	for <linux-gpio@vger.kernel.org>; Sun, 13 Dec 2026 18:19:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797185839;
-	bh=pTcUzVUabxHF1baf1WC9SPewouWpvFe/4cM3AXIHHOI=;
+	s=k20260515; t=1797185942;
+	bh=4HkbraVOyeTbTeHZXzDSzwJaBdS0l86SAYQsY1OXLYI=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=L6KQ/NPKWKBy1WNg5IDpC/7AOFBQz7crv3Yh7TtAXJJoFjU6AZHz2DQGA67yqpnGZ
-	 of2HSMEptCVlmZDqzg2HvGIqi++eiX0HSPkE077KHA7Z24fp3NoLpnJpUbq4tgZmaD
-	 LZt1+QNqvvPBEHYoMugNTI5MSBoYGiDMUnfV9bGMCnWnmNlNyuQlvILK9htfIwfQpr
-	 bYczZlSry4MgQ9/s+z4IjwmHj8IBiuN6D2ktrzSF8ynKNjPMCsVU+7PO8bB86X19Aa
-	 +yTYiU0LNVeCJnWAG9Y24XbPVj9pkwLPipC9r7Vzfn9egY4ms1tS0PehdubULN7o7z
-	 BDD1zRe1HatJg==
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c0a520df2eso1730027e87.0
-        for <linux-gpio@vger.kernel.org>; Sun, 13 Dec 2026 10:17:19 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHzOIgMHcU0aPX+jrx0mCbobi2aNvC/SJAOGabx9iyfo9V3VMTt2I8bGgisDNdW0IfhkiLUA4bs1Xu/@vger.kernel.org
-X-Gm-Message-State: AB4q+uGJnA9O5md0jFf28LyH3v0e8MSn5TnW9IdOGjD4gDMIBb0Dxoas
-	Bl55YUoQvNWtRmybQzj+mzT8ANDg1imT5Tkvd+qi4NEuMn35yJNYA+XSsbIXMw3kgOPNSpARrV3
-	6Sry3nGdmX6IAQfho7DIHCDwfU/2Gl+M=
-X-Received: by 2002:a05:6512:31c7:b0:5c3:a38e:cb12 with SMTP id
- 2adb3069b0e04-5c51891eba5mr892813e87.21.1797185838083; Sun, 13 Dec 2026
- 10:17:18 -0800 (PST)
+	b=NMQETUI2fzI5eGSUtLLRk/XgbMQFU6IpAezge4fUDB+9QQIaJ4Oyh4k3PLN4MC0tb
+	 Y+Ef9nlJ/XrKOgpNIEIugt/wvx+JE8lAE3tKauAyiv1FZMt1x40CeCv3+hvFLoqkiS
+	 386M5/GhVlkXKys4xThjGdWeokb04D8H7tiSRtTZqWw0EfxAidwb20AUMgGPAoEpCd
+	 V5Jx4yJQcuQ2dwrNcIayW/gfkJsEJSTER33O3jA1NXZ7KzhH4JM8rKY4XPEzghQyRb
+	 2VWhiPyGidhIjYlixqrjxJjoAV8X7VEZ/QjryhqosGsgg4ZnULqcDNUQzppjAK+jRS
+	 XQOg0BbKPvHpQ==
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5be3cff0f6cso2366436e87.0
+        for <linux-gpio@vger.kernel.org>; Sun, 13 Dec 2026 10:19:02 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEgLkhqg1TvVIO18sZUirnf/hdcrSSgIrxVfN77WTRJ4ITmvEK6Nh49HLPcoMKL5EQvxk9ToAoyudXz@vger.kernel.org
+X-Gm-Message-State: AB4q+uEAJsOzFERUKcRiBGDJS82qSycIl1WvOP9P27zy86XduReXBMGx
+	dkzTxtd0TphdFvIouk+j8nTHZ1bk/k4nKoy77dOidIPrdPDNj7sCRu9pskV42b38T2lKfzlgMXl
+	7I0Zcto74IIRPDOyDVm37E7lgxPYgUYc=
+X-Received: by 2002:a05:6512:3192:b0:5c1:b29a:1ba3 with SMTP id
+ 2adb3069b0e04-5c51891fba9mr863531e87.29.1797185941482; Sun, 13 Dec 2026
+ 10:19:01 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,44 +59,49 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211135659.1610084-1-dario.binacchi@amarulasolutions.com> <20261211135659.1610084-2-dario.binacchi@amarulasolutions.com>
-In-Reply-To: <20261211135659.1610084-2-dario.binacchi@amarulasolutions.com>
+References: <20261211-upboard-pinctrl-add-intc1057-intc105e-support-v6-0-fbc3c9808073@gmail.com>
+In-Reply-To: <20261211-upboard-pinctrl-add-intc1057-intc105e-support-v6-0-fbc3c9808073@gmail.com>
 From: Linus Walleij <linusw@kernel.org>
-Date: Sun, 13 Dec 2026 19:17:06 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkg2bea7dO05erVET+ex4toj21d1NTog8miMfPS4JL0Bg@mail.gmail.com>
-X-Gm-Features: Aa3M54pW_o0Bj4YHSh0HxpqhgWPcmpADbJUS3NqD-9ZHPN_B8_0WZoya7Rg8-zU
-Message-ID: <CAD++jLkg2bea7dO05erVET+ex4toj21d1NTog8miMfPS4JL0Bg@mail.gmail.com>
-Subject: Re: [PATCH v2 1/2] drm/panel: synaptics-r63353: Fix the reset GPIO polarity
-To: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-Cc: Maxime Ripard <mripard@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	michael@amarulasolutions.com, linux-amarula@amarulasolutions.com, 
-	simon.holesch@bshg.com, Bartosz Golaszewski <brgl@kernel.org>, David Airlie <airlied@gmail.com>, 
-	Jessica Zhang <jesszhan0024@gmail.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Simona Vetter <simona@ffwll.ch>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org, 
-	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Sun, 13 Dec 2026 19:18:49 +0100
+X-Gmail-Original-Message-ID: <CAD++jLnpD2FS-mfO8zety+FzAzPk6npXHhOvcLLwFvr3SOKN4w@mail.gmail.com>
+X-Gm-Features: Aa3M54q67lPWulKl9BvTHrESPTOvT2X7eGS-uDHGa9dVyGPvB1z2j6gITo1tdyM
+Message-ID: <CAD++jLnpD2FS-mfO8zety+FzAzPk6npXHhOvcLLwFvr3SOKN4w@mail.gmail.com>
+Subject: Re: [PATCH v6 0/3] upboard pinctrl support for device id INTC1055 &
+ INTC1057 & INTC105E
+To: Gary Wang <is0124@gmail.com>
+Cc: Andy Shevchenko <andy@kernel.org>, Thomas Richard <thomas.richard@bootlin.com>, 
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Daniele Cleri <danielecleri@aaeon.eu>, 
+	JunYingLai <junyinglai@aaeon.com.tw>, Louis Chen <louischen@aaeon.com.tw>, 
+	BillyChou <BillyChou@aaeon.com.tw>, linux-gpio@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 11, 2026 at 2:57=E2=80=AFPM Dario Binacchi
-<dario.binacchi@amarulasolutions.com> wrote:
+On Fri, Dec 11, 2026 at 1:55=E2=80=AFPM Gary Wang <is0124@gmail.com> wrote:
 
-> The reset line of the panel is active low, but the driver sets the
-> GPIO to 0 to hold the panel in reset and to 1 to release it, so it
-> only works with a device tree that declares the line as active high.
+> Add support for "UP Xtreme ARL","UP Xtreme i14","UP Squared Pro 7000",
+> "UP Squared i12","UP 7000" and missing groups and functions data for
+> INTC1055 & INTC1057 & INTC105E.
 >
-> Invert the values, so that 1 asserts the reset, and add a polarity
-> quirk to gpiolib-of for the existing device trees.
+> Fix pinmux-select set CPLD GPIO OUT not function mode for I2C pins
+> on the AANT0F04.
 >
-> Fixes: 2e87bad7cd33 ("drm/panel: Add Synaptics R63353 panel driver")
-> Reported-by: Maxime Ripard <mripard@kernel.org>
-> Closes: https://lore.kernel.org/dri-devel/axly1SB9AOMERduQ@houat/
-> Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+> There are no compile-time dependencies for each file, all pin groups
+> functions data will forward to set default when pinctrl upboard probe.
+> It shows an error when run-time dependencies are not mapping to right
+> groups and functions.
+>
+> The pinctrl-upboard is provide additional driving power and pin mux
+> function through native SOC pins->FPGA/CPLD->hat pins for flexible board
+> level applications. it's probe from ACPI device id AANT0F01 & AANT0F04.
+>
+> [1] https://git.kernel.org/pub/scm/linux/kernel/git/pinctrl/intel.git/log=
+/?h=3Dfor-next
+>
+> Note: this patch must be applied to [1] for testing functionality.
+>
 
-Patch applied.
-
-It didn't apply to drm-misc-fixes so I applied it to drm-misc-next
-which I guess was intended, since that is where it applies.
+Patches applied to the pinctrl tree.
 
 Yours,
 Linus Walleij
