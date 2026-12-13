@@ -1,54 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797198038;
-	b=AdwAw61xRwSRVIRO3oz5doaSYiWgfdR90aBlYYfiKNXVzesTYhFQPZvHl8+FAbIpHC24
-	 ghdpfnbMDNrNQd/rByCIqj1iQSeC5/2rXToEfdPbNEvLlv8v05LAvtwweKx7pcBnAK3Bx
-	 br0z/TzmNqarygDsCQ4GHoE6bl2Mea8T5/uss9cFzvBclaFz7sYVeyOsu5r4XRvNx5hIV
-	 SxdP0u+JQC2hk5SecAPe3aK1MmlA70mmgE9olbULEFt4Td1WpHTvSdFUM19dJ+yOY70QS
-	 DdOapKP7gppMdFJWqYSG24gSb6ASgIiatQZE3lhnnY65gQ8045Mgv0BZewqyRKXN0fw==
+	t=1797201435;
+	b=eOBdGledTsMs8gn3nCnZe33QnCpi5SZTPoKCO3BQqgsAlUwJxsFO8johCg8z0nPjNXNl
+	 P7xKRP0nNMItXZfmlb8UFJssGaedRqBnyLjmiZjgA0eJiIbjQsSs5QTdTLsuO+mfqx+CE
+	 qI+VyWBThN4vAQnlwSM9lYBozEmddemVu0ubKNS6AEXwrrMT5X0+nUaHSDwrnnKYSPEpr
+	 69FDODqOt8jHZ22dzbwWq0Eo+s2m+TWVi/nBvA9yoYipWFe21n8P8uT1ABFhYdkhpPPtQ
+	 Qgd5KFpxSt6ePHMIGxXZok1Q9nO9Z+jpEYN8HKYxydMGyREtb1RVmNXTj/bcy9q/IMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797198038;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=f5JLVlAIPxzXS3pElQWn24q3aS2lNTfLWchB2Gzgpuc=;
-	b=IC51tPZNT2GTY3e4VNppXHpu20pbdFD5fqMy4Zh+uD1zhD8i0i+36cLpGKDOMN2aRdnn
-	 1pejfuEJQcetWZ08vzsxyeLpoyr+0xl5T/3uNua8++EBswbbGnCAYl6DI7bRBpcPJ/0cN
-	 2s+d+rgtU8iLJ0YCiEO6JRsv/hYSgdWPCySEjacGGYAPu22lKZ+HhJyttQgYxvdhc5z2D
-	 mRkZvsLV3fVCS9Mh2hIe5lYyaooSnInTK8OWNYHBTOvZpBJBgB9Jav8gJlwEzt6gE8rpQ
-	 gkhxN1zydrtDSCh7QCFWy9uYj78y02htq9ddIXpJIeYpnFaM+thio1TznVoAXigFL6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797201435;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-WP-MailID:X-WP-AV:X-WP-SPAM;
+	bh=/VcBHO9qHGP4CPfXudqxRRmJjvr3XFXuePo2ywFnEHc=;
+	b=r2A/RaHb0vXHMWIvgLJA0GoP8EGW2T9eYO2/hj8WXfhqAP0AzrdQMTM5N5hTmtCINK/s
+	 BsbnZflXp+TebKlXWDWBRo++S1vwzZ7WhBhwegmNemK5zyW3dqNyu6zFjsM31gJ/+o7K3
+	 I2gukFmjL0W5AHgxTu4hDAiSkOc/ebfrK0AUPd1yk6tUSTyQpygq0H+cS9TUzl2JkhfiQ
+	 72SBnqS+p9KineF//yPInLZXL+UBoLRiZ4iroWOmqHvFPhqZkQn9XnJhV53LBBh7JSlP/
+	 5pmNPiZbi3KjBsrZueOWip+ETckAw2lxDkbBHqeFxamDA7k8Z076iwU3WxTMRsUy00A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y98v1vAL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=wp.pl;
+	spf=pass smtp.mailfrom=wp.pl;
+	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=C88mkE5g;
+	arc=none smtp.remote-ip=212.77.101.11
+Received: from mx4.wp.pl (mx4.wp.pl [212.77.101.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B830606A31D
-	for <linux-gpio@vger.kernel.org>; Sun, 13 Dec 2026 21:40:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7F8C606A31D
+	for <linux-gpio@vger.kernel.org>; Sun, 13 Dec 2026 22:37:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7F8C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y98v1vAL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 535CA1F00936;
-	Sun, 13 Dec 2026 21:40:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797198038;
-	bh=f5JLVlAIPxzXS3pElQWn24q3aS2lNTfLWchB2Gzgpuc=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=Y98v1vAL4v7CgZCM5oE4DyLTEOjV54o89u3dnQWgLpVRuCfauC1oZqqizJIlU02Xz
-	 DxVWBc1oYeUoNiXJ/bfxSjSMv46rt3TOf+Ubh3HaLJP0Qn/5tUyGnz6GBqxyz8WXm/
-	 8SwaCfyJkM1vorY17MpvAjJxTMXIK2WFI/CgFcGo2AxxvCC/UYT90j3H4FCO8eSq4H
-	 F59/xuYAseU7q4n8xp1Pk0mwh6zNTlRFYYOgi2BHtquKe9w2b5/v120glTn1wcGtTM
-	 6qdwTxcnG8w1tbet+RKoHayg1n8X9dEjiEEqCZTYuVoG3RjOq+ZNKX5JiUSTSwz027
-	 an4x66LENrE/Q==
-Message-ID: <sashiko-outbox-267305@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/2] gpio: stp-xway: fix phy4 gpio mask offset
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Aleksander Jan Bajkowski" <olek2@wp.pl>, linux-gpio@vger.kernel.org
-In-Reply-To: <20261213213328.2001127-1-olek2@wp.pl>
-References: <20261213213328.2001127-1-olek2@wp.pl>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=C88mkE5g
+Received: (wp-smtpd smtp.wp.pl 34304 invoked from network); 13 Dec 2026 23:37:10 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
+          t=1797201430; bh=/VcBHO9qHGP4CPfXudqxRRmJjvr3XFXuePo2ywFnEHc=;
+          h=From:To:Subject;
+          b=C88mkE5gJKT44VkeQJqG49hvJuFPn7bgCCWFELAsw+MGeuj+OVBIkOM6oECCOOcw7
+           kJHS+U7yF5mJdbOLGvfdIu3WB1tsM4UYZRUXXpHrh/6ilzbmlzA9JsXiqnjq78nJWz
+           /md1IbUWrFm3m52ZNoRuOqA9N9ngNpi59vUe+7pP9c/lVI5apQi9Q2jn6ANa2xSkWg
+           fIyqBCZk+biJy+YFwMVlXESOnjV9gt8Yj0S9jaSSKuUBo3X0Pr0w3pIWJTIx5SEqan
+           EbX2mJkEu/ckI8ufMWGtqg8KwCECPLstOmDNiPqKzpW/HRWWANg2aYGkPE7o5GkLBs
+           mUDaeAinfw5pw==
+Received: from abajkowski.lan (83.24.124.80.ipv4.supernova.orange.pl [83.24.124.80])
+          (envelope-sender <olek2@wp.pl>)
+          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP
+          for <linusw@kernel.org>; 13 Dec 2026 23:37:10 +0100
+From: Aleksander Jan Bajkowski <olek2@wp.pl>
+To: linusw@kernel.org,
+	brgl@kernel.org,
+	gregd72002@gmail.com,
+	olek2@wp.pl,
+	linux-gpio@vger.kernel.org
+Subject: [PATCH] gpio: stp-xway: replace unsigned with unsigned int
+Date: Sun, 13 Dec 2026 23:37:00 +0100
+Message-ID: <20261213223709.2025129-1-olek2@wp.pl>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -58,33 +66,45 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 21:40:37 +0000
+Content-Transfer-Encoding: 8bit
+X-WP-MailID: 559621d121040d35f5f80d6d09bf86e0
+X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
+X-WP-SPAM: NO 0000001 [odLX]                               
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] gpio: stp-xway: missing Fixes trailer for commit 329afb94e005
---
+Fixes following checkpatch warnings:
+WARNING: Prefer 'unsigned int' to bare use of 'unsigned'
++static int xway_stp_dir_out(struct gpio_chip *gc, unsigned gpio, int val)
 
-commit 02b462a2d4f7d6cae9b79718c6dca07c340d8219
-Author: Aleksander Jan Bajkowski <olek2@wp.pl>
+WARNING: Prefer 'unsigned int' to bare use of 'unsigned'
++static int xway_stp_request(struct gpio_chip *gc, unsigned gpio)
 
-> gpio: stp-xway: fix phy4 gpio mask offset
->
-> PHY4 reserves pins 17=E2=80=9319. I've tested this on a D-Link DWR-966, a=
-nd Greg
-> confirmed it on a Draytek Vigor 2862. The previous incorrect value came
-> from GPL sources for the DWR-966.
->
-> CC: Gregory Dymarek <gregd72002@gmail.com>
-> Signed-off-by: Aleksander Jan Bajkowski <olek2@wp.pl>
+Signed-off-by: Aleksander Jan Bajkowski <olek2@wp.pl>
+---
+ drivers/gpio/gpio-stp-xway.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-[Severity: Low]
-This looks like a bug fix for the phy4 mask offset in xway_stp_hw_init().
-Should this include:
+diff --git a/drivers/gpio/gpio-stp-xway.c b/drivers/gpio/gpio-stp-xway.c
+index 477f956844eb..954e5efb0955 100644
+--- a/drivers/gpio/gpio-stp-xway.c
++++ b/drivers/gpio/gpio-stp-xway.c
+@@ -136,7 +136,7 @@ static int xway_stp_set(struct gpio_chip *gc, unsigned int gpio, int val)
+  *
+  * Same as xway_stp_set, always returns 0.
+  */
+-static int xway_stp_dir_out(struct gpio_chip *gc, unsigned gpio, int val)
++static int xway_stp_dir_out(struct gpio_chip *gc, unsigned int gpio, int val)
+ {
+ 	return xway_stp_set(gc, gpio, val);
+ }
+@@ -148,7 +148,7 @@ static int xway_stp_dir_out(struct gpio_chip *gc, unsigned gpio, int val)
+  *
+  * We mask out the HW driven pins
+  */
+-static int xway_stp_request(struct gpio_chip *gc, unsigned gpio)
++static int xway_stp_request(struct gpio_chip *gc, unsigned int gpio)
+ {
+ 	struct xway_stp *chip = gpiochip_get_data(gc);
+ 
+-- 
+2.55.0
 
-  Fixes: 329afb94e005 ("gpio: stp-xway: automatically drive GPHY leds on ar=
-10 and grx390")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213213328.2001=
-127-1-olek2@wp.pl?part=3D1
