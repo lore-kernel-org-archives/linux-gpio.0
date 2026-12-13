@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797151561;
-	b=P/BDVVrhlP4llyrXX7uEWbpYfNK15Zws47xThyzaJcm1mIi6wiga4+hiiQtNxonpHhZ7
-	 6vnkjWk2Nfzr86cRU2axponIyiMVbHASCOdlcDtb3GtXQINhWI1MWXIwmkflhMCSehoGS
-	 zrhF90fRRKwCgmpeEHr+DJ0zfun0NNvRvaqflCRdlRXlkzs5ASiE7df3H0sRK2VwCtzAa
-	 DeTc8b6jkcufXsqf+2P9UEqQAVcisGq94kGWVCk17zXMNfv7vinQ3Mlkl9bb8j6uPO+rJ
-	 td9nRLft5pyw20d0B3mEDQyoLGPYYdjK1OjZwsXLiA1d590l3Y5FUk2KhtrqJnbxviA==
+	t=1797151929;
+	b=CLY/mNBIHfyQJCEk/iKJdNlVXFLR5Zp9YL8zDg1ZpQqUVfgu9fphnJQA9J4gLqspjCzJ
+	 QUVmE8GCwGr4Ny8xgxjnc8uJPsdMPoL0A39MIqpvfocpD/rM7ZmIxhMV/N/OqScqePxfa
+	 yVX7jZ5k9mm32RVKWBu5uhwr3GPqR7uu2RVvqrPU2oiRoyl2yBtlMtCHCfnFzbcCag1Nr
+	 D7SxbqGBXBXIbX65vp2VT/JRgDtC1wbZktsZa1ff98+9qiYRqUDoTIpx92DhL7Qw5k5lt
+	 WU6RNO7MEplL1mto/Y1GwFvMOAcX6bdnEB7sVPOJkXVG5VEiE89OfV1CFOloYoOgefg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797151561;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797151929;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=N+1DhlA69U4XEmoy1e7/XZMIm6Ywp0pnLDE+qXUJFVc=;
-	b=cjitqxbhz8NHD6PyLHbqBbIEvQcmds9/jZ1RaQR3TLsD1F0PGihc0QgxirtfydRsHMcN
-	 +UwZxpJbnZ9HIFrmOaTIHOM+I9bqx5QWONxPQc+d0ddcCJMYKI3Vd0f/TlepklXdBoNMi
-	 7shldaxpSq5Kv5Jfog3iT4Oe1mPn9aFcFkqTJWZZXKbViQhbtWDq4fYQwNqvIC62DdOGb
-	 OEN5dYaxmHaLkWyg6mKrujcnoHLOpOo1RPshxPrHmUTDnglrEyFtRQL+JA5xt/Q86+PY9
-	 /Bldc8hGAb/+ss9p5gimraoNkSYkBMZnv38iKa5fD5Es7Mf1x4LBHExmkGgvFgpKqqw==
+	bh=/bxyTPzxJKHu5EzxBm+9bk1Ta7qx7yIWT++2InHWqXw=;
+	b=cazcQO+mz5/sCaYqosEhshrcS23Sx/S1hqfElE2m+UR7IpNBvRCaA3G5vKDFG/8lOf41
+	 axBqTlqnskIGyB3zPMurm6r5QgYn3vxbW2Z48+Pm8gigFUcWtf8G4Oq92H5IBM/VB9YgN
+	 vwjd9JqtWZGBkL9pqSKtv4AKkshMVfQNlrH65MFjt53HQyX1EXwxfQoSgzQTlbHhI0PiB
+	 SbfRCkdmzie8N8jLgF3HlZ5oU94BQpRzAiPQtZrYtuCPIHZlub2YlqeiprVwyemLavvUI
+	 mHWKMNiQhBJ3MunL4khHMtRDhLzR3VcsPhTDmCNxP6k29L0nYjXZRZZGb2SVpIpExHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P7CpfpxW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L4g4raTI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7854F606A31D;
-	Sun, 13 Dec 2026 08:46:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25D65606A31D;
+	Sun, 13 Dec 2026 08:52:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P7CpfpxW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD2E61F00936;
-	Sun, 13 Dec 2026 08:46:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L4g4raTI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3BA21F00936;
+	Sun, 13 Dec 2026 08:52:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797151561;
-	bh=N+1DhlA69U4XEmoy1e7/XZMIm6Ywp0pnLDE+qXUJFVc=;
+	s=k20260515; t=1797151929;
+	bh=/bxyTPzxJKHu5EzxBm+9bk1Ta7qx7yIWT++2InHWqXw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=P7CpfpxWJXos1y8RdjP0EvUP/Nl1t7okn8gpp1If6WkvgXqrJshT0n5Lsv+dzc9W7
-	 3hLgyshdrQa+lzBblNXm1oFUthCewW0csVB6En9qWzZSKfUIFNICTs7euxDY3zYMcb
-	 g6I7dDP24bjHZDafweq8gsUBT4FEbcm3MmEvpFos0vZCGTi0hsdtTXggP/6U+RJ/Uq
-	 FFuur7ZovfTK8ltZGuSGYeLsKTpIdNlQheh+JnO6CYbY6mQNoY4Xn49ZS4FqjkjfEU
-	 SzvVQ0j3U+KfinaRUneslpBktI230WNPKUhKhixkK3HhP85sovKj5B/VBnwFqAn44o
-	 FJp3OpPkBtUSg==
-Message-ID: <sashiko-outbox-266463@kernel.org>
+	b=L4g4raTI+f9lBDQGsEGT3kKL58qtwrK8QZO6HxQTQC/jcDoljxuLm4AXMq/baumvW
+	 NpBdCMNyZ+ejCkBGkTZw7UiX0Z+jJLlsa0DhfBCPT2ot4KGPklSz9gJn0mZi0IQ5kX
+	 AAflFiHS+jV4Ci1F+TDrV50EmXeQqM22+jxfKG7ItHzOJqFRJb9FWELJ/Emw4KGf0H
+	 1PhYKJePWopXoD3Kb/918prGi5PtZ7DqbeQFvd+z2o4Xvp9xEB/eaSxLOq7wTxSYCv
+	 mxcqlKEP8u2zc1iAXHvTvkP5OSqYyw80qg42bvD9jxv2q2dMDMtg/6lRoHyrky1ZnJ
+	 zDdGek4APz0hg==
+Message-ID: <sashiko-outbox-266488@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] pinctrl: mediatek: eint: Size the instance tables
- by the highest index
+Subject: Re: [PATCH 3/3] pinctrl: mediatek: Add MT6983 pin controller driver
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
 Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261213-aries-pinctrl-v1-2-1fa6a7131699@yahoo.com>
+In-Reply-To: <20261213-aries-pinctrl-v1-3-1fa6a7131699@yahoo.com>
 References: <20261213-aries-pinctrl-v1-0-1fa6a7131699@yahoo.com>
- <20261213-aries-pinctrl-v1-2-1fa6a7131699@yahoo.com>
+ <20261213-aries-pinctrl-v1-3-1fa6a7131699@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
@@ -61,62 +60,83 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 08:46:00 +0000
+Date: Sun, 13 Dec 2026 08:52:08 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] pinctrl: mediatek: sparse pin_list holes alias EINT 0 in
-  mtk_eint_do_init()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] pinctrl: mediatek: OOB read past mt6983_pull_type for virtual
+  EINT pins
+- [Low] pinctrl: mediatek: unused PINS_FIELD_BASE macro in
+  pinctrl-mt6983.c
 --
 
-commit efc8f1d80ec7035c44f5d25653bda9b825f0e653
+commit f50eb71291688f5e3d297ccad90924a3214b26c5
 Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-pinctrl: mediatek: eint: Size the instance tables by the highest index
+pinctrl: mediatek: Add MT6983 pin controller driver
 
-This commit changes mtk_eint_do_init() to size each per-instance EINT
-table using the highest pin index plus one instead of counting the pins in
-the instance, so that non-contiguous per-instance indices do not write
-past the end of pin_list.
+This commit adds the pinctrl and GPIO driver for the MediaTek MT6983
+(Dimensity 9000) SoC using the Paris pinctrl framework.
 
-> diff --git a/drivers/pinctrl/mediatek/mtk-eint.c b/drivers/pinctrl/mediat=
-ek/mtk-eint.c
-> index 1ee1ec309f38f..18a9f3796ae93 100644
-> --- a/drivers/pinctrl/mediatek/mtk-eint.c
-> +++ b/drivers/pinctrl/mediatek/mtk-eint.c
-> @@ -557,7 +557,13 @@ int mtk_eint_do_init(struct mtk_eint *eint, struct m=
-tk_eint_pin *eint_pin)
->  			inst =3D eint->pins[i].instance;
->  			if (inst >=3D eint->nbase)
->  				continue;
-> -			eint->base_pin_num[inst]++;
-> +			/*
-> +			 * The indices within an instance are not necessarily
-> +			 * contiguous, size the per-instance tables by the
-> +			 * highest one.
-> +			 */
-> +			eint->base_pin_num[inst] =3D max_t(u16, eint->base_pin_num[inst],
-> +							 eint->pins[i].index + 1);
->  		}
->  	} else {
->  		size =3D eint->hw->ap_num * sizeof(struct mtk_eint_pin);
+> diff --git a/drivers/pinctrl/mediatek/pinctrl-mt6983.c b/drivers/pinctrl/=
+mediatek/pinctrl-mt6983.c
+> new file mode 100644
+> index 0000000000000..a791f11261b78
+> --- /dev/null
+> +++ b/drivers/pinctrl/mediatek/pinctrl-mt6983.c
+> @@ -0,0 +1,1590 @@
 
-[Severity: Medium]
-Can unpopulated holes in eint->pin_list[] alias EINT 0 when an instance
-has non-contiguous indices?
+[ ... ]
 
-mtk_eint_do_init() allocates eint->pin_list[i] with devm_kzalloc() and
-only fills present indices, leaving gaps at 0.  mtk_eint_hw_init() enables
-all 32 bits in dom_en without clearing pending status, and
-mtk_eint_irq_handler() reads eint->pin_list[i][shift + j] unconditionally.
+> +#define PINS_FIELD_BASE(s_pin, e_pin, i_base, s_addr, x_addrs, s_bit, x_=
+bits) \
+> +	PIN_FIELD_CALC(s_pin, e_pin, i_base, s_addr, x_addrs, s_bit, x_bits, \
+> +		       32, 1)
 
-If a status bit is set at a hole index, mtk_eint_irq_handler() routes the
-interrupt and ack to EINT 0 while leaving the triggering bit
-unacknowledged, causing spurious EINT 0 interrupts or an IRQ storm.
+[Severity: Low]
+Is PINS_FIELD_BASE needed?  It is not referenced anywhere in this file.
 
-Initializing eint->pin_list[i] to a sentinel such as U16_MAX and skipping
-(while acking) those entries in mtk_eint_irq_handler() would avoid this.
+[ ... ]
+
+> +static const unsigned int mt6983_pull_type[] =3D {
+
+[ ... ]
+
+> +	MTK_PULL_PU_PD_TYPE, /* 232 */		MTK_PULL_PU_PD_TYPE, /* 233 */
+> +};
+
+[ ... ]
+
+> +static const struct mtk_pin_soc mt6983_data =3D {
+> +	.reg_cal =3D mt6983_reg_cals,
+> +	.pins =3D mtk_pins_mt6983,
+> +	.npins =3D ARRAY_SIZE(mtk_pins_mt6983),
+> +	.ngrps =3D ARRAY_SIZE(mtk_pins_mt6983),
+
+[ ... ]
+
+> +	.pull_type =3D mt6983_pull_type,
+> +	.bias_set_combo =3D mtk_pinconf_bias_set_combo,
+> +	.bias_get_combo =3D mtk_pinconf_bias_get_combo,
+
+[Severity: High]
+Can mtk_pinconf_bias_get_combo() and mtk_pinconf_bias_set_combo() read
+past the end of mt6983_pull_type[]?
+
+mtk_pins_mt6983[] includes 11 virtual EINT pins (234..244 via
+MTK_PIN_VEINT), making npins 245, whereas mt6983_pull_type[] only has
+234 entries (0..233).
+
+Reading /sys/kernel/debug/pinctrl/<dev>/pinconf-pins iterates through
+all 0..npins-1 pins and calls mtk_pinconf_get() ->
+mtk_pinconf_bias_get_combo(), which indexes
+hw->soc->pull_type[desc->number] without checking against the array
+length.  For pins 234..244 this causes a global out-of-bounds read in
+.rodata and interprets adjacent static data as pull-type bitmasks.
+
+Padding mt6983_pull_type[] with 11 trailing 0 entries for pins 234..244
+(as in pinctrl-mt6895.c) would prevent the out-of-bounds access.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-pinc=
-trl-v1-0-1fa6a7131699@yahoo.com?part=3D2
+trl-v1-0-1fa6a7131699@yahoo.com?part=3D3
