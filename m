@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797188813;
-	b=RXa66Goeq4OmJTLI6vDUmb730NPCS9a4uZyHhvcmQiqrqxk2ttwbJIR0jXGDdv3x44rI
-	 Jneu3UUjReu+LlAGsGR2JjuWSaXa987EMD6Peujh+xpu1AIhjhDJ9+Dit4CsdR7G3vjX+
-	 tLyAlESjx9cCtdZPRIgjSi2Y9V8cpppV10yy9mgEkcPZnC+NQ6o+NVTk2ei0yK0csCgMP
-	 dSkJR9AbDuWJga8qqBc/Gj3pYhxn4BBycB7ukVCJ9c3xUAdbewUvZxhuyjOZ0uHF1aFke
-	 SbyDWb6gjaMF3JgX+Pt9qNwyu6lyuTqZk5IiArRGpJQUV1JmelypIic/jfcbwmgDiQg==
+	t=1797188910;
+	b=EFVop2+IMBSxGB4YgEjJlJpJNpyPQqw8kFGAaZYsV0Tu6UBJitIFC5IXDFvg2Hk6TM5f
+	 KT7RvUQ9nsOTbN/q9GMqakzCrqpnsyc0hXXDeGMmOIzKnP28I5wuAP9NS1K4pagDL0nCk
+	 E7QJz6ehxHiMor6EUUFeFQdLJzxS0e+bSTw0NExu/EX1lJrs/+PWjfecefydoANeOonkb
+	 hGcOHCPwSs4XNKM0AIY624awdvYaKrU2D0zMsCqTMvQLSbggmpm4PovnVfHYC7Q9UnAud
+	 Yqb7P7TzD7BwvycZ3j4i+CG9GRsS5Ch3JIeGEWe7Spu8ZBUprIW9udD29QOwpV0gy3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797188813;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797188910;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=/KD7+aFrdfdIgUf48V1gxCh0RrWjWSWAw0wWJ7x8QpI=;
-	b=x8Erj1nFsEtdyN6X/9qZlXwMKxl+B7CQCNR+HD2BYJ5PvC/oiqLaNTYHxUiWA2A00+64
-	 zdQ4/S6Y186abWO6HS0vQDm94Vun9kUBKNC6wIl7CbudmH1gHeP03YKfMHud69ufJ57ax
-	 jkNZS1WsEu47p6zJ7GBUIgetCns2xPb4oF571zxtVf4frm3Ch0amM/1nst2QXHZzBmoof
-	 HEqjkaHz9DbyBmGSdpQFWNoIx8vyMd2uibXwUGVAEyXm8ZLs2yox3z8F6R6Zf4G/ZH4c7
-	 YHOpTLelWsp7gOUTUBLT8ZEGOX72t19eUEU5h8ouodg7/6ZMdA2SNaXJ8lR3S4t875w==
+	bh=XmwASXOgnOOq6bJnxR8efoqlc1Xsanxz28S41nYO95s=;
+	b=QuO6AEZqEuJpzHLjJUshas+oHLNWsiHy2p9WsvfnK2HPtXFrTH/HjOcJtn4H6hWoifGu
+	 vvONQBrbiGu//GKyKS9HZEgHwQc4o00DRbe4H5DgrAb02/GiAb3ZlSm+wqBY5sp9eXkHq
+	 y28DH3Uo1E5UI+b8hkUmcT25e6acBTmb9553b7U5quUwKxpYBVtM2/uPFLiXnlPk5oyFC
+	 rb7jKqL1neOeKuUVSefGx/mv3PwFnWs+tHf8TgwIyUKzmvVxBBSIyIIRxvzVSrtb/Dlsg
+	 Y2Rml0nWLvYStOWZ+ASQvsOSfYQyiiABnikANnZqw+CMhTipCoTaWO02KQx2ubS2NAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yq1JMHxh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HsV6PaIG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2256606A31D
-	for <linux-gpio@vger.kernel.org>; Sun, 13 Dec 2026 19:06:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8C0E606A31D
+	for <linux-gpio@vger.kernel.org>; Sun, 13 Dec 2026 19:08:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yq1JMHxh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D58F1F00936;
-	Sun, 13 Dec 2026 19:06:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HsV6PaIG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 679D71F00936;
+	Sun, 13 Dec 2026 19:08:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797188812;
-	bh=/KD7+aFrdfdIgUf48V1gxCh0RrWjWSWAw0wWJ7x8QpI=;
+	s=k20260515; t=1797188910;
+	bh=XmwASXOgnOOq6bJnxR8efoqlc1Xsanxz28S41nYO95s=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Yq1JMHxhlioyvCHXt3m6bY9HzCl8DoSIzMrNhKA55NjCEQw62Eis/Qy6pux0frY9N
-	 /0YgkGyg9GJbKGnJY8tQqkgtHD3L0kx6aL0jG3U6QkFUQ3tnvqnOw/CK/8hJ9m7cmC
-	 m/hDqbES3J5Qm36fy73PLI0c3tLFD0bHzG1jaJzB3wUis4YIp1NFSBeCY+sZl5Kb8J
-	 0UzUyRjwGdA1JWV6zrlFOxa7OJnk/Dqmsm3imbccUOQTns1V3onLYk5s79eNj2XlGI
-	 tAQnxdoLfIwkrP9DPWGb5BQOPupTz2EudKR+4LzqlFsmiNeHZtjB1oVY6UApBIzGc3
-	 XUYD37tJl8GUw==
-Message-ID: <sashiko-outbox-267162@kernel.org>
+	b=HsV6PaIGN7wNf2to5ob91ygM9bbawGHx3iCD1Rv7GuDKu/R56frvuEulagsXthP8V
+	 I0FX+D5HYgJQO2p/hMuX1PPqcHCBH07Ak8pcIglXU2BJaiCY9z8ymHTMS7krUmq+lc
+	 ajTS5VeZCS7q/KNeHnsDWDc6zakYAiHXMpzqKvz4VqaZS2NUXZTW6+jdWDNlTDgJK5
+	 PILOZSTwMTn8EPiitEWeaz9YY5rEyCtIUImQP7Nk/oz+qWiD+Ju3w4wcfJJbxfisK2
+	 O6LjqnnSauW1qFkug/ntYmmqmhNGCUYbB0N7IdGsW562UDB5ZIrlh4WLPt5bTzXx6J
+	 GpQ8Lm9pYwbmA==
+Message-ID: <sashiko-outbox-267167@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 6/6] gpiolib: kunit: add tests for
- gpio_device_find_by_reference()
+Subject: Re: [PATCH v3 1/6] gpiolib: add gpio_device_find_by_reference()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Pufan Jin" <cyan2254650260@gmail.com>
 Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261213185656.204894-7-cyan2254650260@gmail.com>
+In-Reply-To: <20261213185656.204894-2-cyan2254650260@gmail.com>
 References: <20261213185656.204894-1-cyan2254650260@gmail.com>
- <20261213185656.204894-7-cyan2254650260@gmail.com>
+ <20261213185656.204894-2-cyan2254650260@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
@@ -61,110 +60,133 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 19:06:52 +0000
+Date: Sun, 13 Dec 2026 19:08:30 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] gpiolib: kunit: missing device_link_wait_removal() before
-  swnode register
-- [Low] gpiolib: kunit: leak args.fwnode if gdev action registration
-  fails
+- [Medium] gpiolib: swnode: premature secondary fwnode fallback in
+  reference lookup
+- [Low] gpiolib: of: unconditional of_gpio_flags_quirks() call when
+  lflags is NULL
 --
 
-commit 07b19ad11891afbb407d76d61ecc19724d7a23eb
+commit 78be5f3643e3c862e4cc4b18244c42a444c2eb35
 Author: Pufan Jin <cyan2254650260@gmail.com>
 
-gpiolib: kunit: add tests for gpio_device_find_by_reference()
+gpiolib: add gpio_device_find_by_reference()
 
-This commit adds KUnit test cases in drivers/gpio/gpiolib-kunit.c covering
-gpio_device_find_by_reference() and parent gpio_device preference during
-software-node GPIO lookup.
+This commit adds gpio_device_find_by_reference() to parse a firmware GPIO
+reference property on OF and software nodes, resolve the target
+gpio_device, and translate the firmware arguments into a hardware offset
+and Linux lookup flags.
 
-> diff --git a/drivers/gpio/gpiolib-kunit.c b/drivers/gpio/gpiolib-kunit.c
-> index 4ebfaeaaa6a12..9e0041713959c 100644
-> --- a/drivers/gpio/gpiolib-kunit.c
-> +++ b/drivers/gpio/gpiolib-kunit.c
+> diff --git a/drivers/gpio/gpiolib-of.c b/drivers/gpio/gpiolib-of.c
+> index 8bc4562608e11..d4c32574fa9e4 100644
+> --- a/drivers/gpio/gpiolib-of.c
+> +++ b/drivers/gpio/gpiolib-of.c
 
 [ ... ]
 
-> @@ -277,9 +280,88 @@ static void gpio_swnode_lookup_by_secondary(struct k=
-unit *test)
->  	KUNIT_ASSERT_TRUE(test, pdata->gpio_ok);
+> @@ -772,6 +791,58 @@ int of_gpiochip_get_lflags(struct gpio_chip *chip,
+>  	return 0;
 >  }
 > =20
-> +static void gpio_swnode_lookup_prefer_parent(struct kunit *test)
-> +{
-> +	struct property_entry properties[2] =3D { };
-> +	struct platform_device_info pdevinfo;
-> +	struct platform_device *child;
-> +	struct fwnode_handle *prov_fwnode;
-> +	struct gpio_device *gdev0, *gdev1;
-> +	struct gpio_chip *gc0, *gc1;
-> +	struct gpio_desc *desc;
-> +	int ret;
-> +
-> +	prov_fwnode =3D kunit_software_node_register(test, &gpio_test_provider_=
-swnode);
-> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, prov_fwnode);
-
-[Severity: Medium]
-Can this kunit_software_node_register() call race with asynchronous device
-link teardown from the preceding test and fail with -EEXIST?
-
-gpio_swnode_lookup_by_secondary() runs immediately before this test in
-gpio_swnode_lookup_tests[] and creates a managed device link to the provider
-device backing gpio_test_provider_swnode.  When that test unregisters its
-devices, devlink_dev_release() defers dropping the supplier reference to
-device_link_wq across an SRCU grace period:
-
-kunit                                  device_link_wq
-gpio_swnode_lookup_by_secondary()
-  platform_device_unregister()
-    devlink_dev_release()
-      queue_work(device_link_wq)
-gpio_swnode_lookup_prefer_parent()
-  kunit_software_node_register()
-    software_node_register()
-      return -EEXIST  <-- test fails
-                                       device_link_release_fn()
-                                         device_link_synchronize_removal()
-                                         put_device(link->supplier)
-                                           device_remove_software_node()
-
-Unlike gpio_swnode_probe_order_test_init(), gpio_swnode_lookup_test_suite
-does not flush device_link_wq between test cases.  Calling
-device_link_wait_removal() before registering gpio_test_provider_swnode
-would prevent spurious -EEXIST test failures.
-
-[ ... ]
-
-> +static void gpio_find_by_reference_swnode(struct kunit *test)
+> +struct gpio_device *
+> +of_gpio_device_find_by_reference(const struct device_node *np,
+> +				 const char *propname,
+> +				 struct fwnode_reference_args *args,
+> +				 unsigned int *offset, unsigned long *lflags)
 > +{
 
 [ ... ]
 
-> +	gdev =3D gpio_device_find_by_reference(cons_fwnode, "reset-gpios",
-> +					     &args, &offset, &lflags);
-> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, gdev);
+> +	of_gpio_flags_quirks(np, propname, &of_flags, 0);
 > +
-> +	ret =3D kunit_add_action_or_reset(test, gpio_device_put_wrapper, gdev);
-> +	KUNIT_ASSERT_EQ(test, ret, 0);
-> +
-> +	ret =3D kunit_add_action_or_reset(test, fwnode_handle_put_wrapper, args=
-.fwnode);
-> +	KUNIT_ASSERT_EQ(test, ret, 0);
+> +	if (offset)
+> +		*offset =3D ret;
+> +	if (lflags)
+> +		*lflags =3D of_convert_gpio_flags(of_flags);
 
 [Severity: Low]
-Does this leak the args.fwnode reference if the first
-kunit_add_action_or_reset() call fails?
+Should of_gpio_flags_quirks() be moved inside the if (lflags) block?
 
-gpio_device_find_by_reference() returns references on both gdev and
-args.fwnode, so aborting on the first KUNIT_ASSERT_EQ() leaves
-gpio_test_provider_swnode pinned and causes later software_node_register()
-calls to fail with -EEXIST.  gpio_find_by_reference_secondary_fwnode() has
-the same pattern; registering both cleanup actions before asserting avoids
-the leak.
+of_gpio_flags_quirks() can log pr_info()/pr_warn() messages and walk child
+DT nodes for cs-gpios even when lflags is NULL and of_flags is discarded.
+of_get_named_gpiod_flags() guards this call with if (flags).
+
+[ ... ]
+
+> diff --git a/drivers/gpio/gpiolib-swnode.c b/drivers/gpio/gpiolib-swnode.c
+> index 304994c5c7d02..eca25b954ff64 100644
+> --- a/drivers/gpio/gpiolib-swnode.c
+> +++ b/drivers/gpio/gpiolib-swnode.c
+> @@ -135,6 +135,47 @@ int swnode_gpio_count(const struct fwnode_handle *fw=
+node, const char *con_id)
+>  	return -ENOENT;
+>  }
+> =20
+> +struct gpio_device *
+> +swnode_gpio_device_find_by_reference(const struct fwnode_handle *fwnode,
+> +				     const char *propname,
+> +				     struct fwnode_reference_args *args,
+> +				     unsigned int *offset,
+> +				     unsigned long *lflags)
+> +{
+> +	struct fwnode_reference_args ref_args =3D { };
+> +	int ret;
+> +
+> +	if (!is_software_node(fwnode))
+> +		return ERR_PTR(-EINVAL);
+> +
+> +	ret =3D swnode_gpio_get_reference(fwnode, propname, 0, &ref_args);
+> +	if (ret =3D=3D -ENOTCONN)
+> +		return ERR_PTR(-EPROBE_DEFER);
+> +	if (ret)
+> +		return ERR_PTR(ret);
+
+[Severity: Medium]
+Can swnode_gpio_get_reference() prematurely fall back to fwnode->secondary
+and bypass gpio_device_find_by_reference()'s fwnode-type dispatch?
+
+swnode_gpio_get_reference() delegates to
+fwnode_property_get_reference_args(), which retries fwnode->secondary on
+any non-zero error:
+
+drivers/base/property.c:fwnode_property_get_reference_args() {
+    ...
+	ret =3D fwnode_call_int_op(fwnode, get_reference_args, prop, nargs_prop,
+				 nargs, index, args);
+	if (ret =3D=3D 0)
+		return ret;
+
+	if (IS_ERR_OR_NULL(fwnode->secondary))
+		return ret;
+
+	return fwnode_call_int_op(fwnode->secondary, get_reference_args, prop, nar=
+gs_prop,
+				  nargs, index, args);
+}
+
+When a primary software node lacks propname and fwnode->secondary is an OF
+node, this calls of_fwnode_get_reference_args() with 2 fixed cells instead
+of returning -ENOENT to gpio_device_find_by_reference().
+
+That skips of_xlate(), of_gpio_flags_quirks(), and of_convert_gpio_flags(),
+so non-2-cell controllers fail and 2-cell controllers return raw DT
+of_gpio_flags in *lflags (misinterpreting open-source as open-drain and
+open-drain as both).
+
+If the primary software node references an unregistered provider, a
+secondary node lacking propname also overwrites -ENOTCONN with -ENOENT,
+breaking -EPROBE_DEFER.
+
+When neither node defines propname, gpio_device_find_by_reference() also
+re-queries fwnode->secondary a second time.
+
+Calling fwnode_call_int_op(fwnode, get_reference_args, ...) directly for
+the software node would leave secondary fallback to
+gpio_device_find_by_reference().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213185656.2048=
-94-1-cyan2254650260@gmail.com?part=3D6
+94-1-cyan2254650260@gmail.com?part=3D1
