@@ -1,59 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797214592;
-	b=lD/fNM5lKEbPd6gVljWmQ+p1PCcqT3gc75bnSc46tnniMzxZk5F953y8/ixRoREIYRkz
-	 Bv6CUtNgBF59x4KMaihibJKCIuVgRifZe0/9zHydd4pEFZQx+JC27ciTReIASWJF/F91Q
-	 HfBSw80DTOFuqB+tMMiYskAHZBm0Q0DFwfqdawdVGpBJk3c7zc6PLslK6/HePRnHp5hpW
-	 yK3WiejEoPtSwSkYAgJlabw15Or4Bph3Lhm7Uy9izFhf2xFFkV3644KaAWYothXT0VatD
-	 Gj6fTsy9CoOxtD/FG2cB0bLWYHl6rQv7cH8CJ0WdnRWdajhvI+NilvftiJ/17HpWgyw==
+	t=1797225806;
+	b=aS/3Mm8f/cGkmPMObTFAH0jwNMukOZq/pQ5DGqrD75FqxJ5J1ddgb/vLI9z/9GGslkU0
+	 kBxOgreJCpGMUoA8svejp7uosuoov6mRZ/NInPyO7LdXHw/XfLXcr+Ffx7wMJQvT288CN
+	 3/FdvRBPeb9RaJGPm+6t9bnKcDD2K1PfDnCHhf+TgwmTpIPCEaxlnuTSXyqkJYU+HGL0y
+	 MxDHXmrIbqf2xgSH1lalp6yYGnwXhtDcJMObZaEkFUzUjbj/S//aNPY3HTwcMMgpxhhZ0
+	 4U/FSiqDZ45iL0PnaR5v/oYW6DovZ7qXUyegyZFw1d8Nkau+Z7knNnfrlJqnsZ81zBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797214592;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=mAHObxreDHCUhUGNZ0yc5XGouyxzhqetwXHNljIgx7Q=;
-	b=hy4Jra4jjtYTY+5VUGp8TkhbEYdOx2Iago80Bd4EuuR18h9mJ4KAhrCqBukqcXm6qp6o
-	 +VPBpnyXlXp9lmg3aEHfWYdvLlwZBWHOuBw7Sl84tCsfzxJTS0IZQE1AO3M25yVXHDeL3
-	 vHkXfjXVFlGzwBGeKPKa0gkvyXrbOJLzIXpw+o7DKvBp+9KX/OlB5DUY1T+sjwr4uesVC
-	 oP6QPWt9EsQsDa2I0CkN0mOtqNEWaY/D7ZzD5zmnxt4nNauPAEtNqHIRDMTm22HrePXK1
-	 C9Dia2h748eaCm7A0bprFafcNdazpzullWUP4ufbS/nyxbxF+HDJGe2qORKWIm/fo4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797225806;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=kbMlNoN7wf9uCjfqBIwqdpmLd/WQ3GCuYnKk+H/sgEc=;
+	b=KI4sXfpx6zo3CAmHZweOWSp1BbCxepjfWvMsYrA415vl23X2SVsN1ktzPTvzUrmgJRI8
+	 E4xctZQvfo0itkdWXIyBJbj4BTx3up18Tv0mzWfQu2zWlZS2ZL9wK6b2cyYNGj3wz/PYE
+	 bfOMvqaukG3jl1IqDR6na10+NAw22tFepp3rbARrvvfXY3lT/jc0C3lHkRe5gU5X4+lWU
+	 UlBHbZCzJQI/NGvDTBSsYFQvOaURd4/0Mo7jqJryhKzS2bRtaTITJ0VxILHYi+8Elg8Y2
+	 xVLwdBZRGNJ5+sNKrURiK1LNLQ1hLc4Pmk0JyvYZyIFKj7kh3uTep9oFX07H/UoSCtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kaihong.com;
-	spf=pass smtp.mailfrom=kaihong.com;
-	arc=none smtp.remote-ip=115.124.28.218
-Received: from out28-218.mail.aliyun.com (out28-218.mail.aliyun.com [115.124.28.218])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=J99VTVi1;
+	arc=none smtp.remote-ip=209.85.215.174
+Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39552606A327;
-	Mon, 14 Dec 2026 02:16:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39552606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kaihong.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kaihong.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.2593471|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00762284-0.000535142-0.991842;FP=16582238924652226469|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam011083006203;MF=wangxiaolei01@kaihong.com;NM=1;PH=DS;RN=13;RT=13;SR=0;TI=SMTPD_---.kNCzOL0_1797214581;
-Received: from nj-vm-261.pxvirt.local(mailfrom:wangxiaolei01@kaihong.com fp:SMTPD_---.kNCzOL0_1797214581 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Mon, 14 Dec 2026 10:16:22 +0800
-From: Xiaolei Wang <wangxiaolei01@kaihong.com>
-To: andrea.porta@suse.com,
-	linusw@kernel.org,
-	florian.fainelli@broadcom.com,
-	bcm-kernel-feedback-list@broadcom.com,
-	daniel@dragonzap.com,
-	iivanov@suse.de,
-	phil@raspberrypi.com,
-	wangxiaolei01@kaihong.com
-Cc: linux-gpio@vger.kernel.org,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v4 1/2] pinctrl: rp1: use raw spinlocks for the GPIO, RIO and pads regmaps
-Date: Mon, 14 Dec 2026 02:16:15 +0000
-Message-Id: <20261214021616.959177-2-wangxiaolei01@kaihong.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261214021616.959177-1-wangxiaolei01@kaihong.com>
-References: <20261214021616.959177-1-wangxiaolei01@kaihong.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EE10606A329
+	for <linux-gpio@vger.kernel.org>; Mon, 14 Dec 2026 05:23:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EE10606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=J99VTVi1
+Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-cd62c570b5dso1920862a12.2
+        for <linux-gpio@vger.kernel.org>; Sun, 13 Dec 2026 21:23:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797225805; x=1797830605; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=kbMlNoN7wf9uCjfqBIwqdpmLd/WQ3GCuYnKk+H/sgEc=;
+        b=J99VTVi13dgJ4Qpz7Q0WNLfoyXEpNSViyar4by5Moz7f4CtyFTDwMUnapj1NduFcI7
+         bss+TlbuJSeQp1rgOObTkrwz7TnJunH39vS0v3CJYAn1uHn9FBw4l/4+GbBZ5DsHnqVI
+         jNeqtv3srdGtgq/ngjUFDKLB9BVag1+lGEGHC+iLC8jJ6hhoyMSe3yD2Gxcl9i21f9m3
+         O8MuHEhDB6coOGuIfAVsAppHraf6RNA2sBEYD7BQO3XznrRhvpr6tvsDjTNuT+Ik5IDq
+         M71ElNZa3IhRPcvom4zmCkJ8O9s2T6jTfB/6FLVSwA3GUMBwkvLgTn7PPr8FcGXmfgl9
+         8Abw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797225805; x=1797830605;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kbMlNoN7wf9uCjfqBIwqdpmLd/WQ3GCuYnKk+H/sgEc=;
+        b=r/cLoY52qLlzYPab7LzALVxAnekAzE1JKaqwNija0SfOyW8K3Hd0nCv/a22U/si14o
+         pSDddbH8nZa8T7Mx7vgm3HW0oXy2Ujo5lMgAUvDWna3WyhQWe4oLSBZU5vY9RJjFVgV5
+         OqLW5/DMKiNDTajqLlDyNYceAeYy1hrUeHA8d82DEVS3rRsj+Pi5beKyFxjlsULniTZ+
+         9YGo/UL39T4LHFvrdd2YQfj29XRfnYjUX60WJjBH5j85+3UYE+50tu96JUeXFv0aSCp+
+         ufBzBgZ3rau7vMJHFDtZi1pY8ZXZRAe1thEa4A0e6XKe2Bpen9L66Gk72oIEZtaBaHB2
+         Vi+g==
+X-Forwarded-Encrypted: i=1; AL+hErFTNjqOFY7OsJA/65ziqRcakWPsS4vBzaOkFlIU8fj/g4MtuGu0YLJZVtc68Apro2UnA8LELZzQW/u5@vger.kernel.org
+X-Gm-Message-State: AB4q+uG9ru4i+CbryOoKPuM77MmhM6oOPExiWCOa4TMZuCjbwqNCVQTn
+	TjEHwVAPRNmWsMER3TXf3bA8u2XhyslZNr9kNgdrST/G3h5dHwkSzChSGk7xlh3uCcI=
+X-Gm-Gg: AZFdTZf5pjfIOCNkRNPI13K7+Nj+MMhl1s4zftyQh3HfM9MoR0yREMax3bPaY2qmtoA
+	tLGNH6dtrtmh/tGbUQoWHjQxts2KsFwTpsPP66QzC9NGvfIdrgwGuBgti8X2MFvgxOwD9WNoG21
+	hNeILRjcuhHhcxkF7J0e2XMmeyNjcZcEzE1mYY7DXvZ9cg7jWESNYFCekEGxdr6uUe5lXzP17d3
+	G816ZiYaLt7Zf+qGdNC1ZxKEfvtZzJDVoz/YPj3tmi4QfITTDdIZs0MZvXAGUsvYf4GLD8NSxUV
+	Ri7E3iw9PnMfK58NwbRdpiQp01+LRCh5722LhKPW7uYcDCBM3iwSfaDaALLQ3oIA17dXi8jLOis
+	Z2elBxfQRq+pU0F8s+KxVPiOUakCkIMnhAu30RF3lYa01jTikcGfPXwWWj8/n9GGe+GHECsqeJg
+	doRVHPFX29cwm7X4P5SRw4ye2EaAd6/uUZirDL/xGOolU36yZqqzmqtHujt1PKWNVOxghp2ijey
+	hjMWTXKNV9zUJT8jZcbBCmEdNuHU+uQDzRWo3Dhuyotj8Uuov7zYxwEU654N+r3CSGXPI+dt93l
+	oito9hdnYseLWv5OCx+zL3KmJOxyKQ==
+X-Received: by 2002:a17:90b:1cc7:b0:3b8:b73b:732e with SMTP id 98e67ed59e1d1-3b8ea0260a9mr4513753a91.51.1797225805198;
+        Sun, 13 Dec 2026 21:23:25 -0800 (PST)
+Received: from localhost ([122.172.83.31])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf508c5dsm15033803a91.15.2026.12.13.21.23.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 21:23:24 -0800 (PST)
+Date: Mon, 14 Dec 2026 10:53:21 +0530
+From: Viresh Kumar <viresh.kumar@linaro.org>
+To: Yuho Choi <oss.patchbox@gmail.com>
+Cc: "Enrico Weigelt, metux IT consult" <info@metux.net>,
+	Viresh Kumar <vireshk@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>, linux-gpio@vger.kernel.org,
+	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] gpio: virtio: use the virtqueue passed to the event
+ callback
+Message-ID: <ax99SVob0x2cpCBE@vireshk-B250M-D3H>
+References: <20261213063656.1523948-2-oss.patchbox@gmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -63,62 +100,23 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213063656.1523948-2-oss.patchbox@gmail.com>
 
-Not all rp1 register accesses are made from sleepable context.
-irq_set_type() programs the interrupt registers with the irq
-descriptor's raw spinlock held, and the driver also takes its own raw
-spinlock around the register writes. The GPIO chip is declared
-non-sleeping (.can_sleep = false), so ->get(), ->set() and
-->get_direction() may be called from atomic context as well; they reach
-the RIO registers through rp1_get_value()/rp1_set_value()/rp1_get_dir()/
-rp1_set_dir(). ->set_config() may be called from atomic context too,
-and rp1_gpio_set_config() forwards it to the pinconf callbacks, which
-program the pads registers.
+On 13-12-26, 06:36, Yuho Choi wrote:
+> virtio_gpio_event_vq() takes the virtqueue from vgpio->event_vq, which
+> virtio_gpio_alloc_vqs() sets only after virtio_find_vqs() returns, while
+> vdev->priv is already set.  A device that sends a used notification that
+> early (the spec forbids it before DRIVER_OK) makes the callback pass NULL
+> to virtqueue_get_buf() and crash the guest.
+> 
+> Use the virtqueue the callback is given, as virtio_gpio_request_vq() does.
+> 
+> Fixes: eff5cdd745a6 ("gpio: virtio: Add IRQ support")
+> Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
 
-All three regmaps are created with the default spinlock_t, which becomes
-a sleepable rt_spin_lock on PREEMPT_RT, so a register access from those
-contexts triggers "sleeping function called from invalid context".
+Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
 
-Switch the gpio, RIO and pads regmaps to raw spinlocks so that the locks
-match the contexts the registers are accessed from.
-
-Fixes: 4732f079cd19 ("pinctrl: rp1: Implement RaspberryPi RP1 gpio support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
-Reviewed-by: Andrea della Porta <andrea.porta@suse.com>
----
- drivers/pinctrl/pinctrl-rp1.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/pinctrl/pinctrl-rp1.c b/drivers/pinctrl/pinctrl-rp1.c
-index dd0e85c2ca33..507c6005ed53 100644
---- a/drivers/pinctrl/pinctrl-rp1.c
-+++ b/drivers/pinctrl/pinctrl-rp1.c
-@@ -1693,6 +1693,7 @@ static const struct regmap_config rp1_pinctrl_gpio_regmap_cfg = {
- 	.rd_table = &rp1_gpio_reg_table,
- 	.name = "rp1-gpio",
- 	.max_register = 0xb11c,
-+	.use_raw_spinlock = true,
- };
- 
- static const struct regmap_config rp1_pinctrl_rio_regmap_cfg = {
-@@ -1702,6 +1703,7 @@ static const struct regmap_config rp1_pinctrl_rio_regmap_cfg = {
- 	.rd_table = &rp1_rio_reg_table,
- 	.name = "rp1-rio",
- 	.max_register = 0xb004,
-+	.use_raw_spinlock = true,
- };
- 
- static const struct regmap_config rp1_pinctrl_pads_regmap_cfg = {
-@@ -1711,6 +1713,7 @@ static const struct regmap_config rp1_pinctrl_pads_regmap_cfg = {
- 	.rd_table = &rp1_pads_reg_table,
- 	.name = "rp1-pads",
- 	.max_register = 0x8050,
-+	.use_raw_spinlock = true,
- };
- 
- static int rp1_gen_regfield(struct device *dev,
 -- 
-2.34.1
-
+viresh
