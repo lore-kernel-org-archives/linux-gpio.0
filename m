@@ -1,45 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797247352;
-	b=lbFOyn0Pvj9eilRPACeuDRq85J9w8Bh7mfLBM1317IdFxoSsXGEC1eDfNVmy1wEjHOUK
-	 FN95eeZH2QdC/pBoEHK78TFR5WA9Q9kGAqfaRIXZdCLpFvJm2besJdLAAxpaBaWB7BoZH
-	 zfp/Pg8h8RmSzS0ZLMreA9zhOoaIT6I48v6FiiWOIEyLZ8XD9XOkmH40T+nm2RCXawYOn
-	 mGdys2l9ki4R2my0olmk0JzH5H3HtF6EAIiG+agtSewUHx9N7dLBsiZPtFowRn/omXSIl
-	 gvwqJApttH3BF1zgCiaTHDIqgB+t+XEMrz5G+O4pm4qbw7l1M4mRfIJWMDDwchkBQUA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797247352;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
-	 In-Reply-To;
-	bh=BzOp+S1nkRVYD2opI7l6EpNfawl66x+A4rLtc8NTEAY=;
-	b=Zs0uqFSF79eCv+ei6l5fM3rtE1tuJVnmXtJyDDddlZiiwPld2+HL0eQ5UiQQXEMCxvYC
-	 lL0HW9+TADcxFUVRbyia2hKKJap1q7I/w2rvH8S3BNKZUFt892c9U9vCq94h6cuHCtMn8
-	 SykuQs7eIU29bmtUKwnnowNbVgoWpIp59vmjbAdSr3k5cxTbZAcrOWGqtetSLA+NhDm1u
-	 SJrqLIjtF9U9X90W6QX53qrCIrUk4sGc7W2mzk2KOTP43S0q9ty6+xzcLgB0iJWnYScr3
-	 CZ3/wDWrM7+y4NUg5/f8+941ClOTlv7P/u7PzkIHLrvy2Cy3UXqll26s4Ztb0Y30n9A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L/PQU9Dj";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.175
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797247515;
+	b=Djwm8ggDh2rma0Do6E62JXuSTQrsC3TIl/ayjCqxW4f2Uy9WnPGX9DCQwiGfAetQYIkE
+	 sllnBJseSyAiAVeIKwgncF6lIk2pTWcNwgQcgXP6YGaX0Lij63PutQ2iLUy1z+z1D5Yep
+	 J78CrwZsZiBYF4QTJITjxKl8/9s7nh0GZIS83bDp8edcRzIVw0xQLUX4YAABzpXBPZ/4+
+	 VTyGBkyDD0ym/6BF6fKO1ZfAp/BcafvpYus2TsKmMqBs1dPA+WR7EoH7Q6T8///83qina
+	 ZvEmkXh7Gvz2D1Qa/X45fnhoZHj3cFtQA2hqtk8i2LHwK1hFE9PaUvabrN2xgCAnIPg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797247515;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=P3D1LWG7qQxUIFdIWFNyHfPfhZZvRObyIqNf+PrqeZI=;
+	b=zWU6a5TJjfk0hW/R1YeqrlGlasfdM8hVM78iDVvBsfuVGLoqZixSDDamvc+xB1aLnlme
+	 XysfRSOyj9IcBLxQrxjiHTkthDlEQFyx8GAntrhV7m7Cpu4kFOCxKHNQCyXMJyQKtd1Q6
+	 pMAxSgymXI4HL3DjJaJRKJSpwbZcYCgeuOBq+KWXD3gCMzMXljDJGNjVy5/ohQ3fPpqJK
+	 hZmNvEeTX8QTBvKTw9J7IEDjeiBmblVgWfkAfsiS56RL4E7JdSsr0SjMGVzBN7KPZ9N44
+	 JzfTMoudAV7tLDYMWRLjJuW/p1zbfga7J8oOrjNEs0Wmu3To7upChG8mkIPpTD/oIZg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QPv3ZJCQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B72A606A693;
-	Mon, 14 Dec 2026 11:22:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 292B0606A698
+	for <linux-gpio@vger.kernel.org>; Mon, 14 Dec 2026 11:25:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 292B0606A698
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L/PQU9Dj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86C741F01569;
-	Mon, 14 Dec 2026 11:22:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797247351;
-	bh=BzOp+S1nkRVYD2opI7l6EpNfawl66x+A4rLtc8NTEAY=;
-	h=Date:Subject:Cc:To:From:References:In-Reply-To;
-	b=L/PQU9DjdQHAtJO0lIYxpTMiOkTo1ZxlP4TYHxwlQv/9X7FO5pTTpfV/xjrJ0LmsV
-	 sykQz2bZ9KiepQdw+tvk5NZPzlp5/GckaaDxqW4AcwokLQvzOEwLHiC4TYv0EM8x1j
-	 2U5ufP4KpRcXZ2diH8F8RTiu59qGYSG1Iqpdf6uDCxkcHUtai8+wCvUrW5mLk+pxM7
-	 3Gkip2UmBQNYCBJ1N/b+J2ZgIWIU9TXOui7uMWI68OpqHFltllOBkk6QPbPBtpC/N4
-	 htNzCYxIz2vpKue6EzQ3K6SEq7Nmbtm5P5XtEVA2LFttmc3J6IBi4nta9AFKnXZrCW
-	 tjzl0fIVIhv0w==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QPv3ZJCQ
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f046b0adc0so18943455ad.1
+        for <linux-gpio@vger.kernel.org>; Mon, 14 Dec 2026 03:25:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797247514; cv=none;
+        d=google.com; s=arc-20260327;
+        b=k2PERnDBvKG/TDMfPorzs6+cBC3294Uhg9fubvu10L8sPbZayxmgSvHbm6Gu273nIn
+         U4SmiTK+KVWnyfJ3JmgOwTFPul8fmFwFKJGpEkusGihhJo8woGnK1d+Q8DhRfACMOppR
+         uxtYJeETXc4Da6L9OUD1MRfmErgJ4F7FzCgKsio1pDc0VVy+2XjcqzTCQpDI8XPS3puB
+         N+ChC/TFUSaDoCFu4G0YGS3xvx+3VC+RP0n461ORhAH5sWff7QI/h0YUMwKraLSYH6+u
+         jOTi/ICB2By48Sfof6wxGDUN2HxSFgRUusIti5jmJc7IqH6ksfVs1zAtG2aHco4g/oBJ
+         8jVQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=P3D1LWG7qQxUIFdIWFNyHfPfhZZvRObyIqNf+PrqeZI=;
+        fh=45O9Or7YLA8ALO1KA018BeQo5RJbxpp0O8PpoTaMXKA=;
+        b=dEa7fj8F09ufW+RLzgK+CMuNmkOK9zfVm2zrvTNoficnmT2PjXi3RsOG+2rA1CpBCa
+         SXZkFWJB+BeeyvF/yB5qjIiTpGEC+VqLTHSslWhhVvdu4sYkG/2HS/onKmeG8a0+6Ju5
+         lcU3v64/eHBGGKb0n//DpxEvHlWtUoO77hzXtr7NMXRMZmCCwA07pheUP1d4WpIUmMY3
+         lu679H58db+81jh+MES/BdDOEOJVpz7gF6sWsCW7nqSKTxfmEYWP2qwq2qeHIaDeX97H
+         yp79DSa3/1Z3ICwiiyyHt6oZJg4s3ExCV8V+CwAK7Jh1fMOCMOcn2kgsUea4Zsn8BeoH
+         g9oQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797247514; x=1797852314; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=P3D1LWG7qQxUIFdIWFNyHfPfhZZvRObyIqNf+PrqeZI=;
+        b=QPv3ZJCQiBRflBvqGpgj5GqWC8LF7nnJ8EPJ0g3ubkQM8ePh0hOc9WoRObYR5x6zIh
+         2dVqTgvfgVgSMDDL1aFXnkAzM7mO6A5G1QZNSiwRUfqqgIvnGEQjwseSaqK4H5PT2nNY
+         3UBR3Wa6rK5/sLaLpn0+5IIENqnLCb34GRpEbeQsVOLjOLqdQKEOB/5rRxQ3ReoSnvAL
+         UeZ2F1IDn63daerTomD8ajCvLfQrQCNVVY6sx7hN8B4viO+mZKIRm8GdVjRijnlokKF8
+         /XCllb3EmhzL2Ftaov9IyYIM4qSlR8juIbBKfLrPjcblodF1Vmuy83C7XdMkpjAQXqR3
+         vr+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797247514; x=1797852314;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=P3D1LWG7qQxUIFdIWFNyHfPfhZZvRObyIqNf+PrqeZI=;
+        b=YABfIFCssz2pV4wEWXlcf4set+Heb0HHz9crNArFPGSuZPDPvXOUbLun5JlZaAdopm
+         59Xmm8/LB1XVY11yrBu5nA+Dw1dyldpbUKlK2o5XJYY+GouNm2qBaBG/b3oewSTcZVMc
+         r7ngirTTpf8rwArmplG5Tz1t30oScDQFU9w7gqjHk0piCKfu4/epoREPrtGvb03jwy8q
+         bI15p6GbP+fiagKdEmF8eGippQiNqc00PxfES999PipeTHJQ062gYqRXQC/xf+fa2ZYn
+         CpTVbhA4GJ01eg78OcGUVx/LZmAHXC7Hk21XX+yU+u1B/H6tD1X7aSwLGtKgnP1JlQBg
+         9QFA==
+X-Forwarded-Encrypted: i=1; AL+hErHwRlfJLe3507j+xYK4LvqGXSB4dKo7R7sWNrs56Xv5d1fyRYcY8TcZOZ0k19a4xZoY3JxljXokYgTT@vger.kernel.org
+X-Gm-Message-State: AB4q+uFVoYjTphKNTA/2M+H/EpSZoWO0QNTIqgx8pewIoqQ45ibCQ8FV
+	Y/Fcx0qRT2ftGLUGQHzdEv2zo6VUj5UwlZgQFfT7fIV3zQaTdkTJOTdJbH0ut0s9sw5LJ6IRhRF
+	GtYmaaFkAKRJoOEr1kzSBXEIln2aSdAbL8BzMn+T+rNel
+X-Gm-Gg: AZFdTZdSi3dGXZdpD3uxdjZKCg3DDDgvK7yolTYZ0DV3XKGxv3OX6beejNs0DmjLeoy
+	tzKhfHvSLTleVnmtErOLzKx25AvjCwe6T3UimEFSh/EJdQ7zv53MQvNmpZh4er7+9b0HbIjB6K6
+	bApKgjpQQvzYof6epUC7IvjNzo/rkiY6Usm4a1gu3KuIGTNkHwSanTe+dlCuDyU5tFqQXRSgchN
+	/YbsuBBxQjSUao1Egt4L4bYbYwg4JJCHb38iRzHItis4pUa57c2x0sJp6KD54VaRC1ubc2/pP+a
+	1VVxZ2jNcAXIMnBDyeB7EtY551evMIkcnHMOxHkpLIwqCN+nYnfqHEXi2Z8coldccpvrZnX+UKi
+	pbMpyhRH+0+TFoyLJRH4oE6OFXME9mGAxcUXUEPtgQ/hHHYS57C6j0og40NceFCgosNVgqXtB7v
+	0GTI2mtE2gpRiv
+X-Received: by 2002:a17:902:ce8c:b0:2f1:950d:f7ef with SMTP id
+ d9443c01a7336-2f49f53cb42mr49620815ad.34.1797247514395; Mon, 14 Dec 2026
+ 03:25:14 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -48,111 +103,40 @@ List-Subscribe: <mailto:linux-gpio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 14 Dec 2026 12:22:26 +0100
-Message-Id: <DNKF0GWWJC5I.3TVSDQAJKB4AQ@kernel.org>
-Subject: Re: [PATCH v17 0/4] drivers/base: Introduce revocable
-Cc: "Tzung-Bi Shih" <tzungbi@kernel.org>, "Rafael J. Wysocki"
- <rafael@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>,
- "Bartosz Golaszewski" <brgl@kernel.org>, "Linus Walleij"
- <linusw@kernel.org>, "Philipp Zabel" <p.zabel@pengutronix.de>,
- <driver-core@lists.linux.dev>, <linux-kernel@vger.kernel.org>,
- <linux-gpio@vger.kernel.org>, "Jason Gunthorpe" <jgg@nvidia.com>
-To: "Laurent Pinchart" <laurent.pinchart@ideasonboard.com>, "Johan Hovold"
- <johan@kernel.org>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>
-From: "Danilo Krummrich" <dakr@kernel.org>
-References: <20261207033612.161242-1-tzungbi@kernel.org>
- <DNJX5S13KZMP.14QF81CT8YGMG@kernel.org>
- <ax-fTqnkq-EmLz3d@hovoldconsulting.com>
- <20261214093856.GI2111496@killaraus.ideasonboard.com>
- <2026121433-sliver-foam-c656@gregkh>
-In-Reply-To: <2026121433-sliver-foam-c656@gregkh>
+MIME-Version: 1.0
+References: <20261210182619.377618-1-pmazzini@gmail.com> <20261210182619.377618-3-pmazzini@gmail.com>
+ <f48a2b76-24fe-4240-825e-8e4f0182e199@kernel.org>
+In-Reply-To: <f48a2b76-24fe-4240-825e-8e4f0182e199@kernel.org>
+From: Pablo Mazzini <pmazzini@gmail.com>
+Date: Mon, 14 Dec 2026 11:25:07 +0000
+X-Gm-Features: Aa3M54rqMHittXI4yqsGSM592jWvU50Unfhd5UfQFjJz1HnJEj1R-UI9LkKsGII
+Message-ID: <CAAxh=jtci-wmVAiQy7dLV_FHGYvwvOW2hfgQU4nxW0c5ngV9Fg@mail.gmail.com>
+Subject: Re: [PATCH RESEND v5 2/3] dt-bindings: pinctrl: sun55i-a523: one
+ interrupt per implemented bank
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
+	"Alastair D'Silva" <alastair@d-silva.org>, Andre Przywara <andre.przywara@arm.com>, 
+	Norman Herms <dockseed@proton.me>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon Dec 14, 2026 at 10:59 AM CET, Greg Kroah-Hartman wrote:
-> On Mon, Dec 14, 2026 at 06:38:56PM +0900, Laurent Pinchart wrote:
->> On Mon, Dec 14, 2026 at 08:48:30AM +0100, Johan Hovold wrote:
->> > [ +CC: Laurent and Jason ]
->> >=20
->> > On Sun, Dec 13, 2026 at 10:23:02PM +0100, Danilo Krummrich wrote:
->> > > On Mon Dec 7, 2026 at 4:36 AM CET, Tzung-Bi Shih wrote:
->> > > > Tzung-Bi Shih (4):
->> > > >   revocable: Revocable resource management
->> > > >   revocable: Add KUnit test cases
->> > > >   gpio: Leverage revocable for accessing struct gpio_chip
->> > > >   reset: Leverage revocable for accessing struct reset_controller_=
-dev
->> > >=20
->> > > I'd like to pick this for this cycle, Bartosz, Philipp I assume gpio=
- and reset
->> > > can go next cycle?
->> >=20
->> > I don't think this is ready yet. The interface and implementation does
->> > not have any Reviewed-by tags and the macros that change control flow
->> > stand out a mile.
+On 14/12/2026 09:41, Krzysztof Kozlowski wrote:
+> And how does driver going to behave with older DTB?
 
-I did have a look at it over the weekend and used it to synchronize a char =
-dev
-against driver unbind in a class device implementation; please see more bel=
-ow.
+DTBs from v6.16 to v7.1 have 10 interrupts (PB to PK) and work again.
+DTBs from v7.2 and v7.3 have 11 (PA to PK) and break.
+Their PA interrupt was added to work around the off-by-one numbering
+this series fixes.
 
->> > My concerns were mostly with the API and implementation, but I haven't
->> > had time to look at the reworked interface since the revert.
->> >=20
->> > Others had more fundamental issues with the idea, not sure if anything
->> > has changed on that front since the updated interface. If the impressi=
-on
->> > was that this is not going to go anywhere, that may explain why people
->> > haven't really paid attention to this yet.
->>=20
->> For anything exposed to userspace, I think this API is a bad idea. And I
->> still haven't heard any convincing explanation why it would be better
->> than proper reference counting at the cdev level.
->
-> But this is not _just_ a reference count issue, it's a "provide access
-> to a reference counted device that is around in memory still, yet the
-> backing device is gone" issue.  It wraps the complexity of using rcu for
-> this (which is what rcu is good at), in a way that _should_ be simple
-> for a subsystem to use.
+> I see no driver patch (#1) so impossible to say.
 
-Exactly, a reference count does not help to deal with a bounded lifetime mo=
-del
-that the driver model implies, we have to synchronize against driver unbind=
-.
+Sorry, you were not on Cc for it: "pinctrl: sunxi: dt: number the IRQ
+banks from the first one that has IRQs",
+<20261210182619.377618-2-pmazzini@gmail.com>.
 
-Let's assume we have a class foo, then drivers want to be sure that after
-calling foo_device_unregister() the subsystem guarantees that there are no =
-more
-callbacks from the class (i.e. fops callbacks) reaching into the driver.
+> Please start using b4 to send patches correctly
 
-For this, foo_device_unregister() would simply call
-
-	revocable_revoke(&fdev->revocable)
-
-and all struct foo_device_ops callbacks can be guarded using revocable, for
-instance:
-
-	static long foo_ioctl(struct file *file, unsigned int cmd, unsigned long a=
-rg)
-	{
-		struct foo_file *ffile =3D file->private_data;
-		struct foo_device *foo;
-=09
-		revocable_try_access_or_return(&ffile->mdev->revocable, foo);
-		if (!foo->ops->ioctl)
-			return -ENOTTY;
-=09
-		return foo->ops->ioctl(foo, ffile, cmd, arg);
-	}
-
-The other accessors, such as revocable_try_access_or_return_void(),
-revocable_try_access_or_skip_scoped(), etc. are very convinient as well.
-
-Of course, this can also be implemented with raw SRCU etc., but this API ma=
-kes
-it more convinient.
-
-Thanks,
-Danilo
+Will do.
