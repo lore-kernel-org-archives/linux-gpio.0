@@ -1,57 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797242059;
-	b=t8eaWQp6fnlVecdspl/4VH69xfj3jO0Lipc7XsREem3hxijE/mtdxTwnWJsXKwv6Ut1I
-	 x++aa4dxawXdFS4V+/C2NZNum4GxZGhLt583FEaJCMYpDByJpmjT1cDiSvj9tbdmitzh+
-	 76CAywDGWs7SBD9oOUWI5rRAm4L3Wx8HR/840ijSMZeRJNg0jyX34Th5/fCG2P+XG9Pvj
-	 T4015jkyv+/HJ7MtUwufQNIgwm1Vl0sHNLtEoVH9O/jXkFeh6WXG2Zcvg0AJ3/p1xED4e
-	 g9p+sU/6+sitWASef0mdwCVyFzveyWaRA43LeQwci3QUIRaopjmiDg77KqPky8spWvg==
+	t=1797242156;
+	b=Bo3RluGsLK1oL4qVMVY1K9X/sovztVKj+n2TaLAV8MkQh06tlWLSY0lTSJvH3PZzd7GG
+	 a/21MAkxgzrEY3FckFEPrt1gMiecI6E5Alv3rd50398JH0zVaw6m/Xf6b8cLR2kSmCD7R
+	 FqF7+b5KsmHvDBijVA8HSFKaLuKj8kG+YTbYs0Ks2c1nO2Qyfq0aTVZfMmUBt2eGTrMav
+	 tlMvDhf4TDFHhJA//JptJM8t2TcMIARyr+tW185fiNwSF64cIo4HLITc5mL+0RLTjpVRm
+	 rRWOuxdO7ghMNWdqFkv5I9GIrQVWs22rH98PEZd/kzTAwjmbGka0pZ1G/HJfl7JRWxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797242059;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=uCwSBjUBTgeyaoGNHkOx8a/dIxZgD65AK6GBzkbHsCM=;
-	b=ZKeVPVL6x//WP/nJX9ZwhZTZtciVrThJRIXYF16nulmfvsA79U467NsEEjQCjd97Wf91
-	 5BipZHF/oVGydwI/L2mCB0iicXxZw1xgnURvIesD75TwoIcecHTLChAMxaotz3z1hzENe
-	 AwQQ4MwpJQaC9ViTJ6vU1diR38mQENrKG//gyoSZp+y0PDn54YlpTKwHff4W/hdFSTZ/R
-	 OyCD5LOAiTsCCA5vwoOUop4B/VIaFmwUNwjBXkYcp55MjejhSh1gfsIy53oxdhPs1RdyH
-	 JONfN3wHePRtZC3HJRb1iR69vE971BLmcxWDn4Mhgga5ydW5I8EfrNIPYKzI7iMfMBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797242156;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Zb5W8yN9Bk5Dn/u9pOPFm66PxmRZBGkLzsOyvvlKj98=;
+	b=oaRc4JSQIflqM6u23Cibf9M5ZJVfS11hAUGhTKyT48+wg7QN/zjBTQ4id386YBQgqoEt
+	 o531yzXd0wG0hXTV1mlJ3EXeKgcx9GQVq6AaAL15PxTnbNZsogcz07bzfg21I5BYkyInq
+	 k7A4RGA4NJkN0EYzLzfd7OREhnbotfEv7XHaIW8tPmewnY6/ka9a4Bz0z41ICdGJ7p+jM
+	 PLsQLTi9YbLaKVt4hYgDtA+hq6b/cCPHMnPoCSH2i2GlH/50JFdLuujKz/KAWV0pF3Q4A
+	 dVBLViQgHueyaU8qDUwiSERnuGAH1EILyRmOfsnjaBEqHjLqrwaTJ2TMGmYwWXVkJNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ork3j/P1";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZNUBZXw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73793606A32D
-	for <linux-gpio@vger.kernel.org>; Mon, 14 Dec 2026 09:54:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33FF4606A329;
+	Mon, 14 Dec 2026 09:55:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ork3j/P1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CFD81F01563;
-	Mon, 14 Dec 2026 09:54:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZNUBZXw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0677E1F00936;
+	Mon, 14 Dec 2026 09:55:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797242059;
-	bh=uCwSBjUBTgeyaoGNHkOx8a/dIxZgD65AK6GBzkbHsCM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ork3j/P1VZWWpByAAKmXecABFI7GtoounKrqZLifOgoYCHIYYcAl7KUrNJJVgm/9a
-	 hWV5/okc9aJSHCc3GhQNF8axr7Dqb0+bkl80Bdb5hBKxW/ZV8uy9uVS0FDjQ56HuLd
-	 MKw3pqGGGdB74iJJwGqMvv33tnVs1zpt2WUZxCh9hXIIYrJAOYTgJUbAfq1BnYWcmd
-	 /IGdlF4WbnnKZAihj7ez6sDc34pmloXBcpP6J8W/9hgri1byTKlqSFbl1W+N2FpZrf
-	 qmv8Bon2PG/nviL2cLZrt/onnWli6nz/54K1p/xEMG3Tt5lc8EHDRYPYIuaiGYnEfF
-	 7ExkwpEP9i0pg==
-Message-ID: <sashiko-outbox-268232@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 03/14] gpio: regmap: add callbacks to handle IRQ
- domains
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Michael Walle" <mwalle@kernel.org>
-Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261214093925.367529-4-mwalle@kernel.org>
-References: <20261214093925.367529-1-mwalle@kernel.org>
- <20261214093925.367529-4-mwalle@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797242155;
+	bh=Zb5W8yN9Bk5Dn/u9pOPFm66PxmRZBGkLzsOyvvlKj98=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YZNUBZXwk2ezdX3ty4crv5FzuCNNLKBjGf3vx69iHPukkeY8q+vFJkYpxfDqYd37C
+	 EuCqCfCwxObNWf3KuK5nx8hBg3+y1qnhdoyB6Uw2ufO0KtX2ZV5RRK2VdlhqtMvDcY
+	 MrsYzsStx3JvOsXrzZvt/y/mFnR4PcuRhuM/lFu8fcP+Ozaem8JRxLWACQrFZbp73n
+	 PpxkTkL+n1QVo3Jhi9QdCUgEto5yAbj/MXJcI10RpRH1bpnRXNqeUmFBG2Apvx5UII
+	 oI1YKKUGp1zP2neWfL45sf+dGU4xmgvSFCp3NnzMxzQT5MZvr68hLkWKcC8yVDf2+7
+	 6Kk6Cb2d6QQnA==
+Date: Mon, 14 Dec 2026 10:55:46 +0100
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Bartosz Golaszewski <brgl@kernel.org>, Kees Cook <kees@kernel.org>
+Cc: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, linux-hardening@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk@kernel.org>, "Maciej W. Rozycki" <macro@orcam.me.uk>, 
+	Geert Uytterhoeven <geert@linux-m68k.org>, Andreas Schwab <schwab@linux-m68k.org>, 
+	Daniel Scally <djrscally@gmail.com>, Danilo Krummrich <dakr@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Hans Verkuil <hverkuil-cisco@xs4all.nl>, 
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, 
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
+	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
+	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Saravana Kannan <saravanak@kernel.org>, Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, 
+	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-gpio@vger.kernel.org
+Subject: Re: Ping^2: [PATCH v8 0/4] Add strprefix() and fix a bug with it
+Message-ID: <ax-7osoH3KkgNPTB@devuan>
+References: <cover.1793876837.git.alx@kernel.org>
+ <cover.1795695151.git.alx@kernel.org>
+ <axKxwhUiNoSqZ4kt@devuan>
+ <ax1nWvlI-uZIE6DF@devuan>
+ <phi3jwiankunasrthvqfdbns2exineeemqwnqoogptahong3vi@f6or7afh46tk>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -61,87 +72,99 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 09:54:18 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="wzd7rtqapn2zxogp"
+Content-Disposition: inline
+In-Reply-To: <phi3jwiankunasrthvqfdbns2exineeemqwnqoogptahong3vi@f6or7afh46tk>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] gpio: regmap: UAF of gpio_device in remove_irq_domain()
-  teardown order
---
 
-commit 129d461fa7a218b270950990eecb4f0bf770b0b6
-Author: Michael Walle <mwalle@kernel.org>
+--wzd7rtqapn2zxogp
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Bartosz Golaszewski <brgl@kernel.org>, Kees Cook <kees@kernel.org>
+Cc: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, linux-hardening@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk@kernel.org>, "Maciej W. Rozycki" <macro@orcam.me.uk>, 
+	Geert Uytterhoeven <geert@linux-m68k.org>, Andreas Schwab <schwab@linux-m68k.org>, 
+	Daniel Scally <djrscally@gmail.com>, Danilo Krummrich <dakr@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Hans Verkuil <hverkuil-cisco@xs4all.nl>, 
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, 
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
+	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
+	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Saravana Kannan <saravanak@kernel.org>, Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, 
+	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-gpio@vger.kernel.org
+Subject: Re: Ping^2: [PATCH v8 0/4] Add strprefix() and fix a bug with it
+Message-ID: <ax-7osoH3KkgNPTB@devuan>
+References: <cover.1793876837.git.alx@kernel.org>
+ <cover.1795695151.git.alx@kernel.org>
+ <axKxwhUiNoSqZ4kt@devuan>
+ <ax1nWvlI-uZIE6DF@devuan>
+ <phi3jwiankunasrthvqfdbns2exineeemqwnqoogptahong3vi@f6or7afh46tk>
+MIME-Version: 1.0
+In-Reply-To: <phi3jwiankunasrthvqfdbns2exineeemqwnqoogptahong3vi@f6or7afh46tk>
 
-gpio: regmap: add callbacks to handle IRQ domains
+Hi Bartosz, Kees,
 
-This commit adds create_irq_domain() and remove_irq_domain() callbacks to
-struct gpio_regmap_config so controller drivers can create their IRQ domain
-after gpiochip_add_data() and tear it down during unregistration or error
-rollback.
-
-> diff --git a/drivers/gpio/gpio-regmap.c b/drivers/gpio/gpio-regmap.c
-> index c04b79da5cdb4..bda0bc572e3ee 100644
-> --- a/drivers/gpio/gpio-regmap.c
-> +++ b/drivers/gpio/gpio-regmap.c
-
-[ ... ]
-
-> @@ -573,6 +593,9 @@ struct gpio_regmap *gpio_regmap_register(const struct=
- gpio_regmap_config *config
->  err_remove_gpiochip:
->  	gpiochip_remove(chip);
+> Date: 2026-12-14 09:47:32+0100
+> From: Bartosz Golaszewski <brgl@kernel.org>
 >
-> +	if (gpio->remove_irq_domain)
-> +		gpio->remove_irq_domain(gpio);
-> +
->  #ifdef CONFIG_REGMAP_IRQ
->  	if (gpio->irq_chip_data)
->  		regmap_del_irq_chip(gpio->regmap_irq_line, gpio->irq_chip_data);
-> @@ -601,6 +624,9 @@ void gpio_regmap_unregister(struct gpio_regmap *gpio)
->  	 */
->  	gpiochip_remove(&gpio->gpio_chip);
->
-> +	if (gpio->remove_irq_domain)
-> +		gpio->remove_irq_domain(gpio);
-> +
->  #ifdef CONFIG_REGMAP_IRQ
->  	if (gpio->irq_chip_data)
->  		regmap_del_irq_chip(gpio->regmap_irq_line, gpio->irq_chip_data);
+> On Sat, Dec 12, 2026 at 04:28:47PM +0100, Alejandro Colomar wrote:
+> > Ping^2
+> >=20
+> > Hi Kees, Andy, Steven,
+> >=20
+> > Are there any issues with the patch set?  Or is it just lack of
+> > maintainer/reviewer's time?
+> >=20
+> > I wouldn't normally be concerned with my patch taking time to get
+> > merged, but since Bartosz's patch set depends on mine, I'm a bit nervous
+> > about it (I don't want to be blocking Bartosz's work).
+> >
+>=20
+> I think it's not clear from the cover letter what the merging strategy
+> is for this series.
 
-[Severity: Medium]
-Can calling gpiochip_remove() before gpio->remove_irq_domain() cause a
-use-after-free of struct gpio_device (gdev)?
+I don't know about merging strategies.  I've only contributed a few
+patches here and there in the kernel.
 
-gpiochip_irqchip_add_domain() marks the domain as externally allocated, so
-gpiochip_irqchip_remove() inside gpiochip_remove() leaves it live.  When no
-gpiod or chardev consumer holds gdev, gpio_device_put(gdev) frees gdev and
-gdev->descs while the IRQ domain is still reachable:
+> I'd suggest an Ack from Kees and have it go through
+> the driver core tree but it's not explicitly said anywhere.
 
-CPU0                            CPU1
-gpio_regmap_unregister()
-  gpiochip_remove()
-    gpiochip_irqchip_remove()
-      (external domain kept)
-    gpio_device_put(gdev)
-      gpiodev_release()
-        kfree(gdev)
-                                request_irq()
-                                  gpio_regmap_reqres_irq()
-                                    gpiochip_reqres_irq()
-                                      gc->gpiodev->owner  <-- use-after-free
-  gpio->remove_irq_domain()
+Thanks!!  I'll resend the series with that information, adding
+driver-core@.
 
-Even if another consumer pins gdev, on sleeping regmap chips a concurrent
-request_irq() after gpiochip_free_remaining_irqs() still succeeds because
-gpiochip_lock_as_irq() skips gpiod_get_direction() and never checks
-gdev->chip, leaving an active irqaction referencing gpio after kfree(gpio).
+Kees, would you mind reviewing the patch set?
 
-On the err_remove_gpiochip path in gpio_regmap_register(), if
-gpiochip_irqchip_add_domain() fails after create_irq_domain() exposed the
-domain, chip->to_irq is still NULL so gpiod_free_irqs() returns early witho=
-ut
-freeing already-requested IRQs before gdev and gpio are freed.
+
+Have a lovely day!
+Alex
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214093925.3675=
-29-1-mwalle@kernel.org?part=3D3
+<https://www.alejandro-colomar.es>
+
+--wzd7rtqapn2zxogp
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsfvRoACgkQ64mZXMKQ
+wqk1HA//UR5dDKAY/Qg6jSNnA9V52NR2GnbkWHI3MfgKprl400BJTXMY4dOCT81d
+2l05puu4QiANXx1FvQzucM3eloJPIMwjegeWkDo3W5o0O24AC2EhQZbAexlMeFCw
+U+CQ3O6vxVgdnBtc14ST+Py0TaNUUISd0qq2/c3wblI+O353NNWduJpvI+6LstBy
+PHlYbSJ+RdEXutjBiBqLNdGcltWQlDM12NanQ+7FqUj8t1VagompUbdrOjRkcN0K
+GiIWS2htLCq4AGpqiJePuZpdJAZv/2mNhfcDw0kDNffulkd9/K9S818pd/LNFxK2
+3SrVKYQMwgLBvAao6BsucynpzzjHZDXvoZ9pFSpsKsYXWPf/+4tIPNtdzPsFbm+D
+3Ugktp8WwmIIXYH97xumueZXqvD2xpW1XTqZt9lv1i7qyMyMcRkk6Q+HG13eMPgf
++ExMMH4fNPxIdsBzvvTTIpllgK6iY7p/jy0mh8+MlvmO7otVqoyYMsveXYCBP5eF
+zahO6zb63jP0GUhCRmQkjngYbXs2F8EUCk5iKelIUo3J0G3/m6PlQyWOIP9yd3vo
+YwG6hrDseTo9NsS1X13ZfhhABerbYObxmDjfwpqHxk0lgX6sKq3EC7LllW8Fgp8p
+TbTsBCS8fPlH3SiBOomPaD6OPqQy/jREbyi/2yQrzVcRwH7J8Ts=
+=qbqk
+-----END PGP SIGNATURE-----
+
+--wzd7rtqapn2zxogp--
