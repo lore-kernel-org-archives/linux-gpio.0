@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797242023;
-	b=1dfFZF2VvLI0kdO1ehGNQVzv59N7uz02tEmQIpuKOFWrelAzbKu38uLH+2VXx+a9C1tx
-	 qHZqN4mzx4j9O+foNwKGvVKBjCAkqEupXvzFWlD5ljbKW8FsrxRt7hrtY5ubGbEUDy7v4
-	 h0Zn3ZJk9qeZwscZAZ+eVSs94bgoJQCYWw0STjSo5J58ZmbgqeH6vQ6F35GKjw7EfwVwp
-	 +Nh1Dp1a8ja3ttx5MFO8/XccENvQSISXtgKXFo13mM+hlLamIwUV3EdoPkRztDpqNsfmn
-	 SUTgB11LjJeVs9tuMstjQ3UU0RiFbN9FFUGk8urawML6pZy3HLjLddqx87VqSeK6pJw==
+	t=1797242059;
+	b=R2F63GH1IA9fp45uEPsLpPtYaRQwdvval8fBHZfnwa/DX0I+UO9OH2SBm7oRBwonc54t
+	 W2LlP8fsgIxTcAaqF1X2bHne+GU+wRm7BHk14Bas7q9W4bhlCSi5yj/RMF4cpKFc/WaGz
+	 STrdDzju8PtJl7FX51KeSMOBNn914Ws2q7i3cVDKboG6gVNotukqIxDa6JBX4r975xR0n
+	 7GK4eDjIvqpRsHTmSJmq3jIcy6QIXbZzEE9oKRs+Cwg+rwcemn2+/dwQJHSmVzMP6fWoE
+	 P6thLqmHcYK2k71QyNfnghPQADq7AQwLPrUdF/QWR4TPE6fRwl6ORwSFqoI/tqUN5ZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797242023;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797242059;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=l5GnITyJ1E4lbwRqi8CXliG9E6JuZvQGoBNVBMCX63A=;
-	b=NtXCm1y+d8sn+ExW6r7T0Cm2mLvhmW60CP7fIjrI70U9Acl7mgEpII0ykfAgiqh5KwRZ
-	 FLMIm6YwTA0pbbwDxojReRnF3yeWr4kPKVo2he5xXguW0eFhuXY3NfbBZcgH6l6R/l3DX
-	 7H1pBkOHiw489xts/JVDrVMFIHv+rbwWK6Tp5coGE2DSWKa14c+KUqc3gxx2dHixU1B/u
-	 9J3jptQDUi4zbVke0JRJV8timIhmZ1fmaXXxQYzyxIcSGrEtYPwao7U6KdTA8hnqVOEw3
-	 kGEPk6e/lXuI5c0sNGG9O5ThoPVBS4iOzZZv+bVsx8H7hpZchCorWDqd0ur6SpQizQw==
+	bh=v8MZnePRe/ANyiGNDYX3lPnv4bKKYB40bRFzz13FdjE=;
+	b=AfIIfTWypoBiPK6kSho2/lCKvGrvJuE9G5f0tkciJYWPwJvAo4SStA0bEzTs/bv8vNVA
+	 gLMnkw+qOlA4xYpn5IzxB8/5RJ0u3lvZUE/IlpNJbWTzndWx86QLmQdU8hBjPNx4ZW5j0
+	 GFV8VrgWQoJwpUKIVn1jpu+zDMzD2jSeQLbnTVXv++vUkCIdX1akiBBeDRQJIpCUNIaAE
+	 Mlr6eNcFL0iQHZGgiXJbidTxpT/yRsJV0vzw72l3nTqgRN1hy3+yzjSJYXlDEmhqO1C4i
+	 YxPWKz1U2a1+s/cFa5Lyrhb7Q4E2NJfjLVUiqzz4t5Hoq58eGLN08BU8xsOuhu4iCDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oRr+RnaU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iI82ywu+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 537BF606A327
-	for <linux-gpio@vger.kernel.org>; Mon, 14 Dec 2026 09:53:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 294AD606A31D
+	for <linux-gpio@vger.kernel.org>; Mon, 14 Dec 2026 09:54:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oRr+RnaU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14F251F00936;
-	Mon, 14 Dec 2026 09:53:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iI82ywu+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8FB81F00936;
+	Mon, 14 Dec 2026 09:54:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797242023;
-	bh=l5GnITyJ1E4lbwRqi8CXliG9E6JuZvQGoBNVBMCX63A=;
+	s=k20260515; t=1797242058;
+	bh=v8MZnePRe/ANyiGNDYX3lPnv4bKKYB40bRFzz13FdjE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oRr+RnaU89mdX/tYbQtmOhuNGUDRAp8PEy1HovlWTl5zK4Vc8j74ohTCxSRxamQ1T
-	 wY2+W/St1du2WUJUrgUkCzru5ilqywBZmHsgh1SM5nxWqSVJGVpmEz0evfZMFC/Ksh
-	 gG7/dU7x2HcMfDC1L/aKCu8vZOcx1xlJu3GnG5Nz3QyGhismaMhCcBzKylNMwd84CY
-	 UXs3A9Js4sihWHjL7/vdLl727ipFaKFzyY5JtEaURZqU34StIzr462DHga4Ol6A/ws
-	 NAsIzhaV1ElkskklXDTUb1b5y8Ny9wsxar0g1HG3jQ95z+tLyMu/7ZCX0EgjpUTKRD
-	 HNpWrI2dWXtig==
-Message-ID: <sashiko-outbox-268230@kernel.org>
+	b=iI82ywu+z5c9CVMd1poOZwvDv2bbtzXQYCvUO4pKsheBJ+W0rZDlf5GjW+qRcixsI
+	 2Guriy1FFCKv/nKiNfWyw/2+1eO0MvlQcxB/CObZWbuDRjpo5Tth1ZvMaPEur8/Ayt
+	 wfSYDbPuUOwr/Ddcnul/0IYDUqo9AxkITEEpyZgnyUYSx0HrF8qJ5TrZ/kgBr84/VU
+	 FEnnV6eDu8uNPwAEhGBebjeNflcfDO7NzgZxJ+U2mkMfbOLU6NVvJtVRqXC1UiLQjb
+	 93esiNr2Hk92MRFMGYMfcwmHNds03WR+vpbz4RJ15d+e9OP2zhaGIKBeHIAQQdrHBL
+	 sANHRznqSiaMw==
+Message-ID: <sashiko-outbox-268231@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 06/14] gpio: regmap: add helpers to add a regmap-irq
- chip
+Subject: Re: [PATCH v4 04/14] gpio: rtd1625: create the IRQ domain from the
+ gpio-regmap callback
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Michael Walle" <mwalle@kernel.org>
 Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261214093925.367529-7-mwalle@kernel.org>
+In-Reply-To: <20261214093925.367529-5-mwalle@kernel.org>
 References: <20261214093925.367529-1-mwalle@kernel.org>
- <20261214093925.367529-7-mwalle@kernel.org>
+ <20261214093925.367529-5-mwalle@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
@@ -61,166 +61,100 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 09:53:42 +0000
+Date: Mon, 14 Dec 2026 09:54:18 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] gpio: regmap: remove_irq_domain() runs before
-  regmap_del_irq_chip()
-- [Medium] gpio: regmap: gpio_regmap_add_irq_chip_nolock() ignores
-  config->fwnode
-- [Medium] gpio: regmap: UAF on gdev between gpiochip_remove() and
-  regmap_del_irq_chip()
+- [Medium] gpio: rtd1625: use-after-free of gpio_device before
+  remove_irq_domain()
+- [Medium] gpio: rtd1625: unsynchronized chained IRQ teardown in
+  remove_irq_domain()
 --
 
-commit d6cf9733a1da60ade4c1955749ad677556928fb0
+commit ef21789c7e2bd7542a024e974fa8236853803888
 Author: Michael Walle <mwalle@kernel.org>
 
-gpio: regmap: add helpers to add a regmap-irq chip
+gpio: rtd1625: create the IRQ domain from the gpio-regmap callback
 
-This commit adds gpio_regmap_add_irq_chip() and
-gpio_regmap_add_irq_chip_nolock() helpers to register a regmap-irq chip
-from the .create_irq_domain() callback, with optional GPIO line locking
-while an interrupt is requested.
+This commit moves RTD1625 IRQ domain creation and removal into
+gpio-regmap's .create_irq_domain() and .remove_irq_domain() callbacks and
+switches the IRQ domain host_data and chip_data to struct gpio_regmap.
 
-> diff --git a/drivers/gpio/gpio-regmap.c b/drivers/gpio/gpio-regmap.c
-> index bda0bc572e3ee..241f76ea08e6c 100644
-> --- a/drivers/gpio/gpio-regmap.c
-> +++ b/drivers/gpio/gpio-regmap.c
-> @@ -410,6 +410,80 @@ static void __maybe_unused gpio_regmap_irq_relres(vo=
-id *irq_drv_data, irq_hw_num
->  	gpio_regmap_relres_irq(irq_drv_data, hwirq);
->  }
-> =20
-> +#ifdef CONFIG_REGMAP_IRQ
+> diff --git a/drivers/gpio/gpio-rtd1625.c b/drivers/gpio/gpio-rtd1625.c
+> index cf4f61603dfbf..5306ac1bf9292 100644
+> --- a/drivers/gpio/gpio-rtd1625.c
+> +++ b/drivers/gpio/gpio-rtd1625.c
 
 [ ... ]
 
-> +struct irq_domain *gpio_regmap_add_irq_chip_nolock(struct gpio_regmap *g=
-pio, int irq,
-> +						   int irq_flags,
-> +						   struct regmap_irq_chip *chip)
+> +static void rtd1625_gpio_remove_irq_domain(struct gpio_regmap *gpio_reg)
 > +{
-> +	int ret;
+> +	struct rtd1625_gpio *data =3D gpio_regmap_get_drvdata(gpio_reg);
 > +
-> +	/* shouldn't be called more than once */
-> +	if (WARN_ON(gpio->irq_chip_data))
-> +		return ERR_PTR(-EBUSY);
+> +	for (unsigned int i =3D 0; i < data->num_irqs; i++)
+> +		irq_set_chained_handler_and_data(data->irqs[i], NULL, NULL);
 > +
-> +	chip->irq_drv_data =3D gpio;
+> +	for (irq_hw_number_t hwirq =3D 0; hwirq < data->info->num_gpios; hwirq+=
++)
+> +		irq_dispose_mapping(irq_find_mapping(data->domain, hwirq));
 > +
-> +	ret =3D regmap_add_irq_chip_fwnode(dev_fwnode(gpio->parent), gpio->regm=
-ap,
-> +					 irq, irq_flags, 0, chip,
-> +					 &gpio->irq_chip_data);
-
-[Severity: Medium]
-Should this honor gpio->gpio_chip.fwnode instead of unconditionally
-passing dev_fwnode(gpio->parent)?
-
-struct gpio_regmap_config documents @fwnode as an optional override for
-the parent device's firmware node, which gpio_regmap_register() stores in
-gpio->gpio_chip.fwnode and gpiolib honors via gpiochip_choose_fwnode().
-For drivers that pass a child node (such as pinctrl-bcm63xx) or an
-auxiliary device whose own dev_fwnode() is NULL (such as gpio-ad7768), the
-regmap-irq domain is attached to the wrong fwnode or becomes anonymous,
-breaking interrupt-parent lookups or causing domain collisions across
-banks.
-
-Passing gpio->gpio_chip.fwnode ?: dev_fwnode(gpio->parent) would match
-gpiolib.
-
-> +	if (ret)
-> +		return ERR_PTR(ret);
-> +
-> +	gpio->regmap_irq_line =3D irq;
-> +
-> +	return regmap_irq_get_domain(gpio->irq_chip_data);
+> +	irq_domain_remove(data->domain);
 > +}
-> +EXPORT_SYMBOL_GPL(gpio_regmap_add_irq_chip_nolock);
 
 [Severity: Medium]
-Can teardown in gpio_regmap_unregister() and gpio_regmap_register()
-use-after-free chip or driver IRQ state when a driver pairs
-gpio_regmap_add_irq_chip_nolock() with remove_irq_domain()?
+Can clearing the chained handlers here race with an in-flight
+rtd1625_gpio_irq_handle() on another CPU?
 
-Now that gpio_regmap_add_irq_chip_nolock() sets gpio->irq_chip_data from
-inside create_irq_domain(), both gpio->remove_irq_domain and
-gpio->irq_chip_data can be active at the same time, and teardown runs
-remove_irq_domain() first:
+irq_set_chained_handler_and_data() clears handler_data and replaces
+desc->handle_irq, but returns without waiting for an already-running
+chained handler to finish, and generic_handle_irq_desc() invokes
+desc->handle_irq() without holding desc->lock:
+
+CPU0                              CPU1
+rtd1625_gpio_remove_irq_domain()  generic_handle_irq_desc()
+                                    rtd1625_gpio_irq_handle()
+                                      data =3D irq_desc_get_handler_data()
+                                      domain =3D data->domain
+  irq_set_chained_handler_and_data(...)
+  irq_dispose_mapping(...)
+  irq_domain_remove(data->domain)
+    kfree(domain)
+                                      generic_handle_domain_irq(domain, ...)
+                                        <-- use-after-free
+
+If CPU0 clears handler_data before CPU1 calls irq_desc_get_handler_data(),
+CPU1 also hits a NULL pointer dereference on data->regmap.
+
+[ ... ]
+
+>  	config.drvdata =3D data;
+> +	config.create_irq_domain =3D rtd1625_gpio_create_irq_domain;
+> +	config.remove_irq_domain =3D rtd1625_gpio_remove_irq_domain;
+
+[Severity: Medium]
+Does tearing down the IRQ domain in .remove_irq_domain() leave a window
+where rtd1625_iso_gpio_irq_chip callbacks dereference a freed gpio_device?
+
+gpio_regmap_unregister() removes the gpiochip before invoking the callback:
 
 drivers/gpio/gpio-regmap.c:gpio_regmap_unregister() {
-	...
+    ...
+	gpiochip_remove(&gpio->gpio_chip);
+
 	if (gpio->remove_irq_domain)
 		gpio->remove_irq_domain(gpio);
-
-#ifdef CONFIG_REGMAP_IRQ
-	if (gpio->irq_chip_data)
-		regmap_del_irq_chip(gpio->regmap_irq_line, gpio->irq_chip_data);
-#endif
-	...
+    ...
 }
 
-Because create_irq_domain() forbids devm allocations and instructs drivers
-to free resources in remove_irq_domain(), freeing chip or callback state
-there causes a use-after-free while regmap_irq_thread() is still running
-and when regmap_del_irq_chip() later calls free_irq() and dereferences
-d->chip->num_irqs and d->chip->irqs[].
-
-Also, if create_irq_domain() fails after calling
-gpio_regmap_add_irq_chip*(), gpio->irq_chip_data is already populated
-while gpio->remove_irq_domain is not yet assigned and there is no helper
-to undo it, so freeing chip on the driver's error path triggers a
-use-after-free in err_remove_gpiochip while leaving it allocated leaks it.
-
-Calling regmap_del_irq_chip() before gpio->remove_irq_domain(gpio) in both
-gpio_regmap_unregister() and err_remove_gpiochip would preserve reverse
-teardown order.
-
-[ ... ]
-
-> +struct irq_domain *gpio_regmap_add_irq_chip(struct gpio_regmap *gpio, in=
-t irq,
-> +					    int irq_flags,
-> +					    struct regmap_irq_chip *chip)
-> +{
-> +	chip->irq_reqres =3D gpio_regmap_irq_reqres;
-> +	chip->irq_relres =3D gpio_regmap_irq_relres;
-> +
-> +	return gpio_regmap_add_irq_chip_nolock(gpio, irq, irq_flags, chip);
-> +}
-> +EXPORT_SYMBOL_GPL(gpio_regmap_add_irq_chip);
-
-[Severity: Medium]
-Can a concurrent request_irq() or free_irq() hit a use-after-free on
-gc->gpiodev during gpio_regmap_unregister()?
-
-gpiochip_irqchip_remove() skips externally allocated domains, so the
-regmap-irq domain stays registered after gpiochip_remove() drops the last
-gdev reference and frees gdev and gdev->descs.  Because
-gpiochip_reqres_irq() and gpiochip_relres_irq() do not hold a gdev
-reference, an IRQ request or release in the window before
-regmap_del_irq_chip() dereferences freed memory:
-
-CPU0                          CPU1
-gpio_regmap_unregister()
-  gpiochip_remove()
-    gpio_device_put(gdev)
-      kfree(gdev->descs)
-      kfree(gdev)
-                              request_irq()
-                                regmap_irq_reqres()
-                                  gpiochip_reqres_irq()
-                                    gc->gpiodev->owner
-                                      <-- use-after-free
-  regmap_del_irq_chip()
-
-On the err_remove_gpiochip path in gpio_regmap_register(), gc->to_irq is
-still NULL if create_irq_domain() or gpiochip_irqchip_add_domain() fails
-after gpio_regmap_add_irq_chip(), so gpiod_free_irqs() returns early and
-leaves any IRQ requested in that window active when gdev and gpio are
-freed, causing a use-after-free on a later free_irq().
+Because the domain is externally allocated, gpiochip_remove() drops the
+last reference on gdev and frees gdev and gdev->descs while data->domain
+and the parent chained handlers are still active.  Before
+rtd1625_gpio_remove_irq_domain() runs, a firing parent IRQ (via
+handle_level_irq() -> mask_ack_irq() -> rtd1625_gpio_disable_irq() ->
+gpio_regmap_disable_irq()) or a concurrent IRQ consumer calling into
+rtd1625_gpio_irq_request_resources() can dereference the freed gc->gpiodev
+and gdev->descs, causing a use-after-free.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214093925.3675=
-29-1-mwalle@kernel.org?part=3D6
+29-1-mwalle@kernel.org?part=3D4
