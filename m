@@ -1,58 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797269161;
-	b=ydMjx8xGLodN5amXn850ayIPkMAQixBKq08UeRYxWB0ocbTHYKmN4niHMTKjXQnYL0Gb
-	 Mc97v680jR/JKETwo1JNNsJssCKvIcVu1CV38MmhGFmwp4Kdp7wBPmJU5btk2HoC7OP+0
-	 yoogETJwC7ocP7jkNtYNwVC3/lDDGZiHpCZzPtwAXQnAs6BpZbCLdYjyQ7nf8xCfwaG9u
-	 jiGkaq6DTDAgpYQhyukxqWM7NtWst5yakJTMskYw7m0tOzPXKv4W2/sbUGYRKMTzzOVzu
-	 iRvDVkhQLz/8ikXu61m+a7YJ+gZoD6zQVssuDWFLh+rhbAtwWrss6pFOb2Yj+5d13EQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269161;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=VKIiVZ/ZynDuDF5+DdBeXC4RApJ/Z9H8coKWvLFUPcQ=;
-	b=m8sSpssmKe+VvxHun32T+GW9K98fFrdgCj2vOrRZi7GrzI4aN9XOt4TkmB0TrahmU844
-	 QWXuALyNtvVDHSGTZb2PdWkDXegHkKpNKBHzm+2fXTWd7TBP93gj/cascIiiw8lsPmN7O
-	 rz25qiEO5NvooOpxqCnsRjqW1hwvxPuXJkHKbDdzgu3ei5UxT3Bj76E1CPq1RB6OXjJWO
-	 jZJ1QuE18MT/Kq5ZaS/8yjRP8ddx2AQa8mrfUAigFUrnno+Fh/HiPGrKxJv9Uq0wDGf6h
-	 XeLGYoaeN56aNHm+ikV+vOMKQxsGZnAkMdhvzgk22QaomBTVW6MMYQtMgCbrp366BFg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="h/BnpCE9";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797269282;
+	b=BvOwpozmELTH3+AtVR6erJorwYhbjSybHJmGrgCpUJC/ZeSAx4hq1dVbwckU9qG0Gz0c
+	 72NncAmI8vsX1tYZzYVllw4PFB12B5upew8CuMQdIlasMCtjUKD3Y0jKoPES2FhGhyNiw
+	 2p2iw1RT83xUVhu0E7ZpLWYqPo0KiudWXydJQYSfUVmFVg82eMfrZiIg421F6zQxNtZpH
+	 yzGaSRngKpRVaDr/uRuU8veGPIQmOLLN6PvM4RfOdlD37NuC4qORFT8Y16htdhnxaLqRS
+	 MZW2tdH+n4mqyvaWcP/Ucvf6q8oBLTtBv2yK8SHXDQPlPjuN/XyqqHkeq5rlkOnRANg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797269282;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=+iIjqIzddxSSE1zRDiKUT07jX8gRZW1J6sXzrfLXTtE=;
+	b=eH7cJAVnmJos48q1ZztFU7nxEkOHBRqqUQCafwUrZQyg7sizUeOQarbOAK4O5td9hh8o
+	 ZdQDneCa1QQX5L6OQbdg+s6jCv2NR6IrLZ3cLb8Nstx7++HDdWW31m0afKPfgrJz8IkHN
+	 aWdJHDaSt7nz3I9VPJmqQOfgZb2sOWHdcQlMMPkAmXaadij3QPx+QObloA6L4B027Ktci
+	 pPimGWfYJ7PyUmYnnK4Gd3EGcXY+y6imyyRvy2CCYoMRkXa/cGFamNVUtUiWqlq7eYHcc
+	 OMn5E2M3VOxIjK9wJVuBGEAAw1GGAngo3MjmGo6TjkFikoMVyrLwNZxCNFG7QHTnJtw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0bjgpkrZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
+Received: from mail-yx1-f48.google.com (mail-yx1-f48.google.com [74.125.224.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB039606A32E;
-	Mon, 14 Dec 2026 17:26:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EED7606A329
+	for <linux-gpio@vger.kernel.org>; Mon, 14 Dec 2026 17:28:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EED7606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h/BnpCE9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 474B91F00936;
-	Mon, 14 Dec 2026 17:25:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797269160;
-	bh=VKIiVZ/ZynDuDF5+DdBeXC4RApJ/Z9H8coKWvLFUPcQ=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=h/BnpCE9KCDlp3xEw2M4YDXyLLhbipQhGFJnWoSDAo6Xjs6S1AyQf4o0OBDxQ8B7N
-	 JJ/gVZVWqJRR7NwuoTvGPkF5MHe6dl3y8nycbzoZ9QAnPOv/2GaaM8T7vi//l9MG8v
-	 A8Z6kSjt1T8uZl9Nlc9LOrbn4bD3aApI6XOd3JQ6iLccnKNaSdlUo73jMy/DlqtT43
-	 Amu7F5M775+F6bTyPuZG7tSpMITXYXqnJCXO8gdzdZQtFutojzLAy9AM1yHfG6Zt8P
-	 ub8sgaJim9t65X1zRbML4WFY2UhuAz4DE3gXFgOZ+fyZDIzTL4xDreB/mkqAxrm9ZZ
-	 Pk1JjmM8rOPNA==
-From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, Linus Walleij <linusw@kernel.org>, 
- Bartosz Golaszewski <brgl@kernel.org>, 
- Charles Keepax <ckeepax@opensource.cirrus.com>, 
- Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>, elena.popa@nxp.com, 
- cosmin.stoica@nxp.com, Laurentiu Mihalcea <laurentiumihalcea111@gmail.com>
-Cc: patches@opensource.cirrus.com, linux-sound@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org
-In-Reply-To: <20261210135627.1031-1-laurentiumihalcea111@gmail.com>
-References: <20261210135627.1031-1-laurentiumihalcea111@gmail.com>
-Subject: Re: [PATCH v2 0/2] ASoC: wm8962: make GPIO-based HP detection work
-Message-Id: <179725839915.34690.2123342902603769518.b4-ty@b4>
-Date: Mon, 14 Dec 2026 14:26:39 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0bjgpkrZ
+Received: by mail-yx1-f48.google.com with SMTP id 956f58d0204a3-67da62357acso4494560d50.0
+        for <linux-gpio@vger.kernel.org>; Mon, 14 Dec 2026 09:28:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797269281; cv=none;
+        d=google.com; s=arc-20260327;
+        b=INVZo+Snb1P7YKFaPpmxh6zALB7j7x5/Y+5FjKvVr+PWQTgUW37V7WU2xbAJfFKZhs
+         tX26W0D0qqZIf5yyI7095eTkgjYoxISvpToROfpieooGOb7+2Hv/vR9Mpt/MusjXgncb
+         fdj65bk7cKiUEhJI7Z/dLiZeBPQAOUvnvDDpG8qpjnzxcwE2R0aIP0uheTjl1YJHHI42
+         Uikx6j2Bu7r4jjDfPUrqddnHOgz5NadOejmtOREhS27I23pwPnlJjDdOdynHxBBHCjuI
+         NuUP+n6nG3gU5PJdeEM/8ymkSgFEjj2hAdKladp0MPPWOuSfL5a/WprcaOmIa4mFoeb/
+         69ig==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=+iIjqIzddxSSE1zRDiKUT07jX8gRZW1J6sXzrfLXTtE=;
+        fh=Lpphied0rxykyTfIrwor0lyX9oGc65xo45GeogSjSHY=;
+        b=LlJKDwaD0uKAX3DB6zo53bxlHYpTv6eEMGipFMcq1cKz/5/mYvZ2piBAGru5rG61zO
+         NMSnmW5wqIzpVhwBTfjeeu8Uduy7aGS2hSvz8D2UNOc2UHNsP3CSprgVf4x1UxE50SHH
+         IWoqJrMGO2/h8FiXLLDcfEGKJi8HCw2kzD6q5tWC+JhSt9cDF8lFfrSFry8VhPK+7zp7
+         v9053aY3IJY7eThxWqxGmTzvjnHFZXMZAgA7NzAqORaq4lYyn30zvDoig0TLS2Gd3sJO
+         ZaTZPsRKPrikM4mFebo6If8230mtAO9Twbboebl+nU4ozqs6U5S+VopY1zIYQiwnGO5j
+         w/pA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797269281; x=1797874081; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+iIjqIzddxSSE1zRDiKUT07jX8gRZW1J6sXzrfLXTtE=;
+        b=0bjgpkrZpXnojy7eROSFPO5qcNilUmeXTFXHYUnxug/ZKH5hJFeH3zyNhNwvEbTfRu
+         k+mnAR53xaiRtjXqQgeUaSbWnnECfBjbgjmLUc+j71qNjvdHPThtDX1IWx7Cyx/Azv+Q
+         n/N3FY4IXBVTV4+OrNkUvZzeNFdbeWvQhM7D+k44ricCJBxk9zvenxbB1S/glh/jCZBw
+         1MW3+IZzy0NHir4sEevPcSwagJJt3OYPWN7+Ahw1AcaEByRVC4TFmwVT+WPXw3Jp73kH
+         rubwfKvPgVmOvNTISzc7a+YpbCdZccHg69wipkpAPAL7iuRA/OKshed5chjXx1RkJyt8
+         Qhmw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797269281; x=1797874081;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+iIjqIzddxSSE1zRDiKUT07jX8gRZW1J6sXzrfLXTtE=;
+        b=vGAuSavCykdWkTzrLn2xEVLLfEzS+6NnpDa1qSFrcfIRVooMN8t0X4zSEofanQi53Y
+         saVdRFmhjhSySqePvkOMWMko4BpGt8feYdqVGePwXmQbKUxUYNrkOotghBMb1Ark+0cV
+         An9asSnG+Rw2X3faq+ZH1dPtut1rx2peRrKEYSeY6gDG0w7GG7q997Y1NuKhdctdo1xR
+         srM+I11PuF2bDlEhyQq9D/JNejgVIdcZx0pUzT0Fi4kyZjVs4J45rKsWr2sAo1xpgBWj
+         LNw9jZ4saqFDw4HSWs9dH9vRblj7JT7jnld8MFYCDE6zq/BSbVJDMfFfPlOP20adO5oi
+         xBow==
+X-Forwarded-Encrypted: i=1; AL+hErGIHPFZOLrAtE+kJ7u8KJTDJRyVDV4nquVCcDdtmBSaujswYdpuYP/qdANuwnnlgAx+QLoO4asjDtYM@vger.kernel.org
+X-Gm-Message-State: AB4q+uG9JZ2pKPZyOZFeODNZKRGNVfhElXy17MK60kxmDCNj3aeauca2
+	jBbPn+oXrquypRcSahhw3PmT039ULuJHQ71m4u7vG014bxqGsn5umKJYXDgaY/9TKfO/qDd5FEu
+	r8GLoBViYYJAvfMvy1XPzXoR9cY+0i8s=
+X-Gm-Gg: AZFdTZeI0x8Dfvyc9gx1ULFj+/RPQ9mR1YWZmlOYCMfoQbyh72hERPbFTgeLbQwpnnH
+	mqLOo5w5uNS4s1rd7z9RbF8sA2aKjaoP5qnWKRy1e0bjHyX8lWABxB7c3pZzIgp61RRwl2G5hm7
+	o5+PtPTLke6y8L9VNbRNL4pLDR5RUmCljCtzZruxRGbMNVqvdUQ23tKPREmF0lC7ndnJrx0Iu5E
+	IzXbpJEgN6wuJrO9oTqDqLdWoMtQWJhnvEELd5brCaaO/JD044BWfZmxg5zXN1aeSTETcifOHgA
+	6+ze6MMpJTylSjcIMOMtH8AD159avOWEXIS3Z6qhmz/Jc7X/J3VySy6GLK3Ka12a5J+ocCqJMf9
+	efEb9P8ouhdjP/H+NNqyKjASEzWHxq+ZhR9pNMEK4SrcKDX4ZATvfkuqYYJMTMQfndcmxoqX6ep
+	xWOWlrRF/7eqmdZi0fnDuQ2ahGFGrilEKkU3+CaJxH4sXlALU7PESQElBYNOLLLSfQhY4blYsfe
+	ysaCKJb/Gd9AUsAyz2uS0fg9+nsCiri+7LxjpxHKYA2Bjjye82HBEoST6hu0g==
+X-Received: by 2002:a05:690e:439a:b0:67d:99fc:2e40 with SMTP id
+ 956f58d0204a3-680645e43efmr2064483d50.88.1797269281589; Mon, 14 Dec 2026
+ 09:28:01 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -62,58 +106,56 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1562; i=broonie@kernel.org;
- h=from:subject:message-id; bh=9DjVFrp13RxZvtGlOms26ZKF/Z4vZOsRVVgxn4pUReY=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIV1JYELDdpVttzRerDVzGZbv0trutW5ec5hKyJ15QKf
- V98Pv59RykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACZSUMPI0FUh/aSAx0xX3a26
- RFh1xiuXqPdLeBvjky6mpFQflGTWYPjvZpsjYlw3XXrG0u36fhrPnBx1W8zOMWrbPAsPusYx9yg
- rAA==
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+References: <20261214170603.121255-1-gianfranco.mariotti94@gmail.com> <20261214170603.121255-2-gianfranco.mariotti94@gmail.com>
+In-Reply-To: <20261214170603.121255-2-gianfranco.mariotti94@gmail.com>
+From: Andy Shevchenko <andy.shevchenko@gmail.com>
+Date: Mon, 14 Dec 2026 19:27:25 +0200
+X-Gm-Features: Aa3M54pRR2JrO0-8KXlA3qi7yfvJQHpnAtrRGGq-LWRVYyhyOK8jAXgpS01OpMM
+Message-ID: <CAHp75VffHUre=AeXp3f5Xb9mVTH7=sKBW5+fuv+WWY-w+dviyA@mail.gmail.com>
+Subject: Re: [PATCH v2 1/5] gpio: fxl6408: Fix reserved register access and
+ disable burst transfers
+To: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+Cc: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Michael Walle <mwalle@kernel.org>, Emanuele Ghidoli <emanuele.ghidoli@toradex.com>, 
+	Francesco Dolcini <francesco.dolcini@toradex.com>, Francesco Dolcini <francesco@dolcini.it>, 
+	linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, 10 Dec 2026 15:56:25 +0200, Laurentiu Mihalcea wrote:
-> ASoC: wm8962: make GPIO-based HP detection work
-> 
-> From: Laurentiu Mihalcea <laurentiu.mihalcea@nxp.com>
-> 
-> Hello everyone,
-> 
-> This series contains a little bit of a mix of patches (2 features and 1
-> bug fix) that are needed to (partially) make the headphone detection
-> using the GPIO2 and GPIO5 pins work on NXP's MR-NAVQ95 board.
-> 
-> [...]
+On Mon, Dec 14, 2026 at 7:06=E2=80=AFPM Gianfranco Mariotti
+<gianfranco.mariotti94@gmail.com> wrote:
+>
+> All valid registers on the FXL6408 are at odd addresses (0x01..0x13),
+> while all even addresses (0x02..0x12) are marked Reserved in the
+> datasheet. In addition, the FXL6408 datasheet explicitly states that I2C
+> burst read and write modes are not supported.
+>
+> Currently rd_range and wr_range specify { FXL6408_REG_IO_DIR,
+> FXL6408_REG_OUTPUT } (0x03..0x05), exposing the reserved register 0x04
+> and causing REGCACHE_MAPLE to group 0x03..0x05 into a contiguous block
+> that regcache_sync() attempts to restore with a multi-byte raw I2C write
+> on resume. Meanwhile, the read/write OUTPUT_HIGH_Z register (0x07) was
+> omitted from rd_range, and setting num_reg_defaults_raw without
+> reg_defaults_raw causes regcache_hw_init() to issue raw reads across all
+> addresses 0x00..0x13 (bypassing rd_table and volatile_table) and to
+> snapshot pre-existing register values as hardware defaults, which skips
+> restoring OUTPUT_HIGH_Z on resume if it was already 0 at probe time.
 
-Applied to
+I read this, I saw in the cover letter that you have a real HW, but I
+still didn't get it. Does any of this (except maybe Hi-Z case) doesn't
+work or work in an unexpected way?
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+> List only valid odd registers in rd_range and wr_range, include
+> FXL6408_REG_OUTPUT_HIGH_Z in rd_range, enable use_single_read and
+> use_single_write, and drop num_reg_defaults_raw so the Maple cache is
+> populated on access (priming FXL6408_REG_OUTPUT during probe) and synced
+> unconditionally on resume.
 
-Thanks!
+Yes, yes, but no reason why. Datasheet may list reserved registers and
+so on, but is it not working?
 
-[1/2] ASoC: wm8962: implement GPIO .get/.direction_input callbacks
-      https://git.kernel.org/broonie/sound/c/0babe97eeecc
-[2/2] ASoC: wm8962: add GPIO interrupt controller support
-      https://git.kernel.org/broonie/sound/c/21ff78f5e5b1
-
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
-
+--=20
+With Best Regards,
+Andy Shevchenko
