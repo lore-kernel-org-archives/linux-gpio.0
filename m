@@ -1,85 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797250950;
-	b=j06SIy4WJzU+ROpEjOYPAJJGR3UilcLQU278Qqd4wy3xsbXP5/y5p0tuXWmiqVDt8yzI
-	 1pM8uHHkqqouajUGEj0LsCeBxY4WTI+HXBb8ZsL9vUgpA3f7jsLMjbldxazVPZuLh+wC7
-	 Sw5F9jNC4Q0KgDZM1+SVjwSuTZIizWvDlaQyuIrJnNSWw7L+HpZ3R4fuseG/xCCWUd2lW
-	 1DvjECMrKJZ94AN4tG3iDt1wSwltRMmDmNI2niKoYEharnR3imPGldimrRvgXJoPpv4eY
-	 BUS/G2DeFfVhbpSHl7tHcbjuVyu5nvov/7bmemk+vLxYyDKwldvV2fNd9UcYfK6iwng==
+	t=1797253048;
+	b=L+wIYfQkZGN0NsIyrgXbRHRWJaBZ5O6u9uSbJHXDITGA5TNf6xY08EwVtkogR14c/uB4
+	 YjMvmTe0rldaZ2culHhtr+S2ljxFdpZHm1oZTB4S22Kgxgs9Y1uaW5Oyj5A2dfkA7iW3d
+	 d44cRhFy5b3V7C0oHNoJcdKl1qpIxJEBFCx72b+hb2w2bEUmZYqd1i1fsHoeebo9aQc9e
+	 IBOF+uiN3hL3eIswPfxL0Tyuw9fnaI0IllP8UuO19jDcq2GM7TmkG9sCE/hcWpqR9MW3L
+	 RFcc0v4Gbia90LKkR+AlHOCheI+2AmSanUWleeTf2vpxaU7+zB1Xa/heMgjnw/4d2yA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797250950;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=S4GTSwZqcl9ZpKIqtmPWioNXwS70bCalQqFKxtqxtSc=;
-	b=BmvmkLILji9FvQncJZSeQ26XJejt1QSiFNS/oN7xM9hXCrUr3sH6bG8xhxy7PrdxS+0G
-	 ulun8bw/UaNoJK2BxjCJIYAOibuwKZJ5dPERdOGO43eBGjp6EqxURBJzZypVUy741y/pd
-	 RaQv/FpCXn/cBMD8+ZXFXTzWrmsTQS68DrdVh7JdW38r+luQBajzWXaTvhem0QekwVxQJ
-	 WZFkRgIUGWs6asxCaX/jOe/d7Tc4JvgGHOYBaQSDDqbIZwqznZif8Z95Q/+q7xVMQfQxl
-	 hFLtItfMPtE+iOXstsgkKcALXZgHzDieMCbbRgpmm2g1SrBqCblkzRi8JU/dU60i62A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253048;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=txhbTI2qQnJSrZczWJ3C0gorkFdZotmSzZ7g3v+ciqs=;
+	b=bckozRpkMR9XP3lTV7Z4QLzEW4FmBFYAWGjIZlqji/xXLqMv2oCc7mIpjQDQ3Sm2CBpb
+	 hCv1QXjq1IUATlPMLXi9wdr64uJrCtzpIQaIe7tRIDAfTqadZYWVepo1kCH09qZ4th+yV
+	 vnp4wrQjYFJmomBVDP3hpPob9V1NtyrplEod5ke+qtdmcWfNhozpA4XXKIhBDSPYNjTGH
+	 Zt3ibXOaj7EUHYlTapy60yfTKiN+1G6o28VOkoPrA0u+fjHMGhyyMJKgD9wGvLOm43pVn
+	 CYqAGdWmeyIDANUkEjjAe2Tq8K483pl+B7BrKpmlVRHvyGdm+v3YN5VrS7kcbiWjglg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Br1z0Pfq;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=wKoTCpnL;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FD5F606A327;
-	Mon, 14 Dec 2026 12:22:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FD5F606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FF1A606A31D;
+	Mon, 14 Dec 2026 12:57:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FF1A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Br1z0Pfq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797250950; x=1828786950;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=S4GTSwZqcl9ZpKIqtmPWioNXwS70bCalQqFKxtqxtSc=;
-  b=Br1z0PfqdtSwvfLUENInGIRZg/ho6qlMWR2G0H9dUZNHHApJZjcaeUFu
-   zjUCqfs6KlLlhV84ILuAW1k1d1D0SmlRymoV29wHAH1yS6XaJ2y2xx8xb
-   HojPJVJR0BaOJkfG5oqUxXVQDEulhKHw9hQTY83N//Lt0gqbgKFyCTogd
-   7I+0wxccDcfO/bAUf4n751aPN4K7+UHNbxwBo8RdDa/h1BVSRQig+AIme
-   ewKtGJHUZEgS5xCfDqdCP2Wp8f5I9tcw4+kR18VY9gxma3KjLHaNs8B9P
-   CqKN/CrA+lABysNS7kWWLsfhIKU+hPs69RVmbXrdkflbZ/3MTLDbJlkyM
-   Q==;
-X-CSE-ConnectionGUID: 8W2Lqn87S42kJNHhYuCulg==
-X-CSE-MsgGUID: EbOk7znBQGquKyZ63hruyA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6342104"
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6342104"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 04:22:29 -0800
-X-CSE-ConnectionGUID: vPontjvBQjazdObGNuKKYA==
-X-CSE-MsgGUID: 3jRrW7CdSPq7hqZdQunR0A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="16414631"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.206])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 04:22:26 -0800
-Date: Mon, 14 Dec 2026 14:22:23 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Theodore Winterbottom <TheodoreWinterbottom20661@outlook.com>,
-	Alan Borzeszkowski <alan.borzeszkowski@linux.intel.com>
-Cc: Andy Shevchenko <andy.shevchenko@gmail.com>,
-	"linux-acpi@vger.kernel.org" <linux-acpi@vger.kernel.org>,
-	"linux-gpio@vger.kernel.org" <linux-gpio@vger.kernel.org>,
-	"rafael@kernel.org" <rafael@kernel.org>,
-	"lenb@kernel.org" <lenb@kernel.org>,
-	"mika.westerberg@linux.intel.com" <mika.westerberg@linux.intel.com>,
-	"andy@kernel.org" <andy@kernel.org>
-Subject: Re: [BUG] ACPI: Persistent GPE 0x6F interrupt storm on ASUS N6506MJ
- (Meteor Lake), two pending GPIO SCI sources
-Message-ID: <ax_ff6gjLQy88GgA@ashevche-desk.local>
-References: <BY5PR12MB5511DCDA81590EB57E7F9F40F9512@BY5PR12MB5511.namprd12.prod.outlook.com>
- <ax6sDfTWg6xmFj29@ashevche-desk.local>
- <CAHp75VdUwPzTNmL7_+7JxZzuMi1WS+0RcPti0Yjm9eg75aHr7Q@mail.gmail.com>
- <BY5PR12MB551130360898CD468C689067F9502@BY5PR12MB5511.namprd12.prod.outlook.com>
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=wKoTCpnL
+Received: from killaraus.ideasonboard.com (p7838222-ipoefx.ipoe.ocn.ne.jp [123.225.39.221])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id EA0AC177;
+	Mon, 14 Dec 2026 13:54:36 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1797252877;
+	bh=EeuUS1pazmsJ652LOdNVvJw2+UI/bf1lEGxF2xVcIEA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=wKoTCpnLrBlK5sCbezYDMWaxZmHuNpuW4QjhnEOIqarZkWsLe4H0kDk1ZN2oDDNW1
+	 nVVFB75/1z/whCIpeQfVroA1cXd2Ks3byDDQvh6UZz8/GpcVWA/DHjcMD9nXdGFIP/
+	 SjaH7iRdDX+kPqQwq4EYpR8BkMHjwq8pL6Pn/RaI=
+Date: Mon, 14 Dec 2026 21:57:21 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: Johan Hovold <johan@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Tzung-Bi Shih <tzungbi@kernel.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>, driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
+	Jason Gunthorpe <jgg@nvidia.com>
+Subject: Re: [PATCH v17 0/4] drivers/base: Introduce revocable
+Message-ID: <20261214125721.GJ2111496@killaraus.ideasonboard.com>
+References: <20261207033612.161242-1-tzungbi@kernel.org>
+ <DNJX5S13KZMP.14QF81CT8YGMG@kernel.org>
+ <ax-fTqnkq-EmLz3d@hovoldconsulting.com>
+ <20261214093856.GI2111496@killaraus.ideasonboard.com>
+ <2026121433-sliver-foam-c656@gregkh>
+ <DNKF0GWWJC5I.3TVSDQAJKB4AQ@kernel.org>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -91,275 +77,98 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <BY5PR12MB551130360898CD468C689067F9502@BY5PR12MB5511.namprd12.prod.outlook.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+In-Reply-To: <DNKF0GWWJC5I.3TVSDQAJKB4AQ@kernel.org>
 
-On Mon, Dec 14, 2026 at 10:21:44AM +0000, Theodore Winterbottom wrote:
-
-+Cc: Alan (he is GPE expert here)
-
-> Apologies for replying privately. I will keep the mailing lists included going forward.
-> I have conducted substantially more testing since my previous reply, including identifying an important confounding factor in the initial patched/unpatched kernel comparison and experimentally isolating the individual GPIO sources responsible for the interrupt storm.
-
-> SYSTEM INFORMATION
-> ASUS Vivobook Pro 15 N6506MJ_Q543MJ
-> Intel Core Ultra 9 185H (Meteor Lake-H)
-> NVIDIA GeForce RTX 3050 6GB Laptop GPU
-> BIOS N6506MJ.313
-> openSUSE Tumbleweed
-> Kernel 7.3.8-1-default
-
-Just to be sure, can you share here the output of
-	`grep -H 15 /sys/bus/acpi/devices/*/status`
-?
-
-> INITIAL PINCTRL PATCH TESTING
-> For those who were not included in my previous reply, I compiled and tested commit 8e5ea87931e7d98626186d6ab6fed3bfa650d825 ("pinctrl: intel: Mask and clear interrupts before requesting the IRQ") against the openSUSE 7.3.8 kernel source.
-> I performed an alternating patched/unpatched/patched boot comparison, with all three tests using systemd.unit=multi-user.target.
-> Patched boot 1:
-> 41 STS disabled unmasked
-> 0 additional interrupts over 10 seconds
-> Unpatched control:
-> 160143 EN STS enabled unmasked
-> 33274 additional interrupts over 10 seconds
-> Patched boot 2:
-> 41 STS disabled unmasked
-> 0 additional interrupts over 10 seconds
-> The pinctrl_meteorlake module was loaded in all three tests. No manual GPE masking or disabling was performed.
-> On the second patched boot, the total SCI count was 112, consisting of 71 GPE 0x6E events and 41 GPE 0x6F events.
-> The patched kernel successfully registered the touchpad and initialized NVMe.
-> However, the patched build used a separately generated initramfs and lacked the distribution's proprietary NVIDIA modules. Subsequent investigation established that this is a significant confounding factor.
-> I therefore no longer consider this comparison sufficient evidence that the pinctrl patch resolves this particular interrupt storm.
-
-Would it be possible to ask distro to build a test kernel with that patch included?
-
-> IDENTIFICATION OF THE GPE ENABLE SOURCE
-> Subsequent kernel tracing on the unmodified distribution kernel established that GPE 0x6F is enabled during runtime suspension of PCIe root port 0000:00:01.0 (ACPI RP12), associated with the NVIDIA GPU.
-
-This sounds like a wakeup event that helps to get RP out from D3cold. But it's
-far from GPIO controller features.
-
-> The captured call path includes:
-> pm_runtime_work
-> rpm_suspend
-> pci_pm_runtime_suspend
-> pci_finish_runtime_suspend
-> __pci_enable_wake
-> acpi_pm_set_device_wakeup
-> __acpi_device_wakeup_enable
-> acpi_enable_gpe
-> acpi_ev_add_gpe_reference
-> I independently verified this relationship by alternating the root port's runtime power control between "auto" and "on".
-> auto: approximately 2764 interrupts/sec
-> on:   0 interrupts/sec
-> auto: approximately 2728 interrupts/sec
-> on:   0 interrupts/sec
-> The GPU itself could remain runtime-suspended while the root port was held active.
-> The GPIO status and enable registers remained unchanged across these transitions. The difference was whether the aggregate GPE was enabled.
-
-> FIRMWARE WAKE GPIO IDENTIFICATION
-> Live ACPI evaluation established the following:
-> P4WG = 0x141096 (GPP_D_22)
-> P4RN = 0x15
-> GGPE(P4WG) = 0x6F
-> The RP12._PRW method uses these configuration fields to determine the wake GPE.
-> However, GPP_D_22 is not the persistently pending GPIO.
-> The two persistently pending and enabled GPIO sources are:
-> GPP_B_20:
->     Firmware GPIO ID = 0x141014
->     GPE_STS = 0x00100000
->     GPE_EN  = 0x00100000
->     PADCFG0 = 0x80080102
+On Mon, Dec 14, 2026 at 12:22:26PM +0100, Danilo Krummrich wrote:
+> On Mon Dec 14, 2026 at 10:59 AM CET, Greg Kroah-Hartman wrote:
+> > On Mon, Dec 14, 2026 at 06:38:56PM +0900, Laurent Pinchart wrote:
+> >> On Mon, Dec 14, 2026 at 08:48:30AM +0100, Johan Hovold wrote:
+> >> > [ +CC: Laurent and Jason ]
+> >> > 
+> >> > On Sun, Dec 13, 2026 at 10:23:02PM +0100, Danilo Krummrich wrote:
+> >> > > On Mon Dec 7, 2026 at 4:36 AM CET, Tzung-Bi Shih wrote:
+> >> > > > Tzung-Bi Shih (4):
+> >> > > >   revocable: Revocable resource management
+> >> > > >   revocable: Add KUnit test cases
+> >> > > >   gpio: Leverage revocable for accessing struct gpio_chip
+> >> > > >   reset: Leverage revocable for accessing struct reset_controller_dev
+> >> > > 
+> >> > > I'd like to pick this for this cycle, Bartosz, Philipp I assume gpio and reset
+> >> > > can go next cycle?
+> >> > 
+> >> > I don't think this is ready yet. The interface and implementation does
+> >> > not have any Reviewed-by tags and the macros that change control flow
+> >> > stand out a mile.
 > 
-> GPP_D_23:
->     Firmware GPIO ID = 0x141097
->     GPE_STS = 0x00800000
->     GPE_EN  = 0x00C00000
->     PADCFG0 = 0x80080102
-> The intended wake GPIO, GPP_D_22, has PADCFG0 = 0x80080100.
-> Live evaluation of the firmware's GGPE method confirms that all three GPIOs map to GPE 0x6F.
-> Both offending GPIOs appear to be configured for level-triggered, active-high SCI routing, with their inputs asserted.
-
-The GPIO to GPE mapping is setup and configured by firmware as far as I know.
-(GPIO) driver has no clue about this.
-
-> GPIO ACKNOWLEDGEMENT TESTING
-> I also evaluated the firmware's CAGS method for GPP_B_20 and GPP_D_23.
-> Both method evaluations completed successfully, but subsequent register reads continued to show the corresponding status bits asserted.
-> This is consistent with persistent level assertion or immediate reassertion, although I cannot conclusively distinguish that from unsuccessful acknowledgement at the hardware level.
-
-> EXPERIMENTAL ISOLATION OF INDIVIDUAL GPIO SOURCES
-> I developed a bounded experimental kernel module to selectively disable and subsequently restore the individual GPIO GPE enable bits.
-> The relevant GPIO community has MMIO base 0xe0d50000.
-> GPP_B GPE_STS offset: 0x230
-> GPP_B GPE_EN offset:  0x250
-> GPP_D GPE_STS offset: 0x234
-> GPP_D GPE_EN offset:  0x254
-> The experimental module validates the system model, BIOS version, GPIO controller, resource layout, live ACPI routing and original register values before performing any register writes.
-> The results were:
-> Original configuration: ~2731 interrupts/sec
-> GPP_B_20 disabled:      ~2733 interrupts/sec
-> Original restored:      ~2728 interrupts/sec
-> GPP_D_23 disabled:      ~2737 interrupts/sec
-> Original restored:      ~2738 interrupts/sec
-> Both disabled:          0 interrupts/sec
-> Original restored:      ~2739 interrupts/sec
-> Each of the two GPIO sources is independently sufficient to sustain the interrupt storm.
-> Disabling both sources eliminates the storm without globally masking GPE 0x6F.
-> The resulting register configuration is:
-> GPP_B GPE_EN: 0x00100000 -> 0x00000000
-> GPP_D GPE_EN: 0x00C00000 -> 0x00400000
-> GPP_D_22 remains enabled throughout the intervention.
-> The original register values were successfully restored following each experimental phase.
-
-> EXTENDED RUNTIME VALIDATION
-> I subsequently extended the selective GPIO isolation experiment to 240 seconds.
-> During the corrected interval, the GPE counter remained unchanged, including during GPU computational activity and subsequent runtime suspension.
-> Validation included:
-> Two successful CUDA computational workload cycles.
-> Approximately 266,801 CUDA kernel launches.
-> Verification of 1,048,576 computed integers in each workload.
-> Successful NVIDIA GPU runtime resume.
-> Successful subsequent GPU and RP12 runtime suspension.
-> Short manual peripheral functionality testing.
-> No observed peripheral enumeration changes.
-> Successful restoration of the original GPIO enable registers.
-> Hardware-initiated wake through GPP_D_22 has not yet been independently verified.
-
-> POWER CONSUMPTION
-> In the first controlled validation experiment, average turbostat measurements were:
-> Original configuration:
->     Package power: 11.11 W
->     Core power:     3.79 W
->     CPU busy:       7.04%
->     Package C2:     0%
+> I did have a look at it over the weekend and used it to synchronize a char dev
+> against driver unbind in a class device implementation; please see more below.
 > 
-> Selective GPIO isolation:
->     Package power:  8.96 W
->     Core power:     1.88 W
->     CPU busy:       2.85%
->     Package C2:    23.40%
-> 
-> Original configuration restored:
->     Package power: 11.04 W
->     Core power:     3.69 W
->     CPU busy:       6.80%
->     Package C2:     0%
-> This represents approximately a 19.3% reduction in CPU package power.
-> A subsequent experiment reproduced the improvement, with package power decreasing from approximately 11.73 W to 9.18 W, a reduction of approximately 21.8%.
-
-> SYSTEM SUSPEND/RESUME VALIDATION
-> I also developed a separate experimental module to apply the selective GPIO isolation during system suspend preparation and restore the original register values following resume.
-> Two RTC-timed s2idle suspend/resume experiments completed successfully, each lasting approximately 56 seconds.
-> The selective GPIO configuration survived suspension, and the original GPIO enable registers were successfully restored following resume.
-> There were no observed suspend/resume failures, although some PCIe and interrupt-routing warnings occurred during resume.
-> The system still failed to achieve hardware S0ix residency despite entering CPU package C10 during suspension. I am investigating that separately, since eliminating the GPIO interrupt storm was not sufficient to resolve it.
-
-> CURRENT INTERPRETATION
-> The evidence currently suggests that runtime suspension of RP12 enables GPE 0x6F for its intended wake GPIO, GPP_D_22.
-> However, two other persistently asserted GPIO SCI sources share the same aggregate GPE. Once it is enabled, those sources sustain the interrupt storm.
-> The firmware's _L6F, AL6F and SL6F methods do not appear to contain explicit servicing or acknowledgement logic for these two sources.
-> I have not yet established:
-> The physical functions of GPP_B_20 and GPP_D_23.
-
-Their functions in accordance with PADCFG0 values are GPIO. And the route for
-interrupt is SCI. The real idea behind that is what OEM connected to those pins
-on PCB level. Not that I may anyhow help with without schematics.
-
-> Why the firmware configures both as enabled SCI sources.
-
-Exactly a perfect question! But not to me, I would love to know the answer,
-but this all is done outside of the pin control and GPIO drivers.
-
-> Whether their persistent assertion is expected.
-> Whether permanently disabling either source would interfere with any hardware functionality.
-> Whether the original pinctrl patch independently affects this problem when the NVIDIA runtime power-management configuration is held constant.
-> Consequently, the selective GPIO isolation should be considered an experimental diagnostic intervention rather than a proposed production fix.
-> The diagnostic modules perform direct MMIO accesses. Although they validate and restore the relevant register values, their accesses are not synchronized with all possible firmware or driver accesses.
-
-> REQUEST FOR GUIDANCE
-> Given these findings, I would appreciate guidance on the following:
-> Is the sharing of GPE 0x6F between RP12's intended wake GPIO and the other SCI sources expected on Meteor Lake?
-
-No idea, it is not related to the SoC, it's related to firmware / platform
-vendor(s).
-
-> Is there an appropriate mechanism in the Intel pinctrl or ACPI subsystem to handle persistently asserted GPIO SCI sources sharing an aggregate GPE?
-
-You can block them as "spurious" interrupts, moreover somebody recently
-submitted a patch to disable events on some dGPU on AMD machines.
-
-https://lore.kernel.org/linux-gpio/20261125-legion-gpio-wake-v1-1-8d49be040868@proton.me/
-
-In that thread Mika proposed a patch to handle GPEs in ACPI for all. Have you
-had a chance to test that one as well?
-
-> Does this appear to be primarily a firmware configuration or event-handling defect?
-
-Most of the GPIO related issues are firmware misconfiguration / misunderstandings.
-But driver's or system's bugs are not fully excluded.
-
-> Are there additional Intel GPIO diagnostic registers or documentation that would help identify the intended physical functions of GPP_B_20 and GPP_D_23?
-
-See above, nothing more I can tell. The driver pinctrl-intel.c has bitfield
-descriptions for most needed ones and you see no magic is there, I decoded it
-above for you.
-
-> Would a more tightly controlled test of the referenced pinctrl patch, with equivalent NVIDIA driver and runtime power-management configurations, be useful?
-
-Any additional test cases (even if they are not appear to be related to the
-changes) are always appreciated. A comprehensive testing is what we usually
-miss for Linux (or say, non-Windows) OS.
-
-> I have also contacted ASUS requesting escalation to firmware engineering and
-> opened an openSUSE bug report:
-> https://bugzilla.suse.com/show_bug.cgi?id=1295382
-> I have retained the diagnostic kernel module source code, complete kernel traces, ACPI table disassembly, GPIO register snapshots, power measurements, CUDA validation results and suspend/resume logs.
-> I can provide any of these materials in whichever format is most useful for further investigation.
-
-Perhaps Alan can give a fresh view on all this and suggest something
-interesting to try.
-
-> ________________________________________
-> From: Andy Shevchenko <andy.shevchenko@gmail.com>
-> Sent: Sunday, December 13, 2026 09:35
-> To: Andy Shevchenko <andriy.shevchenko@intel.com>
-> Cc: Theodore Winterbottom <TheodoreWinterbottom20661@outlook.com>; linux-acpi@vger.kernel.org <linux-acpi@vger.kernel.org>; linux-gpio@vger.kernel.org <linux-gpio@vger.kernel.org>; rafael@kernel.org <rafael@kernel.org>; lenb@kernel.org <lenb@kernel.org>; mika.westerberg@linux.intel.com <mika.westerberg@linux.intel.com>; andy@kernel.org <andy@kernel.org>
-> Subject: Re: [BUG] ACPI: Persistent GPE 0x6F interrupt storm on ASUS N6506MJ (Meteor Lake), two pending GPIO SCI sources
->  
-> On Sun, Dec 13, 2026 at 4:30 PM Andy Shevchenko
-> <andriy.shevchenko@intel.com> wrote:
-> > On Sun, Dec 13, 2026 at 09:07:35AM +0000, Theodore Winterbottom wrote:
+> >> > My concerns were mostly with the API and implementation, but I haven't
+> >> > had time to look at the reworked interface since the revert.
+> >> > 
+> >> > Others had more fundamental issues with the idea, not sure if anything
+> >> > has changed on that front since the updated interface. If the impression
+> >> > was that this is not going to go anywhere, that may explain why people
+> >> > haven't really paid attention to this yet.
+> >> 
+> >> For anything exposed to userspace, I think this API is a bad idea. And I
+> >> still haven't heard any convincing explanation why it would be better
+> >> than proper reference counting at the cdev level.
 > >
-> > > I am investigating a persistent ACPI GPE 0x6F interrupt storm on an ASUS
-> > > Vivobook Pro 15 N6506MJ. I have narrowed the issue down to two pending and
-> > > enabled GPIO events that the firmware's routing logic maps to GPE 0x6F.
-> > > I would appreciate assistance from the ACPI and Intel pinctrl maintainers in
-> > > determining the underlying cause and whether a safe kernel-level workaround
-> > > is feasible.
-> >
-> > Isn't this the same that was reported earlier
-> > https://lore.kernel.org/linux-gpio/CANRTNrMwu27kejOB=G3XoTKHuD5wbwvjymyEmThWB_zFkBH6Sg@mail.gmail.com/
-> > ?
-> >
-> > The patch is available in my tree
-> > 8e5ea87931e7 ("pinctrl: intel: Mask and clear interrupts before requesting the IRQ")
-> > (in the browser you can get it here https://git.kernel.org/torvalds/c/8e5ea87931e7)
+> > But this is not _just_ a reference count issue, it's a "provide access
+> > to a reference counted device that is around in memory still, yet the
+> > backing device is gone" issue.  It wraps the complexity of using rcu for
+> > this (which is what rcu is good at), in a way that _should_ be simple
+> > for a subsystem to use.
 > 
-> Sorry, wrong tree, the correct URL is this
-> https://git.kernel.org/pub/scm/linux/kernel/git/pinctrl/intel.git/commit/?id=8e5ea87931e7d98626186d6ab6fed3bfa650d825
+> Exactly, a reference count does not help to deal with a bounded lifetime model
+> that the driver model implies, we have to synchronize against driver unbind.
+
+That's what I meant. Sorry, I'm tired of repeating the same thing over
+and over again without anyone apparently listening. Every time the
+explanation gets shorter. Have you read previous discussions on the
+topic ?
+
+> Let's assume we have a class foo, then drivers want to be sure that after
+> calling foo_device_unregister() the subsystem guarantees that there are no more
+> callbacks from the class (i.e. fops callbacks) reaching into the driver.
 > 
-> > and will be passed to v7.5-rc1.
+> For this, foo_device_unregister() would simply call
 > 
+> 	revocable_revoke(&fdev->revocable)
+
+It unfortunately can't be that simple. At unbind/remove time you need to
+split this in two parts. First, a call is required to ensure that no
+*new* call from userspace can reach the driver. Then, drivers need to
+proceed to unblock ongoing userspace calls that may be waiting (for
+instance by stopping the device, synchronizing interrupts, and signaling
+wait queues or completions). Finally, a call is needed to wait for
+ongoing userspace calls to complete.
+
+> and all struct foo_device_ops callbacks can be guarded using revocable, for
+> instance:
 > 
-> --
-> With Best Regards,
-> Andy Shevchenko
+> 	static long foo_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+> 	{
+> 		struct foo_file *ffile = file->private_data;
+> 		struct foo_device *foo;
+> 	
+> 		revocable_try_access_or_return(&ffile->mdev->revocable, foo);
+> 		if (!foo->ops->ioctl)
+> 			return -ENOTTY;
+> 	
+> 		return foo->ops->ioctl(foo, ffile, cmd, arg);
+> 	}
+
+This part needs to be implemented at the cdev level where possible.
+
+> The other accessors, such as revocable_try_access_or_return_void(),
+> revocable_try_access_or_skip_scoped(), etc. are very convinient as well.
+> 
+> Of course, this can also be implemented with raw SRCU etc., but this API makes
+> it more convinient.
 
 -- 
-With Best Regards,
-Andy Shevchenko
+Regards,
 
-
+Laurent Pinchart
