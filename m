@@ -1,86 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797247644;
-	b=Adilfx2epD5639be1NSAoVoUNGqLiqqDRM82oZJ2eifBzwLwendAXLm1pkfVn8Dj6kOP
-	 y1CQGu5ZyJ1O9IjwgcI5zJecRRn08bwO7pOjiZoK8gHtrVMO8uZxyKc3ZYyHxasAwKUVB
-	 eZyynmF4Yx3RA1hzwZeXnulzrAkJeTwB6wZnMe6PQ7/l/L3xj8HK5EJN9P75b7T6bnBRp
-	 NgRVvfa4qlYJWfPFLeVNKNRl5SPJPW0bczxJJw4acZg+gr3vdH2PNnAJC+cOEtS6A4as4
-	 bG7A5CoApPZoo64o0391Y5zsp+uvbKhKd7o5CSPsL/vxc+Reh8Txs2foqSue1RU8dQg==
+	t=1797248455;
+	b=cnwdqNtVuS47PW51qRuGpuZAQUcEiR2qfFPTNdZXFkE8V62QrVymFZGaQo5REC2Ip2FH
+	 vP5rjCpZH9vwVs8awLqdoEtpSDaUIgBsd8rtph4ciaTS4FIqofSt0k06Emodx2Ltv3IDG
+	 /7SJdImKr7hUA84nZxwx4+tc/v/me6LP0Sqo/RUHhAXbdf7znF+CcZA/PDJt4ycrcydG1
+	 qoUduM4FInvuIlMMykBE+rR2eeZMqlYib8nI1lJAmsH9y3Dj8SOxDfyrf7aw06tPnBeNR
+	 P5Gs929kMbPR6H7BjRnz4hCr9nQmJgoTFEL7gxrhGywqf3ggKhfY+ag96IRnI7Iy6wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797247644;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=CNLKKefv7IDnWLAauOuJD6T1Eye5OJFty+HRpRTr9Uc=;
-	b=w+euEWACvifNkSrQH7fszCu+AzW4NoZ4R/lykD/OXihKWhKRFAORp/CzO9ywd1vQDr+C
-	 TrJT6O2TPsZJwY4d5Uxkf5nKz4VaKlNfzLqmvt2DGyHy6G92Rf9VR8lRbFRQDS4bOOzm9
-	 kIWPQ9/7PC+/OOt4g5NLCj9ucNYS8WUrxTFFt3AByU2lt9y+LGGE4La4igMf+M9KMXysE
-	 9kUpLJnDk/k/6hwrUQSV7B2rmcTnpiB9+vQ7o5qixFZC0Mik4c8N6fr1h7/gl6Zj1NrxT
-	 VkCJnAuEnz9OOYx1jnocqCcNO2v2CGBOM/6f+h7DWe2i9qP+I6iR3D4Sy0iAkmBcvcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797248455;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=yon2Z1/qSTE0SYecrb4NkyLrB9mc9h0pGxdpr5g6Z7Y=;
+	b=kA3hGmXcaU0PDqDkvWc66Pq5x3YbSvSJUhzQ0SN8TAhVSKHkW5yaGdT7nIBouqgN4Wct
+	 5uSu5qeODIEXi1Pp2g2K26ik8FBGWYgdd2ROvlnGCUjUlFlViARJDSxlf5NKV+C4MXp4s
+	 JvH3GMbWDPTFFQgkTR5aRDBelrK1XJTnPyNSZ950MEO3cDmzPHjWEkKszHfvLlrhTG/7+
+	 M66AXQnbwY4LDx4pFtD1sSeoncFU2aJDUUVESDFrjkRPUolK2KTOHjdT+siCPdE5WReWK
+	 9Y6xE3oSJBu02QaBgWIzqAwXlONs2YVvJUmwjF15xycxVLSX0ocQe5ddHmPZOr/ih+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Bb7hPqSi;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pn2PhfVO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB4A5606A68E
-	for <linux-gpio@vger.kernel.org>; Mon, 14 Dec 2026 11:27:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB4A5606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D73E6606A31D;
+	Mon, 14 Dec 2026 11:40:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Bb7hPqSi
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797247644; x=1828783644;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=9Q+kGG2PL9WhtGkZ0MMCYmcRHIgYBCI2zFgAaRwh60A=;
-  b=Bb7hPqSiZLuKW3T6S6Ge0zdGIKQdb+4mEmOQkVZXcqDH+a0f1L7cJeWE
-   RNLOlPTYb4OyhQyocddiTps6Zey+cyp18kanv5+DtsPNg81HRjfSuVGnz
-   UO0OJojvReotpbsJLLNSyNoh3FMg6FiC7ceFIb9DZeqTHcfPUz2Mg5JIW
-   opairR4ez/rajYf1EavfX6XW2DkQt4CaOFI/qUYk+6Nh7T2g66dXsvqm5
-   zuGht8QFXFqAnM763BAfHEzuTqbGgyf6baF9MvjFgZioTqeIUNPyrs6yG
-   eyvSqf39MlNHL7q1H01lI4GD7sHR0P4GpPvIumBTA4FjL0sdHT4451H4M
-   g==;
-X-CSE-ConnectionGUID: OiC+foRrSHuOgIVaeuES9Q==
-X-CSE-MsgGUID: pYvq2/aaRliJDy9lqZPRrg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="578392"
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="578392"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:27:24 -0800
-X-CSE-ConnectionGUID: /lu2ZsUEQJWn3Oe+i3X8rA==
-X-CSE-MsgGUID: 7m/qIp2vRDe4QVpIXYeoDQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="17216199"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.206])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:27:19 -0800
-Date: Mon, 14 Dec 2026 13:27:17 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Michael Walle <mwalle@kernel.org>
-Cc: William Breathitt Gray <wbg@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pn2PhfVO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F06BD1F00936;
+	Mon, 14 Dec 2026 11:40:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797248455;
+	bh=yon2Z1/qSTE0SYecrb4NkyLrB9mc9h0pGxdpr5g6Z7Y=;
+	h=From:To:Cc:Subject:Date;
+	b=Pn2PhfVO1VNcaNZcW+SNmdtJ2geb+gAzH6zARG8n8yerNT8Kzd4OZ/dL4CFAX6IET
+	 CNycA3tPE9H1QxWEE1DELmbsPqbnAvGPETNMgOgrYq0+JfusK/yPvdztTWnMtO+Sb3
+	 Jmi5pclLGunRHq74io92ZGEjwsYulfFC6ZwgcDfGdBCSJo/6+9qWZb/kKQoRxMwz/1
+	 E+l+z5k92VAUQZegFk13WPdr0JxCY6BORbAuIsf3GWdQkwG8VQOUtk4UZ/T999epvg
+	 4n3DokD+Lhiwc742R3xuC2RCd6CY5p96TQD8v13rS0lX3f+v+eiB3yMq7oMPQQZPUs
+	 8xbf83InlZ7KA==
+From: Imre Kaloz <kaloz@kernel.org>
+To: Linus Walleij <linusw@kernel.org>,
 	Bartosz Golaszewski <brgl@kernel.org>,
-	Petar Stepanovic <pstepanovic@axiado.com>,
-	SriNavmani A <srinavmani@axiado.com>,
-	Prasad Bolisetty <pbolisetty@axiado.com>,
-	Tzu-Hao Wei <twei@axiado.com>,
-	Karthikeyan Mitran <kmitran@axiado.com>,
-	Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>,
-	Lee Jones <lee@kernel.org>, Long Zhao <longzhao@ambarella.com>,
-	Joseph Telaak <joseph@telaak.dev>, linux-gpio@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v4 05/14] gpio: axiado-sgpio: create the IRQ domain from
- the gpio-regmap callback
-Message-ID: <ax_SlR1pW8Y2Yzvh@ashevche-desk.local>
-References: <20261214093925.367529-1-mwalle@kernel.org>
- <20261214093925.367529-6-mwalle@kernel.org>
+	linux-gpio@vger.kernel.org
+Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	linux-mips@vger.kernel.org
+Subject: [PATCH] gpio: octeon: Expose lines 20-23 on CN30XX, CN31XX and CN50XX
+Date: Mon, 14 Dec 2026 12:40:51 +0100
+Message-ID: <20261214114051.3127-1-kaloz@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -90,31 +58,36 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214093925.367529-6-mwalle@kernel.org>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 10:39:13AM +0100, Michael Walle wrote:
-> Use the new .create_irq_domain() to actually create the domain. This
-> way, there is no window where a NULL pointer could be dereferenced in
-> the irq callbacks.
-> 
-> Switch the irq host_data to the gpio_regmap pointer because it will
-> already be needed in the irq domain callbacks. Otherwise, the
-> .create_irq_domain() callback would have to set the sgpio->gpio pointer
-> which looks odd.
-> 
-> Don't use device managed resources anymore. Instead use the new
-> .remove_irq_domain() callback. The driver didn't dispose any of the IRQ
-> mappings before, although irq_domain_remove() mandates that. Thus add
-> that to this callback, too.
+These chips have 24 GPIO lines: TX_SET, TX_CLR and RX_DAT are 24 bits
+wide and lines 16-23 are configured through GPIO_XBIT_CFG, which
+bit_cfg_reg() already addresses. Register all 24 on them.
 
-Same comment here, but again, not required to address it here.
+Signed-off-by: Imre Kaloz <kaloz@kernel.org>
+---
+ drivers/gpio/gpio-octeon.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
+diff --git a/drivers/gpio/gpio-octeon.c b/drivers/gpio/gpio-octeon.c
+index bfa1eaee5836..f8fede47d943 100644
+--- a/drivers/gpio/gpio-octeon.c
++++ b/drivers/gpio/gpio-octeon.c
+@@ -104,7 +104,11 @@ static int octeon_gpio_probe(struct platform_device *pdev)
+ 	chip->owner = THIS_MODULE;
+ 	chip->base = -1;
+ 	chip->can_sleep = false;
+-	chip->ngpio = 20;
++	if (OCTEON_IS_MODEL(OCTEON_CN30XX) || OCTEON_IS_MODEL(OCTEON_CN31XX) ||
++	    OCTEON_IS_MODEL(OCTEON_CN50XX))
++		chip->ngpio = 24;
++	else
++		chip->ngpio = 20;
+ 	chip->direction_input = octeon_gpio_dir_in;
+ 	chip->get = octeon_gpio_get;
+ 	chip->direction_output = octeon_gpio_dir_out;
+
+base-commit: 7da9712c2b3ccf28eb0775bb21370fd9cee6d243
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.47.3
 
