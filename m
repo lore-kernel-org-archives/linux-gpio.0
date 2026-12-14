@@ -1,100 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797209681;
-	b=TNrSntxr9Y//zMeMkeszo2UQ00mh99RCMCwkWm3oarhK6z4P1aGiGsfyJB2ynfXlu+sl
-	 Z+j+/Bnwcj4k1QplQNRE0ShaS1ipK1Ppr4HniQ2OYZvqxETzlJ4ZD96gSJYq+YMWDD6Gt
-	 ii7WwwQKIIinjKMOdC1bPJ41lU6HMEEeAIF3bVf2SbMYdSPOrk4hBjYcN03iyHArPrxff
-	 54ocGTOoxXLiSw5rthLXq6MYo9VRHe/PHjZqScPStQOxYiqXp14F3HLmVqv0fXt6yg2q0
-	 GADNt4twF43wlJXFrNttJO86isDu3srFbD1/CZmJWTrkNFcxtBlOoHUKCU3yhq9Hlxw==
+	t=1797214592;
+	b=24eOECDgamZATzggAx8atQI0qSelv60iYTbtG1MjWeDxoEFOZ8un5Qcs1X5EvBrDIuim
+	 F4ktncwjoBZbOU+Q4KVomn74QZStn0sWKwASu2HRQeJYGzs3YCrbBWxzyVk+s3ekVSkwz
+	 hy4H65RIzh7xNBelpUxsKfkQQtM1tXWUBGpRtCuRdqmcBBZqeij1bATcb4eWkEkVLRa+I
+	 tOeIyzMW+yErXgM0L2GH0AGbI/PDhUTa61QTt0IoMcpZcdGkpz7HYH7I06XuTv+0ulXDT
+	 b/ICH9TKcB92PQHtPbDT+P3coPV6uPO4prfrpPVMAjJUfNpeqEvpOyp11DuLr4lQ2IA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797209681;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Content-Disposition;
-	bh=lCWjogQ8mEd9nLnyHXrEO7blejCo79cFmCrRlVILGhI=;
-	b=VM2ncqQrdiUoOQf1ZlUZO4TL9IdlD1XX7nZXJAARck51mFxuYmR33HbOn0MO8dMeVN3x
-	 GWSKT1wVKuPkzLPIsfWNGLc2hCESkHm8tQkW7svDp+pP2enN2Rr/vEaZER3D4Wn92B4t8
-	 wi36dExc3uw2jZUJmG0+VVZOObPlUneDdSfzicNvdXfvt7/N59bii1oYQ68RDukYsxHAF
-	 J4auxWG0PQpSsMwRxaCQ/F6VO/pWD8zlqN1P3uT86jdeqGd6+3ralP2HtqciLnWs21Ryn
-	 +CFFMU1Yl3kRilHDvexWmhs3jKm17o4diZELRzWZ1bHVmfH9Mz2eXvMlEXwxq1KZ/2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797214592;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=7CdSaB2a2IAwY27ipYR1GbTwNMtynRY9KoIN9DYykJo=;
+	b=r9ECeTr0bQl5thmsQNXPH1QUYasAqUDynMYlFy/f+YYD+UhAcpo1uesJgQ1t6qWIOM8Z
+	 7iqiK8KNJasc3rBujiRVehkqWlSSXG4S9IZPc+48hjFpxqRSm0uAWLFE90kYsD2Z3fjHl
+	 inf4ZeL5OvkAN+Md0Bo5xIp7QcNm14ANrAnWkm5p41uA4EK/idg7kw2gae77RbxE1M8tK
+	 Rh/jn1LA62f1aIauFO0RjczXrVHLSt+Ad4O76Vl7tZ3CSOcDUxLA2zdLg7rJS1u925Cbk
+	 WKNUCkGbe3zhOZPJZ0esV5t5ouw9Qvpq91EBMxge47BauztnEJN3XUzIrRvRN4WylyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RFvoV+F6;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=kaihong.com;
+	spf=pass smtp.mailfrom=kaihong.com;
+	arc=none smtp.remote-ip=115.124.28.49
+Received: from out28-49.mail.aliyun.com (out28-49.mail.aliyun.com [115.124.28.49])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE690606A31D
-	for <linux-gpio@vger.kernel.org>; Mon, 14 Dec 2026 00:54:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE690606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RFvoV+F6
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38a1c3c51bfso525138eec.1
-        for <linux-gpio@vger.kernel.org>; Sun, 13 Dec 2026 16:54:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797209680; x=1797814480; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lCWjogQ8mEd9nLnyHXrEO7blejCo79cFmCrRlVILGhI=;
-        b=RFvoV+F630lhcfINkLUCDvU1pX+UD4vpCHEVbtWJu/D1/jAlDne0uWvOzJ6IYrGomK
-         ksPQ/u/iQmZXhmiwehS+s8QItVVJK2+R67lwRyLkhGHwRSxb/PVpa3O4qw6n5Ny5cIHU
-         hvpAXeoieWhCnx2+NiBwdEa5NMiXeaBY1RrQmyVbcQ7P8XPDWvvH4NtV39fF1O7Wsxdv
-         ooaWIrMGbdVk3lbQlZoI5FhqMIghM8LLnRtHECmTfCQuMfV6xxzNlKhQYtWU+6xh6+Hy
-         bMH+fXw1434zKuH8MogzGmswVDiPgFUQzd9eR37uMyVVtEAkYfGEqy+M8pVhQn4+yTjb
-         dPtA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797209680; x=1797814480;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=lCWjogQ8mEd9nLnyHXrEO7blejCo79cFmCrRlVILGhI=;
-        b=VhNDzDywiafayyYK+pHw25mxltyYA7TrU+oA4bbJRjDF+bTEccFrynVoRw36S1KWk/
-         DEk/PzrstC4We797XAUqEFU8qYXi+wmjl1tmC9S5WNVSckYnGxYQKq2LnhRowevbL6b3
-         wI6dztMK7piBvsEkrwWUvK3JEvHdjDz7VXkgMdrOpznsVDYErLGWeCGlw29FHCxoQRlI
-         /RgiZZEeOPydXQRTAWWZ4YnVejMpUgS2t+5WQodFD5bXuS5IUvvUh476ZalsORVKqGyg
-         JKRn7S25L2zJ0KXN/LgaTEYIgQPsseTjfUWGVQ0MINnLvyMwkx/yFEbNpXWFwgiIJg4w
-         53Lw==
-X-Forwarded-Encrypted: i=1; AL+hErF1uTSUDo1a2YVIqy54iCiVDo3TPkGW+/xA+P7AM6MFmkml8iq5DvNg0nUAdG12mHfojU2W+Sk0eDkp@vger.kernel.org
-X-Gm-Message-State: AB4q+uHSXT2NpIlDcFb2U1VOJPS5Clg9hRMqO9RGvxhoKsx3Y33htNtF
-	P/NVkGtlhv0DgvuDF4YDyGYANxfKUBwm65CLAxlWQd2JNGzcBaTGOdNw
-X-Gm-Gg: AZFdTZee8gsR4bMZk0HurJjyDcCYJsH5Zo1O5K0HvA10IGlhv+MaeCLRdTsjeEtAiDF
-	IELzJ6iTzwya8cywvaYOieOwy+JFANOW6mhOoxuCAd/ivsCAjQzBpvQTmtb7DvHXGvz0IArY0mB
-	cMDGkfxAYKWhixstO6N4miaxR53q6DscixA4saMEmPoHnioDe2VCC/EI+DKvMNGtvbjDDViZIc8
-	TWnLHQSzrIL/QlIE3nYCWt3duw1JOadgJUD3tkXUusP9oFKYJLVVBcixbHSL/u64+iMI+P86Xfw
-	C1La+/OoHAK1D9ldoX+XYG7C3k9Wg18z9/DWdBMN+Prc8k6O5SLrHniy1ceiDlI2RSMMXHhxOJO
-	TRjn6OeNti+VE4h54rh6AQS245TbQoYA0ufKQ/moJTgwWaDBLDd844JGvJu6QLqJswjCCQZB2xI
-	Z+mOfpTNZmEOWY0FA6/0ReASRW/yomkqkmhtz5XqrdeYRwkUu1BHsLUk6dJ8dkA2qnO98o3LYpI
-	ABJRsdc0Jzjof7nHJ/P3HALliusnuawUEFE22QTG9D0ibOWfXuK8p3pZJJhtXoT+2JQPXr13RDd
-	3is+zdfAQYHF4cPwyYnx+4aQNy1oJs3UIvaSEYlwJaBNtFhL/kBei16cn0pmkwZCNvInc/uvDpt
-	xIO14wsD5lJrYZA==
-X-Received: by 2002:a05:7301:380b:b0:386:b0ea:327d with SMTP id 5a478bee46e88-389fc8044bbmr4904295eec.5.1797209679713;
-        Sun, 13 Dec 2026 16:54:39 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:e33:288b:2849:11bf])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7702c4asm21621104eec.22.2026.12.13.16.54.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 16:54:38 -0800 (PST)
-Date: Sun, 13 Dec 2026 16:54:37 -0800
-Message-ID: <64c9a25dcb18fd32d0172ac1172abf47@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Pufan Jin <cyan2254650260@gmail.com>
-Cc: Bartosz Golaszewski <brgl@kernel.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	linux-gpio@vger.kernel.org,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 497AA606A31D;
+	Mon, 14 Dec 2026 02:16:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 497AA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kaihong.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kaihong.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07919353|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00317827-0.000156856-0.996665;FP=16713864537548091361|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037028158;MF=wangxiaolei01@kaihong.com;NM=1;PH=DS;RN=12;RT=12;SR=0;TI=SMTPD_---.kNCzOK5_1797214580;
+Received: from nj-vm-261.pxvirt.local(mailfrom:wangxiaolei01@kaihong.com fp:SMTPD_---.kNCzOK5_1797214580 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Mon, 14 Dec 2026 10:16:20 +0800
+From: Xiaolei Wang <wangxiaolei01@kaihong.com>
+To: andrea.porta@suse.com,
+	linusw@kernel.org,
+	florian.fainelli@broadcom.com,
+	bcm-kernel-feedback-list@broadcom.com,
+	daniel@dragonzap.com,
+	iivanov@suse.de,
+	phil@raspberrypi.com,
+	wangxiaolei01@kaihong.com
+Cc: linux-gpio@vger.kernel.org,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 0/6] gpiolib / reset: resolve GPIO references via gpiolib
-In-Reply-To: <20261213185656.204894-1-cyan2254650260@gmail.com>
-References: <20261213185656.204894-1-cyan2254650260@gmail.com>
+Subject: [PATCH v4 0/2] pinctrl: rp1: fix RT sleep and clean up map freeing
+Date: Mon, 14 Dec 2026 02:16:14 +0000
+Message-Id: <20261214021616.959177-1-wangxiaolei01@kaihong.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -104,54 +59,78 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-Hi Pufan,
+This series contains two independent changes to the RP1 pinctrl driver:
+a fix for a real PREEMPT_RT bug, and a cleanup that removes duplicated
+code and a small leak.  They do not depend on each other.
 
-On Mon, Dec 14, 2026 at 02:56:50AM +0800, Pufan Jin wrote:
-> This series moves fwnode GPIO reference parsing and translation for
-> reset-gpios into gpiolib:
->
-> - Patch 1 adds gpio_device_find_by_reference() for OF and software
->   nodes, parsing the first GPIO reference in a named property on the
->   consumer fwnode and translating its arguments and flags in gpiolib.
-> - Patch 2 makes swnode_find_gpio() prefer a consumer's parent
->   gpio_device when its fwnode matches, so multi-bank controllers sharing
->   one fwnode resolve the bank selected by of_xlate().
+Patch 1 makes the gpio, RIO and pads regmaps use raw spinlocks.  The
+gpio irq_chip callbacks run in atomic context -- irq_set_type() is
+called with the irq descriptor's raw spinlock held, and the driver
+itself disables preemption and interrupts while touching the registers.
+The gpio chip is also declared non-sleeping, so ->get(), ->set(),
+->get_direction() and ->set_config() can run in atomic context as well:
+the first three reach the RIO regmap, and ->set_config() ends up in the
+pinconf callbacks that program the pads regmap.  On PREEMPT_RT all three
+regmaps use the default spinlock_t, which becomes a sleepable
+rt_spin_lock, so writing a register field from those contexts sleeps
+and triggers "sleeping function called from invalid context".
 
-Moving the reference parsing and translation into gpiolib makes sense,
-but I am not keen on Patch 2. Using consumer->parent in
-swnode_find_gpio() to pick the bank only works for reset-gpio because
-the auxiliary device happens to be parented directly to the gpio_device.
-Any regular consumer on its own bus referencing a multi-bank controller
-via a software node still hits bank 0, and the same
-PROPERTY_ENTRY_GPIO() resolves to different lines depending on the
-consumer's parent.
+The rio regmap needs the same treatment.  The gpio chip is declared
+.can_sleep = false, so ->get, ->set and ->get_direction may be called from
+atomic context, and none of those paths touch the gpio regmap at all:
+they go through rp1_get_value(), rp1_set_value(), rp1_get_dir() and
+rp1_set_dir(), which reach the rio registers via regmap_field_read() /
+regmap_field_write(), so the same sleepable rt_spin_lock applies.
 
-Instead, I think we should teach gpiolib-swnode to parse 3-cell
-references (bank, offset, flags) alongside the current 2-cell form, and
-denote separate banks with an explicit bank ID on gpio_chip/gpio_device.
-Since software_node_ref_args already stores ref->nargs, letting
-drivers/base/swnode.c return the stored argument count allows
-gpiolib-swnode to tell 2-cell and 3-cell references apart without
-relying on DT "#gpio-cells", which can be 3 on single-bank controllers
-or 2 on multi-bank ones.
+Patch 2 replaces the open-coded dt_free_map callback with the core
+pinctrl_utils_free_map() helper.  The local copy only frees config
+arrays of CONFIGS_PIN maps, but the driver may also produce CONFIGS_GROUP
+maps through the generic pinconf DT parser; their config arrays would be
+leaked.  The core helper handles both types and removes the duplicate
+code.
 
-Unlike the one-way of_node_instance_match() callback, a stored bank ID
-works in both directions. swnode_find_gpio() can match the bank directly
-for any consumer and still defer if that bank has not registered yet.
-Callers that already hold a gpio_device, such as drivers/reset/core.c or
-soc_button_array.c, can emit the right 2-cell or 3-cell reference
-without relying on consumer->parent. It would also let gpiolib-shared.c
-distinguish identical chip-relative offsets across banks sharing one
-fwnode, and simplify of_gpio_threecell_xlate() and
-gpiochip_irq_select().
+The RT bug was reproduced on a Raspberry Pi 5 with a PREEMPT_RT kernel
+by requesting an edge-triggered GPIO line from userspace.  A full read
+of the pinctrl debugfs "pins" file (all 54 pins) produces no warnings.
 
-What do you and Bartosz think?
+This patch was initially drafted with AI assistance and has been
+reviewed and modified by me.
 
-Thanks.
+Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
+---
+Changes in v4:
+- Patch 1 also switches the pads regmap to a raw spinlock, so all three
+  regmaps (GPIO, RIO and pads) are now converted.
+
+Changes in v3:
+- Patch 1: also switch the rio regmap to a raw spinlock, as Andrea della
+  Porta pointed out: the non-sleeping gpio callbacks read and write the
+  rio registers, not the gpio ones.  The subject and the commit message
+  were updated accordingly, and the commit message now states explicitly
+  why the pads regmap is left unchanged.
+- Patch 2: unchanged since v2.
+
+Changes in v2:
+- Patch 1: unchanged since v1.
+- Patch 2: add the missing Fixes tag, which the automated Sashiko
+  review flagged as a low severity issue:
+  https://sashiko.dev/#/patchset/20261126035420.1836760-1-wangxiaolei01@kaihong.com?part=2
+  The CONFIGS_GROUP config arrays are allocated by the generic pinconf
+  DT parser, so the leak dates back to the commit that introduced this
+  driver's open-coded dt_free_map callback.  No other change.
+
+Link to v1: https://lore.kernel.org/all/20261126035420.1836760-1-wangxiaolei01@kaihong.com/
+
+
+Xiaolei Wang (2):
+  pinctrl: rp1: use raw spinlocks for the GPIO, RIO and pads regmaps
+  pinctrl: rp1: use pinctrl_utils_free_map() for map cleanup
+
+ drivers/pinctrl/pinctrl-rp1.c | 19 +++++--------------
+ 1 file changed, 5 insertions(+), 14 deletions(-)
 
 -- 
-Dmitry
+2.34.1
+
