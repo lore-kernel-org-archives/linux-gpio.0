@@ -1,105 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797282470;
-	b=PhPW+5CaOCZZcsx7HilaAoQNz25brqP4lDgfFowczNn7TtfJdvgT6AnYUHZVcP1Rd+xS
-	 ovGIWZNgW1MyxQ9ag5zcV6ZYm7VhzhBaIcVC5IvDxp3WWDj97D46maDo1I+FUJwhn4FDz
-	 5v0vm+KDebH/yaLYKPgvWWS5kwVywQea4vnlSl0A5/fCFRA7DsNIYjauRA4ibdksS+A1b
-	 Rn+HNSjxOaiaKSyORcb6RsnQPFyNIenpCqVHX/RBZVbnrlbCsoY8SHct5w/c1nMi25Zbq
-	 HCBOuFIKnv7Z9M5fQLdmz/61h1QIReOWmEijzT8RTeVQUQM9MGj2ojudQhtKy4LAEKg==
+	t=1797286395;
+	b=IW2aNlRQxMVD4ry2gLx/nXpX74ftNEWQqQPBF926I0WAvwkxPKfJRP23f461DwNlc4h+
+	 mUQ59sk7kk3eiliS+WZ2JUxnSLU8svZmn0DAMAAvTh27IIawORFqJvPZROoPJk5mg423P
+	 yjd8lMR24YAa32HwhU54ogkAmidYCtAZrfNey6EsAjCgDfK4zgL0b6IBngczyQUieTiMa
+	 vmDPi3o0BDyltugA5AKlh8RcLJiwu/QYvUoNcpu9Gyz9BE10A5RrodYkom4mnMG/ZXZNf
+	 FBC5PI3B1rwtj+O1pOzp6LIiHz8oB9KBIlPV5KUx50YmpO/ni/nzh7JN5ggXEqqXX9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797282470;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797286395;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=haAFn4T1u64pxUBgeShiAUSaTmJJr7O1MBjvPfpL0bM=;
-	b=iBcb/66IHZOW13cl1tI4l32WOcPZKz+8LB2uVpOtVkJ/19JKHz62EXhRhGI0/2HNAqaM
-	 hKziKjr1AoynQJ19wGbyqMf4Z87l/9uxtPp9x7EAu6HgVD7BdBc1Wt4XLPZZBVrwjpd1j
-	 Mjs8eFZa57rO88cu/pXGlr5ByP16zCyfH65L9qe10EbmHj9e7jpPmjHLjGmJ1DQlgjTNM
-	 9Aufm/FzgVQ+xRXytyt5WSLESUzgGNoV+fJhNl0FQxHz4EZ3Po3VrJ/FJb/bOuQHcRA1i
-	 XojrG3qtOyY5DOkZEG+o+PadscIpWsECcUeEOKTzDk1B/beVznRiwhjUSPiFgYZqZGQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=UKgo3DT1ej/HbzBX5+G6oqME3qrKYYR2KfxlOWwvBgo=;
+	b=iZ0bRJM+IyYSGKAI8HOF84N5LMTiotiqbV8I6R8OgCo11D5W0UneEcy7b/tdw/bLhGYH
+	 xFdFUBDpn8tLsuzo9j9SDmzSu0rvMsijh0WFloNm/puafJP5G05zBwGq4aEni1nEU/0T0
+	 uaEX2b+gMIWhnoTpJtBA0JInURf1dWESt/UTAjGkVeYAf2uUi1hGZRxCsDMfzJ5KfTbDg
+	 4Hbu6vGbQrHtgJpagiEESkcM8lv9Fc/t5o1lYS9rZopazWQ9IMgK9MH9ERged6WVuE9X1
+	 IgW0jDi1+WWdHfKklkGNeVMTwUiLTPPaG4cqnNuSqkpQnq5m8yuTQPHE0qOGFSKoDIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Eqq4Bxxw;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AZJVd4Fp;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A9D3606A321
-	for <linux-gpio@vger.kernel.org>; Mon, 14 Dec 2026 21:07:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A9D3606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05A33606A31D
+	for <linux-gpio@vger.kernel.org>; Mon, 14 Dec 2026 22:13:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05A33606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Eqq4Bxxw
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so492165e9.1
-        for <linux-gpio@vger.kernel.org>; Mon, 14 Dec 2026 13:07:49 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AZJVd4Fp
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f3f8e00920so768425ad.1
+        for <linux-gpio@vger.kernel.org>; Mon, 14 Dec 2026 14:13:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797282468; x=1797887268; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=haAFn4T1u64pxUBgeShiAUSaTmJJr7O1MBjvPfpL0bM=;
-        b=Eqq4BxxwbpSAanmIajBBYU4MTJ7oeb978PlbZUFMteQv7zgZPO5qcwi+5BLivLBpNj
-         OelKiWYFkvPWb+95UW2PlgqjuVNJhrfCsCe4XO3xI+5jZ5wmLATEFM6SjVZzM05UaZAx
-         121jec1mrAuyL31D/TGPsmsf6uKu6oe/wosrh735Gy5X4Zbc/vpezlJBUdf/h8AFK5yL
-         zj0HLb6X57QLVxshZqbxpbVnpx48nknU2NjJ/F4MWC9K6LMYDwJwoVkxYoL/cG60HDA3
-         8UMa9+pGqHAJ7C6VqR9S982aULuBqFsy4r0nlrkT256PGxz3lzExo0vkJNAisPQ9GbMF
-         hAkA==
+        d=gmail.com; s=20260707; t=1797286394; x=1797891194; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UKgo3DT1ej/HbzBX5+G6oqME3qrKYYR2KfxlOWwvBgo=;
+        b=AZJVd4FpY9hyqtLYPZ/SCKQjQ7yiJwD1hfpJc+KFUZ/6BwRHQVQxq2vEhVjVYT1mBU
+         xeUPeAKgcxhjBmMb6ZZYfUNPCwn2LUeahwgR8E6iFjG8LEqiDkT8TR5bZDBwnzCEaoWW
+         xtop0MiC32jl/PNYkNpwEIxPS927wFFshOCDvM964DAWYhSiyRN/Nu3uXVjU1Fgd9u+H
+         8LZ0YEpoPhKinMxLGJOS9ocZQ3/hGIfZ8dSFf8xuDPqIfe7zJFgtemKyPS3tjJuwGZ75
+         AeS8IsQ4zE9YKMAfcRvZ+kMsyPx2r2OSjVf386wEsReKPXLrfr/UL5XNJfkmeSQeMNoY
+         MgJw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797282468; x=1797887268;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=haAFn4T1u64pxUBgeShiAUSaTmJJr7O1MBjvPfpL0bM=;
-        b=Ae8AC7/Hfl3NZhsryxbVqai9vMaReJB+CGrUqwuC74gXLjwccXCjmrlMznpu1dFB3B
-         /4QVCRw4NhOEI1Z2qGZBaH8+h/Bp2qZ7NnR79JC8DORM/uXZDbd7VSciLrKmhf72cixU
-         o39UyfGwzikIwxcZLPdc3tb8u1S4bt09p3O3JNq1x414b93Q5TSRw8xbFoZJQlbwtTHQ
-         xMmYj6dQc2E7PTqnR2nhOwDXEx9YmQT/mNIEE+RyQXjt56HB5f3+yvQT3+ZKAj6dmmgr
-         fMWWSScG46KkgZILUa0vRM+hZuvR8vl1shCGNSAlpOAEOecm/xGoC4ehmtQ1RqKt22v5
-         w70Q==
-X-Forwarded-Encrypted: i=1; AL+hErFYoJiPWmME5aT53fjJ8NWiVJ56c9BHxfbl8zjRs5WEYMab4PBqF4MrNH2r8L48o/6Fu/Fo57siUA/e@vger.kernel.org
-X-Gm-Message-State: APuU4Z9VfQ9obls6kf5rGuAqvhFZRmHyWJXJ9mGaGs6m+YLTvre40bAy
-	xlcX7MlJuqzA6W7MvMDDoRtowaOIHbDLo8XIlkWR0mQhZCvlo8/Q4V0=
-X-Gm-Gg: AZFdTZfxDIqGZZA33+6BH5/1qt0QzGN09G7qs487bGF9wkEJjQhEL7oDH5HT5WHlKtU
-	0Tgl7yjDx/dpdq8gipc+PAcMJ5R01mBMUrlNAWVp0zXpApXy4xDNcjCFQ6pMSNIwwew4Ha+CBeL
-	pzy176F+xeoX8xDkYiERfrmnteDeM23vEsyOGiHV3oxDx4o3594gIcbinaaAFMpM2RIT5v8YYSR
-	an92Y4jTLW0HUucvZUXAV8RlskGRF8jjFmbhof4VLxFzEWq2NTvv5amY3LTxaWM0/EGmv6ufnBm
-	W7VfgqwCIGEQ5bm1ejWnOX6xQxc8Eb7yjkdt4LPALrmPRvavaQfKuiFDw0k5EZ71pF3aXGxOzhI
-	tmVMQHy0e7lyUu6Ft1ETLrobEfeApY4ELXTyNNkRpHcflyF+AAPk3DpAgh1Z61IjAugEqpyUNi0
-	fMfd6PmsG1ECJgkaurffgfwpCGzJezx32Tw/9Dtts7zqD2F8Nfm6zgFkXFguqWlonNP3uiNMfJU
-	x8LmPAT5GVGfS+23/gLXFxPb0v1Wqqx6Zz0oMz5OS2Hvuvyuxb3ayoaxTDXWPydeLZK5UTaoEY7
-	KrGrzHTCkMxQCPMyTv6ueBz+tWluO31nHR/ySXB5fmtSVMkG/oLx/mSsFgjyhcTnCeTiSwU=
-X-Received: by 2002:a05:600c:4e54:b0:4bc:c059:a34b with SMTP id 5b1f17b1804b1-4bcc059a49bmr108037065e9.7.1797282468343;
-        Mon, 14 Dec 2026 13:07:48 -0800 (PST)
-Received: from gm-5411 ([94.32.51.130])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfb8911sm85705e9.4.2026.12.14.13.07.46
+        d=1e100.net; s=20260707; t=1797286394; x=1797891194;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UKgo3DT1ej/HbzBX5+G6oqME3qrKYYR2KfxlOWwvBgo=;
+        b=MAacy8fYCXbyYoIDph3wbmp7tZpm9Wv/TYXGW9FUyflYVX4oU/s8ZuLsutf17PsvQ3
+         fnlodOfsQQJHeVptkVWyBbGCcyaf8QfmsiYuTwcPJ6RTztXVYBtkVE5UFxCZDwJH1Rnp
+         9YjrCk9Ux7fCkGGUJdy4xoj7RKizWRDr2pw98b0mMb+ux4U0R+4fDz081UzvJvc5SXyp
+         cJj3/tyWkyi/q3YguPTcP3Q+4HxnbtlxTxPlr6AwOY/rWFxlm9CSHQu8z+IiqpXoc1IL
+         ncTu3195jsCPsoTDvflZnUaI6U4/F6e8B5/dZcsogAztyU9fDDkm8zhe/3oqRf41ThiO
+         tfbQ==
+X-Gm-Message-State: AB4q+uFAOmgDwNygn2O8bjb2nG5/6LaKqXEgLq3mgwVDXHJjwKu01iCy
+	n+FG8nRjPmSgHUIrlm0xDUc6IvCLnAlIRxH7vxW3E39BSah8to25AXtXCD3llQ==
+X-Gm-Gg: AZFdTZfkaDV/27WxstI7Z+9kx1/INfialjVyaUih0un5L3AzIp/rROkG5FRRSwNGP1j
+	9NVmzRPfq87iI9G1f7Px+7bW5mqr5NVJGPMcj6QtP9NfXkZ97cxGLj5gji4BgreF5l9D239tpkn
+	0k6gZYXQYuBhuxxV2deNjILB7UcBxECKJ8/4AOOMUkcDKK5KWVQieLB8vVJZEnKUZfTyu82viw3
+	mS6uxQ6+TS7x7dX4dlo1kVIaP/clQIaAfKecuB5htX1HeeUy2NJaXxSAQpPWI+Sr0gaqE2c+/2r
+	xpHoHuYJPvNYFuNa9k8CZzgtYgbO2yB93CZZVk4/M6Kg5PKNC1GGFLk07te2HfZbDhuhSpAnbC/
+	xaN5uhWWxnv2C7PxuLYjQgEKxVlbkUDAXWNEiVTMbrFb5f6y5nDccB/ryABls2Ncsisbmigfx6r
+	qRG3ckzFA04NXjHNDH0SSQzcx5u8sd4Io/ZvCBI/dzUZyVvwbqp3zMIBrUkBppL2xM/oFr3kmJ4
+	cXJ3MIKrIatH+o/ldmOX3vkhS9BvgGmubOEFMe7ylDY7REmpZCJMXMvmSmGoJWkSrOlA0/wUlTn
+	+OA376ax6SPah6TzpA8kjdMwLEx6aEHQEMBnlMBeXYkO/4AaFbaLkIB29zQh0lM3qRff56BSVuE
+	bxSX8BLDQn8kVqQYiAYjFjsPU1srjxPGjj+p5HEg8Sw23caCzAs0NN9FktLrb0CqQFbb5AErS1k
+	jcih/j5OFPrCBCoC2El1JRlv8bqZOCeut7Pdwhka5QdquAurBmF0VAlRQ46Sc=
+X-Received: by 2002:a17:903:298d:b0:2ee:81:1714 with SMTP id d9443c01a7336-2f50413934bmr2118475ad.32.1797286394101;
+        Mon, 14 Dec 2026 14:13:14 -0800 (PST)
+Received: from ryzen.lan ([2601:644:8000:37f::e34])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f508588854sm148975ad.64.2026.12.14.14.13.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 13:07:47 -0800 (PST)
-From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-To: andy.shevchenko@gmail.com
-Cc: brgl@kernel.org,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	emanuele.ghidoli@toradex.com,
-	francesco.dolcini@toradex.com,
-	francesco@dolcini.it,
-	gianfranco.mariotti94@gmail.com,
-	krzk+dt@kernel.org,
-	linusw@kernel.org,
-	linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	mwalle@kernel.org,
-	robh@kernel.org
-Subject: Re: [PATCH v2 5/5] gpio: fxl6408: Add interrupt controller support
-Date: Mon, 14 Dec 2026 22:07:31 +0100
-Message-ID: <20261214210731.147497-1-gianfranco.mariotti94@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <CAHp75Vc75PZ44Q6+r39qJeZHxw7kepjpXC22ZTPm9e33=wg5FA@mail.gmail.com>
-References: <20261214170603.121255-1-gianfranco.mariotti94@gmail.com> <20261214170603.121255-6-gianfranco.mariotti94@gmail.com> <CAHp75Vc75PZ44Q6+r39qJeZHxw7kepjpXC22ZTPm9e33=wg5FA@mail.gmail.com>
+        Mon, 14 Dec 2026 14:13:12 -0800 (PST)
+From: Rosen Penev <rosenp@gmail.com>
+To: linux-gpio@vger.kernel.org
+Cc: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>
+Subject: [PATCH v4] gpio: mvebu: convert to noirq suspend/resume to prevent interrupt storm on resume
+Date: Mon, 14 Dec 2026 14:13:10 -0800
+Message-ID: <20261214221310.98932-1-rosenp@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -109,131 +94,79 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello Andy,
+The driver uses the legacy .suspend/.resume callbacks, but sets
+IRQCHIP_MASK_ON_SUSPEND on the irq_chip. During resume, the PM core
+runs dpm_resume_noirq() first, which calls irq_pm_resume() to unmask
+interrupts, and only then runs dpm_resume() which invokes the driver's
+.resume callback to restore GPIO registers (GPIO_IN_POL, GPIO_IO_CONF,
+mask registers).
 
-On Mon, Dec 14, 2026 at 07:37:45PM +0200, Andy Shevchenko wrote:
-> On Mon, Dec 14, 2026 at 7:06 PM Gianfranco Mariotti
-> <gianfranco.mariotti94@gmail.com> wrote:
-[...]
-> >  #include <linux/bits.h>
-> > +#include <linux/cleanup.h>
-> >  #include <linux/delay.h>
-> > +#include <linux/device.h>
-> > +#include <linux/device/devres.h>
-> >  #include <linux/err.h>
-> > +#include <linux/find.h>
-> >  #include <linux/gpio/consumer.h>
-> >  #include <linux/gpio/regmap.h>
-> >  #include <linux/i2c.h>
-> > +#include <linux/interrupt.h>
-> > +#include <linux/irq.h>
-> > +#include <linux/irqdomain.h>
-> >  #include <linux/kernel.h>
-> > +#include <linux/lockdep.h>
-> >  #include <linux/module.h>
-> > +#include <linux/mutex.h>
-> >  #include <linux/pinctrl/pinconf-generic.h>
-> > +#include <linux/pm.h>
-> >  #include <linux/regmap.h>
-> >  #include <linux/regulator/consumer.h>
-> > +#include <linux/seq_file.h>
-> > +#include <linux/types.h>
-> 
-> It's a bit too much. First of all, create a prerequisite patch that
-> follows the IWYU principle.  With that, some of the headers will be
-> gone and some will be added. This makes this patch look better (and
-> previous ones that add some headers).
+This ordering means interrupts are unmasked while the hardware is still
+in its reset state, potentially with incorrect polarities, causing
+spurious level-triggered interrupts before local IRQs are re-enabled.
 
-Makes sense, I will split the header cleanup into a preparatory patch at
-the start of the series.
+Convert the driver from legacy .suspend/.resume callbacks to noirq
+callbacks via dev_pm_ops. The noirq phase runs before resume_device_irqs()
+on resume and after suspend_device_irqs() on suspend, ensuring GPIO
+registers are restored before interrupts are unmasked.
 
-> > +static int fxl6408_irq_set_type(struct irq_data *d, unsigned int type)
-> > +{
-> > +       struct fxl6408_chip *chip = irq_data_get_irq_chip_data(d);
-> > +       u8 mask = BIT(irqd_to_hwirq(d));
-> > +
-> > +       switch (type) {
-> > +       case IRQ_TYPE_EDGE_FALLING:
-> > +               chip->irq_default_state |= mask;
-> > +               break;
-> > +       case IRQ_TYPE_EDGE_RISING:
-> > +               chip->irq_default_state &= ~mask;
-> > +               break;
-> > +       default:
-> > +               return -EINVAL;
-> 
-> Where do you lock the IRQ handler?
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+---
+ v4: rebase.
+ v3: use NOIRQ_SYSTEM_SLEEP_PM_OPS instead.
+ v2: add __maybe_unused to fix compilation
+ drivers/gpio/gpio-mvebu.c | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-genirq takes chip->irq_lock via fxl6408_irq_bus_lock() before calling
-.irq_set_type(), and the flow handler is set in fxl6408_irq_map(). Or
-were you referring to something else here?
+diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
+index 4273d0957cd8..d47716d14d73 100644
+--- a/drivers/gpio/gpio-mvebu.c
++++ b/drivers/gpio/gpio-mvebu.c
+@@ -1045,9 +1045,9 @@ mvebu_gpio_restore_irq_masks(struct mvebu_gpio_chip *mvchip, u32 level_cache,
+ 	}
+ }
+ 
+-static int mvebu_gpio_suspend(struct platform_device *pdev, pm_message_t state)
++static int mvebu_gpio_suspend(struct device *dev)
+ {
+-	struct mvebu_gpio_chip *mvchip = platform_get_drvdata(pdev);
++	struct mvebu_gpio_chip *mvchip = dev_get_drvdata(dev);
+ 	int i;
+ 
+ 	regmap_read(mvchip->regs, GPIO_OUT_OFF + mvchip->offset,
+@@ -1097,9 +1097,9 @@ static int mvebu_gpio_suspend(struct platform_device *pdev, pm_message_t state)
+ 	return 0;
+ }
+ 
+-static int mvebu_gpio_resume(struct platform_device *pdev)
++static int mvebu_gpio_resume(struct device *dev)
+ {
+-	struct mvebu_gpio_chip *mvchip = platform_get_drvdata(pdev);
++	struct mvebu_gpio_chip *mvchip = dev_get_drvdata(dev);
+ 
+ 	regmap_write(mvchip->regs, GPIO_OUT_OFF + mvchip->offset,
+ 		     mvchip->out_reg);
+@@ -1410,13 +1410,16 @@ static int mvebu_gpio_probe(struct platform_device *pdev)
+ 	return 0;
+ }
+ 
++static const struct dev_pm_ops mvebu_gpio_pm_ops = {
++	NOIRQ_SYSTEM_SLEEP_PM_OPS(mvebu_gpio_suspend, mvebu_gpio_resume)
++};
++
+ static struct platform_driver mvebu_gpio_driver = {
+ 	.driver		= {
+ 		.name		= "mvebu-gpio",
+ 		.of_match_table = mvebu_gpio_of_match,
++		.pm		= pm_sleep_ptr(&mvebu_gpio_pm_ops),
+ 	},
+ 	.probe		= mvebu_gpio_probe,
+-	.suspend        = mvebu_gpio_suspend,
+-	.resume         = mvebu_gpio_resume,
+ };
+ builtin_platform_driver(mvebu_gpio_driver);
+-- 
+2.56.1
 
-> > +{
-> > +       struct fxl6408_chip *chip = irq_data_get_irq_chip_data(d);
-> > +       u8 mask = BIT(irqd_to_hwirq(d));
-> > +
-> > +       if (on) {
-> > +               if (!(chip->irq_wake & mask)) {
-> > +                       chip->irq_wake |= mask;
-> > +                       chip->wake_count++;
-> > +               }
-> > +       } else {
-> > +               if (chip->irq_wake & mask) {
-> > +                       chip->irq_wake &= ~mask;
-> > +                       chip->wake_count--;
-> > +               }
-> > +       }
-> > +
-> > +       return 0;
-> > +}
-> 
-> IRQ core has a reference counting on a wake IIRC. Why do you need all this?
-
-You are right, genirq already refcounts wake depth per child IRQ and
-only calls .irq_set_wake on state changes. I will simplify this to just
-update the wake mask and call irq_set_irq_wake() on the parent line.
-
-> > +static int fxl6408_irq_map(struct irq_domain *domain, unsigned int virq,
-> > +                          irq_hw_number_t hwirq)
-> > +{
-> > +       struct fxl6408_chip *chip = domain->host_data;
-> > +
-> > +       irq_set_chip_data(virq, chip);
-> > +       irq_set_lockdep_class(virq, &fxl6408_irq_lock_class,
-> > +                             &fxl6408_irq_request_class);
-> > +       irq_set_chip_and_handler(virq, &fxl6408_irq_chip, handle_simple_irq);
-> > +       irq_set_nested_thread(virq, true);
-> > +       irq_set_parent(virq, chip->irq);
-> > +       irq_set_noprobe(virq);
-> > +
-> > +       return 0;
-> > +}
-> 
-> Why can't you use the gpio-regmap IRQ domain facilities? Yes, you
-> might need the MIchael patch series to be applied for that, but that's
-> fine.
-
-I just saw Michael's v4 series on the list adding .create_irq_domain()
-and .remove_irq_domain(). That also solves the probe/teardown ordering
-race that Sashiko flagged on config.irq_domain, so I will base v3 on top
-of Michael's series and use those callbacks.
-
-> Can't you split PM amendments to a separate patch?
-
-Sure, I will split the suspend/resume changes into a separate patch.
-
-> This code reminds me a lot of gpio-pca953x, are you sure this HW is
-> too far from that family of I²C expanders?
-
-The irq_chip bus lock code is inspired by gpio-pca953x, but the register
-map is completely different from PCA953x/PCAL6524. FXL6408 has registers
-only at odd addresses, inverts the direction bit with 1 as output,
-boots with outputs forced into High-Z and a reset interrupt bit in the
-Device ID register, and triggers interrupts by comparing inputs against
-a default state register rather than input latches.
-
-Thanks,
-Gianfranco
