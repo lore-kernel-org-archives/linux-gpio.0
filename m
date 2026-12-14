@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797255050;
-	b=xAlt7nEuw7OQWZwmFdsK9k9eKMifLrejPdWA5XamgHQNtsa21pRmS1oTArkJgIaIChyS
-	 xPGe/le/T2XfRBdbFMO53oyWeMpNUtzArWvu2oxgqO6nSGAygvNV6/Mjh+umI3bH3mA2F
-	 l3yfWsVioxHudnEpsmoOYqziJ4ZJim5wqJpl6k0Tda9XmyosoZKKswXU1C+5cOrOSOclb
-	 n4LbICh/uBow08SDfZVx4v0IyXS6kJ9js/Pps6iiwq2A0YPOcfnLjfX+B8i4W2EhLIINY
-	 OdSwOb1Xr+QfvHy6N3ZdEdqvfLa2tgCxyrDmLS7qse7b1e7pzU4MY91SI4p3Wb8IKQw==
+	t=1797255266;
+	b=GAP7DyP1pQrBThmlV2iSECkfTPuQr0y2WqFEXrEPyqvIf8Uf0PhTvNeJN2qiBwQ2jdXU
+	 Uc6+fyy4B8y8SQ5GtK/jsHPRH0a/aU02WxA2Y/4h+JmG89qeNmeSudgd4gpGSu9BOUT6/
+	 eZsT00bD0lQ5z5SeIoTLsJYFOFOlanTY/p4zefa7HmTtl/N/iTOnLQ+i6UYXGmBV+oU4Q
+	 p4wgncnayeIi1izdi+7e2rKmugAJbVUHSkt0S78E+1KznUNaQNX3yNoLMhkdv7iBZucQp
+	 uES8JYybENzG2PlpAL6RoCKlxdP4SRCYdKM2He5dEXxcUjfnHkdDBmLGvysFGV6tDag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797255050;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797255266;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=vngCRAIqufpRNrKY4YLYQ/lvFdxZsEk1FYsSfBMu+Aw=;
-	b=Fkyu7WOnNaDAGRaF4rSEnS6E3103yBJvjQYpGANq8GGmfYPToBnquGrt8JqAIs6mZJzE
-	 usCSJeYb6M1J9xGLwacJdZcbDQcaOAyJJMs3yVl1FVEpOKJR21IyGy7RsljBumkUdHwOO
-	 DT4USYJzSkbFJsnRnWMmKG2ZsAMHSrk0qsaMoqI35AFWaRU0nj/KXxNC5a1JJwrcRpPg6
-	 RVSzhkVgCzmPRH+jHFgvrz1r3jAzdxV4i1TZxNpI3LHxDUy50iAx3IYddperrK+zUBh+n
-	 oCo1XOMbov0QYGBi/gjkn1jmVLDv48DRpxg96ZmsulujaWHuspiMMstEzTvjwL5+AZw==
+	bh=rIF5mtHiUYiwEDApmChwDMha1Pxuv1vOLkBHNSqeab8=;
+	b=b2NTc3ZwwUVDMYRVsmAMFwMIEg/dOrc++UlXY0Ml5L0xUvLAHoUae+C+R2rBQCQpcLPH
+	 k0riRNyYa9pbV9jPt4wAdQ+ORe8UM4YU6uS+ECHycvLcD8x8I5Wl5Z8AnleOsLOE6/UZo
+	 xm+uP69KNpFwYXWu21jicRDEsXVAT8dlp1Pey21ngC9Bbpc1gHi5xB5oMfvPOSad9pXOW
+	 zSZc+7g52/3gprVeVw52OAPZXio9muioLcYLpTNscdjTnJOWUeCPYg6rWya9RrpPyOGy9
+	 OZZAgzf4jCgbm1BwpIoq9p1XWyhgNDdfk0LEJcHBpicnD4IeR8HGWP+Tw35oOh7vqig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EENIhQ0j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fWFPG5da;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B793606A31D;
-	Mon, 14 Dec 2026 13:30:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 764E8606A31D;
+	Mon, 14 Dec 2026 13:34:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EENIhQ0j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8AE81F01563;
-	Mon, 14 Dec 2026 13:30:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fWFPG5da
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF03B1F00936;
+	Mon, 14 Dec 2026 13:34:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797255049;
-	bh=vngCRAIqufpRNrKY4YLYQ/lvFdxZsEk1FYsSfBMu+Aw=;
+	s=k20260515; t=1797255266;
+	bh=rIF5mtHiUYiwEDApmChwDMha1Pxuv1vOLkBHNSqeab8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EENIhQ0jAZ8zFb0A2mhs5PrVMNVXnVcrddaGbdjhNcJixDARiWNzfVNYrGHB0qMLo
-	 stbZo2HVqS3nskRNYNUNMHeSUnPruXMflRtx4Azqa882y2sWCbSS4QGcbh1c93IVUP
-	 7F2jLYpTwG8g02JgiWNUQsYhoFlMSX7T4ObkMnCPND5FuSgu+icjoC0vSVJV0JSEPO
-	 ckVMzmYHo8yYlq2rtPf7BbDDlBsUCOXiv8IOkZzODPGz6b+jhR24NcZQTH4PD3rQ6y
-	 gUFA0jHuViE5hAyffXBIeyFKhQX/tW5seDDVY/MZ+LrfUxV3UrY0f4+h/TTISCeSY7
-	 ZSk5khoskoBfQ==
-Message-ID: <sashiko-outbox-268597@kernel.org>
+	b=fWFPG5da/lZ+pZn22VQDP5pGPInXUuAlj3ZtMlWqFFm0aT5E2hBcfdn+g4zGMGn+c
+	 yZOX39YcfDBmelmJ6Ux3bnRMw1JLMz8oFIdmTAHHb1xGgP3fsrGJEkJ/oeXPLV/x73
+	 VC59jiRl0WfnUUE1hm2KXnDJTZDvBGFdAY+S5gzBh7vhd/YyuJ0rfBOYVPA2VG+WHM
+	 FhIiqxnojT3/SeqlwlnijpR+YoiNpnbsFb0us0VXhrnhluFWONHnk5ibCpy7/bYpvH
+	 DAHiw/tn0dWKs+QA0EjgO/vHHnm0rd5j2EuBxWd9s1ZkceHxHVGrk7jYiIJGpXmO+y
+	 l8tUy01wND0MA==
+Message-ID: <sashiko-outbox-268610@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] pinctrl: qcom: lpass-lpi: Restore pin configuration
- after LPASS power collapse
+Subject: Re: [PATCH 2/2] soundwire: qcom: Reinitialize the controller after
+ it lost its state
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Shawn Guo" <shengchao.guo@oss.qualcomm.com>
 Cc: linux-gpio@vger.kernel.org, linux-sound@vger.kernel.org
-In-Reply-To: <20261214131721.52837-2-shengchao.guo@oss.qualcomm.com>
+In-Reply-To: <20261214131721.52837-3-shengchao.guo@oss.qualcomm.com>
 References: <20261214131721.52837-1-shengchao.guo@oss.qualcomm.com>
- <20261214131721.52837-2-shengchao.guo@oss.qualcomm.com>
+ <20261214131721.52837-3-shengchao.guo@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
@@ -61,186 +61,211 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 13:30:49 +0000
+Date: Mon, 14 Dec 2026 13:34:25 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Medium] pinctrl: qcom: lpi_pinctrl_restore() clobbers shared slew
-  registers
-- [Medium] pinctrl: qcom: lpi_pinctrl_lost_context() ignores slew-rate
-  registers
-- [Medium] pinctrl: qcom: lpi_gpio_set_mux() misses value_shadow for
-  high outputs
-- [Medium] pinctrl: qcom: mutex_destroy() runs before devm runtime PM
-  disable
-- [Low] pinctrl: qcom: missing mutex_destroy() on error in
-  lpi_pinctrl_probe()
+- [High] soundwire: qcom: swrm_runtime_resume() omits multi-master
+  peer_ctrl reinit
+- [High] soundwire: qcom: stale dev_num and bus->assigned not cleared
+  before re-enum
+- [High] soundwire: qcom: concurrent sdw_handle_slave_status() on
+  context-loss resume
+- [Medium] soundwire: qcom: swrm_runtime_resume() returns 0 before all
+  slaves re-attach
+- [Medium] soundwire: qcom: enable_irq() races with context-loss check
+  and slave clear
+- [Low] soundwire: qcom: missing Fixes trailer for swrm_runtime_resume()
+  bug fix
 --
 
-commit 0d550a52e4dc3b874a337b91e2d68a418ac03f90
+commit bc4f709fb9878443fefe71a3ef97ca88d4165882
 Author: Shawn Guo <shengchao.guo@oss.qualcomm.com>
 
-pinctrl: qcom: lpass-lpi: Restore pin configuration after LPASS power colla=
-pse
-
-This commit caches the values written to the LPASS LPI pin configuration,
-output value, and slew rate registers and restores them in the runtime
-resume callback when the hardware configuration no longer matches.
-
-> diff --git a/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c b/drivers/pinctrl/q=
-com/pinctrl-lpass-lpi.c
-> index d855fa3bb3a6a..51783ee808309 100644
-> --- a/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
-> +++ b/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
-
-[ ... ]
-
-> @@ -619,6 +653,9 @@ int lpi_pinctrl_probe(struct platform_device *pdev)
->  	if (ret < 0 && ret !=3D -ENODEV)
->  		return ret;
-> =20
-> +	/* Taken by the runtime resume callback */
-> +	mutex_init(&pctrl->lock);
-> +
->  	pm_runtime_set_autosuspend_delay(dev, 100);
->  	pm_runtime_use_autosuspend(dev);
->  	ret =3D devm_pm_runtime_enable(dev);
+> soundwire: qcom: Reinitialize the controller after it lost its state
+>
+> The SoundWire controller loses its register contents when the LPASS is
+> power collapsed while the controller is runtime suspended, which happens
+> when the ADSP restarts while audio is idle. If its peripherals support
+> clock stop, the controller only restarts the clock and exits clock stop
+> on resume, which can't bring up a controller that was reset. The link
+> never comes up and playback fails with -ENODATA:
+>
+>   qcom-soundwire 6b10000.soundwire: swrm_wait_for_frame_gen_enabled: link=
+ status not disconnected
+>   qcom-soundwire 6b10000.soundwire: link failed to connect
+>   qcom-soundwire 6b10000.soundwire: swrm_wait_for_wr_fifo_avail err write=
+ overflow
+>   wsa884x-codec sdw:1:0:0217:0204:00:0: ASoC error (-61): at snd_soc_pcm_=
+component_pm_runtime_get() on sdw:1:0:0217:0204:00:0
+>
+> On resume, check the enable bit that qcom_swrm_init() sets in
+> SWRM_COMP_CFG. If it is clear, mark the peripherals unattached, since
+> they lost sync with the bus, and reset, initialize and enumerate the
+> controller as is done for controllers whose peripherals don't support
+> clock stop. Once the peripherals attach again, the core initializes
+> them and their drivers sync their register caches.
+>
+> Pulse the audio CGCR reset before the check, as the clock stop exit path
+> already did, so that the controller registers can be read.
+>
+> A restart of the ADSP while the controller is runtime active is not
+> handled.
+>
+> Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
 
 [Severity: Low]
-Does this skip mutex_destroy(&pctrl->lock) if devm_pm_runtime_enable()
-fails?  The error check right below returns directly instead of jumping to
-err_pinctrl, leaving pctrl->lock un-destroyed under CONFIG_DEBUG_MUTEXES.
+This looks like a bug fix for the runtime PM resume path.  Should this
+include:
+
+  Fixes: 74e79da9fd46 ("soundwire: qcom: add runtime pm support")
+
+> diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
+> index ad28a0fa345df..cac40d1d5627f 100644
+> --- a/drivers/soundwire/qcom.c
+> +++ b/drivers/soundwire/qcom.c
 
 [ ... ]
 
-> @@ -679,9 +714,67 @@ void lpi_pinctrl_remove(struct platform_device *pdev)
->  }
->  EXPORT_SYMBOL_GPL(lpi_pinctrl_remove);
+> @@ -2093,7 +2110,20 @@ static int __maybe_unused swrm_runtime_resume(stru=
+ct device *dev)
+>  	clk_prepare_enable(ctrl->hclk);
+>  	enable_irq(ctrl->irq);
 > =20
-> +/* The bits lpi_gpio_set_mux() and lpi_config_set() program */
-> +#define LPI_GPIO_CFG_MASK	(LPI_GPIO_PULL_MASK | LPI_GPIO_FUNCTION_MASK |=
- \
-> +				 LPI_GPIO_OUT_STRENGTH_MASK | LPI_GPIO_OE_MASK)
+> -	if (ctrl->clock_stop_not_supported) {
+> +	reinit =3D ctrl->clock_stop_not_supported;
+> +	if (!reinit) {
+> +		reset_control_reset(ctrl->audio_cgcr);
 > +
-> +static bool lpi_pinctrl_lost_context(struct lpi_pinctrl *pctrl)
-> +{
-> +	unsigned int pin;
-> +	u32 val;
-> +
-> +	for_each_set_bit(pin, pctrl->cfg_valid, pctrl->data->npins) {
-> +		lpi_gpio_read_reg(pctrl, pin, LPI_GPIO_CFG_REG, &val);
-> +		if ((val ^ pctrl->cfg_shadow[pin]) & LPI_GPIO_CFG_MASK)
-> +			return true;
+> +		if (qcom_swrm_lost_context(ctrl)) {
+> +			dev_info(ctrl->dev, "lost context while suspended, reinitializing\n");
+> +			/* The peripherals lost sync with the reset bus as well */
+> +			sdw_clear_slave_status(&ctrl->bus,
+> +					       SDW_UNATTACH_REQUEST_MASTER_RESET);
+> +			reinit =3D true;
+> +		}
 > +	}
-> +
-> +	return false;
-> +}
 
 [Severity: Medium]
-Can lpi_pinctrl_lost_context() miss lost slew-rate configuration after a
-power collapse?
+Can enable_irq(ctrl->irq) race with qcom_swrm_lost_context() and
+sdw_clear_slave_status()?
 
-LPI_GPIO_CFG_MASK only covers bits 9:0, which excludes the per-pin slew
-bits on LPI_FLAG_SLEW_RATE_SAME_REG variants (bits 12:11 on SM8650), and
-this function never checks LPI_SLEW_RATE_CTL_REG or LPI_SPARE_1_REG.
+ctrl->irq is requested with IRQF_TRIGGER_RISING | IRQF_ONESHOT, so an edge
+latched while the IRQ was disabled during suspend or power collapse fires
+qcom_swrm_irq_handler() as soon as enable_irq() runs.  On AHB-bridge
+controllers, qcom_swrm_ahb_reg_read() writes SWRM_AHB_BRIDGE_RD_ADDR_0 and
+reads SWRM_AHB_BRIDGE_RD_DATA_0 without locking:
 
-If the programmed pins have bits 9:0 matching their reset state while using
-a non-default slew rate, or if power collapse happens between
-lpi_config_set_slew_rate() and the register write in lpi_config_set(),
-restore is skipped and the next read-modify-write overwrites the shadow
-with the reset slew rate.
+CPU0                               CPU1 (irq thread)
+swrm_runtime_resume()
+  enable_irq(ctrl->irq)
+  qcom_swrm_lost_context()
+    reg_read(..., COMP_CFG)
+      write RD_ADDR_0
+                                   qcom_swrm_irq_handler()
+                                     reg_read(..., INT_STATUS)
+                                       write RD_ADDR_0  <-- overwrites addr
+      read RD_DATA_0  <-- wrong register
 
-> +static void lpi_pinctrl_restore(struct lpi_pinctrl *pctrl)
-> +{
-> +	unsigned int pin;
+This can cause qcom_swrm_lost_context() to misclassify context loss.  On
+all controllers, qcom_swrm_irq_handler() calling sdw_handle_slave_status()
+and complete(&ctrl->enumeration) also races with sdw_clear_slave_status()
+resetting slave->status and slave->first_interrupt_done before
+SWRM_COMP_SW_RESET.  Deferring enable_irq(ctrl->irq) until after the
+context-loss check, slave status clear, and reinit_completion() would
+close this window.
+
 > +
-> +	/* As in lpi_config_set(), set the output value before enabling OE */
-> +	for_each_set_bit(pin, pctrl->value_valid, pctrl->data->npins)
-> +		iowrite32(pctrl->value_shadow[pin],
-> +			  lpi_gpio_reg(pctrl, pin, LPI_GPIO_VALUE_REG));
-> +
-> +	for_each_set_bit(pin, pctrl->cfg_valid, pctrl->data->npins)
-> +		iowrite32(pctrl->cfg_shadow[pin],
-> +			  lpi_gpio_reg(pctrl, pin, LPI_GPIO_CFG_REG));
+> +	if (reinit) {
+>  		reinit_completion(&ctrl->enumeration);
+>  		ctrl->reg_write(ctrl, SWRM_COMP_SW_RESET, 0x01);
+>  		usleep_range(100, 105);
+
+[Severity: High]
+Does re-enabling hardware auto-enumeration after sdw_clear_slave_status()
+leave stale slave->dev_num values and bus->assigned bits?
+
+sdw_clear_slave_status() marks each slave SDW_SLAVE_UNATTACHED without
+clearing slave->dev_num or bus->assigned.  After SWRM_COMP_SW_RESET and
+qcom_swrm_init(), the hardware auto-enumerator assigns fresh device
+numbers in attach order, and qcom_swrm_set_slave_dev_num() overwrites
+slave->dev_num without clearing the old assignment from other slaves.
+
+On a multi-slave bus such as stereo wsa884x codecs, if peripherals
+re-attach in a different order after reset, two sdw_slave instances end up
+with the same dev_num.  sdw_get_slave() then returns the first match in
+bus->slaves, so sdw_handle_slave_status() initializes and syncs the wrong
+slave's register cache onto the physical device and marks that slave
+attached prematurely.  Clearing each slave's dev_num and bits
+1..SDW_MAX_DEVICES of bus->assigned under bus->bus_lock after
+sdw_clear_slave_status() would prevent duplicate assignments.
+
+> @@ -2110,8 +2140,6 @@ static int __maybe_unused swrm_runtime_resume(struc=
+t device *dev)
+>  		qcom_swrm_get_device_status(ctrl);
+>  		sdw_handle_slave_status(&ctrl->bus, ctrl->status);
+
+[Severity: High]
+Can swrm_runtime_resume() and qcom_swrm_irq_handler() race on
+ctrl->status[] and sdw_handle_slave_status() after context loss?
+
+qcom_swrm_enumerate() calls complete(&ctrl->enumeration) before
+qcom_swrm_irq_handler() invokes sdw_handle_slave_status():
+
+CPU0                               CPU1 (irq thread)
+swrm_runtime_resume()
+  wait_for_completion_timeout()
+                                   qcom_swrm_irq_handler()
+                                     qcom_swrm_get_device_status()
+                                     qcom_swrm_enumerate()
+                                       complete(&ctrl->enumeration)
+  qcom_swrm_get_device_status()    <-- mutates shared ctrl->status[]
+  sdw_handle_slave_status()          sdw_handle_slave_status()  <-- races
+
+Because sdw_clear_slave_status() transitioned slaves to
+SDW_SLAVE_UNATTACHED and sdw_handle_slave_status() checks slave->status
+and runs sdw_initialize_slave() outside bus->bus_lock, both threads can
+overlap sdw_initialize_slave() or one can run sdw_update_slave_status()
+(including codec regcache_sync()) before sdw_initialize_slave() finishes.
 
 [Severity: Medium]
-Can this drive a firmware-configured high output pin low after power
-collapse?
+Can swrm_runtime_resume() return 0 before all peripherals have re-attached?
 
-In lpi_gpio_set_mux(), when a pin with LPI_GPIO_OE_MASK already set is
-first muxed to GPIO_FUNC, lpi_gpio_write_reg() is only called for
-LPI_GPIO_VALUE_REG if the input and output bits disagree.  If the pin is
-already driving high (both IN and OUT set), value_valid stays clear while
-cfg_shadow records OE=3D1.
+qcom_swrm_enumerate() calls complete(&ctrl->enumeration) on the first
+slave attach interrupt, and swrm_runtime_resume() ignores both
+swrm_wait_for_frame_gen_enabled() failure and the return value of
+wait_for_completion_timeout().  On a multi-slave clock-stop-capable bus
+such as dual wsa884x speakers, swrm_runtime_resume() returns 0 as soon as
+the first slave attaches (or on timeout).
 
-After power collapse resets both registers, lpi_pinctrl_restore() skips
-LPI_GPIO_VALUE_REG and writes cfg_shadow with OE=3D1, actively driving the
-pin low.  Recording io_val in value_shadow and value_valid inside
-lpi_gpio_set_mux() would avoid this.
+PM core then immediately runs wsa884x_runtime_resume(), which does not
+wait for initialization_complete and calls regcache_sync() against an
+unattached slave, failing playback with -ENODATA.
 
-> +	if (pctrl->slew_valid)
-> +		iowrite32(pctrl->slew_shadow,
-> +			  pctrl->slew_base + LPI_SLEW_RATE_CTL_REG);
-> +	if (pctrl->spare_1_valid)
-> +		iowrite32(pctrl->spare_1_shadow,
-> +			  pctrl->slew_base + LPI_SPARE_1_REG);
-> +}
+>  	} else {
+> -		reset_control_reset(ctrl->audio_cgcr);
+> -
+>  		qcom_swrm_program_mm_sync(ctrl);
+>  		/* dependent was resumed first via the device link */
+>  		if (ctrl->mm_role =3D=3D QCOM_SWRM_MM_PRIMARY && ctrl->peer_ctrl)
 
-[Severity: Medium]
-Can these raw iowrite32() calls clobber unowned bits in the shared slew
-registers?
+[Severity: High]
+Does the reinit path leave ctrl->peer_ctrl uninitialized on multi-master
+platforms?
 
-On variants with separate slew registers, LPI_SLEW_RATE_CTL_REG packs
-multiple pins into one 32-bit register and LPI_SPARE_1_REG on SM6350 only
-assigns bits 1:0 to Linux-controlled gpio14.  lpi_config_set_slew_rate()
-stores the full 32-bit value, so writing it back unmasked overwrites any
-bits updated by ADSP firmware after a restart before Linux resumes.
+On multi-master controllers such as Glymur swr2 (primary) paired with swr1
+(dependent), the dependent controller returns early in
+swrm_runtime_resume() after clk_prepare_enable(ctrl->hclk) and relies on
+the primary to recover it.  Unlike qcom_swrm_probe() and the clock-stop
+exit else branch, the context-loss check and if (reinit) path never check
+qcom_swrm_lost_context() on ctrl->peer_ctrl and never reset or call
+qcom_swrm_init(ctrl->peer_ctrl).
 
-Tracking a bitmask of Linux-configured slew fields and doing a masked
-read-modify-write in lpi_pinctrl_restore() would preserve unowned bits.
-
-> +static int lpi_pinctrl_runtime_resume(struct device *dev)
-> +{
-> +	struct lpi_pinctrl *pctrl =3D dev_get_drvdata(dev);
-> +	int ret;
-> +
-> +	ret =3D pm_clk_resume(dev);
-> +	if (ret)
-> +		return ret;
-> +
-> +	guard(mutex)(&pctrl->lock);
-> +
-> +	if (lpi_pinctrl_lost_context(pctrl)) {
-> +		dev_info(dev, "lost pin configuration while suspended, restoring\n");
-> +		lpi_pinctrl_restore(pctrl);
-> +	}
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can lpi_pinctrl_runtime_resume() acquire pctrl->lock after it has been
-destroyed?
-
-Both lpi_pinctrl_remove() and the err_pinctrl path in lpi_pinctrl_probe()
-call mutex_destroy(&pctrl->lock) before device_unbind_cleanup() runs
-devres teardown to disable runtime PM:
-
-__device_release_driver()
-  device_remove() -> lpi_pinctrl_remove()
-    mutex_destroy(&pctrl->lock)
-  device_unbind_cleanup() -> devres_release_all()
-    pm_runtime_disable_action() -> __pm_runtime_disable()
-      rpm_resume() -> lpi_pinctrl_runtime_resume()
-        guard(mutex)(&pctrl->lock)  <-- locks destroyed mutex
-
-If an RPM_REQ_RESUME is pending when __pm_runtime_disable() runs (or a
-sysfs power/control write races before teardown), the resume callback
-locks an already-destroyed mutex.  Using devm_mutex_init() before
-devm_pm_runtime_enable() and dropping the manual mutex_destroy() calls
-keeps the lock alive until runtime PM, pinctrl, and gpiochip teardown
-finish.
+After LPASS power collapse while runtime suspended, ctrl->peer_ctrl stays
+disabled at reset defaults, breaking multi-lane streams routed to the
+dependent controller and MM_SYNC between the primary and dependent
+controllers.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214131721.5283=
-7-1-shengchao.guo@oss.qualcomm.com?part=3D1
+7-1-shengchao.guo@oss.qualcomm.com?part=3D2
