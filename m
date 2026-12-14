@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797241204;
-	b=5sTwdIt1iPOChajOZj/9dq8SUYZ80bY51keY6tuoY7xP+ou4Kd44OzX9lLoIGvrVAzA5
-	 8a7e4iELJj5oH2TS+dvd3Sc3lYTzSvFcE0rzkBo31JbiE/RHIINb7ZcL8yPewuKUeOQMj
-	 YMMTcZhRKH4uNREPVShRgJBljhQuXS24ka0lepH5g5CtqO7dV8psYuEjyRQ3dPiNMOlmA
-	 f1bmoC5eYXdohSxc93/ZNfY1V5Auz1l4UOOLnmI+06sjST7uVl9wOHn90pM5KZuGqXCFI
-	 NjlszhMOulnK/FcwM1bRNTVgMGJzopP8I/QUisKRgPrMQ+JrJrhwA9YjB7orJLXlVOg==
+	t=1797241207;
+	b=dSkEFE8ejmKCEq+95FMJp4w213b+csXr/Mu4PkPsLmz5xTBPNOg51Or+k84og4u6Fveb
+	 d6qIppWzgq+oW6tCXFgxweF4o1ya9gO/MWWAyVfq8MmjQttkqz/c3j+lBfXaxJszOnG/d
+	 EOIQk56XwDvP5rh0IHPXh+RxM3rUG/EKMvzssCeH3GkXKRArVqA8Zz5U9/uk+V7oCKl0P
+	 TLi1eL+VjGOokP4eMWgYLG35OyzufG3GwGd1C4V29S5Sb9p4w8RehvyKMKPAy2hJKomvY
+	 lMeban516F6UrEj5lmTUEESDmETPPtXi7jPMohK8cZ/HN8AfbXV88swovTF+X3PvIZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797241204;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241207;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Ypenab2kdoT/pE/jUkNpfZMlunovzelgS5HADpWOlSU=;
-	b=oOrGqHxCkgA51Hh6XUr334dh10Y+I4I4dfYSRHvbeVOQALFjmTjR/RJ/istlasIaOKUb
-	 WXFQKhYAYbS6WGWgrHQA03UrFP66V9HAT9dochv9NAaERAfgikKSYdEVw1enH2iY33lP7
-	 hoeP7JzZMZmMOsalpwL0sqo0tk9p+2BY0ew/AqGH6hsRTPeavMIH8BcCj9QBIf2h3+Le+
-	 BKw54ubeix5bHwLutVi6xspNizG7eF22CVYOVvAEu5CRVGimQLBdsG1xxGx9fOk20w3yt
-	 8/+BtIAIpxkDDLbwnJOfUAIIBTQO+4DUchwJ9Sqx3ZU37KFaQ547h1u/lRHT74syljA==
+	bh=hA5NwxbT0QGIJ4DhyPbDINUo1ezAteI1wAwIICqtyoU=;
+	b=3MielXyQcKs3tcbWDvKrCgjoMQmOPRGQ+SFZeVgyDh5moo48JlOukm45QLjiRGPeTDQm
+	 5AYdHBd9s7sy2AdotDAvX0bVOWWtlHL6VTTItqLMFIDPvVwJ0CwXeKViKnUx0dvX5hdkB
+	 2OWGPn/KCQXF4yDBSpa3mXRNU5/5T3/h2A/k2jQFMJrP7KM2LJU/LBKOBK+Et5X1o3UAx
+	 mkKxY91mJFADfC5aPaX6HlNIfPW4d9O5IOx0YAH8iMaiWKqXn2TEC6P4LQt1NbnkBDjpq
+	 JQYymz9qYHTnMaNKKLmNba0vM3Zc/Qd4VOcCU9CzTZX6wAhWZnNMEgXPtJUpS1sTlfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mp3a1fGD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="KHy/6Sb/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED5DF606A31D
-	for <linux-gpio@vger.kernel.org>; Mon, 14 Dec 2026 09:40:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C09D6606A31D
+	for <linux-gpio@vger.kernel.org>; Mon, 14 Dec 2026 09:40:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mp3a1fGD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCDBE1F01564;
-	Mon, 14 Dec 2026 09:39:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KHy/6Sb/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FCC01F00936;
+	Mon, 14 Dec 2026 09:40:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797241203;
-	bh=Ypenab2kdoT/pE/jUkNpfZMlunovzelgS5HADpWOlSU=;
+	s=k20260515; t=1797241207;
+	bh=hA5NwxbT0QGIJ4DhyPbDINUo1ezAteI1wAwIICqtyoU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Mp3a1fGDt8wBjeAPa4Uz0B1fv2q09Bs0dB/TpotHxGLGEBflatacrVPoyet4S45NT
-	 Tg0KAT2d+T/cKXZol20dABrjb8fcGgJ9KxkLEtqXwDDeCX0VI+dprQVfhLcuiZ+keG
-	 0PD5zgrCcIclk2qnl8L8s5O+YjHIkPH9buE5G87JkfwlDOP9e34eSJgRl0USLDCm0c
-	 qaq4woGtcN5LRjQU7obQFpa2VjATempdQYkNl1N8qeimGp9LoJJolG8BUbcIPmO31D
-	 KjUIie4clTib5VfeDcGcfGDzIGcY3EEH69T+vo7oCT+pFhcC/l+4dJ5Sb+RVSgnHfE
-	 GZRjJHPMQqrSQ==
+	b=KHy/6Sb/6kJNduqpvPz31EfwpqdNQitm5hHfs0/STFjQcusgI62ds1agqqpShBvlU
+	 YIxRw7hlBQDfaXLiuoemin2EtSB/w50Eng6xRP8wZdzusAPq1rl7EaMNGpp328Jz59
+	 N3BfOA+jKLGJ0IJL13GOMdTP6VhYrNvAoemZrILd7C5EjJEJPF7CFGzgJsTlfqX7hW
+	 sS7E7x7Zezmi6UAVe8csyqNE+7lR2uHLWqCWMNE9jJysV6OUqW9sXYvP/cMyrRtOAI
+	 Uah+bxJCmuIH4QSBFXaE9Wsa+Daeog/EROga8zSnVWMe4PZ2LCkD1/EOUnP0Owtn0a
+	 lp9l0Q+vvEzSQ==
 From: Michael Walle <mwalle@kernel.org>
 To: William Breathitt Gray <wbg@kernel.org>,
 	Linus Walleij <linusw@kernel.org>,
@@ -55,11 +55,10 @@ To: William Breathitt Gray <wbg@kernel.org>,
 	Long Zhao <longzhao@ambarella.com>,
 	Joseph Telaak <joseph@telaak.dev>
 Cc: linux-gpio@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Long Zhao <zl020895@163.com>
-Subject: [PATCH v4 03/14] gpio: regmap: add callbacks to handle IRQ domains
-Date: Mon, 14 Dec 2026 10:39:11 +0100
-Message-ID: <20261214093925.367529-4-mwalle@kernel.org>
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH v4 04/14] gpio: rtd1625: create the IRQ domain from the gpio-regmap callback
+Date: Mon, 14 Dec 2026 10:39:12 +0100
+Message-ID: <20261214093925.367529-5-mwalle@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261214093925.367529-1-mwalle@kernel.org>
 References: <20261214093925.367529-1-mwalle@kernel.org>
@@ -74,143 +73,245 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-At the moment, an IRQ domain is attached via config->irq_domain.
-This means, that it has to be created before the gpio_regmap_register()
-call. The callbacks of the IRQ domain might use the gpio_regmap_*_irq()
-functions. Consumers can already use the domain as soon as it is
-created and this creates a small window where the callbacks dereference
-a NULL pointer.
+Use the new .create_irq_domain() to actually create the domain. This
+way, there is no window where a NULL pointer could be dereferenced.
 
-To fix this, create a new create_irq_domain() callback, that is called
-after the gpio_chip is added.
+Switch the irq host_data to the gpio_regmap pointer because it will
+already be needed in the irq domain callbacks. Otherwise the
+.create_irq_domain() callback would have to set the data->gpio_reg
+pointer which looks odd.
 
-Also add a remove_irq_domain() callback, which is called after the
-gpio_chip is removed and before the gpio_regmap is freed. It is supposed
-to dispose the IRQ mappings and remove the domain.
+Split the interrupt handling into two steps: first fill in the
+interrupts and in the callback attach the handler.
 
-Also ordering of the resources matter, so we forbid any device managed
-resource handling. Any resources allocated in the create_irq_domain()
-callback has to be freed manually in the remove_irq_domain() callback.
+Don't use device managed resources anymore. Instead use the new
+.remove_irq_domain() callback. The driver didn't dispose any of the IRQ
+mappings before, although irq_domain_remove() mandates that. Thus add
+that to this callback, too.
 
+Fixes: 6435d21cbd42 ("gpio: realtek: Add driver for Realtek DHC RTD1625 SoC")
 Signed-off-by: Michael Walle <mwalle@kernel.org>
-Tested-by: Joseph Telaak <joseph@telaak.dev>
-Tested-by: Petar Stepanovic <pstepanovic@axiado.com>
-Tested-by: Long Zhao <zl020895@163.com>
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 ---
- drivers/gpio/gpio-regmap.c  | 30 ++++++++++++++++++++++++++++--
- include/linux/gpio/regmap.h | 15 ++++++++++++++-
- 2 files changed, 42 insertions(+), 3 deletions(-)
+ drivers/gpio/gpio-rtd1625.c | 88 +++++++++++++++++++++++--------------
+ 1 file changed, 54 insertions(+), 34 deletions(-)
 
-diff --git a/drivers/gpio/gpio-regmap.c b/drivers/gpio/gpio-regmap.c
-index c04b79da5cdb..bda0bc572e3e 100644
---- a/drivers/gpio/gpio-regmap.c
-+++ b/drivers/gpio/gpio-regmap.c
-@@ -39,6 +39,9 @@ struct gpio_regmap {
- 	unsigned long *fixed_direction_mask;
- 	unsigned long *fixed_direction_output;
+diff --git a/drivers/gpio/gpio-rtd1625.c b/drivers/gpio/gpio-rtd1625.c
+index cf4f61603dfb..5306ac1bf929 100644
+--- a/drivers/gpio/gpio-rtd1625.c
++++ b/drivers/gpio/gpio-rtd1625.c
+@@ -79,10 +79,10 @@ struct rtd1625_gpio_info {
+ };
  
-+	/* create_irq_domain() is only used during .probe() */
-+	void (*remove_irq_domain)(struct gpio_regmap *gpio);
+ struct rtd1625_gpio {
+-	struct gpio_regmap *gpio_reg;
+ 	const struct rtd1625_gpio_info *info;
+ 	struct regmap *regmap;
+ 	unsigned int irqs[RTD1625_MAX_IRQS];
++	unsigned int num_irqs;
+ 	raw_spinlock_t lock;
+ 	struct irq_domain *domain;
+ 	unsigned int *save_regs;
+@@ -290,7 +290,7 @@ static void rtd1625_gpio_irq_handle(struct irq_desc *desc)
+ 
+ static void rtd1625_gpio_ack_irq(struct irq_data *d)
+ {
+-	struct rtd1625_gpio *data = irq_data_get_irq_chip_data(d);
++	struct rtd1625_gpio *data = gpio_regmap_get_drvdata(irq_data_get_irq_chip_data(d));
+ 	irq_hw_number_t hwirq = irqd_to_hwirq(d);
+ 	u32 irq_type = irqd_get_trigger_type(d);
+ 	u32 bit_mask = BIT(hwirq % 32);
+@@ -352,11 +352,12 @@ static void rtd1625_gpio_disable_level_irq(struct rtd1625_gpio *data, irq_hw_num
+ 
+ static void rtd1625_gpio_enable_irq(struct irq_data *d)
+ {
+-	struct rtd1625_gpio *data = irq_data_get_irq_chip_data(d);
++	struct gpio_regmap *gpio_reg = irq_data_get_irq_chip_data(d);
++	struct rtd1625_gpio *data = gpio_regmap_get_drvdata(gpio_reg);
+ 	irq_hw_number_t hwirq = irqd_to_hwirq(d);
+ 	u32 irq_type = irqd_get_trigger_type(d);
+ 
+-	gpio_regmap_enable_irq(data->gpio_reg, hwirq);
++	gpio_regmap_enable_irq(gpio_reg, hwirq);
+ 
+ 	if (irq_type & IRQ_TYPE_EDGE_BOTH)
+ 		rtd1625_gpio_enable_edge_irq(data, hwirq);
+@@ -366,7 +367,8 @@ static void rtd1625_gpio_enable_irq(struct irq_data *d)
+ 
+ static void rtd1625_gpio_disable_irq(struct irq_data *d)
+ {
+-	struct rtd1625_gpio *data = irq_data_get_irq_chip_data(d);
++	struct gpio_regmap *gpio_reg = irq_data_get_irq_chip_data(d);
++	struct rtd1625_gpio *data = gpio_regmap_get_drvdata(gpio_reg);
+ 	irq_hw_number_t hwirq = irqd_to_hwirq(d);
+ 	u32 irq_type = irqd_get_trigger_type(d);
+ 
+@@ -375,7 +377,7 @@ static void rtd1625_gpio_disable_irq(struct irq_data *d)
+ 	else if (irq_type & IRQ_TYPE_LEVEL_MASK)
+ 		rtd1625_gpio_disable_level_irq(data, hwirq);
+ 
+-	gpio_regmap_disable_irq(data->gpio_reg, hwirq);
++	gpio_regmap_disable_irq(gpio_reg, hwirq);
+ }
+ 
+ static int rtd1625_gpio_irq_set_level_type(struct irq_data *d, bool level)
+@@ -385,7 +387,7 @@ static int rtd1625_gpio_irq_set_level_type(struct irq_data *d, bool level)
+ 	struct rtd1625_gpio *data;
+ 	int ret;
+ 
+-	data = irq_data_get_irq_chip_data(d);
++	data = gpio_regmap_get_drvdata(irq_data_get_irq_chip_data(d));
+ 	if (!(data->info->irq_type_support & IRQ_TYPE_LEVEL_MASK))
+ 		return -EINVAL;
+ 
+@@ -406,7 +408,7 @@ static int rtd1625_gpio_irq_set_level_type(struct irq_data *d, bool level)
+ 
+ static int rtd1625_gpio_irq_set_edge_type(struct irq_data *d, bool polarity)
+ {
+-	struct rtd1625_gpio *data = irq_data_get_irq_chip_data(d);
++	struct rtd1625_gpio *data = gpio_regmap_get_drvdata(irq_data_get_irq_chip_data(d));
+ 	u32 val = RTD1625_GPIO_WREN(RTD1625_GPIO_EDGE_INT_DP);
+ 	irq_hw_number_t hwirq = irqd_to_hwirq(d);
+ 	int ret;
+@@ -454,16 +456,16 @@ static int rtd1625_gpio_irq_set_type(struct irq_data *d, unsigned int type)
+ 
+ static int rtd1625_gpio_irq_request_resources(struct irq_data *d)
+ {
+-	struct rtd1625_gpio *data = irq_data_get_irq_chip_data(d);
++	struct gpio_regmap *gpio_reg = irq_data_get_irq_chip_data(d);
+ 
+-	return gpio_regmap_reqres_irq(data->gpio_reg, d->hwirq);
++	return gpio_regmap_reqres_irq(gpio_reg, d->hwirq);
+ }
+ 
+ static void rtd1625_gpio_irq_release_resources(struct irq_data *d)
+ {
+-	struct rtd1625_gpio *data = irq_data_get_irq_chip_data(d);
++	struct gpio_regmap *gpio_reg = irq_data_get_irq_chip_data(d);
+ 
+-	gpio_regmap_relres_irq(data->gpio_reg, d->hwirq);
++	gpio_regmap_relres_irq(gpio_reg, d->hwirq);
+ }
+ 
+ static struct irq_chip rtd1625_iso_gpio_irq_chip = {
+@@ -477,9 +479,8 @@ static struct irq_chip rtd1625_iso_gpio_irq_chip = {
+ 	.irq_release_resources = rtd1625_gpio_irq_release_resources,
+ };
+ 
+-static int rtd1625_gpio_setup_irq(struct platform_device *pdev, struct rtd1625_gpio *data)
++static int rtd1625_gpio_get_irqs(struct platform_device *pdev, struct rtd1625_gpio *data)
+ {
+-	unsigned int num_irqs;
+ 	int irq;
+ 
+ 	/* IRQ is optional; operate as basic GPIO if absent */
+@@ -489,14 +490,13 @@ static int rtd1625_gpio_setup_irq(struct platform_device *pdev, struct rtd1625_g
+ 	if (irq < 0)
+ 		return irq;
+ 
+-	num_irqs = (data->info->irq_type_support & IRQ_TYPE_LEVEL_MASK) ? 3 : 2;
+-	for (unsigned int i = 0; i < num_irqs; i++) {
++	data->num_irqs = (data->info->irq_type_support & IRQ_TYPE_LEVEL_MASK) ? 3 : 2;
++	for (unsigned int i = 0; i < data->num_irqs; i++) {
+ 		irq = platform_get_irq(pdev, i);
+ 		if (irq < 0)
+ 			return irq;
+ 
+ 		data->irqs[i] = irq;
+-		irq_set_chained_handler_and_data(data->irqs[i], rtd1625_gpio_irq_handle, data);
+ 	}
+ 
+ 	return 0;
+@@ -505,9 +505,9 @@ static int rtd1625_gpio_setup_irq(struct platform_device *pdev, struct rtd1625_g
+ static int rtd1625_gpio_irq_map(struct irq_domain *domain, unsigned int irq,
+ 				irq_hw_number_t hwirq)
+ {
+-	struct rtd1625_gpio *data = domain->host_data;
++	struct gpio_regmap *gpio_reg = domain->host_data;
+ 
+-	irq_set_chip_data(irq, data);
++	irq_set_chip_data(irq, gpio_reg);
+ 
+ 	irq_set_chip_and_handler(irq, &rtd1625_iso_gpio_irq_chip, handle_bad_irq);
+ 
+@@ -524,6 +524,38 @@ static const struct irq_domain_ops rtd1625_gpio_irq_domain_ops = {
+ 	.xlate = irq_domain_xlate_twocell,
+ };
+ 
++static struct irq_domain *rtd1625_gpio_create_irq_domain(struct gpio_regmap *gpio_reg)
++{
++	struct rtd1625_gpio *data = gpio_regmap_get_drvdata(gpio_reg);
++	struct device *dev = regmap_get_device(data->regmap);
 +
- #ifdef CONFIG_REGMAP_IRQ
- 	int regmap_irq_line;
- 	struct regmap_irq_chip_data *irq_chip_data;
-@@ -454,6 +457,14 @@ struct gpio_regmap *gpio_regmap_register(const struct gpio_regmap_config *config
- 	if (config->reg_dir_out_base && config->reg_dir_in_base)
- 		return ERR_PTR(-EINVAL);
- 
-+	/* there is only one way to provide an IRQ domain */
-+	if (config->create_irq_domain && config->irq_domain)
-+		return ERR_PTR(-EINVAL);
-+#ifdef CONFIG_REGMAP_IRQ
-+	if (config->create_irq_domain && config->regmap_irq_chip)
-+		return ERR_PTR(-EINVAL);
-+#endif
++	data->domain = irq_domain_create_linear(dev_fwnode(dev),
++						data->info->num_gpios,
++						&rtd1625_gpio_irq_domain_ops,
++						gpio_reg);
++	if (!data->domain)
++		return ERR_PTR(-ENOMEM);
 +
- 	gpio = kzalloc_obj(*gpio);
- 	if (!gpio)
- 		return ERR_PTR(-ENOMEM);
-@@ -545,6 +556,16 @@ struct gpio_regmap *gpio_regmap_register(const struct gpio_regmap_config *config
- 	if (ret < 0)
- 		goto err_free_bitmap_output;
- 
-+	irq_domain = config->irq_domain;
++	for (unsigned int i = 0; i < data->num_irqs; i++)
++		irq_set_chained_handler_and_data(data->irqs[i],
++						 rtd1625_gpio_irq_handle, data);
 +
-+	if (config->create_irq_domain) {
-+		irq_domain = config->create_irq_domain(gpio);
-+		ret = PTR_ERR_OR_ZERO(irq_domain);
-+		if (ret)
-+			goto err_remove_gpiochip;
-+		gpio->remove_irq_domain = config->remove_irq_domain;
-+	}
++	return data->domain;
++}
 +
- #ifdef CONFIG_REGMAP_IRQ
- 	if (config->regmap_irq_chip) {
- 		gpio->regmap_irq_line = config->regmap_irq_line;
-@@ -558,9 +579,8 @@ struct gpio_regmap *gpio_regmap_register(const struct gpio_regmap_config *config
- 			goto err_remove_gpiochip;
- 
- 		irq_domain = regmap_irq_get_domain(gpio->irq_chip_data);
--	} else
-+	}
- #endif
--	irq_domain = config->irq_domain;
- 
- 	if (irq_domain) {
- 		ret = gpiochip_irqchip_add_domain(chip, irq_domain);
-@@ -573,6 +593,9 @@ struct gpio_regmap *gpio_regmap_register(const struct gpio_regmap_config *config
- err_remove_gpiochip:
- 	gpiochip_remove(chip);
- 
-+	if (gpio->remove_irq_domain)
-+		gpio->remove_irq_domain(gpio);
++static void rtd1625_gpio_remove_irq_domain(struct gpio_regmap *gpio_reg)
++{
++	struct rtd1625_gpio *data = gpio_regmap_get_drvdata(gpio_reg);
 +
- #ifdef CONFIG_REGMAP_IRQ
- 	if (gpio->irq_chip_data)
- 		regmap_del_irq_chip(gpio->regmap_irq_line, gpio->irq_chip_data);
-@@ -601,6 +624,9 @@ void gpio_regmap_unregister(struct gpio_regmap *gpio)
- 	 */
- 	gpiochip_remove(&gpio->gpio_chip);
- 
-+	if (gpio->remove_irq_domain)
-+		gpio->remove_irq_domain(gpio);
++	for (unsigned int i = 0; i < data->num_irqs; i++)
++		irq_set_chained_handler_and_data(data->irqs[i], NULL, NULL);
 +
- #ifdef CONFIG_REGMAP_IRQ
- 	if (gpio->irq_chip_data)
- 		regmap_del_irq_chip(gpio->regmap_irq_line, gpio->irq_chip_data);
-diff --git a/include/linux/gpio/regmap.h b/include/linux/gpio/regmap.h
-index 6fe0877717cb..dee5f8d2c48c 100644
---- a/include/linux/gpio/regmap.h
-+++ b/include/linux/gpio/regmap.h
-@@ -62,7 +62,18 @@ enum gpio_regmap_operation {
-  *			same type, dat, set, etc) are not consecutive.
-  * @ngpio_per_reg:	(Optional) Number of GPIOs per register
-  * @irq_domain:		(Optional) IRQ domain if the controller is
-- *			interrupt-capable
-+ *			interrupt-capable. Cannot be used together with the
-+ *			gpio_regmap_*_irq() callbacks. Use @create_irq_domain
-+ *			instead.
-+ * @create_irq_domain:	(Optional) Callback to create the IRQ domain in the
-+ *			controller driver. Called after the gpio_chip is added
-+ *			so the gpio_regmap_*_irq() have a valid gpio_regmap
-+ *			pointer. Do NOT use any resource managed allocations in
-+ *			this callback.
-+ *			Mutually exclusive with @irq_domain and @regmap_irq_chip.
-+ * @remove_irq_domain:	(Optional) Callback to remove the IRQ domain created in
-+ *			the .create_irq_domain() callback. Dispose any IRQ
-+ *			mappings, remove the IRQ domain and free any resources.
-  * @fixed_direction_mask:
-  *			(Optional) Bitmap representing the GPIO lines that
-  *			make use of the @fixed_direction_output list to
-@@ -133,6 +144,8 @@ struct gpio_regmap_config {
- 	int reg_stride;
- 	int ngpio_per_reg;
- 	struct irq_domain *irq_domain;
-+	struct irq_domain *(*create_irq_domain)(struct gpio_regmap *gpio);
-+	void (*remove_irq_domain)(struct gpio_regmap *gpio);
- 	unsigned long *fixed_direction_mask;
- 	unsigned long *fixed_direction_output;
++	for (irq_hw_number_t hwirq = 0; hwirq < data->info->num_gpios; hwirq++)
++		irq_dispose_mapping(irq_find_mapping(data->domain, hwirq));
++
++	irq_domain_remove(data->domain);
++}
++
+ static const struct regmap_config rtd1625_gpio_regmap_config = {
+ 	.reg_bits = 32,
+ 	.reg_stride = 4,
+@@ -536,7 +568,6 @@ static const struct regmap_config rtd1625_gpio_regmap_config = {
+ static int rtd1625_gpio_probe(struct platform_device *pdev)
+ {
+ 	struct gpio_regmap_config config = {};
+-	struct irq_domain_info d_info = {};
+ 	struct device *dev = &pdev->dev;
+ 	struct gpio_regmap *gpio_reg;
+ 	struct rtd1625_gpio *data;
+@@ -578,29 +609,18 @@ static int rtd1625_gpio_probe(struct platform_device *pdev)
+ 	config.set_config = rtd1625_gpio_set_config;
+ 	config.value_xlate = rtd1625_value_xlate;
+ 
+-	d_info.fwnode = dev_fwnode(&pdev->dev);
+-	d_info.size = data->info->num_gpios;
+-	d_info.hwirq_max = data->info->num_gpios;
+-	d_info.ops = &rtd1625_gpio_irq_domain_ops;
+-	d_info.host_data = data;
+-
+-	data->domain = devm_irq_domain_instantiate(dev, &d_info);
+-	if (IS_ERR(data->domain))
+-		return PTR_ERR(data->domain);
+-
+-	ret = rtd1625_gpio_setup_irq(pdev, data);
++	ret = rtd1625_gpio_get_irqs(pdev, data);
+ 	if (ret)
+ 		return ret;
+ 
+-	config.irq_domain = data->domain;
+ 	config.drvdata = data;
++	config.create_irq_domain = rtd1625_gpio_create_irq_domain;
++	config.remove_irq_domain = rtd1625_gpio_remove_irq_domain;
+ 
+ 	gpio_reg = devm_gpio_regmap_register(dev, &config);
+ 	if (IS_ERR(gpio_reg))
+ 		return PTR_ERR(gpio_reg);
+ 
+-	data->gpio_reg = gpio_reg;
+-
+ 	return 0;
+ }
  
 -- 
 2.47.3
