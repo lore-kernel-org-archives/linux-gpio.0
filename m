@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797263440;
-	b=ETJWJ0RRetOh7oqf+3YqN72CA81UumwjGpeWfI5yuy3SoP0wU3/FUaNCfMyTR4FEpvhP
-	 TcFsTlKTnhxCaDY8Mz8oUIelfo329Hqf/CWNccZCKPnizO/XGs6uwFF+22fCctQwTlAnV
-	 y+rorAWWxKHVAKSVOoeVK8L9sLQbc1GPU7EPbIsuCbAVU9GE7ifYvXaZUhv/J4QNZ824i
-	 h8peuow63mExzyqHEf9DzLenMPZJSGuL6NntvdXgpwSNmSt86rviUyNifH8tiFWjvqOS8
-	 MgDHfUxN+I7Q7CXP6ZSw28dmpZNtGaYWYB93w4wxJzEuCscGjbs+97DDPtuP5afZ7Rw==
+	t=1797263498;
+	b=QTeE5mM0lQ+TxE1Fay3oPX8qQ302pn5LnioXf+YToKX+tPtf6f/iUVrFcNSxrKXTmqCW
+	 p7X53IwzbFZj3tnQXKpcDIa27SkLebGP8LLxgVWI1G0iDXG7D+tJx4Ae7XNTe8Vjxa/xC
+	 t1oemiKi3WF//udovdxLTwAegkMrPO0CPzD3YLWislJBM4VsjcADQSrqlaQ2oO055+AJ1
+	 xD9iwlX0ECajBuvSvRjvC4pz8Bymlph83JGLqql0XHg7yhFAK/6MrjjzJOKoUpVWL0W61
+	 s5bxNwYKqh0pSwF6Zh8Na2YBOJqufhfIPmiYXCZkmJj/Zy+LbQLUg1EARrF6hGvDEEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797263440;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797263498;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=wCdUrnwA3tw2HRXE+FIXaOBKdwcPJT3rF+bAKWGUsoo=;
-	b=4A7ejG0Qa8m4kIxs1NoWEIBX7sPJgbrXbvM/eFnFI/NG7Pai2UlQ/wTiEqzumvatUDNM
-	 rlSSYq1eO1eLmP4qUoG4i+iqKurEQj5PYRHuvQON5aDNwEE405HjHzs6oo7QyOyHgdiYZ
-	 egmi79LUAKKLnP3IDoc8TMo8vWh+MV1fg5UKw+zB6/7hQv1w407C67OWCkSl36O8l3qA/
-	 i62xSSkkczukCk69ZVZL4LNQoD9on1fyjoTjS7a8zRZcAyTiVePOsXmLyod3rEKS/kTZ+
-	 uuq6zB3PAZgdVvdxFvM87GL/8BEFUUd/swMwdKpGiK+d6IfFE031hx3FvSaRTO5zA7g==
+	bh=fqObzg7GZBQyu/qxaXbbcfGS43B+J7CMFHT7BO2g6to=;
+	b=LXIFplatnXTyqxp9iH7Cv6vMwSPxhDg6TslHgZBW60WmJ1Cw6qrP/UPjNDR7lWpzdp0G
+	 bw1d1QxcJbrBiuevoeOg3nk0+ldmwgOwoAf87+EbsQJb81Sba776y+vKOnx+j4Dm0RkTW
+	 kua7El6KebEZ3qqWQ7+DW9jDPsITS8LzRiTvawigobM19Y7oMIFaytGHoYGcJQoQZ5FAj
+	 KWj4Oy0Db8hwWaXFgiOfrt/Oc3vMVrNWTNBd6LM7SZT3mDdaSEsKowF62n7BashRr/9zC
+	 GDKm+VKcRVdTkhcDZI6sCLrqduRA5bldqJ758X/jpwnGj1rAkqJZCh+y6StmPE7IUdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4Zbk2LH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lpqw1/lg";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61E3A606A31D
-	for <linux-gpio@vger.kernel.org>; Mon, 14 Dec 2026 15:50:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35079606A31D
+	for <linux-gpio@vger.kernel.org>; Mon, 14 Dec 2026 15:51:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4Zbk2LH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 170391F01565;
-	Mon, 14 Dec 2026 15:50:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lpqw1/lg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06EA91F00936;
+	Mon, 14 Dec 2026 15:51:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797263440;
-	bh=wCdUrnwA3tw2HRXE+FIXaOBKdwcPJT3rF+bAKWGUsoo=;
+	s=k20260515; t=1797263498;
+	bh=fqObzg7GZBQyu/qxaXbbcfGS43B+J7CMFHT7BO2g6to=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Z4Zbk2LHQbjeUF3F27xntaeVUd+lgUCdtHhk0EbRnJvwVeNlwMp928L4K0FKljHDp
-	 EtZTBd9my0BrPTNj/IG/tUWhoAM4eGaJeWuioGR9sOtulDYWPOMy/kiRTqN7H58L7j
-	 +PzeugZvUyt3Cu+y5qRQxBTywpppiPuqFejXyU2jpDB7/eeFRRvPHjb6QKk6Zo2CyI
-	 Xp33i7Vfm4OSxUoWUx46EnHxqeZ18dGatGecW+tTvonzc2WwbQNimI++y02mbFTgMA
-	 fgy32ue+Y7UXMgV9TtH+ry7cx5m2d7gs810adG70hBc9s8Gd7T1U0Su5TWxgchIqKE
-	 2eD3jIxTIHKQw==
-Message-ID: <sashiko-outbox-268930@kernel.org>
+	b=lpqw1/lgSbYiMl+jtsgeKN4U1ypYdhClyLtSU/+9jj6NISZ+bRK8n+T040xDvTpLR
+	 9vre0e0DVLXMIU1rIfYrS3cQS5k7PzyZhguQGW/z0zorkndpP4e5Yur3Vz1zCRVybb
+	 bUmReQflIwQun9Gky4GNkDgotHEcW0jlxLTznjJGgFRXyy07a81zbZ6O3+1ZmIghQh
+	 ckVzNKBWpb6WY7AexBg6EuOba0M+TRyRJXpNXZWotp4Y08JpKlnWDMvVp29MQkiNjU
+	 3bYZRXB1F2RdOBxyYmZt/RCi/IG4NDtlJVkEukFkt9XaGDKS5IzqtxMQUfuXMBfNab
+	 1AMX0BBBfg9xQ==
+Message-ID: <sashiko-outbox-268933@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 4/4] pinctrl: berlin: add Synaptics SL2610 pin
- controller support
+Subject: Re: [PATCH v3 2/4] pinctrl: berlin: add optional pinconf support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jisheng Zhang" <jszhang@kernel.org>
 Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261214151840.16672-5-jszhang@kernel.org>
+In-Reply-To: <20261214151840.16672-3-jszhang@kernel.org>
 References: <20261214151840.16672-1-jszhang@kernel.org>
- <20261214151840.16672-5-jszhang@kernel.org>
+ <20261214151840.16672-3-jszhang@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
@@ -61,82 +60,59 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 15:50:39 +0000
+Date: Mon, 14 Dec 2026 15:51:37 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] pinctrl: berlin: live device fwnode mutation in
-  sl2610_pinctrl_probe()
-- [Medium] pinctrl: berlin: unchecked platform_get_device_id() in
-  sl2610_pinctrl_probe()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] pinctrl: berlin: berlin_pinconf_group_set() accepts slew-rate
+  arg > 1
 --
 
-commit ae429e342dee6745d3067204f8a3a0c44eb43bd4
+commit 103d804b1483369b0e2b23b12bdd8ffd5b2f8caf
 Author: Jisheng Zhang <jszhang@kernel.org>
 
-pinctrl: berlin: add Synaptics SL2610 pin controller support
+pinctrl: berlin: add optional pinconf support
 
-This commit adds the Synaptics SL2610 SoC and MCU pin controller driver,
-defining their pin groups, mux functions, and pad configuration registers,
-and binding to platform devices created by the parent syscon.
+This commit adds optional pin configuration support for bias, input enable,
+Schmitt trigger, slew rate, and drive strength to the Berlin pinctrl driver,
+and switches it to the generic pinconf DT mapping helpers.
 
-> diff --git a/drivers/pinctrl/berlin/pinctrl-sl2610.c b/drivers/pinctrl/be=
-rlin/pinctrl-sl2610.c
-> new file mode 100644
-> index 0000000000000..c88dfa9a91a7f
-> --- /dev/null
-> +++ b/drivers/pinctrl/berlin/pinctrl-sl2610.c
+> diff --git a/drivers/pinctrl/berlin/berlin.c b/drivers/pinctrl/berlin/ber=
+lin.c
+> index 9337de1973af9..4d60db1e4d284 100644
+> --- a/drivers/pinctrl/berlin/berlin.c
+> +++ b/drivers/pinctrl/berlin/berlin.c
 
 [ ... ]
 
-> +static int sl2610_pinctrl_probe(struct platform_device *pdev)
+> @@ -177,6 +156,198 @@ static const struct pinmux_ops berlin_pinmux_ops =
+=3D {
+
+[ ... ]
+
+> +static int berlin_pinconf_group_set(struct pinctrl_dev *pctrl_dev,
+> +				    unsigned int group, unsigned long *configs,
+> +				    unsigned int nconfigs)
 > +{
-> +	struct device *dev =3D &pdev->dev;
-> +	const struct berlin_pinctrl_desc *desc =3D
-> +		(void *)platform_get_device_id(pdev)->driver_data;
 
-[Severity: Medium]
-Can platform_get_device_id(pdev) return NULL here?
+[ ... ]
 
-When a platform device is bound via driver_override and drivers_probe,
-platform_match() returns early on device_match_driver_override() without
-setting pdev->id_entry.  Because suppress_bind_attrs =3D true does not block
-this path, dereferencing ->driver_data causes a NULL pointer dereference.
+> +		case PIN_CONFIG_SLEW_RATE:
+> +			mask |=3D PINCFG_SL_10BIT;
+> +			if (arg)
+> +				val |=3D PINCFG_SL_10BIT;
+> +			break;
 
-> +	struct regmap *regmap;
-> +
-> +	regmap =3D syscon_node_to_regmap(dev->parent->of_node);
-> +	if (IS_ERR(regmap))
-> +		return dev_err_probe(dev, PTR_ERR(regmap), "Failed to get syscon regma=
-p\n");
-> +
-> +	platform_device_set_of_node_from_dev(pdev, dev->parent);
-> +
-> +	return berlin_pinctrl_probe_regmap(pdev, desc, regmap);
-> +}
+[Severity: Low]
+Should PIN_CONFIG_SLEW_RATE reject arg > 1 with -EINVAL?
 
-[Severity: Medium]
-Is it safe to call platform_device_set_of_node_from_dev() on a live
-platform device during probe()?
-
-device_set_of_node_from_dev() assigns dev->of_node before setting
-DEV_FLAG_OF_NODE_REUSED without locking or barriers, creating a data race
-with lockless sysfs readers like modalias_show() and uevent_show():
-
-CPU0                                 CPU1
-sl2610_pinctrl_probe()               modalias_show()
-  device_set_of_node_from_dev()
-    dev->of_node =3D of_node_get(...)
-                                       of_device_modalias()
-                                         dev_of_node_reused() =3D=3D false
-                                         <-- emits parent OF modalias
-    dev_set_of_node_reused(dev)
-
-This also leaves the live device mutated if berlin_pinctrl_probe_regmap()
-later fails.  Passing dev_fwnode(dev->parent) through struct
-pinctrl_desc.fwnode, added in commit c35c2daf6a7e ("pinctrl: Add optional
-fwnode to struct pinctrl_desc"), would avoid mutating pdev.
+The generic DT slew-rate property is a uint32 parsed via
+fwnode_property_read_u32(), while both 8-bit and 10-bit pads only have a
+single slew-rate enable bit.  Without a bounds check like the one used
+for PIN_CONFIG_BIAS_PULL_DOWN and PIN_CONFIG_BIAS_PULL_UP, an
+out-of-range value such as slew-rate =3D <2> is silently programmed as 1
+instead of failing with -EINVAL.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214151840.1667=
-2-1-jszhang@kernel.org?part=3D4
+2-1-jszhang@kernel.org?part=3D2
