@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797264142;
-	b=Nz540Tkb8GktNmh3Ef1y3C+13Xntzy/14deZPJ+Z2/2LAFLKxvFODCIkSOQudzuMw/5c
-	 RrftHuokSK4em7KTZfDb9fM+82YXG7Sgw+PQOtpoNP9ZIiOafMkuME21lrrMn9TRCHBbp
-	 QW8TaeVRzv4NUv7ZLzrv/zUBSQiMmgnRFwyVmhwxhvhwuST/zqowNz2XbVusEhkKOqVEg
-	 lNRma1joeavIR/vkfQdTKFUiWidgnwJ49SXF+AcOftN0c2hj0VUx86DZMF69EHrGOLN9D
-	 BH+u9O2vGJj3YrJI8EOvLtzAm3qvvLt/BexZteGoDJM6c3drUKgzsVRu74UhjB10Jcw==
+	t=1797264238;
+	b=nApmtEUjdxzNDJrIa5lWemY7baGJFmTJgeN6C7kHhD0ns4GEwpO++6uaBUvy8uTUdyU1
+	 MSm6cCiwoTLKpESh23GpJDFe5VK5Et6ElFuW/Tgll5eW+0tbeR1C6Hp774J+WQKMtdbVZ
+	 1DOkZNCOboMdsUdm83DSwybypxRu5dNU6z2NptJtbQwi8pqucabQ5TtfR+KleLlzAlRER
+	 qqn7d/fq8d63YAwUkx0Y9mQlKtTqBVbJL3ymKo+pVHGnTkZzY2C/a0pt5QnMlHyhyS+hx
+	 et5mV47f88h5RwHlBbaa4dwO5S3FAv7e16i65r9hb77XJ4oDNemJterhxvcGGIaBGZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797264142;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797264238;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=AwewB8cIBeAi+UWhqq+VeVlgmPo9HjnphjBpziDXWzk=;
-	b=Ral1isfqj7yBg2Is79ypEVR1oDvwcepBmzoxc98ETR7cSajNzsAAMF3MrWATCUbhU+2E
-	 FN7RlFd5K7sFO1b/tv8v+3Q8nbP47Ylmdp7tnBs52/8OzQLaRfpeVoPh1gIKtEOFCM1YC
-	 qIWaq4ZMoGxEd9pUlZiCiavAf2JSRWlJYBWQneOd9/Kz1FPtGEb9qL5ER9Vh4wn9RPv9r
-	 z60Pg7usVCKOIkhheq+pa2wyrb3mDcw8lqPJ9EQEUnH6QeRpH7LhC50lBhiR8K8eepakv
-	 wehizfeqGPuovO+dOcCkfTp/zbxBAlXevekVhwsRhc5pPvzV07YDC4cTUZ3ZofkVyJg==
+	bh=+TnBO4VOd8BNryFotho/xWPjjU01ctzd4fhTIKzq0cw=;
+	b=yRuriIzLJ0SYh6yWDS52jGoDflaMNPKKOGMHiMBYbir4Wjj8H0nCcq6tWcRJHYJOpP8G
+	 p8PX8qXPPfSDlv1cRFcf13TX8KIJ/pMvQxDXjnzho0ZPX3ZVyGm7ej2LZCqzpo2mIhlQS
+	 Fi3451MLwSBG8Fl0uHQx20nqjb6g+Nog15AiBTUT3b01VBBxaQN9oNukHhrqJtQ1dQAAh
+	 TT1zEU6jCAwJCar0BXxqFXROfznjlm8rhAV32QkOeshLsO7R6Y7+i6MjHhI++2aZix/XF
+	 kYy2fIGP4949qUciXzFFWg9uuutfJG+MG8tz9BJg6eFk1DavjhiZg0IqvyfMsIs5qSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aHjVnZ/o";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Eh/RRyY7";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 37F85606A31D;
-	Mon, 14 Dec 2026 16:02:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id BEE0D606A31D;
+	Mon, 14 Dec 2026 16:03:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aHjVnZ/o
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 30AAD1F00936;
-	Mon, 14 Dec 2026 16:02:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eh/RRyY7
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id AF7521F01564;
+	Mon, 14 Dec 2026 16:03:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797264141;
-	bh=AwewB8cIBeAi+UWhqq+VeVlgmPo9HjnphjBpziDXWzk=;
+	s=k20260515; t=1797264238;
+	bh=+TnBO4VOd8BNryFotho/xWPjjU01ctzd4fhTIKzq0cw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=aHjVnZ/oxLDnlvtE8IYjRk2cX7iTojUYRBL9BWNQEN4sxTG4MsWtnXIyhf+x6oXFE
-	 /axbpZoQf80oIbwp/2a3NHYsd5Ltyfp0KXNlF2fUQyyAqw1pu58OdE8Zsmxkzd9H7B
-	 Koe2Izk/Wjy095iLsrTIcy9U3F7e9s5CT8cqgeEvB9GFk40BzNprBjYJ2tZpHyqWYG
-	 4l9RHG7ILpD5K82vXyyT/HdrJmBm/JWlZUbTxlqBV3JZGs+HthSgeahAn0FuTALjEX
-	 bXBreh1+3ssIU1D+zMRL9qJ1fY7/XHkHr4JfWzAv7M9RAt3irBStusGafg/P/ApurL
-	 ygLo3BYP6cDHA==
-Date: Mon, 14 Dec 2026 17:02:18 +0100
+	b=Eh/RRyY7/Fggzuwyt80JjjH/WmkOtNFimGaoEOnxHzv0sP36n9jvDFuwPTyDFZU75
+	 6gWHwziNEdJMttKo1H/UOLyXMtTab2xs6ImWYEoACbu7pH6cDyrhBBcXO2I7g3Oo+x
+	 GDZMZ004044G3+DkYmEXTkmPoXAKdDo4L/TDtnaZFFcrGAD9lpZetmGATHCtZbDxqG
+	 MpUvAjRx3Q5EPqftwhO7/XGIK6Guc3o1dD2GpdVLFjeN7VrOolBYuMrb+eS3ki2SB5
+	 SsOxfuyczIBRdxx2oGBRa6530pck3DfuAk8pN3EcJgmT6VCxzSaqKeHOIqPycOFbUk
+	 sg6K5h76p2OSA==
+Date: Mon, 14 Dec 2026 17:03:55 +0100
 From: Bartosz Golaszewski <brgl@kernel.org>
-To: Yuho Choi <oss.patchbox@gmail.com>
-Cc: "Enrico Weigelt, metux IT consult" <info@metux.net>, 
-	Viresh Kumar <vireshk@kernel.org>, Linus Walleij <linusw@kernel.org>, linux-gpio@vger.kernel.org, 
-	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] gpio: virtio: use the virtqueue passed to the event
- callback
-Message-ID: <lnou2ich6fr5lko7i4kd66mk4njcthq3rshhu3m5tg5rzan2gj@thc74b3jglco>
-References: <20261213063656.1523948-2-oss.patchbox@gmail.com>
- <h3bb5squuu3r5ohcxuphyngzw2mh3e3c6xogs4msjacibilrrp@qqfjef4qceer>
- <CAGG=RgAF0Fhwf=7383fO7YUSmAKHuBcax8r5Ju8nUAVjTyg2xA@mail.gmail.com>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Lee Jones <lee@kernel.org>, Mika Westerberg <westeri@kernel.org>, 
+	Linus Walleij <linusw@kernel.org>, Mathias Nyman <mathias.nyman@linux.intel.com>, 
+	linux-gpio@vger.kernel.org, linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3 2/9] gpiolib: acpi: Hold gpio_device reference in
+ acpi_dev_gpio_irq_wake_get_by()
+Message-ID: <he5fhhsv5z52aim3rlobdw5hgysgoqxikwj4jl76zzc5c3vrvk@fwrpy5jlanug>
+References: <20261213164134.3360665-1-lee@kernel.org>
+ <20261213164134.3360665-3-lee@kernel.org>
+ <ax_HK_ojbaaqByW8@ashevche-desk.local>
+ <20261214104739.GC4353@kernel.org>
+ <ax_NvN8KPaMSS1lQ@ashevche-desk.local>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -62,21 +65,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAGG=RgAF0Fhwf=7383fO7YUSmAKHuBcax8r5Ju8nUAVjTyg2xA@mail.gmail.com>
+In-Reply-To: <ax_NvN8KPaMSS1lQ@ashevche-desk.local>
 
-On Mon, Dec 14, 2026 at 10:46:08AM -0500, Yuho Choi wrote:
-> On Mon, 14 Dec 2026 at 04:21, Bartosz Golaszewski <brgl@kernel.org> wrote:
-> > What are these dependencies? You don't mention them at all in this
-> > email. They are in other subsystems. You need to make sure there's
-> > an immutable branch containing them I can pull or resend your patch once
-> > they're upstream.
-> >
-> > In general: please always describe dependencies of your patches.
+On Mon, Dec 14, 2026 at 01:06:36PM +0200, Andy Shevchenko wrote:
+> On Mon, Dec 14, 2026 at 10:47:39AM +0000, Lee Jones wrote:
+> > On Mon, 14 Dec 2026, Andy Shevchenko wrote:
+> > > On Sun, Dec 13, 2026 at 04:40:29PM +0000, Lee Jones wrote:
+> > > > acpi_dev_gpio_irq_wake_get_by() obtains a descriptor from
+> > > > __acpi_find_gpio() without holding gpio_devices_srcu or acquiring a
+> > > > reference to desc->gdev.  Because acpi_get_gpiod() releases its
+> > > > gpio_device reference before returning, a concurrent GPIO controller
+> > > > unbind can free gdev and gdev->descs before gpiod_to_irq() and the
+> > > > subsequent descriptor configuration helpers run.
+> > > > 
+> > > > Expose gpio_devices_srcu internally within gpiolib, guard the
+> > > > __acpi_find_gpio() lookup with gpio_devices_srcu, and acquire a scoped
+> > > > gpio_device reference via gpio_device_get() before leaving the SRCU
+> > > > read-side critical section.
+> > > 
+> > > Hadn't I given a tag?
+> > 
+> > Yes, you had.  Sorry Andy, I missed it.
+> > 
+> > Would you be kind enough to add it again, so b4 can pick it up please?
 > 
-> Sorry, that was my bad. There are no dependencies. I made the patch
-> from a local branch that had unrelated fixes and git format-patch --base
-> listed them. This patch does not need any of them.
+> `b4` is able to pick from previous series, no need to repeat, but
+> Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+> for everybody's convenience.
+> 
+> OTOH, if Bart gives his tag, I can supply it via my tree.
+>
 
-b4 still thinks it does so you need to resend it.
+I think it's better if I queue all the fixes from the series directly
+for v7.4?
 
 Bart
