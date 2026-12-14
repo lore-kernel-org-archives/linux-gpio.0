@@ -1,58 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.77
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236599;
-	b=IPAAN/YuV6IHsJxCM15WpHYQluDPFiYycRxHAFcu2LVcxXmKKq9CxBTu2dvwRq62qYf0
-	 TfDeSKJI6fTqKl3LBC0NqoNDqCZ8o6YB0ki9uHTc1IuEqZ/5Gqz44zShtArkozBDFjyyd
-	 oRv/vzij6/HMMl9+JGkAgn3G80rj84FNaA29zNeegf3JSLYeSRRk/L/Y/DncDXwQsMkgw
-	 cew8oYdyhsy9kNnpSNU33r6KjR9UEsVMZcSccEQEuFl7G9KnTrphmce8LOXRki3oa2jaL
-	 xwdQpezfsxjstvbltdQ4DX3n2FV6h72cABMJI2jYj1U37npJiQbdQGX/VShPIHigwjQ==
+	t=1797236963;
+	b=XDp5QB5ItpC50g7p6tVxPZSWc1LnsyldfICFm4rnW2SJzlxtsyA6ksNb4d0HuxXJeuE8
+	 5pYaUAAoDoqNgzrXJ3p/Ab3YiKQZMhVp4Dz0Sd5Z0H0DqHqLhgzpoth0FSEwq6QZLfOMZ
+	 Jc2RKtls9RhUwodXf4GZqoH2W1lzH+Z4dsDyrCzGRUPVg83QhmSM4dd2NjHBKyKk+pwBb
+	 myv3wg4VuvQLxXujKwLTpY0bRub8VOx6MHGVgoQq0deYIPGnZmjpZGi3y1TTGFgGQDqxe
+	 XRfJCViG+6g+Db+6vN3AN6btAmSTbsRXF8cqmtpqYr2iTVAjfO52X3wgWkDYQ4N0CkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236599;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=snPGZkv6eqhJjeY9r5u6bnxOPZEIrQp0e8u/UYijl10=;
-	b=sl4CXzHPDepE8RsAz/BTZ8+JdnudinFYiqFtNV96gy3Qo6W7YIQtNQN2dwWHSOJ8wE9n
-	 OeWidxEgvOkr6a5Q3FJIrEs7qmckjOd3pMzBNDO0OgTOuVY1KThep8m25hjVKlPqCt3io
-	 rfYPYCKrHeolwhP5zlEpLKHuDhDtJDIuh/6H9z2HwdlKa/jXRtqJYMViO9tUbKktJdpqH
-	 tQtUv42fuvxf9a9LI/hosxDMuD7DI0ufcD3u0BN2akzcAX84oRW38dUMvllTMX4F8Wd0l
-	 YkxZ31TNESEcLik7igjRFY1wetKu0D7O9JfBUSvVOvHiyjv6SVG5lmlm+HYIYbJPXYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236963;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=Xbxp11rrTbpwAszChyyM6WhiSeh+468dev3Wuk9t6q4=;
+	b=X3JjWzzjMbSRcwAdQ2zfWzGkWm8qd6CpzLxZVGD/hrzTXaI2fq+XOetpljB58O/Sl6ye
+	 UUbYb4IYs+dXuAfBu8LjPwtGuWxSyUKBcMeAORXInC1Sw4mva0INArQrpjpbRf1ooyFKu
+	 3sJ1jpv0gTXh86aCvdC2WxEVdhe+AuCZW8tnehHG7xZqDaXhOPg7gppWcJlukveUZ+ahf
+	 UCzgHo5QCvX6bWxJpx7Qn+0f+XZ4+6y99ZMvWoOySuZCW/Pe+KbuFIYX6HakjnKd2So1r
+	 S/tjN38vWDo76QQR0sHVnCj1kbFBllzO2dRjqRKerzgMDO5AkrTDYFeK5USU5D/A5WA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=dg6MhgYX;
-	arc=none smtp.remote-ip=115.124.28.77
-Received: from out28-77.mail.aliyun.com (out28-77.mail.aliyun.com [115.124.28.77])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=H+6gFBYp;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 829CB606A32E;
-	Mon, 14 Dec 2026 08:23:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 829CB606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B9E0606A685;
+	Mon, 14 Dec 2026 08:29:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B9E0606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=dg6MhgYX
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1797236593; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=snPGZkv6eqhJjeY9r5u6bnxOPZEIrQp0e8u/UYijl10=;
-	b=dg6MhgYXf9oB/+g8WWW9oK1JVgCB+5O98Q9RND+Kbtu3pknGhuS39YnliioPmFGgv5lMxpc6UlWV40Gt84DUsiMkcDIuHCr3o+ext6yBEnKqNFRoUnDMgR32ga+YgBjy2LQDbA/guGNjLV1kRSuOzw7gcvu4viPodEnmo6z0V+A=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07834268|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.00367224-0.00318045-0.993147;FP=13794200097784546738|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045038069;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kNLEjjg_1797236592;
-Received: from localhost(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kNLEjjg_1797236592 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Mon, 14 Dec 2026 16:23:13 +0800
-From: Guo Zihao <guozh23@xiaopeng.com>
-To: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>
-Cc: Andreas Larsson <andreas@gaisler.com>,
-	linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=H+6gFBYp
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70d3853b1;
+	Mon, 14 Dec 2026 16:29:19 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Patrice Chotard <patrice.chotard@foss.st.com>,
+	Linus Walleij <linusw@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-gpio@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 1/2] gpio: grgpio: compare the irqmap size with the number of entries used
-Date: Mon, 14 Dec 2026 16:23:11 +0800
-Message-ID: <20261214082312.3537528-1-guozh23@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+Subject: [PATCH] pinctrl: st: install the irq mux handler after the GPIO banks
+Date: Mon, 14 Dec 2026 16:29:19 +0800
+Message-ID: <20261214082919.2497310-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -63,54 +57,65 @@ List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa273abaa3003a1kunm430e8cfc190262
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaShlIVktLS05NTEhLGUtJGlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=H+6gFBYpH7J/wv1u6S85tWbuoMBxMMHAfj3jmgBcmo84IcyebvlXgvd2FgFY+oXYrM57k2ILuWlPkxMhMuSAEyl1n9on5gBJZ3/rd3H+VCWNz9OzGUvKayXMtDMWuRuI0PmxDjCi9xXc/JT3FG3Qo1U71ewXho95FJB8vsn8RWI=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=Xbxp11rrTbpwAszChyyM6WhiSeh+468dev3Wuk9t6q4=;
+	h=date:mime-version:subject:message-id:from;
 
-grgpio_probe() reads the irqmap property and checks its length against the
-lines of the chip:
+st_pctl_probe_dt() installs st_gpio_irqmux_handler() for the shared
+GPIO interrupt before the loop that maps each bank and initializes its
+lock, and irq_set_chained_handler_and_data() activates the parent
+interrupt before returning.  A bank interrupt left pending by the
+firmware then runs __gpio_irq_handler() with a NULL bank base and a
+zeroed lock, and the fault in hard IRQ context panics the kernel.
 
-	irqmap = (s32 *)of_get_property(np, "irqmap", &size);
-	if (irqmap) {
-		if (size < gc->ngpio) {
+Install the handler after all GPIO banks have been registered.
 
-size is the length of the property in bytes, while ngpio counts entries,
-and each entry is 32 bit wide.  A property that holds at least one byte
-per line but fewer than four passes the check, and the loop that follows
-reads irqmap[i] for every line, past the end of the property.  The values
-read this way are used as interrupt indices.
-
-Compare the property length against the size the entries occupy.
-
-A userspace copy of the probe, given an eight-byte irqmap property for a
-chip with eight lines, is reported by AddressSanitizer:
-
-  ERROR: AddressSanitizer: heap-buffer-overflow
-  READ of size 4
-  0 bytes to the right of 8-byte region
-
-Fixes: 08ffb2229faf ("gpio: grgpio: Add irq support")
+Fixes: 727b0f71a56d ("pinctrl: st: Add Interrupt support")
 Cc: stable@vger.kernel.org
-Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
-Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/gpio/gpio-grgpio.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpio/gpio-grgpio.c b/drivers/gpio/gpio-grgpio.c
-index e4fa84e22726..82d9c70fd563 100644
---- a/drivers/gpio/gpio-grgpio.c
-+++ b/drivers/gpio/gpio-grgpio.c
-@@ -387,10 +387,10 @@ static int grgpio_probe(struct platform_device *ofdev)
- 	 */
- 	irqmap = (s32 *)of_get_property(np, "irqmap", &size);
- 	if (irqmap) {
--		if (size < gc->ngpio) {
-+		if (size < gc->ngpio * (int)sizeof(*irqmap)) {
- 			dev_err(dev,
- 				"irqmap shorter than ngpio (%d < %d)\n",
--				size, gc->ngpio);
-+				size, gc->ngpio * (int)sizeof(*irqmap));
- 			return -EINVAL;
+Compile-tested (default and W=1) with the patch on v7.3
+(c03c1a14507d); the patched object builds without new warnings.  The
+patch applies to v7.4-rc6 (292ac9b693fa) and to the master snapshot
+b3b75d4f18c4.  No runtime test was possible: the driver is built-in
+only and needs an STiH407 device tree, which the x86 test kernels do
+not have.  checkpatch --strict is clean.
+
+ drivers/pinctrl/pinctrl-st.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/pinctrl/pinctrl-st.c b/drivers/pinctrl/pinctrl-st.c
+index 8ce88e591f47..f82acf54e309 100644
+--- a/drivers/pinctrl/pinctrl-st.c
++++ b/drivers/pinctrl/pinctrl-st.c
+@@ -1621,9 +1621,6 @@ static int st_pctl_probe_dt(struct platform_device *pdev,
+ 		info->irqmux_base = devm_platform_ioremap_resource_byname(pdev, "irqmux");
+ 		if (IS_ERR(info->irqmux_base))
+ 			return PTR_ERR(info->irqmux_base);
+-
+-		irq_set_chained_handler_and_data(irq, st_gpio_irqmux_handler,
+-						 info);
+ 	}
+ 
+ 	pctl_desc->npins = info->nbanks * ST_GPIO_PINS_PER_BANK;
+@@ -1667,6 +1664,10 @@ static int st_pctl_probe_dt(struct platform_device *pdev,
  		}
+ 	}
+ 
++	if (irq > 0)
++		irq_set_chained_handler_and_data(irq, st_gpio_irqmux_handler,
++						 info);
++
+ 	return 0;
+ }
  
 -- 
-2.50.1
-
+2.43.0
