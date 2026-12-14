@@ -1,52 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236963;
-	b=XDp5QB5ItpC50g7p6tVxPZSWc1LnsyldfICFm4rnW2SJzlxtsyA6ksNb4d0HuxXJeuE8
-	 5pYaUAAoDoqNgzrXJ3p/Ab3YiKQZMhVp4Dz0Sd5Z0H0DqHqLhgzpoth0FSEwq6QZLfOMZ
-	 Jc2RKtls9RhUwodXf4GZqoH2W1lzH+Z4dsDyrCzGRUPVg83QhmSM4dd2NjHBKyKk+pwBb
-	 myv3wg4VuvQLxXujKwLTpY0bRub8VOx6MHGVgoQq0deYIPGnZmjpZGi3y1TTGFgGQDqxe
-	 XRfJCViG+6g+Db+6vN3AN6btAmSTbsRXF8cqmtpqYr2iTVAjfO52X3wgWkDYQ4N0CkQ==
+	t=1797237625;
+	b=cBfZcXr+qNw1nBNEmVNSgUoKbsj0Nn/N1P/Ycwrs45sXcnbAjHcW1zptWzrGwt/8iigr
+	 zIg5G/+2A5x8FQPHf0vtYxhj0AxPjhb9H4hTvZw02enPtXyd479AyQN4JPUx7joQ1GFFr
+	 ryqpGUx8ckUbk4MXQkaf21f8XD9pAJkeeXwDLEomDFgwHCh9qbKFNGZJOHPYT1IlmXyeV
+	 4iUHsZKlF+tgR2GSnBMRXwwpEgWQyMBrEvt+EvLqCHxeX98SU0FZDPYkp1W9R3kWti9+C
+	 9QwCXFtB8BxUzF7xdDtO+ASMxFSVE57hv4IsuRPWvkA7NpHfQjAkT1D227FfP7TGS6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236963;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=Xbxp11rrTbpwAszChyyM6WhiSeh+468dev3Wuk9t6q4=;
-	b=X3JjWzzjMbSRcwAdQ2zfWzGkWm8qd6CpzLxZVGD/hrzTXaI2fq+XOetpljB58O/Sl6ye
-	 UUbYb4IYs+dXuAfBu8LjPwtGuWxSyUKBcMeAORXInC1Sw4mva0INArQrpjpbRf1ooyFKu
-	 3sJ1jpv0gTXh86aCvdC2WxEVdhe+AuCZW8tnehHG7xZqDaXhOPg7gppWcJlukveUZ+ahf
-	 UCzgHo5QCvX6bWxJpx7Qn+0f+XZ4+6y99ZMvWoOySuZCW/Pe+KbuFIYX6HakjnKd2So1r
-	 S/tjN38vWDo76QQR0sHVnCj1kbFBllzO2dRjqRKerzgMDO5AkrTDYFeK5USU5D/A5WA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237625;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ogywZF8nLD2w6wAGaxDvdBgPcq5Dt+5rI6UEnhlO24Q=;
+	b=Z21xtFdSCuew4hELTRqdIMAa8tVoI/hFTSjZn0531wC2I6B1/p2A0OrVnQ21fmB/io9g
+	 QXo+1ib7Cxn40/+qjwdEKr6pXfyTg2ehTnfWc15hZejhef7U6/Pmstlck1O89+FuJkcHY
+	 DukGSZfe2vP6/U+O/N47lnsZX2Hs9XDMxD/b9+zutLQNo5AGEWx2jDkzzXrLtDawmGkLC
+	 iGb2GyS5dh4QUUO2uXp2YB66JytvE1cTrNet28HVW+6J9HDQCaAMpZqtqn+pxEr5fFno/
+	 ZiOT4W+iK8JNUS3D202ZVCuerYol5L2txELXHWTvZxjT2ybZArOx9meKR/sCy5ccgyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=H+6gFBYp;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IoyPSFwM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B9E0606A685;
-	Mon, 14 Dec 2026 08:29:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B9E0606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91279606A329
+	for <linux-gpio@vger.kernel.org>; Mon, 14 Dec 2026 08:40:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=H+6gFBYp
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70d3853b1;
-	Mon, 14 Dec 2026 16:29:19 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Patrice Chotard <patrice.chotard@foss.st.com>,
-	Linus Walleij <linusw@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-gpio@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] pinctrl: st: install the irq mux handler after the GPIO banks
-Date: Mon, 14 Dec 2026 16:29:19 +0800
-Message-ID: <20261214082919.2497310-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IoyPSFwM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25D511F00936;
+	Mon, 14 Dec 2026 08:40:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797237625;
+	bh=ogywZF8nLD2w6wAGaxDvdBgPcq5Dt+5rI6UEnhlO24Q=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=IoyPSFwMNj8u9Qax1iJJU+5P4zafPoEtlOHlNc73vqKbiZZtW9MD5nIsM0LSsVqqZ
+	 oqAOVT0Cbyqs7tHa7rQoTwFZTio1VUNbc7jicdwH6j6TmCo3AwTxFNgxRl+LGwjzEF
+	 t/728jXgI5vFTDzJOIUQbg/87m/5I5oahBPPbKS+eQNF3BMENK3BCuOeuRb2siQWsL
+	 quwDm711wIaZ72bKa4H4ATP0+GhUqvnHpBg17eJavN7AyV0fQP6KH/TScFaSmdCfJq
+	 YY0nqJHt9vacCKO2S5iHokfGrguM1oUYZnZwUkdrnwZ38sNMFQd0XSko1ynbpIAnR9
+	 kZukWO7BVxfSw==
+Message-ID: <sashiko-outbox-268135@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] pinctrl: st: install the irq mux handler after the GPIO
+ banks
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yuanfu Xie" <yuanfuxie@stu.pku.edu.cn>, linux-gpio@vger.kernel.org
+In-Reply-To: <20261214082919.2497310-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261214082919.2497310-1-yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -56,66 +59,63 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa273abaa3003a1kunm430e8cfc190262
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaShlIVktLS05NTEhLGUtJGlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=H+6gFBYpH7J/wv1u6S85tWbuoMBxMMHAfj3jmgBcmo84IcyebvlXgvd2FgFY+oXYrM57k2ILuWlPkxMhMuSAEyl1n9on5gBJZ3/rd3H+VCWNz9OzGUvKayXMtDMWuRuI0PmxDjCi9xXc/JT3FG3Qo1U71ewXho95FJB8vsn8RWI=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=Xbxp11rrTbpwAszChyyM6WhiSeh+468dev3Wuk9t6q4=;
-	h=date:mime-version:subject:message-id:from;
+Date: Mon, 14 Dec 2026 08:40:24 +0000
 
-st_pctl_probe_dt() installs st_gpio_irqmux_handler() for the shared
-GPIO interrupt before the loop that maps each bank and initializes its
-lock, and irq_set_chained_handler_and_data() activates the parent
-interrupt before returning.  A bank interrupt left pending by the
-firmware then runs __gpio_irq_handler() with a NULL bank base and a
-zeroed lock, and the fault in hard IRQ context panics the kernel.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] pinctrl: st: unmasked REG_PIO_PMASK hangs __gpio_irq_handler()
+  on probe
+--
 
-Install the handler after all GPIO banks have been registered.
+commit b26d5a48bd8e3da2c72650cada94fd9a3b346b77
+Author: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
-Fixes: 727b0f71a56d ("pinctrl: st: Add Interrupt support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
+pinctrl: st: install the irq mux handler after the GPIO banks
 
-Compile-tested (default and W=1) with the patch on v7.3
-(c03c1a14507d); the patched object builds without new warnings.  The
-patch applies to v7.4-rc6 (292ac9b693fa) and to the master snapshot
-b3b75d4f18c4.  No runtime test was possible: the driver is built-in
-only and needs an STiH407 device tree, which the x86 test kernels do
-not have.  checkpatch --strict is clean.
+This commit moves the irq_set_chained_handler_and_data() call for the
+shared GPIO irqmux interrupt to the end of st_pctl_probe_dt(), after all
+GPIO banks have been registered.
 
- drivers/pinctrl/pinctrl-st.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+> diff --git a/drivers/pinctrl/pinctrl-st.c b/drivers/pinctrl/pinctrl-st.c
+> index dc23599764e2b..7890356b35874 100644
+> --- a/drivers/pinctrl/pinctrl-st.c
+> +++ b/drivers/pinctrl/pinctrl-st.c
 
-diff --git a/drivers/pinctrl/pinctrl-st.c b/drivers/pinctrl/pinctrl-st.c
-index 8ce88e591f47..f82acf54e309 100644
---- a/drivers/pinctrl/pinctrl-st.c
-+++ b/drivers/pinctrl/pinctrl-st.c
-@@ -1621,9 +1621,6 @@ static int st_pctl_probe_dt(struct platform_device *pdev,
- 		info->irqmux_base = devm_platform_ioremap_resource_byname(pdev, "irqmux");
- 		if (IS_ERR(info->irqmux_base))
- 			return PTR_ERR(info->irqmux_base);
--
--		irq_set_chained_handler_and_data(irq, st_gpio_irqmux_handler,
--						 info);
- 	}
- 
- 	pctl_desc->npins = info->nbanks * ST_GPIO_PINS_PER_BANK;
-@@ -1667,6 +1664,10 @@ static int st_pctl_probe_dt(struct platform_device *pdev,
- 		}
- 	}
- 
-+	if (irq > 0)
-+		irq_set_chained_handler_and_data(irq, st_gpio_irqmux_handler,
-+						 info);
-+
- 	return 0;
- }
- 
--- 
-2.43.0
+[ ... ]
+
+> @@ -1667,6 +1664,10 @@ static int st_pctl_probe_dt(struct platform_device=
+ *pdev,
+>  		}
+>  	}
+> =20
+> +	if (irq > 0)
+> +		irq_set_chained_handler_and_data(irq, st_gpio_irqmux_handler,
+> +						 info);
+> +
+>  	return 0;
+>  }
+
+[Severity: High]
+Can activating the parent irqmux interrupt here still hang the CPU if
+firmware left a GPIO interrupt unmasked in REG_PIO_PMASK?
+
+Neither st_gpiolib_register_bank() nor st_pctl_probe_dt() clears
+REG_PIO_PMASK after mapping bank->base, and girq->init_hw is not set.
+If firmware leaves a bank interrupt pending, activating the
+level-triggered parent IRQ runs st_gpio_irqmux_handler() immediately.
+
+In __gpio_irq_handler(), bank->irq_edge_conf is zero so REG_PIO_PCOMP is
+never updated, and generic_handle_domain_irq() cannot mask the interrupt
+when no child handler is installed (and bank->gpio_chip.irq.domain is
+NULL for irqmux banks).
+
+Because nothing clears REG_PIO_PMASK and the return value of
+generic_handle_domain_irq() is ignored, active_irqs stays non-zero and
+the unbounded for (;;) loop spins forever in hard IRQ context.
+
+Clearing REG_PIO_PMASK via REG_PIO_CLR_PMASK in st_gpiolib_register_bank()
+(or via girq->init_hw) before enabling interrupts would avoid this lockup.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214082919.2497=
+310-1-yuanfuxie@stu.pku.edu.cn?part=3D1
