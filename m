@@ -1,56 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797240419;
-	b=dxnld9wyn3fybZo78UF8vrDnZ5AOTN17Ur/PsEyFreHmgB+4iihU0dIjTtMrz0Gue1B7
-	 87ODOGrWxK1t9UixBPsARf0gcDeXBvs1skE0ChSyGu3oe4Se7wdqJ8p7fWCSLl00CIoZH
-	 GDwM0ZLMgHe6XFtkDi9HO5JzkMqIdJa9Y8KRrEyQQSvRR3qbHWdqn0Xq0dbP4NJBjbt9m
-	 AX1JP+V4vtCnZQrNlEyHFWsFp/7/h0BpsFd791A+79T1U2U2f0pW8EUME72Ga8dcRO/p2
-	 tOHkRQ0cQn+aa+DA2JXpSXP1rccukOoW8tdCHWxHkaBjS7rINvqxRzVFZ1BSYhESBlw==
+	t=1797241143;
+	b=nKmjV2KrE7LYkpOqfuMzq1uR2jCSMe0qzflpxmtL46h90vebtuzR3TxTVCOThFqgv747
+	 MzkWQ3OzMUjAIlBaqqF3IQ26hsxmL1tXdsRuRzQlHZP6TSVWYU8nPLnvMX3JZZ2ppAoeN
+	 uG0uongcRMbV9UomOlV7FpDKMFTTNgGijT1R/iBk731PKWmjihHIDOpbAvKC7wtC7d5ny
+	 2UVd+UN0RqA36/E4xw1BA+r466SLN/Kdk27/ReX6RCxWZctehLlb0A0lYJNkvyVQhZt+N
+	 SWw+cSSEEPrfdpEOz8+kLgleU/TMWstk6ocvLkvVhdvMJIQyOiAOVH3jeshokvwlclw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240419;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5WfSCPPaMA6cvBeZoSfteRvQrqqiTAv+uY4WFCPjOyY=;
-	b=FW/QRL09VEpaF8ljYN6KYagZi/36XUSVFK+/rIodPed2EwwgPRyjdZooodLCl3Ajzi8I
-	 kelc3yCqmrj7PwPKbm3RvXxJt9yjBDGkpR4lIFAoy9715mPShfrB7eSK9Tt3vQkCyA1hb
-	 9ybsWE9cXXILJOoWYBAgSRMGKZz4VhuIVPE4C/3vr71Mcm9FwVgMXBtjlB0qpFdosRu0l
-	 a1FiKLJ2fQh04c9K/nUPGxYx0X5tVjp4O/gvmtLneEaZ82GdC8ZMTGmu6PwbdajzNXTZQ
-	 sVSA2Bra17s5c55gkVSK66Qoycg0+Lat9jhUG0DVo2IQtVUgwjDLo5T637GrxeXM/ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241143;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=IWIYn2NcUGbN0kND5A36lCsCEorIDNVRL/b23Ass0Fc=;
+	b=gQUPWBHuTOCpZb8O7Fp+yTJGf9N0mUsnYPrKooKTqf2MJNHzMk7pciHLvsSA/ja795tm
+	 usC5BdJYHXLw1Z+E282el0gQOWCdo7GgBmygFClFF2NkMWIw8+avvH3vqAphXgJSAwqIh
+	 axskkvIc9znb5CsF9s/EbIpj8aO8lyD6cjuzfmmQjeh2qZ6LtF7qGINwERMyYKULy00A5
+	 JE1QNy7PrcStAk+lOoLLeo2l7bG0GrarNczo60HMeovR7KEvyymj5zJPTreY7qHqmN+wG
+	 2dYZQPlaSHObq/D78aoJELC6OozuVPKJZ6JJzZmm6K6ZhzC40qOdVGaWpCFS9dDmoSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RbOm50Xj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=cS61bDHF;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E3032606A330;
-	Mon, 14 Dec 2026 09:26:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C888A606A31D;
+	Mon, 14 Dec 2026 09:39:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C888A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RbOm50Xj
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id DF8381F01563;
-	Mon, 14 Dec 2026 09:26:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797240418;
-	bh=5WfSCPPaMA6cvBeZoSfteRvQrqqiTAv+uY4WFCPjOyY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RbOm50XjV/mCMOrssX6T4UmsS8k6sFCpl3gqkjB4zdQB/WCgLiLaZ64drz+Kb2iPk
-	 +1onGwFzcrTuHJHb/Gceu2lFREyU7rEnlpugUIWQ68EaKqQgc78YQFi1VbFsLSZafU
-	 9TgkGOgJ4pyQ8DpphN5JjFXsWGmEgJ6Y6jegJBDqKdFj62n0iGSJxXJKwOqhZWN1Ur
-	 PpPLhMVAWXY3ZmvaP3CibYNgskZ1N+rqS/29XQe05wXeQcRZGNJOkSwMknsstc8EBB
-	 UnnmwnxmWq6CpuWM9PGJVDKE9FUWXbUeapCvjdyOZp7hRLSGzJ5ns/mcILrUgGzatQ
-	 SjNNHal7rW8Bg==
-Date: Mon, 14 Dec 2026 10:26:55 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=cS61bDHF
+Received: from killaraus.ideasonboard.com (p7838222-ipoefx.ipoe.ocn.ne.jp [123.225.39.221])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 271CAC59;
+	Mon, 14 Dec 2026 10:36:11 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1797240972;
+	bh=FXI37JUcm8biHgQV0LjUwQ0/KNRv0CuMNMWBW+nDHt4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=cS61bDHFpk79ogWb5t9XKc5yRJyVirzMzZ1YSdTyrTd/Em1yDa9g4FWy+r/t48eDm
+	 26uFYkc619vbQoIFknOMpqIDuiveHhxOH+aoWZ1N3SZS1e4fm+l1KWsazzIn/p2v9c
+	 7YeSveEckH654EMGlMtzEZQpQ76mFN1tUcHiqR0E=
+Date: Mon, 14 Dec 2026 18:38:56 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 To: Johan Hovold <johan@kernel.org>
-Cc: Danilo Krummrich <dakr@kernel.org>, Tzung-Bi Shih <tzungbi@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Linus Walleij <linusw@kernel.org>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	linux-gpio@vger.kernel.org, Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
+Cc: Danilo Krummrich <dakr@kernel.org>, Tzung-Bi Shih <tzungbi@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>, driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
 	Jason Gunthorpe <jgg@nvidia.com>
 Subject: Re: [PATCH v17 0/4] drivers/base: Introduce revocable
-Message-ID: <o44bwhvbto43oxf4zwhs3lpedvp3y7gnrgq3tlwzfbjwass4hq@4nairyvn4slj>
+Message-ID: <20261214093856.GI2111496@killaraus.ideasonboard.com>
 References: <20261207033612.161242-1-tzungbi@kernel.org>
  <DNJX5S13KZMP.14QF81CT8YGMG@kernel.org>
  <ax-fTqnkq-EmLz3d@hovoldconsulting.com>
@@ -63,7 +71,7 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 In-Reply-To: <ax-fTqnkq-EmLz3d@hovoldconsulting.com>
 
@@ -92,14 +100,12 @@ On Mon, Dec 14, 2026 at 08:48:30AM +0100, Johan Hovold wrote:
 > has changed on that front since the updated interface. If the impression
 > was that this is not going to go anywhere, that may explain why people
 > haven't really paid attention to this yet.
->
 
-I'm mostly fine with this, and I think I had left an R-b before under
-patch 1 but Tzung-Bi must have dropped it due to changes and I never got
-around to re-reviewing it in detail.
+For anything exposed to userspace, I think this API is a bad idea. And I
+still haven't heard any convincing explanation why it would be better
+than proper reference counting at the cdev level.
 
-I'd like to give the GPIO part some time in next so it's too late for it
-to make v7.5. For the core part: I'm fine either way, whether it goes
-upstream now or if it gets on an immutable branch next cycle.
+-- 
+Regards,
 
-Bart
+Laurent Pinchart
