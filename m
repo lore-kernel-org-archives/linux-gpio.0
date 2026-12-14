@@ -1,96 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797225806;
-	b=aS/3Mm8f/cGkmPMObTFAH0jwNMukOZq/pQ5DGqrD75FqxJ5J1ddgb/vLI9z/9GGslkU0
-	 kBxOgreJCpGMUoA8svejp7uosuoov6mRZ/NInPyO7LdXHw/XfLXcr+Ffx7wMJQvT288CN
-	 3/FdvRBPeb9RaJGPm+6t9bnKcDD2K1PfDnCHhf+TgwmTpIPCEaxlnuTSXyqkJYU+HGL0y
-	 MxDHXmrIbqf2xgSH1lalp6yYGnwXhtDcJMObZaEkFUzUjbj/S//aNPY3HTwcMMgpxhhZ0
-	 4U/FSiqDZ45iL0PnaR5v/oYW6DovZ7qXUyegyZFw1d8Nkau+Z7knNnfrlJqnsZ81zBw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797225806;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=kbMlNoN7wf9uCjfqBIwqdpmLd/WQ3GCuYnKk+H/sgEc=;
-	b=KI4sXfpx6zo3CAmHZweOWSp1BbCxepjfWvMsYrA415vl23X2SVsN1ktzPTvzUrmgJRI8
-	 E4xctZQvfo0itkdWXIyBJbj4BTx3up18Tv0mzWfQu2zWlZS2ZL9wK6b2cyYNGj3wz/PYE
-	 bfOMvqaukG3jl1IqDR6na10+NAw22tFepp3rbARrvvfXY3lT/jc0C3lHkRe5gU5X4+lWU
-	 UlBHbZCzJQI/NGvDTBSsYFQvOaURd4/0Mo7jqJryhKzS2bRtaTITJ0VxILHYi+8Elg8Y2
-	 xVLwdBZRGNJ5+sNKrURiK1LNLQ1hLc4Pmk0JyvYZyIFKj7kh3uTep9oFX07H/UoSCtQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=J99VTVi1;
-	arc=none smtp.remote-ip=209.85.215.174
-Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797232088;
+	b=BYshvEH/EW/hdJ7gYxQSXd6sP2RcemDgohnBRBduP9Wp9hHy5FY6PGhHOJtSXJfjRYzG
+	 PjLC8V7GIh7O6NNXXsrMG59hn39FludjkidltrPRL+1sG65iW//ewfAesqQJ7N10HxCag
+	 JqZhaaqvi40xnomnsupw9fQ5jcPP6wHUxSoMnqicp6D0PLXzClCn/y20SgZr3I4ZfEOKZ
+	 Q4pq7JhXpwkvgFl42XSbT8yV2yuPqO6insqnaXYE0nnRiLzSgVYiw8NKQ4LQ8xpvLLvm5
+	 c60QystAMNiW+6uusuVqltVuQQZWzATyAyhJaw9DoZepTqKtNrQfR5x9FpYx2d5JWkw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797232088;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=seU0Kg95CjnWPdlTmOJwO2rbHA4w9yG02AfZtD41YiM=;
+	b=uk0aD8zUleEEDY+Is0sx+eDqffmq3F4RjecEjxd7UV+RoYDyFdVgfUTqQPAeIxIHxNBI
+	 LIh5LD8FQ9h26Z896hWYHGZ0eAxOoytHazXvrZWwCqEN73Y+ol9D2Cmcjge94bxhDBs3g
+	 Z0+fJmeUMpdzqIwQioQYM81WqFGuvG9t5jILiUqVnwXdtCRCaiifdZcQOw6Q2gn5oxjMj
+	 +e+l6y6nSrDLXB1DHW1xcdPsJLn56I9dDAMQSgKTKM6TUlyaIFAWQB3rogKP2cwiqJChg
+	 bsqaHnQ/HbZdTwsH6H2/SLwZjrVFGA7C2DKSq+EdF96haAHkZKCJ4nbXIW0pSeaWiCA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=inferno0230.in;
+	spf=pass smtp.mailfrom=inferno0230.in;
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=IMTrOOct;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
+Received: from sender-of-o53.zoho.in (sender-of-o53.zoho.in [103.117.158.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EE10606A329
-	for <linux-gpio@vger.kernel.org>; Mon, 14 Dec 2026 05:23:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EE10606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96743606A31D;
+	Mon, 14 Dec 2026 07:08:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96743606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=J99VTVi1
-Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-cd62c570b5dso1920862a12.2
-        for <linux-gpio@vger.kernel.org>; Sun, 13 Dec 2026 21:23:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797225805; x=1797830605; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=kbMlNoN7wf9uCjfqBIwqdpmLd/WQ3GCuYnKk+H/sgEc=;
-        b=J99VTVi13dgJ4Qpz7Q0WNLfoyXEpNSViyar4by5Moz7f4CtyFTDwMUnapj1NduFcI7
-         bss+TlbuJSeQp1rgOObTkrwz7TnJunH39vS0v3CJYAn1uHn9FBw4l/4+GbBZ5DsHnqVI
-         jNeqtv3srdGtgq/ngjUFDKLB9BVag1+lGEGHC+iLC8jJ6hhoyMSe3yD2Gxcl9i21f9m3
-         O8MuHEhDB6coOGuIfAVsAppHraf6RNA2sBEYD7BQO3XznrRhvpr6tvsDjTNuT+Ik5IDq
-         M71ElNZa3IhRPcvom4zmCkJ8O9s2T6jTfB/6FLVSwA3GUMBwkvLgTn7PPr8FcGXmfgl9
-         8Abw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797225805; x=1797830605;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kbMlNoN7wf9uCjfqBIwqdpmLd/WQ3GCuYnKk+H/sgEc=;
-        b=r/cLoY52qLlzYPab7LzALVxAnekAzE1JKaqwNija0SfOyW8K3Hd0nCv/a22U/si14o
-         pSDddbH8nZa8T7Mx7vgm3HW0oXy2Ujo5lMgAUvDWna3WyhQWe4oLSBZU5vY9RJjFVgV5
-         OqLW5/DMKiNDTajqLlDyNYceAeYy1hrUeHA8d82DEVS3rRsj+Pi5beKyFxjlsULniTZ+
-         9YGo/UL39T4LHFvrdd2YQfj29XRfnYjUX60WJjBH5j85+3UYE+50tu96JUeXFv0aSCp+
-         ufBzBgZ3rau7vMJHFDtZi1pY8ZXZRAe1thEa4A0e6XKe2Bpen9L66Gk72oIEZtaBaHB2
-         Vi+g==
-X-Forwarded-Encrypted: i=1; AL+hErFTNjqOFY7OsJA/65ziqRcakWPsS4vBzaOkFlIU8fj/g4MtuGu0YLJZVtc68Apro2UnA8LELZzQW/u5@vger.kernel.org
-X-Gm-Message-State: AB4q+uG9ru4i+CbryOoKPuM77MmhM6oOPExiWCOa4TMZuCjbwqNCVQTn
-	TjEHwVAPRNmWsMER3TXf3bA8u2XhyslZNr9kNgdrST/G3h5dHwkSzChSGk7xlh3uCcI=
-X-Gm-Gg: AZFdTZf5pjfIOCNkRNPI13K7+Nj+MMhl1s4zftyQh3HfM9MoR0yREMax3bPaY2qmtoA
-	tLGNH6dtrtmh/tGbUQoWHjQxts2KsFwTpsPP66QzC9NGvfIdrgwGuBgti8X2MFvgxOwD9WNoG21
-	hNeILRjcuhHhcxkF7J0e2XMmeyNjcZcEzE1mYY7DXvZ9cg7jWESNYFCekEGxdr6uUe5lXzP17d3
-	G816ZiYaLt7Zf+qGdNC1ZxKEfvtZzJDVoz/YPj3tmi4QfITTDdIZs0MZvXAGUsvYf4GLD8NSxUV
-	Ri7E3iw9PnMfK58NwbRdpiQp01+LRCh5722LhKPW7uYcDCBM3iwSfaDaALLQ3oIA17dXi8jLOis
-	Z2elBxfQRq+pU0F8s+KxVPiOUakCkIMnhAu30RF3lYa01jTikcGfPXwWWj8/n9GGe+GHECsqeJg
-	doRVHPFX29cwm7X4P5SRw4ye2EaAd6/uUZirDL/xGOolU36yZqqzmqtHujt1PKWNVOxghp2ijey
-	hjMWTXKNV9zUJT8jZcbBCmEdNuHU+uQDzRWo3Dhuyotj8Uuov7zYxwEU654N+r3CSGXPI+dt93l
-	oito9hdnYseLWv5OCx+zL3KmJOxyKQ==
-X-Received: by 2002:a17:90b:1cc7:b0:3b8:b73b:732e with SMTP id 98e67ed59e1d1-3b8ea0260a9mr4513753a91.51.1797225805198;
-        Sun, 13 Dec 2026 21:23:25 -0800 (PST)
-Received: from localhost ([122.172.83.31])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf508c5dsm15033803a91.15.2026.12.13.21.23.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 21:23:24 -0800 (PST)
-Date: Mon, 14 Dec 2026 10:53:21 +0530
-From: Viresh Kumar <viresh.kumar@linaro.org>
-To: Yuho Choi <oss.patchbox@gmail.com>
-Cc: "Enrico Weigelt, metux IT consult" <info@metux.net>,
-	Viresh Kumar <vireshk@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>, linux-gpio@vger.kernel.org,
-	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] gpio: virtio: use the virtqueue passed to the event
- callback
-Message-ID: <ax99SVob0x2cpCBE@vireshk-B250M-D3H>
-References: <20261213063656.1523948-2-oss.patchbox@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=IMTrOOct
+ARC-Seal: i=1; a=rsa-sha256; t=1797232062; cv=none; 
+	d=zohomail.in; s=zohoarc; 
+	b=Ht+7Mm1lo2OLUIBleptjOFbckv7g11UiDOh0ES3DPQ+jVv4WmFLy4bgaV0/Rk/GjKe4zZN4okkn03x/PonJjZ9r3cu2Enbb1VaiIbx6X4Xrn/SbZlIr2f0GcyMQ12WV1psg6ieolepeuLSK8ygiWKrQtlp7VFV4eQpayVmAGZXk=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
+	t=1797232062; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=seU0Kg95CjnWPdlTmOJwO2rbHA4w9yG02AfZtD41YiM=; 
+	b=DCp/d2h1Es22nqwCjiKSc8NsAYma+jlHRTmWAC8Qi2LXe0Idwlg8H0AChpcPj/zahp8YCX0W7NvQ8NWEMJzppkdBzOjpZN+gpf9Q8yHaSHzj6alUG4HB1c5ohWd6rEUJ3Jrm9mzUqaYThanu2Zd/cXAPYh7KN6QmBTjLkcpQhlI=
+ARC-Authentication-Results: i=1; mx.zohomail.in;
+	dkim=pass  header.i=inferno0230.in;
+	spf=pass  smtp.mailfrom=mail@inferno0230.in;
+	dmarc=pass header.from=<mail@inferno0230.in>
+DKIM-Signature: a=rsa-sha256; b=IMTrOOctv5LraQr0OQH77Uk/zRoIpKXGnI8MiPBRITqZg82vZOEsPHqTbkI0ayltphgUj8FwWx5i9bn8DvtoX9MAVqAxMLw2lTGX7vkvWTnwEB0Y/NLsbyH5f7qpLvcmSMrAQt2qWZVuctrJb1QgTdvfQgCz6LxitmPzYYdcPlU=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=seU0Kg95CjnWPdlTmOJwO2rbHA4w9yG02AfZtD41YiM=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 17972320603822.619993183456131;
+	Mon, 14 Dec 2026 12:37:40 +0530 (IST)
+From: Aditya Choudhury <mail@inferno0230.in>
+Subject: [PATCH 0/2] pinctrl: qcom: Add Camano TLMM support
+Date: Mon, 14 Dec 2026 07:06:19 +0000
+Message-Id: <20261214-camano-pinctrl-v1-0-f73c206b7553@inferno0230.in>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -100,23 +60,43 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213063656.1523948-2-oss.patchbox@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBBA0avIrDXRJkRcRSyqMxihpEUkTe+uW
+ L7F/wE8OSYPTRbA0cWeN5sg8wzMpO1IgjEZVKEqqaQURq/abmJnaw63iALrAUvS2CuEFO2OBr6
+ /Ydv99mc/kzneC8T4AMdBXkpyAAAA
+X-Change-ID: 20261211-camano-pinctrl-0d8fd5eadb2d
+To: Bartosz Golaszewski <brgl@kernel.org>, 
+ Bjorn Andersson <andersson@kernel.org>, Linus Walleij <linusw@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Aditya Choudhury <mail@inferno0230.in>
+X-Mailer: b4 0.15.2
+X-ZohoMailClient: External
 
-On 13-12-26, 06:36, Yuho Choi wrote:
-> virtio_gpio_event_vq() takes the virtqueue from vgpio->event_vq, which
-> virtio_gpio_alloc_vqs() sets only after virtio_find_vqs() returns, while
-> vdev->priv is already set.  A device that sends a used notification that
-> early (the spec forbids it before DRIVER_OK) makes the callback pass NULL
-> to virtqueue_get_buf() and crash the guest.
-> 
-> Use the virtqueue the callback is given, as virtio_gpio_request_vq() does.
-> 
-> Fixes: eff5cdd745a6 ("gpio: virtio: Add IRQ support")
-> Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+Add the Top Level Mode Multiplexer binding and pinctrl driver for the
+Qualcomm Camano SoC (e.g. SM7550).
 
-Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+Tested on the OnePlus Nord CE 4.
 
--- 
-viresh
+Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+---
+Aditya Choudhury (2):
+      dt-bindings: pinctrl: document the Camano Top Level Mode Multiplexer
+      pinctrl: qcom: Add Camano pinctrl driver
+
+ .../bindings/pinctrl/qcom,camano-tlmm.yaml         |  130 ++
+ drivers/pinctrl/qcom/Kconfig.msm                   |    9 +
+ drivers/pinctrl/qcom/Makefile                      |    1 +
+ drivers/pinctrl/qcom/pinctrl-camano.c              | 1461 ++++++++++++++++++++
+ 4 files changed, 1601 insertions(+)
+---
+base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+change-id: 20261211-camano-pinctrl-0d8fd5eadb2d
+
+Best regards,
+--  
+Aditya Choudhury <mail@inferno0230.in>
+
