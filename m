@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797238429;
-	b=t23dLPxN/ce7j2HrG5K3d2UxRs6zzJ2R3Tts+DqaM4mO8zpKxyEIcZBSLcl9jW4Zju00
-	 Lqm3w8ZMsUeMbRinNieYe4cVHZmSZNlNw254Vez+z6bAsigcXUJOjrtgFI56cvLVVyGl/
-	 sxVb5tw8ZuCgaFR0u+Q35JfDKeBwdaRr7T0H49n+ufASONnRxQh/KcIzLVKY1NOdCw4xs
-	 G0dtmf2Cq4o+rknUrYY9sLhEVOVmZjt85LSy9kIf84bdBdigVNFs1TH1+3w3/aGLUkcYt
-	 zC+zc+Kq5MDjkoURE2ewmvtpimrv7A3x0DRse8Tt2+i8J8Tew7FOFnTEZM11j7m5r4g==
+	t=1797239271;
+	b=KGEu+0b/5KDIO2sRFXeqAUvZK5sFaY9RasnwkDkrrRRXu7ZaWZSMzfY+iW/UiJe5hZR6
+	 /W1ucSgBC3KPbTq3GdTof6m5LNAoqh/QMvaFBih4s+Zq0UHk576jAS+9dKr6UNEih7RZo
+	 sn1s7Z31WI49zDB+duQxs1FVgiLELlGkxwsHiIzQozzxtXk0w5Xwa+59DBFP8qV8S7dfN
+	 zXL/h5anRMOQd0FR+Ca+P04Cgkcu+K53aUk27h6MZq6y+QBQk/jcgHz8aELXdk/aC0Feo
+	 WpqeFYAkQWz+gaOE6NLWmXEm3cMoFMmWNtMFze+GBUgT+8cBw4P7qLvW53Ff+ol9q0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797238429;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239271;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=6sZpZzf9LQOOiTIckfwQ58W2mP57UB7rquCzmLU2NAk=;
-	b=VZL625bSeu+nrAE6zfsyLkyoZgfpWB1Px7XvVULGBqeVzdYubUsCMsUEy67ZgNkWCheX
-	 XQaUPgAeqj5IXFxgGCH5rrNexVN1902MkO9nqzwpcgqmpOwrpz375y7zK+792GpfAuAqy
-	 ybYbEb3IEkunvbHGxf2ZrXUs6I2KErMnNgKna3IWCPDqov0uYN4lVS6nya5GdHmGdLKSK
-	 tapRJsfVsZwHpBZbfBaMpLndZQ4Dgzuu6YP6B+pBECwZhZQS4AxjLEtbhuKY4xDUy9W2n
-	 91cnj6suUJlIZjTpSRlETl92w02Zw18tuputVWH2OAl0cIXQ4bdtgwEXNmHrX4Dxo2Q==
+	bh=77YW2hhuQ5AvdIprT6cqIX981BgtT9MVOqa+9OSNVBw=;
+	b=zje5ZSoBreNrTJlMPMP36/EEjVIT7yjYT9FOuLRMVGd15uKjdMonyH//MC/sQepJNsIt
+	 W56xoeZoMnZwaQKqu8v9Ymv1DW57GIraSMwJMX0y181o1hsesNlZvjmzedh17BwdXn1IV
+	 n116btaFuu/Z3F8ZtTfepDMeKEjFDBmTum6zOmXlDbEGBJwP1dABUmkxLyPKeaSpvg5XL
+	 +PmZYEm1h6lXDwIjRG/PAhGxow3UBMOl4Rx8BlVgjqEiQk5pgpEOJq8HB/cHVxb+yJoIh
+	 LF/Xreha0B4/OcAMqZtHnSk8LfyneL/ETqKkCxeVhN8jlFt4IiZyrc+vX22Fk8NpP2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ftUfs32B;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kX92JTIa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id BBB36606A31D;
-	Mon, 14 Dec 2026 08:53:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E6B4606A329;
+	Mon, 14 Dec 2026 09:07:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ftUfs32B
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6F6811F01564;
-	Mon, 14 Dec 2026 08:53:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kX92JTIa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 688541F01566;
+	Mon, 14 Dec 2026 09:07:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797238429;
-	bh=6sZpZzf9LQOOiTIckfwQ58W2mP57UB7rquCzmLU2NAk=;
+	s=k20260515; t=1797239271;
+	bh=77YW2hhuQ5AvdIprT6cqIX981BgtT9MVOqa+9OSNVBw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ftUfs32BCqB2aDStEt3XUEW+4zT+qY8HaSDrTDYzW+VTm1zLBtxkDK6vbOaCG5Lr1
-	 pl5tVAZv7H9kKsXoFsfBDcmxQO5iw15lS7aQlwYjTTehXpifcE3eIDfzsCy+ymEVhD
-	 uqVEVToKkoDeMeFJcYmC9FPYjuBW/cNl9Ek5LWlwyvyPp0vGl6MoLdyEbsNgPCyoEL
-	 cV/70MRRtqPmNGTL5b+tTuNiXyF9AcZDvDWZMNGfSD9fwmF+A28Yr0IxdWmdsV+YUj
-	 XMYtIczEB8W8Ykws8qkfTM4Rd9BHDDYC0VcPzHPbSlxWvePpdp5O9Fxt/yPSmpKVf1
-	 qzeZSgPFpepTQ==
-Date: Mon, 14 Dec 2026 09:53:45 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: sashiko-reviews@lists.linux.dev, Anatoliy Oleinikov <admin@wizle.tech>, 
-	linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, linux-watchdog@vger.kernel.org, 
-	robh@kernel.org, conor+dt@kernel.org
-Subject: Re: [PATCH v2 2/2] watchdog: gpio: Support enable GPIOs
-Message-ID: <jlsx4j6522kmrbrygiq4h6mcm4y2rom7xombdpsgqmm23sv4e2@p6izmvujemxv>
-References: <20261211-gpio-wdt-enable-gpios-v2-0-1062e1611115@wizle.tech>
- <20261211-gpio-wdt-enable-gpios-v2-2-1062e1611115@wizle.tech>
- <sashiko-outbox-264157@kernel.org>
- <54b3b939-22e0-4a8c-ad0f-bac78a837878@roeck-us.net>
+	b=kX92JTIapskMF9fgIKHeMgPpWLEy83VyNBwZUyDVAPx06kxvg2vXwUAkDZGKSOYl1
+	 uHEoPa+JoCI/Q7iz48QWaLq3NMVBZFZaSXON5OzI1fgemZ9c/QViLCOVUKcQ//+ps0
+	 h7jLc6kpBRi+x9DytADY1dW0Rl80noYddVIUcuqasi22drj1k6v7k1Q0F2aXgWf4/5
+	 CCudDoZxDiIUmVdL0vyIyb5DnREPKvr8/P2Dxs9D7BUw3YAephESkbgwtsQi0BB0JA
+	 F1mjcZvJDjRf7ihNIYTJDXe10Zv0mf/hBLl506UYdIyZ0X6FBT9A2ulNmkcFO41ayQ
+	 xp2l6RluPRSxw==
+Date: Mon, 14 Dec 2026 10:07:48 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: Patrice Chotard <patrice.chotard@foss.st.com>, 
+	Linus Walleij <linusw@kernel.org>, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] pinctrl: st: install the irq mux handler after the GPIO
+ banks
+Message-ID: <20261214-fictional-inquisitive-chowchow-fa6876@quoll>
+References: <20261214082919.2497310-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -60,32 +58,64 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <54b3b939-22e0-4a8c-ad0f-bac78a837878@roeck-us.net>
+In-Reply-To: <20261214082919.2497310-1-yuanfuxie@stu.pku.edu.cn>
 
-On Fri, Dec 11, 2026 at 11:49:21AM -0800, Guenter Roeck wrote:
-> Hi,
+
+On Mon, 14 Dec 2026 16:29:19 +0800, Yuanfu Xie wrote:
+> st_pctl_probe_dt() installs st_gpio_irqmux_handler() for the shared
+> GPIO interrupt before the loop that maps each bank and initializes its
+> lock, and irq_set_chained_handler_and_data() activates the parent
+> interrupt before returning.  A bank interrupt left pending by the
+> firmware then runs __gpio_irq_handler() with a NULL bank base and a
+> zeroed lock, and the fault in hard IRQ context panics the kernel.
 > 
-> On 12/11/26 09:41, sashiko-bot@kernel.org wrote:
-> > Thank you for your contribution! Sashiko AI review found 4 potential
-> > issues to consider:
-> > - [High] watchdog: gpio: gpio_wdt_ping() re-arms enable-gpios and races
-> >    on reboot stop
-> > - [Medium] watchdog: gpio: gpio_wdt_set_enable() ignores GPIO errors and
-> >    caches state
+> Install the handler after all GPIO banks have been registered.
 > 
-> I am not much concerned about this one (almost all callers of
-> gpiod_set_value_cansleep() ignore the return value), but the other problems
-> look real to me. Please either fix or explain why the problems don't apply.
+> Fixes: 727b0f71a56d ("pinctrl: st: Add Interrupt support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> ---
+> 
+> Compile-tested (default and W=1) with the patch on v7.3
+> (c03c1a14507d); the patched object builds without new warnings.  The
+> patch applies to v7.4-rc6 (292ac9b693fa) and to the master snapshot
+> b3b75d4f18c4.  No runtime test was possible: the driver is built-in
+> only and needs an STiH407 device tree, which the x86 test kernels do
+> not have.  checkpatch --strict is clean.
+> 
+>  drivers/pinctrl/pinctrl-st.c | 7 ++++---
+>  1 file changed, 4 insertions(+), 3 deletions(-)
 > 
 
-Most of the callers of gpiod_set_value_cansleep() ignore the return
-value because it (and its variants) used to not return int before commit
-8ce258f62f90 ("gpiolib: make value setters have return values") and it's
-not feasible to convert all the existing callers tree-wide.
+You sent multiple independent patches, to multiple independent
+subsystems. The amount of these patches clearly suggest this was
+AI generated and most likely not tested.
 
-All new users very much *should* check the return value so sashiko is
-right.
+More importantly, you sent all this work without properly organizing
+relevant patches into patchsets. This makes reviewing difficult
+and might cause multiple reviewers to address the same issue.
+Replying to the entire set is impossible and requires handling each
+patch independently, instead of applying or discarding the set.
+Maintainers also won't see the bigger picture of your work. Quite
+worrying.
 
-Bart
+Please read kernel documentation BEFORE posting more work. It will
+explain you how to identify subsystems, how to organize your work per
+subsystem (so a patchset grouping multiple patches with a short cover
+letter), how to document the issue discovery method and what was
+or was not tested.
+
+It looks like you are doing the same approach as infamous last try from vulab.
+To remind: some maintainers marked everything from vulab as spam. Lesson to
+learn for you (my expectation was that you should NOT repeat known and obvious
+mistakes, but clearly doing any homework before posting thousands of emails is
+too much to ask).
+
+Best regards,
+Krzysztof
+
+
+
+
