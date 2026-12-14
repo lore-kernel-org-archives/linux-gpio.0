@@ -1,67 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797241143;
-	b=nKmjV2KrE7LYkpOqfuMzq1uR2jCSMe0qzflpxmtL46h90vebtuzR3TxTVCOThFqgv747
-	 MzkWQ3OzMUjAIlBaqqF3IQ26hsxmL1tXdsRuRzQlHZP6TSVWYU8nPLnvMX3JZZ2ppAoeN
-	 uG0uongcRMbV9UomOlV7FpDKMFTTNgGijT1R/iBk731PKWmjihHIDOpbAvKC7wtC7d5ny
-	 2UVd+UN0RqA36/E4xw1BA+r466SLN/Kdk27/ReX6RCxWZctehLlb0A0lYJNkvyVQhZt+N
-	 SWw+cSSEEPrfdpEOz8+kLgleU/TMWstk6ocvLkvVhdvMJIQyOiAOVH3jeshokvwlclw==
+	t=1797241192;
+	b=WKAORJ0jl4isdNYL/PZv39rxc6Pqy3WeFE3PsPDDXPgDtxI0OvKObsQN7LBxfVm0gMeX
+	 TR5u+N2zuys1oeOZ4YIUQwGKHsNN3ClCkGP9h4/TaDTjAlxrS4ZpHT2qktAYGyyOsLqqt
+	 Djk0/tvDXqmpr4rFTIwXZBieHO2ijnEE2OAOLnd3yZY3ao++g2tRL9VLe1VISzuSXWFaJ
+	 G1wgOFzGEnMDCWGjQaxTRoUz3Epy33QNXTBzg04YsEnCv5G870xNxBKc0+32RybkWV1BK
+	 6nqrs3Eo1dxjRz323ptunHc48gsgwCC6WEXb4M0wBag4LSG2rzlrE+6TAgDRjrOigKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797241143;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=IWIYn2NcUGbN0kND5A36lCsCEorIDNVRL/b23Ass0Fc=;
-	b=gQUPWBHuTOCpZb8O7Fp+yTJGf9N0mUsnYPrKooKTqf2MJNHzMk7pciHLvsSA/ja795tm
-	 usC5BdJYHXLw1Z+E282el0gQOWCdo7GgBmygFClFF2NkMWIw8+avvH3vqAphXgJSAwqIh
-	 axskkvIc9znb5CsF9s/EbIpj8aO8lyD6cjuzfmmQjeh2qZ6LtF7qGINwERMyYKULy00A5
-	 JE1QNy7PrcStAk+lOoLLeo2l7bG0GrarNczo60HMeovR7KEvyymj5zJPTreY7qHqmN+wG
-	 2dYZQPlaSHObq/D78aoJELC6OozuVPKJZ6JJzZmm6K6ZhzC40qOdVGaWpCFS9dDmoSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241192;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=hE0vfeo7UXKbYHtOIJNCB1UKPBTqLMjTJ4ba4PopjhA=;
+	b=RpWBz3ObjG7DW4On7WUrV/HWgkTPpJkSkWQWoq1G4uMzl7bBxo/k48P6vPs99yOC/7cG
+	 GtZs8+MLoeFZiKtCndzUaN/jv+9FSfcznkY88ngE7+KTNxBUpL2sguuM6s/tIYQNPrRb3
+	 All922opAtOKxIlRC4YZTaLjXXGfs5TeqS0yvhLS1NW2lCJYS6RhH7tUx9GdG51oPZois
+	 xPm7PzKdYYmosv7gEEhIVkzeZ4m9VFn0e82DmSsjbBKZvWiyfZDiPyHfDr9ZOra/Aeo7F
+	 r3YAqjy5TF1dXQ5eWNEGCgM3xKyOR8SEdONd8QrtrEtJ7K8JKrPg621RoOF5cZ+GjpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=cS61bDHF;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zt0DZOQc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C888A606A31D;
-	Mon, 14 Dec 2026 09:39:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C888A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00C9C606A695
+	for <linux-gpio@vger.kernel.org>; Mon, 14 Dec 2026 09:39:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=cS61bDHF
-Received: from killaraus.ideasonboard.com (p7838222-ipoefx.ipoe.ocn.ne.jp [123.225.39.221])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 271CAC59;
-	Mon, 14 Dec 2026 10:36:11 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797240972;
-	bh=FXI37JUcm8biHgQV0LjUwQ0/KNRv0CuMNMWBW+nDHt4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=cS61bDHFpk79ogWb5t9XKc5yRJyVirzMzZ1YSdTyrTd/Em1yDa9g4FWy+r/t48eDm
-	 26uFYkc619vbQoIFknOMpqIDuiveHhxOH+aoWZ1N3SZS1e4fm+l1KWsazzIn/p2v9c
-	 7YeSveEckH654EMGlMtzEZQpQ76mFN1tUcHiqR0E=
-Date: Mon, 14 Dec 2026 18:38:56 +0900
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Johan Hovold <johan@kernel.org>
-Cc: Danilo Krummrich <dakr@kernel.org>, Tzung-Bi Shih <tzungbi@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zt0DZOQc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2257E1F00936;
+	Mon, 14 Dec 2026 09:39:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797241191;
+	bh=hE0vfeo7UXKbYHtOIJNCB1UKPBTqLMjTJ4ba4PopjhA=;
+	h=From:To:Cc:Subject:Date;
+	b=Zt0DZOQc9wgULELwgX4XUSc7ed1oksVh/bY0a2Y6kDrt/SzQaGbEEd5FFX/qcyHGZ
+	 n54n116PZoqSVGiKUUuverYURWmLLcTZrNEiqkwhn8SUdpKEdVLunyJUm3AJcKfwsy
+	 bMHCr0OE0Cjlhv9dor7MWMG1fJX5uR0Xiei00uOU7GcMZr/GVIANiynDpsUU/+0CTc
+	 7BF0Ewqi4OncJ2QceeGcqdebWeGSa4pZ3xVfIqoSzD5CUXk06ZBAZx6nWTKoZqwZQH
+	 y2lk4igXFhqXZpzG3m3MqgCKnaTmTN/WdnTd0TiJrzf2ufJsYFoTWS9ZF0uYfjxMuA
+	 dkP7++OZKKBpQ==
+From: Michael Walle <mwalle@kernel.org>
+To: William Breathitt Gray <wbg@kernel.org>,
 	Linus Walleij <linusw@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
-	Jason Gunthorpe <jgg@nvidia.com>
-Subject: Re: [PATCH v17 0/4] drivers/base: Introduce revocable
-Message-ID: <20261214093856.GI2111496@killaraus.ideasonboard.com>
-References: <20261207033612.161242-1-tzungbi@kernel.org>
- <DNJX5S13KZMP.14QF81CT8YGMG@kernel.org>
- <ax-fTqnkq-EmLz3d@hovoldconsulting.com>
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Petar Stepanovic <pstepanovic@axiado.com>,
+	SriNavmani A <srinavmani@axiado.com>,
+	Prasad Bolisetty <pbolisetty@axiado.com>,
+	Tzu-Hao Wei <twei@axiado.com>,
+	Karthikeyan Mitran <kmitran@axiado.com>,
+	Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>,
+	Michael Walle <mwalle@kernel.org>,
+	Lee Jones <lee@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Long Zhao <longzhao@ambarella.com>,
+	Joseph Telaak <joseph@telaak.dev>
+Cc: linux-gpio@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH v4 00/14] gpio: regmap: IRQ domain cleanups
+Date: Mon, 14 Dec 2026 10:39:08 +0100
+Message-ID: <20261214093925.367529-1-mwalle@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -71,41 +69,129 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <ax-fTqnkq-EmLz3d@hovoldconsulting.com>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 08:48:30AM +0100, Johan Hovold wrote:
-> [ +CC: Laurent and Jason ]
-> 
-> On Sun, Dec 13, 2026 at 10:23:02PM +0100, Danilo Krummrich wrote:
-> > On Mon Dec 7, 2026 at 4:36 AM CET, Tzung-Bi Shih wrote:
-> > > Tzung-Bi Shih (4):
-> > >   revocable: Revocable resource management
-> > >   revocable: Add KUnit test cases
-> > >   gpio: Leverage revocable for accessing struct gpio_chip
-> > >   reset: Leverage revocable for accessing struct reset_controller_dev
-> > 
-> > I'd like to pick this for this cycle, Bartosz, Philipp I assume gpio and reset
-> > can go next cycle?
-> 
-> I don't think this is ready yet. The interface and implementation does
-> not have any Reviewed-by tags and the macros that change control flow
-> stand out a mile.
-> 
-> My concerns were mostly with the API and implementation, but I haven't
-> had time to look at the reworked interface since the revert.
-> 
-> Others had more fundamental issues with the idea, not sure if anything
-> has changed on that front since the updated interface. If the impression
-> was that this is not going to go anywhere, that may explain why people
-> haven't really paid attention to this yet.
+The gpio-regmap provides two different variants to attach an IRQ
+domain to the gpio-regmap instance, either via .irq_domain or via
+.regmap_irq_chip. The former even has a small window where a
+consumer requesting an interrupt leads to a NULL pointer
+dereference. This also came up during sashiko reviews [1].
 
-For anything exposed to userspace, I think this API is a bad idea. And I
-still haven't heard any convincing explanation why it would be better
-than proper reference counting at the cdev level.
+It turns out, that it is impossible to create an external IRQ domain
+without a race while the gpio-regmap instance isn't created yet.
+That is because it will already use the gpio-regmap provided
+callbacks. Thus, with this patch series, gpio-regmap will now
+provide callbacks for the individual drivers to create an IRQ domain
+when all necessary fields are filled and to remove it again.
+
+To move even further and cover the most common use case of having a
+regmap-irq domain, gpio-regmap now provides helpers that can be
+used in the .create_irq_domain() callback.
+
+We need Long Zhao's patch [2] not only for ACPI but also for the
+regmap-irq handling. If the IRQ domain is removed before the
+gpio_chip, gpiochip_remove() would use the already freed domain to
+free the remaining interrupts.
+
+All the users of regmap-irq are switched over to these new helpers.
+Finally, the last patch removes the old variants.
+
+There is one change in behavior: sl28cpld now locks its interrupt
+lines and they cannot be switched to output while they are locked.
+max7360 already locked its lines before. All the other drivers use
+the _nolock() variant to keep their current behavior. It's left to
+the driver maintainers to eventually switch to the locking variant.
+
+Also, resource management is hard. I didn't find a good/simple way
+to have a correct ordering for releasing the resources. So we now
+mandate that there must not be any device resource managed
+functions/allocations in the .create_irq_domain(). It has to be
+undone manually using the .remove_irq_domain() callback.
+
+Furthermore, rtd1625 and axiado didn't dispose their mappings;
+that's fixed, too.
+
+I've done a quick smoke test on the sl28 board. The core was also
+tested by Long Zhao with a modified pl061 driver. The axiado
+(together with the core) was tested by Petar.
+
+[1] https://lore.kernel.org/r/20261123040142.48880-1-joseph@telaak.dev
+[2] https://lore.kernel.org/r/20261118-cv75-gpio-v15-3-e3c563673fe1@ambarella.com
+
+Changes in v4:
+ - use the _nolock() variant except in sl28cpld (my own driver) and
+   max7360 (because it used locking before) to keep the current
+   behavior (sashiko)
+ - collected any tags
+
+Changes in v3:
+ - gpio-regmap: use PTR_ERR_OR_ZERO(), comment why
+   .create_irq_domain() isn't stored in struct gpio_regmap (Andy)
+ - rtd1625, axiado-sgpio: use irq_domain_create_linear() instead of
+   open coding it (Andy)
+ - rtd1625: instead of testing irq == 0, put the number of
+   interrupts into the private data and use that for the loop (Andy)
+ - collected any tags
+
+Changes in v2:
+ - new patch "gpio: regmap: use the correct number for .ngpio_per_reg"
+ - add a .remove_irq_domain() callback and use it for rtd1625 and
+   axiado-sgpio. reported by sashiko
+ - rtd1625: split interrupt setup into fetching the info in probe
+   and setting it up in the callback. reported by sashiko
+ - max7360: make the callback look nice and keep the irq lookup and
+   the regmap_irq_chip setup in probe.
+ - add Fixes tags
+ - new gpio_regmap_add_irq_chip_nolock() for devices where
+   hwirq != gpio offset, use it for idio-16, pcie-idio-24 and
+   104-dio-48e
+ - collected any tags. Andy, due to some major changes, I threw some
+   away.
+
+v3: https://lore.kernel.org/r/20261209155314.2686390-1-mwalle@kernel.org
+v2: https://lore.kernel.org/r/20261127145232.814492-1-mwalle@kernel.org
+v1: https://lore.kernel.org/r/20261126153600.299724-1-mwalle@kernel.org
+
+Long Zhao (1):
+  gpio: regmap: remove gpiochip before tearing down irqchip
+
+Michael Walle (13):
+  gpio: regmap: use the correct number for .ngpio_per_reg
+  gpio: regmap: add callbacks to handle IRQ domains
+  gpio: rtd1625: create the IRQ domain from the gpio-regmap callback
+  gpio: axiado-sgpio: create the IRQ domain from the gpio-regmap
+    callback
+  gpio: regmap: add helpers to add a regmap-irq chip
+  gpio: max7360: create the regmap-irq chip from the gpio-regmap
+    callback
+  gpio: sl28cpld: create the regmap-irq chip from the gpio-regmap
+    callback
+  gpio: idio-16: create the regmap-irq chip from the gpio-regmap
+    callback
+  gpio: pcie-idio-24: create the regmap-irq chip from the gpio-regmap
+    callback
+  gpio: ws16c48: create the regmap-irq chip from the gpio-regmap
+    callback
+  gpio: 104-idi-48: create the regmap-irq chip from the gpio-regmap
+    callback
+  gpio: i8255: create the regmap-irq chip from the gpio-regmap callback
+  gpio: regmap: remove irq_domain and the regmap-irq configuration
+
+ drivers/gpio/gpio-104-dio-48e.c  |  31 +++++---
+ drivers/gpio/gpio-104-idi-48.c   |  39 +++++++---
+ drivers/gpio/gpio-axiado-sgpio.c |  71 +++++++++++-------
+ drivers/gpio/gpio-i8255.c        |   3 +-
+ drivers/gpio/gpio-i8255.h        |   8 ++-
+ drivers/gpio/gpio-idio-16.c      |  28 +++++---
+ drivers/gpio/gpio-max7360.c      |  35 +++++++--
+ drivers/gpio/gpio-pcie-idio-24.c |  36 +++++++---
+ drivers/gpio/gpio-regmap.c       | 119 ++++++++++++++++++++++++++-----
+ drivers/gpio/gpio-rtd1625.c      |  88 ++++++++++++++---------
+ drivers/gpio/gpio-sl28cpld.c     |  34 ++++++---
+ drivers/gpio/gpio-ws16c48.c      |  36 +++++++---
+ include/linux/gpio/regmap.h      |  49 +++++++++----
+ 13 files changed, 414 insertions(+), 163 deletions(-)
 
 -- 
-Regards,
+2.47.3
 
-Laurent Pinchart
