@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262753;
-	b=TfuioBbvNYSkqIQaWazMOPghoFeg9+yAPy9e3BR54Dyd9OQwl/QQQTpQeOVW/OO2iLw9
-	 hZXgsaaKp80BsopemhQD+COcLogT6jOnTlO/C0b0BCFpiI9O5B2L25C3eZPwaTRdlcPy/
-	 hiJsxhejvc1hgJBLZLMK7bGfwdfAMjGyiCtbfLzRdcYDAgRE3Thnjwsy0oTU+jiyORgRE
-	 pcXjDC528o3B6goomRHldx6w+yNAw5iHMzIdEuCdxix7Vp4DyuTA7wORJipdrMR2CRmG9
-	 GGcEMwRL1eWmYcynIIkd7IydVHx8mw7VKPjkgAQDiVspwxfRugFy7ltGy6BBYiHvPjA==
+	t=1797262748;
+	b=M6Fq7ce/U/S6KjAZ0UMLUA08+frHi4WhqlV3F1iJTyVdrCqMd2ReKsFNJCi5uZshLldJ
+	 Zt0wCtG2z9TtIz4P5AQgwms/L2pu/uUifA/ftxR1fnTOLSc/jMoFRjDgKGpCBhM1MQ0LY
+	 HP26FKaIwRPdxI20YfhnpoS6yVT2EGgpf0A4NjL9lppO9iYBxkTJeEFdjQ/nOuw/U3bRf
+	 5MRaL7Ig3VfocqMLH+GrzuasHcuZ8NZMfzJTRpu3dsLk09gT17IgThLBvAo8ra7negNZa
+	 QuRKPp0+YsMSsQeckDYmQOVaqER2y/pqMqDXnoLULjx+jLjE7H6UlxnV38lT/YrOwIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262753;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262748;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=XUnHP9Ebf6DJf5ftRizLAmBslu2EMJwU9levfrYJqxA=;
-	b=mxgT3p7UghUAi3n4H42s9SZGaNyynNppmUCl/GmCoDS9CVKHtJAY/ubfvX1ysqhEZ02f
-	 yuuFOvDfSj87EIqjxzKGpW1pffAPp4eF55saSxgNR84ha9b9lo79Gr2yihhK+msqsEZC7
-	 apsUonf2DsoyL0mEjfmbQqCOq/yKvOlEZQCav9t2tk27KSnddvdEefeVbxrNDN54wMUXO
-	 bcXwtPeRaG+5Raj8WGr+nyRrGTX4CNxY84nug5xG7aI1wFu+BcLYosQeNn87BFFS8pmH4
-	 9snE5Qcv8dEoXPrE7qvc6lHBCcYwvq4Jyncn/WuVowORjX0avpzRtuk/34ZvpQzlatg==
+	bh=UWt5jKxah7FLUgiZU/mO1qd8dWvKMUf+S5XwiqiCTTs=;
+	b=omNNZ7WR9RKO34TQyI8KHoeNlqCbR7QH/ixQI7Tgq/ybXlpjDySL8QMkU54ThoRVrdE+
+	 4YxASlY4zYUsLjaM6f0cxd+clRo6YshfPDLonmt8nbO96l3b2VXkp6eQ/253UrRXrOATl
+	 QRwxgfJsEd1rfkFYzQElDguuUOvu1gekQvanogn8P1wpKGsV81orjCAjmS0jSBVzZu+aY
+	 cko58ow4yAWOdgD05pxwO3ty44Na3KJUQ0NYzHWhFgld4PaQL915b/cMkluVXcarVWjZh
+	 9VxyT165Z91znA2PWJzvnld/uPIhlonlo1HoJhgu2exlRpGvQiAVJFESFBSRiobx2kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jfwYPLAS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YyiL6ure;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 476D2606A339;
-	Mon, 14 Dec 2026 15:39:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 936AE606A31D;
+	Mon, 14 Dec 2026 15:39:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jfwYPLAS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB0811F0156B;
-	Mon, 14 Dec 2026 15:39:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YyiL6ure
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 705AD1F01570;
+	Mon, 14 Dec 2026 15:39:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797262752;
-	bh=XUnHP9Ebf6DJf5ftRizLAmBslu2EMJwU9levfrYJqxA=;
+	s=k20260515; t=1797262748;
+	bh=UWt5jKxah7FLUgiZU/mO1qd8dWvKMUf+S5XwiqiCTTs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jfwYPLASagR0Gn7FiSwssRpp9eCHJWCbMzRbRQyE6xnBDlFxi7JcsfdmTSbZWCA+u
-	 5OsYHl7rsT25c+oi1uTVT4CaLxLyQyzxERXtAz/Mj04+gW8vRuxtR3dCbMAWgJRWfy
-	 jpOhfShRX1rieIBmeJSVI0VwQyhKJc7WQjmvSjdc2QgLxOyAjRgEhkNByyCyRzlNaP
-	 x+R43MePgMby+daShui8FY+efjUSUDBEPxpRVAtvGkvYHdDwM8Xu2btOf5vqKJOK7g
-	 jI4aRY5FSW91NWC/pNogwBPX36KZEOiEqIpo2Hwm1rheRmb1Xipc1vmpo3M3S+orFd
-	 XsOrptyDBysPQ==
+	b=YyiL6ureZFlR28kTL4wJY/oN0++6DlY8l8kgUpy4mEtqGw9y0MoYU7lLU3CgveUen
+	 MBOt02zjA+J0O1mRsVn47NwBQ65yyEYP85RMF6oeQFilSWbUvDisBK+wSUsfbVIT45
+	 nrDbIxLhtJAJY492f+OD5k8pvjBa22auC1Y5xv/ojKiIcGF68HCVqlpDnFVWUveviE
+	 aPBRuG75Qg3SZeHHfPLusMCqaNTn6DDGI9e8bZbvIMV+K6+xzRmDdIUrMG2u7D+gkx
+	 RIwE9wi2J9fZl+O5IWaSLb4dkJshvIiYsyelnqL6FCGFbYuFqGQ3BFPWgf9ZZxDN3j
+	 r2QieAKaWJgEA==
 From: Jisheng Zhang <jszhang@kernel.org>
 To: Linus Walleij <linusw@kernel.org>
 Cc: linux-kernel@vger.kernel.org,
 	linux-gpio@vger.kernel.org,
 	David Laight <david.laight.linux@gmail.com>
-Subject: [PATCH v3 3/4] pinctrl: berlin: suppress sysfs bind and unbind
-Date: Mon, 14 Dec 2026 23:18:37 +0800
-Message-ID: <20261214151840.16672-4-jszhang@kernel.org>
+Subject: [PATCH v3 1/4] pinctrl: berlin: enable module build support
+Date: Mon, 14 Dec 2026 23:18:35 +0800
+Message-ID: <20261214151840.16672-2-jszhang@kernel.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261214151840.16672-1-jszhang@kernel.org>
 References: <20261214151840.16672-1-jszhang@kernel.org>
@@ -61,81 +61,123 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Manually unbinding a Berlin pin controller can unregister it while
-consumers still hold references to its pinctrl states.
+For Android GKI + vendor_dlkm deployments, where vendor-specific
+drivers must be kept separate from the GKI vmlinux and loaded as
+modules from the vendor partition, we need to enable module build
+support for berlin pinctrl drivers.
 
-Set suppress_bind_attrs on the Berlin and AS370 platform drivers as most
-pinctrl driver do to prevent manual bind and unbind through sysfs.
+To acchive this goal:
+
+1.Use devm_* APIs to alloc memory, so that we don't need to care free when
+unloading.
+
+2.Export two symbols which will be used by SoC pinctrl drivers.
+
+3.Add MODULE_LICENSE and MODULE_DESCRIPTION
 
 Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
 ---
- drivers/pinctrl/berlin/berlin-bg2.c    | 1 +
- drivers/pinctrl/berlin/berlin-bg2cd.c  | 1 +
- drivers/pinctrl/berlin/berlin-bg2q.c   | 1 +
- drivers/pinctrl/berlin/berlin-bg4ct.c  | 1 +
- drivers/pinctrl/berlin/pinctrl-as370.c | 1 +
- 5 files changed, 5 insertions(+)
+ drivers/pinctrl/berlin/Kconfig  |  2 +-
+ drivers/pinctrl/berlin/Makefile |  2 +-
+ drivers/pinctrl/berlin/berlin.c | 27 ++++++++++++++-------------
+ 3 files changed, 16 insertions(+), 15 deletions(-)
 
-diff --git a/drivers/pinctrl/berlin/berlin-bg2.c b/drivers/pinctrl/berlin/berlin-bg2.c
-index 15aed4467627..a62eea3edc5c 100644
---- a/drivers/pinctrl/berlin/berlin-bg2.c
-+++ b/drivers/pinctrl/berlin/berlin-bg2.c
-@@ -235,6 +235,7 @@ static struct platform_driver berlin2_pinctrl_driver = {
- 	.probe	= berlin2_pinctrl_probe,
- 	.driver	= {
- 		.name = "berlin-bg2-pinctrl",
-+		.suppress_bind_attrs = true,
- 		.of_match_table = berlin2_pinctrl_match,
- 	},
- };
-diff --git a/drivers/pinctrl/berlin/berlin-bg2cd.c b/drivers/pinctrl/berlin/berlin-bg2cd.c
-index 73a1d8c23088..fbc0e8ff7ce7 100644
---- a/drivers/pinctrl/berlin/berlin-bg2cd.c
-+++ b/drivers/pinctrl/berlin/berlin-bg2cd.c
-@@ -180,6 +180,7 @@ static struct platform_driver berlin2cd_pinctrl_driver = {
- 	.probe	= berlin2cd_pinctrl_probe,
- 	.driver	= {
- 		.name = "berlin-bg2cd-pinctrl",
-+		.suppress_bind_attrs = true,
- 		.of_match_table = berlin2cd_pinctrl_match,
- 	},
- };
-diff --git a/drivers/pinctrl/berlin/berlin-bg2q.c b/drivers/pinctrl/berlin/berlin-bg2q.c
-index a5dbc8f279e7..3353da39e197 100644
---- a/drivers/pinctrl/berlin/berlin-bg2q.c
-+++ b/drivers/pinctrl/berlin/berlin-bg2q.c
-@@ -397,6 +397,7 @@ static struct platform_driver berlin2q_pinctrl_driver = {
- 	.probe	= berlin2q_pinctrl_probe,
- 	.driver	= {
- 		.name = "berlin-bg2q-pinctrl",
-+		.suppress_bind_attrs = true,
- 		.of_match_table = berlin2q_pinctrl_match,
- 	},
- };
-diff --git a/drivers/pinctrl/berlin/berlin-bg4ct.c b/drivers/pinctrl/berlin/berlin-bg4ct.c
-index b9ec9be42a17..c99875527760 100644
---- a/drivers/pinctrl/berlin/berlin-bg4ct.c
-+++ b/drivers/pinctrl/berlin/berlin-bg4ct.c
-@@ -481,6 +481,7 @@ static struct platform_driver berlin4ct_pinctrl_driver = {
- 	.probe	= berlin4ct_pinctrl_probe,
- 	.driver	= {
- 		.name = "berlin4ct-pinctrl",
-+		.suppress_bind_attrs = true,
- 		.of_match_table = berlin4ct_pinctrl_match,
- 	},
- };
-diff --git a/drivers/pinctrl/berlin/pinctrl-as370.c b/drivers/pinctrl/berlin/pinctrl-as370.c
-index 676194b38d76..7b4412929956 100644
---- a/drivers/pinctrl/berlin/pinctrl-as370.c
-+++ b/drivers/pinctrl/berlin/pinctrl-as370.c
-@@ -362,6 +362,7 @@ static struct platform_driver as370_pinctrl_driver = {
- 	.probe	= as370_pinctrl_probe,
- 	.driver	= {
- 		.name = "as370-pinctrl",
-+		.suppress_bind_attrs = true,
- 		.of_match_table = as370_pinctrl_match,
- 	},
- };
+diff --git a/drivers/pinctrl/berlin/Kconfig b/drivers/pinctrl/berlin/Kconfig
+index 9b1644d1d4ea..548b9005d3cc 100644
+--- a/drivers/pinctrl/berlin/Kconfig
++++ b/drivers/pinctrl/berlin/Kconfig
+@@ -2,7 +2,7 @@
+ if (ARCH_BERLIN || COMPILE_TEST)
+ 
+ config PINCTRL_BERLIN
+-	bool
++	tristate
+ 	select PINMUX
+ 	select REGMAP_MMIO
+ 
+diff --git a/drivers/pinctrl/berlin/Makefile b/drivers/pinctrl/berlin/Makefile
+index 7b4aa5444a4a..e459eab2a1f9 100644
+--- a/drivers/pinctrl/berlin/Makefile
++++ b/drivers/pinctrl/berlin/Makefile
+@@ -1,5 +1,5 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+-obj-y					+= berlin.o
++obj-$(CONFIG_PINCTRL_BERLIN)		+= berlin.o
+ obj-$(CONFIG_PINCTRL_BERLIN_BG2)	+= berlin-bg2.o
+ obj-$(CONFIG_PINCTRL_BERLIN_BG2CD)	+= berlin-bg2cd.o
+ obj-$(CONFIG_PINCTRL_BERLIN_BG2Q)	+= berlin-bg2q.o
+diff --git a/drivers/pinctrl/berlin/berlin.c b/drivers/pinctrl/berlin/berlin.c
+index 8a612ce2d1d3..9337de1973af 100644
+--- a/drivers/pinctrl/berlin/berlin.c
++++ b/drivers/pinctrl/berlin/berlin.c
+@@ -215,7 +215,8 @@ static int berlin_pinctrl_build_state(struct platform_device *pdev)
+ 	}
+ 
+ 	/* we will reallocate later */
+-	pctrl->functions = kzalloc_objs(*pctrl->functions, max_functions);
++	pctrl->functions = devm_kcalloc(&pdev->dev, max_functions,
++					sizeof(*pctrl->functions), GFP_KERNEL);
+ 	if (!pctrl->functions)
+ 		return -ENOMEM;
+ 
+@@ -230,13 +231,11 @@ static int berlin_pinctrl_build_state(struct platform_device *pdev)
+ 		}
+ 	}
+ 
+-	new_functions = krealloc(pctrl->functions,
+-				    pctrl->nfunctions * sizeof(*pctrl->functions),
+-				    GFP_KERNEL);
+-	if (!new_functions) {
+-		kfree(pctrl->functions);
++	new_functions = devm_krealloc(&pdev->dev, pctrl->functions,
++				      pctrl->nfunctions * sizeof(*pctrl->functions),
++				      GFP_KERNEL);
++	if (!new_functions)
+ 		return -ENOMEM;
+-	}
+ 
+ 	pctrl->functions = new_functions;
+ 	/* map functions to theirs groups */
+@@ -257,20 +256,17 @@ static int berlin_pinctrl_build_state(struct platform_device *pdev)
+ 				function++;
+ 			}
+ 
+-			if (!found) {
+-				kfree(pctrl->functions);
++			if (!found)
+ 				return -EINVAL;
+-			}
+ 
+ 			if (!function->groups) {
+ 				function->groups =
+ 					devm_kzalloc_objs(&pdev->dev,
+ 							  *function->groups,
+ 							  function->ngroups);
+-				if (!function->groups) {
+-					kfree(pctrl->functions);
++
++				if (!function->groups)
+ 					return -ENOMEM;
+-				}
+ 			}
+ 
+ 			groups = (const char **)function->groups;
+@@ -326,6 +322,7 @@ int berlin_pinctrl_probe_regmap(struct platform_device *pdev,
+ 
+ 	return 0;
+ }
++EXPORT_SYMBOL_GPL(berlin_pinctrl_probe_regmap);
+ 
+ int berlin_pinctrl_probe(struct platform_device *pdev,
+ 			 const struct berlin_pinctrl_desc *desc)
+@@ -340,3 +337,7 @@ int berlin_pinctrl_probe(struct platform_device *pdev,
+ 
+ 	return berlin_pinctrl_probe_regmap(pdev, desc, regmap);
+ }
++EXPORT_SYMBOL_GPL(berlin_pinctrl_probe);
++
++MODULE_LICENSE("GPL");
++MODULE_DESCRIPTION("pinctrl library for Synaptics SoCs");
 -- 
 2.55.0
 
