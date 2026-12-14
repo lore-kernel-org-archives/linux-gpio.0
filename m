@@ -1,68 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797238056;
-	b=4POiS7VM9JbnzendpBStnjLpg/sEMhwNyGfDl0sEy7Zh4Yd8Tmom8vDExGkBbjVhRqot
-	 JIjCSpNoT9QtaD4zySy72UMaL6S5eOlg3PG5YklKy1NYjpbEuKAVNlf3fqlvSi0oVBlRf
-	 PJnSrySiAx3jkae7h1VPrx6xAF3e92DtdosBBku4dHctM8fNuNW4yZtTlagIP/sW6++5Y
-	 kc2toR90LLirwe+yGEVlG2g7qtVymtFv81IEd3W/4LmtgR4sJT1xPBQaKqrH3VQO1HMtE
-	 13ixPYJLARfY8qNDvXKTopsG3sCI2+ahHgZFZ3sUdfe/hUyqS9n6DhqMzM6ah/NqPzQ==
+	t=1797238429;
+	b=t23dLPxN/ce7j2HrG5K3d2UxRs6zzJ2R3Tts+DqaM4mO8zpKxyEIcZBSLcl9jW4Zju00
+	 Lqm3w8ZMsUeMbRinNieYe4cVHZmSZNlNw254Vez+z6bAsigcXUJOjrtgFI56cvLVVyGl/
+	 sxVb5tw8ZuCgaFR0u+Q35JfDKeBwdaRr7T0H49n+ufASONnRxQh/KcIzLVKY1NOdCw4xs
+	 G0dtmf2Cq4o+rknUrYY9sLhEVOVmZjt85LSy9kIf84bdBdigVNFs1TH1+3w3/aGLUkcYt
+	 zC+zc+Kq5MDjkoURE2ewmvtpimrv7A3x0DRse8Tt2+i8J8Tew7FOFnTEZM11j7m5r4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797238056;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797238429;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZyaIcebSBJfoFkdi8FGZI3KqjXPAeHcpguH7DZdtudY=;
-	b=othZLTaijPlDhPmlnrUSuM6aAhqvKAF6AlnBQfu10afPee0a5vL2gycbe/dplDUsfr6y
-	 DpAl9QMsmi3FC3e9xUAB5woHGpSfnIe51iIXEJrF8C8rqaG9wASwkQl1C1yjncvI2W243
-	 zz2LKLmzsaLStxIWoFof5DIZ46GW1EmXgu9Pa8DWDzuYAhjKBNImaHpfBWSSxbnRRqwmz
-	 KbHyWvL7jMnS4FbUFZu4Bkd5vH0BYhD6qVEOZh/iZ00GhuC7O0w3eNVJ/4NqQOzMZLPV+
-	 BCdcrk/gS+yT+fl3gCeKAL4TrD3BQfKgc0G0EKfZwEnCdNj5DbP3RLCZPCN7+MOUA6A==
+	bh=6sZpZzf9LQOOiTIckfwQ58W2mP57UB7rquCzmLU2NAk=;
+	b=VZL625bSeu+nrAE6zfsyLkyoZgfpWB1Px7XvVULGBqeVzdYubUsCMsUEy67ZgNkWCheX
+	 XQaUPgAeqj5IXFxgGCH5rrNexVN1902MkO9nqzwpcgqmpOwrpz375y7zK+792GpfAuAqy
+	 ybYbEb3IEkunvbHGxf2ZrXUs6I2KErMnNgKna3IWCPDqov0uYN4lVS6nya5GdHmGdLKSK
+	 tapRJsfVsZwHpBZbfBaMpLndZQ4Dgzuu6YP6B+pBECwZhZQS4AxjLEtbhuKY4xDUy9W2n
+	 91cnj6suUJlIZjTpSRlETl92w02Zw18tuputVWH2OAl0cIXQ4bdtgwEXNmHrX4Dxo2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nimvqR1p;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ftUfs32B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E01CD606A31D;
-	Mon, 14 Dec 2026 08:47:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id BBB36606A31D;
+	Mon, 14 Dec 2026 08:53:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nimvqR1p
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 94FAF1F00936;
-	Mon, 14 Dec 2026 08:47:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ftUfs32B
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6F6811F01564;
+	Mon, 14 Dec 2026 08:53:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797238055;
-	bh=ZyaIcebSBJfoFkdi8FGZI3KqjXPAeHcpguH7DZdtudY=;
+	s=k20260515; t=1797238429;
+	bh=6sZpZzf9LQOOiTIckfwQ58W2mP57UB7rquCzmLU2NAk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nimvqR1pzoPhGoRCCPY0nv7EjUIOCvBVNQOy3irGSknUz9fJssqTWOPz4MMtQOXY7
-	 s8atO3dG1uqh8F14Ba/RL1ed88MM2w4p7l/Dvk+pG/ZcVRdV2cOoYFYIjmroJWH+yV
-	 G33v7+Er3ZXoM1jwXXmOyQBjaKKQ038j6UJpVX3v5RyBjTP0MM7qQ3UPiC7JsyWWxn
-	 edTYMQGznOoKhSJJGh3idkwKrmI2WwYnNLOW4nK+YoaypQb9Vq6AAAdMqtQdV5JaZk
-	 CIJZNIirecKpQ9Xj2GPASs4LjqTVfvexJzurgZj8z4HGk/zhgONMBFNQhqyx8wMYWs
-	 j4Ow4t8kwI1tw==
-Date: Mon, 14 Dec 2026 09:47:32 +0100
+	b=ftUfs32BCqB2aDStEt3XUEW+4zT+qY8HaSDrTDYzW+VTm1zLBtxkDK6vbOaCG5Lr1
+	 pl5tVAZv7H9kKsXoFsfBDcmxQO5iw15lS7aQlwYjTTehXpifcE3eIDfzsCy+ymEVhD
+	 uqVEVToKkoDeMeFJcYmC9FPYjuBW/cNl9Ek5LWlwyvyPp0vGl6MoLdyEbsNgPCyoEL
+	 cV/70MRRtqPmNGTL5b+tTuNiXyF9AcZDvDWZMNGfSD9fwmF+A28Yr0IxdWmdsV+YUj
+	 XMYtIczEB8W8Ykws8qkfTM4Rd9BHDDYC0VcPzHPbSlxWvePpdp5O9Fxt/yPSmpKVf1
+	 qzeZSgPFpepTQ==
+Date: Mon, 14 Dec 2026 09:53:45 +0100
 From: Bartosz Golaszewski <brgl@kernel.org>
-To: Alejandro Colomar <alx+linux-hardening@kernel.org>
-Cc: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
-	Kees Cook <kees@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	linux-hardening@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
-	"Maciej W. Rozycki" <macro@orcam.me.uk>, Geert Uytterhoeven <geert@linux-m68k.org>, 
-	Andreas Schwab <schwab@linux-m68k.org>, Daniel Scally <djrscally@gmail.com>, 
-	Danilo Krummrich <dakr@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Hans Verkuil <hverkuil-cisco@xs4all.nl>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
-	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
-	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Saravana Kannan <saravanak@kernel.org>, Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, 
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-gpio@vger.kernel.org
-Subject: Re: Ping^2: [PATCH v8 0/4] Add strprefix() and fix a bug with it
-Message-ID: <phi3jwiankunasrthvqfdbns2exineeemqwnqoogptahong3vi@f6or7afh46tk>
-References: <cover.1793876837.git.alx@kernel.org>
- <cover.1795695151.git.alx@kernel.org>
- <axKxwhUiNoSqZ4kt@devuan>
- <ax1nWvlI-uZIE6DF@devuan>
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: sashiko-reviews@lists.linux.dev, Anatoliy Oleinikov <admin@wizle.tech>, 
+	linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, linux-watchdog@vger.kernel.org, 
+	robh@kernel.org, conor+dt@kernel.org
+Subject: Re: [PATCH v2 2/2] watchdog: gpio: Support enable GPIOs
+Message-ID: <jlsx4j6522kmrbrygiq4h6mcm4y2rom7xombdpsgqmm23sv4e2@p6izmvujemxv>
+References: <20261211-gpio-wdt-enable-gpios-v2-0-1062e1611115@wizle.tech>
+ <20261211-gpio-wdt-enable-gpios-v2-2-1062e1611115@wizle.tech>
+ <sashiko-outbox-264157@kernel.org>
+ <54b3b939-22e0-4a8c-ad0f-bac78a837878@roeck-us.net>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -74,23 +62,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ax1nWvlI-uZIE6DF@devuan>
+In-Reply-To: <54b3b939-22e0-4a8c-ad0f-bac78a837878@roeck-us.net>
 
-On Sat, Dec 12, 2026 at 04:28:47PM +0100, Alejandro Colomar wrote:
-> Ping^2
+On Fri, Dec 11, 2026 at 11:49:21AM -0800, Guenter Roeck wrote:
+> Hi,
 > 
-> Hi Kees, Andy, Steven,
+> On 12/11/26 09:41, sashiko-bot@kernel.org wrote:
+> > Thank you for your contribution! Sashiko AI review found 4 potential
+> > issues to consider:
+> > - [High] watchdog: gpio: gpio_wdt_ping() re-arms enable-gpios and races
+> >    on reboot stop
+> > - [Medium] watchdog: gpio: gpio_wdt_set_enable() ignores GPIO errors and
+> >    caches state
 > 
-> Are there any issues with the patch set?  Or is it just lack of
-> maintainer/reviewer's time?
+> I am not much concerned about this one (almost all callers of
+> gpiod_set_value_cansleep() ignore the return value), but the other problems
+> look real to me. Please either fix or explain why the problems don't apply.
 > 
-> I wouldn't normally be concerned with my patch taking time to get
-> merged, but since Bartosz's patch set depends on mine, I'm a bit nervous
-> about it (I don't want to be blocking Bartosz's work).
->
 
-I think it's not clear from the cover letter what the merging strategy
-is for this series. I'd suggest an Ack from Kees and have it go through
-the driver core tree but it's not explicitly said anywhere.
+Most of the callers of gpiod_set_value_cansleep() ignore the return
+value because it (and its variants) used to not return int before commit
+8ce258f62f90 ("gpiolib: make value setters have return values") and it's
+not feasible to convert all the existing callers tree-wide.
+
+All new users very much *should* check the return value so sashiko is
+right.
 
 Bart
