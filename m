@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797289406;
-	b=oDXVcMNqxIDyfJZ0nSeG472bSNMWbGLgDuENjCIrdGD6XoxhAH2J6oHKJQwm7XAX0qo3
-	 +lPJuK1nwNELCYzUtbCHAqeIA7GttKyQr92lzxZRWlmkl1O6fVEnmeYb8ZteMXguXoTE9
-	 b0fYu0agReX/QyQ1GyxVsrUuKa5csmmyblxZK+YEMLkUV1R6W5r+zd0IKv/Dwpw4+vG4s
-	 oEMGVAPFJfGmRwqfCyVtvRx1Kyo78ctmr6kS5d87ND8bkABeQjXuQ/wVSqqUwrtF9T7M+
-	 Esf4AX7ASP12kjMJKu9szwGgFTOsaj2X33xOdYlLIBVQEoXiU2UreVxYxjgSovqEryw==
+	t=1797289407;
+	b=MbZsWbHdGB3yZlB6Dpmw1+5dKyEIlX7LDnBhnthaai9dIXPv5V15OTuUweaEVROrJrJJ
+	 aXinw/0XazPxKMDHQfp7hPXyd5Z2PWSefKUvHLQDgLbHUo+XJ7GI+cjmvLg7f8isTkmI/
+	 bSlTmQFRSjBrw+pDN4C8c8We2Zh3uVWg1F+egh5PQ724fF1pLnUtDNAODT6EreUGQbWkD
+	 c/Y6n9u5BVSe0pNpDae7c/IpuOjfqqaN+gM1cclyMhTk0Ccymxjxw1hMYAahirO7auNqR
+	 a7AfGtL4l9j6b8WTA0G448fiai1ZYkynH0ReVyjfZ1fTrskpjSw+ITB35st7bm9t3fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797289406;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797289407;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=k66I+vJTlWyCKwcZPkW5A8gORjF0XkUrosSZU2YLkCQ=;
-	b=S1vBqQwyCi4/pyJMma9TgQc2kMNO1Cs/E46HzdvTLhj2Z3QzAL0pcFHsiV2x05D53kKO
-	 frBu5SlI/1CNoi9A/SWnVY5pl97G0ouWALyB+WD+sJHW/vMpGjqaygiqY7jMHF01q81Eo
-	 hrrVLnaTHwoDKQ8PX/a4IQZkwPgHtDOpkNf52pQaY/hFlGYftM5JXoxOkCsRgDbRipr0L
-	 kjAkfZxUOCE6xYSgOszLeSmqALE3vpqAdw9JjccSEDcU6GC4oVGGfu5NkMmz0U3xL5n7D
-	 XT+PJTzf23zJhP2gFsWubyTghMjm4Stz87GbNq0Lk68QURhjUXU7F5a7txmGomSz+0Q==
+	bh=AaeGmzvJSFLmiydkldF8d/6tsoMQB+Gz5gxKrIQKf28=;
+	b=4VAVWD1/VPnJ8w8niLKNW2M0XTdUmSN8IubM6Mds/aEbpYFCWnOxel5O0O6O9tm6Wr72
+	 jpnKW70m6EwOUHtCkKReUKWCK4nI96WnMF8u0jW+COXgcDRzyMifx+0ykx2FrAZCD8IL9
+	 uVp0GWUJzi0K3HU/GP0Uc6xnV43hziyFPy1Xdy/NX0b6PsJayrVhxEnR8P4CIIehj/sSM
+	 4X4Jytln6sJilkky66m9wLUXL8Fb4jf4zc7ehKoYwJZ5K7b9DChKH+P9fiXLG2lMp2zgt
+	 6doMrTwV5m0QOJNBTUe4Sxm8qn24/sy94Nrb1SnQaa3a8G4uSiAI2L0h73BFbuTdSbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="s08/+04Q";
-	arc=none smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="O/jEQnx5";
+	arc=none smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E003F606A31D
-	for <linux-gpio@vger.kernel.org>; Mon, 14 Dec 2026 23:03:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E003F606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CD51606A31D
+	for <linux-gpio@vger.kernel.org>; Mon, 14 Dec 2026 23:03:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CD51606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s08/+04Q
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8dfe501002eso78218b3a.0
-        for <linux-gpio@vger.kernel.org>; Mon, 14 Dec 2026 15:03:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O/jEQnx5
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b43d30822fso19320a91.3
+        for <linux-gpio@vger.kernel.org>; Mon, 14 Dec 2026 15:03:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797289405; x=1797894205; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797289406; x=1797894206; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=k66I+vJTlWyCKwcZPkW5A8gORjF0XkUrosSZU2YLkCQ=;
-        b=s08/+04QM3kySYjAu0YPJqKsetb4kmx4ZlrdOkwWx7nsryz8lzIR3CmXv7aP/9EWsj
-         +a/n+xO+N3kdFCK10dFkXU6WwAICOKGutZ7Ozp9+8CAi1I8lIhdnOQtYImjPowhzDs42
-         I+S6K5ElHtOczri5koBrQkfsI9g67wSsQDkcG4r3YCESzdzUbET9+dojF1oj93AqyLBy
-         i00A9ggmoM23Oj/7Uc3d3JYcaD6EtSYYayvrbdcHXFQZcEmqaY13GChKfxhhobthKlon
-         LymXn8sZLAhhV2S8njJjLXFsAkqsvy3dxKsYngRk+yeu2d/lEAbB0xHr58aK3bl1cfaM
-         VqWw==
+        bh=AaeGmzvJSFLmiydkldF8d/6tsoMQB+Gz5gxKrIQKf28=;
+        b=O/jEQnx5joboDnbthbegWuhEqI2cltyyXsnBI3b4bFOlnbfRv31FSb07vPhi/w9JdH
+         8k68LDRms4NehOKGt9fOkz73q/5wGY5eojGVXBwydBeMx8BAw+2oDKQxyfWuLuESY9t4
+         eHzk2+zSTgYrSPsXpH7SPvRuirioeEHKOCnECyYb53SP6uKmwYjF1QAkhjsK9BwrXcgQ
+         rk12hjB3toB6hb1VrW7I/L2cGxPjraRxYsA1Ji2ZcMbUmUtvxaHcduE6HyYrfiUr6N2z
+         bS1+4tazbv+sKNSAqCYadRTmWh3uHABVEikglm28upWsYZv+RFOa/N+NIPxOjDRQ2HL6
+         9tuA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797289405; x=1797894205;
+        d=1e100.net; s=20260707; t=1797289406; x=1797894206;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=k66I+vJTlWyCKwcZPkW5A8gORjF0XkUrosSZU2YLkCQ=;
-        b=Wb8uDaUgiiVo78JlNrcaa2ZdrnYt6X7CTpERmA1QmDCZzPKXXyugpaRFODD2psphew
-         iS+diHxazTAMZSPe5hZJ50Qf1RlbCWiEJz66x09smQYfU5zDOTcg7nvPahYSmcrCZSm9
-         6kgVOzGmn/m2xSxHVF08p5I7VNMEYZbSRHP/vH5BufrYMR3BjJRaIYAxPHHyzwuK6SNr
-         V5DKh254vz+CcxT39JSaqReeYSqH7EbMvwmUOmMRTVsBa88AuFEEGqRXqHT5bi6LyxO0
-         YNFTaINsgUOEQiaoqOyIFe9zREBVzUIdj/sbpR0sVwxcTYMN4U9cRzRWRvBeLu50AtLy
-         sJBw==
-X-Forwarded-Encrypted: i=1; AL+hErGb0Dq86pwxWqpeXE6f/xL4BdG4Dx00nxkiqd/PI3SSpP5BIoHT3I413p6ERNGJkfSHmcwlK50+6/A6@vger.kernel.org
-X-Gm-Message-State: AB4q+uENcGOPta/QOFfS0YaiehANNEm7mPYW7WzUUlWOLRpZwPH5Gw9M
-	MLaonWYV9XGkLmJ3xp2Lic6xMmwy1A4AHjtV3/lerlwCIHks1NniNyxU
-X-Gm-Gg: AZFdTZdcoo6LE71RyWndf3xzfdC/Mi29qbxKdrY9vANSoW0L9PTVJQUO1ZSzO+teK00
-	NPycO6gCbVBHf+YTCMtHtTRZ/Gde7RIGCn1Jlqj1iokXjlg+cwS2HfADD6WdX/fgj7dXqr8N3x8
-	TxIYgxP4Cs7YH/SkNOt5DCGplH542SGAba0VzwfvbjgD3z2RS+gwKcd0/bwOu+4sA4UGVNIakbR
-	AXorbJQHvILC3IyjdQx3jvc8oQnwnle08kQ86srTrcrDLwQs6x3SykTSqkGy9INLBE2zzSDDU9U
-	T8kVY/0bsAi+LE84J0MgkDZrFN3LvTUDWgVsbXloPnT8aE9O5fJ9tQVQhhUwKRM2C0wi2Hx8sXH
-	whk4C8e57hIbHVS7mcpP4PCOm82yUKZDDL3zG61Cy3pMyjwCXy8jYPbVQIE9iCu9nQ+ixVsjgUp
-	Sfx/XsE97PyJDDnj6XHh2hw1sBn3aXGTjqrMtd0Q/NWJidQU0JoQMcNIv9EsjLEZoSFSgakuc0c
-	qmQ5dDc+XnEW6qwO8/QycRdSOot2UMB1SCRxHCzMt11D0kOkVHSXqZhHYTesDiKBglCIvA07/9K
-	YNQBt9O8Ds/9H9ZLTEYIj39o4TUn7LuQF41dq+L5hqbMlF3s1jUz7rVqeLro3vf6SdlsySnB4qB
-	t5RK+lTbNJngGTfHzTPuHGFYXcjcd1d2l4f9u6oQ9y7Oi6+cCJoiwJLyhHDD2X1hHjEODdBLKGM
-	p046KK7VLV4kDepCUIAFj7/+Ah9dpje9Akr0EGk0CYsbsLl5vjihJUQn2bLno=
-X-Received: by 2002:a17:90b:2750:b0:3b5:728d:2d27 with SMTP id 98e67ed59e1d1-3b931328222mr415799a91.38.1797289405180;
-        Mon, 14 Dec 2026 15:03:25 -0800 (PST)
+        bh=AaeGmzvJSFLmiydkldF8d/6tsoMQB+Gz5gxKrIQKf28=;
+        b=U1EAOIqvLV1BpBup1JPLoCoV/QbcKILruFXFgOHoimyOTW+G/CPD7dB4kdhBEGpkdW
+         DaIpWekgrA77oaALDhlRz9B5eBIMlXvgaRo9bMi0AiVpGlUfzt2A1iSpFzuHrFOuc9r0
+         NIX/Qyhft0Z4QAxrASCdW1erxiZEyL/SHU9Ot7ShqaNOeuMTCaUcw3MzJqr/keWVzqx+
+         uCljuhhbOcaBXT2hkJaVoLNEnSbK/t6ksbRBLfIdQp+beffyFQIzSDKIUiwZXAZH5Ax1
+         bZIaSP+VUiklXrmButkJyqGmscKBi95twdlS+9V9qTgFkGG1+ahcFzW2CeAFDIRDd4S8
+         z87w==
+X-Forwarded-Encrypted: i=1; AL+hErHJnpYuzhOiv7Q8GRC9aAUg+wbdsPmU2CtBaJELWsGMI7L1sJJlubAJygLk3esX8ExRfKQSWSAcL4tG@vger.kernel.org
+X-Gm-Message-State: AB4q+uFH2optVR7GQMo0Vigw4KwMpxZYmb9V0nLJlU/CXjBsfVUVKAlf
+	uIaZnCHgxN88E5WKUA7ZRnlqeYNR49tCb8hfUnzWy/LbyQGw4ad4v+G4
+X-Gm-Gg: AZFdTZe7sdaUGxEnldel3lpJlu4JYBsxssccHxy9uDjl3BRiUVtJ1uQ61sRadKDgxKZ
+	uvO3V+y2d81b7Zw1hKcsvZMvVKg/Oczxi2xEVgmDoxSmH4Z+HDH5bX0HP330Fs1aDV9Li/iYge1
+	ntfDjNEteHvdmSJcfl7KaQKVR2yyibXUw6AcX60LmeS9n90gN685RkZI1gkuiRYH5so3WFPD4se
+	oEC8OeOQ9DoYCVITL58IMUb1VTAlq45ONxPmpYtXj8SOImDu51xXyIqqtLm9l/zPV6k841lA7PD
+	StA6PEY7jh7BzkojqJwBU9xBoWqeUwA4YlpCQETtglZFxeVtkd5p+pv+FH1I8sOiG+8K26SyTRu
+	2xyBdWgkMcjUdlpctTqE84/Qn8/WqVMcECOs3ruyvs4FNBxt/3HKuFdZU5cczcFPR+wa6FY8KRo
+	5qV5ULLe1kf4/aQXxYcsekh8orwBOyMYA5p3oisJn3vR9ZqM0ezUSY3MeyJLN23rghuJM7UAOev
+	V3F/xFjdfr2hAEI1uSanwZ7xRRVMRAiEZhP9AQDpQ0wn6/IeGROFU3h8ouwvbGUGHj2VlnfE0DS
+	FHLmKbqAOmJO7MVz4ILTuWGo4hg9CFcbTAmnAMQ2lFfDp50TelhNk5lWV3wH6UvcbUpZ/GR88Dh
+	UiHlCpGDz1LynhGzsM0RANuGjAQS0ZFPYoH6tRM25f5APNViaDJpCprggrJHzHvbH8Zf0wRCMEL
+	IIvSAzu2xZCX8zNRUNxq9Xb+OikESZY3mJ6FCvSx4NW7OVde6xj/84n+YqvYQ=
+X-Received: by 2002:a17:90b:4c84:b0:3b1:83aa:5b53 with SMTP id 98e67ed59e1d1-3b8ea026264mr5823944a91.58.1797289406222;
+        Mon, 14 Dec 2026 15:03:26 -0800 (PST)
 Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b933adc798sm159363a91.2.2026.12.14.15.03.24
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b933adc798sm159363a91.2.2026.12.14.15.03.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 15:03:24 -0800 (PST)
+        Mon, 14 Dec 2026 15:03:25 -0800 (PST)
 From: Rosen Penev <rosenp@gmail.com>
 To: Andrew Lunn <andrew@lunn.ch>,
 	Gregory Clement <gregory.clement@bootlin.com>,
@@ -88,9 +88,9 @@ To: Andrew Lunn <andrew@lunn.ch>,
 	Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
 Cc: linux-arm-kernel@lists.infradead.org,
 	linux-gpio@vger.kernel.org
-Subject: [PATCH 1/2] pinctrl: armada-xp: fix the soc info lookup in suspend/resume
-Date: Mon, 14 Dec 2026 15:03:20 -0800
-Message-ID: <20261214230321.327865-2-rosenp@gmail.com>
+Subject: [PATCH 2/2] pinctrl: armada-xp: restore the MPP configuration in the noirq phase
+Date: Mon, 14 Dec 2026 15:03:21 -0800
+Message-ID: <20261214230321.327865-3-rosenp@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261214230321.327865-1-rosenp@gmail.com>
 References: <20261214230321.327865-1-rosenp@gmail.com>
@@ -105,51 +105,78 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-armada_xp_pinctrl_suspend() and armada_xp_pinctrl_resume() take the soc
-info from the driver data, but the driver data is the struct
-mvebu_pinctrl that mvebu_pinctrl_probe() sets.  The soc info is the
-platform data that armada_xp_pinctrl_probe() attaches before calling
-mvebu_pinctrl_simple_mmio_probe().
+The MPP registers are restored by the legacy platform .resume callback,
+which runs in dpm_resume().  By then dpm_resume_noirq() has already
+called resume_device_irqs(), which unmasks the GPIO interrupts, and the
+drivers with noirq callbacks have restored their state, all with the
+pins still muxed as the reset or the bootloader left them.
 
-On 32-bit ARM, soc->nmodes then reads the pctlops pointer of the
-pinctrl_desc embedded in struct mvebu_pinctrl.  With the usual 3G/1G or
-2G/2G split that pointer is negative as an int, nregs is negative, and
-the loops never run: the MPP registers are neither saved nor restored.
-With a 1G/3G split, nmodes is positive and the loops dereference the
-first bytes of the device name as an MMIO address.
+Move the save and restore to noirq callbacks through dev_pm_ops, as
+commit f4f1b0746912 ("pinctrl: armada-37xx: change suspend/resume time")
+did for Armada 37xx.  The pin controller is added before the GPIO
+controllers, so in the noirq phase it resumes before them and suspends
+after them.
 
-Use dev_get_platdata() instead.
-
-Fixes: 12149a20b863 ("pinctrl: mvebu: add suspend/resume support to Armada XP pinctrl driver")
 Signed-off-by: Rosen Penev <rosenp@gmail.com>
 ---
- drivers/pinctrl/mvebu/pinctrl-armada-xp.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ drivers/pinctrl/mvebu/pinctrl-armada-xp.c | 23 ++++++++++++++++-------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
 
 diff --git a/drivers/pinctrl/mvebu/pinctrl-armada-xp.c b/drivers/pinctrl/mvebu/pinctrl-armada-xp.c
-index 8bf51bee221b..ee2d8c54ed89 100644
+index ee2d8c54ed89..59255ac26da8 100644
 --- a/drivers/pinctrl/mvebu/pinctrl-armada-xp.c
 +++ b/drivers/pinctrl/mvebu/pinctrl-armada-xp.c
-@@ -539,8 +539,7 @@ static struct pinctrl_gpio_range mv98dx3236_mpp_gpio_ranges[] = {
- static int armada_xp_pinctrl_suspend(struct platform_device *pdev,
- 				     pm_message_t state)
+@@ -536,10 +536,9 @@ static struct pinctrl_gpio_range mv98dx3236_mpp_gpio_ranges[] = {
+ 	MPP_GPIO_RANGE(0, 0, 0, 32),
+ };
+ 
+-static int armada_xp_pinctrl_suspend(struct platform_device *pdev,
+-				     pm_message_t state)
++static int armada_xp_pinctrl_suspend(struct device *dev)
  {
--	struct mvebu_pinctrl_soc_info *soc =
--		platform_get_drvdata(pdev);
-+	struct mvebu_pinctrl_soc_info *soc = dev_get_platdata(&pdev->dev);
+-	struct mvebu_pinctrl_soc_info *soc = dev_get_platdata(&pdev->dev);
++	struct mvebu_pinctrl_soc_info *soc = dev_get_platdata(dev);
  	int i, nregs;
  
  	nregs = DIV_ROUND_UP(soc->nmodes, MVEBU_MPPS_PER_REG);
-@@ -553,8 +552,7 @@ static int armada_xp_pinctrl_suspend(struct platform_device *pdev,
+@@ -550,9 +549,9 @@ static int armada_xp_pinctrl_suspend(struct platform_device *pdev,
+ 	return 0;
+ }
  
- static int armada_xp_pinctrl_resume(struct platform_device *pdev)
+-static int armada_xp_pinctrl_resume(struct platform_device *pdev)
++static int armada_xp_pinctrl_resume(struct device *dev)
  {
--	struct mvebu_pinctrl_soc_info *soc =
--		platform_get_drvdata(pdev);
-+	struct mvebu_pinctrl_soc_info *soc = dev_get_platdata(&pdev->dev);
+-	struct mvebu_pinctrl_soc_info *soc = dev_get_platdata(&pdev->dev);
++	struct mvebu_pinctrl_soc_info *soc = dev_get_platdata(dev);
  	int i, nregs;
  
  	nregs = DIV_ROUND_UP(soc->nmodes, MVEBU_MPPS_PER_REG);
+@@ -628,13 +627,23 @@ static int armada_xp_pinctrl_probe(struct platform_device *pdev)
+ 	return mvebu_pinctrl_simple_mmio_probe(pdev);
+ }
+ 
++/*
++ * Restore the MPP configuration in the noirq phase, before
++ * resume_device_irqs() unmasks the GPIO interrupts and before the GPIO
++ * controllers and other IO drivers restore their state in the noirq
++ * phase.
++ */
++static const struct dev_pm_ops armada_xp_pinctrl_pm_ops = {
++	NOIRQ_SYSTEM_SLEEP_PM_OPS(armada_xp_pinctrl_suspend,
++				  armada_xp_pinctrl_resume)
++};
++
+ static struct platform_driver armada_xp_pinctrl_driver = {
+ 	.driver = {
+ 		.name = "armada-xp-pinctrl",
+ 		.of_match_table = armada_xp_pinctrl_of_match,
++		.pm = pm_sleep_ptr(&armada_xp_pinctrl_pm_ops),
+ 	},
+ 	.probe = armada_xp_pinctrl_probe,
+-	.suspend = armada_xp_pinctrl_suspend,
+-	.resume = armada_xp_pinctrl_resume,
+ };
+ builtin_platform_driver(armada_xp_pinctrl_driver);
 -- 
 2.56.1
 
