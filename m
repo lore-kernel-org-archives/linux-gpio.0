@@ -1,81 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797246402;
-	b=28c33Oo1HjRaO4pwUNBSH6jjOARxl+ZeIiJWeCkE+w7nhXe5uHX0wCYA/2cenn7dSHY7
-	 QU4bpxj25up74bfqYfm4NC+bsRo3xM/lwF9ENRfug2WISgMTYc5FYoxhpntNFeq9znfIb
-	 KTAXxj+Sndl74wfss+xiTJW++kxCqh0BpsiI58RynBsq004KdnKVmt4odG4Z7/3/ne+3D
-	 1qsy05FoYUsUDmh8WQ2dvo1mHysy2d/ATdpNihFOsbSxLefUbNnb9Gw29PDctFYPMnXa2
-	 WGEaQkMm3+2OsI7muzeJppYwQXpUMJ2IsN+VrcpZ/8CPjHAWxxPGTeL1BhPFPyg9urg==
+	t=1797247352;
+	b=lbFOyn0Pvj9eilRPACeuDRq85J9w8Bh7mfLBM1317IdFxoSsXGEC1eDfNVmy1wEjHOUK
+	 FN95eeZH2QdC/pBoEHK78TFR5WA9Q9kGAqfaRIXZdCLpFvJm2besJdLAAxpaBaWB7BoZH
+	 zfp/Pg8h8RmSzS0ZLMreA9zhOoaIT6I48v6FiiWOIEyLZ8XD9XOkmH40T+nm2RCXawYOn
+	 mGdys2l9ki4R2my0olmk0JzH5H3HtF6EAIiG+agtSewUHx9N7dLBsiZPtFowRn/omXSIl
+	 gvwqJApttH3BF1zgCiaTHDIqgB+t+XEMrz5G+O4pm4qbw7l1M4mRfIJWMDDwchkBQUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797246402;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=p355zg5dXvGhSXwnTxdahs86wZnpfzq/lUH4PhX8fzU=;
-	b=vIkd1n9HeuTR09dy73sdmHcl1/4NkLtaBIUuK/rc78y9P6AlBkdJZoyqZEqKBf0kP9nW
-	 vuaj//I0Z1I8nsCzFCcSBAFcJwYzidEqDVi/gpau3zwAVk/Zo7kIl7XcnE/pN4SyduCzQ
-	 BZhlN4R4IMHzdRCYrR4EpakNEImVcZw2KRGAZ4at/ueK5MbLROdQwjQuxLrh2NuCkVIuJ
-	 ++nPmaonRFAMInFLuTKEQIkBAPzzxExoJHWDSgswjSx+jaT3XOCmQ3W564SKZIoJVRuAr
-	 zZQzk0RiWz4fcdWnCz/j9BXN/Klurkbg63+Mf4iwYzYH5wMWu0odp2xPzcwf0S6VEig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797247352;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=BzOp+S1nkRVYD2opI7l6EpNfawl66x+A4rLtc8NTEAY=;
+	b=Zs0uqFSF79eCv+ei6l5fM3rtE1tuJVnmXtJyDDddlZiiwPld2+HL0eQ5UiQQXEMCxvYC
+	 lL0HW9+TADcxFUVRbyia2hKKJap1q7I/w2rvH8S3BNKZUFt892c9U9vCq94h6cuHCtMn8
+	 SykuQs7eIU29bmtUKwnnowNbVgoWpIp59vmjbAdSr3k5cxTbZAcrOWGqtetSLA+NhDm1u
+	 SJrqLIjtF9U9X90W6QX53qrCIrUk4sGc7W2mzk2KOTP43S0q9ty6+xzcLgB0iJWnYScr3
+	 CZ3/wDWrM7+y4NUg5/f8+941ClOTlv7P/u7PzkIHLrvy2Cy3UXqll26s4Ztb0Y30n9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IAbfMdvH;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L/PQU9Dj";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF6E5606A31D;
-	Mon, 14 Dec 2026 11:06:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF6E5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B72A606A693;
+	Mon, 14 Dec 2026 11:22:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IAbfMdvH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797246402; x=1828782402;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=p355zg5dXvGhSXwnTxdahs86wZnpfzq/lUH4PhX8fzU=;
-  b=IAbfMdvHFLeMhnR01vWEfYsaImORL7wjTmij05n+zccGZdhy39R9QPa3
-   206Cm+K684iCyoa3tLuSEBXl/4z+e4mG5+ZY1L/nZMBFDV+vpCtEI1qhj
-   CMsNvjmwTfPszwPmhVSxll+8fUvX5IMGXhnb9I9URz10H7VoYkZRn1kgZ
-   IhXfUL/WxikYY7XwnWygTbkwydTSSnSwE8rRtGEsO3Yr5bJnREYpBnEt7
-   tsQwDEbjH6BoU2ZJxf1xctqvBkvWKvmnProbdRcOXjig8p7Rqlirr/hit
-   BV0+FHF5Cs3glEcMRZhCG28OVaruTSy+sh4UE80cbXzjWov23j36nQ+aO
-   Q==;
-X-CSE-ConnectionGUID: Nti3TlgfS2Kkh0Nt7yyigw==
-X-CSE-MsgGUID: UbXuvFJuSdikd5nad/A6YQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6154876"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6154876"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:06:41 -0800
-X-CSE-ConnectionGUID: WFgGklW2S0+bJ1Xn0oBiJg==
-X-CSE-MsgGUID: S+FYd4fAS1OTW9FcWzFdVQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="16618487"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.206])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:06:39 -0800
-Date: Mon, 14 Dec 2026 13:06:36 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Mika Westerberg <westeri@kernel.org>, Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>,
-	linux-gpio@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 2/9] gpiolib: acpi: Hold gpio_device reference in
- acpi_dev_gpio_irq_wake_get_by()
-Message-ID: <ax_NvN8KPaMSS1lQ@ashevche-desk.local>
-References: <20261213164134.3360665-1-lee@kernel.org>
- <20261213164134.3360665-3-lee@kernel.org>
- <ax_HK_ojbaaqByW8@ashevche-desk.local>
- <20261214104739.GC4353@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L/PQU9Dj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86C741F01569;
+	Mon, 14 Dec 2026 11:22:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797247351;
+	bh=BzOp+S1nkRVYD2opI7l6EpNfawl66x+A4rLtc8NTEAY=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=L/PQU9DjdQHAtJO0lIYxpTMiOkTo1ZxlP4TYHxwlQv/9X7FO5pTTpfV/xjrJ0LmsV
+	 sykQz2bZ9KiepQdw+tvk5NZPzlp5/GckaaDxqW4AcwokLQvzOEwLHiC4TYv0EM8x1j
+	 2U5ufP4KpRcXZ2diH8F8RTiu59qGYSG1Iqpdf6uDCxkcHUtai8+wCvUrW5mLk+pxM7
+	 3Gkip2UmBQNYCBJ1N/b+J2ZgIWIU9TXOui7uMWI68OpqHFltllOBkk6QPbPBtpC/N4
+	 htNzCYxIz2vpKue6EzQ3K6SEq7Nmbtm5P5XtEVA2LFttmc3J6IBi4nta9AFKnXZrCW
+	 tjzl0fIVIhv0w==
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -84,42 +48,111 @@ List-Subscribe: <mailto:linux-gpio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214104739.GC4353@kernel.org>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 14 Dec 2026 12:22:26 +0100
+Message-Id: <DNKF0GWWJC5I.3TVSDQAJKB4AQ@kernel.org>
+Subject: Re: [PATCH v17 0/4] drivers/base: Introduce revocable
+Cc: "Tzung-Bi Shih" <tzungbi@kernel.org>, "Rafael J. Wysocki"
+ <rafael@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah Khan"
+ <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>,
+ "Bartosz Golaszewski" <brgl@kernel.org>, "Linus Walleij"
+ <linusw@kernel.org>, "Philipp Zabel" <p.zabel@pengutronix.de>,
+ <driver-core@lists.linux.dev>, <linux-kernel@vger.kernel.org>,
+ <linux-gpio@vger.kernel.org>, "Jason Gunthorpe" <jgg@nvidia.com>
+To: "Laurent Pinchart" <laurent.pinchart@ideasonboard.com>, "Johan Hovold"
+ <johan@kernel.org>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <20261207033612.161242-1-tzungbi@kernel.org>
+ <DNJX5S13KZMP.14QF81CT8YGMG@kernel.org>
+ <ax-fTqnkq-EmLz3d@hovoldconsulting.com>
+ <20261214093856.GI2111496@killaraus.ideasonboard.com>
+ <2026121433-sliver-foam-c656@gregkh>
+In-Reply-To: <2026121433-sliver-foam-c656@gregkh>
 
-On Mon, Dec 14, 2026 at 10:47:39AM +0000, Lee Jones wrote:
-> On Mon, 14 Dec 2026, Andy Shevchenko wrote:
-> > On Sun, Dec 13, 2026 at 04:40:29PM +0000, Lee Jones wrote:
-> > > acpi_dev_gpio_irq_wake_get_by() obtains a descriptor from
-> > > __acpi_find_gpio() without holding gpio_devices_srcu or acquiring a
-> > > reference to desc->gdev.  Because acpi_get_gpiod() releases its
-> > > gpio_device reference before returning, a concurrent GPIO controller
-> > > unbind can free gdev and gdev->descs before gpiod_to_irq() and the
-> > > subsequent descriptor configuration helpers run.
-> > > 
-> > > Expose gpio_devices_srcu internally within gpiolib, guard the
-> > > __acpi_find_gpio() lookup with gpio_devices_srcu, and acquire a scoped
-> > > gpio_device reference via gpio_device_get() before leaving the SRCU
-> > > read-side critical section.
-> > 
-> > Hadn't I given a tag?
-> 
-> Yes, you had.  Sorry Andy, I missed it.
-> 
-> Would you be kind enough to add it again, so b4 can pick it up please?
+On Mon Dec 14, 2026 at 10:59 AM CET, Greg Kroah-Hartman wrote:
+> On Mon, Dec 14, 2026 at 06:38:56PM +0900, Laurent Pinchart wrote:
+>> On Mon, Dec 14, 2026 at 08:48:30AM +0100, Johan Hovold wrote:
+>> > [ +CC: Laurent and Jason ]
+>> >=20
+>> > On Sun, Dec 13, 2026 at 10:23:02PM +0100, Danilo Krummrich wrote:
+>> > > On Mon Dec 7, 2026 at 4:36 AM CET, Tzung-Bi Shih wrote:
+>> > > > Tzung-Bi Shih (4):
+>> > > >   revocable: Revocable resource management
+>> > > >   revocable: Add KUnit test cases
+>> > > >   gpio: Leverage revocable for accessing struct gpio_chip
+>> > > >   reset: Leverage revocable for accessing struct reset_controller_=
+dev
+>> > >=20
+>> > > I'd like to pick this for this cycle, Bartosz, Philipp I assume gpio=
+ and reset
+>> > > can go next cycle?
+>> >=20
+>> > I don't think this is ready yet. The interface and implementation does
+>> > not have any Reviewed-by tags and the macros that change control flow
+>> > stand out a mile.
 
-`b4` is able to pick from previous series, no need to repeat, but
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-for everybody's convenience.
+I did have a look at it over the weekend and used it to synchronize a char =
+dev
+against driver unbind in a class device implementation; please see more bel=
+ow.
 
-OTOH, if Bart gives his tag, I can supply it via my tree.
+>> > My concerns were mostly with the API and implementation, but I haven't
+>> > had time to look at the reworked interface since the revert.
+>> >=20
+>> > Others had more fundamental issues with the idea, not sure if anything
+>> > has changed on that front since the updated interface. If the impressi=
+on
+>> > was that this is not going to go anywhere, that may explain why people
+>> > haven't really paid attention to this yet.
+>>=20
+>> For anything exposed to userspace, I think this API is a bad idea. And I
+>> still haven't heard any convincing explanation why it would be better
+>> than proper reference counting at the cdev level.
+>
+> But this is not _just_ a reference count issue, it's a "provide access
+> to a reference counted device that is around in memory still, yet the
+> backing device is gone" issue.  It wraps the complexity of using rcu for
+> this (which is what rcu is good at), in a way that _should_ be simple
+> for a subsystem to use.
 
--- 
-With Best Regards,
-Andy Shevchenko
+Exactly, a reference count does not help to deal with a bounded lifetime mo=
+del
+that the driver model implies, we have to synchronize against driver unbind=
+.
 
+Let's assume we have a class foo, then drivers want to be sure that after
+calling foo_device_unregister() the subsystem guarantees that there are no =
+more
+callbacks from the class (i.e. fops callbacks) reaching into the driver.
 
+For this, foo_device_unregister() would simply call
+
+	revocable_revoke(&fdev->revocable)
+
+and all struct foo_device_ops callbacks can be guarded using revocable, for
+instance:
+
+	static long foo_ioctl(struct file *file, unsigned int cmd, unsigned long a=
+rg)
+	{
+		struct foo_file *ffile =3D file->private_data;
+		struct foo_device *foo;
+=09
+		revocable_try_access_or_return(&ffile->mdev->revocable, foo);
+		if (!foo->ops->ioctl)
+			return -ENOTTY;
+=09
+		return foo->ops->ioctl(foo, ffile, cmd, arg);
+	}
+
+The other accessors, such as revocable_try_access_or_return_void(),
+revocable_try_access_or_skip_scoped(), etc. are very convinient as well.
+
+Of course, this can also be implemented with raw SRCU etc., but this API ma=
+kes
+it more convinient.
+
+Thanks,
+Danilo
