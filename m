@@ -1,54 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797240101;
-	b=5qfPHjbNEnnyzxsrf12TdOIFAW5D/518ysP0oj7Pw/E1gCDj+j84l2KNrGsW0QiXE8qx
-	 33hjwHsDEEJutSp+8r9/mzvqDDVlM5e66ayJVh8j0rFS7KR6hochJrDmlEz/sEtFVktF9
-	 VcfDyQy/96iJVvo7NzFqCzQHLTbf+TqTMgWQs06tzgC57D4x+mECuGcW1F5rMHVkkEK9o
-	 BMMqSMWrEc7rdkmSbuW3gTkU5z1neaxRC9D/LC6ybfTnJi/abZTWvjMfLMoBRuC9s+NA6
-	 KxDkmKdqX21Viw+WJcm6y7PDl/3GLAW/3sxdOy8oHJc6Xz3g8AiFRK8ILNM2/+Cz4cg==
+	t=1797240419;
+	b=dxnld9wyn3fybZo78UF8vrDnZ5AOTN17Ur/PsEyFreHmgB+4iihU0dIjTtMrz0Gue1B7
+	 87ODOGrWxK1t9UixBPsARf0gcDeXBvs1skE0ChSyGu3oe4Se7wdqJ8p7fWCSLl00CIoZH
+	 GDwM0ZLMgHe6XFtkDi9HO5JzkMqIdJa9Y8KRrEyQQSvRR3qbHWdqn0Xq0dbP4NJBjbt9m
+	 AX1JP+V4vtCnZQrNlEyHFWsFp/7/h0BpsFd791A+79T1U2U2f0pW8EUME72Ga8dcRO/p2
+	 tOHkRQ0cQn+aa+DA2JXpSXP1rccukOoW8tdCHWxHkaBjS7rINvqxRzVFZ1BSYhESBlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240101;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797240419;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Mx6JsfV7TbE70mDtSih5xH+LPwcMplPqmqpJdzWYeSw=;
-	b=wCchydZ4hNXXhhY+CGbADET89IvDxyJV7J2+0TPAo/VEQSGdMsf9nex+NWzfNneb2uSP
-	 cEKUTIqywf08YQa1WkxsGkrxpph3sSjirKboYzvAZKD868xcxxnl1OoUanFo/PkABR1jW
-	 ukRD3XtLOebs1cPEFSy69OFDBpwl7yA4UbOJIAyGWAm/BArchawMasSF1JNCT5UYYNo2Z
-	 iNG0hXXmhf8CJ6MAfiO8vl6KUlWOZBOwc3UsKoK0dDWKwEhfvMx6oGVSWN22nCwoz4soC
-	 nabKYFGgiP8poK6EGBRcoW6vT/HfSaRkclVuLf5bQG2ZglBlryAtfRIfTjgeG79fgHw==
+	bh=5WfSCPPaMA6cvBeZoSfteRvQrqqiTAv+uY4WFCPjOyY=;
+	b=FW/QRL09VEpaF8ljYN6KYagZi/36XUSVFK+/rIodPed2EwwgPRyjdZooodLCl3Ajzi8I
+	 kelc3yCqmrj7PwPKbm3RvXxJt9yjBDGkpR4lIFAoy9715mPShfrB7eSK9Tt3vQkCyA1hb
+	 9ybsWE9cXXILJOoWYBAgSRMGKZz4VhuIVPE4C/3vr71Mcm9FwVgMXBtjlB0qpFdosRu0l
+	 a1FiKLJ2fQh04c9K/nUPGxYx0X5tVjp4O/gvmtLneEaZ82GdC8ZMTGmu6PwbdajzNXTZQ
+	 sVSA2Bra17s5c55gkVSK66Qoycg0+Lat9jhUG0DVo2IQtVUgwjDLo5T637GrxeXM/ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fwjq6BPv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RbOm50Xj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C8801606A31D;
-	Mon, 14 Dec 2026 09:21:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E3032606A330;
+	Mon, 14 Dec 2026 09:26:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fwjq6BPv
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 8AE611F00936;
-	Mon, 14 Dec 2026 09:21:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RbOm50Xj
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id DF8381F01563;
+	Mon, 14 Dec 2026 09:26:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797240101;
-	bh=Mx6JsfV7TbE70mDtSih5xH+LPwcMplPqmqpJdzWYeSw=;
+	s=k20260515; t=1797240418;
+	bh=5WfSCPPaMA6cvBeZoSfteRvQrqqiTAv+uY4WFCPjOyY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fwjq6BPv6jPKuu9ZqCgagyhcLwxkagTJ6dWaDvq2UoCKgba/xJO6rDhnp7DBFZhDP
-	 EYbvUJ+O50cIVs/kqG7olJ8N/7tnFjXqbDFrk0nNviUdQ1yhkbwqhKM+/WptvDkCZI
-	 hCvPeAlgUIxWAjUfdQtRFId5k5QMtPswIafooz+52s3b3Swg/epMbMlUrOxgFIXXG9
-	 +3+7vUnezGZ/WdRyb64cw6a7rm/WyrYzB6flHRrF/1Qkd/jAPAPa+lQ8wN/sEtoGwl
-	 wOd5FYrTopd9AvJ38/c0Y02RWb6mCF3GHinYaikeIt/5ezaKRfOheUB5GNrOzTE/rN
-	 n0Vu6gyl7s/1w==
-Date: Mon, 14 Dec 2026 10:21:37 +0100
+	b=RbOm50XjV/mCMOrssX6T4UmsS8k6sFCpl3gqkjB4zdQB/WCgLiLaZ64drz+Kb2iPk
+	 +1onGwFzcrTuHJHb/Gceu2lFREyU7rEnlpugUIWQ68EaKqQgc78YQFi1VbFsLSZafU
+	 9TgkGOgJ4pyQ8DpphN5JjFXsWGmEgJ6Y6jegJBDqKdFj62n0iGSJxXJKwOqhZWN1Ur
+	 PpPLhMVAWXY3ZmvaP3CibYNgskZ1N+rqS/29XQe05wXeQcRZGNJOkSwMknsstc8EBB
+	 UnnmwnxmWq6CpuWM9PGJVDKE9FUWXbUeapCvjdyOZp7hRLSGzJ5ns/mcILrUgGzatQ
+	 SjNNHal7rW8Bg==
+Date: Mon, 14 Dec 2026 10:26:55 +0100
 From: Bartosz Golaszewski <brgl@kernel.org>
-To: Yuho Choi <oss.patchbox@gmail.com>
-Cc: "Enrico Weigelt, metux IT consult" <info@metux.net>, 
-	Viresh Kumar <vireshk@kernel.org>, Linus Walleij <linusw@kernel.org>, linux-gpio@vger.kernel.org, 
-	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] gpio: virtio: use the virtqueue passed to the event
- callback
-Message-ID: <h3bb5squuu3r5ohcxuphyngzw2mh3e3c6xogs4msjacibilrrp@qqfjef4qceer>
-References: <20261213063656.1523948-2-oss.patchbox@gmail.com>
+To: Johan Hovold <johan@kernel.org>
+Cc: Danilo Krummrich <dakr@kernel.org>, Tzung-Bi Shih <tzungbi@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Linus Walleij <linusw@kernel.org>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	linux-gpio@vger.kernel.org, Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
+	Jason Gunthorpe <jgg@nvidia.com>
+Subject: Re: [PATCH v17 0/4] drivers/base: Introduce revocable
+Message-ID: <o44bwhvbto43oxf4zwhs3lpedvp3y7gnrgq3tlwzfbjwass4hq@4nairyvn4slj>
+References: <20261207033612.161242-1-tzungbi@kernel.org>
+ <DNJX5S13KZMP.14QF81CT8YGMG@kernel.org>
+ <ax-fTqnkq-EmLz3d@hovoldconsulting.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -60,54 +65,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261213063656.1523948-2-oss.patchbox@gmail.com>
+In-Reply-To: <ax-fTqnkq-EmLz3d@hovoldconsulting.com>
 
-On Sun, Dec 13, 2026 at 06:36:56AM +0000, Yuho Choi wrote:
-> virtio_gpio_event_vq() takes the virtqueue from vgpio->event_vq, which
-> virtio_gpio_alloc_vqs() sets only after virtio_find_vqs() returns, while
-> vdev->priv is already set.  A device that sends a used notification that
-> early (the spec forbids it before DRIVER_OK) makes the callback pass NULL
-> to virtqueue_get_buf() and crash the guest.
+On Mon, Dec 14, 2026 at 08:48:30AM +0100, Johan Hovold wrote:
+> [ +CC: Laurent and Jason ]
 > 
-> Use the virtqueue the callback is given, as virtio_gpio_request_vq() does.
+> On Sun, Dec 13, 2026 at 10:23:02PM +0100, Danilo Krummrich wrote:
+> > On Mon Dec 7, 2026 at 4:36 AM CET, Tzung-Bi Shih wrote:
+> > > Tzung-Bi Shih (4):
+> > >   revocable: Revocable resource management
+> > >   revocable: Add KUnit test cases
+> > >   gpio: Leverage revocable for accessing struct gpio_chip
+> > >   reset: Leverage revocable for accessing struct reset_controller_dev
+> > 
+> > I'd like to pick this for this cycle, Bartosz, Philipp I assume gpio and reset
+> > can go next cycle?
 > 
-> Fixes: eff5cdd745a6 ("gpio: virtio: Add IRQ support")
-> Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
-> ---
-> An LLM helped me write and run this reproduction test.
+> I don't think this is ready yet. The interface and implementation does
+> not have any Reviewed-by tags and the macros that change control flow
+> stand out a mile.
 > 
-> Compile-tested only (W=1). QEMU has no virtio-gpio device of its own, and
-> with vhost-user-gpio the backend gets the rings only at DRIVER_OK, after
-> this window. The same problem in virtio-rng and 9p crashed the guest when
-> a test-only QEMU change sent a used notification before DRIVER_OK.
+> My concerns were mostly with the API and implementation, but I haven't
+> had time to look at the reworked interface since the revert.
 > 
->  drivers/gpio/gpio-virtio.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/gpio/gpio-virtio.c b/drivers/gpio/gpio-virtio.c
-> index 759d5cd0f62a..7a6b8f89d78f 100644
-> --- a/drivers/gpio/gpio-virtio.c
-> +++ b/drivers/gpio/gpio-virtio.c
-> @@ -400,7 +400,7 @@ static void virtio_gpio_event_vq(struct virtqueue *vq)
->  	unsigned int len;
->  
->  	while (true) {
-> -		irq_line = virtqueue_get_buf(vgpio->event_vq, &len);
-> +		irq_line = virtqueue_get_buf(vq, &len);
->  		if (!irq_line)
->  			break;
->  
-> 
-> base-commit: 09a36f3815fa2b8b490d085bd52abe1817fe9b25
-> prerequisite-patch-id: 640a8ecb80e9f0b97e932e872245fe9c16bbfc40
-> prerequisite-patch-id: 016f14204e4b6b3f4aaa0d3f4085e271ad7c133d
-> prerequisite-patch-id: 139db41572727219f1a4125ee6e454da0865b04a
+> Others had more fundamental issues with the idea, not sure if anything
+> has changed on that front since the updated interface. If the impression
+> was that this is not going to go anywhere, that may explain why people
+> haven't really paid attention to this yet.
+>
 
-What are these dependencies? You don't mention them at all in this
-email. They are in other subsystems. You need to make sure there's
-an immutable branch containing them I can pull or resend your patch once
-they're upstream.
+I'm mostly fine with this, and I think I had left an R-b before under
+patch 1 but Tzung-Bi must have dropped it due to changes and I never got
+around to re-reviewing it in detail.
 
-In general: please always describe dependencies of your patches.
+I'd like to give the GPIO part some time in next so it's too late for it
+to make v7.5. For the core part: I'm fine either way, whether it goes
+upstream now or if it gets on an immutable branch next cycle.
 
 Bart
