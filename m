@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797242411;
-	b=nx3yY9dFoiasllEJCDxk9Ru7TpicSymD8rNxZ8BLeAfgabdYam4cy8kXyMAdq8u37fiV
-	 HDAO5UAQs/PQhxkMH0P/hVK2opo/XqW8OIpaqQJDjZIJu9Vs5eqjRCANLoba0Vm2y92v9
-	 oETT2A/3n8OJECx/x9HE9QG38ec7rGc/Rg9XfZ03+8MI/7FVAcWCWiFkdzpi4S5adg7YS
-	 kGGzlR/17+rfxjzl2croLEmqy7Z242X99bXr/9oQPJxQ7fp3Nplp51UGcZaSvTjAwWyeI
-	 w0LJ5txAFqx9GGNhXt0JIXZjLnvMu+1c8VuX8K+s05xRr6oNDl50W7m/w1k4r1vY+Fg==
+	t=1797242563;
+	b=plxKqZs0xFGNot7wD6QDU8PNaFCQYRZ7g3jc/KPlfzC87aAwXmKTj6S1c9vcXKfU4Y6a
+	 3cWhsb7pw7+lBtS8FywmP3oSywGilLem9gr4Ynh604FZzODJjePrxNAdu73puZCXQCx1c
+	 tXFn156OMdv315Qed8OGXonfAtnedGZRYezys7xRG3ATgUx24IXcpVBJpGEKvL/u+qx9e
+	 JDW1ESLsRJZT++Z+4BpxzgRSKbc2QjzY8QK2GC6eu5lCsdlGkr4/U4LCQisCWo9YqqU+O
+	 WSSGElmp9luCLEExS5zOgOnFzLmvsrb1MbEyv2FM1nqAXQN7h5lZHV0zF+V5Kifh6QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797242411;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=m76FmsxP6meLQNKLMmbTu7pN5fr2bim6Nbl+PXiVtrY=;
-	b=IFU6mMWYJ8kUN2a2TxGh5kdW8yRgR98eSeFvKycg7C2ePbRVqOW5l8qEP6O40bh1/JNT
-	 9R2CkVSpy041i5A3Yn55s8BXc23Sh3rfMlKl9Km0SOO4onimlOYJr54LxVQQeyidPFeII
-	 xAECeTyLhy2NgcOQStv5YgBTV9n+EYP+IHvDYy1wHf/PV+dB6b7M4Hvp6n1usJ9nDslCt
-	 PaZ0MPt8xFFapzvNbYBosEeLbFq+2qbO2nKc2rjfTdu1jrlVjFcRUmJfNOFMww80kiciG
-	 78SBFDVD21e6PHjM+JrpJ6sghNbqMCKk5UmsD4noD3zJO0ztnjk/r/kQpcLIl+o3oxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797242563;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=fItKiKfxpdp8ZPyWLqXYjqN41TLON6/atxb7dBWoAKc=;
+	b=ZZaBHjeGqg1L9AAbrIsicWCwwL9x2qPTyCauJw5U+TRqcMceppQ0j9XtJAh0NpCHANG4
+	 IAft878KR9cXzUv/Te16DbYcy8QLrKxx2gmAiDc0/zi4ch++TuHqNF8+NktNmarefBxlN
+	 piciWtNH3Cqb50Hsf5AF3uUmxI6p9a+vRGHvxFNRPMX0NjjnWzeRD6URIItN8zyg0OiZr
+	 XEEIYzfvrM137ccjLHSreOQclB/8lUJPmr7rImWKnDz9iMsGzVv1ZrYB7A7l5fudKHVZE
+	 OmFoJC7Eh/qZfGcTmFxqpr7ugYRzMfaCr+QENDK9jjE0Q7s7mA3xEDIV/21TVdKHl+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ObC7010r;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ne/DymZK";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91B53606A338;
-	Mon, 14 Dec 2026 10:00:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 683FD606A32F
+	for <linux-gpio@vger.kernel.org>; Mon, 14 Dec 2026 10:02:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ObC7010r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D394C1F00936;
-	Mon, 14 Dec 2026 10:00:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797242411;
-	bh=m76FmsxP6meLQNKLMmbTu7pN5fr2bim6Nbl+PXiVtrY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ObC7010rPidxc8f7RqhKulIxD0BnRE8VxClw29gyBxLKN/Dn0g6y4oBC367wG1tBQ
-	 uO4txEWKTy9QEM5VCw5tnlvB9HsGmYbWKV3whpjwU3uqVDUu5t+dsQDVRt1CPxOIlZ
-	 hEE0WkJEFhAasFMqNujFP87oCK07QHlg+agxBb4k=
-Date: Mon, 14 Dec 2026 10:59:54 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Cc: Johan Hovold <johan@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
-	Tzung-Bi Shih <tzungbi@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
-	Jason Gunthorpe <jgg@nvidia.com>
-Subject: Re: [PATCH v17 0/4] drivers/base: Introduce revocable
-Message-ID: <2026121433-sliver-foam-c656@gregkh>
-References: <20261207033612.161242-1-tzungbi@kernel.org>
- <DNJX5S13KZMP.14QF81CT8YGMG@kernel.org>
- <ax-fTqnkq-EmLz3d@hovoldconsulting.com>
- <20261214093856.GI2111496@killaraus.ideasonboard.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ne/DymZK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDB771F01567;
+	Mon, 14 Dec 2026 10:02:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797242563;
+	bh=fItKiKfxpdp8ZPyWLqXYjqN41TLON6/atxb7dBWoAKc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ne/DymZKFYegbN9Lr1sv5ccf6i0Yutpp2EKoN7zWeVpsQOILltE27/o6wpQnhDIFk
+	 /GU4668AjX9oCmyxNaOoVPrmk1ihRJRkycwor7mEg78b4Hi9mfN2sUJOdl6JD6KdPM
+	 dSa2EHdbA2KqCProq5RBmo8WWvyjO4zXpCsSWR2GcYEzQ71Xmtn3NDvY2StHx49NcD
+	 EFSQLsA/zyexnEoDRVxJiEsKhhQ/I2QzcIN/gmmDolnqmVOZPy2IUUslyXAJRzp8nM
+	 G6pfOFHAESXCPom3XpmUzMXe+e3clCvZ5pR8untJUDEQs/PAVDQmhQfEPYeaC1IFS/
+	 dxdr8zLU/qeiw==
+Message-ID: <sashiko-outbox-268255@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 14/14] gpio: regmap: remove irq_domain and the
+ regmap-irq configuration
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Michael Walle" <mwalle@kernel.org>
+Cc: linux-gpio@vger.kernel.org
+In-Reply-To: <20261214093925.367529-15-mwalle@kernel.org>
+References: <20261214093925.367529-1-mwalle@kernel.org>
+ <20261214093925.367529-15-mwalle@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -65,47 +61,117 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214093856.GI2111496@killaraus.ideasonboard.com>
+Date: Mon, 14 Dec 2026 10:02:42 +0000
 
-On Mon, Dec 14, 2026 at 06:38:56PM +0900, Laurent Pinchart wrote:
-> On Mon, Dec 14, 2026 at 08:48:30AM +0100, Johan Hovold wrote:
-> > [ +CC: Laurent and Jason ]
-> > 
-> > On Sun, Dec 13, 2026 at 10:23:02PM +0100, Danilo Krummrich wrote:
-> > > On Mon Dec 7, 2026 at 4:36 AM CET, Tzung-Bi Shih wrote:
-> > > > Tzung-Bi Shih (4):
-> > > >   revocable: Revocable resource management
-> > > >   revocable: Add KUnit test cases
-> > > >   gpio: Leverage revocable for accessing struct gpio_chip
-> > > >   reset: Leverage revocable for accessing struct reset_controller_dev
-> > > 
-> > > I'd like to pick this for this cycle, Bartosz, Philipp I assume gpio and reset
-> > > can go next cycle?
-> > 
-> > I don't think this is ready yet. The interface and implementation does
-> > not have any Reviewed-by tags and the macros that change control flow
-> > stand out a mile.
-> > 
-> > My concerns were mostly with the API and implementation, but I haven't
-> > had time to look at the reworked interface since the revert.
-> > 
-> > Others had more fundamental issues with the idea, not sure if anything
-> > has changed on that front since the updated interface. If the impression
-> > was that this is not going to go anywhere, that may explain why people
-> > haven't really paid attention to this yet.
-> 
-> For anything exposed to userspace, I think this API is a bad idea. And I
-> still haven't heard any convincing explanation why it would be better
-> than proper reference counting at the cdev level.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] gpio: regmap: UAF of gpio_device in gpio_regmap_unregister()
+--
 
-But this is not _just_ a reference count issue, it's a "provide access
-to a reference counted device that is around in memory still, yet the
-backing device is gone" issue.  It wraps the complexity of using rcu for
-this (which is what rcu is good at), in a way that _should_ be simple
-for a subsystem to use.
+commit f62d25c1f2ae0be4b68addf5cc6773388700bdc0
+Author: Michael Walle <mwalle@kernel.org>
 
-thanks,
+gpio: regmap: remove irq_domain and the regmap-irq configuration
 
-greg k-h
+This commit removes the old irq_domain and regmap_irq_chip configuration
+fields from struct gpio_regmap_config and their handling in
+gpio_regmap_register(), leaving .create_irq_domain() as the only way to
+attach an IRQ domain.  It also replaces the __maybe_unused annotations on
+gpio_regmap_irq_reqres() and gpio_regmap_irq_relres() with a
+CONFIG_REGMAP_IRQ guard.
+
+> diff --git a/drivers/gpio/gpio-regmap.c b/drivers/gpio/gpio-regmap.c
+> index 241f76ea08e6c..062409d4e73c4 100644
+> --- a/drivers/gpio/gpio-regmap.c
+> +++ b/drivers/gpio/gpio-regmap.c
+[ ... ]
+> @@ -630,8 +622,6 @@ struct gpio_regmap *gpio_regmap_register(const struct=
+ gpio_regmap_config *config
+>  	if (ret < 0)
+>  		goto err_free_bitmap_output;
+> =20
+> -	irq_domain =3D config->irq_domain;
+> -
+>  	if (config->create_irq_domain) {
+>  		irq_domain =3D config->create_irq_domain(gpio);
+>  		ret =3D PTR_ERR_OR_ZERO(irq_domain);
+> @@ -640,22 +630,6 @@ struct gpio_regmap *gpio_regmap_register(const struc=
+t gpio_regmap_config *config
+>  		gpio->remove_irq_domain =3D config->remove_irq_domain;
+>  	}
+> =20
+> -#ifdef CONFIG_REGMAP_IRQ
+> -	if (config->regmap_irq_chip) {
+> -		gpio->regmap_irq_line =3D config->regmap_irq_line;
+> -		config->regmap_irq_chip->irq_reqres =3D gpio_regmap_irq_reqres;
+> -		config->regmap_irq_chip->irq_relres =3D gpio_regmap_irq_relres;
+> -		config->regmap_irq_chip->irq_drv_data =3D gpio;
+> -		ret =3D regmap_add_irq_chip_fwnode(dev_fwnode(config->parent), config-=
+>regmap,
+> -						 config->regmap_irq_line, config->regmap_irq_flags,
+> -						 0, config->regmap_irq_chip, &gpio->irq_chip_data);
+> -		if (ret)
+> -			goto err_remove_gpiochip;
+> -
+> -		irq_domain =3D regmap_irq_get_domain(gpio->irq_chip_data);
+> -	}
+> -#endif
+> -
+>  	if (irq_domain) {
+>  		ret =3D gpiochip_irqchip_add_domain(chip, irq_domain);
+>  		if (ret)
+
+[Severity: Medium]
+Can gpio_regmap_unregister() trigger a use-after-free on struct gpio_device?
+
+Because the IRQ domain is attached via gpiochip_irqchip_add_domain(),
+domain_is_allocated_externally is true and gpiochip_irqchip_remove() leaves
+the IRQ domain and parent interrupt active.  In gpio_regmap_unregister(),
+gpiochip_remove() runs before remove_irq_domain() and regmap_del_irq_chip()
+(following commit "gpio: regmap: remove gpiochip before tearing down
+irqchip"):
+
+drivers/gpio/gpio-regmap.c:gpio_regmap_unregister() {
+	...
+	gpiochip_remove(&gpio->gpio_chip);
+
+	if (gpio->remove_irq_domain)
+		gpio->remove_irq_domain(gpio);
+
+#ifdef CONFIG_REGMAP_IRQ
+	if (gpio->irq_chip_data)
+		regmap_del_irq_chip(gpio->regmap_irq_line, gpio->irq_chip_data);
+#endif
+	...
+}
+
+When no gpiod or chardev user holds a reference to gdev, gpiochip_remove()
+frees gdev and gdev->descs while the IRQ domain is still live.  A concurrent
+request_irq() on a line from that domain can then call into the freed
+gpio_device:
+
+CPU0                              CPU1
+gpio_regmap_unregister()
+  gpiochip_remove()
+    ...
+    gpio_device_put(gdev)
+      gpiodev_release()
+        kfree(gdev->descs)
+        kfree(gdev)
+                                  request_irq()
+                                    gpio_regmap_irq_reqres()
+                                      gpiochip_reqres_irq()
+                                        gc->gpiodev->owner <-- use-after-fr=
+ee
+  gpio->remove_irq_domain(gpio)
+  regmap_del_irq_chip(...)
+
+gpiochip_reqres_irq() dereferences the freed gc->gpiodev->owner and
+gpiochip_lock_as_irq() writes to the freed gdev->descs[offset].flags, which
+can cause a kernel oops or heap memory corruption.  A request_irq()
+completing after gpiochip_free_remaining_irqs() can also leave an active IRQ
+action referencing freed gpio memory after kfree(gpio).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214093925.3675=
+29-1-mwalle@kernel.org?part=3D14
