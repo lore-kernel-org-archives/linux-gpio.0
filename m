@@ -1,88 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262146;
-	b=Y8v/IPux7yJbelUdG+yPgi7gJVjzD0Pj6iIpYjUQowxrxbOPjgE99zzoinxc2BdioUhA
-	 bNXgollqmPoMOzzuRYhrR8XSF7H8ydqx9QlH6dvKSqh2xruWVHFMwcIjPGwwj+ymQYhFu
-	 AvLvFYWRq6f6PIjBJIUYOq9uKg5bjV6rGbuz1ieurcLDI6L/w7bGRnoXRcs3m4g56a/XJ
-	 cdlfL2xJRxhfFOtrz5NvvNBKoVBDfEbYE2cAv3/qjLzjJ1SoMKCEtSIuX3r0OVJDIjy+v
-	 9zgoIbsliPtTlUezjl9ZhtDbPtMqS6rKQrxJSpsq17CRTbU0N3D88oSiEeHsH46KhEg==
+	t=1797262636;
+	b=L6iMxr7ieFr0fptrs09rJ2HVuJLZ2s1d12i4dhqnZWOzU/YGn3FHIG2NNviOXEo9JEUg
+	 tWxzdL1ASFZX6qnONWegUklqq1ACT/iQ9ERCIHzSKpFfs4pSR7P1hSPR/xV78MgHt0f0j
+	 DKvtqwwNKat/uwb82fHH40TTH0nsXx6zsBZkWun29rvwLxpvBXihdWolwIN1aj42YVUNK
+	 bsIjstcFDuCPuWJER/DpwvZzj51Y+CvogYXbbvbaU4+0NBTsQQQP+aaic/+8sIkMARkw+
+	 sVQDvQDASTTsMhWNRg0S4QHksavmID+FDh9MM0I+zifBkeMt/01WdEy7tCRBjiIZbEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262146;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=G16HYiXiy13xRhEsLkxNl3cZyAxDm4VoDJBoRNbBl6Y=;
-	b=jVqzlaN46RVuxBI87XzZdGr8mObjYCUAxvtl8C0LVpBO6cNvXZOyP+AzwgrwadmvK1Kt
-	 y2Q7JoqBmp2lVWw2bJmOxhl5aH4y1AD/t/lG+6Bvw4v/R7E7gk59oMN9bsg4B0HeqIebH
-	 6XfrEhvF/ikCYJWtoWBwHcjK6GDu/tskqqBIuDGQM2QuX6WNfzxxkBkzK7tx4HA3NQDOT
-	 bt6KOPsnCAN0ebMxEEbRa8xoBjxh15fay1BX3O+yMgLDlTV3qNjjG8Set+S8CvtI7Jm3d
-	 IH0/i/n4SOpF/1Y6rC/6BgxaYn7ZtXoiQUr+0JRRjX1KkDpibuV85G7zt5VlL4YMGJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262636;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=V0w7gWqmdpLFFt19xu3KiLLHDt2L1iJeJajTYCchrjA=;
+	b=3vpF9dtZYESdxtwUjR1u98HxW+TrFGqEvWVBNKRCmdtlkoIFb8mXcptBArKCoveI9HEY
+	 fRyfCa3tw4ZACmgZjRqo1sx/QUt3k6uMr0EQ6UNorqeJK/MMKHrQJGKBydb1sWp1LCdHC
+	 pB2DduNyuN/gbXKfoFJMtbqvYEDGyWVnXJXJYDFiqPwDscfQc6shUoOV/hm4T9iv1VuJ0
+	 6ua9FOveuaKIMjXeziwMAIrYudqOoQ/pQ6o8GHAqZaR3LbFSg2x24EtgpclznTdbAy/wl
+	 TM3W0aHu7ApYINi3s6/OJdvy53DgMZPCSf33fnHUjVR/92jjK2GLlzxdzPPny5Y1jMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sxQcnuFE;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UBpjb90Z;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84199606A32E
-	for <linux-gpio@vger.kernel.org>; Mon, 14 Dec 2026 15:29:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84199606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0507D606A31D
+	for <linux-gpio@vger.kernel.org>; Mon, 14 Dec 2026 15:37:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sxQcnuFE
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso2287092f8f.1
-        for <linux-gpio@vger.kernel.org>; Mon, 14 Dec 2026 07:29:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797262145; x=1797866945; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=G16HYiXiy13xRhEsLkxNl3cZyAxDm4VoDJBoRNbBl6Y=;
-        b=sxQcnuFE2KNWU6sfQ7o5VCUNZwEwn3Mf4g7Vgm/yVmrErSzoLk2qNuj0f6EvXSxJSY
-         DX5l3tnpY25dfPfmRdYnr3Kz+fwemS/gGeRiG6Wg3w8jyaWw504RoVsbEt0sfDiBJjQi
-         0opcL/3pCVR10Jl0D23UhnjjRHCnWWH7S91FztXdLqHPqcO++x6Ym8PbxcIxEHQ9aNz9
-         WAyh5vIKlntl1j8XrYiiG80h071dMsw5TXMfartgS4KGT3p//Td0Ssj3iDJ1PpmPejig
-         3MdUWhcyzLM7f983SxDh088YcShDqXc8yCFoJb6fkmquHyk02M9f21LOD1O8URdx7jWc
-         G7mA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797262145; x=1797866945;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=G16HYiXiy13xRhEsLkxNl3cZyAxDm4VoDJBoRNbBl6Y=;
-        b=PVhxZk24EdF5xCFqNQDA+juEWW+szzhovt2zsJx5rKygyQGlTDzGW+VbMVvOYh9pgC
-         A07h7HgXVrUM/jx1nHc+gK+L//sXXCGmjbz4VQfg/HvMOulXKD/BuFdZG5Veag7C3DLX
-         YEO+MeYx8sWROGiHOQrqkHRS22XM6TeIonDZJ4ny7vCMogo66GMXOEepFIuK/+b3gqZt
-         HUQ/A2dk79iGZJFRvmlKiHhKAKjoV7n01wE4X8prIaTLArTmEejeDiNq0u+zwj+XHo7C
-         +YWScS4z+v9YYo4pA9ATMXVst0JFxICV7WxFFmvyTQKV6YXb6a4KUmSExvse0kfdGFJF
-         wXpQ==
-X-Forwarded-Encrypted: i=1; AL+hErECF2wu+15LSNtnZyEUzraV3Exjy2+NmhHcL90o4zGP2jD8WWP6b28yE29/B/nOjLVEniNVV+QgOP72@vger.kernel.org
-X-Gm-Message-State: AB4q+uGNc9So95K+IM4Brx/YBEyV9O7PCEdYEA/oxTA1UBD/4HCps9Z1
-	CXQmZ8JH256Xgvho3OKCaoD2/zao6+zdOV0S/Y3ZzkM5l9b7enxlsrZU
-X-Gm-Gg: AZFdTZdrzh91+9Slq5LbEXcUuXGJMizfsnuxo8xYY6CLkd+DezA1T5gzccDgEhamV83
-	WbG/6MItkwnYbBro6OSMb1wyhHKIApnYSbxMZC2Xy0nsgwdXFuVybx5OfD9jgmQlAFHHKC0MuPN
-	VhjZHfjZ40ftSNkm+iFkSkEVKKQGWfiMwM0IeAWCyxE18OafDPtGbjogc1OxhEKlBnT+ldr0jnK
-	1Sztd92fvcfZP6s8iFt3DRfUbeRHgSAIp1oBYgHcJOZGBofXR6yBCEETWkAy5/YV0VBWsttQkQC
-	oyM0dR2g8Vl+TkF5ubzVLEt2PtxzT+/ufW0tYSA3HWdYsL/6Patrxe93v5PfSrfBei0wHXzL18f
-	xH+B8+Pfc9p8gsjyOgbyk6ftj2IHytCR/PZe625XPGcKT9N8Ys/5/wLvB0yoqQgZ+4O3r8MKWUo
-	Azjk7Lbwcfmj9jjvzdb2tJvHosjrGYTHY/Qy4LstxCxc0hsDPJanbAKB2A++EC4RwnDK878+Kff
-	nVhY4uSpWYViXXCR7jS5NtDfi81Ul90/hihzBZEqaPTpCcCosj9+Y0SEOrHNZSIMu/oG7UP0HU3
-	g18y3EcA1LzfsQ7VRB1aB3QuR92xBkpYfuGpn0mjD7hqwd5tF2P4BkxR6yRd
-X-Received: by 2002:a05:6000:288a:b0:498:bc2a:8f31 with SMTP id ffacd0b85a97d-4e557c7fbd5mr11186944f8f.19.1797262144772;
-        Mon, 14 Dec 2026 07:29:04 -0800 (PST)
-Received: from [10.25.77.218] ([74.221.138.96])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64a152790sm11085183f8f.5.2026.12.14.07.29.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:29:04 -0800 (PST)
-Message-ID: <b0a0bb16-e6d7-4916-a958-757ca2bc7d52@gmail.com>
-Date: Mon, 14 Dec 2026 17:29:02 +0200
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UBpjb90Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F5E61F01564;
+	Mon, 14 Dec 2026 15:37:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797262635;
+	bh=V0w7gWqmdpLFFt19xu3KiLLHDt2L1iJeJajTYCchrjA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=UBpjb90ZBGUDGkGww6Scuyku+P//2Zg618wQBmtuO99vSk2dgJ3dXoenwFItvQ3IH
+	 ec/VUPd3wOSl2aDzMCVKA/jLXpm8SFx6zKgb0Y15bLNDXqoGVgHsHctVJ7gh8ScgrI
+	 Vy43SM/P/fXdwIM7Cp549aLFq6+i9minJkmUiP7oAI1ypPpQplygDgjkdnoYzgyHdV
+	 LYG/lUZ8AWu4j7LwnB1eSMRFuw5ij/KuhLoQmiiUHFOiKDIGuHqDPWkAbDlTiA4r6d
+	 3LPq0qsxC+V10OlXNybjFPFQICMaecb4JXNSzPzJBnJ0x2Wg/qrV/ISbNxxL31YmyD
+	 5aJW9Y3InNA1w==
+Message-ID: <sashiko-outbox-268898@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 2/5] gpio: pca953x: Re-check level-triggered lines
+ after their handlers
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexey Charkov" <alchark@flipper.net>
+Cc: linux-gpio@vger.kernel.org
+In-Reply-To: <20261214-pca953x-level-reenable-v4-2-8ad94586bc57@flipper.net>
+References: <20261214-pca953x-level-reenable-v4-0-8ad94586bc57@flipper.net>
+ <20261214-pca953x-level-reenable-v4-2-8ad94586bc57@flipper.net>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -92,62 +61,226 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/2] ASoC: wm8962: add GPIO interrupt controller
- support
-To: Mark Brown <broonie@kernel.org>,
- Charles Keepax <ckeepax@opensource.cirrus.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>,
- Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>, elena.popa@nxp.com,
- cosmin.stoica@nxp.com, patches@opensource.cirrus.com,
- linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-gpio@vger.kernel.org
-References: <20261210135627.1031-1-laurentiumihalcea111@gmail.com>
- <20261210135627.1031-3-laurentiumihalcea111@gmail.com>
- <ayAB3ZP2qu7jsiwW@opensource.cirrus.com>
- <1fe88db1-d9ec-4806-91d9-ddd9ef3b5419@sirena.org.uk>
-Content-Language: en-US
-From: Laurentiu Mihalcea <laurentiumihalcea111@gmail.com>
-In-Reply-To: <1fe88db1-d9ec-4806-91d9-ddd9ef3b5419@sirena.org.uk>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Mon, 14 Dec 2026 15:37:15 +0000
 
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] gpio: pca953x: unbounded IRQ loop stalls free_irq() and starves
+  shared peers
+- [High] gpio: pca953x: nested rescan loop deadlocks parent
+  disable_irq()
+- [Medium] gpio: pca953x: lost level IRQ rescans on IRQF_SHARED parent
+  IRQ
+- [Medium] gpio: pca953x: irq_wake_thread() races with hardirq on
+  desc->threads_oneshot
+- [Low] gpio: pca953x: unlocked torn bitmap read in
+  pca953x_irq_is_level()
+- [Low] gpio: pca953x: lockless irqd_irq_disabled() reads in
+  pca953x_irq_handler()
+--
 
+commit 32c0bb6211493baabc2a9bb0c72ec28b330bc670
+Author: Alexey Charkov <alchark@flipper.net>
 
-On 12/14/2026 5:10 PM, Mark Brown wrote:
-> On Mon, Dec 14, 2026 at 02:49:01PM +0000, Charles Keepax wrote:
->> On Thu, Dec 10, 2026 at 03:56:27PM +0200, Laurentiu Mihalcea wrote:
->>> From: Laurentiu Mihalcea <laurentiu.mihalcea@nxp.com>
-> 
->>> +config SND_SOC_WM8962_IRQ
->>> +	bool "GPIO interrupt support for WM8962"
->>> +	depends on SND_SOC_WM8962 && GPIOLIB
->>> +	select GPIOLIB_IRQCHIP
->>> +	help
->>> +	  Say yes to enable GPIO interrupt support for the WM8962 codec.
-> 
->> Apologies appreciate this is probably mostly my fault but I think
->> it's probably ok to not have an extra Kconfig here. I think the
->> other changes mean this is now basically a no-op if no one
->> requests an IRQ. And probably better to build a couple extra bits
->> in than have to worry about maintaining the driver with and
->> without the IRQ support.
-> 
-> Yes, that's probably sensible - I've already applied this based on your
-> previous review, if someone could send a change to drop this that'd be
-> good.  Not the end of the world if it stays.
+gpio: pca953x: Re-check level-triggered lines after their handlers
 
-I think we need the Kconfig though
+This commit loops in pca953x_irq_handler() to rescan inputs while any
+handled level-triggered line remains enabled, stopping if the parent IRQ
+is disabled.  It also wakes the IRQ thread from pca953x_restore_context()
+after enable_irq() so level-triggered lines that remained active across
+suspend are rescanned.
 
-the reason why I added it was because we need to guard the GPIO IRQ code
-for the scenario in which GPIOLIB_IRQCHIP is disabled. If we don't then the
-driver won't compile (because struct gpio_chip doesn't define the "irq" field).
+> diff --git a/drivers/gpio/gpio-pca953x.c b/drivers/gpio/gpio-pca953x.c
+> index 9fa9e73498449..977dfb4aea204 100644
+> --- a/drivers/gpio/gpio-pca953x.c
+> +++ b/drivers/gpio/gpio-pca953x.c
+> @@ -834,6 +834,12 @@ static void pca953x_irq_unmask(struct irq_data *d)
+>  	set_bit(hwirq, chip->irq_mask);
+>  }
+> =20
+> +static bool pca953x_irq_is_level(struct pca953x_chip *chip, irq_hw_numbe=
+r_t hwirq)
+> +{
+> +	return test_bit(hwirq, chip->irq_trig_level_low) ||
+> +	       test_bit(hwirq, chip->irq_trig_level_high);
+> +}
 
-What I've done initially was use GPIOLIB_IRQCHIP for the guard but then I realized
-GPIOLIB_IRQCHIP is not user selectable so the WM8962 IRQ feature would never be
-enabled unless some other driver would select GPIOLIB_IRQCHIP for us.
+[Severity: Low]
+Can pca953x_irq_is_level() observe a torn state when a line changes level
+polarity?
 
-Another option was to make SND_SOC_WM8962 select it and drop the guard idea but
-since we didn't do this for the GPIO support I wasn't sure we'd want to go down
-that road
+pca953x_irq_set_type() updates chip->irq_trig_level_low and
+chip->irq_trig_level_high in two separate assign_bit() calls under
+chip->irq_lock, clearing irq_trig_level_low before setting
+irq_trig_level_high.  Because pca953x_irq_handler() calls
+pca953x_irq_is_level() without chip->irq_lock, a concurrent switch from
+IRQ_TYPE_LEVEL_LOW to IRQ_TYPE_LEVEL_HIGH can leave both test_bit() checks
+reading zero, skipping the rescan and losing an active level interrupt
+until another input changes.
+
+[ ... ]
+
+> @@ -1035,18 +1041,24 @@ static irqreturn_t pca953x_irq_handler(int irq, v=
+oid *devid)
+>  	struct pca953x_chip *chip =3D devid;
+>  	struct gpio_chip *gc =3D &chip->gpio_chip;
+>  	DECLARE_BITMAP(pending, MAX_LINE);
+> +	bool handled =3D false;
+> +	bool rescan;
+>  	int level;
+>  	bool ret;
+> =20
+> -	bitmap_zero(pending, MAX_LINE);
+> +	/* The chip only interrupts on input changes: rescan while a level stay=
+s enabled */
+> +	do {
+> +		bitmap_zero(pending, MAX_LINE);
+> +		rescan =3D false;
+> =20
+> -	scoped_guard(mutex, &chip->i2c_lock)
+> -		ret =3D pca953x_irq_pending(chip, pending);
+> -	if (ret) {
+> -		ret =3D 0;
+> +		scoped_guard(mutex, &chip->i2c_lock)
+> +			ret =3D pca953x_irq_pending(chip, pending);
+> +		if (!ret)
+> +			break;
+> =20
+>  		for_each_set_bit(level, pending, gc->ngpio) {
+>  			int nested_irq =3D irq_find_mapping(gc->irq.domain, level);
+> +			struct irq_data *d;
+> =20
+>  			if (unlikely(nested_irq <=3D 0)) {
+>  				dev_warn_ratelimited(gc->parent, "unmapped interrupt %d\n", level);
+> @@ -1054,11 +1066,24 @@ static irqreturn_t pca953x_irq_handler(int irq, v=
+oid *devid)
+>  			}
+> =20
+>  			handle_nested_irq(nested_irq);
+> -			ret =3D 1;
+> +			handled =3D true;
+> +
+> +			if (!pca953x_irq_is_level(chip, level))
+> +				continue;
+> +
+> +			/* Unbinding frees the descriptor under RCU */
+> +			guard(rcu)();
+> +			d =3D irq_get_irq_data(nested_irq);
+> +			if (d && !irqd_irq_disabled(d))
+> +				rescan =3D true;
+>  		}
+> -	}
+> =20
+> -	return IRQ_RETVAL(ret);
+> +		/* disable_irq() waits for this handler: leave the rest to resume */
+> +		if (irqd_irq_disabled(irq_get_irq_data(irq)))
+> +			break;
+> +	} while (rescan);
+
+[Severity: High]
+Can this unbounded rescan loop deadlock free_irq() on a shared parent IRQ
+and starve sibling devices?
+
+pca953x_irq_setup() requests client->irq with IRQF_ONESHOT | IRQF_SHARED.
+When a level-triggered line stays asserted and a sibling sharing
+client->irq unbinds, __free_irq() sees pca953x's action still on
+desc->action, so it skips irq_shutdown() and leaves IRQD_IRQ_DISABLED
+clear:
+
+CPU0 (sibling unbind)              CPU1 (pca953x IRQ thread)
+free_irq(client->irq, sibling)     pca953x_irq_handler()
+  __free_irq()                       do {
+    lock(&desc->request_mutex)         pca953x_irq_pending()
+    desc->action !=3D NULL               handle_nested_irq()
+    __synchronize_irq(desc)            !irqd_irq_disabled(irq)
+      wait(threads_active =3D=3D 0)      } while (rescan)  <-- never returns
+      <-- hangs forever
+
+Because irq_thread_fn() only calls irq_finalize_oneshot() after
+pca953x_irq_handler() returns, the shared parent IRQ also stays masked in
+hardware for the entire loop, starving sibling devices.  In addition,
+running the unbounded loop in the SCHED_FIFO IRQ thread continuously
+reacquires chip->i2c_lock and the rt_mutex adapter->bus_lock over I2C,
+starving normal-priority I2C and GPIO consumers.
+
+[Severity: High]
+Does checking irqd_irq_disabled(irq_get_irq_data(irq)) deadlock
+disable_irq() on a parent threaded IRQ controller when this expander is
+nested?
+
+When a PCA953x expander is nested behind a parent threaded IRQ controller
+(such as another PCA953x expander), pca953x_irq_handler() runs inside the
+parent's IRQ thread via handle_nested_irq() with irq set to the nested
+child IRQ.  If disable_irq() or synchronize_irq() is called on the parent
+IRQ, or suspend_device_irqs() skips the nested-thread descriptor and
+synchronizes the parent, IRQD_IRQ_DISABLED is set only on the parent
+descriptor, so the nested loop never breaks and the parent waits forever.
+
+[Severity: Low]
+Are both irqd_irq_disabled() calls in pca953x_irq_handler() data races
+against concurrent genirq state updates?
+
+irqd_irq_disabled() does a plain read of d->common->state_use_accessors,
+which genirq updates via plain |=3D and &=3D in irqd_set() and irqd_clear()
+under desc->lock (for example during disable_irq_nosync() or
+irq_set_irq_wake()).  Calling irqd_irq_disabled() without desc->lock on
+nested_irq (under RCU only) and on the parent irq triggers KCSAN data
+races and reaches into desc->lock-protected genirq state outside an
+irq_chip callback.
+
+[ ... ]
+
+> @@ -1416,8 +1441,11 @@ static int pca953x_restore_context(struct pca953x_=
+chip *chip)
+>  	}
+> =20
+>  	/* Only once the IRQ thread can read the inputs */
+> -	if (chip->client->irq > 0)
+> +	if (chip->client->irq > 0) {
+>  		enable_irq(chip->client->irq);
+> +		/* For levels that stayed active */
+> +		irq_wake_thread(chip->client->irq, chip);
+> +	}
+
+[Severity: Medium]
+Can active level-triggered interrupts be lost on resume when multiple
+expanders share client->irq?
+
+If expanders A and B share client->irq and both suspend, desc->depth is 2.
+When A resumes first, enable_irq() only decrements desc->depth to 1 and
+leaves IRQD_IRQ_DISABLED set, while irq_wake_thread() still wakes A's
+thread.  A's handler reads chip->regs->input (clearing its hardware INT#
+pin), dispatches an active level line once, sees irqd_irq_disabled() true,
+and exits; when B later resumes and drops desc->depth to 0, its
+irq_wake_thread() wakes only B, leaving A's active level line stranded
+until another input on A changes.
+
+A sibling calling disable_irq() and enable_irq() at runtime on the shared
+IRQ can abort A's loop after clearing INT# in the same way.
+
+[Severity: Medium]
+Does calling irq_wake_thread() right after enable_irq() race with a
+hardirq on desc->threads_oneshot for a shared IRQF_ONESHOT parent IRQ?
+
+Once enable_irq() unmasks client->irq, a hardirq on another CPU drops
+desc->lock in handle_irq_event() before calling __irq_wake_thread() for a
+sibling action, while irq_wake_thread() acquires desc->lock without
+checking IRQD_IRQ_INPROGRESS:
+
+CPU0 (<hardirq>)                   CPU1 (pca953x_restore_context)
+handle_irq_event()                 enable_irq(client->irq)
+  irqd_set(IRQD_IRQ_INPROGRESS)    irq_wake_thread(client->irq, chip)
+  raw_spin_unlock(&desc->lock)       lock(&desc->lock)
+  handle_irq_event_percpu()          __irq_wake_thread(desc, pca953x)
+    __irq_wake_thread(desc, sib)       desc->threads_oneshot |=3D mask
+      desc->threads_oneshot |=3D mask    <-- non-atomic RMW race
+
+If one action's thread_mask bit is lost in the concurrent non-atomic OR,
+irq_finalize_oneshot() can see desc->threads_oneshot =3D=3D 0 while the oth=
+er
+threaded handler is still running and unmask the level-triggered parent
+IRQ prematurely, causing an interrupt storm.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-pca953x-le=
+vel-reenable-v4-0-8ad94586bc57@flipper.net?part=3D2
