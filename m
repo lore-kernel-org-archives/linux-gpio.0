@@ -1,68 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797241245;
-	b=nfRFtbIlKFOxSYKPglZH2mfR4ky8DsaHxGhX1qsiRxzNwfp4c9KWpVUECtr6jAR1fRXY
-	 jh/icY2c3h4G/BlpBpXk5G0T6UW0Bh5j0F/sgxQuAeusoJuiYTktmesTqBBIlYy1aDxDH
-	 MNzoX+W5pI/52JsOMRVP8XSl45hm2v+4lawkbGW3wkod454G7nDu+eCmrX5aUvW2gaxxx
-	 im8o2Z8XJwH1gvVDu+oKiiWvTA4qD1eN6HXlZtCpvidM/xsKI5082gYbl6j2ORmQtsoDM
-	 bSeQgn7IprcqKFiNPC7wQF7jbMvcUo+9wQyJhls/MBCN+cX6n6tHZe5YVulL2Np6/og==
+	t=1797241736;
+	b=vSuqs53PDvoyLoN4Yke1D1Iw3s8uzvow3q3ELUKvrAc9igTC8mydbtbNWAt8dIiRNluK
+	 zYLa0w0YL1KhONqkFqdwkIxdBOhOLupHlQZHzsd3KF9bT1bxwbqKaERgblueZ44m0byZa
+	 ABhyPWyNQFrtaMNdzaOVgMK8FUzbdOSehj+su7wPTpELwgcGgs/zpWA6XhYBFEGnjB7Ft
+	 t9Dyl4P7TMEUuIQDad/Y9YtQi1UiTfNuodUYJ51arpuFd25xT94K57msxBxO3fCY0ffg9
+	 J7DReLOowx43QxjnfT74DooZWUxYAH+U5Dnx/cY5fB5XV5N0q6hFtAa33MQi7/IJ9Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797241245;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=S//4WoLXR7L5s5aGJqM80EG2dsquU7qhU4RttDEAqhE=;
-	b=YBxH6br/mrYSe9VUGYVtfxcQOWgPlXf/1XYv45j1J3RUlby47YuWF4NPQ39uqKjb1z47
-	 Jq3fDAOEN18wGAD6tLVay2s41a/W6iPYl3y1ElGWUlFPfgbQa9alZ5cs6b0cSRy/etww1
-	 Wjc7yygPJWuBOZgnR9HDYvk2W2cTILLRtN35EK65Q1xVm33MohhWdb4eRGzGjJCOHNNo0
-	 QWy2sRCs0Mik0scOeLk150RSBVUQ8E102+3OjXx3bi+9YgU7qHAKb2KhlcIsu6cMJhCeQ
-	 zg0jNIEU9QeyOxzAG4t/Itg8g6nKHoPa4OrBCGYLGMnnCNPkRcRxyToPx1KUIT07Nvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241736;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=TyFH5zo2AdROaYM6D1STIydcLtD3TW12l7JpkMWX8ug=;
+	b=sHIWr/x5Pe/Ry0mT+RAXbjjLuRzwDlNrqOLsowVYIS3SkXM7hwUWWhF0caxZMF2bWQSF
+	 yrlXdiOxmprpFHNCpLYmDmKfiHObdqIhq1nkRIWd287ABrjDBsu8U9RS+eyLZcOAWpnr9
+	 /ND6PqMvLV2YsgK4ywVrTjI1QRpBioqF/UCy2q3EOXd+fYZuheY792QzvV+wRyBS8TFoA
+	 LAC/Nq9jg50wknK0aXB1u4U6L78bCg+mzTjHSkNDett4mYDnr+/Dun7HE5tzE+wrwvAcT
+	 epH5R9g006dpxFHmvv+0CKBpQoPfYg36N7pVw+5F7vHLRPIARdNSak7alIcDIKe3hVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gePs+F/x";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=T4Q9AEFt;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iKt3OgQL;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECEFE606A31D
-	for <linux-gpio@vger.kernel.org>; Mon, 14 Dec 2026 09:40:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B011606A33B
+	for <linux-gpio@vger.kernel.org>; Mon, 14 Dec 2026 09:48:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B011606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gePs+F/x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3124F1F01565;
-	Mon, 14 Dec 2026 09:40:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797241244;
-	bh=S//4WoLXR7L5s5aGJqM80EG2dsquU7qhU4RttDEAqhE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gePs+F/xduv82Y4+M3nmneWQ5gp/hEfFQqsti6PwDfU6V03I+0xe7SRixasALC2AT
-	 EV14p047gOb9RrXZuD0M/PbJvjSVXixvn00w6MVyJ+fRUfNEqHbmVlwZDgvQDp5b3p
-	 jTgmWvMwj3Md5K4PMPYqKpIwHmVllazP03QvEGUkMj/skx0FiQKhEiqwFjsEsR4cT6
-	 +7/yR+BxhlHsrWjzAhlil9rGKz83UXZbEJIIdKMzQuccQvhBtSc0DtwkyJpnZfPbeC
-	 cAmglIII7zw9Q98wsWl7MsDlGuMuTm6FPKyI3Mb3FNqk4NJ5o2trL3Fbt3iYlQgC4P
-	 nC6Hz+0inkZfA==
-From: Michael Walle <mwalle@kernel.org>
-To: William Breathitt Gray <wbg@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Petar Stepanovic <pstepanovic@axiado.com>,
-	SriNavmani A <srinavmani@axiado.com>,
-	Prasad Bolisetty <pbolisetty@axiado.com>,
-	Tzu-Hao Wei <twei@axiado.com>,
-	Karthikeyan Mitran <kmitran@axiado.com>,
-	Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>,
-	Michael Walle <mwalle@kernel.org>,
-	Lee Jones <lee@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Long Zhao <longzhao@ambarella.com>,
-	Joseph Telaak <joseph@telaak.dev>
-Cc: linux-gpio@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Long Zhao <zl020895@163.com>
-Subject: [PATCH v4 14/14] gpio: regmap: remove irq_domain and the regmap-irq configuration
-Date: Mon, 14 Dec 2026 10:39:22 +0100
-Message-ID: <20261214093925.367529-15-mwalle@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261214093925.367529-1-mwalle@kernel.org>
-References: <20261214093925.367529-1-mwalle@kernel.org>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=T4Q9AEFt;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iKt3OgQL
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE8oL8j3893113
+	for <linux-gpio@vger.kernel.org>; Mon, 14 Dec 2026 09:48:55 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	TyFH5zo2AdROaYM6D1STIydcLtD3TW12l7JpkMWX8ug=; b=T4Q9AEFtbyJlAzgq
+	s4JuRqZedzH8ZIXcoDT3oCkJYsZ99HmNZX1xJaOP9eSq8vXe89wP/Dyp6tY1rY+x
+	mcqrc7CN99o6Z2rSu5ma4ca9z2yGHCQ9kw84bdidn9/TxJgBERRt39LIdIVI9I2S
+	1IKYxYjUI3AZhXE4KhadN0Z+87kntBPDVDr/c4fLD7o6uBymrJYdJhI4sHzzkLrl
+	qR1jTt0hSHRtM88+kNGBIwqtpFPk0ZoZZjRbxh8/1dQEb1jKWezriwgIXV7GAX6F
+	6npF0k0b0md9TF6dvcpmOPf1e94VA7p78pom5dq54f/nh2HEBy6EvKuhwRgKaxN/
+	jyKq+Q==
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjda2g810-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-gpio@vger.kernel.org>; Mon, 14 Dec 2026 09:48:55 +0000 (GMT)
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55ece5baa1eso4967321cf.1
+        for <linux-gpio@vger.kernel.org>; Mon, 14 Dec 2026 01:48:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797241734; x=1797846534; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TyFH5zo2AdROaYM6D1STIydcLtD3TW12l7JpkMWX8ug=;
+        b=iKt3OgQLl5dJiV/i0uDtGl1m9utM8WQaz4ECWlUHDOphN0mxCgomBNFFDKtrifuCSK
+         WLY+mQlBYzqBt7yM492PJpGSEnxzY1/J6nvzKzqMromqBYfNC9/hwNTg4Ac6wAYee0qT
+         gzuLEJcck0wdLfd5ola7NVTEkXMMIKBxW+EdClik1iNFj+VpFuHxSaXGjnDoc/oxgmHD
+         2G/RMUILWcRYFcrthdkK6el1KPT4Z5OUX+sRY3zfNtXqm28D48ih3i4g7EXBCYsMFUkb
+         ssIimz5+FphjV3y6vsI+1CpYIEeku1kIo9nvl7WEFDx4DlimJIryIcHNygx3zu/TDUGi
+         IHjQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797241734; x=1797846534;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TyFH5zo2AdROaYM6D1STIydcLtD3TW12l7JpkMWX8ug=;
+        b=YTrf4EE26Stdn+4bSu64m1OJ6yj9Nb9SLoWDVMz82/4nymy+6mV3+oAL/qDPJ6i+/Z
+         G3ucvm41mAGf6xBJ7DOFZWTwT83xmjqNXm9aRWJIUwtgBx+vWyyjd3npPh8KU5QNdDWI
+         vMKnWVocFuuqP6mjJSx1jfn5qHZ/Ak4f13imLd3pO4BepQBIHO+U3eNEaC3oBdGpNuL4
+         ezqvzZ+zvkggycatkiSsDsT3QpR3ZkzED1STqyuuJ/5v1WmYAycQqUP3STotXwLEo/sz
+         9DmMyhNQLCvCbaiyVtOrPIj1sLsMAFppZR5jf4YngmIrY/6W12XV8XrimLQRdxCAHpLy
+         VoRA==
+X-Forwarded-Encrypted: i=1; AL+hErHBR938U0+u1ZrI4o8bMtv3rObZHLB6OKHk8s8e+dvLQMCT4637ZknsFXEO9d7MuCIH+vPQWw/xDwWy@vger.kernel.org
+X-Gm-Message-State: APuU4Z/t8BdtFu7TArL06vbRTJ2u/cE/IjNEnyBmwTrKnt+RlPILuvPL
+	SPRhlCEFWmC5Ktbej64V/Od3b/nUssF/JxEzOIu+XlOgFYGYXYMwd+B3z3zimdUp+x3Nt1nSIpJ
+	KBykyqhCxFKLhkS/ZJjhMhG4Hg1CUaaEhaOrV1oCf1gXfO4sv4T9hzMD8EehOJebG
+X-Gm-Gg: AZFdTZeryHlorja/Rmnj3Ffh2CV+EPU6sJzAjx64ewj/mhPP5HXFugSVA4IgCeLuVcF
+	4hyrUxZVGs+WORe33KCbfW7VM3togBIxwwElb63Az7Z4uIryHO8BLYg/m7HCApelIPQP4jS0epg
+	/cDfjljeFvRuhn0rgx9j9CLGWUspPHymdtSYnWt8TGYlkC6Inpk26tnwp0MTwsdaRE7GewiLDY/
+	aqXncJuUTCSIjioh9glBG/MzVozLiLW/D5kHzowGj507xblGArRhGPtdhFHFrFF4Q6FilLJwVZH
+	cyxEzLHtljPWZhbxxHlqRsQN8Mq3jQQPcyl6vFp6SOlRH45OlI5IerpWZrvxMrnx2zoQFrtD6cF
+	mXyqSx5b8TUtnbW9ML2SIbHLJBLlSlWV0uplIZryprT2jwko1Wcop23l4/CH2IOnjWW3dzpHFEM
+	a/swSfVCw=
+X-Received: by 2002:ac8:6056:0:b0:55f:fe2c:92ed with SMTP id d75a77b69052e-55ffe2c9579mr61210551cf.1.1797241734218;
+        Mon, 14 Dec 2026 01:48:54 -0800 (PST)
+X-Received: by 2002:ac8:6056:0:b0:55f:fe2c:92ed with SMTP id d75a77b69052e-55ffe2c9579mr61210281cf.1.1797241733757;
+        Mon, 14 Dec 2026 01:48:53 -0800 (PST)
+Received: from [192.168.0.242] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017b681esm153475066b.53.2026.12.14.01.48.52
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 01:48:53 -0800 (PST)
+Message-ID: <57f4ac2b-fbf3-4288-adb1-4950470956f0@oss.qualcomm.com>
+Date: Mon, 14 Dec 2026 10:48:51 +0100
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -72,156 +116,71 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] pinctrl: qcom: Add Camano pinctrl driver
+To: Aditya Choudhury <mail@inferno0230.in>,
+        Bartosz Golaszewski <brgl@kernel.org>,
+        Bjorn Andersson
+ <andersson@kernel.org>,
+        Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261214-camano-pinctrl-v1-0-f73c206b7553@inferno0230.in>
+ <20261214-camano-pinctrl-v1-2-f73c206b7553@inferno0230.in>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261214-camano-pinctrl-v1-2-f73c206b7553@inferno0230.in>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=L/mI0OT8 c=1 sm=1 tr=0 ts=6b1fbb87 cx=c_pps
+ a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=YIRO4eJe_6PGzu_dSmoA:9 a=QEXdDO2ut3YA:10 a=dawVfQjAaf238kedN5IG:22
+X-Proofpoint-ORIG-GUID: mTudtpPg-v5bntSpvm7_AFwS2VjT4tdu
+X-Proofpoint-GUID: mTudtpPg-v5bntSpvm7_AFwS2VjT4tdu
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAzOCBTYWx0ZWRfXzp/ODb6IcUYA
+ n2MJlZAWfMr3mX+h6ibkFZc+lczhjU+EwC/gvdb+rfVYVJENHPVVeNc+flt8rME8+7rXoFkdmOm
+ nu6CxXPXme4ma6NGPre+2My7Qcx0DX2tsIQuoubPWlEhfzUkLISxujuPwtXZMcigHOboH/MOBi9
+ rjTv9nfQhvLcjq6hXlitedudKbvK+ALrTWXt0oUKl24HbrE1leZE73XKD00aC/qXuSa7+55t3xe
+ ql6n0UQSxRlFHngiGskHqfr1lRnGg/6Uz1nHuRgiT+ov946B1oiZL4wpVjrJypePygPxyCeKlW2
+ aPPmp4H1osnTKLKeERRz75wsIjI3ysnj9Gpt1lFDzN3xg9GtI+KX+ddB8Zr3v2SWvFUhlAGwrJ0
+ aHp1izPy9xnvahSHmSW9dzqcQorpfsL815skVs5+bBN2vlcAISDzhPQkElD+iMgAJlafSUAp1e+
+ rMIBUMZsdfj8zLrImEg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAzOCBTYWx0ZWRfX0oOXGHqrUO3Y
+ TgC9kdNNwghGwEfdDLsP3TLtb0dIfQjcAl+Ev9Qr28OaYwXiRqGVfsDbNLwuE0xn3vJmweQK9gs
+ yGuM9w/BYliFoEkZeceGxxEHJBFmkhE=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 bulkscore=0 adultscore=0 spamscore=0 phishscore=0
+ clxscore=1015 malwarescore=0 priorityscore=1501 lowpriorityscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612140038
 
-Now that all users have been converted to the new .create_irq_domain()
-callback, remove the old methods.
 
-Also remove the __maybe_unused annotations because the helpers are now
-guarded with CONFIG_REGMAP_IRQ.
 
-Signed-off-by: Michael Walle <mwalle@kernel.org>
-Tested-by: Joseph Telaak <joseph@telaak.dev>
-Tested-by: Long Zhao <zl020895@163.com>
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
----
- drivers/gpio/gpio-regmap.c  | 34 ++++------------------------------
- include/linux/gpio/regmap.h | 17 -----------------
- 2 files changed, 4 insertions(+), 47 deletions(-)
+On 14-Dec-26 08:06, Aditya Choudhury wrote:
+> Add pinctrl driver for TLMM block found in the Camano SoC.
+> 
+> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+> ---
 
-diff --git a/drivers/gpio/gpio-regmap.c b/drivers/gpio/gpio-regmap.c
-index 241f76ea08e6..062409d4e73c 100644
---- a/drivers/gpio/gpio-regmap.c
-+++ b/drivers/gpio/gpio-regmap.c
-@@ -400,17 +400,17 @@ void gpio_regmap_relres_irq(struct gpio_regmap *gpio, unsigned int offset)
- }
- EXPORT_SYMBOL_GPL(gpio_regmap_relres_irq);
- 
--static int __maybe_unused gpio_regmap_irq_reqres(void *irq_drv_data, irq_hw_number_t hwirq)
-+#ifdef CONFIG_REGMAP_IRQ
-+static int gpio_regmap_irq_reqres(void *irq_drv_data, irq_hw_number_t hwirq)
- {
- 	return gpio_regmap_reqres_irq(irq_drv_data, hwirq);
- }
- 
--static void __maybe_unused gpio_regmap_irq_relres(void *irq_drv_data, irq_hw_number_t hwirq)
-+static void gpio_regmap_irq_relres(void *irq_drv_data, irq_hw_number_t hwirq)
- {
- 	gpio_regmap_relres_irq(irq_drv_data, hwirq);
- }
- 
--#ifdef CONFIG_REGMAP_IRQ
- /**
-  * gpio_regmap_add_irq_chip_nolock() - Add a regmap-irq chip without line locking
-  * @gpio: gpio_regmap device
-@@ -510,7 +510,7 @@ EXPORT_SYMBOL_GPL(gpio_regmap_disable_irq);
-  */
- struct gpio_regmap *gpio_regmap_register(const struct gpio_regmap_config *config)
- {
--	struct irq_domain *irq_domain;
-+	struct irq_domain *irq_domain = NULL;
- 	struct gpio_regmap *gpio;
- 	struct gpio_chip *chip;
- 	int ret;
-@@ -531,14 +531,6 @@ struct gpio_regmap *gpio_regmap_register(const struct gpio_regmap_config *config
- 	if (config->reg_dir_out_base && config->reg_dir_in_base)
- 		return ERR_PTR(-EINVAL);
- 
--	/* there is only one way to provide an IRQ domain */
--	if (config->create_irq_domain && config->irq_domain)
--		return ERR_PTR(-EINVAL);
--#ifdef CONFIG_REGMAP_IRQ
--	if (config->create_irq_domain && config->regmap_irq_chip)
--		return ERR_PTR(-EINVAL);
--#endif
--
- 	gpio = kzalloc_obj(*gpio);
- 	if (!gpio)
- 		return ERR_PTR(-ENOMEM);
-@@ -630,8 +622,6 @@ struct gpio_regmap *gpio_regmap_register(const struct gpio_regmap_config *config
- 	if (ret < 0)
- 		goto err_free_bitmap_output;
- 
--	irq_domain = config->irq_domain;
--
- 	if (config->create_irq_domain) {
- 		irq_domain = config->create_irq_domain(gpio);
- 		ret = PTR_ERR_OR_ZERO(irq_domain);
-@@ -640,22 +630,6 @@ struct gpio_regmap *gpio_regmap_register(const struct gpio_regmap_config *config
- 		gpio->remove_irq_domain = config->remove_irq_domain;
- 	}
- 
--#ifdef CONFIG_REGMAP_IRQ
--	if (config->regmap_irq_chip) {
--		gpio->regmap_irq_line = config->regmap_irq_line;
--		config->regmap_irq_chip->irq_reqres = gpio_regmap_irq_reqres;
--		config->regmap_irq_chip->irq_relres = gpio_regmap_irq_relres;
--		config->regmap_irq_chip->irq_drv_data = gpio;
--		ret = regmap_add_irq_chip_fwnode(dev_fwnode(config->parent), config->regmap,
--						 config->regmap_irq_line, config->regmap_irq_flags,
--						 0, config->regmap_irq_chip, &gpio->irq_chip_data);
--		if (ret)
--			goto err_remove_gpiochip;
--
--		irq_domain = regmap_irq_get_domain(gpio->irq_chip_data);
--	}
--#endif
--
- 	if (irq_domain) {
- 		ret = gpiochip_irqchip_add_domain(chip, irq_domain);
- 		if (ret)
-diff --git a/include/linux/gpio/regmap.h b/include/linux/gpio/regmap.h
-index ff2732f909d9..eff3a6f11479 100644
---- a/include/linux/gpio/regmap.h
-+++ b/include/linux/gpio/regmap.h
-@@ -63,16 +63,11 @@ enum gpio_regmap_operation {
-  * @reg_stride:		(Optional) May be set if the registers (of the
-  *			same type, dat, set, etc) are not consecutive.
-  * @ngpio_per_reg:	(Optional) Number of GPIOs per register
-- * @irq_domain:		(Optional) IRQ domain if the controller is
-- *			interrupt-capable. Cannot be used together with the
-- *			gpio_regmap_*_irq() callbacks. Use @create_irq_domain
-- *			instead.
-  * @create_irq_domain:	(Optional) Callback to create the IRQ domain in the
-  *			controller driver. Called after the gpio_chip is added
-  *			so the gpio_regmap_*_irq() have a valid gpio_regmap
-  *			pointer. Do NOT use any resource managed allocations in
-  *			this callback.
-- *			Mutually exclusive with @irq_domain and @regmap_irq_chip.
-  * @remove_irq_domain:	(Optional) Callback to remove the IRQ domain created in
-  *			the .create_irq_domain() callback. Dispose any IRQ
-  *			mappings, remove the IRQ domain and free any resources.
-@@ -86,11 +81,6 @@ enum gpio_regmap_operation {
-  *			(Optional) Bitmap representing the fixed direction of
-  *			the GPIO lines. Useful when there are GPIO lines with a
-  *			fixed direction mixed together in the same register.
-- * @regmap_irq_chip:	(Optional) Pointer on an regmap_irq_chip structure. If
-- *			set, a regmap-irq device will be created and the IRQ
-- *			domain will be set accordingly.
-- * @regmap_irq_line:	(Optional) The IRQ the device uses to signal interrupts.
-- * @regmap_irq_flags:	(Optional) The IRQF_ flags to use for the interrupt.
-  * @reg_mask_xlate:	(Optional) Translates base address and GPIO
-  *			offset to a register/bitmask pair. If not
-  *			given the default gpio_regmap_simple_xlate()
-@@ -145,18 +135,11 @@ struct gpio_regmap_config {
- 	unsigned int reg_dir_out_base;
- 	int reg_stride;
- 	int ngpio_per_reg;
--	struct irq_domain *irq_domain;
- 	struct irq_domain *(*create_irq_domain)(struct gpio_regmap *gpio);
- 	void (*remove_irq_domain)(struct gpio_regmap *gpio);
- 	unsigned long *fixed_direction_mask;
- 	unsigned long *fixed_direction_output;
- 
--#ifdef CONFIG_REGMAP_IRQ
--	struct regmap_irq_chip *regmap_irq_chip;
--	int regmap_irq_line;
--	unsigned long regmap_irq_flags;
--#endif
--
- 	int (*reg_mask_xlate)(struct gpio_regmap *gpio, enum gpio_regmap_operation,
- 			      unsigned int base, unsigned int offset,
- 			      unsigned int *reg, unsigned int *mask);
--- 
-2.47.3
+Feedback from my doc-reading LLM regarding missing funcs:
 
++-------------+--------------------------+---------------+
+| Function    | GPIO route               | Mux slot      |
++-------------+--------------------------+---------------+
+| rffe        | 101-110 (rffe0-4 pairs)  | 1             |
+| grfc        | 100:grfc12; 101-112:     | 2 for 100-112 |
+|             | grfc0-11; 113:grfc0_mira | 1 for 113     |
+| gp_pdm_mira | 19, 20, 21               | 5, 3, 3       |
+| gp_pdm_mirb | 43, 44, 45               | 3, 2, 2       |
+| gp_mn       | 22                       | 3             |
++-------------+--------------------------+---------------+
+
+Konrad
