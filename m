@@ -1,111 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797322998;
-	b=HLezJvyRX/NT0Mv8ZIWSm7AOxJlS7d09P3sLYJrEMcWnyHa/6iQxHQpCreYSiKo04ZCN
-	 GaMj2SYz0AuRmq3Uddxh2gQwoI7KYIgpyRN5ChjAq9rglvr3517o0Z6TjQ2oXYQFSXHfH
-	 jVfEihw06Lje/UKRqBzk6SEjCDbI2VIE5IrBrMiP9Lo+Z+9MiXw+P4Jo7FjziZ/sxAZuc
-	 a8APzwFen2p/MdfrTLrpB8gZkggJjJsl7R1eUJfAwpY4E4ptNmDhIKBDi1FndvL4tSB9B
-	 1JMaJ8C+6EnyvyFWOsRUZ8SuPDevFFqbF48N6e1PBIECCNyyMQCXawQiWHbXNG23hjQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797322998;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=61b4YZPh8WShRr6eXi2Pmmdzv1D+m8NcCTu9lD3QWXM=;
-	b=teGEEvWVWGfQgI3v1AnrGZpB0+2Uuz+h551pW/UuVo+MSXfJTeKem5bNhEsjFA93yuOC
-	 G9BrGbLHDxWIVWmxxFz0RzD/uNlVNRP34eSFrDC1nvVKoHJ1UNHq0l2Hhldui07S2b4jR
-	 iztJ1JJpiuDgzYNYo652cf6361ND/mN+lJFBzu1xUbSrVQhdygth0pBhAnGq5FWhsOTyB
-	 6iYN01CZ8ixg5Iyj1qUzJirvWvXxA2m1zBckNDqdmy4h7GECWPolexD2VV9OVLuNZWIZM
-	 ZLp5X4LQMwJdoAWrdA3aDF9BmnYFqO3nrTBnnuk+0qLxu58BhWW0uMx12icD8eIG4oA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="M/dctEeY";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BRqYLxb4;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797325047;
+	b=zbvc8CQg3OBZM75kUas4WHhEg7/GmeTvl1L+NyDCmJxFgh+87h+0eb8h0nTV3EEKLqZR
+	 T5vvIPACzwLJTao0yI2WNJDKDzGZGO9upRmDsqHnwrErEQsM/0Pmq1e5SO3b0FcMBYZqn
+	 fAxqCc9JGctcsOhDBQ+Z0480oiZQnzjPGgeMXckjuBIP04+BisdPYgBjy7pHD/2tiuzBA
+	 R+1NTUb+68/oqwjGxbZXTC+3Hkv2KcE5hc0ek8sIpSTjeJ4BiscFGygAuVVt+h2ivsVUN
+	 Otuqv1/3p1WRJTtcHoJxIdAfiFPPza/4M9ViGKmbo4jPK/Arp9mc8Nlj9Vd5WFzQhtA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797325047;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ySXAfrBXa1cZq/3886ima8XVkkbFE0JJB4Czt5AXks8=;
+	b=fdoT1Byx2JAl/0Q7Emu/2c6TxvZfT9CdlJy9+Z9dR++CYkZm+A/ZG65hf1Yv2gtXMe2Y
+	 2LYwSPOg05SYRekdiPtzM9VPGWbGI+U2819EvFfXL0NNMBv99ud642c5YTYe9LnO3h6eI
+	 OEA7jDD4GijjLoLsyUj6Dk+Bf3588CyLYCqP/K06XIOHVnocHIlmOg7wolfmFVOMsghy0
+	 ddN3VYts3RdczjBHSRNonD2MDa4RWAhxsCL6MSNtkOgH+jaEQD8wxDVmSs/nk0O/BocIv
+	 kbbathIJS/e7I1WEWAIf1FMZ6nHH5WbZ+z1Du+/oNZdnHLie82arxVIWiYvI12GN36Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=flipper.net;
+	spf=pass smtp.mailfrom=flipper.net;
+	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=OkYAkWrh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 051B6606A32D
-	for <linux-gpio@vger.kernel.org>; Tue, 15 Dec 2026 08:23:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 051B6606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 017F9606A31F
+	for <linux-gpio@vger.kernel.org>; Tue, 15 Dec 2026 08:57:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 017F9606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=M/dctEeY;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BRqYLxb4
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF5Y5Zc4029736
-	for <linux-gpio@vger.kernel.org>; Tue, 15 Dec 2026 08:23:17 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	61b4YZPh8WShRr6eXi2Pmmdzv1D+m8NcCTu9lD3QWXM=; b=M/dctEeYRbOXJCz0
-	d52J/3uc5sKNzt5OGa+TofUHV8UhfKh3INxZXya2Mi2qqH+s3Togx5KniD8eurjL
-	4xzF/altf3/3GHN2ynlZsp1spiTYaZfg8T0+7JNS/KpseRq6/fcF6d7NbeEnPpmG
-	+plynlr8hsbtvvhHs8DjdO8xjIZCgwEZ7xVYnF7vLSHBsE+0cJoFAnbrYQ/JP2d2
-	7c2n9Ir09EfyoalUDddwBdbKS4w7lafOcDz6ZQPoGbIgMwVzdMexBPsmDRjly5Vq
-	23mbtVtOcAtzFHLjLCH6oLrPTi9LI0EOXKMlHrl3QmXMtKgTf6xb0LGFQP10dlSy
-	EYnupQ==
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjyh08mfd-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-gpio@vger.kernel.org>; Tue, 15 Dec 2026 08:23:17 +0000 (GMT)
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55eac84f7b7so1185121cf.1
-        for <linux-gpio@vger.kernel.org>; Tue, 15 Dec 2026 00:23:17 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=OkYAkWrh
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c5588e01920so155820866b.0
+        for <linux-gpio@vger.kernel.org>; Tue, 15 Dec 2026 00:57:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797325040; cv=none;
+        d=google.com; s=arc-20260327;
+        b=oX68XENJHWcNT3wqYCB5VcSXVpsMsJE+Xeh12G27p0YXABre9txPY6q77t6NSOWnuC
+         wYM6HGBNf+Fzl5ZXEYUu1HdUcPmcCyjUy1mtQbjRRpaWjHhi6Ncq6Y/fQzfEBc80auxp
+         tGsSv1tjxZWAobHLLMHw/WLWxrJbilEhiMz+2QwH91GYRxM9ccaRxHL/Htfb/u3C/Lq1
+         6cvAkLM8maCB1fYpGGwZ00S6tcQX1Y7kYRTohvvd6/ZzFuq0CWa+efJKqK9xHLoZzF57
+         rvgoc8CRPk2xhEr5D2btpZ5krWbvTs7xp5oN4irvVhtvW5Y49D0bsjPOjeNzDlkHBqwp
+         gTTA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ySXAfrBXa1cZq/3886ima8XVkkbFE0JJB4Czt5AXks8=;
+        fh=MfH4Nll/iMcRU5m+2fV4vuPQRG8exKcEwJcPxn/R2rY=;
+        b=CoSAbkm9Ktw8d+U7Crrc7cyrXicg8gAbyOM8oWpQr2mo4cCBVNxjl1WYKi1yHHCnBo
+         +7+4ybyAtsUmnNJ7X4U+e6vydxpMKGs+yFVuBp8mNB8gHKyEVqlwv1bzTwCyNu+o/Ty0
+         DrHXfzOVCZTqsBRdxj5KWZ1ADUhZkv8p4Yg/FTOTIyF/uqzCqgu5wt2LMkItX7FnrqtB
+         xm03rMmzHy60d/1HPbL/AjmOVawA1EBAaTvEbLGlh50FXAQpoEusqE05sZPiYnsusXTc
+         BAjekqPEa51cuTuQesguXEUZDQV27bLrHf0v1X4kLBqTWI6WPodLSuOm86oV1MkidULn
+         +jUQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797322996; x=1797927796; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=61b4YZPh8WShRr6eXi2Pmmdzv1D+m8NcCTu9lD3QWXM=;
-        b=BRqYLxb4B58eqpoeFODQmZdxb3azSqLBG0V6qMMx3Us4QIyTDFTJlDxccFpzgQau+S
-         LuewaPvRGdR3A3S+FU/Zywpy33DK42dmuo6KDH/Tnj9Agk6l/QI71Ik051aQ8v8Y86CY
-         9XFVOS7UDhrKHZ6Oaf5hSqNh91d9rObqVz7Y91DHntLQDmjpShgTGWyquLnTvJr1fCA2
-         B232NK50S2bFinX5sdutFidCIPzb2EIszBdoH01yp3vyYQsU1ZWBoryYonp7BP46njIG
-         CNYmt1q1hGIV3di2aZzUy++Wj7em104wlHaGS/dRh4VV/IiYqrSeSaOQQ8tjfTANTY9H
-         oSVQ==
+        d=flipper.net; s=google; t=1797325040; x=1797929840; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ySXAfrBXa1cZq/3886ima8XVkkbFE0JJB4Czt5AXks8=;
+        b=OkYAkWrhWfgI3E0WnpkMojN6uFIeulfKi9CvZdLJLCfeP6b/l8VMehgbXFVaU5eDG2
+         DLU0uq5Mu/ixiPo0jVrLPMgfnQ4QYXz506+1VR3X7PyR3sqRe0r+bu0PB6fwR2HhE8UJ
+         fA3CWYjoDM9C3Do7W9gMvmRoMwFOImUOStARlVxo4/qOwYwyHhCC8EWWu0UbGY4NhAo4
+         8y2UepcRRXF523D397kclKFu9O/bR8mTcSbTAXGw+ZfAWqlR2t1B/jYz1NiBGrK3/zk+
+         n4FGd25NoTkz597AIjoGJun6CMyWQ5RA/BEeNl2IZyg6T8WRbDsthr4dd9f2Yr/e2vfw
+         N7Vw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797322996; x=1797927796;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=61b4YZPh8WShRr6eXi2Pmmdzv1D+m8NcCTu9lD3QWXM=;
-        b=ff13GaQwRlqBYMhW2h7VBisswNu+1kYe8oexQacTsTBQrSgLquofpMp/ZJ8Rh78KqW
-         adR02ZdglEJIup2SPsaiLYopKHBHmebgg5joKCjeRNg9C4X1s1gOa6pNPuvxHiBVXQRk
-         Vf5NMAWILj3OfcEgJBZ3t+rv1Gi/3C4k3VvRxSRnTRcD3aFmPhSE2viZWxh28xP5gPw4
-         rHxGg2ehsIwgP8mFUNLqdbOuCzTp6dQ6pKba1afyFyOpVC5nvXi7mZCVXaknKFP09q9L
-         5uqT3myLPNusQ0vvi9giBsM7pX5zHmpGjndiZIbgNa3ef2lWCFN6DxnKIZhNhMp96VHH
-         7/bw==
-X-Forwarded-Encrypted: i=1; AL+hErE0cd5dmoPkp21G+aK6Zi0x2swCE9mr1KsUfO3XOCJz/zgjcvRI/4it/JpBAWkFlYfWO/cLnSITMY0K@vger.kernel.org
-X-Gm-Message-State: APuU4Z9WZ/8wXdbUlL77euC03+hBbnsLvvOe4Y8slfFODqSf5HNe/6W7
-	uNs/7hG3iP/gIFNkT8Yhdxn8jucMVXJOoDgxvEYG/qqfjlhLu3bAJzf5Bf1Ix2G6qFnkptQyal5
-	6AKSdgKS0f9LoJKe9mzpA+8dFZNGLcqfkL2tPKPuuRyTKCSamicEI6wL0Dv76kn6K
-X-Gm-Gg: AZFdTZeQ3IS90sWm+nkIY6SeNWIybZnzPs70+jbHtAGiBVHUg2uYqoUKOrExynXG1IY
-	/JYhGY1jsH1Riz6sYs7lKh439fgpNS+Z6bUH1EP4JPxfVn90vUSOwUEFA5OxYjGtPZZ4h5DQUzW
-	TbyV9wfYIiEaCFWCEfHq3FXHD65MV+gGhLLDFnMQhK3XXvgAgVq+DCYOeMRQJDrzJtXgDXXLVF5
-	1idbT+vTdx92qO0dM9gn35aQJi+1mX0ViDaSGk1ufsLNWq8TRDu2TWuMMXJpfRcavpJkW33gNMH
-	AhLk6uXK3CEDYdeqdJwWKMwLgUBm/rP1EM128XaXwANVaPc2tJcG+AhY85gnD5hkdCAu1kx+aWW
-	oACmnu/5tgRZ3QOoQS0xRx/V7qp0Mn3ulsiyeZhnYAKHhHZoY3F6ds+GgrO0DR6zdyh7q0QE=
-X-Received: by 2002:a05:622a:4d46:b0:55e:ac9b:1686 with SMTP id d75a77b69052e-5602ffd0189mr37677181cf.0.1797322996153;
-        Tue, 15 Dec 2026 00:23:16 -0800 (PST)
-X-Received: by 2002:a05:622a:4d46:b0:55e:ac9b:1686 with SMTP id d75a77b69052e-5602ffd0189mr37676601cf.0.1797322995523;
-        Tue, 15 Dec 2026 00:23:15 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5657892532sm31127066b.49.2026.12.15.00.23.13
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 00:23:14 -0800 (PST)
-Message-ID: <77553c45-25fa-466a-8e06-ac8c8c2955d1@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 09:23:12 +0100
+        d=1e100.net; s=20260707; t=1797325040; x=1797929840;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ySXAfrBXa1cZq/3886ima8XVkkbFE0JJB4Czt5AXks8=;
+        b=qzqCvfxk+OX45JGxJMgFOCOPoptGmDNmzU2PzbP3EWebWl5G4LZSBmhKu2E4OlOWKw
+         3L3wU/Vh3Rh6vRaQ+YofZUD5CqR5s4uoEs78XdICTrBmmhdmViUXhhIRxste8Aa1x+dF
+         ub/dBPfwiaF5/SDfmebaaCU2GJgf6r1hp2I+yQGsXHdjm+5RU45zSCD9Ab3wtmkry1i3
+         7CCZspkA5B/3IlDsEUFWxI+0s+TOB403+s4LObZa6ufN/FkwsSSR7eXiId3/ATzADrtv
+         g72TzfMbrM90aUA3uK4Qlqppqz0ptbg3jHEYBK9+hZJWlPH4wBbvRVoetY5XZeT0Dwk5
+         g6uA==
+X-Forwarded-Encrypted: i=1; AL+hErGrWy2xfsng0ubYEWaaUi0aTTFQ2QJF3MA1J6PxAXIvffP24bJeiJ12PE3fH76XAFo+m0Rmp4BpCG0X@vger.kernel.org
+X-Gm-Message-State: APuU4Z8bfpDpInN9L/ORBMjkqNFnGJw0CkyvzpwVbpzWpjJyPcnwPaCw
+	3LZyoJxOYEEZsNp8cmaFvvIGFKd9wJdQ1cfYaw84O+IPEHRhmqSpptDt0v7cyRLk6tGHT8ykVR4
+	YbYR+KZz4hGyT/swbxVhdk+h4KQP6dSub8bNqrVpvsA==
+X-Gm-Gg: AZFdTZdybNETDKPDr2bdP3bUXvd7OWy/xUMT0WkbDjV5KJ3AMkU+FyEkeVya4bXIMcn
+	w9gv+jQxcT2i0hYk01GbEERbJuFlKg2X/eJNn6QGzbJ6pF7zYX0fqhiM5AlG3BsE4gY/fcWNq9y
+	g13tSXUEPX9/hxMQ70WEYDHmzdALZwCF98F1DjMJNPsvcXwV+AAzlK/DT8mZIEOGe8LubhIOjM8
+	zaBt5W5r66pZT3cwEHwlcc3VXspn/Ovg3gqp54vO6fkeU1SlL7opxvj3+wv4EmuTmmElbGZv6D2
+	0GddEzITbje79wK1OnxWXsBQgDh5FUWl5MbdV7RwuvudjBPGyfNueIOSglAyJRaTAojYD7bOggy
+	9wFVt7Du++FIqA6WqDmwp/VUnWki1chzo+WhZmSVCe3fjVdIkfjxc6SZie6miA0q23jVQR3sGK8
+	pX81ovZ1NLI7g46DM=
+X-Received: by 2002:a17:907:1303:b0:c56:2d8b:e701 with SMTP id
+ a640c23a62f3a-c564b36c697mr80814566b.9.1797325040348; Tue, 15 Dec 2026
+ 00:57:20 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -115,58 +105,87 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/2] pinctrl: qcom: Add Camano pinctrl driver
-To: Aditya Choudhury <mail@inferno0230.in>,
-        Bartosz Golaszewski <brgl@kernel.org>,
-        Bjorn Andersson
- <andersson@kernel.org>,
-        Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261214-camano-pinctrl-v2-0-bbc722e61a6b@inferno0230.in>
- <20261214-camano-pinctrl-v2-2-bbc722e61a6b@inferno0230.in>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261214-camano-pinctrl-v2-2-bbc722e61a6b@inferno0230.in>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzMyBTYWx0ZWRfX6Ib23xGjGDHT
- XGs/qZLNZrHvOxKd4bs6/1Buk4+DIRYAFbEuChDqGNA1/knsszwmDkQZWzoxnEf9JbhP2a9TFQ2
- Kno5a7KSXQyA0aLqowjzhvQJzjaQ06OemnJ/uSPbx36kP6A91M0AFC6zWNK12PVkmwlHITRE4cp
- MPw2O9oyL7iaPm8dwnZO1RQVbTnuG1/O+4GQp955VtdQA2SEJ9/vfB+Yu9yxPq4aEhd7imjmP1D
- osISmoBDcYq/RXlKX5tvmG+HOf6++ButPLxB7WozCAgpQd64egYU3bL/ywg3+hNp00u4KRdYSRz
- xgmI2F+QgX/P1o6O5BHzvn1xrdNFJjY1oZlOvLscW/ksoDiPF6eQ/Brw1NlpMIA4nPXpvyG8cNN
- bN9eqDr34E9lb127g/fyzY5n/IA6E/XEe38/kkqStEr+UN0QYNVtwfSe918t0+vBrAzFfNrtUnO
- PsqNoQf2XMzWJjlBpbQ==
-X-Authority-Analysis: v=2.4 cv=TdwDJhQh c=1 sm=1 tr=0 ts=6b20f8f5 cx=c_pps
- a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=EUspDBNiAAAA:8 a=xnrgZaW6P_KsM2KU5EUA:9 a=QEXdDO2ut3YA:10
- a=dawVfQjAaf238kedN5IG:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzMyBTYWx0ZWRfX+taGU+MUPInO
- 4gN2X/rbSdXxE5wy+Oqw2UCM41OGuKdJR6L6ykCLQ+Pg+4hYocHB458XLN0f/dwBZj4jNrg8DvX
- moJ3X42MH6aEAf9W1vuJF7LOwvCmKQY=
-X-Proofpoint-ORIG-GUID: ntgwCn9NCrU_gZaCGkJJt5MLcPvXw_03
-X-Proofpoint-GUID: ntgwCn9NCrU_gZaCGkJJt5MLcPvXw_03
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
- impostorscore=0 clxscore=1015 phishscore=0 suspectscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150033
+References: <20261214-pca953x-level-reenable-v4-0-8ad94586bc57@flipper.net>
+ <20261214-pca953x-level-reenable-v4-2-8ad94586bc57@flipper.net> <ayBEa72RIKTqoOkb@ashevche-desk.local>
+In-Reply-To: <ayBEa72RIKTqoOkb@ashevche-desk.local>
+From: Alexey Charkov <alchark@flipper.net>
+Date: Tue, 15 Dec 2026 12:57:11 +0400
+X-Gm-Features: Aa3M54pSRsm7zzKQmen97xQj9L1hMr-PqSs_2VKBof7YyLs5fxRBQgn51xAtilg
+Message-ID: <CAKTNdwFtBM5h9kO0SR4qmAeeS1g9_+VWAuMsrKT6vAPOt5tEWQ@mail.gmail.com>
+Subject: Re: [PATCH v4 2/5] gpio: pca953x: Re-check level-triggered lines
+ after their handlers
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
+	Emanuele Ghidoli <emanuele.ghidoli@toradex.com>, 
+	Francesco Dolcini <francesco.dolcini@toradex.com>, bui duc phuc <phucduc.bui@gmail.com>, 
+	Potin Lai <potin.lai.pt@gmail.com>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	linux-gpio@vger.kernel.org, linux-doc@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/14/26 5:08 PM, Aditya Choudhury wrote:
-> Add pinctrl driver for TLMM block found in the Camano SoC.
-> 
-> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
-> ---
+On Mon, Dec 14, 2026 at 11:33=E2=80=AFPM Andy Shevchenko
+<andriy.shevchenko@linux.intel.com> wrote:
+>
+> On Mon, Dec 14, 2026 at 07:09:31PM +0400, Alexey Charkov wrote:
+> > The expanders only interrupt when an input changes, so a level-triggere=
+d
+> > line still active after its handler raises no new interrupt, and sits
+> > unnoticed until another input changes. A FUSB302 behind a TCA6416 that
+> > handles its interrupt in the IRQ thread stops getting interrupts within
+> > seconds of a burst of USB PD messages.
+> >
+> > Rescan the inputs from the handler while a handled level-triggered line
+> > stays enabled, as a level-sensitive interrupt controller would raise it
+> > again. Stop once the expander's own interrupt is disabled, as
+> > disable_irq() waits for the handler, and rescan on resume instead.
+>
+> > +             scoped_guard(mutex, &chip->i2c_lock)
+> > +                     ret =3D pca953x_irq_pending(chip, pending);
+> > +             if (!ret)
+> > +                     break;
+>
+> This tempts to get some issues in the future as it's fragile against movi=
+ng the
+> piece inside the scoped_guard(). The better approach is to have a wrapper=
+ that
+> issues guard()() and calls pca953x_irq_pending.
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Sure, can do that - thanks for the pointer!
 
-Konrad
+> ...
+>
+> > +                     /* Unbinding frees the descriptor under RCU */
+> > +                     guard(rcu)();
+>
+> Oh, this looks like a hack.
+
+I had to take Sashiko's word on this, as RCU is black magic to me.
+Having to do this in a driver, though, _might_ be pointing at some gap
+in the core. I'm happy to dig deeper into this, but that will probably
+take a while, as I've never dealt with RCU before.
+
+> > +                     d =3D irq_get_irq_data(nested_irq);
+> > +                     if (d && !irqd_irq_disabled(d))
+> > +                             rescan =3D true;
+> >               }
+>
+> ...
+>
+> So, do I understand correctly that the same issue is basically for any I=
+=C2=B2C
+> expander that emulates level triggered interrupts?
+
+Yes, I think so. The expander only reacts to input changes, so it
+doesn't natively keep its interrupt output asserted for a
+level-triggered input, as a "proper" level sensitive interrupt
+controller would. Add on top the sleeping I2C bus, which forces
+threaded interrupt handlers for the expander itself, and the level
+emulation then can no longer enjoy the benefits of a hard interrupt
+context which would have kept a lot of things out of the way. Thus the
+rescan inside the handler itself, and early drop-out on a consumer
+disable_irq() call to avoid it spinning while the handler rechecks
+inputs it had just been told to disable.
+
+Best regards,
+Alexey
