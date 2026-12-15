@@ -1,58 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797315205;
-	b=ZtqVH+YbJtq4esfMfJolZvYSfIPIUP2oHXzP3GyJjLKRgKOnxUXBIXgvgyR/RvjACk1H
-	 VgqyfKibHHf80/HSSZVh2qSJyl+fZR7B3x7fyRwk4OrTYq/Cq2cMwzQ9TAAmnS/4msg18
-	 UV33ycv37PEAnYy4Qv5bSGaalO0YcHUkB5TwYxip5pkguw9sDzTLUQ2obEeRhAjB1XE33
-	 Pu9DNADYbx7y+B2aqM/UMX+9vlmqta4KGijL8Wm0z9rhQ5IxsS57+HEoD0yYtjsN/tIPu
-	 tcHteWJkUJXksIzWJXedt3+3RJXm8rWDrbSWbuCRhXlccjaCvwrLKfPnuoTnLUb8QXQ==
+	t=1797322211;
+	b=vWeXDTJAoJfahB3yMMxP4bFZq8t0W5qDE5CDlX9ALJMCLa8kBq1E320N0CXuPXkuUp9H
+	 3JBDUe+mS08pOnjXk/SWga5Yho7wshX+Nqso3CVyNTsp4gfmRcHIFtlcfQhKGAUYWMANF
+	 PMhHup0Vl9Wv4c58Rn1cuTx/iQsc4k6S4kaivchtMVikgfEamIDLSdmulW3vG7+HFvX/5
+	 KKNCFrWyx+UFCkr+x1cfeqykD/8hiKWmalaMsf2I+OrSfdw0NRDFE/z2IE9BcKx8OvjZp
+	 cihgx0MI1F9/w31JXBbN2ruDnERdQASyQ22RlNEk4HU9jv570REWhEX0lAyigL6gr8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797315205;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=zxwjA3xHB5/FHa7OUKznrYCo7xwOlcqtcTJJQsNOjvA=;
-	b=zPsPFZDmBph/hJtCHm9XXUjeEXmgJ3Cr+rrCuCUjVHV+LXCu11T5d6owOWBdc3Q8w8Qj
-	 tc/G/cJvTNycp2WvJjXqB/0qDDa6u86g0KWpU+GY64jHeBenMk5jvFx90zUCZLYCzRKLS
-	 vd/JAQ7XL2Qao5BXnqkGgzVAxK7k7IBag7qREkyrqEBfYYdVmBTpd7gRBWesWKDXMYSZ2
-	 /UClOM1mkJytYCoEfd+LnoDG9+MgTYZGJ1SkEd8jrte8n0mAaKgXV+SN2kgQrOQ+SotB5
-	 wwIiIuDuMUWNdePVZIrFJPMBkERe+dAfVFjR4XVK3Qj4BeLhhNOx34WypW+xL3LBCtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797322211;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=Cgq6ce2S/zpINywdI46mvOxZ/dgmR/Wguh5F/nlezc8=;
+	b=hC2wx8HgwawNLnR9WuuOipJtnoT1VDaw/iNJUOzZTSRUR4fiECvvpHiy4KZqF/1sthOd
+	 k5HwnUO+jdTZv6QT8xafg4LC1tfXigQhEc+hiRXTrOi+D5MfTLjvHRPnSJmAxE8VEB6/7
+	 mWWCBT5DQEYdoMI7yHnaItNcMF/pk6EpXYgUNetgHrYEMePkkiEpUuZxNRg/yvLGWWvrF
+	 6eFmRlpWo1DjEIzlS8Ds6pnYbvLFheIliz/kAsAc2ZAK627QBzsD/D8WIytQ6ukeEEjpJ
+	 NYq9BqJ9fBT3PniGjTvwY/0sfl/RoegQqrbeRLgBLLoVwDc+iidFWFwIk9QoR9xqirw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=yinhe.ht;
-	spf=pass smtp.mailfrom=yinhe.ht;
-	dkim=pass header.d=yinhe.ht header.i=@yinhe.ht header.a=rsa-sha256 header.s=default header.b=Ofm7Juoo;
-	arc=none smtp.remote-ip=115.124.28.169
-Received: from out28-169.mail.aliyun.com (out28-169.mail.aliyun.com [115.124.28.169])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=YjitHj2G;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A358D606A31D;
-	Tue, 15 Dec 2026 06:13:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A358D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yinhe.ht
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yinhe.ht
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2201D606A33A
+	for <linux-gpio@vger.kernel.org>; Tue, 15 Dec 2026 08:10:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2201D606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=yinhe.ht header.i=@yinhe.ht header.a=rsa-sha256 header.s=default header.b=Ofm7Juoo
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=yinhe.ht; s=default;
-	t=1797315193; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=zxwjA3xHB5/FHa7OUKznrYCo7xwOlcqtcTJJQsNOjvA=;
-	b=Ofm7JuooPQo100bZnwGGXhDS1Q2etPNqWIcOzXtTzOIVtSKmdFHjZCIMWoi5J7+tct2IYGQpBp5YA1Ili6O/Iz6DL/rmP9NFWED1tLusBHw4Z9popldnjNgn/DOIuNyRSqg91JrJhjFk3BUGG106JIqndEfIhNg162hD29mcpn0SrG2FP3qON/BzIQpG11Ut/7L8ZlzfLZyNULw1LFj1riSbPb5ynIuoZ68uJ+DIVpwErAGPb0snXKY7hHIK5osc7mYET9E1Wt9S1Na1FRjtLe8YyC/zk0/b5I7M2Ur4XbrpEdgXu4cl00haKrnCr2COJ2o1M+UkL+30i8GKWbZPVQ==
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.2581185|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_news_journal|0.0506375-0.000738219-0.948624;FP=8041139300861788407|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037071049;MF=chunyuzhiqiang@yinhe.ht;NM=1;PH=DS;RN=4;RT=4;SR=0;TI=SMTPD_---.kO89aoR_1797315191;
-Received: from galx..(mailfrom:chunyuzhiqiang@yinhe.ht fp:SMTPD_---.kO89aoR_1797315191 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Tue, 15 Dec 2026 14:13:11 +0800
-From: ChunYuZhiQiang <chunyuzhiqiang@yinhe.ht>
-To: Bartosz Golaszewski <brgl@kernel.org>
-Cc: Linus Walleij <linusw@kernel.org>,
-	linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] gpio: bound the gpiochip ID allocation
-Date: Tue, 15 Dec 2026 14:13:10 +0800
-Message-ID: <20261215061311.393157-1-chunyuzhiqiang@yinhe.ht>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261207150115.83858-1-chunyuzhiqiang@yinhe.ht>
-References: <20261207150115.83858-1-chunyuzhiqiang@yinhe.ht>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=YjitHj2G
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id D0D07C08C95;
+	Tue, 15 Dec 2026 08:10:25 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 3E1E260080;
+	Tue, 15 Dec 2026 08:10:09 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8E2C6103C1A34;
+	Tue, 15 Dec 2026 09:10:06 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797322208; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=Cgq6ce2S/zpINywdI46mvOxZ/dgmR/Wguh5F/nlezc8=;
+	b=YjitHj2GA3Fzb5LfPFWFos7h98pDuGyLfSb5mhKCtaympJ/aAkBVFYdjXhyBduxArloZlw
+	cCl4WOQ5BZeNhsrgzIjGsNI+NdYOTJn7im9o2VMn5h3fcyOE+x7QNfvIyAvVV8xgSAELCY
+	l4Qn+VEBW70bh7MimwpU4P83q5VFYpz6CQmwHBfXUPM1LeWifWN53uo6QYNvDpvEdi75Hi
+	m4VMxHn51Uhr/YPu49uijj5WX4l5ctcQOT54F13WQXvjiC0yn4Cu+YNJAJiRhYdv99Oeb0
+	Y5GscQSxoGxxtUTiNUO3IeU98IDUmhiNmf2C49R5FSuZHEIvUiWBVeMyBe0qgA==
+Date: Tue, 15 Dec 2026 09:10:04 +0100
+From: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+To: Rosen Penev <rosenp@gmail.com>
+Cc: Andrew Lunn <andrew@lunn.ch>, 
+	Gregory Clement <gregory.clement@bootlin.com>, Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, 
+	Linus Walleij <linusw@kernel.org>, Thomas Petazzoni <thomas.petazzoni@free-electrons.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org
+Subject: Re: [PATCH 1/2] pinctrl: armada-xp: fix the soc info lookup in
+ suspend/resume
+Message-ID: <ayD1NhMuHWO7byYR@windsurf>
+References: <20261214230321.327865-1-rosenp@gmail.com>
+ <20261214230321.327865-2-rosenp@gmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -62,17 +70,46 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214230321.327865-2-rosenp@gmail.com>
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Bartosz, Linus,
+Hello,
 
-A gentle ping on this patch.  The original message was sent to older
-addresses, so I wanted to resend the pointer in case it was missed:
+On Mon, Dec 14, 2026 at 03:03:20PM -0800, Rosen Penev wrote:
+> armada_xp_pinctrl_suspend() and armada_xp_pinctrl_resume() take the soc
+> info from the driver data, but the driver data is the struct
+> mvebu_pinctrl that mvebu_pinctrl_probe() sets.  The soc info is the
+> platform data that armada_xp_pinctrl_probe() attaches before calling
+> mvebu_pinctrl_simple_mmio_probe().
+> 
+> On 32-bit ARM, soc->nmodes then reads the pctlops pointer of the
+> pinctrl_desc embedded in struct mvebu_pinctrl.  With the usual 3G/1G or
+> 2G/2G split that pointer is negative as an int, nregs is negative, and
+> the loops never run: the MPP registers are neither saved nor restored.
+> With a 1G/3G split, nmodes is positive and the loops dereference the
+> first bytes of the device name as an MMIO address.
 
-https://patchwork.ozlabs.org/project/linux-gpio/patch/20261207150115.83858-1-chunyuzhiqiang@yinhe.ht/
+This second paragraph seems very complicated for no reason. Was it
+AI-generated?
 
-The patch bounds the gpiochip ID allocation to the 256 reserved chardev
-minors with ida_alloc_max().
+Isn't the proper explanation more along the lines of:
 
-Thanks,
-ChunYuZhiQiang
+- The ->driver_data of the struct device is set by
+  mvebu_pinctrl_probe() as being a pointer to struct mvebu_pinctrl
+
+- The ->suspend/->resume hooks retrieve the ->driver_data and cast it
+  to a struct mvebu_pinctrl_soc_info pointer
+
+Which obviously mixes apples and oranges. The pointer to the struct
+mvebu_pinctrl_soc_info is stored inside ->platform_data, not
+->driver_data.
+
+Thanks!
+
+Thomas
+-- 
+Thomas Petazzoni, co-owner and CEO, Bootlin
+Embedded Linux and Kernel engineering and training
+https://bootlin.com
