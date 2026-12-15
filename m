@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797329811;
-	b=YdO1EartAYzHyR6dZVf6iptg2n3J5xdHcipTF+Q9wSBXOkHvkv0jqYolK+3Bp/JW1yDk
-	 QqRlVxuvbTAD27dRUyE8WDpJcq4xD+sewFK/DLrVaTNeRtsJlv745dDMBfLOf+pP49/qz
-	 zc21jI/cUk9nGy03wfJRYWS8xpuX6GYvUxUwnpCxZ2BVZdYsax/twd/9i/xv/qTHa6Vnn
-	 LudJWqdVIyWvIHpbJMk+aeBgCtUtKOyAEC6jijMLNO7PBOkPGiCbzsbHnjwE/JGq4tCqc
-	 RwZQFl4VcK2JKssOnquaGngWaSaqBasUrQG8RzeMLK8R3S0uYVwzpBilMSnu6Ff8tFA==
+	t=1797329946;
+	b=LX03JmsqmeoyBX6S2IQ+wBt5p/rPAIkD//qoceoL8a5KlAIyXDS8G9tfaMGnBZknDjo4
+	 LcoMNd1kjzjiMoyefguqytTB/NA5Kky3qVNpG4RkUUtiLSy966WbzfiL/TQNDGbJZBA0/
+	 a4bzKNwKJC1K4djSqcVZMfmQVsN0Iqmv+xHf7ko4OfPkYggMNzQZ+wN4+RmJSGVkXArTO
+	 EtVAXCMvC8FEvrCD+iXe+u/qNCDKkp1c3qK3l3PsCp4pmUnkMJK12DBPqDZoQ2nM+CKXM
+	 IrOQx+RwUB3abrf9BAimn3Qdc88e3lvwu3a2tOtXly/t38OyTu3Z4K7IR4iXieQJnuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797329811;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=1mVfGAST1t0CT3Qnka9mSVW+jpVVByRRMryrUgUcr0A=;
-	b=lMXwZ+wls1udGacVJk7R36Sg8+ZbHAH4OXAeQad7mQ83WQRZc7//O+34ypwW2VygOZeD
-	 J2L+GJJewQNvCYmaO/Z7K8u9/eROLYtGSHt6QxqjRNxG4gMc16msHjuQ2gJnbgGpdk9vK
-	 ZKAHHXLZpE779uHoh+mL9XWc0s7sTJuiFii0PjuMI6JdQ25gmaBpF/Z7itAGt/4KUIX9/
-	 YA/uTykGt3uqj5ADnLGDJXtp3hPUeZgXRQDTX6m2jhkv2n57JVt5gIYnVm1ye63zOom2E
-	 7HKJehFsxKF2I5FwnLKcBKfTOoVDp9GndxOqy14AHtVjvjIz4WbgH2zgXWooXuGemMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797329946;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=cWm0/a9H++VVTcYvG9y1T8s3+VlkowRSDzkcPeDzwtQ=;
+	b=ztP02MQMcppA4EC+/7f94WGO7oRmmdC96ZgVMZ6jxrdKdDa/fsO08y/QW2Yfl0NDA4Su
+	 wnIJx9EWOlUglUg8K6/LTf9q6BD85W5sGd6Mjojl4NijnmGPaJanQzSwv4oT/IaPoMQjU
+	 Ne33qHRVXHyvBKfmDwZDT+s2Cws+wA7PVUWmpQpWSE/rhjKMLo7/E2tRUm8WCFXv00+Wr
+	 /+acFFZyXJRvwURSzu/5cPyn4yuPkK9etLOaRfB+FpUXLnsdMCIgjY2hlz9nrH0xgXVxM
+	 GLdNTJLiNJLBhJOpNCnumRXw4AKHQXIjS8xB5DUPzHbZtkBuFfrpI/5SAyJD9nDCkcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RAsbuzD1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7grQOZe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 8E837606A31F;
-	Tue, 15 Dec 2026 10:16:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95F8D606A321
+	for <linux-gpio@vger.kernel.org>; Tue, 15 Dec 2026 10:19:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RAsbuzD1
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7A6031F01564;
-	Tue, 15 Dec 2026 10:16:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7grQOZe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 502C91F0156A
+	for <linux-gpio@vger.kernel.org>; Tue, 15 Dec 2026 10:19:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797329811;
-	bh=1mVfGAST1t0CT3Qnka9mSVW+jpVVByRRMryrUgUcr0A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RAsbuzD1Mz8Hbo3uj1s3yTFqKb+QJ/ipnm0MRyCVy1gmzyIMJR3XfVtdIYs5lyiOA
-	 Lgu/Z8OoLpdhtTdvki1USKRnLzF+8A0sJp6NEUoYQcb5PbGOUW8b14qYuWBhnljKGA
-	 O7mcSertcNcCn5mu5OxW1CxgbIJ1QWNNFQzvYMM0R3SDM4OMX/+SHVk3pFoaEEBzYP
-	 B9vS11eieLIG3AHIKIYkpFXZe+tpiHhP/loUo4dSJlVjQzJCCImKH6f9l6GJ5JevOd
-	 sAF4AJpvBovcxh/FQATnmmTUkeIyKC1dAvN83PAhtf+mO+IFygkLumDmvDGpY+w6A8
-	 h/pclw3dfYZiw==
-Date: Tue, 15 Dec 2026 11:16:47 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: ChunYuZhiQiang <chunyuzhiqiang@yinhe.ht>
-Cc: Linus Walleij <linusw@kernel.org>, linux-gpio@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] gpio: bound the gpiochip ID allocation
-Message-ID: <l5tmz5fbpvfkp5n3vywy2x5lqs6glsobczdsankx4wrwcs46b5@7rlrgoygmglr>
-References: <20261207150115.83858-1-chunyuzhiqiang@yinhe.ht>
- <20261215061311.393157-1-chunyuzhiqiang@yinhe.ht>
+	s=k20260515; t=1797329946;
+	bh=cWm0/a9H++VVTcYvG9y1T8s3+VlkowRSDzkcPeDzwtQ=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=B7grQOZeUzQw6TLQq2Qb3A/0qiMqcJcMkVCge2m2P8ZK7ksEOI9OWNhgWt6pjrvBm
+	 hddKko6UWGLMKi2ZzjCelBmdGtuR8K8Z3Y2of0T3wXgKhS9SkXvq1OYcKVe8/mDBZI
+	 D6neEGDU++pqOV22mO/mY1pCP/qdLECFiCfDmX6mxff6DQ2rKKuzUXvGt1JexDAd5E
+	 IC149h3z7QJt4yNv+YKU/x5Pm+WOkJQWTgKUdtFVVJ7H+gm02Et0V3Do06wAMRkNSR
+	 Bkyuppc/eOO8smvaz3O2lqQV64pqIZKAZq7zyfVSOiZO2nb50Sce7c8k7K7zXj0R03
+	 Ep8gmrlO4MSjQ==
+Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c3a13bd8d7so324590e87.0
+        for <linux-gpio@vger.kernel.org>; Tue, 15 Dec 2026 02:19:06 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErF092eh2kmXSDRO1g+uKJU9kUKBFM2hEHNu/ybYXbrSSOImMMiFspVHM+e7pln6JZISlbp3EIfqaERc@vger.kernel.org
+X-Gm-Message-State: AB4q+uG+1X7SWlW4xl0PxD0HBx1ObO0l9nqZ3FcQ7hatl1fwgGLYx1HC
+	MpBUSJ4dVHQ7+vYQPxW3LRO0riigLAOg7bmkmJ3vchqCz4Xv1TnoWjqbS/U4gUytoHOevvR/cN+
+	Nt4uV2vO317AJoOJ7P7uqR8DsiK9poPo=
+X-Received: by 2002:a05:6512:32c6:b0:5c3:9bc4:366f with SMTP id
+ 2adb3069b0e04-5c53e7d5be6mr666140e87.57.1797329945119; Tue, 15 Dec 2026
+ 02:19:05 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -57,23 +59,36 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215061311.393157-1-chunyuzhiqiang@yinhe.ht>
+References: <20261214151840.16672-1-jszhang@kernel.org>
+In-Reply-To: <20261214151840.16672-1-jszhang@kernel.org>
+From: Linus Walleij <linusw@kernel.org>
+Date: Tue, 15 Dec 2026 11:18:52 +0100
+X-Gmail-Original-Message-ID: <CAD++jLknPjSHuXF4k9kL3pewe1OGCT+DqzuY54j_a+-gR4+P-w@mail.gmail.com>
+X-Gm-Features: Aa3M54qHCjBkoCXtzHlBqJTspEKDF2HYFu2FqEWYUudnXZRdPFvMAB14rRGuA4A
+Message-ID: <CAD++jLknPjSHuXF4k9kL3pewe1OGCT+DqzuY54j_a+-gR4+P-w@mail.gmail.com>
+Subject: Re: [PATCH v3 0/4] pinctrl: berlin: add Synaptics SL2610 support
+To: Jisheng Zhang <jszhang@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org, 
+	David Laight <david.laight.linux@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 15, 2026 at 02:13:10PM +0800, ChunYuZhiQiang wrote:
-> Hi Bartosz, Linus,
-> 
-> A gentle ping on this patch.  The original message was sent to older
-> addresses, so I wanted to resend the pointer in case it was missed:
-> 
-> https://patchwork.ozlabs.org/project/linux-gpio/patch/20261207150115.83858-1-chunyuzhiqiang@yinhe.ht/
-> 
-> The patch bounds the gpiochip ID allocation to the 256 reserved chardev
-> minors with ida_alloc_max().
->
+Hi Jisheng,
 
-Why would you send it to older addresses? You should use
-`b4 prep --auto-to-cc` or at least ./scripts/get_maintainer.pl.
+patch set looks good to me now, I will ignore the Sashiko
+ramblings because they seem fringe. (You can address them in
+new patch series if you want.)
 
-Bart
+On Mon, Dec 14, 2026 at 4:39=E2=80=AFPM Jisheng Zhang <jszhang@kernel.org> =
+wrote:
+
+> This series adds Synaptics SL2610 pinctrl support. It is a subset of
+> the thread "arm64: add Synaptics SL2610 SoCs and RDK boards".
+
+1. Are all device tree bindings for this hardware in place?
+
+2. Can you show me an example of a device tree using this
+pin control stuff?
+
+Yours,
+Linus Walleij
