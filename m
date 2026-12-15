@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340650;
-	b=NZcT/qZkJuZvw8dTmdvp/DGycFcTqfoZrDFqDEDeTrv/SG23segTm/sQAWlrfQau/mol
-	 fYl9FGXV/QaTwimIB/06rsjXJtCDLjsxG4tpA7lWBv7EpL+xEGvRRPLcAvvIsYlaLWFqA
-	 ivirzYdaqbTkVvIxkTI+HZW24Cc21l++4DayNbd0G1gKzOoj8tQFnKoMe3q+Cx2IedvX5
-	 nw05t7HcKHzRYUJLEdJVvNt601n16726rCrNkhO3lqPNgPZOgXYft4MqebM0j5MUv1+qB
-	 d/Dekrza/0Q78MBj3d/xXd7JKxMr/CC3xlTqruUtwu7jb6Ji5IPx0yJ8wBwzxSsM5AA==
+	t=1797341210;
+	b=2XW2TnZSm8BhFOOkFePLKOlcIw2DfrESe9KcY2xdSzD8039V0zFEuNOi9rWDVfdVx0kK
+	 dE37kmZr9fGC6bH0LEV/2S4MEBRiaLuend9vBmXC2SRXG5eAeX7GHUcA8DN5weJ0LZwqL
+	 Ba/69oqNWT64Z7YdZjPYBZGfMZ2CNURC8KtRDXhHeHoR8VRj07ADY4n4oDRtmikvJrVpo
+	 6YUrEStpROTRKtWf6oLtJ7N8ClTOf/w4Du4QxxplGOhxE7hafrXO/Vs6ND+m1utQ+GfsL
+	 0GQ39NacBAhNSR1NPlA0ouluklobvd0v+0Q+7eDoDk1Bdf9RjjzhFVYBN/GFOYmxJhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340650;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=jICXHSYV4TlFEpsWq3UNa57shg1ZBCt8R6CRDM25YMs=;
-	b=3gJ+flaL/OospZQiUKwf7nEfncQlfi5TEL5dumTWLc2LFsZ/yb2vamaMwZHePyRefWgD
-	 jcmpircsIztjo6PbeGaGJKODxW3L3kBuybIE1ajlBlaX3unVuKwy1Yc9G2LTemq+gnAZc
-	 9LYUuMG0lwlVB26adH9D4EFQpvuNKKSSnzNkLahtO3/zd/7Hu3wrxdLwxqGhdKfqhlFyt
-	 S4W27P1K5G29Y19Drn49V7OS0W6thTCCDyQA9j24pIvxhz7z2CTL+cfHrWF2EE0ofQU6l
-	 ovma9AjdEowX36liEvBBlhYNCzQ7tti4YvuPj5YcjKmiz098c8r/cbR+g8vAZ0RhNWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341210;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=9VDkUIlR1G/WcSt/uMceOyT2iKvySLLmvX+nkdcvPaw=;
+	b=a+LockuVIXQdhXaAuQGsrSmy2luqvxFpeFPPWZHk25AFZ5LmhMsUKgRbEv3pdo+Mrs5C
+	 pJk73ZhAldxxmESxVT3ppqhy5b9DjboDaX8P+z6HbrymH3n31sS2L0gxSi+Lc5o79BNX5
+	 bezQLaRwKB4kMQHgbBBjLCJNE6DYRJmvRJdti3SIGzwexNALTRDOkVYGUpUjnq7y7wF5X
+	 sMsTGDzsPY2cutCB8WCXth7X0LNzsQF01Vd9IUcZ9BkuRMA+qSdw3uNpZv5WqUNGsvjaV
+	 wm9ZjWnHx1tTr1S0sJ3A9IpYK9fj1zWlhUgSz0WzoN1KGAllQi0AyD8NqIMVi1zGEbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HkGtki/B";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WEKBnyB+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E1BA606A31D;
-	Tue, 15 Dec 2026 13:17:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6775606A31D;
+	Tue, 15 Dec 2026 13:26:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HkGtki/B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB7D71F00936;
-	Tue, 15 Dec 2026 13:17:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WEKBnyB+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 995071F00936;
+	Tue, 15 Dec 2026 13:26:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797340650;
-	bh=jICXHSYV4TlFEpsWq3UNa57shg1ZBCt8R6CRDM25YMs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HkGtki/BjcIjefIIf05fOJccvjqW02uwbvI4J2jHktoUoKdIxfwbdylLvlLByI+FO
-	 aeZOhfB3oUfJh0Kxovn4flDRdp6/pIsX7obSTFCXpzPAEbxi5J1MfkXFtqC5I8fdEx
-	 Volne2M3C2HZNLWaojU2HzhaBlOv5uEUdfJk+Ua6qpa6C/9butcn1td2gOVfXlfapd
-	 5fst/qAAJKe141Rvk9S9YzlgBW/I5A8XIDYpuEL6cj5qRQZEt5OX5T3UuPnD/Mn9ZB
-	 mOPkznjsSwJzeJMDZ1yuOiiv4yVDo1WN1Uc4LUjWhSZ12g6y8jHaguFY+dD6mqqwGt
-	 rfmcJRTTrOwng==
-Date: Tue, 15 Dec 2026 20:57:03 +0800
+	s=k20260515; t=1797341209;
+	bh=9VDkUIlR1G/WcSt/uMceOyT2iKvySLLmvX+nkdcvPaw=;
+	h=From:To:Cc:Subject:Date;
+	b=WEKBnyB+lSu/GESu+qPcIwhR1yoRaAp8Tc+4uuL4Is5c/BPZ/4/jIiOvF3pJ/iXH8
+	 cPwp22Fuh7oZs/+13mx07GpzJJjt7it+t/y95E7ECy9pNpoo2ajG0/VspFYJRFdBip
+	 gH4tx72ommECqqFHqxhiwHDl415ak2shPvq/Kn79M+EfS3fMoBZuX/ChgV+nNTTIKr
+	 T1ZS63H5Rj3eWax1DggeEZWdaOZGhJJRFcwFvd7xct1FegyFsnSWC5Q1/WzkVrU1lB
+	 ujrKN94K042xBYumY282l3nu366QaNJL0FU5SVNNzyew/h+Cftkgq1Oa+5s6gEywth
+	 JIwmTPb5FFcBA==
 From: Jisheng Zhang <jszhang@kernel.org>
 To: Linus Walleij <linusw@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
+Cc: linux-kernel@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
 	David Laight <david.laight.linux@gmail.com>
-Subject: Re: [PATCH v3 0/4] pinctrl: berlin: add Synaptics SL2610 support
-Message-ID: <ayE5H-CRIfVhO5EL@xhacker>
-References: <20261214151840.16672-1-jszhang@kernel.org>
- <CAD++jLknPjSHuXF4k9kL3pewe1OGCT+DqzuY54j_a+-gR4+P-w@mail.gmail.com>
+Subject: [PATCH v4 0/4] pinctrl: berlin: add Synaptics SL2610 support
+Date: Tue, 15 Dec 2026 21:06:17 +0800
+Message-ID: <20261215130622.17101-1-jszhang@kernel.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -58,81 +57,60 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAD++jLknPjSHuXF4k9kL3pewe1OGCT+DqzuY54j_a+-gR4+P-w@mail.gmail.com>
 
-On Tue, Dec 15, 2026 at 11:18:52AM +0100, Linus Walleij wrote:
-> Hi Jisheng,
+This series adds Synaptics SL2610 pinctrl support. It is a subset of
+the thread "arm64: add Synaptics SL2610 SoCs and RDK boards".
 
-Hi Linus,
+since v3:
+ - make PIN_CONFIG_SLEW_RATE reject arg > 1 with -EINVAL
+ - pass dev_fwnode(dev->parent) through struct pinctrl_desc.fwnode
+ - check platform_get_device_id() return value
 
-> 
-> patch set looks good to me now, I will ignore the Sashiko
-> ramblings because they seem fringe. (You can address them in
-> new patch series if you want.)
+since v2:
+ - add comments to describe DS/IE/PE/PD/PU/SPU/PS/SL/ST meaning
+ - convert the 8 bit form to the 10 bit
+ - Rebased onto pinctrl/for-next (which includes "pinctrl: berlin: use
+   u16 instead of u8 for the offset")
 
-I have cooked a v4 version to address the Sashiko reported issues
-and will send it out soon.
+since v1:
+ - remove "pinctrl: berlin: use u16 instead of u8 for the offset" since
+   it's merged now.
+ - remove link_consumers patch
+ - add suppress_bind_attrs patch to address the unbind issue per Linus
+   Walleij suggestion
+ - fix sashiko issues of v1
+ - check 'enabled' before updating *configs
+ - address David's comments about PIN_CONFIG_DRIVE_STRENGTH_UA
+   implementation.
+ - swap drive_strengths_ua and num_drive_strengths to reduce padding
 
-> 
-> On Mon, Dec 14, 2026 at 4:39 PM Jisheng Zhang <jszhang@kernel.org> wrote:
-> 
-> > This series adds Synaptics SL2610 pinctrl support. It is a subset of
-> > the thread "arm64: add Synaptics SL2610 SoCs and RDK boards".
-> 
-> 1. Are all device tree bindings for this hardware in place?
+Since the v4 of the above thread:
+ - split as Linus Walleij suggested
+ - address sashiko reported issues which are related with pinctrl
 
-device tree bindings has been sent out[1], but hasn't got Ack from
-DT maintainers. But it was modified according to Conor's suggestion:
-let the the "gbl" node export pinctrl/reset/clk devices with
-MFD_CELL_NAME().
 
-Since the pinctrl devices are exported with MFD_CELL_NAME, so
-I think the "compatbile" string etc. in dt-binding won't affect
-the reset/pinctrl/clk drivers, unless DT mainatainers object the
-MFD_CELL_NAME idea, but it's impossible IMHO, since it's suggested
-by DT maintainers.
+Jisheng Zhang (4):
+  pinctrl: berlin: enable module build support
+  pinctrl: berlin: add optional pinconf support
+  pinctrl: berlin: suppress sysfs bind and unbind
+  pinctrl: berlin: add Synaptics SL2610 pin controller support
 
-Ref:
-[1] https://lore.kernel.org/linux-arm-kernel/20261204140732.31223-6-jszhang@kernel.org/
+ drivers/pinctrl/berlin/Kconfig          |  18 +-
+ drivers/pinctrl/berlin/Makefile         |   3 +-
+ drivers/pinctrl/berlin/berlin-bg2.c     |   1 +
+ drivers/pinctrl/berlin/berlin-bg2cd.c   |   1 +
+ drivers/pinctrl/berlin/berlin-bg2q.c    |   1 +
+ drivers/pinctrl/berlin/berlin-bg4ct.c   |   3 +-
+ drivers/pinctrl/berlin/berlin.c         | 317 +++++++---
+ drivers/pinctrl/berlin/berlin.h         |  23 +-
+ drivers/pinctrl/berlin/pinctrl-as370.c  |   3 +-
+ drivers/pinctrl/berlin/pinctrl-sl2610.c | 769 ++++++++++++++++++++++++
+ 10 files changed, 1065 insertions(+), 74 deletions(-)
+ create mode 100644 drivers/pinctrl/berlin/pinctrl-sl2610.c
 
-> 
-> 2. Can you show me an example of a device tree using this
-> pin control stuff?
 
-Here are they.
+base-commit: a0987aa7885d85c73e85e509507f029d971af1c1
+-- 
+2.55.0
 
-    syscon@e5025000 {
-        compatible = "syna,sl2610-mcu-syscon", "syscon";
-        reg = <0xe5025000 0x1000>;
-        #clock-cells = <1>;
-        #reset-cells = <1>;
-        clocks = <&osc>;
-
-        i2c0-pmux {
-            function = "tw0";
-            groups = "SM_GPIO12", "SM_GPIO13";
-        };
-    };
-
-    syscon@f7e10000 {
-        compatible = "syna,sl2610-soc-syscon", "syscon";
-        reg = <0xf7e10000 0x10000>;
-        #clock-cells = <1>;
-        #reset-cells = <1>;
-        clocks = <&osc>;
-
-        i2c2-pmux {
-            function = "tw2";
-            groups = "GPIO23", "GPIO24";
-            bias-pull-up;
-        };
-
-        i2c3-pmux {
-            function = "tw3";
-            groups = "GPIO27", "GPIO28";
-            bias-pull-up = <1>;
-        };
-    };
