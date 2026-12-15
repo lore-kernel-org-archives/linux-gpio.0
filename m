@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797289780;
-	b=I9f2IgfgCwYR2pbXD78A1PlnKxOhiHfXjs0XqShHXsabSxx7HLrTsSu6hpV9xxzNpUDl
-	 JFm78TAPWo5NJeqq3dXZO3x9FqYtsM3P18pWUNgYna10vZIHcPW228CIVvu4KT5M6cBLw
-	 3664Ial9kMaVW4waFQeZYqMrCIvLsxCeIxlmE6cwWLQIygZbIrUHGmNXPk0KW4ut7ZDt7
-	 UVrKZRYS9wVBIL9cgpzCRCe7fXqf1h/Ffl1B19gaqLkHK5ZWEspoSSuTWnetgCe0GWzQY
-	 p3iW++KhGUYapqcnVagE+ot2hT8kJA1J3baN/zoNkuAJYnSy9nCuSLmMu7GcDOwBm3A==
+	t=1797293616;
+	b=Ak0zns5ET6vIzeRnSUCnnDZCMhEEGBds+6iwNrqxpqqEe6eU910KwF+LqoeDsjCstbSv
+	 UjPDxb9+uSDp9em5iKPAKgj4fB1UesRYRzTihggyBm+iS+89TsUwnRLGqXKQNcIleKFPV
+	 8QSuQUFs6V2QvMT9t3CiESBBcJR6GbVfsrn+LYpM2IvWq3JS4cSB+ExKd2pIEH/zFA3bZ
+	 +2je/G+S7VN3wmkhPJLJYDmu8mgtC63+TnrsMtujco46K1Utgtdi3v/IcFMwZSdGvDslB
+	 ZdkhoIMFyqDWZECGla64jxe5WvlTMMiQiO1vxLfzDgEnAGnFGV2r0Rxh4GFI+y+Gfkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797289780;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=u8ki6jZXQ1OaUHZjjfVRybXY0xG/MxCWcCVcq0PRPq0=;
-	b=vdUPoiDS7HHyEDvbXF77ob6rxqPPz7pE8Dp4cd69EpaZ0B6gV3zFeCKKdhQvKy9KgGp7
-	 3RwoUKeLC4iOHUmOX7RuZ+/nQVDbrc/Za/rrZZzcSAbjFm6hrqbeoWViuBc+tAuG2qH3p
-	 uyU5TihesaVfM4GUSYn0fiE7fQX0iD8eTqdMb+US+DqUaRVEo2cY9nGqpuoD1XbtBIoE1
-	 g0GyOH1jKMljzGzc4YxcKfVTXy9n2iUs9YohcxoGTlURzEzSI3b1lBNUOMKGMoqygYMKK
-	 nsah8sI23B4gThovit5t1j+qGi1XB21nVaFMcMn1Tu3qjWrYi2Iw2oVi0jJdFsKcmLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797293616;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=3KxGr5N5BR+YIMkne4UREY0pkTiFmfhUBWWMuqyvZno=;
+	b=VoM6yJ+ZMf3qu/zAl8R1XskpOUCvbp1u7dZa6v4YbPuHhKrx7Kmzrr7tiUQTd0QD/qq0
+	 IGaQ+h/MBnny/sx+bub8+SlAh7Ilu51ohEkdU14l4iZnnkRQG1oC5NMQmh5WKJA+Uce/K
+	 m7lIjBxe0gUgLRuWiXuD0GGhP7jRppGpl8l2+SSa3+UlIclS6ESzz/nKHDD8egeu3kyz6
+	 8ftEA+SbqfKRTl+uqy1TF1uiHwYO5U4ZRVMB8D/cld2JQ1rA39J3ErzqCQ8z4gM5eEMXy
+	 kKuoKISwBZes33QGfUC+xymc8bBeg7eWbgD3o8s6Q23kgLD+T5YTk4/0DjavApDlnlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AD8VpjXd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iLa0jD+7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31701606A31F
-	for <linux-gpio@vger.kernel.org>; Mon, 14 Dec 2026 23:09:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72C1B606A31D;
+	Tue, 15 Dec 2026 00:13:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AD8VpjXd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8B761F01564;
-	Mon, 14 Dec 2026 23:09:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iLa0jD+7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B1D11F00936;
+	Tue, 15 Dec 2026 00:13:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797289779;
-	bh=u8ki6jZXQ1OaUHZjjfVRybXY0xG/MxCWcCVcq0PRPq0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AD8VpjXd3hAxhCVUI/n2VJrk/eKw50d1+rxUQzWKAVyGLgpdQi9b7M5lMmVfxr2ZL
-	 xtUicyPMaGMDeYyGRZw7CqV78nfJEjbonqAfxNDZPx2w8X0hqLozk/olV3Aq77qTME
-	 qOuDFaqdzKMt6AbJfRqSgYn/TrTgYlK1jAYb3+cXl1iq7xdEaT+H9qveWtQ/hK1HWp
-	 yvRUtc5X4zWEhI66QeLKifUNrljbClT6QB+6KcZcAfNstgkojZGLyAGiQGGkB/zpee
-	 hnjZXMgUHkf2A38gIsfN9AYeHDxk6TCU8g5l5ZzXBIkZEw4krOiK9BXXyYYAjRQb+J
-	 uOmEkLCIR1Oaw==
-Message-ID: <sashiko-outbox-269602@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] pinctrl: armada-xp: restore the MPP configuration
- in the noirq phase
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Rosen Penev" <rosenp@gmail.com>
-Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261214230321.327865-3-rosenp@gmail.com>
-References: <20261214230321.327865-1-rosenp@gmail.com>
- <20261214230321.327865-3-rosenp@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797293616;
+	bh=3KxGr5N5BR+YIMkne4UREY0pkTiFmfhUBWWMuqyvZno=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=iLa0jD+7YLhUhvzifvjkGMlgrvm3DNLKa3Eh88SMUfrBDrAtYlo/dXyCANmBnC9L9
+	 ziy4idEr37ePJulbhlA4PD1vvq/PRY4JI/Go5O4btGIFL6yeYr1smyoiK4hajtRufN
+	 8RQTM55ZD3J3FKH5bQJPdP+4oRrS5nBQmtr+A0rO9Hm7KklJzfOSAIuvGuUSroUSfU
+	 35BX44mQlJODoqYc4WwEFLWMGkz2cpCt0vqXBClJgwh4xNgq1nrFzdjvcMqo3efOd8
+	 tktJUXLsCFFLQBC7gLOQdBS664d4oD5xhCJWMcGvS+26En4ykE3zmDZ/iKHBDaXf7M
+	 FurrGbHmz8Orw==
+Date: Tue, 15 Dec 2026 00:13:32 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Alexander Stein <alexander.stein@ew.tq-group.com>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>, linux-gpio@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] pca95xx: Support for NXP PCAL9538 / TI TCAL9539
+Message-ID: <20261215-identify-harness-af3a342cd924@spud>
+References: <20261211162312.972957-1-alexander.stein@ew.tq-group.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -61,71 +61,27 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 23:09:39 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="DzkgrHhFCtYeuXv3"
+Content-Disposition: inline
+In-Reply-To: <20261211162312.972957-1-alexander.stein@ew.tq-group.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] pinctrl: armada-xp: missing Fixes trailer for commit
-  12149a20b863
-- [Low] pinctrl: armada-xp: comment and commit message misstate GPIO PM
-  phase
---
+--DzkgrHhFCtYeuXv3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-commit dee531e5126af57f235dc493341d64d1843f1eed
-Author: Rosen Penev <rosenp@gmail.com>
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+pw-bot: not-applicable
 
-> pinctrl: armada-xp: restore the MPP configuration in the noirq phase
->
-> The MPP registers are restored by the legacy platform .resume callback,
-> which runs in dpm_resume().  By then dpm_resume_noirq() has already
-> called resume_device_irqs(), which unmasks the GPIO interrupts, and the
-> drivers with noirq callbacks have restored their state, all with the
-> pins still muxed as the reset or the bootloader left them.
->
-> Move the save and restore to noirq callbacks through dev_pm_ops, as
-> commit f4f1b0746912 ("pinctrl: armada-37xx: change suspend/resume time")
-> did for Armada 37xx.  The pin controller is added before the GPIO
-> controllers, so in the noirq phase it resumes before them and suspends
-> after them.
->
-> Signed-off-by: Rosen Penev <rosenp@gmail.com>
+--DzkgrHhFCtYeuXv3
+Content-Type: application/pgp-signature; name=signature.asc
 
-[Severity: Low]
-This fixes a suspend/resume ordering bug introduced with the original
-suspend/resume support.  Should this include:
+-----BEGIN PGP SIGNATURE-----
 
-  Fixes: 12149a20b863 ("pinctrl: mvebu: add suspend/resume support to Armad=
-a XP pinctrl driver")
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayCGKwAKCRB4tDGHoIJi
+0nkoAP9KEgRJQXC80vtlhw7kebyyI+J+GVTSpqvX8saMQQkCQgD9HQDMT5aNvN3i
+/tYx1daGYAcin1Qiv/93X525xxIWzwQ=
+=t86A
+-----END PGP SIGNATURE-----
 
-> diff --git a/drivers/pinctrl/mvebu/pinctrl-armada-xp.c b/drivers/pinctrl/=
-mvebu/pinctrl-armada-xp.c
-> index ee2d8c54ed89f..59255ac26da85 100644
-> --- a/drivers/pinctrl/mvebu/pinctrl-armada-xp.c
-> +++ b/drivers/pinctrl/mvebu/pinctrl-armada-xp.c
-
-[ ... ]
-
-> @@ -628,13 +627,23 @@ static int armada_xp_pinctrl_probe(struct platform_=
-device *pdev)
->  	return mvebu_pinctrl_simple_mmio_probe(pdev);
->  }
-> =20
-> +/*
-> + * Restore the MPP configuration in the noirq phase, before
-> + * resume_device_irqs() unmasks the GPIO interrupts and before the GPIO
-> + * controllers and other IO drivers restore their state in the noirq
-> + * phase.
-> + */
-
-[Severity: Low]
-Is this comment (and the matching sentence in the commit message)
-accurate about the GPIO controllers?
-
-In drivers/gpio/gpio-mvebu.c, mvebu_gpio_driver uses legacy
-platform_driver .suspend and .resume hooks, which run in dpm_suspend()
-and dpm_resume() rather than in the noirq phase.  Moving pinctrl to
-noirq already orders it before mvebu-gpio on resume and after on suspend.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214230321.3278=
-65-1-rosenp@gmail.com?part=3D2
+--DzkgrHhFCtYeuXv3--
