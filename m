@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341216;
-	b=kyO9XotkxyPNOXeRg+av8M/CybqL6yG3C4F2e2MU98lwll7f/+AKTrTrrmW29U5g0Z1M
-	 +X0SGVb3lL8CDCZWm0x5W2J5SKZrystrSiawRtIi5134DY1gEDOqZOrBAC5iEOj1HmEU3
-	 D4fs4xw2smtUYaVpYAGQ1XO97fejC3WKgeS9XR9tpLLoS+ibLhq8FcDi7VUuhlqWz8wvK
-	 9KWgPz/sc9AZMG9bvhl7mr/p+U8FDqoTG3Tm95H7mQw97OEUbiR5VXvJzSMYvxWcskXo5
-	 JnXmVgqeeOXsvYvWu27Fm49Kjfp/gQhpoDYIilv/a6i8CJBbIyadqmGCsx+zjfE8xTg==
+	t=1797341426;
+	b=KfL0P4y/j1jUQSCQbYLUOMioMTegTXgnKuKh8Ajxvaoh+ylvG5n7j7jklCaKdaC+Q87t
+	 3TO/Nr2LqRMVU/IGHai52pNIvUlm53boXKS9Kcj13hvr7ffvnCs94ZPTiOFE8DqRCf2aa
+	 C8KjPUOPuwFCF61ZuZlql1PpGYCLdw4v7mosj34kWQ+68pPEPbQbjQXI2RasXf6kRVPcL
+	 ES/7nixl7WKXha0kEZpxVC3Em+l+x6w3fMSkiSILVNH5Ndat+pqTN2RQmrJrL8RZmnuK+
+	 DlinEHWc2fvhFi/9nOdP7A4Llqy6WH4UVvZqXAOPBJVOXvNjXBZyg7WiCzR2ZyvivmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341216;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=XUnHP9Ebf6DJf5ftRizLAmBslu2EMJwU9levfrYJqxA=;
-	b=k0kb1/iH8f5ZWrfMPBgzMTGlLUQM3r9Lbl15xytKMXgfPyoxUgn4G8Y73SUEFyYM5Ftq
-	 q6XfT56s7kKtBmMRes64tQA9vR0QWzKnhPVq7t+XMfey8f3unSja8Gt7giSjNbQYSxY8F
-	 bMqdPzBDPJeweLClUd+9khJ48kmMesHWZnTaBT8HMLzoUvM8NLilEgq8hgvjyiVT0CeBW
-	 SgREXO7Y0+c5fM0djqQnoL/5p84fPtJjY2HHHClIZahW+8s3Auun0KlHaQTN2qelIikCt
-	 p2jNrQPmJ89A8+WLmGfORq7xeDHe8tUfz/WsgZ7rrMvnLGmSNMDbVTQ7rr1Li11DTQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341426;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=AYuBX2CQQvYeY0SfWtQIZ9+v9kvTAnyiI+/BfBpVVZg=;
+	b=bDPOssSHndRUUwarx4JN/1q4MWCEragRUWGHPaMVDzfsAiPU06ArRJugwl0uif7IfAxG
+	 gZxxJdXFUE99XuuPMLAbzLfRv2AhtdhsBsBaS5ibavTX6W4HpQAS1aewa30QoWas9vjm9
+	 0FcYc3H2g3viBEd35QCmCnQwrqBe2inau03dGVBFotKRxnBFZOCwF08qjWrdyQ3LdpOzh
+	 ePn4KJIufX+8ujlMQa/6bjgXSDTtf5aFTdeMPFnKmoe5LEQmPIbrFV4LfVRoonmTHL9Ir
+	 GiCz7dYt2Nt9AK/JLaTAPLaj2DnTnanx2PG0ytXyoP4RcKAlpHOwFztS/8KcT8Plsxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=heg2fk0X;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VQweEzhi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF6C0606A33A;
-	Tue, 15 Dec 2026 13:26:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 40F5B606A326;
+	Tue, 15 Dec 2026 13:30:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=heg2fk0X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D48591F0156B;
-	Tue, 15 Dec 2026 13:26:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VQweEzhi
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 444291F01565;
+	Tue, 15 Dec 2026 13:30:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797341216;
-	bh=XUnHP9Ebf6DJf5ftRizLAmBslu2EMJwU9levfrYJqxA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=heg2fk0XPn89a7t9F1ThJ7B76AGF76lawJlCYfx/tqQe7Lot7w5uiwVlZHraP5GXc
-	 ZSXRRzr2Fw3c2KCRCNXobEoV2gE2SoBpjglSsAeI/4psKtCnbDCL/13Vqkzgt0YgWh
-	 cp6IbeHhVUwJw9pHFZq8VVsCj4mxe89rj7VXGMJsx0TlkJ08gZXXZzsIAX7tOMm/E7
-	 KG4XPvKpwsaOMM0loMql6L/QQ3dwnI5wwjmn4d8ZzX47kVEH8CKCHek1VVstsy98M6
-	 DdSUTXuI/Ds8KHx8wxlMEvYP63p25EHtw6ne2BcyiXXkOv4EqCzRP9ufqtMybbboBW
-	 8eyezSFdh7R7A==
-From: Jisheng Zhang <jszhang@kernel.org>
-To: Linus Walleij <linusw@kernel.org>
-Cc: linux-kernel@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	David Laight <david.laight.linux@gmail.com>
-Subject: [PATCH v4 3/4] pinctrl: berlin: suppress sysfs bind and unbind
-Date: Tue, 15 Dec 2026 21:06:20 +0800
-Message-ID: <20261215130622.17101-4-jszhang@kernel.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261215130622.17101-1-jszhang@kernel.org>
-References: <20261215130622.17101-1-jszhang@kernel.org>
+	s=k20260515; t=1797341425;
+	bh=AYuBX2CQQvYeY0SfWtQIZ9+v9kvTAnyiI+/BfBpVVZg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=VQweEzhiUbGl3CJzze673KNP93fOQtcLDTJ42MYAODpSrbk592H1S6FksL7P9WlGF
+	 fglA2/bFPqLi9X+UUa7o8UeMy7doHPGG641DRMRdWs/vqj5GRXTWmt+fNA3kfNiqV2
+	 5mbwbL5eJOUoaaSHOzDYHTtnDeXCbAwfRgpC7oxjPllBR//GzFecRqC5OFJRTgVfLs
+	 XR0Lv0iLTh9IhZkmoaTqy3r6gLh4abc0ntzGT/ZIhJ36J21//OgXH/P45Wm5Lhp3EJ
+	 xbW9WkGn5daorBURKfRF/qTOeK5p7yyIb+4Qhup+T9Qj7ujnARN8AxRurCwkhi8JX8
+	 oZtdmAPrHvI/w==
+Date: Tue, 15 Dec 2026 14:30:23 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Guo Zihao <guozh23@xiaopeng.com>
+Cc: Linus Walleij <linusw@kernel.org>, 
+	Andreas Larsson <andreas@gaisler.com>, linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] gpio: grgpio: compare the irqmap size with the
+ number of entries used
+Message-ID: <wm7wkmaix44qcgnmebcty6vq4e7wsx4yffiqiqfrx3jyur5p3m@n5zx3odjao7q>
+References: <20261214082312.3537528-1-guozh23@xiaopeng.com>
+ <20261215121136.1731486-1-guozh23@xiaopeng.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,83 +59,41 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215121136.1731486-1-guozh23@xiaopeng.com>
 
-Manually unbinding a Berlin pin controller can unregister it while
-consumers still hold references to its pinctrl states.
+On Tue, Dec 15, 2026 at 08:11:35PM +0800, Guo Zihao wrote:
+> grgpio_probe() reads the irqmap property and checks its length against the
+> lines of the chip:
+> 
+> 	irqmap = (s32 *)of_get_property(np, "irqmap", &size);
+> 	if (irqmap) {
+> 		if (size < gc->ngpio) {
+> 
+> size is the length of the property in bytes, while ngpio counts entries,
+> and each entry is 32 bit wide.  A property that holds at least one byte
+> per line but fewer than four passes the check, and the loop that follows
+> reads irqmap[i] for every line, past the end of the property.  The values
+> read this way are used as interrupt indices.
+> 
+> Compare the property length against the size the entries occupy.
+> 
+> A userspace copy of the probe, given an eight-byte irqmap property for a
+> chip with eight lines, is reported by AddressSanitizer:
+> 
+>   ERROR: AddressSanitizer: heap-buffer-overflow
+>   READ of size 4
+>   0 bytes to the right of 8-byte region
+> 
+> Fixes: 08ffb2229faf ("gpio: grgpio: Add irq support")
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
+> Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
+> ---
 
-Set suppress_bind_attrs on the Berlin and AS370 platform drivers as most
-pinctrl driver do to prevent manual bind and unbind through sysfs.
+This looks good but don't send new iterations in reply to previous
+threads. Also: how are you sending patches anyway? Why is 2/2 in reply
+to 1/2??
 
-Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
----
- drivers/pinctrl/berlin/berlin-bg2.c    | 1 +
- drivers/pinctrl/berlin/berlin-bg2cd.c  | 1 +
- drivers/pinctrl/berlin/berlin-bg2q.c   | 1 +
- drivers/pinctrl/berlin/berlin-bg4ct.c  | 1 +
- drivers/pinctrl/berlin/pinctrl-as370.c | 1 +
- 5 files changed, 5 insertions(+)
-
-diff --git a/drivers/pinctrl/berlin/berlin-bg2.c b/drivers/pinctrl/berlin/berlin-bg2.c
-index 15aed4467627..a62eea3edc5c 100644
---- a/drivers/pinctrl/berlin/berlin-bg2.c
-+++ b/drivers/pinctrl/berlin/berlin-bg2.c
-@@ -235,6 +235,7 @@ static struct platform_driver berlin2_pinctrl_driver = {
- 	.probe	= berlin2_pinctrl_probe,
- 	.driver	= {
- 		.name = "berlin-bg2-pinctrl",
-+		.suppress_bind_attrs = true,
- 		.of_match_table = berlin2_pinctrl_match,
- 	},
- };
-diff --git a/drivers/pinctrl/berlin/berlin-bg2cd.c b/drivers/pinctrl/berlin/berlin-bg2cd.c
-index 73a1d8c23088..fbc0e8ff7ce7 100644
---- a/drivers/pinctrl/berlin/berlin-bg2cd.c
-+++ b/drivers/pinctrl/berlin/berlin-bg2cd.c
-@@ -180,6 +180,7 @@ static struct platform_driver berlin2cd_pinctrl_driver = {
- 	.probe	= berlin2cd_pinctrl_probe,
- 	.driver	= {
- 		.name = "berlin-bg2cd-pinctrl",
-+		.suppress_bind_attrs = true,
- 		.of_match_table = berlin2cd_pinctrl_match,
- 	},
- };
-diff --git a/drivers/pinctrl/berlin/berlin-bg2q.c b/drivers/pinctrl/berlin/berlin-bg2q.c
-index a5dbc8f279e7..3353da39e197 100644
---- a/drivers/pinctrl/berlin/berlin-bg2q.c
-+++ b/drivers/pinctrl/berlin/berlin-bg2q.c
-@@ -397,6 +397,7 @@ static struct platform_driver berlin2q_pinctrl_driver = {
- 	.probe	= berlin2q_pinctrl_probe,
- 	.driver	= {
- 		.name = "berlin-bg2q-pinctrl",
-+		.suppress_bind_attrs = true,
- 		.of_match_table = berlin2q_pinctrl_match,
- 	},
- };
-diff --git a/drivers/pinctrl/berlin/berlin-bg4ct.c b/drivers/pinctrl/berlin/berlin-bg4ct.c
-index b9ec9be42a17..c99875527760 100644
---- a/drivers/pinctrl/berlin/berlin-bg4ct.c
-+++ b/drivers/pinctrl/berlin/berlin-bg4ct.c
-@@ -481,6 +481,7 @@ static struct platform_driver berlin4ct_pinctrl_driver = {
- 	.probe	= berlin4ct_pinctrl_probe,
- 	.driver	= {
- 		.name = "berlin4ct-pinctrl",
-+		.suppress_bind_attrs = true,
- 		.of_match_table = berlin4ct_pinctrl_match,
- 	},
- };
-diff --git a/drivers/pinctrl/berlin/pinctrl-as370.c b/drivers/pinctrl/berlin/pinctrl-as370.c
-index 676194b38d76..7b4412929956 100644
---- a/drivers/pinctrl/berlin/pinctrl-as370.c
-+++ b/drivers/pinctrl/berlin/pinctrl-as370.c
-@@ -362,6 +362,7 @@ static struct platform_driver as370_pinctrl_driver = {
- 	.probe	= as370_pinctrl_probe,
- 	.driver	= {
- 		.name = "as370-pinctrl",
-+		.suppress_bind_attrs = true,
- 		.of_match_table = as370_pinctrl_match,
- 	},
- };
--- 
-2.55.0
-
+Bart
