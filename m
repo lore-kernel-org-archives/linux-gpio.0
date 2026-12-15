@@ -1,56 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797309924;
-	b=fO0tEufHWyHSWkX2vovWDOYi1Ifh0pnPmEmS0RUZQFYY2jZA6w7ZKjjb4zdTnEwNN79o
-	 1yMRx/ZpZXeCtyUKG8s0Kos6V6tJnF5r28V34A9/jqSx5A2P7CLb0UsekXf1+aZtLZWaT
-	 tUXrBieIVzQu9j7lYGwMyHNCNge+UuCFjrTGwBp791LDJcNl3UPP+GMF6luuYgKxUUAG2
-	 ZRGS1ARMbk7qTT+yRlsSf12ZdOZjFBHe1ETXYQBByVQA+xmTYBhVaWmocr0gw8kabu869
-	 e0ISJ0tqMWdMF96olnxMsfHXdeiKpvZvtelZQF37/0wv7mDVTbO9a9w7YH63lXM7FgQ==
+	t=1797314453;
+	b=bFk5oKSUIqz5+lOsmuPqamGhTDCKUo0DRcVfMsCfRaVSOyYO/yw5Dh3hKznvJputABWD
+	 QH24iR70ETmqLjguGnI26bX+zkVt1gXo4NyH6F7fmrANY3SzXRV3Y8IRs7w82Q1T3DxhP
+	 4stu/JY6EN1U8je/DzO6zXEF9IQ1IHPr0EzBI8KeGHXx1UXpjQUtTEO7NfFBbCJ1EOYEX
+	 v/4JyqvoOvdConYl+HqcwVxTo/tT9jxhoXFDFh3S0xQ2W8sevd7Ii8O2VGZwuLsExlGMt
+	 rQ+dnDZxZ8nmfjdAYC6Tl3C5y6Q4BIB5ZidkGFEu9t0O0WeYn5J/XIHHJi+nSeMZW4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797309924;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=l9OAIvzckeRKW1MBqHjFg+u6+brioAlQOzQHtWIPOsI=;
-	b=iv+Z1Wua0/NyvRTIoiMdEhuPsGskIWwNQYaL0mPgY/iSZU73LY3zstkmEBXhx0/PcO3B
-	 5v9w1ZgI3KRAIw3BDNimu3YPMv8B8AM7udJpaSOwzBaM+yXg0NiMeYYe8PXPDMuTX96Re
-	 i6ZQhDEolqVSryDTxeRGtWXBwDGVK2e9bw7990J80w13DzeJNYoQFu8/CMhtWIWkYpGLa
-	 Na5bdtEOuVFZNrvakU8UAxTzv8L31LMkjr+Z32g8pr1qhBEzoZofalImQBMsiZJkOKGdT
-	 89VOo6YN+mOtLKwT0L3O9un7RYw2d6tr7kkTq6BsHpUHMt/z/ECcaNl9BOaxyNbhlHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797314453;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=6M3R2/444oYNIjuBkcCu6iZU0xdg5oZ3j4XLN606xFM=;
+	b=KpL7qkCdEjBxQlWIYnMMlnOpu/lOU1tGtAzr3buVKijDUatswEf0wlZsncflka6fw4xV
+	 jajwnq25GDSemH1/cgNbKMUYMbh1Hx4bV+3lonQmem8Wp2xe6PxTQwyyOOA2D8JVCii2+
+	 Rwr9pvd/62E5eRx6fvwny958dK4zSTLKreyJ/+SncI+rGR0MUAX/gIH80QKbOsm2z9dqU
+	 RNfVkJQGaitV9hZTp+aiXnFzS0OHJknqVFMFB0+lr/BoeDZ3EVVrqXOHikxCYaruioTSn
+	 MGZZUVm4S4SSFVIEu4khVJ7+Wezd1QAEjQHuEn+fnXdJa0lKVOzIbma8B5hGyjq9nUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CIaTVSaX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=dolcini.it;
+	spf=pass smtp.mailfrom=dolcini.it;
+	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=I4xo2tGF;
+	arc=none smtp.remote-ip=217.194.8.81
+Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE880606A31D;
-	Tue, 15 Dec 2026 04:45:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2023B606A31D;
+	Tue, 15 Dec 2026 06:00:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2023B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CIaTVSaX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3283B1F00936;
-	Tue, 15 Dec 2026 04:45:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797309924;
-	bh=l9OAIvzckeRKW1MBqHjFg+u6+brioAlQOzQHtWIPOsI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CIaTVSaXy+NhjH/eukdm/V5EF8iKNusxG+o7U5IJlvSXDfuEJgfUPZ7brrHr5q9lg
-	 6pEg26g5tyN8GRtQr278yPyvd6xNBqaAMk8+6s/qzJLXzUXGLmTKaUWFOj29+o35QV
-	 G448K4EHvQSp7mXTpjtNxUJDEZ9hWfmt5K9FIM0pPOnl2Z/2kRRBfdQVeAZV/rfEyD
-	 OkLFPrftTq6xx7wOn48/S44z5diW0PCiY9XI6INAuXhcyA1KeygKNn6Y/5tm3BfWbw
-	 OgnUhlaYWCtDc4K1B3PCMSxNNLgwGQ9FfCHWGOUWvofQ/B2H9eO2zChjV7B3IjGVxJ
-	 TrvCb222UKoZA==
-Message-ID: <sashiko-outbox-269993@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/2] watchdog: gpio: Support enable GPIOs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Anatoliy Oleinikov" <admin@wizle.tech>
-Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, linux-watchdog@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261215-gpio-wdt-enable-gpios-v4-2-864dc3536a14@wizle.tech>
-References: <20261215-gpio-wdt-enable-gpios-v4-0-864dc3536a14@wizle.tech>
- <20261215-gpio-wdt-enable-gpios-v4-2-864dc3536a14@wizle.tech>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=I4xo2tGF
+Received: from francesco-nb (93-38-165-215.ip71.fastwebnet.it [93.38.165.215])
+	by mail11.truemail.it (Postfix) with ESMTPA id 926E32195C;
+	Tue, 15 Dec 2026 07:00:47 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
+	s=default; t=1797314448;
+	bh=6M3R2/444oYNIjuBkcCu6iZU0xdg5oZ3j4XLN606xFM=; h=From:To:Subject;
+	b=I4xo2tGF1cY/GL4aAVBSt2v9f+CkHym8+pUnVgSzenjv034wLardZnUImVq407puH
+	 7JMIy7+6qYu2BxQc1Qn1vgQLw+/l5tXnzwAh+JpTbcyFw9eRXXxm8E6GAk9kCwDBYY
+	 IJqkYmBTBMDPjCgEgFy2b/C7p27vEjDKRlzFbva5lNAzSg+j4IhYOe7GHUuuTJELqz
+	 8qutSE1D+p5Xq22CeINfi2ONCxWOAzMhLFL3MuLEXw6vUGA+A/yq6S/cvsx7+fdaQn
+	 GFx48hBeom03dIGVrRPWaMGqHt4IP/lGO7YMJ3Fj8MMR2pwLF6SclWfT/NLiGK/eQ1
+	 XMhcl9izeYv6w==
+Date: Tue, 15 Dec 2026 07:00:43 +0100
+From: Francesco Dolcini <francesco@dolcini.it>
+To: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
+	andy.shevchenko@gmail.com
+Cc: brgl@kernel.org, conor+dt@kernel.org, devicetree@vger.kernel.org,
+	emanuele.ghidoli@toradex.com, francesco.dolcini@toradex.com,
+	francesco@dolcini.it, krzk+dt@kernel.org, linusw@kernel.org,
+	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org,
+	mwalle@kernel.org, robh@kernel.org
+Subject: Re: [PATCH v2 1/5] gpio: fxl6408: Fix reserved register access and
+ disable burst transfers
+Message-ID: <20261215060043.GA6383@francesco-nb>
+References: <20261214170603.121255-1-gianfranco.mariotti94@gmail.com>
+ <20261214170603.121255-2-gianfranco.mariotti94@gmail.com>
+ <CAHp75VffHUre=AeXp3f5Xb9mVTH7=sKBW5+fuv+WWY-w+dviyA@mail.gmail.com>
+ <20261214203913.140479-1-gianfranco.mariotti94@gmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -60,175 +70,68 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 04:45:23 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261214203913.140479-1-gianfranco.mariotti94@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] watchdog: gpio: gpio_wdt_start() leaks WDOG_HW_RUNNING on
-  enable error
-- [Medium] watchdog: gpio: stale priv->enabled after partial
-  gpio_wdt_stop() error
-- [Low] watchdog: gpio: unchecked feed GPIO errors before asserting
-  enable-gpios
---
+Hello,
 
-commit 674ef42d116d6dfab99d22d9fed7381e9e3d7a36
-Author: Anatoliy Oleinikov <admin@wizle.tech>
+On Mon, Dec 14, 2026 at 09:39:13PM +0100, Gianfranco Mariotti wrote:
+> On Mon, Dec 14, 2026 at 07:27:25PM +0200, Andy Shevchenko wrote:
+> > On Mon, Dec 14, 2026 at 7:06 PM Gianfranco Mariotti
+> > <gianfranco.mariotti94@gmail.com> wrote:
+> > >
+> > > All valid registers on the FXL6408 are at odd addresses (0x01..0x13),
+> > > while all even addresses (0x02..0x12) are marked Reserved in the
+> > > datasheet. In addition, the FXL6408 datasheet explicitly states that I2C
+> > > burst read and write modes are not supported.
+> > >
+> > > Currently rd_range and wr_range specify { FXL6408_REG_IO_DIR,
+> > > FXL6408_REG_OUTPUT } (0x03..0x05), exposing the reserved register 0x04
+> > > and causing REGCACHE_MAPLE to group 0x03..0x05 into a contiguous block
+> > > that regcache_sync() attempts to restore with a multi-byte raw I2C write
+> > > on resume. Meanwhile, the read/write OUTPUT_HIGH_Z register (0x07) was
+> > > omitted from rd_range, and setting num_reg_defaults_raw without
+> > > reg_defaults_raw causes regcache_hw_init() to issue raw reads across all
+> > > addresses 0x00..0x13 (bypassing rd_table and volatile_table) and to
+> > > snapshot pre-existing register values as hardware defaults, which skips
+> > > restoring OUTPUT_HIGH_Z on resume if it was already 0 at probe time.
+> > 
+> > I read this, I saw in the cover letter that you have a real HW, but I
+> > still didn't get it. Does any of this (except maybe Hi-Z case) doesn't
+> > work or work in an unexpected way?
+> > 
+> > > List only valid odd registers in rd_range and wr_range, include
+> > > FXL6408_REG_OUTPUT_HIGH_Z in rd_range, enable use_single_read and
+> > > use_single_write, and drop num_reg_defaults_raw so the Maple cache is
+> > > populated on access (priming FXL6408_REG_OUTPUT during probe) and synced
+> > > unconditionally on resume.
+> > 
+> > Yes, yes, but no reason why. Datasheet may list reserved registers and
+> > so on, but is it not working?
+> 
+> Yes, multi-byte writes actually fail on the hardware with -EIO because
+> the chip NACKs after the first data byte:
+> 
+>   # i2ctransfer -f -y 6 w4@0x43 0x03 0x08 0x00 0x08
+>   Error: Sending messages failed: Input/output error
+>   # i2cget -f -y 6 0x43 0x03
+>   0x08
+>   # i2cget -f -y 6 0x43 0x05
+>   0x00
+> 
+> So when regcache_sync() tries to sync 0x03..0x05 as a block on resume,
+> only 0x03 is written and regcache_sync() aborts with -EIO before
+> restoring 0x05.
+> 
+> I will include this in the commit message for v3 so the actual failure
+> is clear.
 
-watchdog: gpio: Support enable GPIOs
+For what is worth the original FXL6408 chip this driver was written for
+just works. It seems something specific of the new (not-so)-compatible
+chip you are working on.
 
-This patch adds optional enable-gpios support to the GPIO watchdog driver,
-asserting the enable lines after feeding the watchdog and deasserting them
-before stopping it, serialized with a driver mutex.
+Francesco
 
-> diff --git a/drivers/watchdog/gpio_wdt.c b/drivers/watchdog/gpio_wdt.c
-> index 4f4f9e9a70312..ba0ef84df98d5 100644
-> --- a/drivers/watchdog/gpio_wdt.c
-> +++ b/drivers/watchdog/gpio_wdt.c
 
-[ ... ]
-
-> +static int gpio_wdt_set_enable(struct gpio_wdt_priv *priv, bool value)
-> +{
-> +	int err, ret =3D 0;
-> +
-> +	if (!priv->enable)
-> +		return 0;
-> +
-> +	/* Drive all lines even if one fails, and report the first error */
-> +	for (unsigned int i =3D 0; i < priv->enable->ndescs; i++) {
-> +		err =3D gpiod_direction_output(priv->enable->desc[i], value);
-> +		if (err && !ret)
-> +			ret =3D err;
-> +	}
-> +
-> +	if (!ret)
-> +		priv->enabled =3D value;
-> +
-> +	return ret;
-> +}
-
-[Severity: Medium]
-Can priv->enabled stay true after a partial failure in gpio_wdt_stop()?
-
-With two enable-gpios, if gpio_wdt_set_enable(priv, false) succeeds on one
-line and fails on the other, that line is deasserted in hardware while
-priv->enabled remains true.  Since the watchdog only resets the system
-when all enable lines are asserted, the reset output is now disarmed.
-
-gpio_wdt_stop() still returns the error so the core keeps WDOG_ACTIVE and
-WDOG_HW_RUNNING set, and later gpio_wdt_ping() calls skip
-gpio_wdt_set_enable(priv, true).  Clearing priv->enabled whenever value is
-false would let the next ping re-assert all enable lines.
-
-[ ... ]
-
-> -static int gpio_wdt_ping(struct watchdog_device *wdd)
-> +static void gpio_wdt_feed(struct gpio_wdt_priv *priv)
->  {
-> -	struct gpio_wdt_priv *priv =3D watchdog_get_drvdata(wdd);
-> -
->  	switch (priv->hw_algo) {
->  	case HW_ALGO_TOGGLE:
->  		/* Toggle output pin */
-> @@ -64,19 +87,46 @@ static int gpio_wdt_ping(struct watchdog_device *wdd)
->  		gpiod_set_value_cansleep(priv->gpiod, 0);
->  		break;
->  	}
-> -	return 0;
->  }
-> =20
-> -static int gpio_wdt_start(struct watchdog_device *wdd)
-> +static int gpio_wdt_ping(struct watchdog_device *wdd)
->  {
->  	struct gpio_wdt_priv *priv =3D watchdog_get_drvdata(wdd);
-> =20
-> +	guard(mutex)(&priv->lock);
-> +
-> +	/* The reboot notifier may have stopped the watchdog under a pending pi=
-ng */
-> +	if (!priv->running)
-> +		return 0;
-> +
-> +	gpio_wdt_feed(priv);
-> +
-> +	/* A watchdog running since probe is enabled once the core feeds it */
-> +	if (!priv->enabled)
-> +		return gpio_wdt_set_enable(priv, true);
-> +
-> +	return 0;
-> +}
-
-[Severity: Low]
-Should gpio_wdt_feed() and gpio_wdt_run() check the return values of
-gpiod_set_value_cansleep() and gpiod_direction_output() before
-gpio_wdt_set_enable(priv, true) is called?
-
-If driving priv->gpiod fails (for example on an I2C or SPI GPIO expander),
-both gpio_wdt_ping() and gpio_wdt_start() still assert enable-gpios,
-arming the reset gate of an unfed watchdog and risking an immediate board
-reset.
-
-> +static void gpio_wdt_run(struct gpio_wdt_priv *priv)
-> +{
->  	priv->state =3D 0;
->  	gpiod_direction_output(priv->gpiod, priv->state);
-> +	gpio_wdt_feed(priv);
-> +	priv->running =3D true;
-> +
-> +	set_bit(WDOG_HW_RUNNING, &priv->wdd.status);
-> +}
-> +
-> +static int gpio_wdt_start(struct watchdog_device *wdd)
-> +{
-> +	struct gpio_wdt_priv *priv =3D watchdog_get_drvdata(wdd);
-> =20
-> -	set_bit(WDOG_HW_RUNNING, &wdd->status);
-> +	guard(mutex)(&priv->lock);
-> =20
-> -	return gpio_wdt_ping(wdd);
-> +	gpio_wdt_run(priv);
-> +
-> +	return gpio_wdt_set_enable(priv, true);
->  }
-
-[Severity: High]
-Does gpio_wdt_start() leak WDOG_HW_RUNNING when gpio_wdt_set_enable(priv,
-true) fails?
-
-gpio_wdt_run() sets WDOG_HW_RUNNING, sets priv->running, and drives
-priv->gpiod before gpio_wdt_set_enable(priv, true) is called.  On error,
-watchdog_open() sees the failure after snapshotting hw_running as false,
-drops its module reference, and skips get_device(&wd_data->dev).
-
-WDOG_HW_RUNNING is then left set with _WDOG_DEV_OPEN clear and no extra
-references held.  When the device is later unregistered,
-watchdog_cdev_unregister() performs an unbalanced module_put() and
-put_device(&wd_data->dev):
-
-drivers/watchdog/watchdog_dev.c:watchdog_cdev_unregister() {
-    ...
-	if (hw_running && !test_bit(_WDOG_DEV_OPEN, &wd_data->status)) {
-		module_put(wdd->ops->owner);
-		put_device(&wd_data->dev);
-	}
-	wd_data->wdd =3D NULL;
-	wdd->wd_data =3D NULL;
-	mutex_unlock(&wd_data->lock);
-    ...
-	put_device(&wd_data->dev);
-}
-
-That underflows the module refcount and frees wd_data while wd_data->lock
-is still held, causing a use-after-free and double put_device().  Hardware
-is also left partially started with priv->running true, priv->gpiod
-driven, and any earlier enable line still asserted.
-
-Since watchdog_start() already sets WDOG_HW_RUNNING when ops->start()
-succeeds, setting WDOG_HW_RUNNING only on the probe always_running path
-and rolling back priv->running, priv->gpiod, and any asserted enable lines
-on error would avoid this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-gpio-wdt-e=
-nable-gpios-v4-0-864dc3536a14@wizle.tech?part=3D2
