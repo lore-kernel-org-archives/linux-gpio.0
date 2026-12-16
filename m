@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.166
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429053;
-	b=WgprDXhO0F2GsRAHl45kTacpPChfEGkLT72PohfKQ4alioSUmcuCSojwPWunGaYPmi6q
-	 Kt+mJWicib3NVhjkqoq7kIZ3vb4TDXuthlXh16ZijPeHaNMUi/lBMz1S3R9GjYSyOTDwv
-	 HBdkdwv8BaEDuAOY0CbKvDxr5PanlJWCF917GTQ3gQicPY4gqa4h0fNjuLbcnJLrpVMJl
-	 NxMFVheIL2nwoSAkJ/wBKt/spb5iaE/ayYiqYgjixJZvyoBCfI12q83x9YIQFY45RFr96
-	 juYDoX8UtO0S4yl3OFn2duEjif/mMnsTztIS9KRGDIfoC9p/jJew3iFIwZ6E1Au5bjg==
+	t=1797429333;
+	b=2C5r9Z8UQVMZWC6KO12cWPUbONauGUfb/407bQuQvrUnaJI6Pcxf8aA2TDJxkf8HTwr+
+	 DOToPUKQzjncI5x3GhXNL3bza9QrQRqZerAx3lwB0VqR4ijBozUlBzCSKvdACd1PsMtvi
+	 0BhfCV4os8JjvcOPPh4wbNaR4g/gEpkol4BCViJsCf2c6Lza/jzqaEEqIiuDZF+YxEtW/
+	 Yl/UOwzebxphu32P+4YbjSR41KahD0X4YsudB7cOzmU+T5exYr/sJGeeuTA+qJ1T6dmU5
+	 A1SBBu7ymfE8IdOONPzPc1JkwKJhQruZehWD9RLoaSZaRiIwx4Vo1IsaM269Xo8Ugxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429053;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429333;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=OAODCYRp86QGpWVp5tjM59hUTHS/ZDhn1Mjyhx98DkE=;
-	b=vA7AqkoZ/ATltRF5MwUadE549aqV9jh2aV8dO95agF1nfF8shSEoEPxv/gnRNtJPwrXX
-	 4gngNPFVOcd0qfOCslEZWAIhwCoDM2DAJU+CogYqwuyXlB0P7EaOncKgv80FRLk4lbZ9r
-	 WVP64EKK8/+0tIL+ayIbOcwmqVWO+WlZfY8q2BHIdxzj8v/aLkdGdCIZCQ4iPJgHdtQIG
-	 XhXlC97puJPFke2VxhnWVTJXHXxQYejKExTwVrmO1I5nLy40FLpiJjpbw/czfwqauYzQ5
-	 z6NoCFRWhoGw6xX+n3hOgTERIg4Fe/teYspEUD2LgTi2M0ll2WI1JELUuZMHMA8jMkA==
+	bh=p7wARQGPmKkq4bF4ZIKXETbW6Alut2s3QuWOVIwf3mY=;
+	b=jCap7kShd0xS7VxAHxq3+10NlGp7Ef4p5Vthv76byUe7+UTHW7DhCDO8g/lsfVzo4kFt
+	 Ebs4ioKs3pwvZIBBbD961O2Yr1ESHj6dA7KRfa5ExGLXbq8m+5y9Q5DpAP5uzDu/J0q6q
+	 R/1FofDRtKXZVtM0qg9flPwrI9Bl9xYAPCYsUB1HOiDdEMLaWj3lOQmyBW9/hMCdbCFdb
+	 CN50LX4PmeU23wisTBxVCMJN0jdDGdk3k3Mkrm+SxFN7rPuZ1XhV8zmFqCetYbhbFL4J1
+	 boJkBR1yur7ObDV9dxrU4YVgzd1VRDMcFHDAv5pWrXq+fIxlpjNPTNUtRDJONkjUQ7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=proton.me;
 	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=IwkgwPWF;
-	arc=none smtp.remote-ip=185.70.43.25
-Received: from mail-4325.protonmail.ch (mail-4325.protonmail.ch [185.70.43.25])
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=u3jfbdbsmrdudpbod6pbyvqcqy.protonmail2 header.b="BBUM/J5r";
+	arc=none smtp.remote-ip=185.70.43.166
+Received: from mail-43166.protonmail.ch (mail-43166.protonmail.ch [185.70.43.166])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31DAC606A326
-	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 13:50:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31DAC606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B10C606A31D
+	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 13:55:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B10C606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=IwkgwPWF
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=u3jfbdbsmrdudpbod6pbyvqcqy.protonmail2 header.b=BBUM/J5r
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797429051; x=1797688251;
-	bh=OAODCYRp86QGpWVp5tjM59hUTHS/ZDhn1Mjyhx98DkE=;
+	s=u3jfbdbsmrdudpbod6pbyvqcqy.protonmail2; t=1797429331;
+	x=1797688531; bh=p7wARQGPmKkq4bF4ZIKXETbW6Alut2s3QuWOVIwf3mY=;
 	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
 	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=IwkgwPWFaBqspMT45BrySLrfIns3yN9PS8A9tX9Q1NZpl1lrCZiN9Tow5j4G1NXAo
-	 xZaJhVp/xUpcxffHABPBcIYy4P7AuF+jm0tJpq+/xV0V7IsuwUIkdD9GpclSGTF4KC
-	 4pWHJmZag50EXWUMRuRP7V2cGVNwywkE9uc86cI84GdWhJNBoL+w6RiT45jy9c2c6T
-	 zYkxVxdSA4YP0/KmgFNJHsyCs4Q+T78+7soHkuQ9I9/70Z85L78l2XEoGvdvaeon9i
-	 LXb2iToysY04i2FL20kX2HPomUyIPmMixdV7iPC3RL/OnqZMqYUGSP6JCTO5zYlPGH
-	 j1JV/PD26WCvA==
-Date: Wed, 16 Dec 2026 13:50:46 +0000
-To: Viresh Kumar <vireshk@kernel.org>
+	b=BBUM/J5rie9Lc5lsVv3xAlA8Vol07Hmc6F0LLnVnCwvlGe4OdAL+U2VHcKI8QbjVR
+	 kpIc51j9+UvSlvEylXVVmzP7DhZr+n4eyVFPznDpMsQz6ux6Tp/3cAWUN2Rl6/WAc/
+	 i8j8m/pSSm1XgolDqX5W3bWdixP7US3FX3/6TJbK79/691q1ym6VpHdBF4QezRclFx
+	 4UK2O76Z3fPj4O4AEgzjLoWlBG5s4j06NLq49wApfvy4uXUzXme+RSfSr1hbopEXFw
+	 r3lfV62zTnu8QjYARnHIeTYuBZuLTVif1Mq/fSU/CRRjMGOBOQ/npTKhVizKyr3XEX
+	 LMUcJZRKpLztg==
+Date: Wed, 16 Dec 2026 13:45:22 +0000
+To: Linus Walleij <linusw@kernel.org>
 From: Minwoo Choi <binast.c@proton.me>
-Cc: Linus Walleij <linusw@kernel.org>, "linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "soc@lists.linux.dev" <soc@lists.linux.dev>, "linux-gpio@vger.kernel.org" <linux-gpio@vger.kernel.org>
-Subject: [PATCH] pinctrl: spear: Unprepare PLGPIO clock on IRQ allocation failure
-Message-ID: <a4Bb3WfUsCMfqR0P7elZci3TMEvFeeFPUo5xFha2LM4b_MiL3aNqQSl7ukf4wxUQEpS3l6mjNJYTKhcarvasRfLai_jBwTZ3rwyPgnrW55c=@proton.me>
+Cc: "linux-gpio@vger.kernel.org" <linux-gpio@vger.kernel.org>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Subject: [PATCH] pinctrl: pistachio: release bank nodes when GPIO registration fails
+Message-ID: <eQqVDhNKWHprcNylXNkN5ZXJT5dCwMfiQlewDgB6gYJjBkAuQjZH-TiTOYU8PbTsmsBUSaEFcmRZo1HGZ0c2L4nRBtThr05IZh1nBGQAvcs=@proton.me>
 Feedback-ID: 240701770:user:proton
-X-Pm-Message-ID: d98849c051b9c0b973a1167b05edabe10d510141
+X-Pm-Message-ID: 7ec8b0b93e11f6c42f4f802e32168d85379930f8
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -64,49 +64,114 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-plgpio_probe() prepares the controller clock before setting up its GPIO
-IRQ parent. If allocating the parent IRQ array fails, the direct
--ENOMEM return bypasses the existing unprepare_clk cleanup label.
+device_get_named_child_node() gives each GPIO bank an owned firmware
+node reference. The early validation errors release it, but failures
+after assigning it to gpio_chip.fwnode leave the current bank's
+reference behind. Error unwinding also removes earlier GPIO chips
+without releasing their bank references.
 
-Set the error code and use that cleanup path so the clock prepare and
-unprepare calls remain balanced.
-
-An x86_64 QEMU KUnit test forced this allocation failure in the real
-probe function. The test clock prepare count was one before the change
-and zero after it.
+Route all errors after acquiring a child through one put, and release
+the earlier banks' references after removing their GPIO chips. A
+KUnit reproducer makes gpiochip_add_data() reject a zero-line bank:
+the child node reference count rises from 3 to 4 before this change
+and stays at 3 afterward.
 
 OpenAI Codex assisted with source analysis, code and commit-message
 drafting, and KUnit test preparation. KUnit was run in QEMU.
 
-Fixes: face7c04b030 ("pinctrl: spear/plgpio: Pass irqchip when adding gpioc=
-hip")
+Fixes: 1074e1d23a5c ("pinctrl: pistachio: Switch to use fwnode instead of")
 
 Signed-off-by: Minwoo Choi <binast.c@proton.me>
 ---
- drivers/pinctrl/spear/pinctrl-plgpio.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/pinctrl/pinctrl-pistachio.c | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/pinctrl/spear/pinctrl-plgpio.c b/drivers/pinctrl/spear=
-/pinctrl-plgpio.c
-index b5fc76e114be2506144d0f70e034dffa8807456d..fa33fecc7a813c5f848fb913fe0=
-2bd49d6fa8f51 100644
---- a/drivers/pinctrl/spear/pinctrl-plgpio.c
-+++ b/drivers/pinctrl/spear/pinctrl-plgpio.c
-@@ -602,8 +602,10 @@ static int plgpio_probe(struct platform_device *pdev)
- =09=09girq->parent_handler =3D plgpio_irq_handler;
- =09=09girq->num_parents =3D 1;
- =09=09girq->parents =3D devm_kzalloc_objs(&pdev->dev, *girq->parents, 1);
--=09=09if (!girq->parents)
--=09=09=09return -ENOMEM;
-+=09=09if (!girq->parents) {
-+=09=09=09ret =3D -ENOMEM;
-+=09=09=09goto unprepare_clk;
-+=09=09}
+diff --git a/drivers/pinctrl/pinctrl-pistachio.c b/drivers/pinctrl/pinctrl-=
+pistachio.c
+index e2f30b48beb54e6f6e0202e20a7926016f650286..a69abbdbef41d28d27438f06305=
+ef6f70491c4db 100644
+--- a/drivers/pinctrl/pinctrl-pistachio.c
++++ b/drivers/pinctrl/pinctrl-pistachio.c
+@@ -1367,12 +1367,12 @@ static const struct irq_chip pistachio_gpio_irq_chi=
+p =3D {
+ static int pistachio_gpio_register(struct pistachio_pinctrl *pctl)
+ {
+ =09struct pistachio_gpio_bank *bank;
++=09struct fwnode_handle *child;
+ =09unsigned int i;
+ =09int irq, ret =3D 0;
+=20
+ =09for (i =3D 0; i < pctl->nbanks; i++) {
+ =09=09char child_name[sizeof("gpioXX")];
+-=09=09struct fwnode_handle *child;
+ =09=09struct gpio_irq_chip *girq;
+=20
+ =09=09snprintf(child_name, sizeof(child_name), "gpio%d", i);
+@@ -1384,18 +1384,16 @@ static int pistachio_gpio_register(struct pistachio=
+_pinctrl *pctl)
+ =09=09}
+=20
+ =09=09if (!fwnode_property_present(child, "gpio-controller")) {
+-=09=09=09fwnode_handle_put(child);
+ =09=09=09dev_err(pctl->dev,
+ =09=09=09=09"No gpio-controller property for bank %u\n", i);
+ =09=09=09ret =3D -ENODEV;
+-=09=09=09goto err;
++=09=09=09goto err_put_child;
+ =09=09}
+=20
+ =09=09ret =3D fwnode_irq_get(child, 0);
+ =09=09if (ret < 0) {
+-=09=09=09fwnode_handle_put(child);
+ =09=09=09dev_err(pctl->dev, "Failed to retrieve IRQ for bank %u\n", i);
+-=09=09=09goto err;
++=09=09=09goto err_put_child;
+ =09=09}
+ =09=09irq =3D ret;
+=20
+@@ -1413,7 +1411,7 @@ static int pistachio_gpio_register(struct pistachio_p=
+inctrl *pctl)
+ =09=09girq->parents =3D devm_kzalloc_objs(pctl->dev, *girq->parents, 1);
+ =09=09if (!girq->parents) {
+ =09=09=09ret =3D -ENOMEM;
+-=09=09=09goto err;
++=09=09=09goto err_put_child;
+ =09=09}
  =09=09girq->parents[0] =3D irq;
  =09=09girq->default_type =3D IRQ_TYPE_NONE;
- =09=09girq->handler =3D handle_simple_irq;
+@@ -1423,7 +1421,7 @@ static int pistachio_gpio_register(struct pistachio_p=
+inctrl *pctl)
+ =09=09if (ret < 0) {
+ =09=09=09dev_err(pctl->dev, "Failed to add GPIO chip %u: %d\n",
+ =09=09=09=09i, ret);
+-=09=09=09goto err;
++=09=09=09goto err_put_child;
+ =09=09}
+=20
+ =09=09ret =3D gpiochip_add_pin_range(&bank->gpio_chip,
+@@ -1433,15 +1431,18 @@ static int pistachio_gpio_register(struct pistachio=
+_pinctrl *pctl)
+ =09=09=09dev_err(pctl->dev, "Failed to add GPIO range %u: %d\n",
+ =09=09=09=09i, ret);
+ =09=09=09gpiochip_remove(&bank->gpio_chip);
+-=09=09=09goto err;
++=09=09=09goto err_put_child;
+ =09=09}
+ =09}
+=20
+ =09return 0;
++err_put_child:
++=09fwnode_handle_put(child);
+ err:
+ =09for (; i > 0; i--) {
+ =09=09bank =3D &pctl->gpio_banks[i - 1];
+ =09=09gpiochip_remove(&bank->gpio_chip);
++=09=09fwnode_handle_put(bank->gpio_chip.fwnode);
+ =09}
+ =09return ret;
+ }
 
-base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
 --=20
 2.54.0 (Apple Git-157)
 
