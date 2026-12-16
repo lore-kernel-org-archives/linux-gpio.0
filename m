@@ -1,55 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797412120;
-	b=khnt7Gh0o0Tc6EApILFW+OP465FylCuct81Ka/N9joxwyHqD98z6xQzpKLAmWHtxqenr
-	 zeEdtt1an+FDDEPgcQH7ioFaQQndyWjUibca4AgZ6HyDW417NLWy7dWTQh83QFSbZUOWG
-	 Sad5VUD+a2/Xq+/d9Jr4ZDxOYgOK/fgoYTU2QFaIjW54b+YXEdqR9L7sBqdaHXeCNUMi4
-	 6x2Uq0Y1Wl074QwvgkApI8n1+mzyAHU/8tfiulFrieBqYpi99ykEEebGTCQLXJFUvm27j
-	 UNgr2VnsKDfIxhjp1dpH+XnF2BzJoTYMbM+7RzMObIqZujnmqCWX4aqSzpdGhXdpyZg==
+	t=1797412199;
+	b=ibLXYMm28cMucW8NGGpVuowgejKENPDOqqrWIgrXMtsUfBsnhrN5I/658MtpqPeYHB6G
+	 ZdMw+ubdqux0Dm7QsMk67irjzztQUePA7lhjH9HOY5yWMzahw1ebcuqGcLcXSNC698Zj+
+	 7qtzDpZ8/GI4YM5Mphtqz+mTQ9wm3NXK7E5rZVfIfMK2PGSjsbSLSzI622auFgsmqa+Pb
+	 l2YSc3nSJ7Yj2BuOz9ugf5D3ek1BcEANmLEIPyAAHiwX3Vr95PBMMGc1h0j5pL6UJDO3R
+	 Gk6tuHqu+PbmdJtTfq5fbKo1O07FsRxBuFG3zsf60djRzhmNLEJ1s4sJTFpzfce3j3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797412120;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=53bDPv00Mp5CJpT4sZp/dMbNXHSFor6hepPpdO3tHpg=;
-	b=SIM1tmShwEnTKXKORrzdZORWoMqjbpgGmQuQyeb3eReUJY6wcETqUds9K+nBOcviwSHl
-	 sw285J4bRBm6Pua1Vqu8mkpLKakPVcgwVpoK+e9ZvkaKthE1pJka8kVI0/AP3X8aaK7AN
-	 CjDxq2PzvH8q7nwpCQ3KkWIjS1P4hr3fVf77TJjZYH0Te4Kol3vbs8BaeROzm/scU0U1Y
-	 IvpcgBdXRGGtVEDAnuVuusi4/ompqSZyzNQo2jDDxcpcA4yAky3P7DliZmM7BbY+qWWUo
-	 y5P6dY4xtw+kQG/ZsdjKt9DyEatV9nVhmXyfjh2aJCkoi9sBxPHogsw56FgqPi8sWMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797412199;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 Organization;
+	bh=J3jOM6WV1fg0ajNWYsxVMyLEYYBRycoXpaUrF8AnbfQ=;
+	b=H5Ajwroil3kneQSroA/z0dgIksqnvE95JLasEmrym/EhiHtX/Rq2qGEg97pzbcNWQ/qd
+	 +wLTR4dN/Yl7evaSGVQVAPM8pZvRgyd+tGE/OLlgA5iC8rEbrYpVP8cpxI365FGz2S0O6
+	 J9JAuYmeDoj/Uw0Jd8GucPG9lkLruxNMT4imeFpupxnk3Hajkbbliji+ipzW2utEZe7As
+	 LGtX6WBGkPLaaJeAyUn1acbVXt4HC1/h71eDNVpAr9lQ0pgi9CNcVBel4cd5A7yF0IBqG
+	 TI8Youw685rkqOnWZnM4Dt+PW5ik9uvtBC4rN+URIdPtx3joFNR2L54/HQQVbR7MWzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h9wnGbuB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Yt6Y570r;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEFFA606A322
-	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 09:08:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18AFC606A334
+	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 09:09:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18AFC606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h9wnGbuB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51AEB1F01565
-	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 09:08:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797412120;
-	bh=53bDPv00Mp5CJpT4sZp/dMbNXHSFor6hepPpdO3tHpg=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=h9wnGbuB2g5Tr+IoT01YbLs90acIrXlVBkJ9GeeSbKPAfifpknxEOu7oVP7bXoFRH
-	 U00Fp2+VIqIcI40KaBz6K4g11UCOCBvHGEBv57Hmek9zGboYqNgmhxAU8vwQY58Vuo
-	 b8L4tgxSy8OO6Ei0ybE9eEjqBM1dYez2k39hKx5aZZFkSOy0skZaOBqtY/zmwXyq6H
-	 ocjoYnjxpVngZ1QW3uPw+AAyw8IOlTt/MhlfpGw/vvZqd7QyWYtFeQhKw8mnklEY8I
-	 +SLWcI6++KqMn2qKS+F43kJqaDKG3oYjAeYe0mkMkaxXWPLyl1dFjeEetgRVj2r2Zu
-	 73tJvP82R4sJg==
-Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c3a2d841cdso1550155e87.2
-        for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 01:08:40 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHXt1dzwsIykJOBE7XJbaedSEgO95zznTuS8IBUqq2V/ROxC1/hSFWcHm4nsCReD3bjoIcoyUjebqwM@vger.kernel.org
-X-Gm-Message-State: AB4q+uFl3b4wn2BcfipJZ9FQUzVqegDRXnNro9lCpAsncqzGaepkOXAv
-	rGtE65ZNdga2p7rfz4dz7F69Bn024WCmFF3kagqOe2j8RbuvGAGcBMiJFDUl9i+gwxvnlTAdOdn
-	YwOXqMnsPZG/tfbUFGTDfUSNeii4aG0M=
-X-Received: by 2002:a05:6512:31d5:b0:5bf:fd1e:1677 with SMTP id
- 2adb3069b0e04-5c54bff6ed4mr565043e87.63.1797412119083; Wed, 16 Dec 2026
- 01:08:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Yt6Y570r
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797412199; x=1828948199;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=J3jOM6WV1fg0ajNWYsxVMyLEYYBRycoXpaUrF8AnbfQ=;
+  b=Yt6Y570rLGC6kMRnQwyqvPdaSUY4NWrnS7gaEFXdxUroiMHoddQGzeLe
+   l52sx9sg1a0hzDBliTjUHMmLVRi3+QLypRK+U7xyzEjKCdgzVSpzrb/0V
+   bPIxYGAytP69tsfBkz3HdmcR5573FAFbN1l90KVhWTmyjl0dj+p6TP4Gr
+   ssU7ijTkJby6/qszwfu405hcaOhFF6UmNXTGQT9awo8eXlOKwr2pwsSMG
+   nOx0V2OB8+hzR8wNfKh5i9JaLIj3U57t/0J1KUb4h40lIA9eH7UxK87Vy
+   2Fq3on9R28mxSlxV2VyDJZPTt5l8xhsMdggah7OHlJ0AyhOGsDP0P9ceh
+   w==;
+X-CSE-ConnectionGUID: KfH/wneFQUuK+mwX0TA1cw==
+X-CSE-MsgGUID: 0gYaUhItS9aTHbF2dUBtBQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6529599"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="6529599"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 01:09:59 -0800
+X-CSE-ConnectionGUID: pX3JTxRfQKa/ApoyDC5n+A==
+X-CSE-MsgGUID: HjC/WGwMQUWRH8r+N14+1Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="17224118"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa004.fm.intel.com with ESMTP; 16 Dec 2026 01:09:57 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1003)
+	id 7C69599; Wed, 16 Dec 2026 10:09:56 +0100 (CET)
+Date: Wed, 16 Dec 2026 10:09:56 +0100
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Linux GPIO <linux-gpio@vger.kernel.org>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Andy Shevchenko <andy@kernel.org>
+Subject: [GIT PULL] intel-gpio for 7.5-1
+Message-ID: <ayJVZIsCISbEwbY5@black.igk.intel.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,67 +79,47 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214151840.16672-1-jszhang@kernel.org> <CAD++jLknPjSHuXF4k9kL3pewe1OGCT+DqzuY54j_a+-gR4+P-w@mail.gmail.com>
- <ayE5H-CRIfVhO5EL@xhacker>
-In-Reply-To: <ayE5H-CRIfVhO5EL@xhacker>
-From: Linus Walleij <linusw@kernel.org>
-Date: Wed, 16 Dec 2026 10:08:26 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkiXifE6hu+CBZPY09YazVJaJ7fnJxWB9jp3z4jJxSr=Q@mail.gmail.com>
-X-Gm-Features: Aa3M54rgUI9MH-qdr6FzQSKuBzq3gufqRNFdxeaJE3mHsGiJa9pNYXDn0CS1msY
-Message-ID: <CAD++jLkiXifE6hu+CBZPY09YazVJaJ7fnJxWB9jp3z4jJxSr=Q@mail.gmail.com>
-Subject: Re: [PATCH v3 0/4] pinctrl: berlin: add Synaptics SL2610 support
-To: Jisheng Zhang <jszhang@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org, 
-	David Laight <david.laight.linux@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Organization: Intel Finland Oy - BIC 0357606-4 - Westendinkatu 7, 02160 Espoo
 
-Hi Jisheng,
+Hi Linux GPIO  maintainers,
 
-On Tue, Dec 15, 2026 at 2:17=E2=80=AFPM Jisheng Zhang <jszhang@kernel.org> =
-wrote:
+It was very quiet cycle (most of the patches came directly to GPIO tree) for
+Intel GPIO, hence this very small PR with the content that was in Linux Next
+for weeks without reported issues. Please, pull for v7.5-rc1.
 
-> Ref:
-> [1] https://lore.kernel.org/linux-arm-kernel/20261204140732.31223-6-jszha=
-ng@kernel.org/
+Thanks,
 
-Thanks I see now.
+With Best Regards,
+Andy Shevchenko
 
-> > 2. Can you show me an example of a device tree using this
-> > pin control stuff?
->
-> Here are they.
->
->     syscon@e5025000 {
->         compatible =3D "syna,sl2610-mcu-syscon", "syscon";
->         reg =3D <0xe5025000 0x1000>;
->         #clock-cells =3D <1>;
->         #reset-cells =3D <1>;
->         clocks =3D <&osc>;
->
->         i2c0-pmux {
->             function =3D "tw0";
->             groups =3D "SM_GPIO12", "SM_GPIO13";
->         };
->     };
->
->     syscon@f7e10000 {
->         compatible =3D "syna,sl2610-soc-syscon", "syscon";
->         reg =3D <0xf7e10000 0x10000>;
->         #clock-cells =3D <1>;
->         #reset-cells =3D <1>;
->         clocks =3D <&osc>;
->
->         i2c2-pmux {
->             function =3D "tw2";
->             groups =3D "GPIO23", "GPIO24";
->             bias-pull-up;
->         };
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-I see this is part of the bindings in [1].
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
-Since this structure depends on the bindings I need the DT maintainers
-to ACK that binding before I can merge the pin control driver.
+are available in the Git repository at:
 
-Yours,
-Linus Walleij
+  git://git.kernel.org/pub/scm/linux/kernel/git/andy/linux-gpio-intel.git tags/intel-gpio-v7.5-1
+
+for you to fetch changes up to f6ed209a9e92bb04cac691b4e8c1330550de2de3:
+
+  gpio: wcove: use regmap_assign_bits() for conditional set/clear (2026-11-19 12:36:10 +0100)
+
+----------------------------------------------------------------
+intel-gpio for v7.5-1
+
+* Use regmap_assign_bits() for conditional set/clear bits
+
+----------------------------------------------------------------
+Peng Fan (1):
+      gpio: wcove: use regmap_assign_bits() for conditional set/clear
+
+ drivers/gpio/gpio-wcove.c | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
