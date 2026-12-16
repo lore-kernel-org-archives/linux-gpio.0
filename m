@@ -1,111 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.140
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797430280;
-	b=Pyk6+aCqNyfmFbhCHk0cVH9CyR2svQh4pZfVlZXvFVJU+zUOnUP5YhMY7PFx6TB7m+1y
-	 Tpq54ByraiHDpcg6KJf6wHfilFR5mIbVSGrMS29SG4/9SiMYm5IbqBd2AH9v7n7nWphFm
-	 zZW2Sfodf4Y3jnnWMg472k6ryls9KsPYZlQ5qXoacpqAOg5AA/dX79Lz8SnlnvamMYl7d
-	 2fKGTx6tZ0BRRMMhhbVL+VaMoi3KkmRQiGPQCJaHEi1nBluny9It8H5oWszDowLXQ5q5b
-	 d5+vGjtLR8xOe0SGIZgDULzo8bqwqIkVPK6pY+wEfmT4PeOdjyOUq2jhKTQSY8mUnlA==
+	t=1797430356;
+	b=uHjIBfMQ8W88pvL2SDV+OHsJJ1hoyq4jCYyMVb7n0gcVnUDCWYIZKGVGb/0C4rbwdgmt
+	 UOUxMG1ieNG1g87CNTg25ghMjaolhw3aLCtJWRH6muAs5T7j0jwAWm+6ZD5/A+iqjZAoH
+	 a7OQCd8cEMGsAwXym7Pk3llelmPvpE8LRGuCkYheD6z3oqsUMGVlhoAMAjeJzgD9D6FFE
+	 8tKmtmrd5/nOoyIpTKu5mFzC2B2aO7p9ib7bctHRExciqmLqiwKMCCC9/eYjJVFLuO6xG
+	 xhVuFYlt+xRy2MPrZcFw1/FCLIOaJaSaBBr6NuuFgCVgNIWlb3OIZw2uyGJKd+xizKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430280;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=xGpZ85MedhoULFqQ2TaX+GQSuqXbVwbr30b8uHr1G8w=;
-	b=nPa809PD5Ks5WqxW/2Q6bNtffGPn8hj6zqZ0yUnhCWFMnUeX6AHY9fnvRE/NogXNtep9
-	 2RYGUNNE1+M4ymeYt0tfzyO44N/F0eLqeVxq0+ghUW6Fz1FtpfnSbPNm7+kecoqZe/jw9
-	 HU/CGw0aLc57XqUk4orLETTrrm37E2KJCCyD1zuxzYJURAhOoDEJ9FXpb6BBTtfSr0gDf
-	 WqJsczQDWmJyt+EQ3Susi93HDfTTXrhItRyR4De/ErMzmVleuWkICXH5MaC3DT7WT70QD
-	 z28ElHenrkjHSd5EmROpCJ9wDrgnNsWmUcDfuNCcUIgCmNueVdGFcsQSvLtz57wbCfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430356;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=YM5DyPVElOFt5kpntWJ0jnTmJqAOwV870Yub5y+Pjkw=;
+	b=GIqVW8jtlqLFHM/MhpoWY4WpjWXUBKg6gG/56WlajJR39i3JTN4g6d77VbHQIDBjKrTo
+	 Zs3kTbn0sOREyH+OGBcYwTNIYy4LkeW2D5qPbmXXJ/u0mA06zQEi3cZcB7SP9kolv0a8D
+	 04LDIehkyT21Ls/EKyPJgEW1wIOp6GCiq8o9dHtrCrWcvIdtOWlnJ38wE3QDvPijPj9dE
+	 8zOR4lCoi8bCBaHwYwMcBnvayC1UzAZfLVkURJgNaw/MsUsUL2vsYm2kuTv1nTtrTtlZX
+	 nUG1dcvsXRB26dSGMlcpTlyWcKPYB7txqk2dJQGeRIKFNCvFz/gc2rl3MKFHcz1OCYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=HgHjcbhI;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=bVcARdWd;
-	arc=none smtp.remote-ip=103.168.172.140
-Received: from flow-a5-smtp.messagingengine.com (flow-a5-smtp.messagingengine.com [103.168.172.140])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eCl12Jx9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ACDF606A338
-	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 14:11:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ACDF606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EFCC606A31D;
+	Wed, 16 Dec 2026 14:12:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=HgHjcbhI;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=bVcARdWd
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id 7B07E138030E
-	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 09:11:19 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Wed, 16 Dec 2026 09:11:19 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797430271;
-	 x=1797433871; bh=xGpZ85MedhoULFqQ2TaX+GQSuqXbVwbr30b8uHr1G8w=; b=
-	HgHjcbhIH8Zj0LTgRVCbPGSUBHAUUg03S2DgFdD2cz6VuV8KpOl1/33cL4lnmUB1
-	jHVw3QibMW+PCP5jAVP6xYhDNAdEJCWxa+A3IgHaPGaa4hsJXWUVr/IcO5QDK7dQ
-	NXCKM4jROQPD1eQrSpV5ei2I3XyIC2TN000bRKlIXmFg0SCehPCmnbrPACeIwK+j
-	cdcYdiHLKNJOhgHXZOPsmmRO0AnwOn6ABJF31ydgUNjLjjB06gtimS/mrJpkxAOn
-	hjtU4Bw7T/q1RCB7KbE9L6GCaRUpBmYkM11JChqcyEZA8H28yV+oWOIWoypB2FbG
-	9sKP12iCstSS4XUCvzAowg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797430271; x=
-	1797433871; bh=xGpZ85MedhoULFqQ2TaX+GQSuqXbVwbr30b8uHr1G8w=; b=b
-	VcARdWda/rU9J3ZdBYO6EB1MWXtucE1UI42KijRSUUdLFe3Izirn1RByHqZKow01
-	8+7SYbzMWVlRDEMQOsxlv4obw0CXY506KWBz3QCF+LcPZjGgBi228Uyxzc5c7d6K
-	RKFBs1GziV2rmBdj/2uKuZ5JVw5sOViDjdAcnz86deBHEb15XKav5QSNXEz4YZEw
-	eQF7rthQcpT8gfBxXu0ZY3S7TrcUjZxQyy3YnvZwMosr0JBIBjuz066Md3WShvbh
-	jlXzC8xQ9aE6ZXj4zjGIKZ/c9PS1HEB+7pBfzZvsS3WCwdTqmIyJtVTafSdDZhci
-	gCtiWVKLFD3E+1ldHXZVw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797430271; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGxpbnV4LWdwaW9Admdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:e3vaMFnVN1KYPanmK5y4hQkhckIOMHqLmrOMFpwAELuXcJM
-	1zkPAjjNYV5hGgQp/I8kCoJq8g4ihhh1R54rLYKC3xYMyRw4jTwjHz7oY06QDKg/
-	utr/CCrPLZrMcjvihPhRUhwlwDT+Gkgj0A/5xm9fdXewSA8sYB0FOCnacYn1ORkX
-	DOW1nCy7COONkzGU3smbToDQA8FJgWlMyKK+wp67Cm0qtVZo1jcp6zLMlVPZFf+v
-	44ro8QoI1WUy2IeXUnJAs8OUZU7D0dbdNi1UXGxEpniLjKXiB+aq6G1uS3oCFhsw
-	RNMyXf5+9TvS+1U77LMTUorcq6PR0Fb3CzbhtuA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:XzlZWuDS99kAMJtNhZV1LTgkG6HZzJuklxT3JIbqjN0=:H/wt0tSezwaVj4iaVpzvFLKcKzr9OiyqFPZxK3lZR1g=;
-X-ME-Sender: <xms:-Jsia050tqjhBvfxSBZPmiNSI51aNRxjVqv58J83eb2JY0qCXQ2jXw>
-    <xme:-JsiawttpHn44uYvcKzHA39FoaxkCU8BBIYhs4JAxoEBieTMACxibx1pBM9tRsbtv
-    BclxnDY30f1BdUP1pSrA8dyNvFUhbvJDbyU2lC2APi2p5O_bypTea1w>
-X-ME-Proxy-Cause: dmFkZTGVQYcIjs9dCsnTM3QqA0choRzoHH7WkpEX5wmI8o6ypRgxuymT7fpG2IUcJRKI/x
-    eEzYd2iibFUcBfAKf4h41Hm878inLtMLn3BwFB3mNeVZTUlU5DlKSBUJ5ltHZRPU+6dfkg
-    skvTqbJOPH2MpMED/Y+7S/Wf6MhJaZGWQlQw2k0k2BdNqyyS6N0jyZBquq11BFt9oebU7D
-    1LSKFPxTHAlFnuQwX+HVINcsZyLO1uQk6lPMN5oDhMTq9Gys6QZgAVQmNRxCVGsDCyEyr2
-    AbnOzEDZCY/i+ckoLdC24CWauybbFJj/JbaffqurOCUZCnYv4TVv+B28wcwxFvsbGltQAw
-    6XU6mKxq1d2RHHQCR5pT6+YY11DjtZ0SKxgLBDSMIfwx7dj2FnsN5IA/6UZOwTVrNySNut
-    Z3HRIwVKTc1wqmdv9ZHokPe2a8zFdj0z/0sTJFC1Vq+unye2dVerzVrhkWG7ONesegqyyA
-    NSEYO7iQrAWMKG0EfHni4FQO/PA2XHIftCDlJV7DzTEhmwWdQCs6Lw44DquUkqmDPwYE0I
-    u22gC23WpKFXKtsUH6mrwetSEiCC2roCv//yTPe7C1DKi/oJhwL4DDqTn1bbEJXCvm+njW
-    ZXuBLQyt1ByRuRk3Bac6oNR6V4+FASLvSQHDnsIL5adW5Hkot6T7Z1G+2Nzw
-X-ME-Proxy: <xmx:-5siaxIQKvSAAvDTw0X_7CpuodW7ZlWD7cPE9-DR1B72LuatwzHJ2Q>
-    <xmx:-5sia3qrrNeFc2IEiVmqajHE56ubFPnYL6jHmQ2lLuY9OdkuVvOUXA>
-    <xmx:-5sia2o8Mh0DGuu39quX5otD0DqceI6iluZFZ2M2dDPgrY1Nl7nb8Q>
-    <xmx:-5sia1G8z0krRHnR0E15VwWj7k_cImmHV1ryuRxmZGBDYWyW7IuEVg>
-    <xmx:_psiazudlotQvOIsJwzgESnFkyD7e-dzpCtIacbmrFmqG6rBlHyB69c9>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 01F89F8009C; Wed, 16 Dec 2026 09:11:03 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eCl12Jx9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17E571F00936;
+	Wed, 16 Dec 2026 14:12:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797430355;
+	bh=YM5DyPVElOFt5kpntWJ0jnTmJqAOwV870Yub5y+Pjkw=;
+	h=From:To:Cc:Subject:Date;
+	b=eCl12Jx9bfB5kLd+5LFeU+kPFT50ZoJr/zHE1JnQjCKBrOv3VpVsDb4lmeKY3Q3gN
+	 uUeuIaYNU6843eFCtK+81OgHC7QNL1AqOiO9mP/dZR1O0K5jyE/CzBPY5kOF68bO1r
+	 PLnercdQac6HMBDrwWQwkWHA7pptccC6xC16uiaVcSDFZ82kranB5+yUxBGv4XqoFV
+	 vsiTm26lZF9RzgrQJfyu9cKKwrcxhK/VwBYK4cDvXBuuzBWATuAmFq4oTtzDDLZSG3
+	 GvLwz+59YqvpH/DqP7vrMhj45TAjeHCflMUFgD7/M23hFhnb01//rx1KmwNkgRmpJ0
+	 bJtZLxhE6GhJg==
+From: Jisheng Zhang <jszhang@kernel.org>
+To: Linus Walleij <linusw@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: linux-kernel@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	David Laight <david.laight.linux@gmail.com>
+Subject: [PATCH v5 0/4] pinctrl: berlin: add Synaptics SL2610 support
+Date: Wed, 16 Dec 2026 21:52:02 +0800
+Message-ID: <20261216135207.18344-1-jszhang@kernel.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -115,53 +60,94 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AcUxM5qHoIiJ
-Date: Wed, 16 Dec 2026 15:10:43 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Diogo Ivo" <diogo.ivo.sx@renesas.com>
-Cc: linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
- linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org,
- "Claudiu Beznea" <claudiu.beznea.uj@bp.renesas.com>,
- "Wolfram Sang" <wsa+renesas@sang-engineering.com>,
- "Tommaso Merciai" <tommaso.merciai.xr@bp.renesas.com>,
- "Alexandre Belloni" <alexandre.belloni@bootlin.com>,
- "Frank Li" <Frank.Li@nxp.com>, "Rob Herring" <robh@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>, "Magnus Damm" <magnus.damm@gmail.com>,
- "Stephen Boyd" <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>,
- "Jerome Brunet" <jbrunet+clk@baylibre.com>,
- "Linus Walleij" <linusw@kernel.org>
-Message-Id: <3f390580-6a10-4128-a4ba-5af2aa2860e1@app.fastmail.com>
-In-Reply-To: 
- <20261209-divo-ssgrlpcsrc-2966-i3c-v4-5-6e3098ede5b7@renesas.com>
-References: <20261209-divo-ssgrlpcsrc-2966-i3c-v4-0-6e3098ede5b7@renesas.com>
- <20261209-divo-ssgrlpcsrc-2966-i3c-v4-5-6e3098ede5b7@renesas.com>
-Subject: Re: [PATCH v4 5/6] pinctrl: renesas: rzg2l: Add RZ/G3L support for selecting
- I3C power source
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 9, 2026, at 12:37, Diogo Ivo wrote:
-> The Renesas RZ/G3L I3C pins can be powered at either 1.8V or 1.2V.  The
-> pin controller provides a register to select between these two options.
-> On RZ/G3L the I3C signals are multiplexed on the P2 port pins.  Update
-> the Renesas RZ/G2L pin controller driver to allow selecting the I3C
-> power source on RZ/G3L SoC.
->
-> Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
-> Reviewed-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
-> Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
+This series adds Synaptics SL2610 pinctrl support. It is a subset of
+the thread "arm64: add Synaptics SL2610 SoCs and RDK boards".
 
-Thanks, will queue in renesas-pinctrl for v7.6.
+Hi Rob, Krzysztof, Conor,
 
-Gr{oetje,eeting}s,
+Due to MFD_CELL_NAME() usage, this series doesn't rely on dt-binding
+ABIs, IMHO, even the compatbile string is for the mfd driver rather
+than pinctrl driver.
+However, I still want to get your ack to see whether we still have
+chance to let the pinctrl driver in 7.4-rc.
 
-                                                Geert
+Could you plz review?
 
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+Thanks
 
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+NOTE: the dt node will look like below, it follows Conor's one "gbl"
+node for clock, reset and pinctrl suggestion:
+
+
+     syscon@f7e10000 {
+         compatible = "syna,sl2610-soc-syscon", "syscon";
+         reg = <0xf7e10000 0x10000>;
+         #clock-cells = <1>;
+         #reset-cells = <1>;
+         clocks = <&osc>;
+
+         i2c2-pmux {
+             function = "tw2";
+             groups = "GPIO23", "GPIO24";
+             bias-pull-up;
+         };
+
+
+since v4:
+ - make berlin_pinconf_group_get()'s PIN_CONFIG_SLEW_RATE set
+   enabled = true unconditionally
+
+since v3:
+ - make PIN_CONFIG_SLEW_RATE reject arg > 1 with -EINVAL
+ - pass dev_fwnode(dev->parent) through struct pinctrl_desc.fwnode
+ - check platform_get_device_id() return value
+
+since v2:
+ - add comments to describe DS/IE/PE/PD/PU/SPU/PS/SL/ST meaning
+ - convert the 8 bit form to the 10 bit
+ - Rebased onto pinctrl/for-next (which includes "pinctrl: berlin: use
+   u16 instead of u8 for the offset")
+
+since v1:
+ - remove "pinctrl: berlin: use u16 instead of u8 for the offset" since
+   it's merged now.
+ - remove link_consumers patch
+ - add suppress_bind_attrs patch to address the unbind issue per Linus
+   Walleij suggestion
+ - fix sashiko issues of v1
+ - check 'enabled' before updating *configs
+ - address David's comments about PIN_CONFIG_DRIVE_STRENGTH_UA
+   implementation.
+ - swap drive_strengths_ua and num_drive_strengths to reduce padding
+
+Since the v4 of the above thread:
+ - split as Linus Walleij suggested
+ - address sashiko reported issues which are related with pinctrl
+
+
+Jisheng Zhang (4):
+  pinctrl: berlin: enable module build support
+  pinctrl: berlin: add optional pinconf support
+  pinctrl: berlin: suppress sysfs bind and unbind
+  pinctrl: berlin: add Synaptics SL2610 pin controller support
+
+ drivers/pinctrl/berlin/Kconfig          |  18 +-
+ drivers/pinctrl/berlin/Makefile         |   3 +-
+ drivers/pinctrl/berlin/berlin-bg2.c     |   1 +
+ drivers/pinctrl/berlin/berlin-bg2cd.c   |   1 +
+ drivers/pinctrl/berlin/berlin-bg2q.c    |   1 +
+ drivers/pinctrl/berlin/berlin-bg4ct.c   |   3 +-
+ drivers/pinctrl/berlin/berlin.c         | 317 +++++++---
+ drivers/pinctrl/berlin/berlin.h         |  23 +-
+ drivers/pinctrl/berlin/pinctrl-as370.c  |   3 +-
+ drivers/pinctrl/berlin/pinctrl-sl2610.c | 769 ++++++++++++++++++++++++
+ 10 files changed, 1065 insertions(+), 74 deletions(-)
+ create mode 100644 drivers/pinctrl/berlin/pinctrl-sl2610.c
+
+
+base-commit: a0987aa7885d85c73e85e509507f029d971af1c1
+-- 
+2.55.0
+
