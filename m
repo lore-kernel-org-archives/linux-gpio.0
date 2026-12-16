@@ -1,57 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441233;
-	b=NA7vHmuShieEafm2pvZsuNc0tqVFHE22eF9EfsqqLTEsk19n5MgD684UL8KKHj7L3ApU
-	 Fz6u+hXmIsO3SbtSGLGopwWWNdu/el0lMgYLmjpvenHTDH0gwd0Qbm+58Z5MQ2d6sQz3f
-	 pPKnFl4ymCbcfEGKmlY/tCAwfh1HCxK2EsdFPG0MwNC2Xd+DlbctojRec3hELvYILZXZg
-	 xZRx2h1EyRM15cF3fwHndlTVDBDXZ8azdOYU+29l3i1hHuox5QVkqCNaLSR7v6bb1bVpt
-	 RVt6VWX1Ck9Li6JeZGlQBGJYNO0EpILqE5/20VxCRo5cwZq4vAdNnza0yaJPN+wAe2g==
+	t=1797441555;
+	b=FbmaBJ0SLo4H9zhRxsV6GnYp2RzYbs2Ry8dAMRVQKGddt0yS9KmkY0TKt5R9AJw3yd67
+	 wnX9RYpRqD/3nmO85m4Z/Xa2dz4lA/FsMq6YwQzwjuDdnrXQmD8TyF74FeEvy5B4LvsPO
+	 yKN1EnTb9JqJb+hUWU+bf4zCTpefKqG+rfEDk+Uo8w35hKPIqcDZzXJkrWYRg0JupBRWq
+	 NBONAO1YQzkIHVpxqIUvqNvFWZSRW5LpE1Grejl/n6TBRb825mI5ub1dNgF2j+5Pylrqm
+	 DqlNxlA766o7AcWsKYn7RhI4/i/EWxe2hFGNeGGUkIjulmGWI8fjhnYpSa/ZYO/HKLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441233;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=IoTqT6PpEbFg0s3gN9smpgB1hYKTJCIpk6gvQXvoNUM=;
-	b=YkdmMBxWnalRC2tUaUdAdZt7kpYCbS9KJx7JadVSuHkl+C2pdu8PAYIhvxmNqoqoDFK6
-	 cfatR5OjKhOYbzvZuqFjRdZowJ5vr9m2RGywKX28RrD3H2nRMBi+byYLT4tnkxuqOqOsr
-	 ul8q7Q256jlJ5sSxQNONMBr+gUz2xGtXyH465RbluZZBgUfwNXSQfqHMq04xlHnFz3z10
-	 eska4qoFDF5HNjFh434cJoRziqZKBmjqNX1OqEs1EzcX1/2lEHrRqmX8SgI/NL4DLH4HE
-	 nf+bVYkaaMkNVjdsyAmG6W/FjMnS3praKeMGqdecSc0JeWZX9hfJrPifp00awWtgPmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441555;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=FegrRukFzFWskfGHxUm0TKTp6FTll4NwdRkxkw/174U=;
+	b=LmmR9yLkRRXeFE9yYygmCituyiguHqOgCNJr8XF1tOeXtse7GkEgsNjvxrsnA53tlNRX
+	 4S1xn6zza1a4NmWeF96/5zNfrAz1maS61Cnel6pkqjB8SNSib7HptVbFgyV4GbqMzvcey
+	 XoUH4VA8a00SlmHwu8qptAIPrwCY4hGC7HTJiarM9C2KYVAQdkrVGLIVNyD/fAsc5ISi5
+	 ECcX/KdswLtj9vMGJ5k0IdcqJRpvz8cPqzqbj2A1IOeolfNKtL6GRgxUV2pqw9CIenem3
+	 WQ9cWPQaLoBIccHjaVFHi6ZcsHru/Rc4FdtXb5VnZhsWwX5n0sARGuUgM2Xz4Oe1vJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjVbjSMP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=GPTDodTs;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75291606A32F;
-	Wed, 16 Dec 2026 17:13:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D4B7606A31D
+	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 17:19:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D4B7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjVbjSMP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E3D81F01562;
-	Wed, 16 Dec 2026 17:13:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797441233;
-	bh=IoTqT6PpEbFg0s3gN9smpgB1hYKTJCIpk6gvQXvoNUM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IjVbjSMPFFolDvvzC9c/iywh4kv2GFsAMdZVXTi+HGZFtJ6SK5HxdaqXsgox2AIzf
-	 IWJNc3QLDprDX0/McSXB05WSt4Nkn2nBvxW4vlhyYUm9WjNecqjix+yHWXRXzIo06R
-	 WJBGxsV/iF3+M9464GOCuUcaV+YUyhBwn39abcGj5V4NMQFE3lybgFksFKFtjAz2qJ
-	 IjRMsEM0jYT7PX+j1dydFtFf1d6Z7AMtib4Qa/1e8Cd3PzynEDfS3DFkpKknp06Hju
-	 ItHZzFPpRTX9EwvEgZoUtHfMg7QU1hisvEpZ+c2W2o2pTrVvExIDDNpK1slqw8zYpZ
-	 Xp4d71cb3YQNg==
-Message-ID: <sashiko-outbox-273581@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/4] pinctrl: k230: Select GPIO mode when a line is
- requested
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ze Huang" <huang.ze@linux.dev>
-Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261217-zehuang-k230-b4-gpio-v2-2-e12d4ad43fe9@linux.dev>
-References: <20261217-zehuang-k230-b4-gpio-v2-0-e12d4ad43fe9@linux.dev>
- <20261217-zehuang-k230-b4-gpio-v2-2-e12d4ad43fe9@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=GPTDodTs
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bc287e4799so21261915e9.3
+        for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 09:19:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1797441553; x=1798046353; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FegrRukFzFWskfGHxUm0TKTp6FTll4NwdRkxkw/174U=;
+        b=GPTDodTsg4FNaG8Zb/Aoo97Sq/l/BfO6nHfTNSWsBt5M2R+yKcCZP9tAA5xT6IfK1R
+         3t5s4c2nyJZ3p4uOoEgFh5PV/8M+8rryBfDhFP2tBoN8+Fcb1C4MWxbPfiTOePCjtJ1Y
+         VZXQm15aXQmu9QQ24kKZmQanrQ8DNrX7js/xJr9bMwiVmWX+m3Y2sRky+FjBkXGLLYJq
+         SEKhfYTv8HJf8dWlXSmL1SphCarAShulvMgsZjsqsDSC0yBALA8z0DDwvN3ZJVibNYvN
+         Paq1v+00Y7zbSBHfWNZmXzHj4IfYbk0u/9IjtO9J9sgEDkEvId6cGMY6kwRxaZfDMg8a
+         uPVQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797441553; x=1798046353;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FegrRukFzFWskfGHxUm0TKTp6FTll4NwdRkxkw/174U=;
+        b=VVpsOcSeWKtDSxhBqn4lv4pLViNhhG4d6H9e1OaSU42cBwWMtEXIDykeBKW3wkE2vd
+         AD/aN3pauC1L2Ojpm1kUJKMyS+Oy3N1DSAolJrzDtJBCxA4g4COSs+A9z8WLYwSfwNzx
+         +LuZc0vaOQp3I2yqpuNAa2ByTlPvqsKU9zqECEBfi83HfLolGri5OklfAGXRyPdmRS2Q
+         ausfXlOQ2i5uIAi0HSaedK2ZV/+fa7RGGmF8NKK75zYIrMFpyZnqQucMMzWlnj49cmOy
+         K2Dl78tDLwGEMPGIwTxVEKP9KxEEU8DUUjFx1zTN1KtfX/W5erGP+8Jv11oqY5Kbol3n
+         CpxA==
+X-Forwarded-Encrypted: i=1; AL+hErEeD5T47i0/KTzEUP+vrACqEwxaZUuc5cZYIGGlIEmsYSsfIYQ+uV5QDWGuTJrBttjWASnDpKOwGobp@vger.kernel.org
+X-Gm-Message-State: AB4q+uGoLJ4rLSnQLIKOaoC//rVy+tIB3+0J040moh6ktNwLmMugn69Z
+	NlncUIyE6gWidQ7b3OUeYja9f9oEZO2SuUS9Lrrr0Yr7ASz3Ax/Qt3jbJQAZy+4UCRk=
+X-Gm-Gg: AZFdTZdLT8obFYDgvOsPuUqsF2mmZ+Eg79din51D6QgcCXIL+tr1uMnUbq0wmxvUbOW
+	OeMFex7l3cL9Yi0t4XTxmKf1DIM9iHOaIu4/8W/zSQx+QgkpXaMJzsd8sZf1xV+AiidZDYdMRDY
+	l1rk2ec4pm4AvkxalCdfjJHgvmXEQC34QWzWmDhRc9QAUB3SkacwJcTZHpIFnELBZHUlXkHzN3F
+	1EhwM1gy9ZWH5VKXOaPsvvFNXpKqD5I94l6ySBWatWthXfuQfGeRS1E3x5RQ/EAQ1AoaF6TXpJy
+	vdy1sxl4/gide9VqjJs3zd/jkn9V8Mrv/Va3vql/wWw244MokHMdtNWDLsfl9POI0wnHxGHsL0s
+	rP+RpaU1KiDFEa/D2nCq6i5dyrVEpOVJYZIofMz/ZSL8Sw2R9zPozEexsH1+3JS3FK4bfBcv6rb
+	nWiD2FRYubK8vyGnhaAlbRqinJkOFKgS/g7pYMolUnuLzvw9KKC2DjIhkI1ig8XVA49lFHQSvXM
+	rFtjY1rq1KtsInjEC99wAoquzI3Pad9OVZjxz4c2HoRucyBCiDu1fw+vSf1m7UCTuQZnKmZ/WC0
+	tO7vg2fCu+N6rrM8B3IYZWw0Tvge2iCAX790VzFabyEAm/VjNg==
+X-Received: by 2002:a05:600d:6512:20b0:4bd:972f:d351 with SMTP id 5b1f17b1804b1-4bd972fd753mr24223485e9.7.1797441553523;
+        Wed, 16 Dec 2026 09:19:13 -0800 (PST)
+Received: from localhost ([195.94.148.180])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfd2898sm142603475e9.12.2026.12.16.09.19.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 09:19:13 -0800 (PST)
+From: Andrea della Porta <andrea.porta@suse.com>
+X-Google-Original-From: Andrea della Porta <aporta@suse.de>
+Date: Wed, 16 Dec 2026 18:23:18 +0100
+To: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Andrea della Porta <andrea.porta@suse.com>,
+	linux-gpio@vger.kernel.org,
+	Ching-Chun Huang <jserv@ccns.ncku.edu.tw>,
+	Chia-Ping Tsai <chia7712@gmail.com>, yphbchou0911@gmail.com
+Subject: Re: [PATCH 0/2] pinctrl: rp1: Fix pin group name typos
+Message-ID: <ayLJBnpHX0em-C9q@apocalypse>
+References: <20261216152808.18902-1-cheng-yang.chou@linux.dev>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -61,107 +100,42 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 17:13:52 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216152808.18902-1-cheng-yang.chou@linux.dev>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] pinctrl: k230: k230_pinconf_set_param() returns -EINVAL in
-  default case
-- [Medium] pinctrl: k230: non-atomic RMW in k230_pinconf_set_param()
-  races GPIO req
-- [Low] pinctrl: k230: unsynchronized k230_pins[].drv_data writes across
-  paths
---
+Hi,
 
-commit 6e0692d8a05e2db8a3704b0fc70777a0a79f7da7
-Author: Ze Huang <huang.ze@linux.dev>
+On 23:28 Wed 16 Dec     , Cheng-Yang Chou wrote:
+> This series fix two pin group naming bugs.
+> 
+> - Patch 1 splits the accidentally merged "dpi_18bit" and
+>   "dpi_18bit_cpadhi" strings in rp1_func_names[].
+> - Patch 2 fixes the "gpio32" typo for "gpio23" in RP1_ALL_LEGACY_PINS.
 
-pinctrl: k230: Select GPIO mode when a line is requested
+Thanks for your submission!
 
-This commit adds gpio_request_enable and function_is_gpio callbacks to the
-K230 pinctrl driver so gpiolib requests select mux 0 with input and output
-buffers enabled, and returns -ENOTSUPP for PIN_CONFIG_PERSIST_STATE.
+Reviewed-by: Andrea della Porta <andrea.porta@suse.com>
 
-> diff --git a/drivers/pinctrl/pinctrl-k230.c b/drivers/pinctrl/pinctrl-k23=
-0.c
-> index 668bb3c4dfbdb..48e9fab6a8d7f 100644
-> --- a/drivers/pinctrl/pinctrl-k230.c
-> +++ b/drivers/pinctrl/pinctrl-k230.c
+Regards,
+Andrea
 
-[ ... ]
-
-> @@ -356,6 +357,8 @@ static int k230_pinconf_set_param(struct pinctrl_dev =
-*pctldev, unsigned int pin,
->  		else
->  			val &=3D ~K230_PC_SL;
->  		break;
-> +	case PIN_CONFIG_PERSIST_STATE:
-> +		return -ENOTSUPP;
->  	default:
->  		return -EINVAL;
->  	}
-
-[Severity: Medium]
-Should the default branch return -ENOTSUPP instead of special-casing only
-PIN_CONFIG_PERSIST_STATE?
-
-gpio-dwapb forwards configs through gpiochip_generic_config() into
-k230_pinconf_set_param().  gpiolib helpers like
-gpio_set_config_with_argument_optional() check for -ENOTSUPP to fall back or
-ignore unsupported configs, so returning -EINVAL breaks those paths.
-
-[ ... ]
-
-> +static int k230_gpio_request_enable(struct pinctrl_dev *pctldev,
-> +				    struct pinctrl_gpio_range *range,
-> +				    unsigned int pin)
-> +{
-> +	struct k230_pinctrl *info =3D pinctrl_dev_get_drvdata(pctldev);
-> +	int ret;
-> +
-> +	/* Select GPIO and let the GPIO controller drive direction. */
-> +	ret =3D regmap_update_bits(info->regmap_base, pin * 4,
-> +				 K230_PC_SEL | K230_PC_IE | K230_PC_OE,
-> +				 (K230_MUX_GPIO << K230_SHIFT_SEL) |
-> +				 K230_PC_IE | K230_PC_OE);
-
-[Severity: Medium]
-Can a concurrent k230_pinconf_set_param() overwrite the K230_PC_SEL,
-K230_PC_IE, and K230_PC_OE bits set here?
-
-With k230_function_is_gpio(), a GPIO-muxed pin can be requested via gpiolib
-while pinctrl_select_state() configures it.  pinconf_apply_setting() runs
-without pctldev->mutex, and k230_pinconf_set_param() does a separate
-regmap_read() and regmap_write():
-
-CPU0                                  CPU1
-pinctrl_select_state()
-  ...
-  k230_pinconf_set_param()
-    regmap_read(..., &val)
-                                      pinctrl_gpio_request()
-                                        k230_gpio_request_enable()
-                                          regmap_update_bits(...)
-    regmap_write(..., val)            <-- clobbers SEL/IE/OE
-
-That leaves the GPIO pin misconfigured.  Converting
-k230_pinconf_set_param() to regmap_update_bits() closes the window.
-
-> +	if (!ret)
-> +		k230_pins[pin].drv_data =3D NULL;
-
-[Severity: Low]
-Is this write to k230_pins[pin].drv_data racing with k230_set_mux()?
-
-k230_gpio_request_enable() holds pctldev->mutex, whereas
-pinctrl_commit_state() -> pinmux_enable_setting() calls k230_set_mux()
-without it.  With k230_function_is_gpio(), both paths can run concurrently
-on the same GPIO-muxed pin.
-
-The unsynchronized writes to k230_pins[pin].drv_data race with each other
-and with the plain read in k230_pinctrl_pin_dbg_show(), causing a KCSAN
-data race and potentially leaving a stale group pointer in debugfs output.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-zehuang-k2=
-30-b4-gpio-v2-0-e12d4ad43fe9@linux.dev?part=3D2
+> 
+> This series is based on linux-pinctrl, commit 36727e33dc6a.
+> 
+> Cheers,
+> Cheng-Yang
+> 
+> ---
+> Cheng-Yang Chou (2):
+>   pinctrl: rp1: Split the dpi_18bit group names
+>   pinctrl: rp1: Fix gpio23 typo in RP1_ALL_LEGACY_PINS
+> 
+>  drivers/pinctrl/pinctrl-rp1.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> 
+> base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+> -- 
+> 2.56.0
+> 
