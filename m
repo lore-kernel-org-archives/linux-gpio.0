@@ -1,57 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416716;
-	b=rYhPpqZxrA6ea7e/hp/Uqv37QIujvK0dzTHiKO1/RlT9bJVk6AGE9Wyj14qi9eK48oJz
-	 rFc10Ll3xqhcF5Dozl5XCrrWXxFA3O6LBlm5BVMq6BVt9P8ymnpk74hEIcxhiNZ6Dj4OB
-	 kEwjFxriPFxoDiK2UBxCl7tpz+pEU3ULcgrZlHlCRogJk1OqvvYnYczJKhYlCNQTAkhV9
-	 9OqXVE9+grjSfqhd0ReV+0ujf+GvMQctx9hTyYzJL0awZ58WgHqSV9f6CrpMSAFoOjaXF
-	 EyuN5CJA/LnAjdpwHcbqgJ27/jSqC+wNG8J+kn46KJrGCe3nWKjkhm2VV+cclIpwyVA==
+	t=1797416941;
+	b=YCC0UlCcdAz6NpZ6v7d+ixjSPnU466Er6j8YBdsL6LMV5QHNcKuW7eJ5SV1PCWC8L4ha
+	 A9bFfrTqTukfVVaPxV0wbSuRLvvR4LlvT57HVM4E2ik21yWSJlFGVccPYayxtAhxZLmnx
+	 aLPnxJLbA8fsKELWuYcWBjKDdU8Jf/SWT2NzsXpd5W1YyH433p96PkuritnOIPxV/+xGF
+	 TLTM3RXe7AxwMLuVpC/RjlIys7gEw4GrwuOgVuTnfBc0RoXCenuuvzf/1mc1LX+43I02b
+	 fOfn5HH4T7J9g1uT6y3aUeXXjELPMPz0fCtxlE7G42MvJZSOhwHRZtMp+Q4b89B1yJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416716;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=9mxm8+bzOTD3jtGejM+E/tJUrsYlUnqJrUwaC/niWcs=;
-	b=34zEFAsGRvLuDM8IDdC0i23tH2x3AXCbJFKrTeYXh+zhCT49n4qTyI0Whl04PKbjdTQI
-	 mJXzWjdP7W5UX/9grPjxyp5QKFLSkpXWXZ5YPHpN6hvFnAEwylcVXEogGQkx/IMRFZIhJ
-	 1uutDOhJAluZR1IF/M7kHHamiN2L8gZlvN+1Hr0P2NafIT/Wu5q4SbwWgC0nhaLhaswZc
-	 726DYa8fz2akpn07zfPu35ss/RqeoP29+cNh6rg4AgYmFYhF09Qw7dE8tKTWxw0wmuNUM
-	 bp/1JUEYBbr0HprM83k/vnIxLTkpSgpKKkXrzGwdEQS4Y4y9Qg06fbMb3EPgpknItkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416941;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer;
+	bh=QV7Dj1RsJn7qW2412Ho96o3a1UgPgGvavfBSwbwxT9U=;
+	b=fot1i3ISmEG+v7/kLq9SSZJo3GrHg80UdvaARmVe9QiWyYlyoH2WicinUHTq5viOMNfx
+	 SCcGt9TpO6SheB1NiU+zH0+pilrewweIA3j73v6N5fc2elhHAJG9r+HUDL0ljQCWuA7Ii
+	 1wEhTv+zAhs7OSjbhGlHVXoBe8hLXBMnPr3cId/RPCO/RDBsydVxkz0EpvcxCoGNGsqAR
+	 OVk8kv/Mt8vfVxhXKWgsftF7BjHs6ueed1ry09K/57PPiyERd8go3wYWT3+w5rVGOn5W8
+	 KYU+wQEXrkcibuTWp/m/uiFkzpBg53HzwqaTtuJdlDpLFBKY96ZX7914nWc9skUEOCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aI3qYrj3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BSS0d55s;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id DEB61606A33F;
-	Wed, 16 Dec 2026 10:25:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 486B9606A321;
+	Wed, 16 Dec 2026 10:29:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aI3qYrj3
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id DA8541F00936;
-	Wed, 16 Dec 2026 10:25:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BSS0d55s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 343E11F01562;
+	Wed, 16 Dec 2026 10:28:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797416716;
-	bh=9mxm8+bzOTD3jtGejM+E/tJUrsYlUnqJrUwaC/niWcs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=aI3qYrj34duZlYeGMiLliS0LpJLcabnUDCmjx9Ti4zoIRXq/rddDxGI1ZeFQOo3c2
-	 Gcr51OLAYPEl9Wof2Uqaqw/U/2qLSIMpFQAK3Ep0kURLE2HE1WSWSkPjJ34y5k2lXu
-	 t75OLc+OVPFeWTSe7uwJgaRyz840qZtjLVbr8URpnUA/aoCrHhdN7bxqD4ievJyVOB
-	 n9tb5CI1xf115zZd/jnYADo5VqWzQdpeKveQxOh9ltiRuBRCcQC+FcrKSqq0AbNBrZ
-	 i2eiwJvaOk+NzvD8mmNs8swg5rNQvI4bWV6K3D/ahjXUTOm/9XaO9CXkzNFa9B90hU
-	 gFf/rtA8htJlw==
-Date: Wed, 16 Dec 2026 11:25:12 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Linus Walleij <linusw@kernel.org>
-Cc: Pufan Jin <cyan2254650260@gmail.com>, 
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, Philipp Zabel <p.zabel@pengutronix.de>, 
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
-	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/6] gpiolib: add gpio_device_find_by_reference()
-Message-ID: <cfl2cqs3nz6fiprm5hgcpr3i7tvdrrpdepzooh2lmi4ldt4fm5@nvgtculwd7fq>
-References: <20261213185656.204894-1-cyan2254650260@gmail.com>
- <20261213185656.204894-2-cyan2254650260@gmail.com>
- <CAD++jL=fp+7C1_=Fy54E6S-OfS4LBojBFernhQ0_vJiyPXwUxg@mail.gmail.com>
+	s=k20260515; t=1797416940;
+	bh=QV7Dj1RsJn7qW2412Ho96o3a1UgPgGvavfBSwbwxT9U=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=BSS0d55sJhgl53qE3dUvn6WaRKKVfO4Dlz8oLFAMPy3cHqfqdSW5q1AZur73sXpGc
+	 NQzGChd/2CFQRFfTArGIYeXCOCopal8soKC10j0yacmNeT67clOas5wLvnXsWrKFQE
+	 4O1uUgYzE30YY2EDOPKOuXoAaifLaLGZ2l0tCO0W7OjEsKRyjV2rBPd+B3iU89Ph5h
+	 vA0EH8zQF0bDQeCf3yB/gAtcBVZ6CfJBYCe8N/CZ6XEqXrjIGswsTRHPS5uoQ2oFa8
+	 uoe6z54naFXfDJtFCQPdYIsq8yLr7kAImeZctI8TksL7szUWTQdIDxGLV83vSWTX/N
+	 SO6xB1b0NMRFA==
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -61,52 +49,38 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAD++jL=fp+7C1_=Fy54E6S-OfS4LBojBFernhQ0_vJiyPXwUxg@mail.gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 1/2] dt-bindings: pinctrl: document the Camano Top
+ Level Mode Multiplexer
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Aditya Choudhury <mail@inferno0230.in>
+Cc: Bartosz Golaszewski <brgl@kernel.org>, 
+ Bjorn Andersson <andersson@kernel.org>, Linus Walleij <linusw@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org, 
+ linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <20261214-camano-pinctrl-v2-1-bbc722e61a6b@inferno0230.in>
+References: <20261214-camano-pinctrl-v2-0-bbc722e61a6b@inferno0230.in>
+ <20261214-camano-pinctrl-v2-1-bbc722e61a6b@inferno0230.in>
+Date: Wed, 16 Dec 2026 11:28:57 +0100
+Message-Id: <179741693738.18224.8446064707963552177.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-On Wed, Dec 16, 2026 at 09:27:52AM +0100, Linus Walleij wrote:
-> Hi Pufan,
+On 2026-12-14 16:08 +0000, Aditya Choudhury wrote:
+> Document the Top Level Mode Multiplexer on the Camano Platform.
 > 
-> thanks for your patch!
+> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+> ---
+>  .../bindings/pinctrl/qcom,camano-tlmm.yaml         | 131 +++++++++++++++++++++
+>  1 file changed, 131 insertions(+)
 > 
-> On Sun, Dec 13, 2026 at 7:57 PM Pufan Jin <cyan2254650260@gmail.com> wrote:
-> 
-> > Consumers outside gpiolib such as the reset subsystem parse firmware
-> > GPIO reference properties and need the target gpio_device, chip-relative
-> > hardware offset, and Linux lookup flags. Doing this outside gpiolib
-> > cannot run a controller's of_xlate() callback or apply OF flag quirks
-> > and translation.
-> 
-> And that is good because the library provides encapsulation.
-> https://en.wikipedia.org/wiki/Encapsulation_(computer_programming)
-> 
-> > +++ b/include/linux/gpio/driver.h
-> > @@ -836,6 +836,11 @@ const char *gpio_device_get_label(struct gpio_device *gdev);
-> >
-> >  struct gpio_device *gpio_device_find_by_label(const char *label);
-> >  struct gpio_device *gpio_device_find_by_fwnode(const struct fwnode_handle *fwnode);
-> > +struct gpio_device *
-> > +gpio_device_find_by_reference(const struct fwnode_handle *fwnode,
-> > +                             const char *propname,
-> > +                             struct fwnode_reference_args *args,
-> > +                             unsigned int *offset, unsigned long *lflags);
-> 
-> What about no.
-> 
-> We need to find a way for gpiolib to either do what is required internally
-> or expose the desired functionality without exposing gpiolib internals.
-> 
-> This is just one big hack.
->
 
-Ha! I actually wasn't against this general direction. We do seem to need
-this translation outside of GPIOLIB and since calling of_xlate()
-directly would be that "breaking of encapsulation", I came up with this
-as the next best thing and suggested it under a previous version.
+Valid Sashiko review.
 
-Would you mind elaborating on why you think this is a bad idea and what
-your alternative suggestion is?
+Best regards,
+Krzysztof
 
-Bart
+-- 
+Krzysztof Kozlowski <krzk@kernel.org>
