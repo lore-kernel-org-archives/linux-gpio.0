@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410374;
-	b=Wzti2LGA8Ux9+GTIzALrLx7U8Xp98k9qWNqDOFtWQmdMQN0sMRtngmiSgq0xQ+AGInKj
-	 CYiiCkMdK7rueZvdgIx6OmD+Jzv2/9ujy+osAdz8qbcPViDK9aSSwcTfIBr0wdTlIcnf0
-	 JYTf/o6g8h7W94rHsiHjK6xlPv6r5R6SjMzuK+LDMCzAIVllM0bHQRk/6TG4d9rsA6j5a
-	 qGhmqXz+i3lYG4UhAnn2rptIgUySa+LxV2+eDVTTkY/LtKnCgSHed3Dct4pQng3k5VfHU
-	 6GmwvauNbALDSdW+3bMUE9gPgECmaVna6z7eZ6ShG8VqmpKY7OzpCFEjCBSz+a+fsSw==
+	t=1797410575;
+	b=Ibz863HQn+jRd3raAriMHelyOZxcKXbqJ+wPct294BjTuXDv6NrK9fyo3/FHz8O9RiBr
+	 0V6aMHfketDaHEagU/9a8+rYE7Qe4IpXc9dlJ+MPcvubDzwYpuR3PLjNOrXJZ+svS/CDb
+	 GYoB/WLE3fQ384Go2qTUAxW/gPzSASCCSC5uSu+4P13mFuJH8WfKI7qqXSniOEr/lCp4K
+	 1320h7qsyHWsQYzQPn8ovUd7PI8w28ZL7tFB6zdaAtOSGRlybZ6dXFmj1chTze6pVfwKe
+	 UD8i6mzmtQe1tFl0Z9/V4bW0PXG4TKyWJ2BFNN/0PbiPFcSf8XIbjUMwlXvBEYJT2SA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410374;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410575;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=K3X1GJ96WFDV6R22tasxFv2ROIzykijDOEtBeAg0ksg=;
-	b=oAPIqim6ivNB3nLz+rkRg7ntS5NMS3Aj8uxNFPFsJrknr9IRA4VSXqBzo1P/EJ+HfbGh
-	 PgBN7T4b4mi5LsFYwU5KV2t/04c44LKKrTDGGe4d3pYqmgQ3OivbyUSiW+kg1t/YXCF4E
-	 h0FEY6pYggMwcqdkZDCibFJZtXnJdMoWoqrHH74/y4CeDoFKXhhIzpNuEHObf6AZGCnk4
-	 UTsksk8G8qryFZbCmPNMwiH8ECuO8gLdlJunqC9B30lBnLhGfvOZQ5zVUimz3lnuPkkLS
-	 fMQnalMYVEc1Zs8JHgLQs1rIKEW7XnI1HfLFQwWFTbk0kPnUM6t5ULIhcWQ0DIT/hPg==
+	bh=E2Pyn8+E78k1GNScbgCj0KBcBe8Ynlp55Ouc0J1LDXc=;
+	b=P2RDIO+oMRVbJFY2uM8NS+kGbHUmJaOR79wyskOnWG9Skub5yPyviZwseIIUkB2Sss1L
+	 M7P0wGDAc0ZG8+2fDBAdKgj68dFPLChqKErI9ywElNAW9pEpYjGcWeEdt8nXzoT6oTEyL
+	 83XOsBlDvE+d+hl9pE5VrhzCg7lDmfWEjoBBWGKLhXA7QeUZtLt0X+7D1mDa5Do+0MWbg
+	 5PjycydyxnVkwNE78+PB5MYWPDOfFdZLfo9kACiWvR588UpLclw+TPYIWp+fM+G52n0KS
+	 QpLZgIilrXLMBGSetHiMUu83TuztJ/05gTdJys/51m+zoZWHgNFx6YeNnw4If74vQOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ANs17sI0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MhVm96Ik;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1F00606A32F
-	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 08:39:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E53F9606A321
+	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 08:42:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ANs17sI0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6712D1F01562
-	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 08:39:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MhVm96Ik
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97DB61F01568
+	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 08:42:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797410374;
-	bh=K3X1GJ96WFDV6R22tasxFv2ROIzykijDOEtBeAg0ksg=;
+	s=k20260515; t=1797410574;
+	bh=E2Pyn8+E78k1GNScbgCj0KBcBe8Ynlp55Ouc0J1LDXc=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=ANs17sI0hkkau+huwfCAku3Mgmx2W8mTcNnl+59UJTeQw2//UuyAOc/KdosWpJpNQ
-	 bItAeSCKICpbwrEDmNiYGJzxpwhsPMZu7BqLF5YvBSehIbt14XXzaGJvfmL6EoQV/6
-	 ySi9q4pE1mmQT5F1Lj4qP+GcOkEVzNNkleZoIpPwnZliXsvd11TQm0tfarTUfI6ppz
-	 qirglJ0dyUqBVwIQMNeNKAJ5TmfEh8ewu9e6lmiJLGOLQqjVx5hApOPcPTsBI8vzKa
-	 usSFDWo9TZPgw2asf/Tub8InXKwo3MT3ska0R0hHHvdki7+K8zhQ44324QRPL0+rXn
-	 HfDJyt6ToBUJw==
-Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c0a520df2eso1156400e87.0
-        for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 00:39:34 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFasXzsZCqkpEhZaq9mpCq1Lu2aHDrcnvUKuHcOrIBIIqD6GtshiL4+3IaHr9yRMxtZppxzis8bvS5p@vger.kernel.org
-X-Gm-Message-State: AB4q+uGtvyVoNDNNfUXleQfJzoxZ3+9Xb632IKlLJDftC37ffLEJWHv1
-	IH+FSm7NLqAozTQjwf6dbafqGAZRIVkdQJ5W4WMJoCHn6v2ZN/hsmRaYayUstEFUGPtZlj9863k
-	W9bIbUInfWEzYrVdpH7rTf2cGF7ocHhg=
-X-Received: by 2002:a05:6512:b92:b0:5c3:a4f0:a71f with SMTP id
- 2adb3069b0e04-5c54dbc58b1mr387007e87.9.1797410373234; Wed, 16 Dec 2026
- 00:39:33 -0800 (PST)
+	b=MhVm96IkNm5C0TKXb+AkVYRmYmGJp7Y0LJQ3D/0WdU3eLmpWPzizONx521onugbD7
+	 +C51CJS/IUBpeqhFQAZ9dCN1VAlbxGtez/IK2qqh2x+VyWia9sab/loKwTrVfk1m9Q
+	 YeJOAuv6HfRu3JKvk31vQPDzbD3I8tiZxpC5rMdN3GZ8tbvQsKFXcJ/9AdBXO8luSP
+	 PPYOAFVWzqlg9qU10r0znoL8iOOcmjJoLL1CfVm1G1xk1Nkw9GrMoVwgIWlpzHm4+r
+	 9CZL/4q+D0L5iYC/FZL0oYYK6CY6cpAKILMUdZoWuJiG1bfedBzALimnvnFHmZHz6g
+	 i23mzfphe5oWg==
+Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3b532103594so13514981fa.3
+        for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 00:42:54 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErE2lIRbaYY4SjTzsD7f6PcXyX0UWdRtdhrfKZ7sMU5cGXxwSLFlXJiYjEUzmdrgxWy3Rit5XjvbabwB@vger.kernel.org
+X-Gm-Message-State: AB4q+uFrRqrr1XJyHWqGbaGQDLN/IimrHM8W9MA2D4rme8y/mO8aqfGz
+	ik73m7Yhshenw6k8KAjAidqxdlLlNXca0dLiSNAvfi14wiT/OufKTw/6ShHNMCCE2gAmZ3GGk/J
+	2ZktEZ2JaLFOjJ+NtJ8nYhSk6tKSx1rA=
+X-Received: by 2002:a05:651c:a163:b0:3b0:4980:a11b with SMTP id
+ 38308e7fff4ca-3ba0b0ce815mr3686161fa.28.1797410573444; Wed, 16 Dec 2026
+ 00:42:53 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,49 +59,49 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214093925.367529-1-mwalle@kernel.org> <20261214093925.367529-4-mwalle@kernel.org>
- <sashiko-outbox-268232@kernel.org>
-In-Reply-To: <sashiko-outbox-268232@kernel.org>
+References: <20261210135627.1031-1-laurentiumihalcea111@gmail.com> <20261210135627.1031-2-laurentiumihalcea111@gmail.com>
+In-Reply-To: <20261210135627.1031-2-laurentiumihalcea111@gmail.com>
 From: Linus Walleij <linusw@kernel.org>
-Date: Wed, 16 Dec 2026 09:39:20 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkUN34ObJ=DhF1gbpaG3xt3qOZtx8PtyJrG1u08p3R=Og@mail.gmail.com>
-X-Gm-Features: Aa3M54oxKARIk5F67hj0CKbhkaOU9ZP4MMNFRswkQ9lprmlhKnr_QTtJEC0aZ0k
-Message-ID: <CAD++jLkUN34ObJ=DhF1gbpaG3xt3qOZtx8PtyJrG1u08p3R=Og@mail.gmail.com>
-Subject: Re: [PATCH v4 03/14] gpio: regmap: add callbacks to handle IRQ domains
-To: sashiko-reviews@lists.linux.dev
-Cc: Michael Walle <mwalle@kernel.org>, linux-gpio@vger.kernel.org
+Date: Wed, 16 Dec 2026 09:42:40 +0100
+X-Gmail-Original-Message-ID: <CAD++jLk1mC3A-dk7QVqb8fLhiGVewJSAOKzgBsDV0R2nUiKuvQ@mail.gmail.com>
+X-Gm-Features: Aa3M54rAuJ998Z3R9yMWYGkaB-CAI42YY1r7W8W4TZafMrjZ0eZirzA4beamNN0
+Message-ID: <CAD++jLk1mC3A-dk7QVqb8fLhiGVewJSAOKzgBsDV0R2nUiKuvQ@mail.gmail.com>
+Subject: Re: [PATCH v2 1/2] ASoC: wm8962: implement GPIO .get/.direction_input callbacks
+To: Laurentiu Mihalcea <laurentiumihalcea111@gmail.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+	Bartosz Golaszewski <brgl@kernel.org>, Charles Keepax <ckeepax@opensource.cirrus.com>, 
+	Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>, elena.popa@nxp.com, cosmin.stoica@nxp.com, 
+	patches@opensource.cirrus.com, linux-sound@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Michael,
+On Thu, Dec 10, 2026 at 2:58=E2=80=AFPM Laurentiu Mihalcea
+<laurentiumihalcea111@gmail.com> wrote:
 
-On Mon, Dec 14, 2026 at 10:54=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
+> From: Laurentiu Mihalcea <laurentiu.mihalcea@nxp.com>
+>
+> The WM8962 codec provides two GPIO pins: GPIO5 and GPIO6, which can be
+> used as inputs. Implement the GPIO .get callback to allow consumers to
+> make use of them. Also implement the .direction_input callback to allow
+> consumers to set the pin's GPIO function and direction to input using the
+> GPIO API (instead of gpio-cfg).
+>
+> One important detail to remember is that the .get callback will not
+> function correctly if the input pins have debouncing enabled and DBCLK
+> is not enabled. In particular, for MR-NAVQ95 where GPIO5 is used for
+> headphone detection (LOW =3D unplugged, HIGH =3D plugged), what would hap=
+pen
+> is the get() function would always return 0 even if the headphones were
+> plugged in. This would happen whenever DBCLK wasn't enabled (or, rather,
+> when SYSCLK wasn't enabled since DBCLK should be enabled automatically).
+>
+> We might be able to get around the aforementioned limitation by force
+> enabling SYSCLK before reading the pin's state. See TODO from the code.
+>
+> Signed-off-by: Laurentiu Mihalcea <laurentiu.mihalcea@nxp.com>
 
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] gpio: regmap: UAF of gpio_device in remove_irq_domain()
->   teardown order
-(...)
-> CPU0                            CPU1
-> gpio_regmap_unregister()
->   gpiochip_remove()
->     gpiochip_irqchip_remove()
->       (external domain kept)
->     gpio_device_put(gdev)
->       gpiodev_release()
->         kfree(gdev)
->                                 request_irq()
->                                   gpio_regmap_reqres_irq()
->                                     gpiochip_reqres_irq()
->                                       gc->gpiodev->owner  <-- use-after-f=
-ree
->   gpio->remove_irq_domain()
-
-I suppose this is how Sashiko tell us about all data races so we no
-longer need to rewrite the kernel in Rust, we have Sashiko as
-borrow checker instead.
-
-I guess look into it...
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
 Yours,
 Linus Walleij
