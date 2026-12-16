@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797451842;
-	b=zRa6sniEuWtBWSEDqTowAiOWDKqdV/Ekm3vNIAix+sUIARdRVp6iH1uZK/nP4j6moQU5
-	 v0ai3Av+gyAlSlAiJXPK6CntHVqUBgEkczY7X2TE2wT9nvmrWceWHWm8dpnc19ewsa8GP
-	 S+99crfqsjRmBm6W5OvLdThtU50AV6DrwRLHo9jHnDrgfVo+aFPKtjTRzzZTNMBA5pscw
-	 w4paDHp+bR9oPs+A5n3smRrDgxrHX+nkPOTkIxSjZjYPbcRl9+IyCedjS0e+yU7OTJ4ZH
-	 FTzdG/XvvNYS0BpT0LNrvgVXD2YMQLyDQWhkh57vStfULcPRQ3E6gYeKQSQ5j3qwz0Q==
+	t=1797454484;
+	b=08MaEDurOMggnhwA+3IllAM+15Tjs76dD4mc4W2kM3TLq20h6AhLBU5GULARKsR9ajbo
+	 VE0PE8pu2EtguwNcFBCPWEFhPSSMYCTTOq/nou7foIxxiKeZLzYgdl5ZTuyvoELSOiqjT
+	 H4N2jos5wpC6HbVBjHO+i65ZNT2dOIAOD+6ki3JichuNDFe6imIHiFVr/IcCv2BSeLVPS
+	 D5ymHcOUbsqlLuMv8JNaYPN0c9MvPJdBeegLs/maSGN++xzyOkTlf0GgKRzFGX4AH/0u+
+	 uz5/8y6ZcTqQZ6I+vWXwID8jSHltkMMsKE0foKLE1uRS8gKoMSnrOa52RePUjS3yw7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797451842;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=uS6rDWln8WtyXF3R/QFtgf//qrskwmh9hzFureS/Fw8=;
-	b=FQOlgXKRf2EvIg80wRrI72f+b/qFPM/+Uohu4bMOERNLycBsZudFA4w8JPlSiFokooy1
-	 VjuazTGcZQSCsUz862XydaCrJQRsiU0migb8ohHucbhknvKLmmmOx5i7FMTBGF9XjJQ8H
-	 5XmdZ/F53Kw6KSHZusuL/LE0IgS28lJTeC3fsO2FnqI6XOWQ8Dy14XCQUpw4q4IIUPaGe
-	 vVnbEJR973xlv0V1BRpcM/pDWvqNTzIh6X/N3loxjWxFub+tBYMtvv7OvSJZSWtPoAxRl
-	 9PRje7CwDzyVkccZ2GwnqPOa+gxBAlmKh76wOEaRXS1afKaH65YxbDC4b7iXe5EIYsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797454484;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=HltkopEr+UT0TQXvV/R8WRCEu33GxVuoEQndYgsVpdo=;
+	b=c2ZtcBHTng4+ixw9hxOeKElz+WUK++gbB2yy6GFwHKqXHAqeNBdi589iDFfzfcBVE+r+
+	 yz+w+5XHd5+OP254iVClqlNLh6DK6hHPp1ERjmuXA6MtP6VfD/2E9i71Hl4apQHJnlk4h
+	 yttDMU49P9KUNaeFCBRgB3lcaBhu+ZHVQ17ev8eO8xUbJhOrIVVsVx/dO5s+MRWLm59JC
+	 t06tA6n9IRjoPpLJcqJ370gblXKzThqPsDzNh93ID58bWVQqJoIR39j0Wy8kWBluMadXB
+	 FfOFzHC25cVTNtI3rrQNpqLSPh2kac6qXefV1eMPWbftctYRLyqTZhrLo4/LfjOqCsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gGsGIMyw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IXfVwVMP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66BA5606A32D;
-	Wed, 16 Dec 2026 20:10:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AEF5606A33A
+	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 20:54:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gGsGIMyw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D0B21F00936;
-	Wed, 16 Dec 2026 20:10:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IXfVwVMP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46B901F00936
+	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 20:54:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797451842;
-	bh=uS6rDWln8WtyXF3R/QFtgf//qrskwmh9hzFureS/Fw8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gGsGIMywQssA1mKGlB8BIjhe7n5wiLSZV59u2zh07o+7Os8ZXfBmjKZYekQhEpbXf
-	 FoBRhAw8lmYH0sayeNEmhn5WvxlQSohdF1Ek4KQxKsjx65kndqwIKYf8DJfEZggrpI
-	 GA9J/T9IV1iLQXN3leczmTDiM/WzfQLPRWENSsNhepTu3abPBWOuu3h37XCjnkhKaD
-	 sCP2t6d5hssmSI49JcDGTmj/+gyJFtU45HgjjMIRBI5AToEozPvYzAqn3GQ6XQVKwt
-	 PNcVyQbyiYp8tq4oecINq8t+OIJbxK2lAGChUPup5Vxklnk/l6uUanDbekl9MiNc7W
-	 iQVudjoPiK9Cw==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Asmaa Mnebhi <asmaa@nvidia.com>,
-	linux-gpio@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v4 1/2] gpio: mlxbf2: Embed context save registers to prevent suspend NULL dereference
-Date: Wed, 16 Dec 2026 20:10:19 +0000
-Message-ID: <20261216201030.3124056-2-lee@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-In-Reply-To: <20261216201030.3124056-1-lee@kernel.org>
-References: <20261216201030.3124056-1-lee@kernel.org>
+	s=k20260515; t=1797454484;
+	bh=HltkopEr+UT0TQXvV/R8WRCEu33GxVuoEQndYgsVpdo=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=IXfVwVMPhE8pvowQdbX7RGHyq5/pA6fySXY0W1xD1WS006eEZSgCVWs5jsiMVYJHh
+	 Xf2yXz5ySDayXZqqHIkBe8PgFUNgLLRsHM6Q/o+H8bNS5VlGBcFe+TW5xhbVbPru+X
+	 9d/LAkyUYB/olEUw+tESoRBmDlh/9HpE7x6FLm6u+BbSdKMlDonJ6yKdo7s0yX99Il
+	 chdjms4xz5MbZUK4+xBqz3GePMZ0uaaSd7ecq9rdZ5tdXRpLJdyXqoKPIYxObR/YMF
+	 8XZR0qZFpNQ/6cMUFkLteSqnfR5bw00B9wIZp8Yy7+QlAF/pNnStWw10RfNgBpi5J0
+	 bLay5ttj3iN9Q==
+Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c3a13bd8d7so1709859e87.0
+        for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 12:54:44 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEU1U+/tIJNrqL62V0JlZUnLkB52UWcov58ob7Bv/NM4v3nH5idpfQTNxmOfVqY3/JAroblCERx6ssU@vger.kernel.org
+X-Gm-Message-State: AB4q+uFKrUNJqnLYam0yXLVG/dL0fGHg+JJER9CmbHHJ13QCY+A5jot+
+	Qk64fdxSJLcakOxFUEQ6mrcdFWsu1nR9hGPCcVJlJJKoGy+++pmETkXeODb+nsMRknS6Mp/2jph
+	pxYKLZdzAIMzXW0Bb4O4TzKgl5LBSobc=
+X-Received: by 2002:ac2:5bd2:0:b0:5c3:a2ad:7455 with SMTP id
+ 2adb3069b0e04-5c54bee07ffmr825011e87.31.1797454483099; Wed, 16 Dec 2026
+ 12:54:43 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -62,79 +59,60 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261213185656.204894-1-cyan2254650260@gmail.com>
+ <20261213185656.204894-2-cyan2254650260@gmail.com> <CAD++jL=fp+7C1_=Fy54E6S-OfS4LBojBFernhQ0_vJiyPXwUxg@mail.gmail.com>
+ <cfl2cqs3nz6fiprm5hgcpr3i7tvdrrpdepzooh2lmi4ldt4fm5@nvgtculwd7fq>
+In-Reply-To: <cfl2cqs3nz6fiprm5hgcpr3i7tvdrrpdepzooh2lmi4ldt4fm5@nvgtculwd7fq>
+From: Linus Walleij <linusw@kernel.org>
+Date: Wed, 16 Dec 2026 21:54:30 +0100
+X-Gmail-Original-Message-ID: <CAD++jL=5hZ==Nff0eGmk3ri8+oubZF+ZVXs7pnxG6un9iH+tKg@mail.gmail.com>
+X-Gm-Features: Aa3M54piq0oBTrUrbX2BVVvVEJYXlw95o7KiaNgAWuuf1XVByuU9sVtw7WvGC_4
+Message-ID: <CAD++jL=5hZ==Nff0eGmk3ri8+oubZF+ZVXs7pnxG6un9iH+tKg@mail.gmail.com>
+Subject: Re: [PATCH v3 1/6] gpiolib: add gpio_device_find_by_reference()
+To: Bartosz Golaszewski <brgl@kernel.org>
+Cc: Pufan Jin <cyan2254650260@gmail.com>, 
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+	Krzysztof Kozlowski <krzk@kernel.org>, linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-struct mlxbf2_gpio_context declares csave_regs as a pointer that is
-never allocated during probe.  Both mlxbf2_gpio_suspend() and
-mlxbf2_gpio_resume() unconditionally dereference gs->csave_regs,
-causing a NULL pointer dereference on system suspend.
+On Wed, Dec 16, 2026 at 11:25=E2=80=AFAM Bartosz Golaszewski <brgl@kernel.o=
+rg> wrote:
 
-Embed struct mlxbf2_gpio_context_save_regs directly inside struct
-mlxbf2_gpio_context.
+> > What about no.
+> >
+> > We need to find a way for gpiolib to either do what is required interna=
+lly
+> > or expose the desired functionality without exposing gpiolib internals.
+> >
+> > This is just one big hack.
+> >
+>
+> Ha! I actually wasn't against this general direction. We do seem to need
+> this translation outside of GPIOLIB and since calling of_xlate()
+> directly would be that "breaking of encapsulation", I came up with this
+> as the next best thing and suggested it under a previous version.
+>
+> Would you mind elaborating on why you think this is a bad idea and what
+> your alternative suggestion is?
 
-Fixes: bc0ae0e737f5 ("gpio: add driver for Mellanox BlueField 2 GPIO controller")
-Closes: https://sashiko.dev/#/bug/linux-a27fa304-ac63-43b1-94b8-0b30e7a2e1bc
-Cc: stable@vger.kernel.org
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Reviewed-by: Asmaa Mnebhi <asmaa@nvidia.com>
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+I looked over the patch series and admittedly I didn't have the whole
+picture, I was just looking at this one patch.
 
-v3 => v4:
- - Fold Reviewed-by from Asmaa Mnebhi alongside Linus Walleij
- - Unchanged functionally (Sashiko's YU_ARM_GPIO_LOCK note is a
-   pre-existing issue from bc0ae0e737f5 separate from this NULL
-   dereference fix)
+As a whole, I have to admit that the kernel (and gpiolib) is a better
+place after the patch series than before.
 
-v2 => v3:
- - Fold Reviewed-by from Linus Walleij
- - Rebase onto latest linux-next
+I guess because "it should never have been done like this to begin
+with" (in the reset subsystem) which is kind of a pointless remark
+and I understand that.
 
-v1 => v2:
- - Rebase onto next-20261207 (no functional change)
+I do share Dmitry's objections on patch 2 as well, I hope we can
+do something more elegand there.
 
- drivers/gpio/gpio-mlxbf2.c | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
+I just want to pull in all OF/fwnode etc parsing into gpiolib and not
+have hacks like what exists in reset around, and this is a step in
+that direction, so I guess I'm OK with it and stop bickering.
 
-diff --git a/drivers/gpio/gpio-mlxbf2.c b/drivers/gpio/gpio-mlxbf2.c
-index c9e08a7c5eba..9c772ebf0514 100644
---- a/drivers/gpio/gpio-mlxbf2.c
-+++ b/drivers/gpio/gpio-mlxbf2.c
-@@ -72,7 +72,7 @@ struct mlxbf2_gpio_context {
- 	void __iomem *gpio_io;
- 	struct device *dev;
- 
--	struct mlxbf2_gpio_context_save_regs *csave_regs;
-+	struct mlxbf2_gpio_context_save_regs csave_regs;
- };
- 
- /* BlueField-2 gpio shared structure. */
-@@ -440,10 +440,8 @@ static int mlxbf2_gpio_suspend(struct device *dev)
- {
- 	struct mlxbf2_gpio_context *gs = dev_get_drvdata(dev);
- 
--	gs->csave_regs->gpio_mode0 = readl(gs->gpio_io +
--		YU_GPIO_MODE0);
--	gs->csave_regs->gpio_mode1 = readl(gs->gpio_io +
--		YU_GPIO_MODE1);
-+	gs->csave_regs.gpio_mode0 = readl(gs->gpio_io + YU_GPIO_MODE0);
-+	gs->csave_regs.gpio_mode1 = readl(gs->gpio_io + YU_GPIO_MODE1);
- 
- 	return 0;
- }
-@@ -452,10 +450,8 @@ static int mlxbf2_gpio_resume(struct device *dev)
- {
- 	struct mlxbf2_gpio_context *gs = dev_get_drvdata(dev);
- 
--	writel(gs->csave_regs->gpio_mode0, gs->gpio_io +
--		YU_GPIO_MODE0);
--	writel(gs->csave_regs->gpio_mode1, gs->gpio_io +
--		YU_GPIO_MODE1);
-+	writel(gs->csave_regs.gpio_mode0, gs->gpio_io + YU_GPIO_MODE0);
-+	writel(gs->csave_regs.gpio_mode1, gs->gpio_io + YU_GPIO_MODE1);
- 
- 	return 0;
- }
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
-
+Yours,
+Linus Walleij
