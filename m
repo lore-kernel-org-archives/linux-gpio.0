@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440892;
-	b=DkfHyM8tpKx+cJElNTUuxS+yv/g2UA69MxMbtazvm1tH8uB/YsEI2WHT2kRh9zopWzFZ
-	 R7lsIqyRdcx+W78EvNgNJ5nLIvUqlX878CMBEKz6/yPOk42itk33sZWC7vSsERREjlSHv
-	 9bTeToeteaQoQEGE18h8EoYxmwvBE6DC2C8PtVWPyaG1G8qM6e0drWCZ9JQhCsd+sQl/Q
-	 +6WhHcfIZtcRcGrwtWU+owPU7erfzIG99bExZnTxuOq6zYhCT6FqIux0C8UqJqGrl8i3T
-	 GrjJrf9WuIsClfyG4H0ypZ4qMVRBw3IAZPVxsukj2a+fCmafpJt1MztByfVQ/O/jQmw==
+	t=1797441053;
+	b=kMvXUVh+QDIYkOfJFQfmXxKSP3YX/STbsL/8jZ5vu6OBF7L4sO+6TWWrxCzE89hlfKKW
+	 ikS5JZJkbkHtuStYtDxrkF+c38qWrthn9MZRCekSW1IpTUSSxi3WKHaEETpdN3kkx7oVC
+	 AxnMHEck6QWRoRFTQ3+dqMw3F/cVYmu3ots4whUNthI/69RQppEkWH76YH+5IAsItaB4C
+	 8vWMqWARGgVA0O3Pb9evnm7DyBpgSZmcT9D8jzuQ7qYZbyuUGyPoODPs6a1Wxyd3j0iWl
+	 oS3m/7cPjV8d//+mV5VD4yUwA/GogWmsWXh3xm9jLYGm5h0usun/kNmw2w0rN7JzBgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440892;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441053;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=spRckRdFmE2LzZ344hWNsygbUt4kYduZQda0vxVsRwI=;
-	b=yQZbypAKokGF2/VSvA1b8wh4bCe/Sja7hy3o5t9MUimSlNRxI8jQonnVqQbq1J5oTcFh
-	 u5PjvXYjP1YZifX7HTUMiQUEXaA1kjn4KBm+3AVvcsGnTvzP3Wz+ogcL6Y9RKpTLi0HEj
-	 YHLepW0/F6cilJkXZJ8p6NPcqQPDgKi5lRm5tSx1xGqEoMkUXHbWxmY0PcDJHNnw/1L79
-	 IJufT88WeHgXw4wFxBhlix+BYEEqG0DioNZogJv5IMhnNGTMg5hLMoUoIWTFBiUGt0PVA
-	 FRmu5a/zsvoKfbt6wiWvGmhCa5c3U9JZQPHo/wen+Oyzn6tfw3GJXLFQJIo8ESTiQ4Q==
+	bh=Go9u9PIaVT9/7VWd79GQBCNkC0terJuI/erWB2Xd5bo=;
+	b=nPJEWApAhrwctjE/HARKFWC+aoTXyRPuDEExBo0xQAQD6KTZXHY+eiqYFWd5ooioG4vg
+	 CxeQr0l66FVToq/w3ocUnOKw1FAu601GPURkSXh2MDcX5aejhyuhtwvMmwSjApG5K3DmY
+	 RStK0RutomBWI8+UE7SmKGEoh/+9LpAC1yXG/l2CzX4zW1LoHQnGUJNZ9cODhQGxTj+2j
+	 d2MsIxA+QexF8yTciu3ywRNidUhTBFrb+mP+u0m7BOMXODhtWjfIZTojyrc9tmOYInpDN
+	 VgTs9H4oxq3pgeQD2pWfIEyYcfKPrK+FrmE3CSbjm7MhUMJggNERPwsGWXhh2awIaaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NhTX8s6w;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1wq0BA4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2D6F606A32E;
-	Wed, 16 Dec 2026 17:08:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3FB2606A31D;
+	Wed, 16 Dec 2026 17:10:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NhTX8s6w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C1301F01569;
-	Wed, 16 Dec 2026 17:08:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1wq0BA4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 695741F01569;
+	Wed, 16 Dec 2026 17:10:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797440892;
-	bh=spRckRdFmE2LzZ344hWNsygbUt4kYduZQda0vxVsRwI=;
+	s=k20260515; t=1797441053;
+	bh=Go9u9PIaVT9/7VWd79GQBCNkC0terJuI/erWB2Xd5bo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NhTX8s6wTk6TjYJyBc3N7NVMGwa4755AtWptrJXukssVDbH3Eg3S4+NaYLOE/vRyK
-	 kgfenKo+uC+aHPeajZqNUfP0YGEp5KvSNNEbgdAZRmVE/kWUOTxo30UossbWRRQWej
-	 as2GNBLk5XX46OSfG46hpZ1m27eLOcI8U4HAF6aAJqh71rd6YX60J+yVF2GB4FzGjp
-	 giHflsWi96pH/riLpDlVhe3ePp8SdXCpyL55OH4+aaFabHmn5pqpnxvlwTWaacdWlm
-	 K+Q29Z9UG1/crQqGFDKO0nqmi+m0ON2KgUMuvRO24ouchL2ap+oMe/QRdV8QtzPmwc
-	 qQDGkyxpPdQyg==
-Message-ID: <sashiko-outbox-273565@kernel.org>
+	b=o1wq0BA4Wg4Msf8dMFrOpo+tKT3zFijG+TGPm8ZJOYHEjyH5U3N8MJFCWaZ/r5K0f
+	 2xM5q9LuYLOPnlFGs0C+3S/MyUGmUdnI54gVUCHhnjfPFCllct9VCbOWNeTyu/1rMS
+	 sPAteWkgRXadOu9P1OUxhZGRfKMMW5xyoYBFIofBjrj1Vk/ulo7vcGdeq3We7ZuZq1
+	 usyDMwehdqgrfQNHAXJYaSjbDIY8/+zfkiET/jHH3xO107jhL8AdEQT6IwnZ9PJ08H
+	 +o6tt0tm4IUZsvrF/Awsnmr3BJQae7ZtVfaiM1HE85N0YUq1TmGsc3i9+E/f1xmuxk
+	 EVLbQje8NDmOQ==
+Message-ID: <sashiko-outbox-273571@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/4] dt-bindings: gpio: dw-apb: Add Canaan K230
- compatible
+Subject: Re: [PATCH v2 1/4] dt-bindings: pinctrl: canaan,k230: Require the
+ APB clock
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ze Huang" <huang.ze@linux.dev>
 Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261217-zehuang-k230-b4-gpio-v2-1-e12d4ad43fe9@linux.dev>
-References: <20261217-zehuang-k230-b4-gpio-v2-0-e12d4ad43fe9@linux.dev>
- <20261217-zehuang-k230-b4-gpio-v2-1-e12d4ad43fe9@linux.dev>
+In-Reply-To: <20261217-zehuang-k230-b4-pinctrl-iomux-clk-v2-1-c22810a91272@linux.dev>
+References: <20261217-zehuang-k230-b4-pinctrl-iomux-clk-v2-0-c22810a91272@linux.dev>
+ <20261217-zehuang-k230-b4-pinctrl-iomux-clk-v2-1-c22810a91272@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
@@ -61,60 +61,70 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 17:08:11 +0000
+Date: Wed, 16 Dec 2026 17:10:53 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] dt-bindings: gpio: canaan,k230-gpio cannot describe both K230
-  GPIO resets
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] dt-bindings: pinctrl: requiring clocks breaks K230 DT ABI
+  compatibility
+- [Low] dt-bindings: pinctrl: Fixes tag predates canaan,k230-clk.h
+  header
 --
 
-commit ce4c808c91c2fdd5eb5d7f4567a9825f602765c6
+commit 3fa2da2e8188f6ae70f3903a698d033849b71c28
 Author: Ze Huang <huang.ze@linux.dev>
 
-dt-bindings: gpio: dw-apb: Add Canaan K230 compatible
-
-This patch adds the canaan,k230-gpio compatible string to the Synopsys
-DesignWare APB GPIO binding with snps,dw-apb-gpio as a fallback.
-
-> diff --git a/Documentation/devicetree/bindings/gpio/snps,dw-apb-gpio.yaml=
- b/Documentation/devicetree/bindings/gpio/snps,dw-apb-gpio.yaml
-> index 55069533f6d91..a93d1b9ae1a62 100644
-> --- a/Documentation/devicetree/bindings/gpio/snps,dw-apb-gpio.yaml
-> +++ b/Documentation/devicetree/bindings/gpio/snps,dw-apb-gpio.yaml
-> @@ -20,7 +20,12 @@ properties:
->      pattern: "^gpio@[0-9a-f]+$"
+> dt-bindings: pinctrl: canaan,k230: Require the APB clock
 >
->    compatible:
-> -    const: snps,dw-apb-gpio
-> +    oneOf:
-> +      - const: snps,dw-apb-gpio
-> +      - items:
-> +          - enum:
-> +              - canaan,k230-gpio
-> +          - const: snps,dw-apb-gpio
+> The K230 IOMUX registers cannot be accessed with the APB clock gated.
+> Require the clock in the binding so DTs describe the hardware
+> dependency.
 >
->    "#address-cells":
->      const: 1
+> Fixes: 561f3e9d21a1 ("dt-bindings: pinctrl: Add support for canaan,k230 S=
+oC")
+> Signed-off-by: Ze Huang <huang.ze@linux.dev>
+
+[Severity: Low]
+Should the Fixes tag pointing to 561f3e9d21a1 ("dt-bindings: pinctrl: Add
+support for canaan,k230 SoC") be dropped?
+
+The updated example includes dt-bindings/clock/canaan,k230-clk.h and
+K230_SYSCTL_IOMUX_APB_GATE, added in 44730eac1778 ("dt-bindings: clock: Add
+Canaan K230 clock controller").  Backporting this patch to trees without
+that commit will fail make dt_binding_check on the missing header.
+
+> diff --git a/Documentation/devicetree/bindings/pinctrl/canaan,k230-pinctr=
+l.yaml b/Documentation/devicetree/bindings/pinctrl/canaan,k230-pinctrl.yaml
+> index 0b462eb6dfe16..ffc3a8e148b67 100644
+> --- a/Documentation/devicetree/bindings/pinctrl/canaan,k230-pinctrl.yaml
+> +++ b/Documentation/devicetree/bindings/pinctrl/canaan,k230-pinctrl.yaml
+
+[ ... ]
+
+> @@ -103,14 +107,18 @@ patternProperties:
+>  required:
+>    - compatible
+>    - reg
+> +  - clocks
 
 [Severity: Medium]
-Should this binding allow both Canaan K230 GPIO reset lines for
-canaan,k230-gpio?
+Does adding clocks to required break DT ABI compatibility for existing K230
+DTBs?
 
-include/dt-bindings/reset/canaan,k230-rst.h and drivers/reset/reset-k230.c
-define two independent GPIO resets, RST_GPIO_APB and RST_GPIO_DB, matching
-the bus and db clock domains.
+The canaan,k230-pinctrl binding has been published since 561f3e9d21a1
+("dt-bindings: pinctrl: Add support for canaan,k230 SoC") without clocks,
+and pinctrl@91105000 in arch/riscv/boot/dts/canaan/k230.dtsi omits clocks at
+this commit, causing make dtbs_check to fail.
 
-Because resets is capped at maxItems: 1 with additionalProperties: false, a
-K230 DT node describing both resets fails dtbs_check.  Omitting RST_GPIO_DB
-instead leaves the debounce domain unmanaged if firmware does not
-pre-deassert it.
+Later in this series, commit "riscv: dts: canaan: Supply the K230 IOMUX APB
+clock" updates k230.dtsi and commit "pinctrl: k230: Enable the IOMUX APB
+clock" uses devm_clk_get_optional_enabled() for older DTBs, but deployed
+DTBs remain invalid against this schema.
 
-Separately, dwapb_get_reset() in drivers/gpio/gpio-dwapb.c calls
-devm_reset_control_get_optional_shared(), so the fallback driver only
-deasserts the first reset unless updated to use
-devm_reset_control_array_get_optional_shared().
+Keeping clocks optional under properties would preserve backwards
+compatibility and avoid breaking make dtbs_check if binding and DTS patches
+merge separately.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-zehuang-k2=
-30-b4-gpio-v2-0-e12d4ad43fe9@linux.dev?part=3D1
+30-b4-pinctrl-iomux-clk-v2-0-c22810a91272@linux.dev?part=3D1
