@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442644;
-	b=TP7V+agDBMQB/N7tJ1i4/PP1ECxeY74jWkcqJeo3GDIOB3wI1bhhsDsnN8OBYcQupCqo
-	 yREkmZHFo5Fh5zzyedw6+i/1kwgdf37+KQJjnvI19Op2JIRTZQSJtr8nFavBVyZx+hA32
-	 qoFTJfRulnNmp/Zou+hhTHB8RqIxtqnqh/Q2vbUQeFvxhWcYkxNoTvFZzaEPW75Cf6haF
-	 on92BgZwmgZGMQWfRrmdx0TjD04yNo88eT3FbaVzwuX0ZsQghr1SD2yCGIs+nLWXD0aKZ
-	 vE58Nbkrrcz14boxz2HvWDFlkDtgCZ0BjUAoOdXDhKxmbNMpWUVcViGHRBEM1oMRWLw==
+	t=1797442646;
+	b=wcF/NS0P4VYTzlbd8UY+Fp6zmV7tXkZSpF/uVXkZyq1wNnyYhMhUQ2uJWMr0UG9fjyhM
+	 CnqSvht6jMQ4A46Fi1qcvFJ2Bh+CMvsJhwGQtEL4rKY991gS29+WliK8/ONuuoKa47XlL
+	 Sg9KcN6k5OIRipGoPOi9WDilTwJaho+ORsSIXOM/OseoCHrgItzUu4BcpLnmN7SGMonBj
+	 6fJwD3h/yTJlV8bsZU2aKsrQnbCXVY31C9LFYplMZS3lG9sIR62EI9XRYowXtpZ9NCFIW
+	 2vsuj/Kpxuj9B1J/ogLUQzDtzHRx8+UYfYOl/e85nk2VI/ttW5lIcrMCAI+PmNPWTag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442644;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442646;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=wPVYiu6DHCBtJ0nibo7SES1OdsW7eekjcgFWcUIxe0U=;
-	b=BIANSpS+guSPv1LUaZ+ftH9aFYZZRRAdH75D61eEkUEPdIx7eJ2f3HQGq5DEmkB0whQo
-	 n5musnAz6W9wKE9SZvZ5nUrlDslUGUBfO1zOgztXSWyOmhIaq/A3HSyze4OUgSVJvvENS
-	 agsWYOlwsmM5nFzD/MzYi+Z9rrJKhK5y3ME3r+Q9nkD/mBpSMzt8gzI+lasQyxsGy0+Cg
-	 +E2FLVpq32qkbZbeqk/RqYu5oawPv2MXQCNnrozbnQ1ln8G9xpT54RVcCjdAWyk/Y/mvp
-	 yFyE3Q9vHj7VDOLQ/Y5SKJSPk+SXKZNCPd76fP2CFtj4XEPR75qF00T7O6otZxE+6yQ==
+	bh=inNCy1s9iM0jC+FmkCAL54AYYty3bH63bO6/hKi6YaU=;
+	b=QN6mVoDDML2pfGYvU6c3D5vfiraBZWZZ9HZTQDdCync4tjnS8265HqFpGpAA5QYzuvMS
+	 /qn//tuhQbDw/Vi9GjILEosqbbm8sh4uVeR+ddyjiQdP+F7t0CN2DZEFsMIzrBOuV+Ida
+	 XWUw8HqKml+ciWZVi0KOm9PwcXizYRnHpQUwqwQDgPaJJROgX69WE/4DYhkIATpDgAwwP
+	 VGMYDJQ3T+h0n9CrGBE8IF3WRSwn/bxDEM8EDbQ5sefhV3g51iOLqQ5Z1cEXD8Jowzjkp
+	 /a6V3eNLuDpyzK+lB4YgYO9jObcRPhjI8j4hMNMpGXJxwHiwYsNJC7VT4zgiG7x74GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l33U7WSI;
-	arc=none smtp.remote-ip=74.125.82.53
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HpIFVmQ8;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11346606A321
-	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 17:37:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11346606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72AAF606A680
+	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 17:37:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72AAF606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l33U7WSI
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b546061d58so5233445c88.1
-        for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 09:37:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HpIFVmQ8
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38692f62b22so4281096eec.0
+        for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 09:37:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797442643; x=1798047443; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=wPVYiu6DHCBtJ0nibo7SES1OdsW7eekjcgFWcUIxe0U=;
-        b=l33U7WSIewEeZ/fRYDwQiphuZIugCVncT5PrcPXLbBlOoabLbfrSxMuevsOxVWqTZY
-         uTx/xlWqzGZAKvbXgKrArEwYOAlW+/eiKlfnFjt83tKLmrfnSUmm5017U6Mf9l3OMyqU
-         FQ/3TMQ6M/c4YxVELSLNtcEmmAlRjJbt8boFlMc3pp/QU22UGRGAaljdZp+U28a4ySnF
-         o5fS0JVI+yw8YfaEi5Oe+6dU5Ws8amn7d/Reaj5cBF8B4NJVyfSB5NDaaGE1HH4Gvj/z
-         EMNzlB5k1Yz9BNLCJSmyhkLOTtY74buAgTcKF79TL4R6x80fgC00MJ34sDEtKE6TP70q
-         oezw==
+        d=gmail.com; s=20260707; t=1797442646; x=1798047446; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=inNCy1s9iM0jC+FmkCAL54AYYty3bH63bO6/hKi6YaU=;
+        b=HpIFVmQ8BTthpY2YFaCP6G0ExwNCjUs4iy9QtWsYs5LcF261z1gcOV+JT6PBuhmCUe
+         mmYrKgNeM0SX1utQmfhWTKM3X4rJ4V5yU44/7j+TX2r/aVlqkFEg3JO78OxfPj26h5cN
+         NGOIaY9MbX0JjEomh7nDQsv7JJ2spi3Mf1WmPwP5uk3ZQEHlVXrL7lvIyN6uTce3UnKA
+         KQiV/CBTLm8r43h3yFAVSCvX5o+VIvbBkvO4Q0qnA1Z1YPc0udOV27317IXRRw3JkOxd
+         O7RUKtiUBHxrB4W4zfo/ii5txew8gDOprz+2V+bSE+gXfEbyj+LVTtRMmlqo/8YEIdel
+         +p3Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797442643; x=1798047443;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=wPVYiu6DHCBtJ0nibo7SES1OdsW7eekjcgFWcUIxe0U=;
-        b=Nc72qs5rIufyj3run9ziaPzoGDSXa816srzway5z0AIHcf4BSEPlpMESNOep3hpTZt
-         s3Jzsh1orb3jj+0bvNFWroowhvGw6iBxtZqqflz+D3cL9P8kmPaljBN11ug9DPE1CWAu
-         Bjeutvl3K4YhjvM8pU+z2CuL9izqBd6nL/b8zVhsqlEBfIHnaitUGVm3xpdr4woje2uF
-         J/v7MKxHC6/R4HcOlFJ3+kv8kChrbipnZcQcEiKlRoGMQLlxixzZAxOIwx+KShBGzAGZ
-         R0zzfBv8G7cGLLSLWXUJb3bgdC2S2Boqflsx6ize6RfeEvX/c2hAMkbvqe0YmdxzlZNr
-         d+Qg==
-X-Gm-Message-State: AB4q+uHdImXt29zQG8ltHw7tGMmY7HYoWOp3LaX/7WFt6gwUv8QR5AEZ
-	YVTcUyYUGRPyIfnuF6MrlN0MYNqtwsj7fbgk+DWp5xwzDjORV33Df1tP
-X-Gm-Gg: AZFdTZcSyy5yrHphv2tnl9Vej9+m6/MNBWzC/QTQ5p/1Q8vkzmsmJBdH5zpsmvNoBFa
-	u9LZntKZ4AYAr6Bp9mDfuCW/Qd5inu9UU5mQvfJ+2FoJZuxzTtKWIq9kwWFPmROtaQAm08YeJ0n
-	dvkFPPh1Xtwr2byt1MPZAr1K8prePzhbYHU+Cnl4f2L3YQQorecPpeUvNMPs4a84RmLR9uRvK/O
-	efPmQBwcj1EpLGsH837EAz7MBvVbV2UrtiYrAiGlrVz9/+AWSaR7Na4qrXovZJixwRqMSE0o6HH
-	fsr8KVbNKkWQa7xoFXymXp+MvnGsXirNNKylskqOyx9y9cvqPGYJzMhIeryDpm7EPmA6UTm1M89
-	zi7cF5B1F6dV1gl+f14oRgPtbG/71sg8p3IDq83qHG8CpM3Ir4oV27+EgtMBbPgj6DlxLUPdceg
-	vOnAYlZqNSpvRE9LWBL5hTEwbZGT9REXPaPhjE4f35ao7VReGzGG7UX6lHoG8xuFBabZEWu3R0P
-	nzdSFKoqLqi5hE737mtELK+KAhhF1Q33i8Vk6JiACQs+jy8DzJb7ADcLiXFRDmSyTNlF7LsLX+n
-	XgVqjjp5mNPHk4/QDj3pmsZlYvceZGnP52jwVLhTAx0boVoPilM5oCFdP5M8irbWaxNEu+maFt/
-	Pe7ZSOmwSgGpPErlhv6bBkfInAV0WIg==
-X-Received: by 2002:a05:7023:d21c:10b0:1b7:71dc:8d7c with SMTP id a92af1059eb24-1b8e7ed6bcbmr3166324c88.1.1797442642914;
-        Wed, 16 Dec 2026 09:37:22 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797442646; x=1798047446;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=inNCy1s9iM0jC+FmkCAL54AYYty3bH63bO6/hKi6YaU=;
+        b=h1TsUiTvwL5deYSmH4R+NTVTsgXnbF1WjLNZa9PWYF7MB14fFovnHzZOv19lv6bvuH
+         c7ZFx9T6lmlZEJA4n4ZDmRE0bC1UP8QdwhDrqyPHOqnag0jz+XW/9pya7qnyTAsid7E3
+         QZkG1BPi9QBO/tf7IyrF3z8KhZZcydSrOvEtruVicqMoyqVdlE8BIQ93krYIt/OEK4NA
+         MMmD2O7Bkhk3lWzpM0hO2IC8AkMnGh7gMJTSNBF/ZIGucMOEdr2xH58BtPUiRPGut8zL
+         rtJyzT+PC8JpD2DZ15AfYCZ7QDCV75xGTz3/xgzEIKgP86D/b/eSbATNEj7Z59xTHDk1
+         m7Lg==
+X-Gm-Message-State: AB4q+uFqXMRg9jws1/B8x6hWYb9m8Siv+QhM993+38mVCQ+fPBYI7vdr
+	ukpokx0fr/6lABQiEASrIPZQ/TF2Oxx4URMv2RXTyHzz+rCmGvGCjbFo
+X-Gm-Gg: AZFdTZfmjJ686ILS7bm+Hpp+vThYJNeySdh0lkEQmvWdIB0QVBs0mPT0hpP5mkeCkhl
+	r34dNRcj90K2C1bTfKfD/rgJ8scMEndycbSDymOF/5oKcW8M897+yp0pRKEw6Zu4FxNYPPgNps0
+	0BR/T2HGy9SK0gWaqT5De6F6hbvEuUvG392pnae6QWZjQJoWwBwpqCDp82Db7vHYKpfMPyKaGKc
+	33gOLKU+WZRd5FF85zhSpN1Key3vy6Og13Mu9utTejMttz0EJyZB5rkb8XqtoaADppzdZopEapm
+	oS2PkhpnW5nrIDbSPV6rgDr3cZAPF8oGygCMEC9trbbJ7JGdB6rymcVdcCmm2BedmuK2nc53Tpf
+	If7GHToD1P9t4G77wLsCZRZpKKsNNvbhDsiDo099hccKbbHRRkObM1D4j1mXT6I2zaJXRcGc3SH
+	WFK+SSgc0rE5EnFqyyihgw6SQdYFHSL5MC6PPc1r2owGwO0GXWFaFsQqPKhihUEwoBkmSKFT/Lg
+	yqv2R6YGAO2tr1uE3lva1QIWtqMVyPLS8KUq+KuJiCSOy+wIGSuMeYBuSm8xVS9QuNPQAzSrZuL
+	F1xINRVDQWVQHsz4lnVTr0594F5dcM/gxFpz0ghAvkDbDeDRcKDKYHsbudM0PFCqlVNwhJe+8uK
+	jrx7M3M1FiodwcfI5QQ5yhHqfty6fYA==
+X-Received: by 2002:a05:7300:6da2:b0:386:9f4c:e07f with SMTP id 5a478bee46e88-38a5460dfb5mr5061692eec.14.1797442645539;
+        Wed, 16 Dec 2026 09:37:25 -0800 (PST)
 Received: from LAPTOP-7QFHI5BH.localdomain (p1188144-ipoe.ipoe.ocn.ne.jp. [122.26.33.143])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78409a627sm12239515c88.1.2026.12.16.09.37.19
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78409a627sm12239515c88.1.2026.12.16.09.37.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 09:37:22 -0800 (PST)
+        Wed, 16 Dec 2026 09:37:25 -0800 (PST)
 From: Minase Ray <nemu1.2500.o.o@gmail.com>
-Subject: [PATCH 0/3] pinctrl: mediatek: mt7981: Fix wm_aice group names
-Date: Thu, 17 Dec 2026 02:37:18 +0900
-Message-Id: <20261217-mt7981-wm-aice-v1-0-f98ec6b99943@gmail.com>
+Date: Thu, 17 Dec 2026 02:37:19 +0900
+Subject: [PATCH 1/3] dt-bindings: pinctrl: mediatek,mt7981: Fix names of
+ wm_aice groups
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -94,10 +95,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0Nz3dwSc0sLQ93yXN3EzORUXRPzpOS0FAsDy8TkZCWgpoKi1LTMCrC
- B0bEQfnFpUlZqcgnIFKXaWgBQZix1cgAAAA==
-X-Change-ID: 20261217-mt7981-wm-aice-47bcfd809acc
+Message-Id: <20261217-mt7981-wm-aice-v1-1-f98ec6b99943@gmail.com>
+References: <20261217-mt7981-wm-aice-v1-0-f98ec6b99943@gmail.com>
+In-Reply-To: <20261217-mt7981-wm-aice-v1-0-f98ec6b99943@gmail.com>
 To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
@@ -106,41 +106,52 @@ To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
  Daniel Golle <daniel@makrotopia.org>, Sean Wang <sean.wang@kernel.org>
 Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, Minase Ray <nemu1.2500.o.o@gmail.com>, 
- stable@vger.kernel.org
+ linux-mediatek@lists.infradead.org, Minase Ray <nemu1.2500.o.o@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797442639; l=1053;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797442639; l=1671;
  i=nemu1.2500.o.o@gmail.com; s=20261215; h=from:subject:message-id;
- bh=5Ph5XaWLCIm6TYAILaoKBagnyyad6YrnZyYi8y8hoAY=;
- b=/88hVqp3EUEkEuqiVnklsE7VX63+FsZmRYpIw3ZXVw0mDaAtBUMVn8yLIRly3lTEyVHLi5+Fb
- nQsEopaV7bfA9osT5Vja6SakptMDyM2KYm0UG6y1MBiM9Ete+QQDEm4
+ bh=l9m2SZ51l3NHQsS/adFjGyo2tS6FZ+paO6Ecl24boiM=;
+ b=dw8+EcgsJ70PstIYDkV0NWYIOPSjzbXbD4l5UhhPDi+x7CFAvvZksvQbV9RiM0owufaNX4MSa
+ 2/amEuD5HX+BMvqwzd4hB4EUqZtrljZX5faZo0a2nbRHp4Jp379J785
 X-Developer-Key: i=nemu1.2500.o.o@gmail.com; a=ed25519;
  pk=9wd0CUTSeF6wZ8XfZxKudI3ko8o+Fe2XFmlv3pc3Q4M=
 
-The wm_aice1 and wm_aice2 pin groups of MT7981 cannot be used. The
-binding and the driver's function list both use names that do not exist.
-Fix both, and correct a typo in the pin table of the binding.
+The table in the description lists the groups wm_aice1 and wm_aice2, and
+the driver registers them under these names. The schema however only
+allows wm_aice1_1 and wm_aice1_2, which do not exist.
 
-Patch 2/3 can be applied independently of the binding patches.
+Use the names from the table. The old names never worked, because the
+driver cannot find a group with such a name, and no devicetree in the
+kernel uses them.
 
-Tested with dt_binding_check and a compile test, not on hardware.
-Prepared with the help of Claude Code.
+The driver's function list also contains the same wrong names. That is
+fixed by a separate patch in this series, so these groups cannot be
+used until both changes are applied.
 
+Found by code inspection with the help of Claude Code, which also
+drafted the fix and this message. Tested with dt_binding_check, not on
+hardware.
+
+Fixes: d4059de43328 ("dt-bindings: pinctrl: add bindings for MT7981 SoC")
 Signed-off-by: Minase Ray <nemu1.2500.o.o@gmail.com>
 ---
-Minase Ray (3):
-      dt-bindings: pinctrl: mediatek,mt7981: Fix names of wm_aice groups
-      pinctrl: mediatek: mt7981: Fix names of wm_aice groups
-      dt-bindings: pinctrl: mediatek,mt7981: Fix pins of wa_aice3 group
+ Documentation/devicetree/bindings/pinctrl/mediatek,mt7981-pinctrl.yaml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- .../devicetree/bindings/pinctrl/mediatek,mt7981-pinctrl.yaml          | 4 ++--
- drivers/pinctrl/mediatek/pinctrl-mt7981.c                             | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
----
-base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
-change-id: 20261217-mt7981-wm-aice-47bcfd809acc
+diff --git a/Documentation/devicetree/bindings/pinctrl/mediatek,mt7981-pinctrl.yaml b/Documentation/devicetree/bindings/pinctrl/mediatek,mt7981-pinctrl.yaml
+index 74d52a741..eddbd73f1 100644
+--- a/Documentation/devicetree/bindings/pinctrl/mediatek,mt7981-pinctrl.yaml
++++ b/Documentation/devicetree/bindings/pinctrl/mediatek,mt7981-pinctrl.yaml
+@@ -176,7 +176,7 @@ patternProperties:
+             then:
+               properties:
+                 groups:
+-                  enum: [wa_aice1, wa_aice2, wm_aice1_1, wa_aice3, wm_aice1_2]
++                  enum: [wa_aice1, wa_aice2, wm_aice1, wa_aice3, wm_aice2]
+           - if:
+               properties:
+                 function:
 
-Best regards,
---  
-Minase Ray <nemu1.2500.o.o@gmail.com>
+-- 
+2.53.0
 
