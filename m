@@ -1,55 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797413162;
-	b=WxiKRUuLIF6mnaCV+/H8RMNu6rtWANIX1K774kGQrEWCGOl9Byep+jolNZViQL6zt+eO
-	 OayX9Dk4kaRuwtNQf0Z3mk2waBURRdBydajxcrEOKGGw1y7gXW+vjoGgUWvgOjLlWbe70
-	 ZwMQ+BNyWB/dcTyjoy0Xr4EZ8eKiknrCMwzbgKP4ZQsuKaXPDVri+PhhgbpDqz8/GsA17
-	 arY8eTqtn7RNq4jiCTGJ6vkVZMmS/zTpeta2nBeUoodZxHLfln1O6ojDeP/i6nimo0g97
-	 hvgvwVcfjaQ5qoujen9G2LUtKM7gDDRAVHWDP2Jt1X+6WW7/NnrjsqrNDnyoyU4wqCQ==
+	t=1797413226;
+	b=zwADHd+nlvZ1ayXEjpk9Zz+mVg023vsVdBFSY+zknsQPn7CCMzP/3amng4ybQ9147T1A
+	 O0FpA+iVeTgr9VyEXxIc6ODsguBB/6pgxSiQxRZ5qNX5xM7y02mKzPkJWaOSXOOVMtdcG
+	 JxNUWmETVqxiVU3N6FELMNAwnju3O8EEEt8J1msiqDnwa1FggfkQJx7aFTU4KyATsO6Gl
+	 m0fgtiZifeUrClu8Si0M2G+LSsSp9bWFfcqkk0ZqhagFR34pio4clDP0TFpUs4zAY6Rcn
+	 i7GXh3TXCNO6GvQK9WVaEd3mZ+KBVZqS6NaM650NyWefpVLEGkCa5ZIxh2XZ2a2MNfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797413162;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=9vL2JUyBBLPlq6NBl2rWF6QfljiIdDRTrwLssKseeFA=;
-	b=BcsXfuEArRl+020cj2vG1CWy4F88fYYXPjZLAB1dO1Hx/u9PwYB0TI8qm2mc7fs67rGO
-	 Xjwnf4+YD3MIA+cSx7wB6IYREpwiR57JYqK48vWghQgK4rCsC7VYxabUa+kXHtqUl7g17
-	 zQ6BnHQFdWCXrJLchd9EORJ3roBrqxbKVtJKzJWcCt7sJ6OPIL6o6vOfaI3H8Jobts9mn
-	 DDf+xxi1px0c8KWDcdNOiWRcT//i/L3ZyBemqEq67XGOcF4r9HrKQYulvdwtr0454iTlY
-	 OYeg3N/w8Ve/wBThpg8zvIPO0iuZdgaKAnkIiqr5CxHaF7mVFpz0fYHGAmc0Np8SNlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797413226;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=GRv1nJkdX/dNXut3Tz/k1q/esfKtMp5hz+Y78DE2Vso=;
+	b=VtOmvdYiSYUmCmHJeoRpe5Rk7j02dxrGzAY7o/tgje3PuxPKzk0Iu0Wyl8qvbHvtq6Ed
+	 0dvtEfAA/0GriXpgzR1LrgMzCzqeMhZyTEO1PdSgfOE+jMrhOx9NA5NW5TqQs9vA1woFO
+	 vld4IViZCoTISr6y6CSDXA3L6sfNPqfriMFr1O+slkNSwHooQrapbGMiPcPsrLurlfk+W
+	 6ZcypjL2h/dqRH8Txd/5fm+lpXozAqVA1HKHdilLEuwT9PtjC2rG4NRLBU+OlRoZ6ZJf0
+	 EhtP7gW2OlA1+dXUF4JdKh8p69uf4Q0aR8ZwciqDdlZPX/KHMGGJQqxoJOrDfjqwgJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IDs9gDWo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DFT9UIxP;
+	arc=none smtp.remote-ip=209.85.210.178
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75C44606A321
-	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 09:26:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05808606A31F
+	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 09:27:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05808606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IDs9gDWo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 208271F0156A
-	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 09:26:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797413162;
-	bh=9vL2JUyBBLPlq6NBl2rWF6QfljiIdDRTrwLssKseeFA=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=IDs9gDWomcNaZR3N8gCGs+HCRJ5h1k392E2+uFvRHlbfM8wS9K8EH+Kfscqz64pB1
-	 N7rWqTmrWch37pbfVo6z9+hpNvE82FnBZ5n4Wwzi0YrOSbfwis89AEaRQtGpj2Ks0M
-	 qz+nXFAe/iJuYM1lr8qKilMyHoAFLxto5xl/jSPeFyniVpKJqAkwE1P5P7eoY1xYg0
-	 Dvsc4aW5QFruGBZCw+wECaB6nbws5t3E1IH5B6QoY7r7cZL5DpgRPm0W6fNxceE3/r
-	 5rDDZFK6I0MEyqDbK3QRc1E6sErdFa/P3KZYDFW+1pV3cyVHsIbFmqSr+ANyOrBIPV
-	 E/gzbY7kU1s3A==
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c3a86bdcc4so1217197e87.0
-        for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 01:26:02 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEA2A5xLRjyMEoX+uCNtR/ech2WC0urUtTvPjl8mG37GOtObj9urDOtegqlk/JfilYPdJhZJ+PAXnBP@vger.kernel.org
-X-Gm-Message-State: AB4q+uG9Pbs0oAdy7JeyuuVFL3i7lWiXgLSZiwWDcMjk0kACSjQ+CO72
-	3J/pXVReKBfs0Fxv4Ud4uDfyMc4SQYueUkuc8JqwfPG3RFzGUFuIJPEvh7IFAux0LGY5UiKyoQz
-	vvb3dHLVKC0C3ZrtQBnh+yUZV5xYZjG8=
-X-Received: by 2002:a05:6512:4012:b0:5c5:4fe7:f474 with SMTP id
- 2adb3069b0e04-5c54ff73852mr311621e87.26.1797413160859; Wed, 16 Dec 2026
- 01:26:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DFT9UIxP
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8a4c72951b8so1040691b3a.3
+        for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 01:27:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797413225; x=1798018025; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GRv1nJkdX/dNXut3Tz/k1q/esfKtMp5hz+Y78DE2Vso=;
+        b=DFT9UIxPOQyLCOYE6A99I+fYWK45yDriUCjwI3y1WujwVvo/wwI603FtxlcaRsAeLL
+         YTlzSEkvCUcXv+IsNLh4MZ/Uox9gqh/YehPv37yhOoTpMy+j6J9yPgHyYPWa/bgRWP5g
+         PCLTlprdJdMZOuoB5nqqEqJr13JIaQ/te9epowDvTVM/4nq0v1puqrnIZ0crqbxFsUYL
+         bk1Efl+8vUWlBVooCRBtyW1kdTOC7UOahNxnwMsimMjqUjQ27Z6heGQ4ECnw+YhoFO2Z
+         4yXt5B6ovKdhWIMVTWV8rhQAvZlLJWTUV2Vv16U4F3DryPH5pLab13ZDWYDuLOLh7rhY
+         pTFw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797413225; x=1798018025;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GRv1nJkdX/dNXut3Tz/k1q/esfKtMp5hz+Y78DE2Vso=;
+        b=zMHcNW1xu8yT4ET6/4ejbmSpzPHOYkqdrNyBAccx1F7QoEsHANdt76rB+RSyyPPBYM
+         ZOTKHQby56eIE8DwHO3MS7us2F/lhwloPr85t43Ax2vJDNK41z+VfxDogmaI2zJECL/z
+         cnXrGjPk39ONtlDzHkRhB+fH1+7ocTzql/KL19oMvcy28ROKIX63HfcfN3CzRmVzSUpD
+         pC1wR25C7GA9GfDdJhnu62JBMIy9AuQUJnL6XVXLuUtx+eeEkAOMiELEfE8qSVE1HmfY
+         TyM0UWrYJFeoFiZLMx6Ywnra+4r6TfiwulnWwU6oHb/JRjnc4AyIktxnR29j3mto+Wv4
+         GeUg==
+X-Forwarded-Encrypted: i=1; AL+hErHlzU7peUEPaohI0Bf3ShOouZD4Vb4LRuzBjUx6f8OUbmybea3EVxP9KuiHj7Qzo44P1LkE7AAkjcPz@vger.kernel.org
+X-Gm-Message-State: AB4q+uEXjkx9uFdlccc3vb6/s5v2xRBiMAK83PYw6+B9TBOWOXqRUt61
+	0rc2Vh85yGjCydQrQqmM5wBLiWjzPKgMY68VVdT1IoHnigXYOPCkh4tz
+X-Gm-Gg: AZFdTZe+D3uxNeLUVzm9rMkafDx26heFymaOCfhuLh7tjuLqBmi4FEvpn1mXYJ4bzXT
+	4nU1l40R4FbrqsUTGi33GAVJ18359zDiW3FsKa7fG2v4ADMQTypCpHqehEBL/ZL72FV59LALwDM
+	Xp4RGuc6755yRUQgCc1ZyJemrZCoNm4dm6jz2VosGy/2EoQ4zccv0lONZplDiPQt58NYhXy7DA4
+	+eEXeMxetSXDWkSlWFvWEel3KaFHHE9OTOhg76bILbzuHqi5txYSbEYWktB2hRJoaHVE9+tdHPM
+	sAYtdHndJZdbVQ3f+7MXtT4bn6UQs9zlTAatV1FouLEgM7Q1jn5AL8+lcaSKf3NeMEtRnZRmBFT
+	mbijpP/HsI+bagohJBqDru7inY1r7E/vnJ78nSVDS0kG+6hANNgZsZ13IAdAfw/H9S/fH2xA5Tf
+	QcwyQPR/XGkB+WH6cj43lqDRbE/c7QQxN6yiaxVWztRn1JKKGGVhBOdUhXflvxx6qbyvUaP0HaS
+	jTGaaUjU/W4kTPDtzvftBTZrn+JAbGYFaQLJk95x4J5XsOo9pdEKjC0D538j7BMBwqNvq+qQKK6
+	dvjH3EyTD2v6mB8aYFWMNupPcRGxMuLUEyl5cwgHEQfr3MMZxLKcURePwR0g
+X-Received: by 2002:a05:6a00:4f8b:b0:8e3:b266:c75c with SMTP id d2e1a72fcca58-8f0a3519981mr1436961b3a.50.1797413225315;
+        Wed, 16 Dec 2026 01:27:05 -0800 (PST)
+Received: from shan-YTG-XXX.. ([64.118.131.22])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7970579fsm4633286b3a.20.2026.12.16.01.26.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 01:27:04 -0800 (PST)
+From: ShanShanZhang <shanshanzhang711@gmail.com>
+To: Linus Walleij <linusw@kernel.org>
+Cc: ShanShanZhang <shanshanzhang711@gmail.com>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Lee Jones <lee@kernel.org>,
+	Christian Marangi <ansuelsmth@gmail.com>,
+	Mikhail Kshevetskiy <mikhail.kshevetskiy@iopsys.eu>,
+	Benjamin Larsson <benjamin.larsson@genexis.eu>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	linux-gpio@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev,
+	baijiaju1990@gmail.com
+Subject: Re: [PATCH v3] soc: airoha: Add EN7581 GPIO system controller provider
+Date: Wed, 16 Dec 2026 17:26:41 +0800
+Message-ID: <20261216092641.126201-1-shanshanzhang711@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <CAD++jLmMrot1mf9EQPeyZf7pzf40-taDz3eihsTs+gUgKhLCjQ@mail.gmail.com>
+References: <20261209124817.322096-1-shanshanzhang711@gmail.com> <20261210074442.386124-1-shanshanzhang711@gmail.com> <20261211051729.542007-1-shanshanzhang711@gmail.com> <CAD++jLmMrot1mf9EQPeyZf7pzf40-taDz3eihsTs+gUgKhLCjQ@mail.gmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,29 +112,45 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215163318.2861664-4-conor@kernel.org>
-In-Reply-To: <20261215163318.2861664-4-conor@kernel.org>
-From: Linus Walleij <linusw@kernel.org>
-Date: Wed, 16 Dec 2026 10:25:48 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=c999Cfb06FwXLZaq80e809JyrpTHO4J0niAoxRFRdhA@mail.gmail.com>
-X-Gm-Features: Aa3M54razXj_3JeM73YNwMOI2y4_pRCPL9VxjoybFwPwkY3CcpmdyZivoqj_xYk
-Message-ID: <CAD++jL=c999Cfb06FwXLZaq80e809JyrpTHO4J0niAoxRFRdhA@mail.gmail.com>
-Subject: Re: [PATCH v2 0/2] pinctrl: mpfs-mssio follow ups
-To: Conor Dooley <conor@kernel.org>
-Cc: Conor Dooley <conor.dooley@microchip.com>, Jamie.Gibbons@microchip.com, 
-	Valentina Fernandez <valentina.fernandezalanis@microchip.com>, 
-	Daire McNamara <daire.mcnamara@microchip.com>, linux-riscv@lists.infradead.org, 
-	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 15, 2026 at 5:33=E2=80=AFPM Conor Dooley <conor@kernel.org> wro=
-te:
+Hi Linus,
 
-> Some stuff pointed out by Sashiko on my recent fixes wasn't worth
-> dealing with (IMO) but these two are.
+Thanks for the review. I posted v4 as a new thread with your four
+points addressed:
 
-Patches applied, thanks Conor!
+  https://lore.kernel.org/all/20261216092244.125599-1-shanshanzhang711@gmail.com/
 
-Yours,
-Linus Walleij
+On the Kconfig question ("So if we have pin control we select sys
+control? Why?"): the select is gone. As you suspected, the provider
+already defaults to y for ARM64 ARCH_AIROHA; PINCTRL_AIROHA now also
+defaults to y there per your "otherwise make it", so the select was
+redundant.
+
+On the registration: subsys_platform_driver() as you suggested. A
+plain builtin_platform_driver() registration would happen at
+device_initcall level, the same level as the pinctrl child driver, and
+the built-in initcall order follows the drivers/Makefile link order
+where pinctrl/ comes before soc/, so the pinctrl driver would probe
+first and publish the sleeping regmap. subsys_platform_driver()
+registers at subsys_initcall level, which is strictly earlier.
+
+That ordering also answers "Have you tested?": no hardware was
+available, so there is no runtime test. The children are created by
+of_platform_default_populate_init() at arch_initcall_sync time and
+have no fw_devlink dependency on the parent node;
+device_node_to_regmap() silently creates a generic regmap instead of
+returning -EPROBE_DEFER, so the provider must publish the raw regmap
+before any child driver registers. PROBE_FORCE_SYNCHRONOUS only guards
+against driver_async_probe=; the probe maps MMIO and registers the
+regmap, so it never defers.
+
+On "This never is removed?": of_syscon_register_regmap() has no
+unregister counterpart and the publication is permanent. An unbind
+after publication would free the regmap through devres while the
+syscon list still references it, so the driver is built-in only with
+suppress_bind_attrs=true, and the publication is the last step in
+probe.
+
+Best regards,
+ShanShanZhang
