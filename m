@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797413585;
-	b=07yRzWAJoWC4XLDpCVHggNZOdVevz75x6VYoF0Y7vtGRvwyKCrkAg63ldTctT9ru0/Zn
-	 zgK/EH8GKSImS4JwWrZoHrtCbITyu23eotN0O75Rhdi3pUMSc28MPJe9R3+GM8z5rETx0
-	 zZ586e9PwwpQJzUhxpHu06pXQnJJsCk2dnFT/T/SoMFgh0oVQoIudtkNZie1UME4SskRt
-	 GKypA3SQD1qYalCLu4BgPpWUo3oZMK7cL2/528+iM2qwjceDEjne3FxVuEJc0kThwta/E
-	 RDRHLJkdRH9H7faDJrAB6pQy9GvH8GMA+xSqlYiM4nTTAcg8niJ48aNlnNY1fjPsGXA==
+	t=1797413723;
+	b=5lkS+n/bzB8Eb8ZYdLUbXYxivrWMk226icMzBel5tjqJJoeA+qcKmskfeeYnB9DTjQIQ
+	 vJNZE4bzk5T091xCj9Tv7IimgxUwBsgK1sdxVRky9W/xAJnBoplQArxes0w4bpt6eOi1X
+	 tC3AhvXEcWRnBGibHDMtIiJam5JVtCnW0hFVm9aTq/vHvsCboBdETu5LWMyYvg6IO24Bo
+	 pY9EixpzpDJSs4nqMR16JtsJmw/fFTyVsUyA9qSGgyPDmqBxxQhaQwguhrdfX9SC3CP6c
+	 /FGIbSXxlvEMinRJVJTJ/ioHwpcUo43IKbH3ASOsH50M3y21VKXGP63BI7Nj05N8GnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797413585;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=r3Eth4TNpFdIYksBoQ5/IEsA9fAuyqGqLbdxCEW1M+8=;
-	b=kMlhF6/1wkwGiwB6JKlQjqCxQjHsrLWzqAnw8bzOsc7TfFLptE+vlQ0Gxyh78mCBBhwF
-	 G6knOBAUdBRv+Sa9rThSwvTdFAYqlOf+sL8gKv9sFN4rh7HwhgQ0xxSt6UBmwvClXf1jI
-	 3zLm+x1PxVKwG5/lmN7qat7LSnmoH/a5C0fpx39h1ZZkyhhLsK49XgAV/Rdydtf+sHbTE
-	 z3egyqNkpXsXqB97rMWG/91NzuPt+dRCGqrU4H6hfHIQhspJA1ELqoS5wkE1PidHv1My0
-	 Ay+wRvofG0CHftNsdMh3DW9oAptuf4bdo06XcMbJrDpVgsoM/0YyYqNE4vJ8U9hoI0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797413723;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=olrY6bLVs4qz+ewIxAPquncsndPON89IxlqjMlgwQmQ=;
+	b=c5EAVDMH/+dvm4yCV1wVjLO5kmfO3eBa6uYny/Ov2HHq3eFPNvBKdD7lkFHdnOWeYW5h
+	 LWEKj+BjngH/z/GrjoOZbapSp5olkaN6vkko76DRy8Ik12bGHECkSLlkQ2Zd+QKBZiH6L
+	 C10kwVoc1KtacTOQwdZl2st4/kWpdJHG5lH7/FB//Zs0LAlLGTRJbrV5fOoj0l4sfaCwE
+	 TRCTd/139fodqDGsFO1C+l8L0Nq12KK2DSbY/4nIjhlU5DCP1Mtj/4a/TnphXC6fZOPd9
+	 iBsZay4PzDpu/1Jqh+BaovfaIr1TYgq4IxvkSxbUTdGYphLzVWprXcxyHUDjQsou7tQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PMZzIVvL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X+6wZJVy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC7AB606A31F
-	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 09:33:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ECA6606A31F;
+	Wed, 16 Dec 2026 09:35:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PMZzIVvL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 991AB1F01567
-	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 09:33:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X+6wZJVy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCE541F00936;
+	Wed, 16 Dec 2026 09:35:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797413585;
-	bh=r3Eth4TNpFdIYksBoQ5/IEsA9fAuyqGqLbdxCEW1M+8=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=PMZzIVvLLX30m8j82AICIjowGGVSdKgeQUCQj9mHPmmEn2YiYc7j3aPlE6eQ7+UK3
-	 LLHUVcC0amU2CvfUtp5J2FZpqPMOXEAYeZqrfk0hK9PRIckj4t4Vs8nl/XurA9hlOh
-	 WR0voJCXGX7ZHPtCDOmaWu6/g1nNVp3RITphM510epP1UiCtdlJFxRIxw7/Yj2sJeA
-	 nwb8E58om8XFu6B99i2p+1XX7tGi6/7F4BK6noX6rDTUnehwYIg8ArllqkyD2YzhJQ
-	 5+txCQnsnBNVGgxKX5MzZEUEpKoD431ZRaeFer2xlZ6lCBrxY3m/k99wEN2OdeXRk7
-	 qEhwZ76uetWaQ==
-Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3b532103594so13850031fa.3
-        for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 01:33:05 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG9uDm5kNwJdmkKvbiaEFpMALq3ym48kNNupNuvHyaERPlQQz8cPkT/8FQHqm1zj5cGJdHL3UrkQNuL@vger.kernel.org
-X-Gm-Message-State: AB4q+uGnrLoB/z1EZ2jUqz5Tv6wm75CX2988U2vzkcNNuxruiqLHtBls
-	8AfEdkGXjzRgYjNx3L9Zv5c01LKj8Dx0JOpE+qWbFNAT5vzKx3BuTucDR0G/t3GKglYTC7FmRac
-	KRlgx62Gjq62BngqTMFb5p1OOzq1ATm4=
-X-Received: by 2002:a05:6512:ba4:b0:5bf:cf80:aa76 with SMTP id
- 2adb3069b0e04-5c54db59c76mr502008e87.0.1797413584382; Wed, 16 Dec 2026
- 01:33:04 -0800 (PST)
+	s=k20260515; t=1797413723;
+	bh=olrY6bLVs4qz+ewIxAPquncsndPON89IxlqjMlgwQmQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=X+6wZJVybcPVnG0fihoA8eQz4OSKCg4vzZfIX/qMEb+7QQXRHt5dSUr5uKTEmqxUv
+	 Oj7OGcgLJS8Mu5lSyHtpFL2iN8i/hLjqLtnl69EY/S8k31NZZ+RusqTaTvLP8IBto2
+	 YlDuRelyPuaGUeEi7OH7lG/HWM+ItQdNYQYLL/n0JwXeMLhVLHdLLv0Kt9ABMkTSpH
+	 0bU3x5Bs64p6kILxwz0Pbg62MR+dVAwKf73eYgPIvxJtRoEc2GS+M9S6dpPJmUcqxN
+	 xB+7XJzfOMh1N2IGx0YKEtOQW+zoD2JRE5mdXr/HiqDLVpEdp6LjHuwN9/q+PnOSy6
+	 Vbzux2V5ZJnLA==
+Message-ID: <sashiko-outbox-272651@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4] soc: airoha: Add EN7581 GPIO system controller
+ provider
+Reply-To: sashiko-reviews@lists.linux.dev
+To: ShanShanZhang <shanshanzhang711@gmail.com>
+Cc: linux-gpio@vger.kernel.org, linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261216092244.125599-1-shanshanzhang711@gmail.com>
+References: <20261216092244.125599-1-shanshanzhang711@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,39 +60,145 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216020641.12973-1-rosenp@gmail.com>
-In-Reply-To: <20261216020641.12973-1-rosenp@gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Wed, 16 Dec 2026 10:32:51 +0100
-X-Gmail-Original-Message-ID: <CAD++jLmEsFYZLYgyR0ibMv+oD=5AUUokrOVRscBtqFu6ZqUucQ@mail.gmail.com>
-X-Gm-Features: Aa3M54rXS4HJD99_8K6lE8bPfLvipEWOEIz-ZtIjX8097jvQgjVgFgp6IK_oiFc
-Message-ID: <CAD++jLmEsFYZLYgyR0ibMv+oD=5AUUokrOVRscBtqFu6ZqUucQ@mail.gmail.com>
-Subject: Re: [PATCH v2 0/2] pinctrl: armada-xp: fix and move MPP suspend/resume
-To: Rosen Penev <rosenp@gmail.com>
-Cc: Andrew Lunn <andrew@lunn.ch>, Gregory Clement <gregory.clement@bootlin.com>, 
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, 
-	Thomas Petazzoni <thomas.petazzoni@free-electrons.com>, linux-arm-kernel@lists.infradead.org, 
-	linux-gpio@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Wed, 16 Dec 2026 09:35:22 +0000
 
-On Wed, Dec 16, 2026 at 3:06=E2=80=AFAM Rosen Penev <rosenp@gmail.com> wrot=
-e:
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] soc: airoha: omit airoha,an7589-gpio-sysctl from sysctl match
+  table
+- [Medium] soc: airoha: allow PINCTRL_AIROHA_AN7581 without
+  AIROHA_EN7581_SYSCTL
+- [Medium] soc: airoha: devm regmap published to syscon_list can UAF on
+  removal
+- [Low] pinctrl: airoha: commit message omits PINCTRL_AIROHA_AN7589
+  default
+--
 
-> Patch 1 fixes the soc info lookup in the Armada XP MPP suspend/resume
-> callbacks. They read the driver data, which is the struct mvebu_pinctrl,
-> not the soc info. On the usual 32-bit split this makes nregs negative,
-> so the MPP registers have never been saved or restored.
->
-> Patch 2 moves the callbacks to the noirq phase, as was done for Armada
-> 37xx. Today the pins are still muxed as reset left them when
-> resume_device_irqs() unmasks the GPIO interrupts. This came up in
-> review of a gpio-mvebu patch that moves its line configuration restore
-> to the noirq phase [1].
+commit 68f15409e1d54e4706c28745f66ccc992fba701e
+Author: ShanShanZhang <shanshanzhang711@gmail.com>
 
-Looking good and Sashikos ramblings are on the low so patches applied!
+soc: airoha: Add EN7581 GPIO system controller provider
 
-Thanks for fixing this Rosen.
+This commit adds a built-in platform driver for the Airoha EN7581 GPIO
+system controller that registers a raw-spinlock regmap via
+of_syscon_register_regmap() at subsys_initcall time, before the pinctrl
+and PWM child drivers probe.  It also makes PINCTRL_AIROHA default to y
+on ARM64 ARCH_AIROHA.
 
-Yours,
-Linus Walleij
+Link: https://lore.kernel.org/all/20261211051729.542007-1-shanshanzhang711@=
+gmail.com/
+Link: https://lore.kernel.org/all/axnG1S3C390grrCm@monoceros/
+
+> Make PINCTRL_AIROHA default y on ARM64 ARCH_AIROHA so that Airoha
+> arm64 platforms get their pin controller without extra configuration,
+> as requested during review. imply is a weak select: the implied child
+> drivers with satisfied dependencies then default to y and can still be
+> turned off by hand, so AN7581/AN7563/AN7583 default y on arm64, while
+> the EN7523/EN7528 entries depend on 32-bit arm/ECONET and stay n there.
+
+[Severity: Low]
+PINCTRL_AIROHA also implies PINCTRL_AIROHA_AN7589, which depends on
+ARM64 || COMPILE_TEST and PINCTRL_AIROHA, so AN7589 defaults to y on
+arm64 as well.  Should AN7589 be listed alongside AN7581/AN7563/AN7583
+here?
+
+[ ... ]
+
+> diff --git a/drivers/soc/airoha/Kconfig b/drivers/soc/airoha/Kconfig
+> new file mode 100644
+> index 0000000000000..587f805026faa
+> --- /dev/null
+> +++ b/drivers/soc/airoha/Kconfig
+> @@ -0,0 +1,13 @@
+> +# SPDX-License-Identifier: GPL-2.0-only
+> +
+> +config AIROHA_EN7581_SYSCTL
+> +	bool "Airoha EN7581 GPIO system controller"
+> +	depends on OF && HAS_IOMEM && ((ARM64 && ARCH_AIROHA) || COMPILE_TEST)
+> +	select MFD_SYSCON
+> +	select REGMAP_MMIO
+> +	default ARM64 && ARCH_AIROHA
+
+[Severity: Medium]
+Can a kernel be configured with PINCTRL_AIROHA_AN7581 enabled and
+AIROHA_EN7581_SYSCTL disabled?
+
+AIROHA_EN7581_SYSCTL has an unconditional bool prompt and
+PINCTRL_AIROHA_AN7581 does not depend on it.  Without this provider,
+airoha_pinctrl_probe() silently falls back to of_syscon_register(),
+creating a generic regmap that sleeps in GPIO IRQ callbacks on RT.
+
+Making the prompt conditional on COMPILE_TEST, or adding a dependency in
+PINCTRL_AIROHA_AN7581, would prevent that configuration.
+
+[ ... ]
+
+> diff --git a/drivers/soc/airoha/airoha-en7581-gpio-sysctl.c b/drivers/soc=
+/airoha/airoha-en7581-gpio-sysctl.c
+> new file mode 100644
+> index 0000000000000..ca062244aab82
+> --- /dev/null
+> +++ b/drivers/soc/airoha/airoha-en7581-gpio-sysctl.c
+> @@ -0,0 +1,87 @@
+
+[ ... ]
+
+> +	base =3D devm_ioremap(&pdev->dev, res->start, size);
+> +	if (!base)
+> +		return -ENOMEM;
+> +
+> +	const struct regmap_config config =3D {
+> +		.name =3D "airoha-gpio-sysctl",
+> +		.reg_bits =3D 32,
+> +		.reg_stride =3D 4,
+> +		.val_bits =3D 32,
+> +		.max_register =3D size - sizeof(u32),
+> +		.max_register_is_0 =3D size =3D=3D sizeof(u32),
+> +		.fast_io =3D true,
+> +		.use_raw_spinlock =3D true,
+> +	};
+> +
+> +	regmap =3D devm_regmap_init_mmio(&pdev->dev, base, &config);
+> +	if (IS_ERR(regmap))
+> +		return PTR_ERR(regmap);
+> +
+> +	/*
+> +	 * The pinctrl and PWM children fetch the parent regmap. Registering
+> +	 * it here makes the lock type independent of child probe order and
+> +	 * lets the GPIO interrupt callbacks run on PREEMPT_RT.
+> +	 */
+> +	return of_syscon_register_regmap(pdev->dev.of_node, regmap);
+> +}
+
+[Severity: Medium]
+Can removing this platform device leave a dangling regmap in syscon_list?
+
+suppress_bind_attrs only hides sysfs unbind; dynamic DT removal
+(of_platform_notify() -> of_platform_device_destroy()) still runs devres
+teardown.  That frees regmap and unmaps base while syscon_list retains
+the pointer, causing a use-after-free on later lookups or accesses.
+
+Using non-devm ioremap() and regmap_init_mmio(NULL, base, &config), with
+manual cleanup if of_syscon_register_regmap() fails, would decouple the
+published regmap from pdev devres like of_syscon_register() does.
+
+> +static const struct of_device_id airoha_en7581_gpio_sysctl_of_match[] =
+=3D {
+> +	{ .compatible =3D "airoha,en7581-gpio-sysctl" },
+> +	{ }
+> +};
+
+[Severity: Medium]
+Should this match table also include "airoha,an7589-gpio-sysctl"?
+
+Documentation/devicetree/bindings/mfd/airoha,an7589-gpio-sysctl.yaml
+defines a syscon/simple-mfd parent for pinctrl-an7589, which shares
+airoha_pinctrl_probe() and the same GPIO IRQ callbacks.
+
+Without a match here, AN7589 falls back to a generic sleeping syscon
+regmap under CONFIG_PREEMPT_RT, even though probe already derives
+max_register from the resource size.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216092244.1255=
+99-1-shanshanzhang711@gmail.com?part=3D1
