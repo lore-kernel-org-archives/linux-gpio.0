@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.127
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.75
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440481;
-	b=O2wQXiKiQQn4S0Z4IuYRd3wIA1rhZ4jnpZcD8vDB+OYLPh6E4Ir1qTZm0pDF6fs8ZpE4
-	 ulJORH2FrjGscR7lfQKg6Hc0P3FtfSPXNeZLow4KYSQ3CFY4eCbAyKiT0TQy8i5RU8vL2
-	 hDnjBlMYDe24IgxtXLgX6jaJkGf52TP0f915xhi6fi5FcryQw3VMdq/uDTm3b5gO11MS5
-	 GD1Yixq5LOvda0ePgaVodRQSFBRHi4JfiPmJohZuYI0u2FY/+L0gRTnswCSCgxgWkh3Ar
-	 YRepgNhVqn7xvnvF8/v4z/ZNU0yIvgSvgI4vME5DKQZJ2oWJRGOqSo+W8DlmHUwzZyw==
+	t=1797440489;
+	b=3cW2t8qPrEC4WvwJA4tBZB/G3UXq/5pUL5VJr+nXneFQgyqXxCxDwkh9JcQGamdakziw
+	 4W4aNUgEPzpuKdsnMBHrVGA4skj0u/v0FTyur0Ja4MPhIgFWFxmIDpJLAbkenMnZdoYLA
+	 mxBJgI/dZzqLZGCBtKFyW6jwCuAm9GqgjrclBXu7+U/Ud9o6cYRzCKTZofKk3aQyCtLv8
+	 4+v5HdTW0WgSw/YIS9MhHXv4qtg855sigkdJfOKJOSwve4jQN6uH6QKYXt/wviaV1jrID
+	 Na6Cr1o48XxSATQhSAxZdoxGDJ8+ezjwjGxcWjeRPBCkoaC02QBFGEdxDBelmTWPyOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440481;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440489;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=7y+0VeXCthiV0F8OTm0fn0ayNeRaoUGItAH8MP+3PYU=;
-	b=wkNs98+ng+xhMDD9H8aLXyxIbm5Ph5oUCddhM6qz2Qr4VBtoEUMYRNZDXkp3kZtZg/GE
-	 cKN17irZsAguVI4dFZeqI2HWPDTQ8MNqFuaUEKXcVQb7yILwkwYgPsmV5eavMFYEGoz2p
-	 CX1hBu2OQ/rx1e5m3S9633+N4U5YkCS13UD4Y8/Jw37HMzGGemaQilO9feebai9/2QgzS
-	 U38TnMMh0+epZ+dwxE57/rlA2LEMFyCVImRc7xz1JT4frWx5y4lgVCvZGMdwb9mFhszml
-	 l4iHfnnCfVnnwRehBmTxX8qronz6I0zTYMesxKw7/0uRavzdRzlcn1QLMzgUUBVhrSA==
+	bh=1bD0VGQY7a+34odjg+zKnHy2ufO6y+a37T3W78k+guk=;
+	b=bR3QCbdjM0TKaivJN/z0IhB1CfCpNgiRRNZtxYIu0i+kg30SeaOeqCoPcjo1PiU+ySqZ
+	 4KBuDS/sqbmipSBb+z+cSnHtDvn2/SRXOXuaOrT+8OO6aHu+I8N/ZSivndPUIA9NSxTEa
+	 xqgRE1ZD7H50B11zTP/nvF3HQBa6WDA9hSqW23/OLp9HykDe/1YuYbW3hNRbQFhIVSwQk
+	 3yVUTUAFylgcHKrBsmXPXsURNhDwvlhdk2sfO6MeQXov6ooYBzMt2DUWN7nqSddkN/Wmi
+	 W8Wc8ePsHyNvT9rCwBalOXF8w+uTRlbdgMJq0GdeKEz66eV30h4IvDGsGG8QIsO1M/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TKRb+DbC;
-	arc=none smtp.remote-ip=95.215.58.127
-Received: from mta1.migadu.com (out-127.mta1.migadu.com [95.215.58.127])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ojAbGgde;
+	arc=none smtp.remote-ip=91.218.175.75
+Received: from mta0.migadu.com (out-75.mta0.migadu.com [91.218.175.75])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F4A7606A31D
-	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 17:01:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F4A7606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CA08606A31D
+	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 17:01:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CA08606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TKRb+DbC
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ojAbGgde
 X-Envelope-To: linux-gpio@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=D9FZIQBhbjrsqaOAGIJt1etj05hw7W0QWZ+3M8iG96g=;
+DKIM-Signature: a=rsa-sha256; bh=ldxYdPoxa6k2zsFL47+vlusWKnCeWk+2XDm4jxWksGg=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797440478; v=1; x=1798045278;
- b=TKRb+DbC5KSfTO8/peYCTNvHE5dUkX2hTMFube1A115c/BuIlW+el2idtJHBk5OejHsOW5Xt
- QbR8N7Ue82ZZpfNkzUcF2AOv/xldu78dKqbROtygf5Qx9b0d9W8QmiN9N2sNaQMqCwTI4e/0b8f
- 2Q30jx4qEkgbvYKMdozA7Wuc=
+ t=1797440486; v=1; x=1798045286;
+ b=ojAbGgde15fe4VEafBi+HJsrdlq0NzXWyGvHIZNtOQJ05P6mksfMqNPlHa3sWxvWvIj25fjs
+ 2gXEjGxxE68UP8F4kyO/sTRKcEh37aIuge0fb0Tlmu6qgeBLgAmP8yssVU8sDrxwc6j8g91L8m7
+ jygfefdS5ZOBhPWaOt9MMCFs=
 X-Envelope-To: linux-gpio@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5cc5199f6b050a98;
-	Wed, 16 Dec 2026 17:01:18 +0000
-X-Mizu-Trace-ID: 5cc5199f6b050a98
+Received: by smtp.migadu.com with ESMTPS id 017eae86e7dca452;
+	Wed, 16 Dec 2026 17:01:26 +0000
+X-Mizu-Trace-ID: 017eae86e7dca452
 X-Migadu-Flow: FLOW_OUT
 From: Ze Huang <huang.ze@linux.dev>
-Date: Thu, 17 Dec 2026 00:59:50 +0800
-Subject: [PATCH v2 3/4] riscv: dts: canaan: Supply the K230 IOMUX APB clock
+Date: Thu, 17 Dec 2026 00:59:51 +0800
+Subject: [PATCH v2 4/4] riscv: defconfig: Enable K230 clock and pinctrl
+ drivers
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -61,7 +62,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-zehuang-k230-b4-pinctrl-iomux-clk-v2-3-c22810a91272@linux.dev>
+Message-Id: <20261217-zehuang-k230-b4-pinctrl-iomux-clk-v2-4-c22810a91272@linux.dev>
 References: <20261217-zehuang-k230-b4-pinctrl-iomux-clk-v2-0-c22810a91272@linux.dev>
 In-Reply-To: <20261217-zehuang-k230-b4-pinctrl-iomux-clk-v2-0-c22810a91272@linux.dev>
 To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
@@ -75,36 +76,43 @@ Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, 
  Ze Huang <huang.ze@linux.dev>, Conor Dooley <conor.dooley@microchip.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797440410; l=909;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797440410; l=955;
  i=huang.ze@linux.dev; s=20260704; h=from:subject:message-id;
- bh=D9FZIQBhbjrsqaOAGIJt1etj05hw7W0QWZ+3M8iG96g=;
- b=05oY3dRL3dedo/qOI7r39ghFc05psDukyC0iT9Y1Q23HFYxpx04rxMlUVJF9htQ3FjSzcPFE+
- Wn81h5tVbkPBB+ShvydvJuuky4MSTiLEIBE+yXnG7m9tICJ0NzGJ7pv
+ bh=ldxYdPoxa6k2zsFL47+vlusWKnCeWk+2XDm4jxWksGg=;
+ b=SuwsEkwVhMEIXza95ljdaJWCwUBWbJ/CT/1fdNnbwuAw3W0RDQPcD2G3PYa89Z16YF5FDAut7
+ ScNXNfCDlrFDMTI3fuNwfMD4ejd2fHoTNI5aJXvkODwxkrK7cY7fB1g
 X-Developer-Key: i=huang.ze@linux.dev; a=ed25519;
  pk=pSsISLZF2ubEjJRmslsa6Ps4W3yAuPY7yaircQTlQQU=
 
-The K230 clock provider exposes the IOMUX APB gate, but the pinctrl
-node does not reference it. Connect the clock so the pinctrl driver
-can keep the registers accessible after unused-clock cleanup.
+K230 pin controller gets IOMUX APB clock from K230 clock controller.
+Build both drivers in so pin controller can probe with default riscv
+config.
 
-Fixes: 8f0a393b7d91 ("riscv: dts: canaan: Add clock definition for K230")
 Signed-off-by: Ze Huang <huang.ze@linux.dev>
 ---
- arch/riscv/boot/dts/canaan/k230.dtsi | 1 +
- 1 file changed, 1 insertion(+)
+ arch/riscv/configs/defconfig | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/arch/riscv/boot/dts/canaan/k230.dtsi b/arch/riscv/boot/dts/canaan/k230.dtsi
-index 6dcb628a960b..1eb1e3936051 100644
---- a/arch/riscv/boot/dts/canaan/k230.dtsi
-+++ b/arch/riscv/boot/dts/canaan/k230.dtsi
-@@ -98,6 +98,7 @@ rst: reset-controller@91101000 {
- 		pinctrl: pinctrl@91105000 {
- 			compatible = "canaan,k230-pinctrl";
- 			reg = <0x0 0x91105000 0x0 0x100>;
-+			clocks = <&sysclk K230_SYSCTL_IOMUX_APB_GATE>;
- 		};
- 
- 		sysclk: clock-controller@91102000 {
+diff --git a/arch/riscv/configs/defconfig b/arch/riscv/configs/defconfig
+index 04ae305d5511..3178077df04a 100644
+--- a/arch/riscv/configs/defconfig
++++ b/arch/riscv/configs/defconfig
+@@ -167,6 +167,7 @@ CONFIG_SPI_PL022=m
+ CONFIG_SPI_SIFIVE=y
+ CONFIG_SPI_SUN6I=y
+ # CONFIG_PTP_1588_CLOCK is not set
++CONFIG_PINCTRL_K230=y
+ CONFIG_PINCTRL_TH1520=y
+ CONFIG_PINCTRL_SOPHGO_CV1800B=y
+ CONFIG_PINCTRL_SOPHGO_CV1812H=y
+@@ -255,6 +256,7 @@ CONFIG_VIRTIO_PCI=y
+ CONFIG_VIRTIO_BALLOON=y
+ CONFIG_VIRTIO_INPUT=y
+ CONFIG_VIRTIO_MMIO=y
++CONFIG_COMMON_CLK_K230=y
+ CONFIG_CLK_SOPHGO_CV1800=y
+ CONFIG_CLK_SOPHGO_SG2042_PLL=y
+ CONFIG_CLK_SOPHGO_SG2042_CLKGEN=y
 
 -- 
 2.56.1
