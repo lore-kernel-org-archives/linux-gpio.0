@@ -1,75 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.253
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438475;
-	b=33+fXJsAwwlpsdHkJUBQYmQavyhlUVMJRvffVQiZoYWtomuTe835PHEzEzYJSCfSF4x7
-	 sbPrxm49FBdBpFNVtiO6wIn6EmoYiydFH9q75c9V2y6FZ1V3WzP4MozCnu3+To2gUh28d
-	 WXOWs6ZH2Ckcmq+ax0e6qNKD6Qmn0zjBJquJYCIAytYl/Blup4gPDX1O+jbCRyVtjN5AE
-	 vHvjEcn++PY18VBeHf+VNsWybt821aXX4oKPyBuya4bePYux/aumhfI2w5rri32NFlwbe
-	 z8xjcFyAHvzPVDG/JUIyDiQ9H3GicUhEMUjxcWe4wDgOJ73AVTxi5/4YBnbIuZsGqGw==
+	t=1797440381;
+	b=tAuxWKlTl1vkSRyW2tQTxguH6bO9b7VwBoQsfD1r3QgrukFsYlp9oF3hUpE1K/ei+mAG
+	 JEBsQ0ihg5mEwvkmpSpL4ZnS1ylHrPh1leTcMTPQ/XqSgxrplzfHmVFP/cbqoowOBFaDo
+	 AXFIKWtSMWz1SFYB272HcDOX9hrG77gRyTZulw2/862MVJ4pASjuadYpuISjrv8H9ZUJa
+	 xqgSTlcZ+oH6LsH1buBlwBAKr2Fpr9t6G3f1oct7wdjJFNTKG5SwKLhzcEjJGW9l32e1J
+	 ZrNoCrrHXIK25EHv4MWyBW8XLLhoRXTxdRuDb8XPHR0H6O3pvF8jrQ8BXAzbV0s1e0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438475;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=RSXsun2o2q7QzJikecIu5D6NfBlpde61b4ZHrnam0Ko=;
-	b=wyiqlVpYfLPDbLIYWZXFoF/0BPuGeqVmYd8dgmnjTUiQgYtQMGooWrdS9pLcRznHUiVM
-	 H0CbDcLDEFvZpun1a/fyVfgnN51aTsZSveNh+xGPfy26Itqv+LXwKMT/nAqRnHGo6CGSe
-	 R8qDCfKE9Ul/4P+ZYbpPaiNeE2SHrf76HpV6LCxkHbdeGytYtYcB32gEfKv/+CCY6vB08
-	 vmNVl0f0ifvoyPZYM/a/RiJN5okyPevNtspMjvWF8nn3DMzKSua5upKPMHSF8iqi8kXYh
-	 sRGvYliMJCzrYAwQ7Gh55o01tRPm3fZclkYCPp0n4AZvuW/mcvRouZtBGuC5H1owuYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440381;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=vPcaZMYnI4gaeu87zWbdCt/AbqhMMpx+2PrZIrRdhcc=;
+	b=aN/q0KLFRGduOFMXEyZv97VHDfgky7VPUTu6/s8wWkCWkg+Fucc7joLM96PkT1RiJJTO
+	 6oyNsCy8+dFboolxHdFiEZoNsmupocA8DujreCOtQCGVS7qo1QC4u7IJi34/pBMDeszdX
+	 uk0yXsBFoINDld3DRkAABVN263XIOUEz0OPEHCYEdr43cd1wQPQFR5dnVPw0hMfc/K7PT
+	 l0trV2OarFqdDzQEE0hpNQ470lL7iXUtJQbNwl8NxKsAG/nltpGxk9FbdELmavIKU91WP
+	 bILCtDVzy97lbZGq62RJIbzAqAFW64KJ8QXuagI079RfEJ4AL+ojoyi6VQY1fzEh+cA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lW4sDzKK;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=du6AW+Zc;
+	arc=none smtp.remote-ip=91.218.175.253
+Received: from mta0.migadu.com (out-253.mta0.migadu.com [91.218.175.253])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AACB606A322
-	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 16:27:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AACB606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1F1F606A320
+	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 16:59:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1F1F606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lW4sDzKK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797438474; x=1828974474;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=RSXsun2o2q7QzJikecIu5D6NfBlpde61b4ZHrnam0Ko=;
-  b=lW4sDzKKzl7AEYvEmxX/aBMQUtERmvGStQEVCzYO2POliveXMFPKfuHw
-   MjSjh2huBwpUONa53MuVqhJxB3p72n7j5DH8c3LSAUhQoxRL5hujC8xH2
-   ek+86pYXqUtE+D/25Niihcfyee8qEQqSWhuwWPru7iu69aHUD/5O7w5/N
-   6lOUmT6JOrlJ6PVvgqTxCedt54mYQjvp6a0/9nbarYsPRTzwmMiv8SVs+
-   iG4g/jX7Ugzhieau1yuBi1JdYW/31omnMhjGDBxPm9RmWLVQ9MsK9QKXB
-   HIfXbBt0QlhPCoN0JCCgwu8YpTFittNnGZdoojsfqwOyimoXu1ggCKfX2
-   A==;
-X-CSE-ConnectionGUID: ZRSyJvOPRtamDQUdGipMLg==
-X-CSE-MsgGUID: zrGy0CWqSo2fJhvMjHEnWA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6534621"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6534621"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 08:27:54 -0800
-X-CSE-ConnectionGUID: 9dRUnwqwQtqTaBjLe4DLzg==
-X-CSE-MsgGUID: +NP/YGP9Tcysg7QIkgQKBw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17499294"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 08:27:53 -0800
-Date: Wed, 16 Dec 2026 18:27:50 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Minwoo Choi <binast.c@proton.me>
-Cc: Linus Walleij <linusw@kernel.org>,
-	"linux-gpio@vger.kernel.org" <linux-gpio@vger.kernel.org>
-Subject: Re: [PATCH] pinctrl: pistachio: release bank nodes when GPIO
- registration fails
-Message-ID: <ayK8BiBOZN8FzoCh@ashevche-desk.local>
-References: <eQqVDhNKWHprcNylXNkN5ZXJT5dCwMfiQlewDgB6gYJjBkAuQjZH-TiTOYU8PbTsmsBUSaEFcmRZo1HGZ0c2L4nRBtThr05IZh1nBGQAvcs=@proton.me>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=du6AW+Zc
+X-Envelope-To: linux-gpio@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Gsr4IdcrfQ6BbyM3EIOgNu3a3GrmunlDMCo79QtsHwo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797440378; v=1; x=1798045178;
+ b=du6AW+ZcU9kPB+TvWOVc0NVw3nJB90RhxCvJdVvW2xNor5aDKzdFseeKblTbLXBC8rFAhdog
+ J37hhHb244AkC5lEx9Fnb4BQ/ko0u8Uvuy+k94GFl0i3OjIxjL95k4Ur8QCgBGFjprV32GYNDfp
+ w9I+6VkVWwhesRcogTi5pvN0=
+X-Envelope-To: linux-gpio@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id f36fec898edc1610;
+	Wed, 16 Dec 2026 16:59:38 +0000
+X-Mizu-Trace-ID: f36fec898edc1610
+X-Migadu-Flow: FLOW_OUT
+From: Ze Huang <huang.ze@linux.dev>
+Subject: [PATCH v2 0/4] riscv: canaan: add GPIO support for the K230
+Date: Thu, 17 Dec 2026 00:58:42 +0800
+Message-Id: <20261217-zehuang-k230-b4-gpio-v2-0-e12d4ad43fe9@linux.dev>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -79,52 +60,89 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <eQqVDhNKWHprcNylXNkN5ZXJT5dCwMfiQlewDgB6gYJjBkAuQjZH-TiTOYU8PbTsmsBUSaEFcmRZo1HGZ0c2L4nRBtThr05IZh1nBGQAvcs=@proton.me>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAELDImsC/22OQRKCMAxFr8JkbRyIWMGV93BcQEklKqAtdFCGu
+ 1vRpcufef/nTeDYCjvYRxNY9uKka0OgVQS6Ltozo1QhA8WkEoozfHE9hDteaRNjmeL5Lh2qyqg
+ sLTZGkYFQvVs2Mi6zx9M3u6G8sO4/Wz/C8mMI//ovBmXhGHXXNNLvI79bp2g1waddi+s7+1wcf
+ bLAP538v45PMEaTqyzXW1WRocNN2mFcV+zhNM/zG5cYeYP2AAAA
+X-Change-ID: 20261208-zehuang-k230-b4-gpio-6df684a3f62f
+To: Linus Walleij <linusw@kernel.org>, 
+ Bartosz Golaszewski <brgl@kernel.org>, Conor Dooley <conor@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+ Hoan Tran <hoan@os.amperecomputing.com>, Conor Dooley <conor+dt@kernel.org>, 
+ Serge Semin <fancer.lancer@gmail.com>
+Cc: linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-riscv@lists.infradead.org, devicetree@vger.kernel.org, 
+ Ze Huang <huang.ze@linux.dev>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797440336; l=2476;
+ i=huang.ze@linux.dev; s=20260704; h=from:subject:message-id;
+ bh=Gsr4IdcrfQ6BbyM3EIOgNu3a3GrmunlDMCo79QtsHwo=;
+ b=Mbm5GLcIuMwDQjrh3vec2VshDZS9xkedtsCIhLiJGDbe7BhHkMWoynWni5AlrkB8ow2sBXQy0
+ I+I+WdeBH7BBMndAsvG0ZHhpOyTe8l2MuaV/0QkkAZPm5ZVtzYmJ4CM
+X-Developer-Key: i=huang.ze@linux.dev; a=ed25519;
+ pk=pSsISLZF2ubEjJRmslsa6Ps4W3yAuPY7yaircQTlQQU=
 
-On Wed, Dec 16, 2026 at 01:45:22PM +0000, Minwoo Choi wrote:
-> device_get_named_child_node() gives each GPIO bank an owned firmware
-> node reference. The early validation errors release it, but failures
-> after assigning it to gpio_chip.fwnode leave the current bank's
-> reference behind. Error unwinding also removes earlier GPIO chips
-> without releasing their bank references.
-> 
-> Route all errors after acquiring a child through one put, and release
-> the earlier banks' references after removing their GPIO chips. A
-> KUnit reproducer makes gpiochip_add_data() reject a zero-line bank:
-> the child node reference count rises from 3 to 4 before this change
-> and stays at 3 afterward.
-> 
-> OpenAI Codex assisted with source analysis, code and commit-message
-> drafting, and KUnit test preparation. KUnit was run in QEMU.
+The K230 integrates two 32-line Synopsys DesignWare APB GPIO
+controllers. Their 64 lines are multiplexed onto the IOMUX pads with
+mux 0 selecting GPIO; each line has a dedicated PLIC interrupt.
 
-This paragraph is okay to be in the comment block after '---' line below.
+This series describes the GPIO controllers in the device tree, reuses
+the existing DesignWare GPIO driver through a K230-specific compatible,
+and adds the pinctrl support needed to switch requested lines to GPIO
+mode. Both controllers are enabled on the CanMV-K230 board.
 
-> Fixes: 1074e1d23a5c ("pinctrl: pistachio: Switch to use fwnode instead of")
+The separate PMU GPIO lines are not covered by this series.
 
-Why? This didn't change the original refcounting (or leaks).
+Tested on a CanMV-K230 board with libgpiod.
 
-> 
+Signed-off-by: Ze Huang <huang.ze@linux.dev>
+---
+Changes in v2:
+- Add the canaan,k230-gpio compatible to the DT binding and GPIO nodes
+- Implement .function_is_gpio by checking that all pins in the function
+  use mux 0, so GPIO-only DT states work with strict pinctrl
+- Clear the cached pinctrl group name when a pin switches to GPIO
+- Use the divided debounce clock instead of its parent gate in the DTS
+- Link to v1: https://patch.msgid.link/20261209-zehuang-k230-b4-gpio-v1-0-f9689c56d2f2@linux.dev
 
-There should be no blank lines in a tag block.
+To: Hoan Tran <hoan@os.amperecomputing.com>
+To: Linus Walleij <linusw@kernel.org>
+To: Bartosz Golaszewski <brgl@kernel.org>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Serge Semin <fancer.lancer@gmail.com>
+To: Conor Dooley <conor@kernel.org>
+To: Paul Walmsley <pjw@kernel.org>
+To: Palmer Dabbelt <palmer@dabbelt.com>
+To: Albert Ou <aou@eecs.berkeley.edu>
+To: Alexandre Ghiti <alex@ghiti.fr>
+Cc: linux-gpio@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-riscv@lists.infradead.org
 
-> Signed-off-by: Minwoo Choi <binast.c@proton.me>
+---
+Ze Huang (4):
+      dt-bindings: gpio: dw-apb: Add Canaan K230 compatible
+      pinctrl: k230: Select GPIO mode when a line is requested
+      riscv: dts: canaan: Add GPIO controllers for K230
+      riscv: dts: canaan: Enable gpio for CanMV-K230 board
 
-...
+ .../devicetree/bindings/gpio/snps,dw-apb-gpio.yaml |   7 +-
+ arch/riscv/boot/dts/canaan/k230-canmv.dts          |   8 ++
+ arch/riscv/boot/dts/canaan/k230.dtsi               | 112 +++++++++++++++++++++
+ drivers/pinctrl/pinctrl-k230.c                     |  44 ++++++++
+ 4 files changed, 170 insertions(+), 1 deletion(-)
+---
+base-commit: fd9230005e85472b81c1c7c16afe93dd878996b1
+change-id: 20261208-zehuang-k230-b4-gpio-6df684a3f62f
 
->  	for (i = 0; i < pctl->nbanks; i++) {
->  		char child_name[sizeof("gpioXX")];
-> -		struct fwnode_handle *child;
-
-Perhaps you want __free() instead of all this?
-
->  		struct gpio_irq_chip *girq;
-
--- 
-With Best Regards,
-Andy Shevchenko
-
+Best regards,
+--  
+Ze Huang <huang.ze@linux.dev>
 
