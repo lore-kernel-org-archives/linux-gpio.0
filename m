@@ -1,87 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797426818;
-	b=P4aE4RanDTqIvMJBEtmkCKIii1rT1jXp/jeXzFeiT1Bq1ZHWMvypUwVmjAT8iiH7chD2
-	 xgwkBqtGPxzF/3sGt4UVDdLAXVRNMdxufacakDMeBPNZguTPRBGBnmLKEpDRhPSXqdW/f
-	 o9H8oScXUNRCbtZH2Cz0X7V70Q0Yjd8v0Xp//zaUSiLtWvZt8M5PKwNDL0mlNWf1vyngz
-	 54NCuPDznzdzGOsd4vWQXgJWRWt3YO19cKkksxfDVtmBeHxTP0EftSlGawrJhTT1OVHiL
-	 lchH5mRl8traF2ieiPmIEMgtmXsyB5qraL7T1+eqPHAbqmHktyU5nQ0BLaBcKD9vQxA==
+	t=1797426999;
+	b=EV4a8zDeToSemKD7SJVZaA1sN3YeqiB9+JWEwq60blu2QB07irph27loSex1QtWlc5ZV
+	 4RyyPD412EHLhN17/dh2CpoNymRi3OoXvsGZDZFXzNs6rOofn4u9uxyEDqUZxgDxjUsw2
+	 sQo79O4qhS8Losg2Fc6xGHtCzH0VgsjxcgjocTVhEg9z54zYHVK4Y2raSz9Y97dE7vjc8
+	 UpfUarjxu7NdzbshAHwMhy/lMqza05OjszQN/YkR1uvwZfVcEuNVOSrBJeRfbLZmoxW1D
+	 UuUbKgDA5yO1vdgb7cm201CHkhhRXFdlR/0UFZNScctEIV5ZU5jcQiGufTsLJWWPaiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797426818;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=y4R3366U6w1cISQI12zi+/Vp+mSr9ffpFYFXDJqzqgk=;
-	b=g2xDhMxyH5+7o8bhG9XDrD3Y3qL2undP9H9oo+4kAj0dqejghfLyBrq85P+tPCRSkjl9
-	 FWP4Dl2eHOwormTLBO1w2Di8UGee89BLAq+2hjs2geIh9GjWu4Ad+hZoS8JR4Ji1O0/Rr
-	 ZgirScYLTPgWUhyVp4n0p3Z8Iz0/6szA+BwdSWi3Ppx/7O9iaiF2Uoz9FheGsTQwWu6Ho
-	 ET/njc0SHiYyM5HA3ue5rE370A4JICoT0Ec87Oqhm1h49zzldn5uKb15IkiyvhBKJf5Mq
-	 S0cDovKh6EykDPtLUSl2kr4DvaCWqXKovJjaca6c0FnjJZtp7vaUtRncy20vDSsaNAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797426999;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=drgNlUtmhzNzjR9dgbLbwJP6/m3oRnhRt4vuJ3yyEiI=;
+	b=cOoQPfO3gOkFEsdqkbPpFDJR389k3yER1uXzHF0KiyoNA+R4tLSn4lsJj6AkqlaHOOMZ
+	 hmHDO1ASt8MdLGDvtFrH3PZbH1VbqohvJSEjYdHFk9Sb1h7VSYwLwcv8SaAzQzGTssQX2
+	 TE1HwuDj+b7A76h0lb73P/gSWGwG41Lf8SjC+fLOBNcjnTS9RlwAV5yFoWZDMSOW1G9yg
+	 DLEssgrXM980HNuWAic8q7KbSiDcqY8xCYmXj64Q+np+wwzn1+gJDAAZ9anOFk/jT5egJ
+	 M/kGTgH7SEM9Xi9TXOelZAqpcU0sib049c+IfVQKlP8bwrOQQOgP4YRznP8r9HSx61g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HcuZJfot;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WfrXU8gh;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SARM0xHt;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64122606A32D;
-	Wed, 16 Dec 2026 13:13:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4358B606A326
+	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 13:16:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4358B606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HcuZJfot
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97FAA1F00936;
-	Wed, 16 Dec 2026 13:13:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797426817;
-	bh=y4R3366U6w1cISQI12zi+/Vp+mSr9ffpFYFXDJqzqgk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HcuZJfotq3W6EGNafS3kXEu4Ztj4OqYkBIOleB6WAoOwMN9e2n39Y1K9fqIrb74w4
-	 Iao0UAYLBY28Z8CA84A5GsbeBCBdHYrsxhjEvfRHrvBNnHBnjM4G9FAw3DyaPPW2b1
-	 Gi/iPUz3/dWqaoVZE+fWKbv5GjS2Gsr9KI0K187/5IxyxhSJkXkQn+qaw4GqMIi7wy
-	 wa2Cj735hzW8SWiVJGiMCvS15NrOq6UHXXaeCE6RfUn5gBH4jo+3bOFXTDwfuFw9uB
-	 Goy8KF/kawnQe2chTb/K7RJZYO1jFCJ8cEwg777WCRAzMUbOoTnVWHmkArDIrbRV6Z
-	 C4WUBfEOxvIPQ==
-Date: Wed, 16 Dec 2026 13:13:25 +0000
-From: Lee Jones <lee@kernel.org>
-To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
-	Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Sebastian Reichel <sre@kernel.org>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>, linux-kernel@vger.kernel.org,
-	linux-pci@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-gpio@vger.kernel.org, asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
-	linux-iio@vger.kernel.org, linux-leds@vger.kernel.org,
-	mfd@lists.linux.dev, platform-driver-x86@vger.kernel.org,
-	linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org,
-	linux-watchdog@vger.kernel.org, linux-integrity@vger.kernel.org,
-	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
-Subject: Re: [PATCH 06/14] leds: add support for macsmc kbl
-Message-ID: <179681566585.43862.9041056175331497097@kernel.org>
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-7-atharvatiwarilinuxdev@gmail.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WfrXU8gh;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SARM0xHt
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBbfbl900131
+	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 13:16:37 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=drgNlUtmhzNzjR9dgbLbwJP6/m3oRnhRt4v
+	uJ3yyEiI=; b=WfrXU8ghBRtui5AITvP9taGMROLg5NEbL5KnlYtJtfHuivEjbWY
+	N0MM8XNAodbXrk8lD4O7xRaM9lGcM1ma/Pfr6nE/LwE+kyWpnqGzv8OpyXjtID5g
+	sKxkMtmLachCJ9gzlGkv95scmpsJxt1wWJ8+dBi8AUo1F1WMVurmBXW/FkMDQngQ
+	94rKUqoDoWP0m495X6Q4yOyP3FAyON8hsyjd1PYLcy0q1aR61Y3ICR3w74+BJOeU
+	+/5Yc2SK6s/Z0GQEVb5XZaK0pXujiKqvn+Sl7cfA/tnplFYVtsyD3fcqKKKkNOGG
+	hOlvTmCwRfaqlUIpVCNuyj8aGMd8CzxR+Mw==
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkmw1syr1-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 13:16:37 +0000 (GMT)
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5d6036854so4130607c88.1
+        for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 05:16:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797426995; x=1798031795; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=drgNlUtmhzNzjR9dgbLbwJP6/m3oRnhRt4vuJ3yyEiI=;
+        b=SARM0xHt1elY82DY12je53y3QNugGx4btmVW5+hV4AH89RcCTKgwixKjIrCEEZeo5K
+         GvisMyhn+77qqiCDBqi3Xxywb1pfpiHTiBbsS238JIhTzdRLjglgp8JTy9nzLEI8VtWW
+         zcl8ddycUYx1RCM+944asNq7B9BRRDix4O16Cq6EZ7pffgtAsGbK4IGQKnK62SRp07J5
+         zdp+wz2Y92dmALcrrn7HpyU+tOhZr6PlBcJP26DMdanxi/KbGbRVGeIoueDOr5Ez8vij
+         NPwJo5C2MvIygY6u6jcGpzQyJ/Vcwmzk6E3gbpwa3xnD8WdZYk0A400E3YfOQqss6uLc
+         FNuA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797426995; x=1798031795;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=drgNlUtmhzNzjR9dgbLbwJP6/m3oRnhRt4vuJ3yyEiI=;
+        b=EEuV2QmklWeOYVlwhyA057lguqXpfIFj0QHiP069Mylfh3WYOGqf+fi1Fl15oORHVP
+         DWDtTDAG2UQEc85cWwzXQJK8BZYaKN05oVzRfeHtpMYWK7Ml9uhF33ukg65AvW4lVP+C
+         nMvgPR0DtvUy9d835fFtM710VGv5YVJbYqEaMzn6QO4dbPO/ZilL73nwJZeGg49EuauI
+         ymHvu/p1YVVwSV+0Vy1C5Zhw2b7MRVTmX1rgOSSXSuKIFhuC4PazPh6hykzPGpukEIU7
+         KPpO5/PlVYpIqfDyFcOXHcjAB48Bm426XoKOOHb97uWshn4m0Q9rqdnyfHXIzn5W6wv/
+         EeFg==
+X-Forwarded-Encrypted: i=1; AL+hErE0ddee4ooWJfTGADlke8kLFXr876OO95otYUXjA3bpOpFhmFobZOrvQewtjwUf60unJO2bp4NtpRem@vger.kernel.org
+X-Gm-Message-State: AB4q+uGmnOSXHAfvLdSfoHWx2T9P+BM6qAcXYKd0nuPSNc8ewXy2psx0
+	Wq+pv76Yl7a93y0DPaf42+j9DR6y4XqphgSMkNc1a/p12rEuONYbaIlCmLOfiEEDqGVTJB7yarg
+	VZCvzbHpUW2cAzizLepuh6pb6RBucqlqAbuzi76gau4nTAREa3/b4lXHdL4Noj+0j
+X-Gm-Gg: AZFdTZfRBotIVBLXZ0r40KWNZoDs45QINfqd3Vdqsk5WCx/FIrtOGeWjh+f9HvFt/xG
+	Pi1kQ1EIpbew/OKL7amJSMoJq2QAUHBwq1JJbrGJjXGuI4G6rEbZy52FC5vaiF9IyUxlLMJ0ZiU
+	9K7zLhOPiugc+3vjpyzxX+Wgov0yilEKbn8jLnbFhD9kgJshG5xOYvLa/6RsNUAKHlCIMFRJ832
+	6bZ5zs0FH6IwM1r3ZqPRAB/G4T/ChMFZJXm8Qk5rQFHtbHRTi2tkNXcWLyI3uRA0m+kiJvL4z04
+	Bg8NuzkFw/4GizAWGSSmemQu7CZ1ncK3DVqiwVApoDCoYWXTrD21uHNam4gSRrVRsvyV8M4RjBe
+	Oc8owiX2+AOV8XNanDq+O5QFnkEkPygbt4Nnqi4SOM4Blyt97WahcpJFuDzDKOrrGyPAJjFCYx/
+	sGPPh6RtxAWI1rvG0ze0LjbFLwUNcjyNlujiTpyuERpJ0=
+X-Received: by 2002:a05:701b:21d3:20b0:1b7:8424:f657 with SMTP id a92af1059eb24-1b8ee2d2b57mr1996903c88.32.1797426994935;
+        Wed, 16 Dec 2026 05:16:34 -0800 (PST)
+X-Received: by 2002:a05:701b:21d3:20b0:1b7:8424:f657 with SMTP id a92af1059eb24-1b8ee2d2b57mr1996863c88.32.1797426994162;
+        Wed, 16 Dec 2026 05:16:34 -0800 (PST)
+Received: from QCOM-aGQu4IUr3Y.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841d92absm10829661c88.13.2026.12.16.05.16.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 05:16:33 -0800 (PST)
+From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+To: Bartosz Golaszewski <brgl@kernel.org>
+Cc: Srinivas Kandagatla <srini@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Linus Walleij <linusw@kernel.org>, linux-arm-msm@vger.kernel.org,
+        linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Subject: [PATCH v2] pinctrl: qcom: lpass-lpi: Restore pin configuration after LPASS power collapse
+Date: Wed, 16 Dec 2026 21:16:07 +0800
+Message-ID: <20261216131607.242430-1-shengchao.guo@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -91,230 +121,425 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204131619.5059-7-atharvatiwarilinuxdev@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1MiBTYWx0ZWRfX+KwSWl+yzrmS
+ ZY2cYmz8G1WfazK79Js0XlapfZwEgvXqKcS6S8AMMTKToWodcj6i00ABSMRPwR5Ub7MxB8dsJft
+ 8AUcd/X7PB8Nci49wt/v/LF3uXmqr/3nZ+Zi7H5D7d5sCR5XAFqrhbSK5L/4gYUK840mwgTug/B
+ 9eoBX9AQw4TdM3jGJs6WXiMJQBilD2oHPn1TDXvreYpapgoP9aD6Av1CzziZ52euQ4MwWdgRUx7
+ jV/wWzLorNky9ySxqoHaGlUowklNOJpUCzaMjFo5PfN3SkhYS8Gky+vvaSQnNSSZjezn69tKKDM
+ nCS0OyWcGgnec85VTwyZ3b8jRwY7EBIBzEvzcNhwjoPakfXuA1QBTjLgZRzUpln3RSvN+rYvQBF
+ 4wxcEV19BCJ+FaDBvXGSvsCsiL5dK6JqOzMH/ZoF1eqfxs87kUb0QqY84aTfrokrkZOI/8efXLQ
+ hCn2aRxcOGPN2nNlhsA==
+X-Proofpoint-ORIG-GUID: jMHCgIX2u8fCaxn1rYeJagvxMltTWoaT
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1MiBTYWx0ZWRfXyvIKxTFOirQu
+ MvPybN7jNCCk3HaXqC48J/cVjJPchodhWzmf+snpOlqlWLJ8Nx+uJbz7CB/a7sOGYs7XAm8D81m
+ s9yn3uCkwCpEncXVd8Y/IjHY+px2P+4=
+X-Proofpoint-GUID: jMHCgIX2u8fCaxn1rYeJagvxMltTWoaT
+X-Authority-Analysis: v=2.4 cv=LpcHWXdc c=1 sm=1 tr=0 ts=6b228f35 cx=c_pps
+ a=SvEPeNj+VMjHSW//kvnxuw==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=sEz2HVmmql3_qO-lHyoA:9 a=Kq8ClHjjuc5pcCNDwlU0:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 suspectscore=0 lowpriorityscore=0 clxscore=1015 malwarescore=0
+ phishscore=0 impostorscore=0 adultscore=0 spamscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160052
 
-Please review, explain or fix the Sashiko review(s).
-If this is a set, this request includes the other patches too.
+The LPASS LPI pin controller loses its register contents when the LPASS
+is power collapsed, which happens whenever the audio DSP is stopped or
+restarted, whether audio is playing or not. The driver never programs
+the pins again, so after an ADSP restart every pin is left in its reset
+state: an input with a pull down, muxed to function 0. On the Lenovo
+Yoga Slim 7x, this disconnects the clock and data pins of both speaker
+SoundWire buses and drives the SD_N lines of the four WSA884x amplifiers
+low. The amplifiers never attach again and playback stays silent.
 
-> Add a LED class driver to control the keyboard backlight.
->
-> This replaces the keyboard backlight support in applesmc.
->
-> Tested-by: Ihor Odainyi <pv4k@odayny.com>
-> Tested-by: Antoine Sidem <sidemantoine@gmail.com>
-> Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-> ---
->  drivers/leds/Kconfig       | 11 +++++
->  drivers/leds/Makefile      |  1 +
->  drivers/leds/leds-macsmc.c | 91 ++++++++++++++++++++++++++++++++++++++
->  drivers/mfd/macsmc-core.c  | 11 +++++
->  4 files changed, 114 insertions(+)
->  create mode 100644 drivers/leds/leds-macsmc.c
->
-> diff --git a/drivers/leds/Kconfig b/drivers/leds/Kconfig
-> index 7ec2c8d78..30cd64d41 100644
-> --- a/drivers/leds/Kconfig
-> +++ b/drivers/leds/Kconfig
-> @@ -729,6 +729,17 @@ config LEDS_ADP5520
->  	  To compile this driver as a module, choose M here: the module will
->  	  be called leds-adp5520.
->
-> +config LEDS_MACSMC
-> +	tristate "Keyboard Backlight support for Intel-Macs"
-> +	depends on LEDS_CLASS
-> +	depends on MACSMC_ACPI
-> +	help
-> +	  This option enables support for the Keyboard backlight in
-> +	  Intel-Macs using macsmc.
-> +
-> +	  To compile this driver as a module, choose M here: the module will
-> +	  be called leds-macsmc.
-> +
->  config LEDS_MAX5970
->  	tristate "LED Support for Maxim 5970"
->  	depends on LEDS_CLASS
-> diff --git a/drivers/leds/Makefile b/drivers/leds/Makefile
-> index 4d4b08915..1ef8b970d 100644
-> --- a/drivers/leds/Makefile
-> +++ b/drivers/leds/Makefile
-> @@ -63,6 +63,7 @@ obj-$(CONFIG_LEDS_LP8864)		+= leds-lp8864.o
->  obj-$(CONFIG_LEDS_LT3593)		+= leds-lt3593.o
->  obj-$(CONFIG_LEDS_LTC3208)		+= leds-ltc3208.o
->  obj-$(CONFIG_LEDS_LTC3220)		+= leds-ltc3220.o
-> +obj-$(CONFIG_LEDS_MACSMC)		+= leds-macsmc.o
->  obj-$(CONFIG_LEDS_MAX5970)		+= leds-max5970.o
->  obj-$(CONFIG_LEDS_MAX77650)		+= leds-max77650.o
->  obj-$(CONFIG_LEDS_MAX77705)		+= leds-max77705.o
-> diff --git a/drivers/leds/leds-macsmc.c b/drivers/leds/leds-macsmc.c
-> new file mode 100644
-> index 000000000..095653765
-> --- /dev/null
-> +++ b/drivers/leds/leds-macsmc.c
-> @@ -0,0 +1,91 @@
-> +// SPDX-License-Identifier: GPL-2.0 OR MIT
-> +/*
-> + * Apple SMC Keyboard backlight driver
-> + *
-> + * Copyright (C) 2026 Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-> + *
-> + * Based on drivers/hwmon/applesmc.c
-> + * Copyright (C) 2007 Nicolas Boichat <nicolas@boichat.ch>
-> + * Copyright (C) 2010 Henrik Rydberg <rydberg@euromail.se>
+Keep a copy of the values written to the pin configuration, pin value
+and slew rate registers, and write them back when the registers no
+longer match the copy. Write the value registers before the
+configuration registers, as lpi_config_set() does, so that outputs
+don't glitch. Also keep the value of a pin that lpi_gpio_set_mux()
+leaves driving as it was without writing it. The separate slew rate
+registers are shared between pins, so only compare and restore the
+fields set through this driver.
 
-Most new drivers have origins in others.
+Check this on runtime resume. The consumers of the pin controller resume
+it through their device links before they resume themselves, so the
+pins are restored before the SoundWire controllers restart their links.
+A pin controller that stays runtime active across an ADSP restart, as
+during playback, isn't resumed, so also register for the LPASS SSR
+notifications and check an active pin controller once the DSP is back.
+The pin registers stay accessible while the DSP is down, they only lose
+their contents.
 
-This is not generally required.
+Since the runtime resume callback now takes the lock, initialize it
+with devm_mutex_init() before enabling runtime PM, so that it stays
+valid until devres has disabled runtime PM.
 
-> + */
-> +
-> +#include <linux/leds.h>
-> +#include <linux/mfd/macsmc.h>
-> +#include <linux/platform_device.h>
-> +
-> +struct macsmc_led {
-> +	struct led_classdev cdev;
-> +	struct apple_smc *smc;
-> +	u8 brightness;
-> +};
+Tested on the Lenovo Yoga Slim 7x by stopping and starting the ADSP
+through the remoteproc sysfs interface during playback and while audio
+was idle.
 
-The LED core already maintains 'cdev->brightness' and uses it as the
-default when 'brightness_get' is not provided.  Can we drop this field
-and macsmc_led_get_brightness() completely?
+Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+---
+Changes in v2:
+- Also restore the pins of a pin controller that stays runtime active
+  across an ADSP restart, from the LPASS SSR notifications (Konrad)
+- Reword the commit message accordingly
+- Use devm_mutex_init(), so that the lock stays valid until runtime PM
+  is disabled (sashiko)
+- Keep the value of a pin that lpi_gpio_set_mux() leaves driving as it
+  was (sashiko)
+- Only compare and restore the slew rate fields set through this driver
+  (sashiko)
+- Drop "soundwire: qcom: Reinitialize the controller after it lost its
+  state" in favour of Ajay's series
+- Link to v1: https://lore.kernel.org/r/20261214131721.52837-1-shengchao.guo@oss.qualcomm.com
 
-> +
-> +static enum led_brightness macsmc_led_get_brightness(struct led_classdev *cdev)
-> +{
-> +	struct macsmc_led *drv = container_of(cdev, struct macsmc_led, cdev);
-> +
-> +	return drv->brightness;
-> +}
-> +
-> +static int macsmc_led_set_brightness(struct led_classdev *cdev, enum led_brightness value)
-> +{
-> +	struct macsmc_led *drv = container_of(cdev, struct macsmc_led, cdev);
-> +	int ret;
-> +
-> +	ret = apple_smc_write_u16(drv->smc, SMC_KEY(LKSB), (u16) (value & 0xFF));
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	drv->brightness = value & 0xFF;
-> +
-> +	return 0;
-> +}
+ drivers/pinctrl/qcom/pinctrl-lpass-lpi.c | 240 ++++++++++++++++++++---
+ 1 file changed, 217 insertions(+), 23 deletions(-)
 
-Since 'max_brightness' is 255, 'value' will never exceed 0xFF.  With
-'drv->brightness' removed, this can simply be:
-
-    return apple_smc_write_u16(drv->smc, SMC_KEY(LKSB), value);
-
-> +
-> +static int macsmc_led_probe(struct platform_device *pdev)
-> +{
-> +	struct macsmc_led *drv;
-
-This should be called ddata or led everywhere, depending on what it is.
-
-It looks like it's per-led to me, so 'led' is fine.
-
-> +	drv = devm_kzalloc(&pdev->dev, sizeof(*drv), GFP_KERNEL);
-> +	if (!drv)
-> +		return -ENOMEM;
-> +
-> +	drv->smc = dev_get_drvdata(pdev->dev.parent);
-> +
-> +	drv->cdev.name = "smc::kbd_backlight";
-> +	drv->cdev.max_brightness = 255;
-> +	drv->cdev.brightness_get = macsmc_led_get_brightness;
-> +	drv->cdev.brightness_set_blocking = macsmc_led_set_brightness;
-> +	drv->cdev.dev = &pdev->dev;
-
-devm_led_classdev_register() allocates and sets 'cdev.dev' internally.
-Setting it here will just be overwritten.  Also, could you set
-'LED_CORE_SUSPENDRESUME' in 'cdev.flags' so the LED core handles suspend
-and resume for you, allowing you to drop macsmc_led_resume() and
-'macsmc_led_pm'?
-
-> +
-> +	platform_set_drvdata(pdev, drv);
-
-Ah so 'drv' isn't per-led?  In which case it should be ddata.
-
-> +
-> +	return devm_led_classdev_register(&pdev->dev, &drv->cdev);
-> +}
-> +
-> +static int macsmc_led_resume(struct device *dev)
-> +{
-> +	struct macsmc_led *drv = dev_get_drvdata(dev);
-> +	int ret;
-> +
-> +	ret = apple_smc_write_u16(drv->smc, SMC_KEY(LKSB), (u16) (drv->brightness));
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	return 0;
-> +}
-> +
-> +static DEFINE_SIMPLE_DEV_PM_OPS(macsmc_led_pm, NULL, macsmc_led_resume);
-> +
-> +static struct platform_driver macsmc_led_driver = {
-> +	.probe = macsmc_led_probe,
-> +	.driver = {
-> +		.name = "macsmc-led",
-> +		.pm = pm_sleep_ptr(&macsmc_led_pm),
-> +	},
-> +};
-> +module_platform_driver(macsmc_led_driver);
-> +
-> +MODULE_AUTHOR("Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>");
-> +MODULE_DESCRIPTION("LED keyboard backlight driver for Intel-macs using macsmc");
-> +MODULE_LICENSE("Dual MIT/GPL");
-> +MODULE_ALIAS("platform:macsmc-led");
-> diff --git a/drivers/mfd/macsmc-core.c b/drivers/mfd/macsmc-core.c
-> index 6567d2f1f..bc4200f57 100644
-> --- a/drivers/mfd/macsmc-core.c
-> +++ b/drivers/mfd/macsmc-core.c
-
-This does not belong in this patch. Please break it out.
-
-> @@ -33,6 +33,10 @@ static const struct mfd_cell apple_smc_acpi_common[] = {
->  	MFD_CELL_NAME("macsmc-power"),
->  };
->
-> +static const struct mfd_cell apple_smc_acpi_led[] = {
-> +	MFD_CELL_NAME("macsmc-led"),
-> +};
-> +
->  static const struct mfd_cell apple_smc_acpi_light[] = {
->  	MFD_CELL_NAME("macsmc-light"),
->  };
-> @@ -179,6 +183,13 @@ int apple_smc_probe(struct device *dev, const struct apple_smc_backend_ops *ops,
->  			if (ret < 0)
->  				return ret;
->  		}
-> +
-> +		if (apple_smc_key_exists(smc, SMC_KEY(LKSB))) {
-> +			ret = devm_mfd_add_devices(dev, -1, apple_smc_acpi_led,
-> +				ARRAY_SIZE(apple_smc_acpi_led), NULL, 0, NULL);
-
-Please use 'PLATFORM_DEVID_NONE' instead of magic '-1'.
-
-> +			if (ret < 0)
-
-if (ret)
-
-> +				return ret;
-> +		}
->  	} else
->  		ret = devm_mfd_add_devices(dev, -1, apple_smc_rtkit_devs,
->  			ARRAY_SIZE(apple_smc_rtkit_devs), NULL, 0, NULL);
-> -- 
-> 2.55.0
->
->
-
+diff --git a/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c b/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
+index d855fa3bb3a6..4b220244a6ee 100644
+--- a/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
++++ b/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
+@@ -20,6 +20,8 @@
+ #include <linux/pm_clock.h>
+ #include <linux/pm_domain.h>
+ #include <linux/pm_runtime.h>
++#include <linux/remoteproc/qcom_rproc.h>
++#include <linux/workqueue.h>
+ 
+ #include "../pinctrl-utils.h"
+ 
+@@ -40,6 +42,24 @@ struct lpi_pinctrl {
+ 	DECLARE_BITMAP(ever_gpio, MAX_NR_GPIO);
+ 	/* Pins in gpio-reserved-ranges, possibly protected by the firmware */
+ 	DECLARE_BITMAP(reserved, MAX_NR_GPIO);
++	/*
++	 * Last values written to the pin and slew registers. The LPASS can be
++	 * power collapsed while the pin controller is runtime suspended, e.g.
++	 * across an ADSP restart, and its registers are then reset.
++	 */
++	u32 cfg_shadow[MAX_NR_GPIO];
++	u32 value_shadow[MAX_NR_GPIO];
++	DECLARE_BITMAP(cfg_valid, MAX_NR_GPIO);
++	DECLARE_BITMAP(value_valid, MAX_NR_GPIO);
++	/* The slew registers are shared, only restore the fields set here */
++	u32 slew_shadow;
++	u32 spare_1_shadow;
++	u32 slew_mask;
++	u32 spare_1_mask;
++	/* Restores the pins after an audio DSP restart, see lpi_pinctrl_ssr_work() */
++	struct notifier_block ssr_nb;
++	void *ssr_cookie;
++	struct work_struct ssr_work;
+ 	const struct lpi_pinctrl_variant_data *data;
+ };
+ 
+@@ -67,6 +87,14 @@ static void lpi_gpio_write_reg(struct lpi_pinctrl *state,
+ 			       unsigned int val)
+ {
+ 	iowrite32(val, lpi_gpio_reg(state, pin, addr));
++
++	if (addr == LPI_GPIO_CFG_REG) {
++		state->cfg_shadow[pin] = val;
++		__set_bit(pin, state->cfg_valid);
++	} else if (addr == LPI_GPIO_VALUE_REG) {
++		state->value_shadow[pin] = val;
++		__set_bit(pin, state->value_valid);
++	}
+ }
+ 
+ static int lpi_gpio_read(struct lpi_pinctrl *state, unsigned int pin,
+@@ -126,7 +154,7 @@ static int lpi_gpio_set_mux(struct pinctrl_dev *pctldev, unsigned int function,
+ {
+ 	struct lpi_pinctrl *pctrl = pinctrl_dev_get_drvdata(pctldev);
+ 	const struct lpi_pingroup *g = &pctrl->data->groups[group];
+-	u32 io_val, val;
++	u32 io_val, out_val, val;
+ 	int i, pin = g->pin, ret;
+ 
+ 	for (i = 0; i < g->nfuncs; i++) {
+@@ -154,16 +182,18 @@ static int lpi_gpio_set_mux(struct pinctrl_dev *pctldev, unsigned int function,
+ 	    !test_and_set_bit(group, pctrl->ever_gpio)) {
+ 		lpi_gpio_read_reg(pctrl, group, LPI_GPIO_VALUE_REG, &io_val);
+ 
+-		if (io_val & LPI_GPIO_VALUE_IN_MASK) {
+-			if (!(io_val & LPI_GPIO_VALUE_OUT_MASK))
+-				lpi_gpio_write_reg(pctrl, group,
+-						   LPI_GPIO_VALUE_REG,
+-						   io_val | LPI_GPIO_VALUE_OUT_MASK);
++		if (io_val & LPI_GPIO_VALUE_IN_MASK)
++			out_val = io_val | LPI_GPIO_VALUE_OUT_MASK;
++		else
++			out_val = io_val & ~LPI_GPIO_VALUE_OUT_MASK;
++
++		if (out_val != io_val) {
++			lpi_gpio_write_reg(pctrl, group, LPI_GPIO_VALUE_REG,
++					   out_val);
+ 		} else {
+-			if (io_val & LPI_GPIO_VALUE_OUT_MASK)
+-				lpi_gpio_write_reg(pctrl, group,
+-						   LPI_GPIO_VALUE_REG,
+-						   io_val & ~LPI_GPIO_VALUE_OUT_MASK);
++			/* Not written, but needed to restore the pin */
++			pctrl->value_shadow[group] = out_val;
++			__set_bit(group, pctrl->value_valid);
+ 		}
+ 	}
+ 
+@@ -279,6 +309,19 @@ static int lpi_config_set_slew_rate(struct lpi_pinctrl *pctrl,
+ 	sval |= slew << slew_offset;
+ 	iowrite32(sval, reg);
+ 
++	if (pctrl->data->flags & LPI_FLAG_SLEW_RATE_SAME_REG) {
++		if (reg == lpi_gpio_reg(pctrl, group, LPI_GPIO_CFG_REG)) {
++			pctrl->cfg_shadow[group] = sval;
++			__set_bit(group, pctrl->cfg_valid);
++		}
++	} else if (g->slew_base_spare_1) {
++		pctrl->spare_1_shadow = sval;
++		pctrl->spare_1_mask |= LPI_SLEW_RATE_MASK << slew_offset;
++	} else {
++		pctrl->slew_shadow = sval;
++		pctrl->slew_mask |= LPI_SLEW_RATE_MASK << slew_offset;
++	}
++
+ 	mutex_unlock(&pctrl->lock);
+ 
+ 	pm_runtime_put_autosuspend(pctrl->dev);
+@@ -563,6 +606,10 @@ static int lpi_build_pin_desc_groups(struct lpi_pinctrl *pctrl)
+ 	return ret;
+ }
+ 
++static void lpi_pinctrl_ssr_work(struct work_struct *work);
++static int lpi_pinctrl_ssr_notify(struct notifier_block *nb,
++				  unsigned long action, void *data);
++
+ int lpi_pinctrl_probe(struct platform_device *pdev)
+ {
+ 	const struct lpi_pinctrl_variant_data *data;
+@@ -619,6 +666,14 @@ int lpi_pinctrl_probe(struct platform_device *pdev)
+ 	if (ret < 0 && ret != -ENODEV)
+ 		return ret;
+ 
++	/*
++	 * Taken by the runtime resume callback, so it must stay valid until
++	 * devres has disabled runtime PM.
++	 */
++	ret = devm_mutex_init(dev, &pctrl->lock);
++	if (ret)
++		return ret;
++
+ 	pm_runtime_set_autosuspend_delay(dev, 100);
+ 	pm_runtime_use_autosuspend(dev);
+ 	ret = devm_pm_runtime_enable(dev);
+@@ -639,31 +694,32 @@ int lpi_pinctrl_probe(struct platform_device *pdev)
+ 	pctrl->chip.label = dev_name(dev);
+ 	pctrl->chip.can_sleep = true;
+ 
+-	mutex_init(&pctrl->lock);
+-
+ 	pctrl->ctrl = devm_pinctrl_register(dev, &pctrl->desc, pctrl);
+ 	if (IS_ERR(pctrl->ctrl)) {
+-		ret = PTR_ERR(pctrl->ctrl);
+ 		dev_err(dev, "failed to add pin controller\n");
+-		goto err_pinctrl;
++		return PTR_ERR(pctrl->ctrl);
+ 	}
+ 
+ 	ret = lpi_build_pin_desc_groups(pctrl);
+ 	if (ret)
+-		goto err_pinctrl;
++		return ret;
+ 
+ 	ret = devm_gpiochip_add_data(dev, &pctrl->chip, pctrl);
+ 	if (ret) {
+ 		dev_err(pctrl->dev, "can't add gpio chip\n");
+-		goto err_pinctrl;
++		return ret;
+ 	}
+ 
+-	return 0;
+-
+-err_pinctrl:
+-	mutex_destroy(&pctrl->lock);
++	INIT_WORK(&pctrl->ssr_work, lpi_pinctrl_ssr_work);
++	pctrl->ssr_nb.notifier_call = lpi_pinctrl_ssr_notify;
++	pctrl->ssr_cookie = qcom_register_ssr_notifier("lpass", &pctrl->ssr_nb);
++	if (IS_ERR(pctrl->ssr_cookie)) {
++		dev_warn(dev, "failed to register for audio DSP restarts: %ld\n",
++			 PTR_ERR(pctrl->ssr_cookie));
++		pctrl->ssr_cookie = NULL;
++	}
+ 
+-	return ret;
++	return 0;
+ }
+ EXPORT_SYMBOL_GPL(lpi_pinctrl_probe);
+ 
+@@ -672,16 +728,154 @@ void lpi_pinctrl_remove(struct platform_device *pdev)
+ 	struct lpi_pinctrl *pctrl = platform_get_drvdata(pdev);
+ 	int i;
+ 
+-	mutex_destroy(&pctrl->lock);
++	if (pctrl->ssr_cookie)
++		qcom_unregister_ssr_notifier(pctrl->ssr_cookie, &pctrl->ssr_nb);
++	cancel_work_sync(&pctrl->ssr_work);
+ 
+ 	for (i = 0; i < pctrl->data->npins; i++)
+ 		pinctrl_generic_remove_group(pctrl->ctrl, i);
+ }
+ EXPORT_SYMBOL_GPL(lpi_pinctrl_remove);
+ 
++/* The bits lpi_gpio_set_mux() and lpi_config_set() program */
++#define LPI_GPIO_CFG_MASK	(LPI_GPIO_PULL_MASK | LPI_GPIO_FUNCTION_MASK | \
++				 LPI_GPIO_OUT_STRENGTH_MASK | LPI_GPIO_OE_MASK)
++
++static u32 lpi_gpio_cfg_mask(struct lpi_pinctrl *pctrl, unsigned int pin)
++{
++	int slew_offset = pctrl->data->groups[pin].slew_offset;
++	u32 mask = LPI_GPIO_CFG_MASK;
++
++	/* Some variants keep the slew rate in the configuration register */
++	if ((pctrl->data->flags & LPI_FLAG_SLEW_RATE_SAME_REG) &&
++	    slew_offset != LPI_NO_SLEW)
++		mask |= LPI_SLEW_RATE_MASK << slew_offset;
++
++	return mask;
++}
++
++static bool lpi_slew_lost(struct lpi_pinctrl *pctrl, unsigned int reg,
++			  u32 shadow, u32 mask)
++{
++	return mask && ((ioread32(pctrl->slew_base + reg) ^ shadow) & mask);
++}
++
++static void lpi_slew_restore(struct lpi_pinctrl *pctrl, unsigned int reg,
++			     u32 shadow, u32 mask)
++{
++	u32 val;
++
++	if (!mask)
++		return;
++
++	val = ioread32(pctrl->slew_base + reg);
++	val = (val & ~mask) | (shadow & mask);
++	iowrite32(val, pctrl->slew_base + reg);
++}
++
++static bool lpi_pinctrl_lost_context(struct lpi_pinctrl *pctrl)
++{
++	unsigned int pin;
++	u32 val;
++
++	for_each_set_bit(pin, pctrl->cfg_valid, pctrl->data->npins) {
++		lpi_gpio_read_reg(pctrl, pin, LPI_GPIO_CFG_REG, &val);
++		if ((val ^ pctrl->cfg_shadow[pin]) & lpi_gpio_cfg_mask(pctrl, pin))
++			return true;
++	}
++
++	return lpi_slew_lost(pctrl, LPI_SLEW_RATE_CTL_REG, pctrl->slew_shadow,
++			     pctrl->slew_mask) ||
++	       lpi_slew_lost(pctrl, LPI_SPARE_1_REG, pctrl->spare_1_shadow,
++			     pctrl->spare_1_mask);
++}
++
++static void lpi_pinctrl_restore(struct lpi_pinctrl *pctrl)
++{
++	unsigned int pin;
++
++	/* As in lpi_config_set(), set the output value before enabling OE */
++	for_each_set_bit(pin, pctrl->value_valid, pctrl->data->npins)
++		iowrite32(pctrl->value_shadow[pin],
++			  lpi_gpio_reg(pctrl, pin, LPI_GPIO_VALUE_REG));
++
++	for_each_set_bit(pin, pctrl->cfg_valid, pctrl->data->npins)
++		iowrite32(pctrl->cfg_shadow[pin],
++			  lpi_gpio_reg(pctrl, pin, LPI_GPIO_CFG_REG));
++
++	lpi_slew_restore(pctrl, LPI_SLEW_RATE_CTL_REG, pctrl->slew_shadow,
++			 pctrl->slew_mask);
++	lpi_slew_restore(pctrl, LPI_SPARE_1_REG, pctrl->spare_1_shadow,
++			 pctrl->spare_1_mask);
++}
++
++static int lpi_pinctrl_runtime_resume(struct device *dev)
++{
++	struct lpi_pinctrl *pctrl = dev_get_drvdata(dev);
++	int ret;
++
++	ret = pm_clk_resume(dev);
++	if (ret)
++		return ret;
++
++	guard(mutex)(&pctrl->lock);
++
++	if (lpi_pinctrl_lost_context(pctrl)) {
++		dev_info(dev, "lost pin configuration while suspended, restoring\n");
++		lpi_pinctrl_restore(pctrl);
++	}
++
++	return 0;
++}
++
++/*
++ * The LPASS is power collapsed while the audio DSP is down, also when the pin
++ * controller stays runtime active and is never resumed to restore its pins.
++ * Restore them once the DSP is back.
++ */
++static void lpi_pinctrl_ssr_work(struct work_struct *work)
++{
++	struct lpi_pinctrl *pctrl = container_of(work, struct lpi_pinctrl,
++						 ssr_work);
++	struct device *dev = pctrl->dev;
++
++	/* A suspended pin controller restores its pins when it resumes */
++	if (pm_runtime_get_if_active(dev) <= 0)
++		return;
++
++	scoped_guard(mutex, &pctrl->lock) {
++		if (lpi_pinctrl_lost_context(pctrl)) {
++			dev_info(dev, "lost pin configuration across audio DSP restart, restoring\n");
++			lpi_pinctrl_restore(pctrl);
++		}
++	}
++
++	pm_runtime_mark_last_busy(dev);
++	pm_runtime_put_autosuspend(dev);
++}
++
++static int lpi_pinctrl_ssr_notify(struct notifier_block *nb,
++				  unsigned long action, void *data)
++{
++	struct lpi_pinctrl *pctrl = container_of(nb, struct lpi_pinctrl, ssr_nb);
++
++	switch (action) {
++	case QCOM_SSR_BEFORE_SHUTDOWN:
++		cancel_work_sync(&pctrl->ssr_work);
++		break;
++	case QCOM_SSR_AFTER_POWERUP:
++		schedule_work(&pctrl->ssr_work);
++		break;
++	default:
++		break;
++	}
++
++	return NOTIFY_OK;
++}
++
+ EXPORT_GPL_DEV_PM_OPS(lpi_pinctrl_pm_ops) = {
+ 	SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend, pm_runtime_force_resume)
+-	RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
++	RUNTIME_PM_OPS(pm_clk_suspend, lpi_pinctrl_runtime_resume, NULL)
+ };
+ 
+ MODULE_DESCRIPTION("QTI LPI GPIO pin control driver");
 -- 
-Lee Jones
+2.47.3
+
