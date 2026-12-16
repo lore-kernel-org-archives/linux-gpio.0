@@ -1,96 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441555;
-	b=FbmaBJ0SLo4H9zhRxsV6GnYp2RzYbs2Ry8dAMRVQKGddt0yS9KmkY0TKt5R9AJw3yd67
-	 wnX9RYpRqD/3nmO85m4Z/Xa2dz4lA/FsMq6YwQzwjuDdnrXQmD8TyF74FeEvy5B4LvsPO
-	 yKN1EnTb9JqJb+hUWU+bf4zCTpefKqG+rfEDk+Uo8w35hKPIqcDZzXJkrWYRg0JupBRWq
-	 NBONAO1YQzkIHVpxqIUvqNvFWZSRW5LpE1Grejl/n6TBRb825mI5ub1dNgF2j+5Pylrqm
-	 DqlNxlA766o7AcWsKYn7RhI4/i/EWxe2hFGNeGGUkIjulmGWI8fjhnYpSa/ZYO/HKLQ==
+	t=1797442644;
+	b=TP7V+agDBMQB/N7tJ1i4/PP1ECxeY74jWkcqJeo3GDIOB3wI1bhhsDsnN8OBYcQupCqo
+	 yREkmZHFo5Fh5zzyedw6+i/1kwgdf37+KQJjnvI19Op2JIRTZQSJtr8nFavBVyZx+hA32
+	 qoFTJfRulnNmp/Zou+hhTHB8RqIxtqnqh/Q2vbUQeFvxhWcYkxNoTvFZzaEPW75Cf6haF
+	 on92BgZwmgZGMQWfRrmdx0TjD04yNo88eT3FbaVzwuX0ZsQghr1SD2yCGIs+nLWXD0aKZ
+	 vE58Nbkrrcz14boxz2HvWDFlkDtgCZ0BjUAoOdXDhKxmbNMpWUVcViGHRBEM1oMRWLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441555;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442644;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=FegrRukFzFWskfGHxUm0TKTp6FTll4NwdRkxkw/174U=;
-	b=LmmR9yLkRRXeFE9yYygmCituyiguHqOgCNJr8XF1tOeXtse7GkEgsNjvxrsnA53tlNRX
-	 4S1xn6zza1a4NmWeF96/5zNfrAz1maS61Cnel6pkqjB8SNSib7HptVbFgyV4GbqMzvcey
-	 XoUH4VA8a00SlmHwu8qptAIPrwCY4hGC7HTJiarM9C2KYVAQdkrVGLIVNyD/fAsc5ISi5
-	 ECcX/KdswLtj9vMGJ5k0IdcqJRpvz8cPqzqbj2A1IOeolfNKtL6GRgxUV2pqw9CIenem3
-	 WQ9cWPQaLoBIccHjaVFHi6ZcsHru/Rc4FdtXb5VnZhsWwX5n0sARGuUgM2Xz4Oe1vJw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=wPVYiu6DHCBtJ0nibo7SES1OdsW7eekjcgFWcUIxe0U=;
+	b=BIANSpS+guSPv1LUaZ+ftH9aFYZZRRAdH75D61eEkUEPdIx7eJ2f3HQGq5DEmkB0whQo
+	 n5musnAz6W9wKE9SZvZ5nUrlDslUGUBfO1zOgztXSWyOmhIaq/A3HSyze4OUgSVJvvENS
+	 agsWYOlwsmM5nFzD/MzYi+Z9rrJKhK5y3ME3r+Q9nkD/mBpSMzt8gzI+lasQyxsGy0+Cg
+	 +E2FLVpq32qkbZbeqk/RqYu5oawPv2MXQCNnrozbnQ1ln8G9xpT54RVcCjdAWyk/Y/mvp
+	 yFyE3Q9vHj7VDOLQ/Y5SKJSPk+SXKZNCPd76fP2CFtj4XEPR75qF00T7O6otZxE+6yQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=GPTDodTs;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l33U7WSI;
+	arc=none smtp.remote-ip=74.125.82.53
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D4B7606A31D
-	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 17:19:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D4B7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11346606A321
+	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 17:37:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11346606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=GPTDodTs
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bc287e4799so21261915e9.3
-        for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 09:19:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l33U7WSI
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b546061d58so5233445c88.1
+        for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 09:37:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797441553; x=1798046353; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FegrRukFzFWskfGHxUm0TKTp6FTll4NwdRkxkw/174U=;
-        b=GPTDodTsg4FNaG8Zb/Aoo97Sq/l/BfO6nHfTNSWsBt5M2R+yKcCZP9tAA5xT6IfK1R
-         3t5s4c2nyJZ3p4uOoEgFh5PV/8M+8rryBfDhFP2tBoN8+Fcb1C4MWxbPfiTOePCjtJ1Y
-         VZXQm15aXQmu9QQ24kKZmQanrQ8DNrX7js/xJr9bMwiVmWX+m3Y2sRky+FjBkXGLLYJq
-         SEKhfYTv8HJf8dWlXSmL1SphCarAShulvMgsZjsqsDSC0yBALA8z0DDwvN3ZJVibNYvN
-         Paq1v+00Y7zbSBHfWNZmXzHj4IfYbk0u/9IjtO9J9sgEDkEvId6cGMY6kwRxaZfDMg8a
-         uPVQ==
+        d=gmail.com; s=20260707; t=1797442643; x=1798047443; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=wPVYiu6DHCBtJ0nibo7SES1OdsW7eekjcgFWcUIxe0U=;
+        b=l33U7WSIewEeZ/fRYDwQiphuZIugCVncT5PrcPXLbBlOoabLbfrSxMuevsOxVWqTZY
+         uTx/xlWqzGZAKvbXgKrArEwYOAlW+/eiKlfnFjt83tKLmrfnSUmm5017U6Mf9l3OMyqU
+         FQ/3TMQ6M/c4YxVELSLNtcEmmAlRjJbt8boFlMc3pp/QU22UGRGAaljdZp+U28a4ySnF
+         o5fS0JVI+yw8YfaEi5Oe+6dU5Ws8amn7d/Reaj5cBF8B4NJVyfSB5NDaaGE1HH4Gvj/z
+         EMNzlB5k1Yz9BNLCJSmyhkLOTtY74buAgTcKF79TL4R6x80fgC00MJ34sDEtKE6TP70q
+         oezw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797441553; x=1798046353;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FegrRukFzFWskfGHxUm0TKTp6FTll4NwdRkxkw/174U=;
-        b=VVpsOcSeWKtDSxhBqn4lv4pLViNhhG4d6H9e1OaSU42cBwWMtEXIDykeBKW3wkE2vd
-         AD/aN3pauC1L2Ojpm1kUJKMyS+Oy3N1DSAolJrzDtJBCxA4g4COSs+A9z8WLYwSfwNzx
-         +LuZc0vaOQp3I2yqpuNAa2ByTlPvqsKU9zqECEBfi83HfLolGri5OklfAGXRyPdmRS2Q
-         ausfXlOQ2i5uIAi0HSaedK2ZV/+fa7RGGmF8NKK75zYIrMFpyZnqQucMMzWlnj49cmOy
-         K2Dl78tDLwGEMPGIwTxVEKP9KxEEU8DUUjFx1zTN1KtfX/W5erGP+8Jv11oqY5Kbol3n
-         CpxA==
-X-Forwarded-Encrypted: i=1; AL+hErEeD5T47i0/KTzEUP+vrACqEwxaZUuc5cZYIGGlIEmsYSsfIYQ+uV5QDWGuTJrBttjWASnDpKOwGobp@vger.kernel.org
-X-Gm-Message-State: AB4q+uGoLJ4rLSnQLIKOaoC//rVy+tIB3+0J040moh6ktNwLmMugn69Z
-	NlncUIyE6gWidQ7b3OUeYja9f9oEZO2SuUS9Lrrr0Yr7ASz3Ax/Qt3jbJQAZy+4UCRk=
-X-Gm-Gg: AZFdTZdLT8obFYDgvOsPuUqsF2mmZ+Eg79din51D6QgcCXIL+tr1uMnUbq0wmxvUbOW
-	OeMFex7l3cL9Yi0t4XTxmKf1DIM9iHOaIu4/8W/zSQx+QgkpXaMJzsd8sZf1xV+AiidZDYdMRDY
-	l1rk2ec4pm4AvkxalCdfjJHgvmXEQC34QWzWmDhRc9QAUB3SkacwJcTZHpIFnELBZHUlXkHzN3F
-	1EhwM1gy9ZWH5VKXOaPsvvFNXpKqD5I94l6ySBWatWthXfuQfGeRS1E3x5RQ/EAQ1AoaF6TXpJy
-	vdy1sxl4/gide9VqjJs3zd/jkn9V8Mrv/Va3vql/wWw244MokHMdtNWDLsfl9POI0wnHxGHsL0s
-	rP+RpaU1KiDFEa/D2nCq6i5dyrVEpOVJYZIofMz/ZSL8Sw2R9zPozEexsH1+3JS3FK4bfBcv6rb
-	nWiD2FRYubK8vyGnhaAlbRqinJkOFKgS/g7pYMolUnuLzvw9KKC2DjIhkI1ig8XVA49lFHQSvXM
-	rFtjY1rq1KtsInjEC99wAoquzI3Pad9OVZjxz4c2HoRucyBCiDu1fw+vSf1m7UCTuQZnKmZ/WC0
-	tO7vg2fCu+N6rrM8B3IYZWw0Tvge2iCAX790VzFabyEAm/VjNg==
-X-Received: by 2002:a05:600d:6512:20b0:4bd:972f:d351 with SMTP id 5b1f17b1804b1-4bd972fd753mr24223485e9.7.1797441553523;
-        Wed, 16 Dec 2026 09:19:13 -0800 (PST)
-Received: from localhost ([195.94.148.180])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfd2898sm142603475e9.12.2026.12.16.09.19.12
+        d=1e100.net; s=20260707; t=1797442643; x=1798047443;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=wPVYiu6DHCBtJ0nibo7SES1OdsW7eekjcgFWcUIxe0U=;
+        b=Nc72qs5rIufyj3run9ziaPzoGDSXa816srzway5z0AIHcf4BSEPlpMESNOep3hpTZt
+         s3Jzsh1orb3jj+0bvNFWroowhvGw6iBxtZqqflz+D3cL9P8kmPaljBN11ug9DPE1CWAu
+         Bjeutvl3K4YhjvM8pU+z2CuL9izqBd6nL/b8zVhsqlEBfIHnaitUGVm3xpdr4woje2uF
+         J/v7MKxHC6/R4HcOlFJ3+kv8kChrbipnZcQcEiKlRoGMQLlxixzZAxOIwx+KShBGzAGZ
+         R0zzfBv8G7cGLLSLWXUJb3bgdC2S2Boqflsx6ize6RfeEvX/c2hAMkbvqe0YmdxzlZNr
+         d+Qg==
+X-Gm-Message-State: AB4q+uHdImXt29zQG8ltHw7tGMmY7HYoWOp3LaX/7WFt6gwUv8QR5AEZ
+	YVTcUyYUGRPyIfnuF6MrlN0MYNqtwsj7fbgk+DWp5xwzDjORV33Df1tP
+X-Gm-Gg: AZFdTZcSyy5yrHphv2tnl9Vej9+m6/MNBWzC/QTQ5p/1Q8vkzmsmJBdH5zpsmvNoBFa
+	u9LZntKZ4AYAr6Bp9mDfuCW/Qd5inu9UU5mQvfJ+2FoJZuxzTtKWIq9kwWFPmROtaQAm08YeJ0n
+	dvkFPPh1Xtwr2byt1MPZAr1K8prePzhbYHU+Cnl4f2L3YQQorecPpeUvNMPs4a84RmLR9uRvK/O
+	efPmQBwcj1EpLGsH837EAz7MBvVbV2UrtiYrAiGlrVz9/+AWSaR7Na4qrXovZJixwRqMSE0o6HH
+	fsr8KVbNKkWQa7xoFXymXp+MvnGsXirNNKylskqOyx9y9cvqPGYJzMhIeryDpm7EPmA6UTm1M89
+	zi7cF5B1F6dV1gl+f14oRgPtbG/71sg8p3IDq83qHG8CpM3Ir4oV27+EgtMBbPgj6DlxLUPdceg
+	vOnAYlZqNSpvRE9LWBL5hTEwbZGT9REXPaPhjE4f35ao7VReGzGG7UX6lHoG8xuFBabZEWu3R0P
+	nzdSFKoqLqi5hE737mtELK+KAhhF1Q33i8Vk6JiACQs+jy8DzJb7ADcLiXFRDmSyTNlF7LsLX+n
+	XgVqjjp5mNPHk4/QDj3pmsZlYvceZGnP52jwVLhTAx0boVoPilM5oCFdP5M8irbWaxNEu+maFt/
+	Pe7ZSOmwSgGpPErlhv6bBkfInAV0WIg==
+X-Received: by 2002:a05:7023:d21c:10b0:1b7:71dc:8d7c with SMTP id a92af1059eb24-1b8e7ed6bcbmr3166324c88.1.1797442642914;
+        Wed, 16 Dec 2026 09:37:22 -0800 (PST)
+Received: from LAPTOP-7QFHI5BH.localdomain (p1188144-ipoe.ipoe.ocn.ne.jp. [122.26.33.143])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78409a627sm12239515c88.1.2026.12.16.09.37.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 09:19:13 -0800 (PST)
-From: Andrea della Porta <andrea.porta@suse.com>
-X-Google-Original-From: Andrea della Porta <aporta@suse.de>
-Date: Wed, 16 Dec 2026 18:23:18 +0100
-To: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-Cc: Linus Walleij <linusw@kernel.org>,
-	Andrea della Porta <andrea.porta@suse.com>,
-	linux-gpio@vger.kernel.org,
-	Ching-Chun Huang <jserv@ccns.ncku.edu.tw>,
-	Chia-Ping Tsai <chia7712@gmail.com>, yphbchou0911@gmail.com
-Subject: Re: [PATCH 0/2] pinctrl: rp1: Fix pin group name typos
-Message-ID: <ayLJBnpHX0em-C9q@apocalypse>
-References: <20261216152808.18902-1-cheng-yang.chou@linux.dev>
+        Wed, 16 Dec 2026 09:37:22 -0800 (PST)
+From: Minase Ray <nemu1.2500.o.o@gmail.com>
+Subject: [PATCH 0/3] pinctrl: mediatek: mt7981: Fix wm_aice group names
+Date: Thu, 17 Dec 2026 02:37:18 +0900
+Message-Id: <20261217-mt7981-wm-aice-v1-0-f98ec6b99943@gmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -100,42 +92,55 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216152808.18902-1-cheng-yang.chou@linux.dev>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0Nz3dwSc0sLQ93yXN3EzORUXRPzpOS0FAsDy8TkZCWgpoKi1LTMCrC
+ B0bEQfnFpUlZqcgnIFKXaWgBQZix1cgAAAA==
+X-Change-ID: 20261217-mt7981-wm-aice-47bcfd809acc
+To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Daniel Golle <daniel@makrotopia.org>, Sean Wang <sean.wang@kernel.org>
+Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, Minase Ray <nemu1.2500.o.o@gmail.com>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797442639; l=1053;
+ i=nemu1.2500.o.o@gmail.com; s=20261215; h=from:subject:message-id;
+ bh=5Ph5XaWLCIm6TYAILaoKBagnyyad6YrnZyYi8y8hoAY=;
+ b=/88hVqp3EUEkEuqiVnklsE7VX63+FsZmRYpIw3ZXVw0mDaAtBUMVn8yLIRly3lTEyVHLi5+Fb
+ nQsEopaV7bfA9osT5Vja6SakptMDyM2KYm0UG6y1MBiM9Ete+QQDEm4
+X-Developer-Key: i=nemu1.2500.o.o@gmail.com; a=ed25519;
+ pk=9wd0CUTSeF6wZ8XfZxKudI3ko8o+Fe2XFmlv3pc3Q4M=
 
-Hi,
+The wm_aice1 and wm_aice2 pin groups of MT7981 cannot be used. The
+binding and the driver's function list both use names that do not exist.
+Fix both, and correct a typo in the pin table of the binding.
 
-On 23:28 Wed 16 Dec     , Cheng-Yang Chou wrote:
-> This series fix two pin group naming bugs.
-> 
-> - Patch 1 splits the accidentally merged "dpi_18bit" and
->   "dpi_18bit_cpadhi" strings in rp1_func_names[].
-> - Patch 2 fixes the "gpio32" typo for "gpio23" in RP1_ALL_LEGACY_PINS.
+Patch 2/3 can be applied independently of the binding patches.
 
-Thanks for your submission!
+Tested with dt_binding_check and a compile test, not on hardware.
+Prepared with the help of Claude Code.
 
-Reviewed-by: Andrea della Porta <andrea.porta@suse.com>
+Signed-off-by: Minase Ray <nemu1.2500.o.o@gmail.com>
+---
+Minase Ray (3):
+      dt-bindings: pinctrl: mediatek,mt7981: Fix names of wm_aice groups
+      pinctrl: mediatek: mt7981: Fix names of wm_aice groups
+      dt-bindings: pinctrl: mediatek,mt7981: Fix pins of wa_aice3 group
 
-Regards,
-Andrea
+ .../devicetree/bindings/pinctrl/mediatek,mt7981-pinctrl.yaml          | 4 ++--
+ drivers/pinctrl/mediatek/pinctrl-mt7981.c                             | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+---
+base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
+change-id: 20261217-mt7981-wm-aice-47bcfd809acc
 
-> 
-> This series is based on linux-pinctrl, commit 36727e33dc6a.
-> 
-> Cheers,
-> Cheng-Yang
-> 
-> ---
-> Cheng-Yang Chou (2):
->   pinctrl: rp1: Split the dpi_18bit group names
->   pinctrl: rp1: Fix gpio23 typo in RP1_ALL_LEGACY_PINS
-> 
->  drivers/pinctrl/pinctrl-rp1.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> 
-> base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
-> -- 
-> 2.56.0
-> 
+Best regards,
+--  
+Minase Ray <nemu1.2500.o.o@gmail.com>
+
