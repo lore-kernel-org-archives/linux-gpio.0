@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.166
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429333;
-	b=2C5r9Z8UQVMZWC6KO12cWPUbONauGUfb/407bQuQvrUnaJI6Pcxf8aA2TDJxkf8HTwr+
-	 DOToPUKQzjncI5x3GhXNL3bza9QrQRqZerAx3lwB0VqR4ijBozUlBzCSKvdACd1PsMtvi
-	 0BhfCV4os8JjvcOPPh4wbNaR4g/gEpkol4BCViJsCf2c6Lza/jzqaEEqIiuDZF+YxEtW/
-	 Yl/UOwzebxphu32P+4YbjSR41KahD0X4YsudB7cOzmU+T5exYr/sJGeeuTA+qJ1T6dmU5
-	 A1SBBu7ymfE8IdOONPzPc1JkwKJhQruZehWD9RLoaSZaRiIwx4Vo1IsaM269Xo8Ugxw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429333;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=p7wARQGPmKkq4bF4ZIKXETbW6Alut2s3QuWOVIwf3mY=;
-	b=jCap7kShd0xS7VxAHxq3+10NlGp7Ef4p5Vthv76byUe7+UTHW7DhCDO8g/lsfVzo4kFt
-	 Ebs4ioKs3pwvZIBBbD961O2Yr1ESHj6dA7KRfa5ExGLXbq8m+5y9Q5DpAP5uzDu/J0q6q
-	 R/1FofDRtKXZVtM0qg9flPwrI9Bl9xYAPCYsUB1HOiDdEMLaWj3lOQmyBW9/hMCdbCFdb
-	 CN50LX4PmeU23wisTBxVCMJN0jdDGdk3k3Mkrm+SxFN7rPuZ1XhV8zmFqCetYbhbFL4J1
-	 boJkBR1yur7ObDV9dxrU4YVgzd1VRDMcFHDAv5pWrXq+fIxlpjNPTNUtRDJONkjUQ7Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=u3jfbdbsmrdudpbod6pbyvqcqy.protonmail2 header.b="BBUM/J5r";
-	arc=none smtp.remote-ip=185.70.43.166
-Received: from mail-43166.protonmail.ch (mail-43166.protonmail.ch [185.70.43.166])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797429843;
+	b=Dip9B/POx+26joaJ543zeUECFR6/jyDfarbErXcYfWwylsu1GubFbSof/a2Hh9XEMjHC
+	 lSPRAnhiSrDVd7KWqPMpOfvEwT6jGgJkFGOUZRLQFAg4cdo/dXTbnnSw9Ln7FpWzNeltN
+	 90Htka05kJJ81259b1N+N2UL5JesPUkpd1pLrdvUQPk/CMlfGUxTZL5BQy3zBwWxkHvli
+	 mrnCqe3fbf/1g9U4uPrENQnGioW5rijl8HaFHe+7LpTF7MZxXC3XTBQ8LrlNdFX/8Bxv2
+	 bIw5Pi9bG6h97ogkZuPynBP2hSHQIFpIFPcQLYOhdlD0lL+mhMdK9d2F3e1abjHWZzQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429843;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=0xdOF4lYQRfs/cUSjXBGTe5gDXRBTTGvk64JjNdo5pI=;
+	b=V4AhxMmjX2AmhsAmvT0WQT7ElqwvOGM22gmQuvoOqBkyOsyIT/jrsAZauHKb39qiU8vi
+	 yahFeZcPk14H/uhWpTliIY9Xa0R2kzowKHzD5pjGsfYNG/4z5bSYn2YQDwTQbv0+iXgi8
+	 mySKUyUM2FljJI8YzpxO4uqeGVVnlB5sKY9oJxwjntHzwbOajJupUrfWnR8HEuaIrVMK5
+	 wvZ0i3biIRJ/O9eTa/DsxHwUBZm/lQfoI8VUBpWdzDDnzLFUBW3wilviB7gj0kPpaRiBM
+	 TLv9eTX5rcSIqKcZY02ybzThUHpil6XBPxhhGB/rfWZU9bjsJyFp9yGrEUJXK0ciKzA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LHQjB7gF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B10C606A31D
-	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 13:55:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B10C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 734DC606A31D;
+	Wed, 16 Dec 2026 14:04:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=u3jfbdbsmrdudpbod6pbyvqcqy.protonmail2 header.b=BBUM/J5r
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=u3jfbdbsmrdudpbod6pbyvqcqy.protonmail2; t=1797429331;
-	x=1797688531; bh=p7wARQGPmKkq4bF4ZIKXETbW6Alut2s3QuWOVIwf3mY=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=BBUM/J5rie9Lc5lsVv3xAlA8Vol07Hmc6F0LLnVnCwvlGe4OdAL+U2VHcKI8QbjVR
-	 kpIc51j9+UvSlvEylXVVmzP7DhZr+n4eyVFPznDpMsQz6ux6Tp/3cAWUN2Rl6/WAc/
-	 i8j8m/pSSm1XgolDqX5W3bWdixP7US3FX3/6TJbK79/691q1ym6VpHdBF4QezRclFx
-	 4UK2O76Z3fPj4O4AEgzjLoWlBG5s4j06NLq49wApfvy4uXUzXme+RSfSr1hbopEXFw
-	 r3lfV62zTnu8QjYARnHIeTYuBZuLTVif1Mq/fSU/CRRjMGOBOQ/npTKhVizKyr3XEX
-	 LMUcJZRKpLztg==
-Date: Wed, 16 Dec 2026 13:45:22 +0000
-To: Linus Walleij <linusw@kernel.org>
-From: Minwoo Choi <binast.c@proton.me>
-Cc: "linux-gpio@vger.kernel.org" <linux-gpio@vger.kernel.org>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Subject: [PATCH] pinctrl: pistachio: release bank nodes when GPIO registration fails
-Message-ID: <eQqVDhNKWHprcNylXNkN5ZXJT5dCwMfiQlewDgB6gYJjBkAuQjZH-TiTOYU8PbTsmsBUSaEFcmRZo1HGZ0c2L4nRBtThr05IZh1nBGQAvcs=@proton.me>
-Feedback-ID: 240701770:user:proton
-X-Pm-Message-ID: 7ec8b0b93e11f6c42f4f802e32168d85379930f8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LHQjB7gF
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797429843;
+	b=UHPSJKC4Z1Y8EQvHN5OyTDUmfCOaRGGNPvh0JJa3q3osUtchvXZvrAT2SH5YHzFIUpEq
+	 MJVTpanyFs3+fWufZPm1lojEVtH37cmhd589SstpylnNxA3Zj8Hap0h3NioNMLLZsyoVh
+	 RtC53DGX+sCPSVJ7rAVGe5wQ2v5wu0HSTbVRJfhXXI2434bBRLgecbDLPu3b62rKHbpb6
+	 AJ/bLl545GGuiomeDexrAhS0xsEcAqow5FJ9OOSC8h4r9DUaLw3bhPYgdwBJFefmV20WA
+	 giLi9lfg0q13uRIwnfZ4y4qm3P7OUYZUjObtC6j0c2kWGdB0HbWwqNYOOksZpUgLeEQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797429843;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=0xdOF4lYQRfs/cUSjXBGTe5gDXRBTTGvk64JjNdo5pI=;
+	b=MGfe4aEGgHi4IP8hvD1fK8wjgqJYAqQZKVNLJR4Ksz7cJQKyFQuQxVU4Vl7iAMjSQeMA
+	 pne1IFGqZx+N6wFEWc7bgy4MFjtydBG5JwBlX9OyPkPM+C424mRN4kWZiWwgMrvZrOpF+
+	 4lx+yBLoa1EAFwC7tJC5XNvGMaJ2qmaXJ19Xrj5mCePUKpyagwxRg9Hautie7Adit9s2o
+	 gS2MAwPAniEUKEQxA/aLz0kY8bKN6YB8y1DPNXuMSWADiNOo6OsRSYAbmGC3FXY3JYx6G
+	 2P4YBh1tVJ8Jqj3I3+tqwAXjujj8tET9ONChtoOVP2fCQHSDCTrAcCV+l/NaHf212Jg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 796D71F00936;
+	Wed, 16 Dec 2026 14:04:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797429843;
+	bh=0xdOF4lYQRfs/cUSjXBGTe5gDXRBTTGvk64JjNdo5pI=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=LHQjB7gFKc7VyGItODJ7cUH7mE2jWaKiPfhlW4Rp2MNiw0EX9B5QP84kptw6mMaxq
+	 GEsZ8CIhtcAz4h6IpCbEN1sw93sqLbImJkKr28hLuOuU19bhrRgva4uzicc0yyK/O2
+	 v4ckcsrMFHFTpjxvQDZ8oFe2BNw0uYifLIJFt5/fql/IRsmEmywdi3XptwzoBd/3Vm
+	 IlJs0XRWep8M7tbH0FRfrNuoxfCR1xl1mVLMhTKRZ+BtJanSiZztQxjcGVFCQvX746
+	 OULpwxUBkXcpk7GOWygxoZy6jmspNjUkBP+fhA1A38t80OZvx9rfgUObahS0anUMDm
+	 TOMrVetEcRyDA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id CA72E54734;
+	Wed, 16 Dec 2026 14:04:01 +0000 (UTC)
+From: Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org>
+Subject: [PATCH 0/2] pinctrl: mediatek: add mt6768 support
+Date: Wed, 16 Dec 2026 16:03:00 +0200
+Message-Id: <20261216-6768-pinctrl-v1-0-aceb5f9fb2fa@protonmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -61,118 +83,61 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBBA0avIrDVpG61yFbGgBiNS0iIScXfF8
+ i3+vyCgJwxQJhd4PCjQ4iJEmoAdGzcgoy4aJJdaSKGYzrVhKzm7+ZkZpZAbW7RZziEmq8eezm9
+ X1b/D3k5ot/cB9/0AxDwbKXAAAAA=
+X-Change-ID: 20261215-6768-pinctrl-855e08c9b470
+To: Sean Wang <sean.wang@kernel.org>, 
+ Yassine Oudjana <y.oudjana@protonmail.com>, 
+ Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Andy Teng <andy.teng@mediatek.com>
+Cc: linux-mediatek@lists.infradead.org, linux-gpio@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, Roman Vivchar <rva333@protonmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797429839; l=998;
+ i=rva333@protonmail.com; s=20260510; h=from:subject:message-id;
+ bh=nFVe/pwuJoLzBJZ9GdCXs8fxHZPfapuwpbnVlY3OUdI=;
+ b=U0pam2Cn3ycVj9oLeC3vg0QmEB5ybeYicHw8Jdg/SLpqXJu7h/PKq68kWQRDI4aWhXFKTgGRe
+ xu4agtbWtyZCuNjfxTAbklnqRv0+tTfJog9RHf04kNsntf++4PR118V
+X-Developer-Key: i=rva333@protonmail.com; a=ed25519;
+ pk=zww/nWjBGoQ4POXCG0BV6fx2iuXK6jx77rsKPA5YK5Y=
+X-Endpoint-Received: by B4 Relay for rva333@protonmail.com/20260510 with
+ auth_id=777
+X-Original-From: Roman Vivchar <rva333@protonmail.com>
+Reply-To: rva333@protonmail.com
 
-device_get_named_child_node() gives each GPIO bank an owned firmware
-node reference. The early validation errors release it, but failures
-after assigning it to gpio_chip.fwnode leave the current bank's
-reference behind. Error unwinding also removes earlier GPIO chips
-without releasing their bank references.
+This patch series adds support for the mt6768 pin controller. It was
+tested on a wide range of pins on Xiaomi Redmi Note 9 and Realme C3
+with no failures.
 
-Route all errors after acquiring a child through one put, and release
-the earlier banks' references after removing their GPIO chips. A
-KUnit reproducer makes gpiochip_add_data() reject a zero-line bank:
-the child node reference count rises from 3 to 4 before this change
-and stays at 3 afterward.
+Based on next-20261215 tag.
 
-OpenAI Codex assisted with source analysis, code and commit-message
-drafting, and KUnit test preparation. KUnit was run in QEMU.
-
-Fixes: 1074e1d23a5c ("pinctrl: pistachio: Switch to use fwnode instead of")
-
-Signed-off-by: Minwoo Choi <binast.c@proton.me>
+Signed-off-by: Roman Vivchar <rva333@protonmail.com>
 ---
- drivers/pinctrl/pinctrl-pistachio.c | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+Roman Vivchar (2):
+      dt-bindings: pinctrl: mediatek,mt6779-pinctrl: add mt6768
+      pinctrl: mediatek: add mt6768 support
 
-diff --git a/drivers/pinctrl/pinctrl-pistachio.c b/drivers/pinctrl/pinctrl-=
-pistachio.c
-index e2f30b48beb54e6f6e0202e20a7926016f650286..a69abbdbef41d28d27438f06305=
-ef6f70491c4db 100644
---- a/drivers/pinctrl/pinctrl-pistachio.c
-+++ b/drivers/pinctrl/pinctrl-pistachio.c
-@@ -1367,12 +1367,12 @@ static const struct irq_chip pistachio_gpio_irq_chi=
-p =3D {
- static int pistachio_gpio_register(struct pistachio_pinctrl *pctl)
- {
- =09struct pistachio_gpio_bank *bank;
-+=09struct fwnode_handle *child;
- =09unsigned int i;
- =09int irq, ret =3D 0;
-=20
- =09for (i =3D 0; i < pctl->nbanks; i++) {
- =09=09char child_name[sizeof("gpioXX")];
--=09=09struct fwnode_handle *child;
- =09=09struct gpio_irq_chip *girq;
-=20
- =09=09snprintf(child_name, sizeof(child_name), "gpio%d", i);
-@@ -1384,18 +1384,16 @@ static int pistachio_gpio_register(struct pistachio=
-_pinctrl *pctl)
- =09=09}
-=20
- =09=09if (!fwnode_property_present(child, "gpio-controller")) {
--=09=09=09fwnode_handle_put(child);
- =09=09=09dev_err(pctl->dev,
- =09=09=09=09"No gpio-controller property for bank %u\n", i);
- =09=09=09ret =3D -ENODEV;
--=09=09=09goto err;
-+=09=09=09goto err_put_child;
- =09=09}
-=20
- =09=09ret =3D fwnode_irq_get(child, 0);
- =09=09if (ret < 0) {
--=09=09=09fwnode_handle_put(child);
- =09=09=09dev_err(pctl->dev, "Failed to retrieve IRQ for bank %u\n", i);
--=09=09=09goto err;
-+=09=09=09goto err_put_child;
- =09=09}
- =09=09irq =3D ret;
-=20
-@@ -1413,7 +1411,7 @@ static int pistachio_gpio_register(struct pistachio_p=
-inctrl *pctl)
- =09=09girq->parents =3D devm_kzalloc_objs(pctl->dev, *girq->parents, 1);
- =09=09if (!girq->parents) {
- =09=09=09ret =3D -ENOMEM;
--=09=09=09goto err;
-+=09=09=09goto err_put_child;
- =09=09}
- =09=09girq->parents[0] =3D irq;
- =09=09girq->default_type =3D IRQ_TYPE_NONE;
-@@ -1423,7 +1421,7 @@ static int pistachio_gpio_register(struct pistachio_p=
-inctrl *pctl)
- =09=09if (ret < 0) {
- =09=09=09dev_err(pctl->dev, "Failed to add GPIO chip %u: %d\n",
- =09=09=09=09i, ret);
--=09=09=09goto err;
-+=09=09=09goto err_put_child;
- =09=09}
-=20
- =09=09ret =3D gpiochip_add_pin_range(&bank->gpio_chip,
-@@ -1433,15 +1431,18 @@ static int pistachio_gpio_register(struct pistachio=
-_pinctrl *pctl)
- =09=09=09dev_err(pctl->dev, "Failed to add GPIO range %u: %d\n",
- =09=09=09=09i, ret);
- =09=09=09gpiochip_remove(&bank->gpio_chip);
--=09=09=09goto err;
-+=09=09=09goto err_put_child;
- =09=09}
- =09}
-=20
- =09return 0;
-+err_put_child:
-+=09fwnode_handle_put(child);
- err:
- =09for (; i > 0; i--) {
- =09=09bank =3D &pctl->gpio_banks[i - 1];
- =09=09gpiochip_remove(&bank->gpio_chip);
-+=09=09fwnode_handle_put(bank->gpio_chip.fwnode);
- =09}
- =09return ret;
- }
+ .../bindings/pinctrl/mediatek,mt6779-pinctrl.yaml  |   33 +
+ drivers/pinctrl/mediatek/Kconfig                   |   12 +
+ drivers/pinctrl/mediatek/Makefile                  |    1 +
+ drivers/pinctrl/mediatek/pinctrl-mt6768.c          |  809 +++++++++
+ drivers/pinctrl/mediatek/pinctrl-mtk-mt6768.h      | 1723 ++++++++++++++++++++
+ .../dt-bindings/pinctrl/mediatek,mt6768-pinfunc.h  |  958 +++++++++++
+ 6 files changed, 3536 insertions(+)
+---
+base-commit: 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
+change-id: 20261215-6768-pinctrl-855e08c9b470
 
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
---=20
-2.54.0 (Apple Git-157)
+Best regards,
+--  
+Roman Vivchar <rva333@protonmail.com>
 
 
