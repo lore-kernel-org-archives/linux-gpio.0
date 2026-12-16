@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797414023;
-	b=e3OE87UYJQ9oYacPZn2Szdsr32ooboFb1tcVYfsQEAYH3SIz/AgF2lLQcqa2Z6aGgi8+
-	 aWEMSmrOLcvxZhnJh6jJ+X3fRvvVOWeWZG21ZYt6lWtNf3H47BEiK63iCnvdlfwyk9BmK
-	 kCXSOiAw7+vWIWdoEZoQVgwOhkW+wxrCy/H3pxKfhIKNgQY3Q+HEG9ae2/JBGsz7woc+A
-	 qqJvgmT2oKwUdkllmf4eJ+K3rmFybg355M6iomFpP/4wJr9EG9mYPtvllKLIAPBXiM+k8
-	 7G1u7cYhuiwq7cSLGP78hIRyV/cAlryT9FpVlDSXi+xDwJsnLLa+6s8MdCOx528nodQ==
+	t=1797414110;
+	b=sHUiFcKYJFekUeY3C8KLuKTBKEtBFTArGAWN0DyGm719J1rl82RZ05/RgYgYXZE0306y
+	 rGaV3rSgJNJgC8cXjbkNYj0l1DXLFpZQ/0pi7W9f7PbUMv1/iJNyGH5WOkHR8QAFITuLv
+	 RoL3iuIbFmQWO0gHm5onmzXdPOgMEPuKdAY3j6fxo3BhEOjcLZTwyhvoOpEunW01NKfYV
+	 KODbQ6h+CDs0EBRIZj6BVi8ot6HfJ1KLOsTw+124jPfTXtUcWhrPqT0V1DVB34+9onNfF
+	 vOdhMCvXEYTCfQYNR8N1WF91CoKC5uQNV5J3istV8Cij475Xt3bsy+rL4rwW//Hr2Zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797414023;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797414110;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=8zmqK4efN1moTAbhp12Z5HaaIVR96yt5ghn85cf03s8=;
-	b=KUjJCBS1kYpvNNpXaSKD+ijs2zLhHMY+YCC2Reu2Xti1L/3uD7ZH8H/3sFBAzAE0v2ke
-	 RvzVwZ1T/6LdE+pAiCLRjGYhUve+VNXkXDL5uGSzLVT5sxhw/cXScdTin9QXGfPt/Zbfz
-	 4w7MMSXCc2ZPjMgEMhr2tLJA3+Ux8la1hVIZpgpQgmpIOL8ry9I4fExbJbKWAaoVcFu8P
-	 61ksTqPhpn0dOWTG919tE2zTqVtIxLWrIN2u5jeti6JUuEow3u8Rwo3MS0IHONx9CLIpv
-	 KcaWkFQ/If+kWAiO4G3W1ez5kjd757FGPc0joUnX0o84lES5Rs00024jDgw3pkvm3yw==
+	bh=l+wu1DIJJWQNr2cRmZWxyToRx0WhuLDcGum3bMp01K0=;
+	b=13F2XSQ4q4WgLjFAAM/XlcYaqMyGbr6WpoK8EKGa4/8v9vo/UiaKAaFIWVK8jxHzFX6J
+	 omsr4LOFQtw5pws6qhmYd9ya4fKirI7EjPYjTg3fGDmLm2GI0yHxSmA9mUuKTnEB5Drzs
+	 jkyMTphD+tpgoFjZTYLGHMBrPoOu/3mZAEbuY6JVa4UG2W/PSJv+z0xZCbtbaHuVkBY6d
+	 sTdbdawkvSAafSFY3EZKT6gWklE86Yn88e+6Mz0ZYPbEW8OQtLeZIokd4y2q5iN6Q8klg
+	 pZI29nbl1Yln9rkIVqS+2m/BL+2Q5IZ1JwWlsskwoUl3Bmv7RU3v/6XJWYTPf66Qj2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCmqtdn6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=agqib7Po;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C8F5606A31F;
-	Wed, 16 Dec 2026 09:40:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E8B1606A31F;
+	Wed, 16 Dec 2026 09:41:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCmqtdn6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2B7E1F00936;
-	Wed, 16 Dec 2026 09:40:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=agqib7Po
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B83671F00936;
+	Wed, 16 Dec 2026 09:41:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797414022;
-	bh=8zmqK4efN1moTAbhp12Z5HaaIVR96yt5ghn85cf03s8=;
+	s=k20260515; t=1797414110;
+	bh=l+wu1DIJJWQNr2cRmZWxyToRx0WhuLDcGum3bMp01K0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BCmqtdn6KPGAUTe0KBvgsGCqyPbA3AQfBMqWcg0DkETH1Lz7FuFGnFuQuaBiLVSCv
-	 4pYdxY25uxlBMsx864h0jI77HHX1alRR7OECXJ4wIOLEHpryN8MvI5sdyTNxoyqKSl
-	 S4Ad9WSWvhF6VOq4BoSp4EBHu2lbLrGs5jURvBPiFsK4JfZWJYP1ww9a+4ABJcQyE4
-	 lnu5gmJh6/kfh3ySy5+8XOQQMDEO+k79lu2+inCwQ75WEXgwwnUokG49s2w4mSUb3x
-	 5uJz3SkFMS5QZVZ1hV4YDQhtWZ5o1tHWqe9vZaDXiIOX1D//zjLERRStyoAT1y3OHl
-	 sgQ5sG0kgDtfg==
-Message-ID: <sashiko-outbox-272656@kernel.org>
+	b=agqib7PoDwFnwt3rD8OIdoFA2oJz31NPrpaie32uNG4FJUSQzuxZW4JG5LvUiBXGF
+	 OnlmkQnvn3AIgh9EnsK7GrVepx2jmDirVrrDC90dLL02Epqz/mUxHe74iXW5OjXS+X
+	 2TNI8vsBkoVrg+Ojg7lzHgjjjufT8MHGhCQ7ipMf6CThvB3n6DTo0EhRw0gjlPfaSj
+	 cMMNWI2DT7CB5b5b9rpVFGjldKNMNbUwC3t055w1SKeA6C+fo4q9Nppt5zpW2BlWsE
+	 llGeQhEEoYM8dx6e0LS1iIwjRgO0RRSXayWlCegYaf/n9lStMqq5kIO48UINfIq7i+
+	 haDw+uiAU7kug==
+Message-ID: <sashiko-outbox-272659@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4] soc: airoha: Add EN7581 GPIO system controller
- provider
+Subject: Re: [PATCH v2 1/2] dt-bindings: pinctrl: Add SigmaStar SSD20xD pin
+ controller
 Reply-To: sashiko-reviews@lists.linux.dev
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: linux-gpio@vger.kernel.org, linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261216092222.125513-1-shanshanzhang711@gmail.com>
-References: <20261216092222.125513-1-shanshanzhang711@gmail.com>
+To: "Angelo Compagnucci" <angelo.compagnucci@gmail.com>
+Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261216093224.1123412-2-angelo.compagnucci@gmail.com>
+References: <20261216093224.1123412-1-angelo.compagnucci@gmail.com>
+ <20261216093224.1123412-2-angelo.compagnucci@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
@@ -60,94 +61,50 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 09:40:22 +0000
+Date: Wed, 16 Dec 2026 09:41:49 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] soc: airoha: Kconfig allows disabling AIROHA_EN7581_SYSCTL
-  with pinctrl
-- [Medium] soc: airoha: missing airoha,an7589-gpio-sysctl match and
-  Kconfig doc mismatch
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: pinctrl: wildcard family compatible
+  sstar,ssd20xd-pinctrl
 --
 
-commit c2b08fc907fc91ea917c4fdc756f5b3ffdd0de95
-Author: ShanShanZhang <shanshanzhang711@gmail.com>
+commit d9e3cc3105d73ba04c19f38ac9fb05ded9eeb267
+Author: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 
-soc: airoha: Add EN7581 GPIO system controller provider
+dt-bindings: pinctrl: Add SigmaStar SSD20xD pin controller
 
-This commit adds a built-in subsys_platform_driver for the Airoha EN7581
-GPIO system controller to register a raw-spinlock regmap before the
-pinctrl and PWM children probe, and makes PINCTRL_AIROHA default to y on
-ARM64 ARCH_AIROHA.
+This commit adds a Devicetree binding schema for the SigmaStar SSD201
+and SSD202D pin controller and registers it in MAINTAINERS.
 
-[ ... ]
-
-> diff --git a/drivers/soc/airoha/Kconfig b/drivers/soc/airoha/Kconfig
+> diff --git a/Documentation/devicetree/bindings/pinctrl/sstar,ssd20xd-pinc=
+trl.yaml b/Documentation/devicetree/bindings/pinctrl/sstar,ssd20xd-pinctrl.=
+yaml
 > new file mode 100644
-> index 0000000000000..587f805026faa
+> index 0000000000000..a59ba5bebb3f1
 > --- /dev/null
-> +++ b/drivers/soc/airoha/Kconfig
-> @@ -0,0 +1,13 @@
-> +# SPDX-License-Identifier: GPL-2.0-only
-> +
-> +config AIROHA_EN7581_SYSCTL
-> +	bool "Airoha EN7581 GPIO system controller"
-> +	depends on OF && HAS_IOMEM && ((ARM64 && ARCH_AIROHA) || COMPILE_TEST)
-> +	select MFD_SYSCON
-> +	select REGMAP_MMIO
-> +	default ARM64 && ARCH_AIROHA
-
-[Severity: Medium]
-Can AIROHA_EN7581_SYSCTL be disabled on ARM64 ARCH_AIROHA while
-PINCTRL_AIROHA_AN7581 is enabled?
-
-Because the option has an unconditional prompt and PINCTRL_AIROHA_AN7581
-does not depend on it, a custom config can set AIROHA_EN7581_SYSCTL=3Dn.
-airoha_pinctrl_probe() then falls back through device_node_to_regmap() to
-of_syscon_register(), creating a regmap with a regular spinlock_t.
-
-When GPIO interrupts run, airoha_irq_unmask(), airoha_irq_mask(), and
-airoha_irq_ack() acquire that spinlock_t under raw desc->lock, causing
-CONFIG_PROVE_RAW_LOCK_NESTING splats and sleeping-in-atomic bugs on
-PREEMPT_RT.
-
-Restricting the prompt to "if COMPILE_TEST" (or enforcing a dependency
-from PINCTRL_AIROHA_AN7581) would prevent disabling the provider on native
-builds.
+> +++ b/Documentation/devicetree/bindings/pinctrl/sstar,ssd20xd-pinctrl.yaml
 
 [ ... ]
 
-> diff --git a/drivers/soc/airoha/airoha-en7581-gpio-sysctl.c b/drivers/soc=
-/airoha/airoha-en7581-gpio-sysctl.c
-> new file mode 100644
-> index 0000000000000..ca062244aab82
-> --- /dev/null
-> +++ b/drivers/soc/airoha/airoha-en7581-gpio-sysctl.c
+> +properties:
+> +  compatible:
+> +    const: sstar,ssd20xd-pinctrl
 
-[ ... ]
+[Severity: Low]
+Should this compatible use a concrete SoC name instead of the wildcard
+family string sstar,ssd20xd-pinctrl?
 
-> +static const struct of_device_id airoha_en7581_gpio_sysctl_of_match[] =
-=3D {
-> +	{ .compatible =3D "airoha,en7581-gpio-sysctl" },
-> +	{ }
-> +};
+Documentation/devicetree/bindings/writing-bindings.rst prohibits
+wildcards and device-family names in compatible strings and requires
+SoC-specific compatibles.  Once merged, a compatible is permanent ABI,
+and a wildcard becomes ambiguous if another variant bonds different pads.
 
-[Severity: Medium]
-Should this match table also include "airoha,an7589-gpio-sysctl"?
-
-The in-tree airoha,an7589-gpio-sysctl.yaml binding defines that compatible
-as a syscon/simple-mfd parent for an7589_pinctrl_driver, which probes via
-airoha_pinctrl_probe() and fetches the parent regmap the same way.
-
-Without a match entry here, AN7589 falls back to of_syscon_register() with
-a regular spinlock_t and hits the same raw-lock nesting bug in the GPIO
-irq_chip callbacks on PREEMPT_RT.  Because probe already derives
-max_register from the resource size, it can handle AN7589's 0x100 window.
-
-Also, the commit message lists only AN7581/AN7563/AN7583 as defaulting to
-y on arm64, omitting PINCTRL_AIROHA_AN7589, which is also implied by
-PINCTRL_AIROHA and now defaults to y on ARM64 ARCH_AIROHA.
+Sharing one dtsi between SSD201 and SSD202D does not require a wildcard:
+mstar-infinity2m-ssd20xd.dtsi already uses sstar,ssd201-smpctrl for both
+SoCs.  Naming the compatible and schema file after one concrete SoC,
+such as sstar,ssd201-pinctrl or sstar,ssd202d-pinctrl, avoids it.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216092222.1255=
-13-1-shanshanzhang711@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216093224.1123=
+412-1-angelo.compagnucci@gmail.com?part=3D1
