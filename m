@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410885;
-	b=oIbmwWoHMDf1F0cjKFdW+YgTdzWqWaDG0HLuxN5tH/CpOikKMzz0+WLoRFKskAq/MYJy
-	 uCE1XcWscMnuZ22zjNrpwFN/iA5fSsSbKXtHGLn4/F1TfQSweH8A/lAI+50Ax9PmQS8Jw
-	 3TQi4G4YgKf/z/s6fA8/yfUhLJrsAbaxQSsk6iceJDw+L8Y2GgmToLSjuA7knsQCc60ds
-	 86XxA4XuLTd7xgutjOnjXtYnLAOyK0qPDjAbmVD/y7+twEg630fhNxO61OWE+c8W2Vmu7
-	 5kMxSFbLIpsYu5GBsLcZJz/4f4U49QEYx1ofoWJjQ7Voxbipp4fc45pmbzfUPTvqt2g==
+	t=1797411044;
+	b=asge/O3A5z7VDdcVJ5AXKjCxUJqyA8uR4PTSOu7ob+YTkuiOQ6S1gOujIfRf6BtngohY
+	 baDfV7hKkDG2trocqaIe0fk44e9R7irnEP8/KvdfUp9b94QjqnhWqxkAdWwvMsX/+aFLi
+	 NZFHlhvsyjA7Yunt+sIuF49IFZ0bbCS/pDnZ568tukx8rmZXtfyXfqzEK0lDuMHX1DZco
+	 xo60d7Lpp+yTwVfvfNel8sA8Hh1ydKlTRrYGsHX71qw2B4sqqGY4KQKhi8ScEFwjBmSTL
+	 SWekfPZdC08kKmWtnK/fJS/09HhLPSi6lH77/XKFR9c3htSKBvEcpq3eUq88XN4Y6LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410885;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797411044;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=gM+BFyEmzX8vBgZNV2J/KJzRdKa6LQ8skV74SpuQucs=;
-	b=phpp53TkGftN7jNEWnVTG5jp9xVkZgHOeNyMw5SvMp0u3jcuLrNlGFxbFKPgIx8Nq2fe
-	 UT7IyjZvDWvXWAkOyU1xlIEw3Uiqs6U8ihOb0X6vHLPqJm9LRl3yEAiMTlwbb58SbDKgx
-	 iwU1xJxe0GS5dWWdMh4oGxl7eZ/r9Cxqtw1ax0VRISEHQJEV0Nrpc++d2INndiNyKklZN
-	 qUcMpPrcGFTPCTQ7gd519P5A38feuJuR9vkP31scL48jwhe4gBpKBg6t2WnB9w+5d6jhn
-	 D1FH+Pjl1Vpd70yLpymaNzMu3eTYFGWOe9qOSlbUl8imfKLjPhVnvyigsvS5KQVf1uA==
+	bh=+Sq+4zIw3ebDcIY0w9ClntFd0BjvpxhTvaSoIFoBTwU=;
+	b=tZYZFjC6Xfch0w+r4nKdE87Cv6y5rI23MuAyOqlHoB9W4leNhsquiNCp2ppepPvPO/J+
+	 sXEjxzg4bTfbD93FS+JvlArrGv9hZiN4MOs/saTgoKIXbkk4+dNTQLOWmpG4li9Zc3FB1
+	 h2Hu2BAKohr/3GBm9E7KPXfQ96an0Kb8HO7jwUrMgkU5F/N9WJG4RR3MutxZrhcYn+O92
+	 EMpj/sMrb7B6DAA//smkioUV3TLI2IgQIiV2ZbMPR+RVjPw25Vz9K7notraHUsp9ZFJPL
+	 n77xIyMykyAw+eYFL0cFrSi+vWrCbsqqS239yz2RbeyV1DZX7f5vxjUbrGPZEoaOCyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="IY5/ZC7z";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="clGkt/0L";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66CC4606A320
-	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 08:48:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30156606A31F
+	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 08:50:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IY5/ZC7z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A23B1F01562
-	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 08:48:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=clGkt/0L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D094C1F00936
+	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 08:50:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797410885;
-	bh=gM+BFyEmzX8vBgZNV2J/KJzRdKa6LQ8skV74SpuQucs=;
+	s=k20260515; t=1797411043;
+	bh=+Sq+4zIw3ebDcIY0w9ClntFd0BjvpxhTvaSoIFoBTwU=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=IY5/ZC7zB1yxmAcHOqqUW+yHS29+85m5xERUluTFx0OJRHGND5GrLkjboSvvM6TqO
-	 uPu6u4xqAtuoZlUSwEVtoCPDdZamtreUXNr7Vmm1wT/BJt+jAxZpD0TOgGtUvakleg
-	 pIiyD5O2cATlw4qF6FEUgZF6NWoVdCm/l/lTgrUigVPKKtqi7gd3Jzy0A91dXk9snT
-	 D7vIHqx40bHKiP6vlRFF29J85KsIlgfsv05nycsjOes/y1cFvv42562VSG9kY8PbEJ
-	 PCFS7yPcIUQJcvpWW6iCl2sat79sttyXvB3X0sfnIvawm7d/uWvHTwQB9X5x+/rdn8
-	 SFIi83pRrKIMg==
-Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c3a2d841cdso1528015e87.2
-        for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 00:48:04 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHb0seGbkq4m3h9DF+8UdQ1qzrkEriuv+PfsCAvhGKkASMHtxK8xFyOi4zselz4ZFDkLEvzalG9u0Cm@vger.kernel.org
-X-Gm-Message-State: AB4q+uEc/bcPHns9ACteZUGc+cnu2B1UIq8jcmTJQ68YUiV3cYsfV9AY
-	FXSjL8rsAHLtBXqvIy/w8JgFfrl+t9kUY39ZdxQqoZTvZxeaAxBfNS3eRWL8PDZCz2t7h0EIdck
-	em4Jj7rs4PzmFWbaWYi3Dw7vXqsIR/Yc=
-X-Received: by 2002:a05:6512:1108:b0:5c3:97e6:b9e0 with SMTP id
- 2adb3069b0e04-5c54bedf9b2mr589714e87.27.1797410883850; Wed, 16 Dec 2026
- 00:48:03 -0800 (PST)
+	b=clGkt/0LYd/+I7sGuob23zfS7loEpqkD0XxONOuJNLtpDwxpQ3v1yC5I0sdorhSaw
+	 Q2E/9ky6hDo0RwTiYFiobj7pG9QWnLPRUdkxFxQ/Hh9l5Kd6q009o67ICNYiAdu471
+	 iwL6Jgk998iostkDE/jrwB9CAjKqTM8KDw08Z4dIw8fNKcbLa2kwGkHoRPD+dd20NH
+	 j8scyQR1lOYWgU4qXB049+giMqs+rQihNC9HufuRWeUcGCIg2N99FGTZ+yxNlo8OKT
+	 k9+9qA78J9MlSRKc+zRCVFNKAGOweRbS9QI8hYuCNFon8Z8woHLINYMcZnCWoreyj1
+	 0gCtBvMiNCwFw==
+Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c3a7a72f4fso1075209e87.1
+        for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 00:50:43 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEglL71iRzoQsck9kozQ3SetmG/4c8hnqF3b4HqMZp2urg/lPSnSAEcjYcLFFYMl8io4anT6S0yB6Mc@vger.kernel.org
+X-Gm-Message-State: AB4q+uGKTVl6XJ7A25wEqboFKmDpIs7HCyZgs96MpYk9b9zEQESxm6xq
+	l9jsoMei6Dqe7zih/jIbUkJUWrS4tH9Id2A6n2hMrRKze2rXdGXChxVCU6QHBOT4iSQs26i51qE
+	Cuu3ofj20NyB92tbjDOw4EAvfXJEuVpU=
+X-Received: by 2002:a05:6512:31c2:b0:5c5:4010:121e with SMTP id
+ 2adb3069b0e04-5c54dd11fdemr448971e87.19.1797411042662; Wed, 16 Dec 2026
+ 00:50:42 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,44 +59,37 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214170603.121255-1-gianfranco.mariotti94@gmail.com> <20261214170603.121255-3-gianfranco.mariotti94@gmail.com>
-In-Reply-To: <20261214170603.121255-3-gianfranco.mariotti94@gmail.com>
+References: <20261214093925.367529-1-mwalle@kernel.org> <20261214093925.367529-10-mwalle@kernel.org>
+In-Reply-To: <20261214093925.367529-10-mwalle@kernel.org>
 From: Linus Walleij <linusw@kernel.org>
-Date: Wed, 16 Dec 2026 09:47:51 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkyJ7m-B397vD85OgpHkUWHTMQDVu2hDxaTTETyJKaC2Q@mail.gmail.com>
-X-Gm-Features: Aa3M54qY5HSLqtbjMTxCFJfn7-Xy1Ig3v5Q-ZajXyVZmLfhlZdfAXpavSxiqLQ0
-Message-ID: <CAD++jLkyJ7m-B397vD85OgpHkUWHTMQDVu2hDxaTTETyJKaC2Q@mail.gmail.com>
-Subject: Re: [PATCH v2 2/5] dt-bindings: gpio: Split fcs,fxl6408 from
- trivial-gpio and add diodes,pi4ioe5v6408
-To: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Cc: Bartosz Golaszewski <brgl@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Michael Walle <mwalle@kernel.org>, Emanuele Ghidoli <emanuele.ghidoli@toradex.com>, 
-	Andy Shevchenko <andy.shevchenko@gmail.com>, 
-	Francesco Dolcini <francesco.dolcini@toradex.com>, Francesco Dolcini <francesco@dolcini.it>, 
-	linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
+Date: Wed, 16 Dec 2026 09:50:28 +0100
+X-Gmail-Original-Message-ID: <CAD++jLnJ77pPA5b4UXVbcW3_TqC3NksAtnfFjCE=SWUM+mXLSQ@mail.gmail.com>
+X-Gm-Features: Aa3M54pzFULTatx44GvzsblRLIZR9fu-hWfToy-vnWPnSEM7N597JLOnSxxNaHw
+Message-ID: <CAD++jLnJ77pPA5b4UXVbcW3_TqC3NksAtnfFjCE=SWUM+mXLSQ@mail.gmail.com>
+Subject: Re: [PATCH v4 09/14] gpio: idio-16: create the regmap-irq chip from
+ the gpio-regmap callback
+To: Michael Walle <mwalle@kernel.org>
+Cc: William Breathitt Gray <wbg@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
+	Petar Stepanovic <pstepanovic@axiado.com>, SriNavmani A <srinavmani@axiado.com>, 
+	Prasad Bolisetty <pbolisetty@axiado.com>, Tzu-Hao Wei <twei@axiado.com>, 
+	Karthikeyan Mitran <kmitran@axiado.com>, 
+	Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>, Lee Jones <lee@kernel.org>, 
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Long Zhao <longzhao@ambarella.com>, 
+	Joseph Telaak <joseph@telaak.dev>, linux-gpio@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 14, 2026 at 6:06=E2=80=AFPM Gianfranco Mariotti
-<gianfranco.mariotti94@gmail.com> wrote:
+On Mon, Dec 14, 2026 at 10:40=E2=80=AFAM Michael Walle <mwalle@kernel.org> =
+wrote:
 
-> The Fairchild FXL6408 and its pin- and register-compatible second source
-> Diodes Incorporated PI4IOE5V6408 provide an active-low hardware reset
-> input, dual power rails (I2C bus and GPIO port bank), and an open-drain
-> interrupt output.
+> Use the new gpio_regmap_add_irq_chip_nolock() helper to create the
+> regmap-irq domain. Use the _nolock() variant to keep the current
+> behavior.
 >
-> Move fcs,fxl6408 out of trivial-gpio.yaml back into a dedicated schema
-> to document reset-gpios, power supplies, and interrupt controller
-> properties, and add the diodes,pi4ioe5v6408 compatible with fallback to
-> fcs,fxl6408.
->
-> Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+> Signed-off-by: Michael Walle <mwalle@kernel.org>
+> Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 
-This makes me feel trivial-gpio is a bit harmful if it classifies complex
-things as trivial without a blink.
-Anyway:
 Reviewed-by: Linus Walleij <linusw@kernel.org>
 
 Yours,
