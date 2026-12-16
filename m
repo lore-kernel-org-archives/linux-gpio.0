@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440391;
-	b=Pvtd4Y+DE7ld7ZSbHcweUMNo0lJ6th1mEk3ldZVjV7j4hiY3ZF1U/we2SmAm6K9CjlQr
-	 +MhOn3gSE8uL7/Jfjn2tdpLyBMcnmZGa+JptsUZBfLTBQz+AiAgsve1GOoak5HoFgjI33
-	 MzZ87RtfRfhuUngM+GylbHJYNG8Y4OLYILkrHHlwhvAul9JcT5/SREtcXlw3tiY1mJelX
-	 a6IcvHE/pUUlRQ0b8L7LRt5G0/8d85NVuV039dkBkNi+VTobYwhlPEHTBfJtzC8WfQdGD
-	 OCsTpaT3iyK38qtbYmozAvQgLAPObCcHOB6YsPq9g9KtSfRy7cihNLR+1i6VI5xyAKg==
+	t=1797440398;
+	b=tWY3dLu9H4Zt50mu9rmYGP9dqD4LrcV4TpEdS8Ebfpekhe0VA6LnkZQY0h8H5NAUFCaC
+	 6HBxNhntl7ql64k5nvpvuQaQucotoV6RBkoUPOV8mkPIAUD+PInMyD+PAJoNGWdSBy73l
+	 TtlhYEYJP/6hfhb4Wlvb9aE7Dt3N4lgrRsZjNE4lbeQ9MEMO9eXd8qJLUZXQIGc1TeXbv
+	 DwN6cFu654E8Pd22mt88BJrhlN8alWxXDu2TevyfTgPeORXJr8tSrYXW8De37TfpeOeik
+	 EZMywC02g0otp/USgSsuD5BZKhIp1XwCtmU29Q6MbHQCae4YsYMTTiPZi0iNWVJTTPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440391;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440398;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Kc7lbLg9ym5sgq/aQbp7sSr694u2hcTDbPGFKWK4LPI=;
-	b=PBYrN2O4cecEXQx8X5Zb3sJjcsCshNeKsxd5ld2wcBLphDQAuPbXGTa9PTDEuM1Vj7sP
-	 xG2oAF2jgVFjFkut7BrSRyr+EWile5bzk2OacXCWAfTvQuFadNxuZdz3PyBBAxBLtP7Xd
-	 eQGxddmN1UwbpIMeRZZp7amstPdaRl30UZcKWuRDAYzS9vxV1FH/H1v62Gp3siNEiwYAj
-	 Zi71UXwaMcXWBq/bRiQtorxy2G242/5CKNqIvq25mbGqALcEUQb61QYgktbl22raWfVPp
-	 8NxMMnnI1G/jMo8W0driaXmnyCGYxsevbF7Ba2G/ZMsLz6s6VVtc0O2QumfL1+VAlhg==
+	bh=pWCbqpEKCe5CD/zVpJrvBhHUoZvnZOqSg+LoFrxtsFk=;
+	b=obmtJi91q7hvLHj24QoO9+gvOLCShMI9R+u/Z2IcQp2lslMspiDzF3SEWqpFI+CzrplP
+	 +Zh8tbwrUUEtlcHnmW4yz/ukGuxGsMrJtbKoIjyAgt+wn97ztbXRbJZ1kpktxSoIGS/0Z
+	 kXI9DmAUSyveqVOxintMDmJR/iJdO9GdLOGPpcfHSZy6wuaVVjqSLEMSVGv287YAQ5Pkn
+	 YZH3lz/lBz2lNmEvwQTGsJKBRdGPFSO9E4Q4QMOu8G1LKCfQIlGJq11dG5V9FDfUKU3BN
+	 H5Tq8y168Go2eO2eJB/HdNAu0R/zHeglXMlu5bJzc938xax5LJq0QDYw7pWzn+I/XDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EqVJZ6+J;
-	arc=none smtp.remote-ip=95.215.58.55
-Received: from mta1.migadu.com (out-55.mta1.migadu.com [95.215.58.55])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LFTw34H7;
+	arc=none smtp.remote-ip=95.215.58.65
+Received: from mta1.migadu.com (out-65.mta1.migadu.com [95.215.58.65])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BE81606A320
-	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 16:59:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BE81606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5F95606A326
+	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 16:59:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5F95606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EqVJZ6+J
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LFTw34H7
 X-Envelope-To: linux-gpio@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=mh4iP8nlEkBVXTJj0O7qyxdM/XwySiu3Gcsq4ydGnvI=;
+DKIM-Signature: a=rsa-sha256; bh=NQAWa97EbyHfN6k3JKcAGd5wmJOc6Rb05gyA+8G46tU=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797440388; v=1; x=1798045188;
- b=EqVJZ6+JIhGvGv5akJj0q0hxZqhPuKw8QCt7Z4Cfs7lY8BFwPjpozOdHAmefUfj5+8YaAtK5
- ZYIt6q2kj0KDLTyA6swKgAeA4co8MAkvnGvGkHgIO7DAD8rdSQtufwwwL9NQWCebzF22kJ4ksGN
- 4QW23oT+QyCzn5+lRtU4B5x0=
+ t=1797440396; v=1; x=1798045196;
+ b=LFTw34H724u/XkXYcG+ef8G6QTCJFKRh1GVXKcnIYtcCcyBWVe6GYePkXWSRpkAbtVs6Q9da
+ xv9mrKjnZD/mjG/pjCSpdK/KkwByj62Kp/rleloW6vOnGIeUokbBSOyM7PABuulbB9Q1u3TJu8y
+ AT0/Ew8uDHWMxoGPjQNC2WvY=
 X-Envelope-To: linux-gpio@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b2033c9abaf9c963;
-	Wed, 16 Dec 2026 16:59:48 +0000
-X-Mizu-Trace-ID: b2033c9abaf9c963
+Received: by smtp.migadu.com with ESMTPS id afe4552b5e296dc1;
+	Wed, 16 Dec 2026 16:59:55 +0000
+X-Mizu-Trace-ID: afe4552b5e296dc1
 X-Migadu-Flow: FLOW_OUT
 From: Ze Huang <huang.ze@linux.dev>
-Date: Thu, 17 Dec 2026 00:58:43 +0800
-Subject: [PATCH v2 1/4] dt-bindings: gpio: dw-apb: Add Canaan K230
- compatible
+Date: Thu, 17 Dec 2026 00:58:44 +0800
+Subject: [PATCH v2 2/4] pinctrl: k230: Select GPIO mode when a line is
+ requested
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -62,7 +62,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-zehuang-k230-b4-gpio-v2-1-e12d4ad43fe9@linux.dev>
+Message-Id: <20261217-zehuang-k230-b4-gpio-v2-2-e12d4ad43fe9@linux.dev>
 References: <20261217-zehuang-k230-b4-gpio-v2-0-e12d4ad43fe9@linux.dev>
 In-Reply-To: <20261217-zehuang-k230-b4-gpio-v2-0-e12d4ad43fe9@linux.dev>
 To: Linus Walleij <linusw@kernel.org>, 
@@ -76,40 +76,100 @@ Cc: linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-riscv@lists.infradead.org, devicetree@vger.kernel.org, 
  Ze Huang <huang.ze@linux.dev>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797440336; l=951;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797440336; l=2645;
  i=huang.ze@linux.dev; s=20260704; h=from:subject:message-id;
- bh=mh4iP8nlEkBVXTJj0O7qyxdM/XwySiu3Gcsq4ydGnvI=;
- b=ttO72bVh8i1cn291gtjcp80vutyrXSoUfbxlClKkQSRlB7eFoQfIXcaEUqw5gDLiJSbjnGgcu
- HdEpWV76FbdAsP1JGpgNZFjeb5c2bwbRV93X43cWW5LRXCYS7Uw9Xwy
+ bh=NQAWa97EbyHfN6k3JKcAGd5wmJOc6Rb05gyA+8G46tU=;
+ b=1xFJrQ8AHzAdKKVCIfbhTIGEMR9ns45uYIJSwFlAJQkCTHn+xZwXWlnfw4h8w1DDcRLrXxWhg
+ B0kA5EkQe9GBrdhkK2B0wKlC5zmHvouUG+dkQddQ9pAY4aIm1LyA2gU
 X-Developer-Key: i=huang.ze@linux.dev; a=ed25519;
  pk=pSsISLZF2ubEjJRmslsa6Ps4W3yAuPY7yaircQTlQQU=
 
-Identify the DesignWare APB GPIO integration on the Canaan K230.
-Keep snps,dw-apb-gpio as the fallback for the existing driver.
+Select mux 0 and enable both pad buffers when gpiolib requests a line.
+The DW APB GPIO controller controls the line direction.
+
+Treat a nonempty function as GPIO when all its pins use mux 0, so strict
+controllers accept GPIO-only DT states. Return -ENOTSUPP for unsupported
+GPIO persistence.
 
 Signed-off-by: Ze Huang <huang.ze@linux.dev>
 ---
- Documentation/devicetree/bindings/gpio/snps,dw-apb-gpio.yaml | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/pinctrl/pinctrl-k230.c | 44 ++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/gpio/snps,dw-apb-gpio.yaml b/Documentation/devicetree/bindings/gpio/snps,dw-apb-gpio.yaml
-index 55069533f6d9..a93d1b9ae1a6 100644
---- a/Documentation/devicetree/bindings/gpio/snps,dw-apb-gpio.yaml
-+++ b/Documentation/devicetree/bindings/gpio/snps,dw-apb-gpio.yaml
-@@ -20,7 +20,12 @@ properties:
-     pattern: "^gpio@[0-9a-f]+$"
+diff --git a/drivers/pinctrl/pinctrl-k230.c b/drivers/pinctrl/pinctrl-k230.c
+index 668bb3c4dfbd..48e9fab6a8d7 100644
+--- a/drivers/pinctrl/pinctrl-k230.c
++++ b/drivers/pinctrl/pinctrl-k230.c
+@@ -20,6 +20,7 @@
+ #include "pinconf.h"
  
-   compatible:
--    const: snps,dw-apb-gpio
-+    oneOf:
-+      - const: snps,dw-apb-gpio
-+      - items:
-+          - enum:
-+              - canaan,k230-gpio
-+          - const: snps,dw-apb-gpio
+ #define K230_NPINS 64
++#define K230_MUX_GPIO 0
  
-   "#address-cells":
-     const: 1
+ #define K230_SHIFT_ST		(0)
+ #define K230_SHIFT_DS		(1)
+@@ -356,6 +357,8 @@ static int k230_pinconf_set_param(struct pinctrl_dev *pctldev, unsigned int pin,
+ 		else
+ 			val &= ~K230_PC_SL;
+ 		break;
++	case PIN_CONFIG_PERSIST_STATE:
++		return -ENOTSUPP;
+ 	default:
+ 		return -EINVAL;
+ 	}
+@@ -458,11 +461,52 @@ static int k230_set_mux(struct pinctrl_dev *pctldev, unsigned int selector,
+ 	return 0;
+ }
+ 
++static bool k230_function_is_gpio(struct pinctrl_dev *pctldev,
++				  unsigned int selector)
++{
++	struct k230_pinctrl *info = pinctrl_dev_get_drvdata(pctldev);
++	const struct k230_pmx_func *func = &info->functions[selector];
++	bool has_pins = false;
++	unsigned int i, j;
++
++	for (i = 0; i < func->ngroups; i++) {
++		const struct k230_pin_group *grp = &info->groups[func->group_idx[i]];
++
++		for (j = 0; j < grp->num_pins; j++) {
++			if (grp->data[j].func != K230_MUX_GPIO)
++				return false;
++			has_pins = true;
++		}
++	}
++
++	return has_pins;
++}
++
++static int k230_gpio_request_enable(struct pinctrl_dev *pctldev,
++				    struct pinctrl_gpio_range *range,
++				    unsigned int pin)
++{
++	struct k230_pinctrl *info = pinctrl_dev_get_drvdata(pctldev);
++	int ret;
++
++	/* Select GPIO and let the GPIO controller drive direction. */
++	ret = regmap_update_bits(info->regmap_base, pin * 4,
++				 K230_PC_SEL | K230_PC_IE | K230_PC_OE,
++				 (K230_MUX_GPIO << K230_SHIFT_SEL) |
++				 K230_PC_IE | K230_PC_OE);
++	if (!ret)
++		k230_pins[pin].drv_data = NULL;
++
++	return ret;
++}
++
+ static const struct pinmux_ops k230_pmxops = {
+ 	.get_functions_count	= k230_get_functions_count,
+ 	.get_function_name	= k230_get_fname,
+ 	.get_function_groups	= k230_get_groups,
++	.function_is_gpio	= k230_function_is_gpio,
+ 	.set_mux		= k230_set_mux,
++	.gpio_request_enable	= k230_gpio_request_enable,
+ 	.strict			= true,
+ };
+ 
 
 -- 
 2.56.1
