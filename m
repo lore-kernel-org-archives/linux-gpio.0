@@ -1,56 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.140
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429919;
-	b=zoZnGvs+gJQIOKTuZTxSsN3ZxGqKQvSS/DVjkBPx6Vy6gMBwvgsy2mKkCRIIPYNcS+lt
-	 DtdmU1yy5YsCTvClokOJWnKJszkI9NPJk4sOHgjhVlHbMhx7vzhPaPjYI+XvdYb5hjA1D
-	 3+wFHknQwOxw1IqUZffmotvmsUFFb1xSqCbv5/4qq/j4KuiVY4d/9zbGiirq0dn0GlZcp
-	 qQY0Fw2zPNxdtvlI5/pXOoW+Dci/p+Z6mxcpAsmbzf2mkPuy/WKO81DZkfzcL/wSMTz3a
-	 gStvFHvvpoAKF8rb/iDUbv3dbjnxK/a6GsS4mAc7pEzWwCXWQxz0ugLEKgibzd3QWNQ==
+	t=1797430239;
+	b=kxZ2LU0c/RVEb/BD/Eh1cRVsAMMU48VGb8dOqWuQ6849Dajjy4Sx9kd7cVlRRcw+Y8Wp
+	 Sn7RFnSctUveG+XcdQUqi300fTpxS0hR3A0crt2ftRA0GWT0VhQUImr0Ay7+VwGZYFH8t
+	 IZQ9lboUHOwg76IOSuvDQeKDVZXOlZNuJxPpK8SHbhf8GXFJr/oL8lfabioP9PdKaJXN0
+	 xURHOMzLRmS6E6N3J6iKi0aKkhgn9Uuz1MpLhMDpUlmsTiSmTFcmv/ycl38mHV2RiMAMc
+	 L2B1JQSsLAAyEIKoo/WDkkmdLpDphmYzP84vl+i907nNanVK9aPiq4wHJv5UChjaxWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429919;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=otQX1Sgt/1IGAPECr1U21MhXviV+NL1H7HlHdAjKQN0=;
-	b=dNcluSSk08V4LYofi0kC81HqtD81ohFAJQR0qBf3ZfFHz31UhVVbo5RgJ5oVIInigUN0
-	 cNTjV0127UY/imsaGE+J1Q3DDEk4U7dSuaybmdh6mxQHPH8WdP8k3y9tOD0fl2fybT70f
-	 aSJdJhROCTwBEldGaEp51w9Wz7WDijUcZytOo+mjepqE2JsbVq/TZJfQBnC3pYlEn6Uet
-	 sc3AMIUeDz2msNomGiXwhlOGZAbMdzt2aKbDRWqOU5ylqEglYI4b/8YHkgyjVWUDVEF9V
-	 H6UTh5voah17yrBQW2AbvyT0SwwGHVWxpLcXI4hdSNG1iC6wi48XmqJJyKge4EFh2Iw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430239;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=gu0IdQpv564ImKJfzoM0+B6oCXzAXFzVI1JqQwUQpac=;
+	b=0nZzwJ6dadLDJWgILUj6vbQV/xpaq0CEql1dYELLnfKblXlRw3vVat4bt6Rn8MyWW9/m
+	 yH5+S35+fRSkfhhPDzUUPELgjRZjiLWm94myTjjeDRPqs8yWMduer9jGtnYdjMs7zDP6C
+	 p8eLpvxA1vd3IzWs5owVPGJCFX2rr0kgC4SvCmGhJeLw1mm7Eb0Iv1Nfuf09fWvSllDJU
+	 MjSLFoBlSIQYxVufCf4k/tk6rQecOEy2vAZeVtOR4XbafG/VjM3RamThNy04GEgp3FlcR
+	 bg8CZ4sNJe7veNkvAzfS1XBGokskPfvyITIfI9bySbyIMtOte8fC6IStoZZe389FZbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Q/um7MBa";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=X23sw0GF;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="yM6I/QCi";
+	arc=none smtp.remote-ip=103.168.172.140
+Received: from flow-a5-smtp.messagingengine.com (flow-a5-smtp.messagingengine.com [103.168.172.140])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE73A606A324
-	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 14:05:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A43C4606A322
+	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 14:10:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A43C4606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q/um7MBa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A45B1F01565;
-	Wed, 16 Dec 2026 14:05:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797429919;
-	bh=otQX1Sgt/1IGAPECr1U21MhXviV+NL1H7HlHdAjKQN0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Q/um7MBaDjMZNgZZJe9Z7xVHN8pzp/3edozYl3tzDJt5Bmm51qMVmVjXtWKl7XNIu
-	 TnYOIyDcc3/coKw5QGGCf8keCQyzpBKrG5iVd0UaU/RXsgHecudpWcB3HinPfMUuXJ
-	 noWTL6sUFHe+qQKBRCya1NpoSqvFzkKDxdL0xaT62gkUJ1Qg17JXd4ZGsRFL/HFVQ6
-	 lovFuxSMHaVfBvgJfmd1wQqqvrZ7vXcLO9Os03k1uQBh7qnwci/4cW5Iw9TBb+ljWo
-	 8jF6dSJjv9uP5udoNLA54HFd+TRhaJetfZfu/1JsfbBtSse6IER1L8tPIsjBHqQDRs
-	 XXNxQqQr8JFIA==
-Message-ID: <sashiko-outbox-273155@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] pinctrl: pistachio: release bank nodes when GPIO
- registration fails
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Minwoo Choi" <binast.c@proton.me>
-Cc: =?utf-8?b?bGludXgtZ3Bpb0B2Z2VyLmtlcm5lbC5vcmc=?= <linux-gpio@vger.kernel.org>
-In-Reply-To: <eQqVDhNKWHprcNylXNkN5ZXJT5dCwMfiQlewDgB6gYJjBkAuQjZH-TiTOYU8PbTsmsBUSaEFcmRZo1HGZ0c2L4nRBtThr05IZh1nBGQAvcs=@proton.me>
-References: <eQqVDhNKWHprcNylXNkN5ZXJT5dCwMfiQlewDgB6gYJjBkAuQjZH-TiTOYU8PbTsmsBUSaEFcmRZo1HGZ0c2L4nRBtThr05IZh1nBGQAvcs=@proton.me>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=X23sw0GF;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=yM6I/QCi
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id D7D231380319
+	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 09:10:37 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Wed, 16 Dec 2026 09:10:37 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797430229;
+	 x=1797433829; bh=gu0IdQpv564ImKJfzoM0+B6oCXzAXFzVI1JqQwUQpac=; b=
+	X23sw0GFGRQbUyq8k+1kIEXvRuFtDgd5Q1WrRij2dz41w83Dpk6vV3c+QNIeSiIq
+	2ZoRjEHcT4wL2muL8pX/AX5i4CEsWd4SWHyPXvz88VKYGigLPeNzOAeLmPPbyIPg
+	eA3nVPB/7WJ1nMOKk92NOsAYyDh0rX4Acik91bjGyS1iGtXlmh0H6OFTsbABRXAI
+	f6jBe05T69kDwcm+KH6U+XjouCdnR3cprLaJfYFGJ83Kaap+uT2MzTR5W3pvUKaf
+	Vq5T1fRU0I24opzT/unsgxbo7xFkShRK25oMkRBO7U5c07nJ7lU+NZAVJFNd1bEo
+	w7rZVcaTMK+BYA1bz0QT+g==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797430229; x=
+	1797433829; bh=gu0IdQpv564ImKJfzoM0+B6oCXzAXFzVI1JqQwUQpac=; b=y
+	M6I/QCiIi7Lktu6sdoePDqcmR5uXxTMi00iYA/CgWwjMT2MGlrf3jwjSCM9/6rcL
+	p6Novo8yBVvKRvKrDySWxpTR8dvvSjgi+gvhPsKSLVDh68V/Sq609neZ41UQxEPI
+	5j/D5vFDIFMcAnCsc0yZXtg5/hLEcTg7u07BQjzKUSHyngHu7Rr6a/lEbVfY7psH
+	xgE8J5AMVdf4x0ZJoJWO6vsa764b/akRwUVb2YahmA+Km+a0nzjit7reRQvHtEtL
+	aglUdOpBvv9+GaYQtKK4dWSB2pglINrp1dspcyiI5BpaBhPswgio9bn6+PigBlj9
+	IJaiK2e9pnOGZZgiIkBPA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797430229; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGxpbnV4LWdwaW9Admdlci5rZXJuZWwub3JnPg==;
+	s=fm1:rsa-sha256:bJV7Bfi4J1unwUxeOxZCj9xXE3I18XG3WmluL7rObu8iRwf
+	gxp5Bdgf12Fg3OmGhjvA0NFg8GzzNULxbVFn04eT0JrGjPCQybrwPyktx/q/mgMn
+	8FKljUCtL6LyKOey7Azy4HeQfOtICm/HJzv2mbrWhySEAHAvO4s5D+F9rQCTBzto
+	JN5OOV+ZNl4axRrHFHoNuXpD1JZQiaPi5hnJ8mwH8XvAx7xa3vQ8gwHfBgEil18j
+	Fd9sgyJPHl2iFOxfP9Mt+mvEwjkme+2Z0eu3IOwYgKswB7HjrU0LSXCQcBLcHuYA
+	6Kh12vnYNOJ8E1jyNMtrAIUnDnaNqOLxgrxduVQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:1nrv7U9tTI/iU5ldxhfaSF9VY4jwtuLuo+3sxj1wgAM=:vTCbbyMAJxI7CEeZkg1CY5PR/SSoDPH2ttGoM3A71bI=;
+X-ME-Sender: <xms:z5sia2JdJbgQko9NXnZ8aI7gLz6o17VzGSoTAduG5tBpoca7iOLOug>
+    <xme:z5sia4-ited2ORfQaHJV5NLujoh8r2WR-gjp7pQJHQsE0gC6-Ot7CWqUquJXmLwIY
+    y1F-x5ch9Skmuhj40o7sY5H_EnkaE_AT8kyGWIQdQqsPr1tDFBpla-W>
+X-ME-Proxy-Cause: dmFkZTFV2AA11Mh5Ao6Ht7gtmy+YxMFEIwW5xCWz/6jX4bePGhYryOtwg9LZFbfUkTwCNk
+    UagoxMXEaXg7PK3cPHD/SadBCdvH1uKFPHcPhpWyNLdutV4umOZP1PaO5xF3ORgdIYHLJ3
+    /doVKuVxhZUsXSrGYP3d2psA7Pz/c7cqKLZpPirkx1CFKx3KtxpOK7oCuQbrwznfCZyI0W
+    /iBPtEGhf78wpcaQ3cG/YSA0Sus150tnLs98fLtwtTz1smYJg1zkE0hvhpA0PUl0FYB5Og
+    AODxGubPglPPkJfmJMg9xfthvlLUso1VmkZAMj1c8FOxMUn4vRPko/2i+QczLFvd5sI4L8
+    GYeSI0XYCUd6Sgmq8q27oEvo2Aj+c3IhN+0LgNNkAnYJVoSPRb4RDYn46vw/5E7YAagSoZ
+    NkR+AytNUxeImR5s4xGwSsBXzg0GEj320WKSx6iSHJCADKVWB6E0rTgvdgOFppymTmdVuE
+    fjsQLeIqnMlNc2ZIivWMd/azBbTf0kg3o+Y7ydugQBjX3iit+5aH0iI2FZSPvBzayHzoi8
+    2LOfbNQVqd2+M0MfbGH58PBJU4nVHhBKYYg8WbyQURcqUcDidnx3vJInNAkvrguNSsdkQR
+    3yHIQVJDMzYPd5fyuvOT4GA7Je8E7vP4tkiGtZi3vpzgHsONwQVKX45V2I3Q
+X-ME-Proxy: <xmx:0psia_vMl-FI_r_3EWck3C-S356K42AegrQyI6_IgVKJrOfdEkMRrg>
+    <xmx:0psia-2yomTvz81laliJW8BPAXfX5dX4pZPak688g4MU6tq5GxcsjA>
+    <xmx:0psia-zV7vmgXfub0imL5kkNJDReN8vSyJPExpoiOMhMS2tFerr3ZA>
+    <xmx:0psiaxW0zpyVNIFvz10yWXKXY9Qia0Pmfu4BQQbe_pe_1AtpPzn2Bw>
+    <xmx:1ZsiawefFGc5VgdtNA3y9QfiI6X7FrzoABPL8PooOWQ_4Qyfvgf26Ie3>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 7165AF8009E; Wed, 16 Dec 2026 09:10:23 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -60,56 +115,59 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 14:05:19 +0000
+X-ThreadId: A6zBcjvMxxss
+Date: Wed, 16 Dec 2026 15:10:03 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Diogo Ivo" <diogo.ivo.sx@renesas.com>
+Cc: linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+ linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org,
+ "Wolfram Sang" <wsa+renesas@sang-engineering.com>,
+ "Tommaso Merciai" <tommaso.merciai.xr@bp.renesas.com>,
+ "Alexandre Belloni" <alexandre.belloni@bootlin.com>,
+ "Frank Li" <Frank.Li@nxp.com>, "Rob Herring" <robh@kernel.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>, "Magnus Damm" <magnus.damm@gmail.com>,
+ "Stephen Boyd" <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>,
+ "Jerome Brunet" <jbrunet+clk@baylibre.com>,
+ "Linus Walleij" <linusw@kernel.org>
+Message-Id: <6974aaaa-3884-4be0-898c-d909a9763c03@app.fastmail.com>
+In-Reply-To: 
+ <20261209-divo-ssgrlpcsrc-2966-i3c-v4-4-6e3098ede5b7@renesas.com>
+References: <20261209-divo-ssgrlpcsrc-2966-i3c-v4-0-6e3098ede5b7@renesas.com>
+ <20261209-divo-ssgrlpcsrc-2966-i3c-v4-4-6e3098ede5b7@renesas.com>
+Subject: Re: [PATCH v4 4/6] pinctrl: renesas: rzg2l: Split SoC-specific masks in struct
+ rzg2l_register_masks
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] pinctrl: pistachio: Fixes tag cites 1074e1d23a5c instead of
-  cefc03e5995e
+On Wed, Dec 9, 2026, at 12:37, Diogo Ivo wrote:
+> struct rzg2l_register_masks declares the masks of the OTHER_POC register
+> of RZ/G3L and of the I3C_SET_POC register of RZ/G3S in two branches of an
+> anonymous union. As both branches share the same storage, initializing both
+> other_poc_pvdd1833_oth_awo_poc and i3c_set_poc on RZ/G3L would have the
+> designated initializers override each other, ending up with the I3C_SET_POC
+> value in the PVDD1833_OTH_AWO_POC mask.
+>
+> Fix this by declaring all masks in a flat struct. While this technically
+> wastes a few bytes in SoCs that don't need all the masks it makes adding
+> new masks simpler, so the trade-off is worth it.
+>
+> Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
+> ---
+> Changes in v3:
+>  - Flatten the layout to a single struct containing all masks
+
+Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
+i.e. will queue in renesas-pinctrl for v7.6.
+
+Gr{oetje,eeting}s,
+
+                                                Geert
+
 --
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
-commit 38f6927e28b262474e716457f30cf7bf577f670a
-Author: Minwoo Choi <binast.c@proton.me>
-
-> pinctrl: pistachio: release bank nodes when GPIO registration fails
->
-> device_get_named_child_node() gives each GPIO bank an owned firmware
-> node reference. The early validation errors release it, but failures
-> after assigning it to gpio_chip.fwnode leave the current bank's
-> reference behind. Error unwinding also removes earlier GPIO chips
-> without releasing their bank references.
->
-> Route all errors after acquiring a child through one put, and release
-> the earlier banks' references after removing their GPIO chips. A
-> KUnit reproducer makes gpiochip_add_data() reject a zero-line bank:
-> the child node reference count rises from 3 to 4 before this change
-> and stays at 3 afterward.
->
-> OpenAI Codex assisted with source analysis, code and commit-message
-> drafting, and KUnit test preparation. KUnit was run in QEMU.
->
-> Fixes: 1074e1d23a5c ("pinctrl: pistachio: Switch to use fwnode instead of=
-")
->
-> Signed-off-by: Minwoo Choi <binast.c@proton.me>
-
-[Severity: Low]
-Should the Fixes tag cite cefc03e5995e ("pinctrl: Add Pistachio SoC pin
-control driver") instead of 1074e1d23a5c ("pinctrl: pistachio: Switch to
-use fwnode instead of")?
-
-Commit 1074e1d23a5c ("pinctrl: pistachio: Switch to use fwnode instead
-of") only converted pistachio_gpio_register() from devicetree helpers to
-fwnode helpers without changing which error paths release the child
-reference.
-
-The leak on the post-assignment error paths and in the err unwind loop
-dates back to cefc03e5995e ("pinctrl: Add Pistachio SoC pin control
-driver"):
-
-  Fixes: cefc03e5995e ("pinctrl: Add Pistachio SoC pin control driver")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/eQqVDhNKWHprcNylXNk=
-N5ZXJT5dCwMfiQlewDgB6gYJjBkAuQjZH-TiTOYU8PbTsmsBUSaEFcmRZo1HGZ0c2L4nRBtThr0=
-5IZh1nBGQAvcs=3D@proton.me?part=3D1
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
