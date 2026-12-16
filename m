@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797431703;
-	b=QKBDeyhc3SPnk+EsyAMjW8B6SfiHgiKs07YI6ajSkMtW24rHHaT2Qwbz7PVJuGrRLH9P
-	 ucjCvrEqC+DHY2N7dHjMmNLqaIGZ87VE+Pv/OznhOxHGqLaryLEVnPf+d6r/ghu+bSNXG
-	 nKborcUYdlpxq2OBIirTo4dnz9BBbdP0FuQ/9pZZfE3Sb5F+d+SwGBS126TGFIETNoTVH
-	 hlsKP0Z3qtzNPxO8HAeoFPJt/8PPWvHTWmWZVlxYc/0ow6mNyw1Ijdca6GJQRDcZZB/pG
-	 s4WFKSqbEmUsQQBjgovhEVc5fokSc9RR1/EBR8fPVgDk0SqKofyxIlOdMynQRsDqC/g==
+	t=1797431705;
+	b=p5LUrTFWOjiG0fIHU55dE9+Ww1/2pd4qu2PhQr0uYAHdIzZ5xKRz2411U2Dezw2ZJZOq
+	 X2ybhN8gyPCboZJquV3JE2vJWzW0x/2Q9P0uyX/KbzNGskPY9Ijp7UZgobfh9FlQmXuh1
+	 w1Q/eUM0/nzSCCC4XwyM4P90ujUss03TM0sc9+yx1SCYrz2062a17DK1vkVvm4hR7yjTl
+	 CO/rEA7CMHavtk+L9r2ysTNNtYM2FqmTZXiSr6hTRfXNY7tiuMRfaoBn3SPa/l2xybheU
+	 yFxCsrJpfz5lWWER9a+2sqlDLJ9McYfgBmWagqNRPHPwNCY70Bb00kYrHDnce0dwDIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797431703;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797431705;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
 	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
@@ -16,97 +16,97 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=bXfIsgDndUYbvYzuUf6626Sv8FSpvTE4Wzc1AP7YLMI=;
-	b=tTrGzzjJKcqnaiXCBZv8XcoJKZj0vjD8TOydtYJzQBh2D3EbDmpneAXoPQh1inzpVfjG
-	 i92XZ7zKFtb8XZhKyOjzrtP7ddxiskGUTq9KuUHIlDtQXzeZYa/YnfS8BJoXkZZJpCkuP
-	 PfN+seXbCLqUZHBA9SVOBpaKCz1Vf/X7mSMXQUSjITGgc7DbzO0DayeiNhN1ajmuQrILI
-	 kVsZ917xOkZSefWyffiy3hp5QH/nxtcuYM+USBdtM3kcj4Nz0b7tILR/5Rd8oj7+ZvNYo
-	 0NcgM5P0ya/CTXi/mFrZlOS01mE7Kxu+eHidAh7r3nS4RIZ9LybbRbR/wgCszuBDlKg==
+	bh=l5NIAedWFOojM30sYTavS3c7F+7goRVJDn7Ck9NNiUk=;
+	b=tpby7G1+PF3KJkt2Q2HRCMTmy+XaFBTcC5U/Gc7xbuWVQhtg2sAsJ9AyJiapqlROWS9W
+	 XQzPjchKwPkbPrQCBWg5GcOMgF6xttHsi+A9J8TyQdyambudVqj2LXlzIN8JBZ/kmSAlv
+	 9whiM6adAKAG31RMVTcoNNXweS+SnH6eruN+UD4fY+MumwDNF81gT+Mu2geNpsJySmwPw
+	 WA7SQFeIvIwQRx0H5ymuv8cNCnMkuXpi5LOE9ATpeYf/4nzdJskEd/nO3BQ6S+tzlwYCV
+	 X9JrmTvcfRbEGs7ejvnj9A6KRbR6So7GV98mTkMmr3c4dGuWYeGdojJdvwzgU6n77Mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Cf82ljgQ;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IUjsLghT;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=S7AeXqi5;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FSPZkGJ+;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45A24606A31D
-	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 14:35:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45A24606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 451B3606A31D
+	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 14:35:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 451B3606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Cf82ljgQ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IUjsLghT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=S7AeXqi5;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FSPZkGJ+
 Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBbFcV3909904
-	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 14:35:02 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBbESf3909878
+	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 14:35:04 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	bXfIsgDndUYbvYzuUf6626Sv8FSpvTE4Wzc1AP7YLMI=; b=Cf82ljgQADATtEHv
-	EghHjNaxwmiRbVywvd+DwYjLYrZKww82U579ZhOck66AWJzlXRChzu3XxUXkIITD
-	Rdh9zszmTSGZs/yr9vzJjclAQqYwWEeMoHg2TgbC542A54bTlwYuEa7oE9jBdIMd
-	V34qg2Yzf5hUuVDQALW4aqwPQeUdOC2gGHwxMWbVC9io9jcgXU9sJ+/EnrkROIQo
-	iG8ezFUO2xcgbPmg4V46PmmYrHD+MzPOhcyQEOVJKm/ZyjU/CsYBO1sxcSCcg3nk
-	ujz5jCz9akogNXRyVDR2+rk8ysuutsV/DZH2MmmGSHmbc3GFoR56yauazkKySAIe
-	v8cXHw==
-Received: from mail-ua1-f70.google.com (mail-ua1-f70.google.com [209.85.222.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkgmh3601-1
+	l5NIAedWFOojM30sYTavS3c7F+7goRVJDn7Ck9NNiUk=; b=S7AeXqi5urDAQz7T
+	LfcgE/2h90gRRZMskMGAtBW6bRI/bTkujhZl22toUPJpg/XUJCRfta/zg6zbDsc+
+	JwEAGbenkvOaOXaGjF2EetnNWWQNRtBbRxpoCJIZRGH9Ay/BVTRuS0Nvb9nC02VS
+	cD0gihTL+8TSavRJjAqCM9k09A97cXTCkR4vKL0FhJgqbmuKJSAHsK7C3DIV6mjr
+	YxgfFMNm0mdnfEv3ZxSyP0ytK2718f3a5HqcY9JoKsPP3M36Cv/9Sk+YejJL/uOE
+	Kb2Xz6RE30PiEbs6s4JNUu5mwps4RURlXGs5DwXFMG0CQz0T/R68+05kdAB7koCF
+	iHoWPg==
+Received: from mail-ua1-f69.google.com (mail-ua1-f69.google.com [209.85.222.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkgmh3609-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 14:35:02 +0000 (GMT)
-Received: by mail-ua1-f70.google.com with SMTP id a1e0cc1a2514c-9806e283b0eso1208914241.3
-        for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 06:35:02 -0800 (PST)
+	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 14:35:04 +0000 (GMT)
+Received: by mail-ua1-f69.google.com with SMTP id a1e0cc1a2514c-998a2b06e4eso216337241.3
+        for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 06:35:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797431701; x=1798036501; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797431703; x=1798036503; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=bXfIsgDndUYbvYzuUf6626Sv8FSpvTE4Wzc1AP7YLMI=;
-        b=IUjsLghTjHP/aK+e7+ZirPoJ/FxI8+Uqva7RDI9lKMhf/a4jexrbm3flu3yGFrh87R
-         uXSjP2ySjawQxrfLnOEemniUSdjStyX82t1ef7Y0EC8Ca3NOXDgrxOXyC/SNXvWhzXKe
-         2VaSLD0R6YYJb9z8J5XSBvhsliau7s+Sy9NdGcB1hWm7m2kE86zPgKRXDJ6Rxnw6Iv57
-         ByNLw30yHuHhnYHW1VZ2wSPGY8tBV3b5ZJrI5OaKKO7F5gGB592lV5eFvJ6CKxDWehEb
-         X7RfLRumyS3mDSRS2f7koSJk85i0HXkX5ve5I+YKBIx3rE6C2d+RxsuHgzSoh2INfe9d
-         s38Q==
+        bh=l5NIAedWFOojM30sYTavS3c7F+7goRVJDn7Ck9NNiUk=;
+        b=FSPZkGJ+PeGF3FJYS0npo7Gax1YJc/rNBddUNPQ7JmMfgdHyLV+m98EkPUU/0qOBql
+         e7LTsFUjlVl3uoJxawQf5Coz1VKw3jIeG9vLMudvT99+y2kwL8h3g+Nfgo6aMT5V167Q
+         4a5INFy4MrHY1/fwSIF2CS/RhVDmsvgoBpCGY3CN35RsWwK+2zKDM5R2olylSPpevjW4
+         w550lGr632k9kn23gCltHAoluybfhQ7Uv9SwVR0Y7+oowaEWVsUtQVwHIT2D/5xbbOaB
+         r+l9S3wOPld/D9TQnobfllsCxQWMSwY4QxNdTTvBsnOb7MNAf9BGNOeuBoOrF1GvvfwA
+         yohw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797431701; x=1798036501;
+        d=1e100.net; s=20260707; t=1797431703; x=1798036503;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=bXfIsgDndUYbvYzuUf6626Sv8FSpvTE4Wzc1AP7YLMI=;
-        b=gJgfBjh3F9gQz+jwEDJzEjIYbj4s0tIq5/X5GjlZLY5thdcefhPKiX5rwKSHdU51x2
-         n5em6BV2feG7+O0fRhL/iMZRdJEVMDS6srQeCkjVbAX2t/Qgad3IWXLH+RthLsjfbEPg
-         yI7qSi2IXZ++di9+tFeVDuAXzH6svP2dpgxVSDpBrmeFZJvhPwY6eknl8cNOXja0/Gc0
-         WWphTGS9X79el5lIIgSM4PbXV6OjKNO27EjcKueDaSz4UbUPO7s4um/cwGhGcwc6EDYv
-         MVRAbOVvX/k9riPRy40IqmEWpW41LYy5fp7gu7C29uOABO4Y0doDJeo1c57q/7rdOjaf
-         Esaw==
-X-Gm-Message-State: AB4q+uGSbPFYM8A4FF8jvN44eNxaCYxwM0FDTee62IELogKXeJ/u0nWY
-	eMS1cnKsegIM1zgYFz/UsE7jlTR0QsTdZztbsAFiRNZKPAQMwsbuGEfjC6bNQTgURiOSapmA4yC
-	AmWALyvUEKXac3yWIRJMXxRrMEtc4M/9rkA4n5v+9GQEJxv5D09P8vl4sAhsq6Spl
-X-Gm-Gg: AZFdTZfiC0b6m+NBEhbmdNfGgMUfxBEB5eF123f7/1txfCpso3FFSBWeVBXeH3GBTKG
-	wbfM0/PmGzR/6CM9WCKiBYTXRke8LSYq3q+WUPYxXNpMvLhAaJREnfVrdcyecD7FAPorsTnWRkh
-	fkcZebY78+oiyfya5/S5RLS3d0sIG0KwKtJ/1gKSgjPCvFz87MD9Op2dKimX9JK4jnEO+N06Bu5
-	Bn+5rG9qUMFYta2LjvfSLjgu5KLe/u4FIULaTvgF44uQBvDLLYaS+1AAidK57IM61lGEUW5Rxqp
-	EBw2PUew9bIcrLODL4METFhWMZhqZcYV+5/iDKyExxPLBZxeOBW/u6n6Ob3gRiev8w+v5iTq5DP
-	Gqqi79fuqc9vCbQnJZ8rxncdeL59kc8nUBFaEF8gda3EBDgOkrqE3k9G4DnmiOLuJh8CHpyHl4T
-	fRZNwt8kTRa8dxlsUFWTCEJVF6bDx0evVZ7MgHI7/vQaueNznz/+Ba+/i1TTOJJpckF9Re5GiRH
+        bh=l5NIAedWFOojM30sYTavS3c7F+7goRVJDn7Ck9NNiUk=;
+        b=nSgQmmdd7gbmjozeeA7sza96WagnCHKs7XrEKTAT4PWFi2u033icPbcSpgJb/dlxVo
+         3CTjMkodz3akCuIMLy+dgahuCTsoILFlVjXwm8c0gYtC67/3Krw72Mzb69cfDW1ZdL+M
+         XfQbsa6dpy2/uH7dr9iI6ocsMtAn1fOKAIEfP/ekFtAFBXlS49hR0hmUrSOtrDsZUpbv
+         rqim541YFKqy+waL4IDZsychAYnc94r3/o5HBIKELmO60tJmPVZP/nYSsV49uZI51Y+b
+         4ba6koo48nm7hY60y7mmr9lC+SJgplEp0Uh4P0GaTi0iTmgzlS7HDQDkU1+q6VIiOzuL
+         j8aw==
+X-Gm-Message-State: AB4q+uFIBhj46hCH6NlUv8ZTSXf9xSCRyI/TPG0EfIe3xGG8TvenpZlQ
+	71w37aBRdL1TMhz1s2HbUiXdn/8CaQMySy2um+Xu+CGh83YAbmp87IK5sIm2ip9iTX3mvrSpLmb
+	Hv2UqfpwF+pfAewnUuOY1drM/VU1Xf10ohxZ+vZkMREc1mFm5ekT7pQWOtd1GsVWN
+X-Gm-Gg: AZFdTZfalgD8ioXdH4xjBjdXZ57q+PKm/xpnhqN3/8cmSFi+KHGKNQ2xRHmhGpIkO8M
+	nalP3P1e3hdDBnjFInadA8WbhrVKJHl6FE7y3tYvLP6l/qG8OXu62+Q4gsheSk3UldcRA6aYL9x
+	R6VwqeVMiLqTC0DpiER4FkiQz3418W+p7oUs+d1c1LwCDnEV3bgE5oLgeFqe1H7X3F97UU13ddb
+	/2u11gwqBcnP4XYSkuVYHiqYlLb+RET01JfdyPfzzWjjPS24kQR5P+SY2+AOAW4qOhLs8ll5VI8
+	O0KY8e9IyjSazNJM8Uq8ISSc2UmHQKgJP6nWoXfPQYoz2KTrDgtPlN+vz1d6nHKml8+Xyy8doUl
+	d5MTcJ2evc32v3HuHvMfoGW3LHwKwdrNlPhEu5fTMgFalK5sARiFEAa2bN6wBf6wxtgABuona3s
+	SDvHF9qtdTAj2Dpj/kVEDgtB/V3cypxIg76w87xtM31KOc64VrqzVb/+stLAnaumdZosIQ2I2+i
 	g==
-X-Received: by 2002:a05:6102:418e:b0:7db:e29:cec4 with SMTP id ada2fe7eead31-7dbd259e19amr1049017137.12.1797431701415;
-        Wed, 16 Dec 2026 06:35:01 -0800 (PST)
-X-Received: by 2002:a05:6102:418e:b0:7db:e29:cec4 with SMTP id ada2fe7eead31-7dbd259e19amr1049009137.12.1797431701048;
-        Wed, 16 Dec 2026 06:35:01 -0800 (PST)
+X-Received: by 2002:a05:6102:2923:b0:7db:2f58:6641 with SMTP id ada2fe7eead31-7dbd258d247mr701263137.33.1797431703384;
+        Wed, 16 Dec 2026 06:35:03 -0800 (PST)
+X-Received: by 2002:a05:6102:2923:b0:7db:2f58:6641 with SMTP id ada2fe7eead31-7dbd258d247mr701239137.33.1797431702864;
+        Wed, 16 Dec 2026 06:35:02 -0800 (PST)
 Received: from brgl-qcom.local (2a01cb1d00dc7e0089167b9b97a26c96.ipv6.abo.wanadoo.fr. [2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c7f2722sm5794710f8f.50.2026.12.16.06.34.59
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c7f2722sm5794710f8f.50.2026.12.16.06.35.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 06:35:00 -0800 (PST)
+        Wed, 16 Dec 2026 06:35:02 -0800 (PST)
 From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 15:34:46 +0100
-Subject: [PATCH libgpiod 06/10] build: don't report systemd support as
- enabled without D-Bus
+Date: Wed, 16 Dec 2026 15:34:47 +0100
+Subject: [PATCH libgpiod 07/10] build: don't require systemd.pc if
+ systemd-unit-dir is set
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -118,7 +118,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-build-opts-fixes-v1-6-855d88809c14@oss.qualcomm.com>
+Message-Id: <20261216-build-opts-fixes-v1-7-855d88809c14@oss.qualcomm.com>
 References: <20261216-build-opts-fixes-v1-0-855d88809c14@oss.qualcomm.com>
 In-Reply-To: <20261216-build-opts-fixes-v1-0-855d88809c14@oss.qualcomm.com>
 To: Linus Walleij <linus.walleij@linaro.org>,
@@ -129,41 +129,41 @@ To: Linus Walleij <linus.walleij@linaro.org>,
 Cc: linux-gpio@vger.kernel.org, brgl@kernel.org,
         Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2834;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1989;
  i=bartosz.golaszewski@oss.qualcomm.com; h=from:subject:message-id;
- bh=ViwSkU6zLqC6i9k+BXU2//LwTRMKGxarsv8BBZRVftE=;
- b=owEBbQKS/ZANAwAKAQWdLsv/NoTDAcsmYgBrIqGGfWh053OE2kHWpw5QKZx4fT+/weboKkN2Q
- ySrM0+pmBaJAjMEAAEKAB0WIQSR5RMt5bVGHXuiZfwFnS7L/zaEwwUCayKhhgAKCRAFnS7L/zaE
- w+rwD/4nC9+Vi00DPhEwmyKblAEapvvfX+YPmSWvjF3yjlK9kSWMWF58bloFvj+jzfXyUlG09cV
- Z2piw1rS7+W+rHuy2v9v5EDMxOyxAzaLUO9wGrfiQKGm/dG1poejaTFLrY4QylVStfNtD2mnICB
- lOrfIlevUFA3AaUn/NRThpzLQdeaGSopRq7CtzXtycHO38uijRvpa6DtGyq6ESdNZnMDMeCC33y
- Fx6z3JYlY9Id5pB8uTzwJjy4gXJ7mOjqrBsgip1m/sbOlDj5d3mdU6/bibk8UieeGqH/8+kgtkx
- 2EymcWdEiLObSODIIXsQNPu2Wb02QVLQD36JcegTWhyglfbsuU97iaqc0PU/ZMZCuQmYe5s7Bfw
- W2EiBi9KIm2wPh8O382tX4zxsaFy1szJNZlrPvhEopkb9a3GXhgCxxsjvRGGK7PhkByq+/EBvvy
- NI5ljgd/ZaaUlEaHhQM6WbG9KNIihrapLJPUleJK9+xHXzx8NxzF2azVFzBD0G6o9gmDMLMI3/F
- OoRq7iqpDxRgbX7Zo4H9eRYq1BCjqkGUqwl3tpsTRU+0W6RmhGestntC1EgEEFHkWBSXRhvfGpW
- H5lXTh1JAB4SSyE4khe5UnHfO4jq96MNrT417x7Q8mRos7Tk+hkVJhKLWMmxZT2Hpsq2ShgheUE
- pG2X7D59ZQmlRrQ==
+ bh=V5lEc2JF846hvUZEdNfejnmZV6r0TVqOUuEXOl6PabM=;
+ b=owEBbQKS/ZANAwAKAQWdLsv/NoTDAcsmYgBrIqGHyTyc1spLM1n3cvUFDLCJ+XZwLv/gUktCU
+ VRGKGIiBj6JAjMEAAEKAB0WIQSR5RMt5bVGHXuiZfwFnS7L/zaEwwUCayKhhwAKCRAFnS7L/zaE
+ w1pyEACXFENeiGy9d5p9odwI7nkvT++fID5SNld5023tAJ26fWcUG0SRo4/EOvaiyXhCFppKKFV
+ rnDSbAOgAdDfXd0kD6wWhKSLwFB6H98GUCsll6+LaG1tXudh//k3uXiRri0U3W2Yfcy06nO1ujN
+ Wb8TTG86pK+Y4kM2BfUX2KQzf1fRE9RIWP83W5yp68o+9bB8unnP8ddpHNinmQei9INOGDFKXKO
+ I//gSnllawSEs0XcRwUYqavVyND5elhItIPsYVxYqKscWivlQ7TUeQ6RHgn3DvjAdxoeRZ79ao5
+ Rgmp0+HCfN+c9xRK4bPmFKf54TZtD2GMWHnysgBegPXnTUiIjyuTJ1r/DDBWljVVdSXm+APZ51g
+ 7UguVTQU96emXa6VWEK25pWcJUDi+rd1Pxna7B6rubauNPzJ6NOzNu6Ey3adwb51J6SixzpSufC
+ RsLZTXO0NcRWFkdd8BzP+oNufoMZROFxDfcG90kkpJKj3uKBdP590bzcM5I2UaxWzIXEFJq7pOi
+ qCHHoceJFPDhnyx5G4qGljoVJMvdV6JeUlLdqQiQe14te8iL8fkneaWbs9FePp71LV7KT52ogmx
+ /MemW6VnuzBqH48y18PnKVERxbBpOA8jMgQhNGxXsPA/2GV1avkXTZwRWZVAM1F0bbPJzldBPfk
+ lE9pNyq66Cu1VVg==
 X-Developer-Key: i=bartosz.golaszewski@oss.qualcomm.com; a=openpgp;
  fpr=169DEB6C0BC3C46013D2C79F11A72EA01471D772
-X-Proofpoint-GUID: TGKvTab9v6VGEc0NrT9RKGt2u0cjhdKT
-X-Authority-Analysis: v=2.4 cv=Y+1tIReN c=1 sm=1 tr=0 ts=6b22a196 cx=c_pps
- a=R6oCqFB+Yf/t2GF8e0/dFg==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Proofpoint-GUID: 8XAHqduL2T2Q1kt5XN06PoZ6oKHWQ-bc
+X-Authority-Analysis: v=2.4 cv=Y+1tIReN c=1 sm=1 tr=0 ts=6b22a198 cx=c_pps
+ a=UbhLPJ621ZpgOD2l3yZY1w==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
  a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=EUspDBNiAAAA:8
- a=Rt2Kf1rFnzRC2ZUwxCgA:9 a=QEXdDO2ut3YA:10 a=TD8TdBvy0hsOASGTdmB-:22
-X-Proofpoint-ORIG-GUID: TGKvTab9v6VGEc0NrT9RKGt2u0cjhdKT
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1NyBTYWx0ZWRfX+NZxo2oyg8hI
- +fPyoe/l3nIjaDmqxNXrnVccTBiH1r9GSJBVfUPk0yMT4BfMfqRhRmB17sDatspG1JKjwqgiM5O
- yM/PJlWLStF4Ttw8WCH4BmnzFMK3Qf8=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1NyBTYWx0ZWRfXxMMpO1blGfx1
- 3H9a/bVxBAbqidloOk5jFOWxR2sERotIdkcQEUOtxhKivnIJk1C78/ekUzzmxgGm0+gSFZ5La1+
- PA9vpEt+VCgFQmuNfglRAEH/I7E8IvfyJ4U/WheQlSv5yiK4HNizWEvtMBHJED1IYU5jx9w74RP
- 1zc05lxozJy4yKOyvmK7IWZ8+rBS/nwTLwaxA1B0bJSX2mou8v0iSsHS73aWkFn2XdV3jv1oPUK
- Wq/uixiS/ZVvZlRhbQC+qAhOQc4HoRGkn7MtQB1IUmy6sKUOQqWGQ4j2qEiX5lytiC7YTJc5mTh
- lMndn4HqD51C7CEebC2Wnmbt5zwdcUYXGjkE+GMIQfMkgFg4RLlPJ+3LjtZtt8N8u8v1DOlkZtH
- CM0uTvwgUOeLiKNqXtCVd5FW92yLtFgtp9wB6vaN7r4JSdblPW+LlU0xMW12zWcdGcutg41uNjw
- 11XfaewRhtyMjO7WHlA==
+ a=rqrFsE-lVGDV2ldcdMEA:9 a=QEXdDO2ut3YA:10 a=TOPH6uDL9cOC6tEoww4z:22
+X-Proofpoint-ORIG-GUID: 8XAHqduL2T2Q1kt5XN06PoZ6oKHWQ-bc
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1NyBTYWx0ZWRfX9lfjHicnbG4p
+ 3g1DTZSUkvVV+rdfrQ/o+lkRmWPtRRfyW69jKCdYriaeycahJZq1w879bCal0sTWoDfVYA90z/0
+ WM2V7xg4fbYr2JlNPlJQ7Wn+/reaH1A=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1NyBTYWx0ZWRfXz3jeasd26gVk
+ z0UqE4HsL1qVOx/Y6G72ac+r286veH8Q+ScUgsLexXBAe5LCPlVFPpmnNkGVgbh8XCm/wYmdP5W
+ RdfG4A36GgADg9jSHpkHulhIj9w7gC4wpVIRzQPqtTr8hOtTTodukFwyny8vHTxp+8xQD93NtXB
+ pm9PHPJaB9KYXFLGpj/dijX+mkpTBmcVlmes9a88oBTzwIEcEMS9abtusxzzC9aqnNDILBGQbMf
+ xQ/zp3bo6QkjEGjyDXQfmPQcFEUgRof1L5SBpofpwciXygEZ85CX8tDtavDCE/311pptrj2jE9+
+ Oc2B6N3TaK0WU3dBC5qHjcbnLQvlkuQJYvo0xbEKQRGoZ8x0b7+QV31K/OYPVCXGKVBFtcWecGG
+ w2uDEJjtAqtV0hTWWdbkT1b5glS7fv5IzFffo3cSFuHJmtkHFxnSskkL+ubq5bT6h/D5C9YF7tH
+ xE0ECvgkV0gMKp34JCw==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
@@ -173,81 +173,55 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160057
 
-The only thing systemd support installs is the unit file for the D-Bus
-daemon and the accompanying udev rules, both done from dbus/data/. The
-check for D-Bus only runs with -Dsystemd=enabled though and only
-verifies that the dbus feature is allowed, not that it will actually be
-built. With the default -Dsystemd=auto and systemd.pc present, the
-summary claims systemd support is enabled while nothing gets installed:
+The systemd pkg-config file is only used to retrieve the default
+location of systemd system units. If the user passes that location
+explicitly with -Dsystemd-unit-dir, it's still looked up and required.
+This makes it impossible to install the unit file when building in an
+environment without systemd development files (e.g. a cross-build
+sysroot):
 
-  $ meson setup build -Ddbus=disabled
-  ...
-  D-Bus                : NO
-  ...
-  systemd              : YES
+  $ meson setup build -Dsystemd=enabled -Dsystemd-unit-dir=/usr/lib/systemd/system
+  meson.build:169:16: ERROR: Dependency "systemd" not found, tried pkgconfig and cmake
 
-And an explicit -Dsystemd=enabled is silently ignored if -Ddbus=auto
-ends up disabled due to missing dependencies:
+With the default -Dsystemd=auto, the explicitly passed directory is
+silently ignored.
 
-  $ PKG_CONFIG_LIBDIR=<pc dir without gio-unix-2.0.pc> \
-        meson setup build -Dsystemd=enabled
-  ...
-  D-Bus                : NO
-  ...
-  systemd              : YES
-
-Make the systemd feature require D-Bus to actually be enabled, once its
-dependencies have been looked up and use the resulting systemd_enabled
-variable in dbus/data/.
+Only query pkg-config if systemd-unit-dir is not set.
 
 Fixes: 97bab4cc87dd ("build: replace autotools with meson & ninja")
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 ---
- dbus/data/meson.build |  2 +-
- meson.build           | 10 ++++------
- 2 files changed, 5 insertions(+), 7 deletions(-)
+ meson.build | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/dbus/data/meson.build b/dbus/data/meson.build
-index 8af178bb98c12f7d7b25461c445779b1e29dad7e..aa162a516e57356df57360a9be8f55c382655c65 100644
---- a/dbus/data/meson.build
-+++ b/dbus/data/meson.build
-@@ -5,7 +5,7 @@ install_data('io.gpiod1.conf',
-   install_dir: get_option('sysconfdir') / 'dbus-1' / 'system.d',
- )
- 
--if opt_systemd.allowed() and systemd_dep.found()
-+if systemd_enabled
-   service_conf = configuration_data()
-   service_conf.set('prefix', get_option('prefix'))
- 
 diff --git a/meson.build b/meson.build
-index 8ba858680aaaa318e75ac64b914c15e93ab23e8f..8813e2c0b66eca9712f6b5749505ed0f54b12234 100644
+index 8813e2c0b66eca9712f6b5749505ed0f54b12234..0e08336a3fc42aba3d0db6c333de23c362aa77c8 100644
 --- a/meson.build
 +++ b/meson.build
-@@ -83,12 +83,6 @@ opt_introspection = opt_introspection.require(
-   get_option('default_library') != 'static',
-   error_message: 'introspection requires -Ddefault_library=shared or both')
+@@ -166,17 +166,16 @@ opt_systemd = opt_systemd.require(dbus_enabled,
+   error_message: 'systemd support requires D-Bus')
  
--# systemd requires D-Bus.
--if opt_systemd.enabled()
--  assert(opt_dbus.allowed(),
--    'systemd support requires -Ddbus=enabled')
--endif
--
- libgpiod_inc = include_directories('include')
- 
- libedit_dep = dependency('libedit', version: '>= 3.1', required: opt_gpioset_interactive)
-@@ -167,6 +161,10 @@ else
-   introspection_enabled = false
- endif
- 
-+# systemd support consists of the D-Bus daemon's unit file and udev rules.
-+opt_systemd = opt_systemd.require(dbus_enabled,
-+  error_message: 'systemd support requires D-Bus')
-+
  if opt_systemd.allowed()
-   systemd_dep = dependency('systemd', required: opt_systemd)
-   if systemd_dep.found()
+-  systemd_dep = dependency('systemd', required: opt_systemd)
+-  if systemd_dep.found()
+-    opt_systemd_unit_dir = get_option('systemd-unit-dir')
+-    if opt_systemd_unit_dir != ''
+-      systemd_unit_dir = opt_systemd_unit_dir
+-    else
++  # Only query pkg-config if the user didn't tell us where to install units.
++  systemd_unit_dir = get_option('systemd-unit-dir')
++  if systemd_unit_dir == ''
++    systemd_dep = dependency('systemd', required: opt_systemd)
++    if systemd_dep.found()
+       systemd_unit_dir = systemd_dep.get_variable('systemdsystemunitdir')
+     endif
+   endif
+ 
+-  systemd_enabled = systemd_dep.found()
++  systemd_enabled = systemd_unit_dir != ''
+ else
+   systemd_enabled = false
+ endif
 
 -- 
 2.47.3
