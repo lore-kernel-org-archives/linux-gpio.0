@@ -1,44 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797412244;
-	b=geXa4RIqMdCW3eRoPkoNsu5T5YRITKdRKz5WwEDppdxpvbZh2JMNYvzG4v0ek6RtU2lS
-	 oa1SUpB8DMvGlsug6c0mUVRUCNLN465gi0c8+iUNd61i1CYA6bk04wHqgh/pAyKM29e9A
-	 yWrQ4MImvgSnplYIEF6xhpizb2j/mEB8mW77iNa8EMCJAjyB1m36gFOhcNyeQpgTZTeG4
-	 M8m7GM/P6Ih10PubcGly+qTjBfZajOwhe0jYKt8YLU2IJCrzYLAQazHq4N8MGteywNFHj
-	 hFEcsSCalU37nZF6utTUvh91a8RH2/C/CcgYCZGvHR7eQOi896zf6AEKewWEIdRiw2A==
+	t=1797412303;
+	b=bcFJUkioXnT9VKWrueTSMSI7Qd6WwnOvdZU/cQrHE9I3mT2VOZCZDWGyoVazvT7PkB2v
+	 9n/qCusdoEyqnH0UXLcQBqQ5J7adlglonUtYx8Cs4GfeySdhBXJOGq7EGRUsC5OH/93Fi
+	 8BeDkb9Ou+KAVeOocRSk2oB0fXu68AegFOqt0Wk5XFHDpt6Ncfhb1GIO0Q5IRPUl2exUo
+	 tRK1cXfuXAwpCIVKE7zvUx8kfzTG7jUAnllHnFrGN33eD81qsHh+xkWVr6GHV0Cbn7A5m
+	 mhYj0KypTgOvd9eDKLym0kL9lJao1riux209iBZmxKxixi6Yhw6awur9JxUIB36aUOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797412244;
-	h=Received:DKIM-Signature:Mime-Version:Content-Type:Date:Message-Id:
-	 From:To:Subject:Cc:X-Mailer:References:In-Reply-To;
-	bh=bKPFa756ruth1f7fPiocDOleD/G0w6zAVyjkCBpehNs=;
-	b=MvvAr0s+q1o1EvdukqHHMaNEp7yVmQn9WH7ZjwDyTv5zLpvjHcagLsws+qilps5kYT2e
-	 psOpdQZzfEgTg9FNpAdZq3HJ0IbX/bc1+csyJexUZAQZLq2ERQxaAXgMLJR5l1HQBrKPE
-	 VejVeyyFonQMYUfhYtTyyvf1t+nvG9jZnfPck8j57n44T7PsnNWrgUkrPTdtsKbGVrs6b
-	 jLvWTUd7nqSB++NQdXopHZBAuAbI6F37AnTHUtxdRTZ61hmd9P0+kwBjMA6hW9YF4ZB3f
-	 PZIlqfydXMDBUPHQAoPpInFcm1HPO+uuvdbo+KZKhXVNbNJvet4WWC+ZNu4ZeP7x7tg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797412303;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=yYJw9HwA/jfMZthMzM4YrsLhDD4hvM2Eu3HOvJG//W8=;
+	b=RmJVyETowImJhuXUor6zZwmX6hJM7+tW9bjnClsla/AAGUZfUcKvenuNVsX6W1VKtjln
+	 em5VUoWL1xH7a11dSUbVTIdb4seNwrMdfYOYAfcIJGO0bLkFWdTVJuHyYeio8mgMYR4cY
+	 NfyMsvtqMIeR4GBcs1W21AcRtBvwNQxoj1EWSFCjolZua8ApSLuGgAKfbuji16crUMd/6
+	 JHEDJNpT2N6RCRBEF2z/h0lKY8TtwD76oPnprOQUowyQxgnlyMsU7DhqegWHsf0sK2RE5
+	 k5Z7H7hOfbbouFuv7yOYI2KIEV0GpN5tbjYIbOkTik5ZhfyREZbJ/X07ykwfA+AterQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KsucSzpS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Nncaov1Y;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 49414606A31F;
-	Wed, 16 Dec 2026 09:10:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D9F6606A320;
+	Wed, 16 Dec 2026 09:11:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D9F6606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KsucSzpS
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 8AAA71F00936;
-	Wed, 16 Dec 2026 09:10:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797412244;
-	bh=bKPFa756ruth1f7fPiocDOleD/G0w6zAVyjkCBpehNs=;
-	h=Date:From:To:Subject:Cc:References:In-Reply-To;
-	b=KsucSzpS3zXm9dHcJ/jRH1cjwTRDFT2C/LyhDG65fdH90wrVkjMkUXUMX2lF1t1yE
-	 wjNMzrD+nHWx6G62gAdVCyskktGEhhB0vW6BlBXZCiwrMuXoqD3FaRggzk8UcS2mNg
-	 Zc3/yzHBlD65KTLt5fL8o9RqLYswmSQjNi6Shr1CLAU2+JGfPElIF4cxDO4a3ARUZF
-	 SCJt5GlvJJA1dcl5lpkht6DPb2KKAJqWjAqTzDFV1nX1F54XtDRpuirAZcBVQ/8v8M
-	 EkI/oQdO0WNdd4x/kvB7FVkhe8jcXQ1LYgYXo8B+f9RRXivScknd6BjEdAOT1fIbsO
-	 6GFe4NEhhPBPQ==
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Nncaov1Y
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797412304; x=1828948304;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=yYJw9HwA/jfMZthMzM4YrsLhDD4hvM2Eu3HOvJG//W8=;
+  b=Nncaov1YDqHalSTPRKMRyPp7cDCHI4LnpRg5zSxe8NztLzdqggzPxi66
+   icabpoKczHc/pEOYJ485OAJv0UO0TUChvi8LMlHiOqfvAuV0frm2oyRhJ
+   pcqOvUOLViZTDXMAlNcbiSrKTXCKnWKKxOE2j4jvo5R/j53b5KBHkukRv
+   503J/L49CtAukae0STucssrMnb9nm3ztCdWm8LQQd9khEATDHc5hNKhHw
+   l4PWWoZQRPTbrvPzaPs+74PeCSme5JOOInyR4hsf5lTwiBR6lSB7FsbL8
+   q7UzjaWhtYPgvgvZFikAfLizvfw2kcgowZ2iOUsxDkj55Ax4jdcR3+C/t
+   g==;
+X-CSE-ConnectionGUID: tfdaanzqQiyeuO7PG3uVDg==
+X-CSE-MsgGUID: l0hwwIOLR2Sguvv0/0BD/A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6513838"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="6513838"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 01:11:43 -0800
+X-CSE-ConnectionGUID: g6hxKizsSti4rJQlS+fsTA==
+X-CSE-MsgGUID: SGNDLPp7RYunOlreAwG4XA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="19015279"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 01:11:41 -0800
+Date: Wed, 16 Dec 2026 11:11:38 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Sasha Levin <sashal@kernel.org>
+Cc: Mika Westerberg <mika.westerberg@linux.intel.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Mateus Seiboth <mateusseiboth@gmail.com>,
+	Linus Walleij <linusw@kernel.org>, linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] pinctrl: intel: Restore HOSTSW_OWN of IRQ-locked GPIO
+ lines on resume
+Message-ID: <ayJVyh3hQh7zn3bw@ashevche-desk.local>
+References: <20261215120511.776619-1-mateusseiboth@gmail.com>
+ <179733787572.3430835.14218687571985779973.b4-ty@b4>
+ <20261216015820.1486865-1-sashal@kernel.org>
+ <ayJN1rymEvSgVUMK@ashevche-desk.local>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -47,77 +85,38 @@ List-Subscribe: <mailto:linux-gpio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=1401d9f55f769713da6722ff4166763a1db360e93a79ac7473124aafbfb9;
- micalg=pgp-sha384; protocol="application/pgp-signature"
-Date: Wed, 16 Dec 2026 10:10:31 +0100
-Message-Id: <DNM1GK11KQZG.1VW862ZASV0PV@kernel.org>
-From: "Michael Walle" <mwalle@kernel.org>
-To: "Linus Walleij" <linusw@kernel.org>, <sashiko-reviews@lists.linux.dev>
-Subject: Re: [PATCH v4 03/14] gpio: regmap: add callbacks to handle IRQ
- domains
-Cc: <linux-gpio@vger.kernel.org>
-X-Mailer: aerc 0.20.0
-References: <20261214093925.367529-1-mwalle@kernel.org>
- <20261214093925.367529-4-mwalle@kernel.org>
- <sashiko-outbox-268232@kernel.org>
- <CAD++jLkUN34ObJ=DhF1gbpaG3xt3qOZtx8PtyJrG1u08p3R=Og@mail.gmail.com>
-In-Reply-To: <CAD++jLkUN34ObJ=DhF1gbpaG3xt3qOZtx8PtyJrG1u08p3R=Og@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <ayJN1rymEvSgVUMK@ashevche-desk.local>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
---1401d9f55f769713da6722ff4166763a1db360e93a79ac7473124aafbfb9
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+On Wed, Dec 16, 2026 at 10:37:42AM +0200, Andy Shevchenko wrote:
+> On Tue, Dec 15, 2026 at 08:58:20PM -0500, Sasha Levin wrote:
+> > On Tue, Dec 15, 2026 at 01:31:15PM +0100, Andy Shevchenko wrote:
+> > >[1/1] pinctrl: intel: Restore HOSTSW_OWN of IRQ-locked GPIO lines on resume
+> > >      commit: 94849e2fd360d626f7f95358cbc062bbc59ce321
+> > 
+> > This one doesn't build. The applied version drops the "unsigned int i"
+> > declaration and declares i in the new loop instead, but
+> > for_each_requested_gpio_in_range() right above it still needs it:
+> > 
+> > ../drivers/pinctrl/intel/pinctrl-intel.c: In function ‘intel_restore_hostown’:
+> > ../drivers/pinctrl/intel/pinctrl-intel.c:1886:56: error: ‘i’ undeclared (first use in this function)
+> >  1886 |         for_each_requested_gpio_in_range(&pctrl->chip, i, padgrp->gpio_base, padgrp->size, dummy)
+> >       |                                                        ^
+> > 
+> > 
+> > You need something like:
+> 
+> Right, sorry for that.
 
-On Wed Dec 16, 2026 at 9:39 AM CET, Linus Walleij wrote:
-> Hi Michael,
->
-> On Mon, Dec 14, 2026 at 10:54=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
->
->> Thank you for your contribution! Sashiko AI review found 1 potential
->> issue to consider:
->> - [Medium] gpio: regmap: UAF of gpio_device in remove_irq_domain()
->>   teardown order
-> (...)
->> CPU0                            CPU1
->> gpio_regmap_unregister()
->>   gpiochip_remove()
->>     gpiochip_irqchip_remove()
->>       (external domain kept)
->>     gpio_device_put(gdev)
->>       gpiodev_release()
->>         kfree(gdev)
->>                                 request_irq()
->>                                   gpio_regmap_reqres_irq()
->>                                     gpiochip_reqres_irq()
->>                                       gc->gpiodev->owner  <-- use-after-=
-free
->>   gpio->remove_irq_domain()
->
-> I suppose this is how Sashiko tell us about all data races so we no
-> longer need to rewrite the kernel in Rust, we have Sashiko as
-> borrow checker instead.
->
-> I guess look into it...
+Now fixed, thanks for catching this!
+
+-- 
+With Best Regards,
+Andy Shevchenko
 
 
-Yes, but it is the same one as in [1] which I'd like to address in a
-follow-up patch.
-
--michael
-
-[1] https://lore.kernel.org/r/DNKAJM6Z73NV.2HCR6O8RSDJCT@kernel.org
-
---1401d9f55f769713da6722ff4166763a1db360e93a79ac7473124aafbfb9
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCayJViBIcbXdhbGxlQGtl
-cm5lbC5vcmcACgkQEic87j4CH/jT7wF8CUTb66dCpVEEp5iGkDj+LZEaBGrh2fOx
-2Xi92m4P7RyL0n2UOXbMNW1EW6SziPrUAYCxWSPOLRDezEy6VbGj6lyJ3/fGH1ZG
-LnyH9Tdw8jErC2eTOAnomHcGhbM2nstDDts=
-=w7g7
------END PGP SIGNATURE-----
-
---1401d9f55f769713da6722ff4166763a1db360e93a79ac7473124aafbfb9--
