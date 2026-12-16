@@ -1,124 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797422223;
-	b=EhzsccurnJc+/mY6ATnzzONBKGOUScV04qHXlaF+QWpdxDDIl0gcYF5kBsBBWdeRVwO6
-	 OnfGoBD2NigAULjaT7g8FXhaRrNVBRSvVXzyui6P91OkU4va6BDymWlwLjHP9cgvTRA8R
-	 x2jNh6K9crwot8RBonBjxnXE8iD/nM+5Ep9t54xsPMSx0EAJ1W/ga9oYnXnEWm5CBJ41v
-	 S8xZnPoaxAN/tjd+CdlMde0/VWhE3o+5cnC7my3Hq+/8KLrTCTC/NwZq9FuXkti3JGUd4
-	 oMEnqWKsR2yG3eBmyk3VO/UG0O2l/J6DWxZCtC3ha2n6O5dcqLYzXWgGqY7p59uWcDA==
+	t=1797426818;
+	b=P4aE4RanDTqIvMJBEtmkCKIii1rT1jXp/jeXzFeiT1Bq1ZHWMvypUwVmjAT8iiH7chD2
+	 xgwkBqtGPxzF/3sGt4UVDdLAXVRNMdxufacakDMeBPNZguTPRBGBnmLKEpDRhPSXqdW/f
+	 o9H8oScXUNRCbtZH2Cz0X7V70Q0Yjd8v0Xp//zaUSiLtWvZt8M5PKwNDL0mlNWf1vyngz
+	 54NCuPDznzdzGOsd4vWQXgJWRWt3YO19cKkksxfDVtmBeHxTP0EftSlGawrJhTT1OVHiL
+	 lchH5mRl8traF2ieiPmIEMgtmXsyB5qraL7T1+eqPHAbqmHktyU5nQ0BLaBcKD9vQxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797422223;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=j1zD4icXl4ZScW561tMJ7fsF03LKBkTDUlaGEPrgHOk=;
-	b=uvTxuOAkAQNoDGEAmIJB/EAqi4fLzfhAsrGF1s23LStu4meis13JJtRq9tSjTeZ+YQhV
-	 yq2gIjwGdM44PwW/dQJQ9Vs/bXEs4LXvAvrU160B0WOKfH6pObzL8Sf/hlT5yWP5tYorN
-	 upDaXa+H5V5960mk0BPv7XJfUxhIcXbKImYtOH85C2Uvsmoj64RbJkO/UJDL9AHdoo/MT
-	 va80Hon1F8TFysC2/cFPq3a42OEr1iDUcO6EOo6htQNkBmb144oFNV2d/wK7Hmphoftsw
-	 e7VldTPTeVoDz+MesfsA0stTnjChbzNlSq7AXHg6m2PqrkAN6veYgS3Fb3z+CLv7ccA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797426818;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=y4R3366U6w1cISQI12zi+/Vp+mSr9ffpFYFXDJqzqgk=;
+	b=g2xDhMxyH5+7o8bhG9XDrD3Y3qL2undP9H9oo+4kAj0dqejghfLyBrq85P+tPCRSkjl9
+	 FWP4Dl2eHOwormTLBO1w2Di8UGee89BLAq+2hjs2geIh9GjWu4Ad+hZoS8JR4Ji1O0/Rr
+	 ZgirScYLTPgWUhyVp4n0p3Z8Iz0/6szA+BwdSWi3Ppx/7O9iaiF2Uoz9FheGsTQwWu6Ho
+	 ET/njc0SHiYyM5HA3ue5rE370A4JICoT0Ec87Oqhm1h49zzldn5uKb15IkiyvhBKJf5Mq
+	 S0cDovKh6EykDPtLUSl2kr4DvaCWqXKovJjaca6c0FnjJZtp7vaUtRncy20vDSsaNAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EybGNdTI;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QQQT2yWH;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HcuZJfot;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C19DA606A31D
-	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 11:57:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C19DA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64122606A32D;
+	Wed, 16 Dec 2026 13:13:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EybGNdTI;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QQQT2yWH
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBbFwN2331046
-	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 11:57:02 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=j1zD4icXl4ZScW561tMJ7fsF
-	03LKBkTDUlaGEPrgHOk=; b=EybGNdTIcMaybZNbY+SP1ryb1PnNQ72IAuDKVIKO
-	ckIuNyoGwtU2DMoNdVNh0YcpLCqaswdGgI+ejfDHdvW3KMfuzjlRVB518EuL6Ksx
-	9trdUMh1K/33GsfVlTaLHPOlBgIFPJnrdZS7rOgfeAauajn39LvGtio9Os+eq312
-	xCwikvOX+YIEuPIKEcVG5ZRg12gsCbqgQQ2PO4Ob45I8yEi1s7Pm7ua3gArdQP61
-	osL61N8Lu6+6JnUh/o/rlj+1km0J8dis1vtji12imAKOsknes4QkEdT3aMnJsZiT
-	drlsx0Os72pVd8rGlnEghh5uXwr9DTj2INxHtv+RdqYY9w==
-Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkbn53mjw-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 11:57:01 +0000 (GMT)
-Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-139b62317d0so4748967c88.0
-        for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 03:57:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797422221; x=1798027021; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=j1zD4icXl4ZScW561tMJ7fsF03LKBkTDUlaGEPrgHOk=;
-        b=QQQT2yWHQDXQ3pRiqnPmn6HyGRmp4+w4C9OG+wLwHV6knFHFMTnzMSJUWSMrMO9bjt
-         ljjXCSDkSTZw0YzKWj+D0AZ6RdwMLLsWxbDWYdaP9VpRkK3/rzNK2wrv5YTPPcYwszGc
-         6to/+PikqPSJVfYArq4PHc1cd/69E5JfjAyzSBtwUvh8iR6wwF5NsRGCMBa1vt7xHCMM
-         ZFBPGU4z4jTeD+Mr8TPJbNhs1GVp3FaQAly7iaN/0TV9vWRFoE6w/XjBduK27GkWFT3k
-         xEbjjwUwzjefs4guCOx7Qsoj3jUM02eMOrMKYlK6vecKcVEcBygaVzEupTYqZ8IhCdRK
-         eL3w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797422221; x=1798027021;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=j1zD4icXl4ZScW561tMJ7fsF03LKBkTDUlaGEPrgHOk=;
-        b=tyAmm4165m3e+in1HZ7T2HM9mtopvZWvFqgumg2Oht7UZNzP9BW0XocyTdaEMQBz/c
-         XcByLcf5YXmjHhpO14RpOlO/d0jOJ/+4E6MI3y6T4MB+sUsGJpZQxDrPC9LNgPUqRYxi
-         IAEkyuuW231fBL9EF41+nNbU8p2JFdVvk1MHa0FrLIPTn4pJ9JltzLTWD2wb36OGa0Js
-         hjXvYiNNXhZrM2y7Gv0UpGaFZF7fUaYgRtlIdCDD8YzCNmj1iuBOgj0HNRRIn2wYF2Xv
-         AjFD0fBQXKNAGIjBz9G0LJdZXSmahEGSy34syFBKLPjTxcqLejhvoFgsLPD4uzWP/hec
-         PPwQ==
-X-Forwarded-Encrypted: i=1; AL+hErHrm0dWuZOVYP24A8yTuvYCsFosBypkQFQuCO3AghEuZQ0Gd0z2Glp8yIngFBEH4fRKgps5s4/UHuJg@vger.kernel.org
-X-Gm-Message-State: AB4q+uG8IdpBQRhBytVeMNAbIoU3ZtbZLrC11Vy6GMxkbS2EJylWz/xM
-	PEkGTUW0NnptgsRYylpX2g962CwkXbKhHocx3RlpOvJn3MhKmpZSP5ERiDiVvPUZurr+ltinVBU
-	YQq/NKnO18lL0CXcxHzkc/tNLLoOviepk+mAWaCgpxzOzSTapMrK3A+s5o90k0T/r
-X-Gm-Gg: AZFdTZdKVGo8manYJwk+QbLJXG8qFTZ8Yk58lH8A4BgefG/PUEM4URjJisvp+yBH3rv
-	IPP/A9h+dQQr+uEFc8P/oHP0/Oo0etYTNh5GLxdRJxMeAivCIrfYGSDDZ9Z+0k7ENISSY9/jAeT
-	4SxdLEK1oAKrPsAy8nXcuPhzgePwKN7ggf+XGuzAiBbV3MQHRNq1KHkuYuRvskZr6sSIvChhSzE
-	ghJQzdUvCVbeZ2J6U5KVzSOrU2g8W+qs3qGQfQg+zCvIEtmGs9yAMzkH+UcUHvWqnaZ/mQdU0hi
-	zb16+aCgivVwbvyFcPawjYC7Z27eAJ72pF/RoW0sSJDJDfDdxT+vrOTobthJ7BPtvzBeDpAGMyT
-	LwoYZIXThSO0q8K/0lO1g+KEvJKXkMiOggA62sRXDfu5rlSQ2Yr8gmheLInpwpFSis/rL/wCx2M
-	tVLESAw882SLJ1Uhsvhx4CZr6JQA==
-X-Received: by 2002:a05:7300:3b24:b0:389:e910:b742 with SMTP id 5a478bee46e88-38a57807183mr2575905eec.32.1797422221161;
-        Wed, 16 Dec 2026 03:57:01 -0800 (PST)
-X-Received: by 2002:a05:7300:3b24:b0:389:e910:b742 with SMTP id 5a478bee46e88-38a57807183mr2575869eec.32.1797422220471;
-        Wed, 16 Dec 2026 03:57:00 -0800 (PST)
-Received: from QCOM-aGQu4IUr3Y (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a619ea61esm1109163eec.2.2026.12.16.03.56.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 03:57:00 -0800 (PST)
-Date: Wed, 16 Dec 2026 19:56:54 +0800
-From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: Bartosz Golaszewski <brgl@kernel.org>, Vinod Koul <vkoul@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Linus Walleij <linusw@kernel.org>,
-        Bard Liao <yung-chuan.liao@linux.intel.com>,
-        Srinivas Kandagatla <srini@kernel.org>,
-        Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
-        linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org,
-        linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] pinctrl: qcom: lpass-lpi: Restore pin configuration
- after LPASS power collapse
-Message-ID: <ayJ8hhKCP9bh-hI5@QCOM-aGQu4IUr3Y>
-References: <20261214131721.52837-1-shengchao.guo@oss.qualcomm.com>
- <20261214131721.52837-2-shengchao.guo@oss.qualcomm.com>
- <3db96831-745a-4159-964a-026c4b7fd97e@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HcuZJfot
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97FAA1F00936;
+	Wed, 16 Dec 2026 13:13:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797426817;
+	bh=y4R3366U6w1cISQI12zi+/Vp+mSr9ffpFYFXDJqzqgk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=HcuZJfotq3W6EGNafS3kXEu4Ztj4OqYkBIOleB6WAoOwMN9e2n39Y1K9fqIrb74w4
+	 Iao0UAYLBY28Z8CA84A5GsbeBCBdHYrsxhjEvfRHrvBNnHBnjM4G9FAw3DyaPPW2b1
+	 Gi/iPUz3/dWqaoVZE+fWKbv5GjS2Gsr9KI0K187/5IxyxhSJkXkQn+qaw4GqMIi7wy
+	 wa2Cj735hzW8SWiVJGiMCvS15NrOq6UHXXaeCE6RfUn5gBH4jo+3bOFXTDwfuFw9uB
+	 Goy8KF/kawnQe2chTb/K7RJZYO1jFCJ8cEwg777WCRAzMUbOoTnVWHmkArDIrbRV6Z
+	 C4WUBfEOxvIPQ==
+Date: Wed, 16 Dec 2026 13:13:25 +0000
+From: Lee Jones <lee@kernel.org>
+To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>, linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org, asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org, linux-leds@vger.kernel.org,
+	mfd@lists.linux.dev, platform-driver-x86@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org,
+	linux-watchdog@vger.kernel.org, linux-integrity@vger.kernel.org,
+	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
+Subject: Re: [PATCH 06/14] leds: add support for macsmc kbl
+Message-ID: <179681566585.43862.9041056175331497097@kernel.org>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-7-atharvatiwarilinuxdev@gmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -130,84 +93,228 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <3db96831-745a-4159-964a-026c4b7fd97e@oss.qualcomm.com>
-X-Proofpoint-GUID: w-ePZfMCkzwBFTenI42REyH9J0ayhlc9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0NyBTYWx0ZWRfX0N9I2AewMHFT
- DCvVPKBiZ02FKa51VNfws6Vehh+7Acyo9ZFUMsr9X0SAMDORvzRiKjcdS5M0tIbFOoM2by2KowM
- mS4W3yxRCQHUKklUXCs8YLIdET3K7oE=
-X-Authority-Analysis: v=2.4 cv=YJsKWhGx c=1 sm=1 tr=0 ts=6b227c8e cx=c_pps
- a=bS7HVuBVfinNPG3f6cIo3Q==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=EUspDBNiAAAA:8 a=yg_oRzpb5iRVfaXmZjEA:9 a=CjuIK1q_8ugA:10
- a=vBUdepa8ALXHeOFLBtFW:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0NyBTYWx0ZWRfX1/zARMO1BSPw
- uSk2Zqqb+2FRYZFGfXYJ97s+m5bw+7eVbphCfEW6RewYuYz9PklGBCq1Tj8kr5TArjKuXBDqN46
- XueoXWYUrO+atu5nqgbvlyWqBjNj0XvFQvyipfgH9nGJaeVqPuZpko/oNb4QASttuawduv4MOxJ
- Z07kX1wWD4DtPMdi1+m2eW82Riyvf7rHGwE0B+yhz37zmJbMvNVqPhejRQnsxwGovO2atwUSMJs
- PZE+4bmYXC/zFfAi14Aw6a39UKad6gNRti9VnmAUlEkI0x/RL1nfEl/jMppj7ppSzwrqiejIUWk
- eSH7YLNR7RzVX8GdytujSZKyGy5vzf25U+HHSF0KVBo1wH+1ZWv536b3lQlVwwWc108Apw+jSQy
- uUiuXziR0kgAtaiXB2rYFaD0NVFk+Tv7N3NVTQKoqqbU3jTtaXl6Rsp4Bt8NnVtBfIZEaVVkxU7
- /PZ2HJNsBRw6ZYMzUFw==
-X-Proofpoint-ORIG-GUID: w-ePZfMCkzwBFTenI42REyH9J0ayhlc9
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 adultscore=0 spamscore=0 suspectscore=0 malwarescore=0
- phishscore=0 bulkscore=0 clxscore=1015 impostorscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160047
+In-Reply-To: <20261204131619.5059-7-atharvatiwarilinuxdev@gmail.com>
 
-On Tue, Dec 15, 2026 at 01:01:12PM +0100, Konrad Dybcio wrote:
-> On 12/14/26 2:17 PM, Shawn Guo wrote:
-> > The LPASS LPI pin controller loses its register contents when the LPASS
-> > is power collapsed, which happens when the ADSP restarts while the audio
-> > blocks are idle. The driver never programs the pins again, so after an
-> > ADSP restart every pin is left in its reset state: an input with a pull
-> > down, muxed to function 0. On the Lenovo Yoga Slim 7x, this disconnects
-> > the clock and data pins of both speaker SoundWire buses and drives the
-> > SD_N lines of the four WSA884x amplifiers low. The amplifiers never
-> > attach again and playback stays silent.
-> > 
-> > Keep a copy of the values written to the pin configuration, pin value
-> > and slew rate registers. On runtime resume, compare the configuration
-> > registers of the programmed pins with the copy and, if they no longer
-> > match, write all saved values back. Write the value registers before
-> > the configuration registers, as lpi_config_set() does, so that outputs
-> > don't glitch.
-> > 
-> > The consumers of the pin controller resume it through their device
-> > links before they resume themselves, so the pins are restored before
-> > the SoundWire controllers restart their links. Pins are not restored if
-> > the LPASS is power collapsed while the pin controller is runtime active.
-> > 
-> > Initialize the lock before enabling runtime PM, since the resume
-> > callback now takes it.
-> > 
-> > Tested on the Lenovo Yoga Slim 7x by stopping and starting the ADSP
-> > through the remoteproc sysfs interface while audio was idle.
-> > 
-> > Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-> > ---
-> 
-> [...]
-> 
-> > +static bool lpi_pinctrl_lost_context(struct lpi_pinctrl *pctrl)
-> > +{
-> > +	unsigned int pin;
-> > +	u32 val;
-> > +
-> > +	for_each_set_bit(pin, pctrl->cfg_valid, pctrl->data->npins) {
-> > +		lpi_gpio_read_reg(pctrl, pin, LPI_GPIO_CFG_REG, &val);
-> > +		if ((val ^ pctrl->cfg_shadow[pin]) & LPI_GPIO_CFG_MASK)
-> > +			return true;
-> > +	}
-> 
-> Hmm, this is a bit of a nuclear option.. But I suppose it should only
-> take a couple dozen ns..
+Please review, explain or fix the Sashiko review(s).
+If this is a set, this request includes the other patches too.
 
-It's one read per programmed pin, 10 on the Slim 7x, and it stops at
-the first mismatch, so shouldn't be a huge problem.
+> Add a LED class driver to control the keyboard backlight.
+>
+> This replaces the keyboard backlight support in applesmc.
+>
+> Tested-by: Ihor Odainyi <pv4k@odayny.com>
+> Tested-by: Antoine Sidem <sidemantoine@gmail.com>
+> Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+> ---
+>  drivers/leds/Kconfig       | 11 +++++
+>  drivers/leds/Makefile      |  1 +
+>  drivers/leds/leds-macsmc.c | 91 ++++++++++++++++++++++++++++++++++++++
+>  drivers/mfd/macsmc-core.c  | 11 +++++
+>  4 files changed, 114 insertions(+)
+>  create mode 100644 drivers/leds/leds-macsmc.c
+>
+> diff --git a/drivers/leds/Kconfig b/drivers/leds/Kconfig
+> index 7ec2c8d78..30cd64d41 100644
+> --- a/drivers/leds/Kconfig
+> +++ b/drivers/leds/Kconfig
+> @@ -729,6 +729,17 @@ config LEDS_ADP5520
+>  	  To compile this driver as a module, choose M here: the module will
+>  	  be called leds-adp5520.
+>
+> +config LEDS_MACSMC
+> +	tristate "Keyboard Backlight support for Intel-Macs"
+> +	depends on LEDS_CLASS
+> +	depends on MACSMC_ACPI
+> +	help
+> +	  This option enables support for the Keyboard backlight in
+> +	  Intel-Macs using macsmc.
+> +
+> +	  To compile this driver as a module, choose M here: the module will
+> +	  be called leds-macsmc.
+> +
+>  config LEDS_MAX5970
+>  	tristate "LED Support for Maxim 5970"
+>  	depends on LEDS_CLASS
+> diff --git a/drivers/leds/Makefile b/drivers/leds/Makefile
+> index 4d4b08915..1ef8b970d 100644
+> --- a/drivers/leds/Makefile
+> +++ b/drivers/leds/Makefile
+> @@ -63,6 +63,7 @@ obj-$(CONFIG_LEDS_LP8864)		+= leds-lp8864.o
+>  obj-$(CONFIG_LEDS_LT3593)		+= leds-lt3593.o
+>  obj-$(CONFIG_LEDS_LTC3208)		+= leds-ltc3208.o
+>  obj-$(CONFIG_LEDS_LTC3220)		+= leds-ltc3220.o
+> +obj-$(CONFIG_LEDS_MACSMC)		+= leds-macsmc.o
+>  obj-$(CONFIG_LEDS_MAX5970)		+= leds-max5970.o
+>  obj-$(CONFIG_LEDS_MAX77650)		+= leds-max77650.o
+>  obj-$(CONFIG_LEDS_MAX77705)		+= leds-max77705.o
+> diff --git a/drivers/leds/leds-macsmc.c b/drivers/leds/leds-macsmc.c
+> new file mode 100644
+> index 000000000..095653765
+> --- /dev/null
+> +++ b/drivers/leds/leds-macsmc.c
+> @@ -0,0 +1,91 @@
+> +// SPDX-License-Identifier: GPL-2.0 OR MIT
+> +/*
+> + * Apple SMC Keyboard backlight driver
+> + *
+> + * Copyright (C) 2026 Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+> + *
+> + * Based on drivers/hwmon/applesmc.c
+> + * Copyright (C) 2007 Nicolas Boichat <nicolas@boichat.ch>
+> + * Copyright (C) 2010 Henrik Rydberg <rydberg@euromail.se>
 
-Shawn
+Most new drivers have origins in others.
+
+This is not generally required.
+
+> + */
+> +
+> +#include <linux/leds.h>
+> +#include <linux/mfd/macsmc.h>
+> +#include <linux/platform_device.h>
+> +
+> +struct macsmc_led {
+> +	struct led_classdev cdev;
+> +	struct apple_smc *smc;
+> +	u8 brightness;
+> +};
+
+The LED core already maintains 'cdev->brightness' and uses it as the
+default when 'brightness_get' is not provided.  Can we drop this field
+and macsmc_led_get_brightness() completely?
+
+> +
+> +static enum led_brightness macsmc_led_get_brightness(struct led_classdev *cdev)
+> +{
+> +	struct macsmc_led *drv = container_of(cdev, struct macsmc_led, cdev);
+> +
+> +	return drv->brightness;
+> +}
+> +
+> +static int macsmc_led_set_brightness(struct led_classdev *cdev, enum led_brightness value)
+> +{
+> +	struct macsmc_led *drv = container_of(cdev, struct macsmc_led, cdev);
+> +	int ret;
+> +
+> +	ret = apple_smc_write_u16(drv->smc, SMC_KEY(LKSB), (u16) (value & 0xFF));
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	drv->brightness = value & 0xFF;
+> +
+> +	return 0;
+> +}
+
+Since 'max_brightness' is 255, 'value' will never exceed 0xFF.  With
+'drv->brightness' removed, this can simply be:
+
+    return apple_smc_write_u16(drv->smc, SMC_KEY(LKSB), value);
+
+> +
+> +static int macsmc_led_probe(struct platform_device *pdev)
+> +{
+> +	struct macsmc_led *drv;
+
+This should be called ddata or led everywhere, depending on what it is.
+
+It looks like it's per-led to me, so 'led' is fine.
+
+> +	drv = devm_kzalloc(&pdev->dev, sizeof(*drv), GFP_KERNEL);
+> +	if (!drv)
+> +		return -ENOMEM;
+> +
+> +	drv->smc = dev_get_drvdata(pdev->dev.parent);
+> +
+> +	drv->cdev.name = "smc::kbd_backlight";
+> +	drv->cdev.max_brightness = 255;
+> +	drv->cdev.brightness_get = macsmc_led_get_brightness;
+> +	drv->cdev.brightness_set_blocking = macsmc_led_set_brightness;
+> +	drv->cdev.dev = &pdev->dev;
+
+devm_led_classdev_register() allocates and sets 'cdev.dev' internally.
+Setting it here will just be overwritten.  Also, could you set
+'LED_CORE_SUSPENDRESUME' in 'cdev.flags' so the LED core handles suspend
+and resume for you, allowing you to drop macsmc_led_resume() and
+'macsmc_led_pm'?
+
+> +
+> +	platform_set_drvdata(pdev, drv);
+
+Ah so 'drv' isn't per-led?  In which case it should be ddata.
+
+> +
+> +	return devm_led_classdev_register(&pdev->dev, &drv->cdev);
+> +}
+> +
+> +static int macsmc_led_resume(struct device *dev)
+> +{
+> +	struct macsmc_led *drv = dev_get_drvdata(dev);
+> +	int ret;
+> +
+> +	ret = apple_smc_write_u16(drv->smc, SMC_KEY(LKSB), (u16) (drv->brightness));
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	return 0;
+> +}
+> +
+> +static DEFINE_SIMPLE_DEV_PM_OPS(macsmc_led_pm, NULL, macsmc_led_resume);
+> +
+> +static struct platform_driver macsmc_led_driver = {
+> +	.probe = macsmc_led_probe,
+> +	.driver = {
+> +		.name = "macsmc-led",
+> +		.pm = pm_sleep_ptr(&macsmc_led_pm),
+> +	},
+> +};
+> +module_platform_driver(macsmc_led_driver);
+> +
+> +MODULE_AUTHOR("Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>");
+> +MODULE_DESCRIPTION("LED keyboard backlight driver for Intel-macs using macsmc");
+> +MODULE_LICENSE("Dual MIT/GPL");
+> +MODULE_ALIAS("platform:macsmc-led");
+> diff --git a/drivers/mfd/macsmc-core.c b/drivers/mfd/macsmc-core.c
+> index 6567d2f1f..bc4200f57 100644
+> --- a/drivers/mfd/macsmc-core.c
+> +++ b/drivers/mfd/macsmc-core.c
+
+This does not belong in this patch. Please break it out.
+
+> @@ -33,6 +33,10 @@ static const struct mfd_cell apple_smc_acpi_common[] = {
+>  	MFD_CELL_NAME("macsmc-power"),
+>  };
+>
+> +static const struct mfd_cell apple_smc_acpi_led[] = {
+> +	MFD_CELL_NAME("macsmc-led"),
+> +};
+> +
+>  static const struct mfd_cell apple_smc_acpi_light[] = {
+>  	MFD_CELL_NAME("macsmc-light"),
+>  };
+> @@ -179,6 +183,13 @@ int apple_smc_probe(struct device *dev, const struct apple_smc_backend_ops *ops,
+>  			if (ret < 0)
+>  				return ret;
+>  		}
+> +
+> +		if (apple_smc_key_exists(smc, SMC_KEY(LKSB))) {
+> +			ret = devm_mfd_add_devices(dev, -1, apple_smc_acpi_led,
+> +				ARRAY_SIZE(apple_smc_acpi_led), NULL, 0, NULL);
+
+Please use 'PLATFORM_DEVID_NONE' instead of magic '-1'.
+
+> +			if (ret < 0)
+
+if (ret)
+
+> +				return ret;
+> +		}
+>  	} else
+>  		ret = devm_mfd_add_devices(dev, -1, apple_smc_rtkit_devs,
+>  			ARRAY_SIZE(apple_smc_rtkit_devs), NULL, 0, NULL);
+> -- 
+> 2.55.0
+>
+>
+
+-- 
+Lee Jones
