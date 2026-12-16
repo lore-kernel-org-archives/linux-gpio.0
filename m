@@ -1,70 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437595;
-	b=HeRv2UK5WFvIkEP5FPyXj4QjwXS8EvFWl2FhbT/vAj0RZUgDf8FHushsOMhZta16tMe4
-	 OrFCWi1jzOSjFzQFJ6so5Uhs2otpQWu7e7Y0jrBT6QHnOPAjw16M9a8FJ8Oyab6XotaWc
-	 rJGlVoaTdGbcS2KR7KswwgyaVwEpDAE/t6I1KUVL1P8I4MCalVRcjYTTb6IX0ch7uosWE
-	 f35QmmDRtMHE4ydFGCjfjWgZS8STDAC0hwZ1zOZW2eCNEyUvrlFvmreo/mcfJWJAkLYdt
-	 HpmtCcR8q6/qC2KHvlaHRQV3FAqV+bZI9fIiAW/vrZMpdXW/pwQn3nTFCUxy8sxMD/w==
+	t=1797438475;
+	b=33+fXJsAwwlpsdHkJUBQYmQavyhlUVMJRvffVQiZoYWtomuTe835PHEzEzYJSCfSF4x7
+	 sbPrxm49FBdBpFNVtiO6wIn6EmoYiydFH9q75c9V2y6FZ1V3WzP4MozCnu3+To2gUh28d
+	 WXOWs6ZH2Ckcmq+ax0e6qNKD6Qmn0zjBJquJYCIAytYl/Blup4gPDX1O+jbCRyVtjN5AE
+	 vHvjEcn++PY18VBeHf+VNsWybt821aXX4oKPyBuya4bePYux/aumhfI2w5rri32NFlwbe
+	 z8xjcFyAHvzPVDG/JUIyDiQ9H3GicUhEMUjxcWe4wDgOJ73AVTxi5/4YBnbIuZsGqGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437595;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=A+rY9me+p1Ww/EasTI4iUnjA3NwN0e0F10GTwqfOyhE=;
-	b=WezBXcDYzB//89QzLO24oHL3OJFzj/HdMcoyZz/aFHbUSmWlVONzFiO+b2cJadj2H4+b
-	 BSlJlN4jG2PXebZR7ZMgzGzI4OUlAGVdaEPpXiRdQapsSgPzxtLR61vynoRz9LMzMIgvo
-	 ErnEnAgrRFvlTV2j0VzIll5l/YeVLo+1GTVmJOhaBgMAWhAwIhucvjlspn/IHMGyMcc+E
-	 9jAkSUG5fL76Tq8NQnaXlZ8a9gImCUHlvZ1o9i1okRV72CSK9ZwIBbkjJBqaZ7y4DIiRQ
-	 O1XYpEo5yzlvDThleCTzmF2ooaXcHW94TjzB8z+xkooKzNdTYK5uRpX6ZxjYK6bBdOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438475;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=RSXsun2o2q7QzJikecIu5D6NfBlpde61b4ZHrnam0Ko=;
+	b=wyiqlVpYfLPDbLIYWZXFoF/0BPuGeqVmYd8dgmnjTUiQgYtQMGooWrdS9pLcRznHUiVM
+	 H0CbDcLDEFvZpun1a/fyVfgnN51aTsZSveNh+xGPfy26Itqv+LXwKMT/nAqRnHGo6CGSe
+	 R8qDCfKE9Ul/4P+ZYbpPaiNeE2SHrf76HpV6LCxkHbdeGytYtYcB32gEfKv/+CCY6vB08
+	 vmNVl0f0ifvoyPZYM/a/RiJN5okyPevNtspMjvWF8nn3DMzKSua5upKPMHSF8iqi8kXYh
+	 sRGvYliMJCzrYAwQ7Gh55o01tRPm3fZclkYCPp0n4AZvuW/mcvRouZtBGuC5H1owuYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=otF7sTdD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lW4sDzKK;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58150606A31D;
-	Wed, 16 Dec 2026 16:13:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AACB606A322
+	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 16:27:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AACB606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=otF7sTdD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E2101F01567;
-	Wed, 16 Dec 2026 16:13:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797437595;
-	bh=A+rY9me+p1Ww/EasTI4iUnjA3NwN0e0F10GTwqfOyhE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=otF7sTdDXALVdQ+3pkG5iDINHw555YDBn+UTr7CydP5dqMLeUhtAEondv/vJjqlEb
-	 5om2+2Znmr5ZW+XVUA2bWyWUHEtQeHLJ6frkaIWy9fRj0lHzkqkDgZJL8o6ogBfIEX
-	 5RreA3rPuRHvKU2GuPbnsYxOJIQXaGp7XS+3DFqEjHkADXTD5zveXQfWh9u5AzrNkD
-	 PqmUOKD3GeVbbb0i+GaNwdsSSJUBA0ZJ4LxYAXB6EvRUhHQ42+BqGleLoh2zqwwPOp
-	 zBknMfvSHTbemLEmfgO4XKUbbEYK8IEBe2+k9h2IzC/HtA4TKzUde716Pjo9/LpBZt
-	 slP7ZM//SAxLQ==
-Received: from johan by xi.lan with local (Exim 4.100.2)
-	(envelope-from <johan@kernel.org>)
-	id 1xdrcu-0000000CiJ9-0w40;
-	Wed, 16 Dec 2026 17:13:12 +0100
-Date: Wed, 16 Dec 2026 17:13:12 +0100
-From: Johan Hovold <johan@kernel.org>
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: Tzung-Bi Shih <tzungbi@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
-	Jason Gunthorpe <jgg@nvidia.com>
-Subject: Re: [PATCH v17 0/4] drivers/base: Introduce revocable
-Message-ID: <ayK4mBvTmt5VJJNs@hovoldconsulting.com>
-References: <20261207033612.161242-1-tzungbi@kernel.org>
- <DNJX5S13KZMP.14QF81CT8YGMG@kernel.org>
- <ax-fTqnkq-EmLz3d@hovoldconsulting.com>
- <ayKqpChUiPuq5_1e@tzungbi-laptop>
- <DNM9S9NYFSBN.2ALO7TK2649QK@kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lW4sDzKK
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797438474; x=1828974474;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=RSXsun2o2q7QzJikecIu5D6NfBlpde61b4ZHrnam0Ko=;
+  b=lW4sDzKKzl7AEYvEmxX/aBMQUtERmvGStQEVCzYO2POliveXMFPKfuHw
+   MjSjh2huBwpUONa53MuVqhJxB3p72n7j5DH8c3LSAUhQoxRL5hujC8xH2
+   ek+86pYXqUtE+D/25Niihcfyee8qEQqSWhuwWPru7iu69aHUD/5O7w5/N
+   6lOUmT6JOrlJ6PVvgqTxCedt54mYQjvp6a0/9nbarYsPRTzwmMiv8SVs+
+   iG4g/jX7Ugzhieau1yuBi1JdYW/31omnMhjGDBxPm9RmWLVQ9MsK9QKXB
+   HIfXbBt0QlhPCoN0JCCgwu8YpTFittNnGZdoojsfqwOyimoXu1ggCKfX2
+   A==;
+X-CSE-ConnectionGUID: ZRSyJvOPRtamDQUdGipMLg==
+X-CSE-MsgGUID: zrGy0CWqSo2fJhvMjHEnWA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6534621"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6534621"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 08:27:54 -0800
+X-CSE-ConnectionGUID: 9dRUnwqwQtqTaBjLe4DLzg==
+X-CSE-MsgGUID: +NP/YGP9Tcysg7QIkgQKBw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17499294"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 08:27:53 -0800
+Date: Wed, 16 Dec 2026 18:27:50 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Minwoo Choi <binast.c@proton.me>
+Cc: Linus Walleij <linusw@kernel.org>,
+	"linux-gpio@vger.kernel.org" <linux-gpio@vger.kernel.org>
+Subject: Re: [PATCH] pinctrl: pistachio: release bank nodes when GPIO
+ registration fails
+Message-ID: <ayK8BiBOZN8FzoCh@ashevche-desk.local>
+References: <eQqVDhNKWHprcNylXNkN5ZXJT5dCwMfiQlewDgB6gYJjBkAuQjZH-TiTOYU8PbTsmsBUSaEFcmRZo1HGZ0c2L4nRBtThr05IZh1nBGQAvcs=@proton.me>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -76,41 +81,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <DNM9S9NYFSBN.2ALO7TK2649QK@kernel.org>
+In-Reply-To: <eQqVDhNKWHprcNylXNkN5ZXJT5dCwMfiQlewDgB6gYJjBkAuQjZH-TiTOYU8PbTsmsBUSaEFcmRZo1HGZ0c2L4nRBtThr05IZh1nBGQAvcs=@proton.me>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Wed, Dec 16, 2026 at 04:41:58PM +0100, Danilo Krummrich wrote:
-> On Wed Dec 16, 2026 at 4:13 PM CET, Tzung-Bi Shih wrote:
-> > Regarding the macros, they are optional convenience wrappers on top of
-> > revocable_try_access_with{,_scoped}() and make call sites shorter.
-> >
-> > If those macros are a blocker, I'm happy to drop them and keep only
-> > revocable_try_access_with{,_scoped}().
+On Wed, Dec 16, 2026 at 01:45:22PM +0000, Minwoo Choi wrote:
+> device_get_named_child_node() gives each GPIO bank an owned firmware
+> node reference. The early validation errors release it, but failures
+> after assigning it to gpio_chip.fwnode leave the current bank's
+> reference behind. Error unwinding also removes earlier GPIO chips
+> without releasing their bank references.
 > 
-> Personally, I don't mind those macros, as longs as the their names make the
-> control flow obvious, which I think is the case.
+> Route all errors after acquiring a child through one put, and release
+> the earlier banks' references after removing their GPIO chips. A
+> KUnit reproducer makes gpiochip_add_data() reject a zero-line bank:
+> the child node reference count rises from 3 to 4 before this change
+> and stays at 3 afterward.
 > 
-> In fact, after using this, I'd even argue that they are a significant part of
-> the simplifications the API can provide.
+> OpenAI Codex assisted with source analysis, code and commit-message
+> drafting, and KUnit test preparation. KUnit was run in QEMU.
 
-Generally speaking, magic macros that change control flow make code
-harder to reason about even if diff stats may look impressive.
+This paragraph is okay to be in the comment block after '---' line below.
 
-> > Also, Sashiko flagged some issues on v17 that I plan to fix.  Given we
-> > are approaching the merge window, would you prefer to pick v17's core
-> > patches as-is (and I'll send the planned changes as follow-ups), or
-> > should I address these along with any API feedback in v18 for the next
-> > cycle?
+> Fixes: 1074e1d23a5c ("pinctrl: pistachio: Switch to use fwnode instead of")
+
+Why? This didn't change the original refcounting (or leaks).
+
 > 
-> Yes, I did have a look at this before, and I think it should only be a trivial
-> change for a separate lock class key.
-> 
-> To me that seems simple enough to land it now and avoid having to share a branch
-> next cycle (or delay other work).
 
-I spent a lot of time reviewing this leading up to revert last winter.
-And I'd really like to get a chance to review this properly again before
-it is merged.
+There should be no blank lines in a tag block.
 
-Given the time line so far, there should be no rush here.
+> Signed-off-by: Minwoo Choi <binast.c@proton.me>
 
-Johan
+...
+
+>  	for (i = 0; i < pctl->nbanks; i++) {
+>  		char child_name[sizeof("gpioXX")];
+> -		struct fwnode_handle *child;
+
+Perhaps you want __free() instead of all this?
+
+>  		struct gpio_irq_chip *girq;
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
