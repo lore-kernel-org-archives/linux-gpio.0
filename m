@@ -1,52 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797419246;
-	b=Od0dp8HTjsHrQN+uFILfCJbFCJBia4DMSzfMdJe5RzdYnlZOwIUh4IGY/zIHl5y5VaOL
-	 aFkarz+bXfhrcEYVJKWhsOMs9+lz/fYAGKXCf1NWwT3GG7nWiO/9r/FEDbu3sd0mkneuq
-	 1sKlrjb9bziw8fXMR5OjG5oNLyuyxDiQmZ7tN7ZAG+buaOV8BGI0d2i45bcb77Ndq2Pis
-	 42AbPC5FZjERuQdsT/9yvRgHaU4iXKHaH973Sc9aDnuEIVfg7N0gdFW3phfZpbLbZdZVk
-	 J36cBalyVn7342t6at47enPzoplHyx5JLvvXJf25hflOH1jesZFwvGyzHsxHz7oCoKQ==
+	t=1797419299;
+	b=LQ+sjWcrTR5HE1SidX/Ci/30ceTtVbP51PgF3O6vXcrwmmAGJBlQSpVo1JS/8bIm0fce
+	 O8b8idHM8Me9sJwksWrAI/0E4a5E1UDHyk8nHUq0S4DT0yWZv8/3lCS4N6T94K4cUbQe+
+	 NAYhqLGjyRVnRUbwLFUObjTF5MK4LQnhIb0Cyezwnu1LJ4uap7IW7c+//LNB3nCYyjIoV
+	 AqxSdVacv+eVglradAIaiGfnP5P3ZFSh9CrgfpYw6uE3tQMwXA046OQgVl4MYsv2Vsh4G
+	 hT41x0Ivk6FnzymoOOlxdRssU2rujweOe/m+VpMebJz7CA2M6C5xHmJ7vHsud8hd0Xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797419246;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797419299;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=DJcu+SD1OZfZ0IY0zqrRCkI0TZhZJj/TWd3wZK2dK4U=;
-	b=iFSgeKwhYf6A0rKfSGkfx9c0HHVV39G1N2OQ9yJaU3tuPc+jfae8WQ0WB/wSTglBGWeH
-	 D7Hm95UDJzjj9OxfSyl5RcKJFRJXHOK6yDKzbAo3tNwPUcot4eB0yqNxA7sCNQCs/e0tR
-	 Z6YNgAuqUulgVO6HneBio4d+iKIAULPwER5zTBAy0hQzw+pWmzOojznCcQOqqeAy32wlP
-	 JrcpPrdq9wy+l4O+zOWg7iI+cvjZ2X1DBS50wH2xoelbsVS0sGwL/phDV4SjNgb81IB12
-	 WISXcEfHVP9OM1DG3XEg1XMiT7968uNkSfmwXmW/OecByXDELVPIwal4xT4Zobn2zFw==
+	bh=e2LbsshVUBJXwh2ElKKYlwmZgvPpORCijGeyU+BjIqI=;
+	b=tvC5eocVlXRcdwMQFTftGZtVU4a1T+sv8DOlEAAqIIvlff0oTsDaAo8T6l5wcmWrmQqe
+	 iNZhq2loyu1dD1ceKTsQ5REXwoJLpOqpJbxkik4dwKxWGHCSuKDORR0xHhPEcf86FPEAl
+	 v2G4NvjZ0DWv855G/CJjX1gCsUAquNPc83OUswz1bjwNBqLadt35oLE3L4EhqSrwdsWkw
+	 C3kKA2XBq1mlonHkNEBjy1pzI5fTwx8h8JP6hwAmVEVxeqZ7fdwMWC2lDEGa+LcII/wN0
+	 Hv9DObgOmOzjMQkqF2aI2Bkqs9zB32UJqkzkdoFJuZ8B6smAXDW1BgsoZmXshVks+NQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XMXkGscN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VufgHcPN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E3CB4606A31F
-	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 11:07:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id ED29D606A320;
+	Wed, 16 Dec 2026 11:08:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XMXkGscN
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id ED5D71F00936;
-	Wed, 16 Dec 2026 11:07:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VufgHcPN
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 52C851F00936;
+	Wed, 16 Dec 2026 11:08:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797419245;
-	bh=DJcu+SD1OZfZ0IY0zqrRCkI0TZhZJj/TWd3wZK2dK4U=;
+	s=k20260515; t=1797419298;
+	bh=e2LbsshVUBJXwh2ElKKYlwmZgvPpORCijGeyU+BjIqI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XMXkGscNrNz3PuegB/0CTJqm0fsjMbXj8h36DQREn8iETiSwyl9mzdjAUzhfSoJVC
-	 yxAJtLvT41Rg9lUbzBUaUqNVWmGSHNw0AT1QpH435gx+ECHCugun2JxV13MGt210pE
-	 7lWupF+qxRwv3Nni+IRmAq1Ocuwf3P5uHN62bzoQr6/aVXC0JJn0ws78EE+Pggb3L1
-	 ANWgia5PFZPR2dpnLtCsJol+ziwvZvCI92vv7aTzq6LXG0cENbrbliygzTyjONAoer
-	 F0wa+Q1IyoLvGv4IjGSP2ExFkAlI1LqLnatjDN4HEc0tyOlAudKaWWIY7R7emAnux2
-	 gnFdyUbvZDXiw==
-Date: Wed, 16 Dec 2026 12:07:23 +0100
+	b=VufgHcPNBSykWO47piqSDpAeQbtk+XNURBbBH3HsfdhTrxaT8ghWO9KvMO36GB/Ze
+	 ch3oOm9LTOaXxyUQve0xodUEikROhzu0YLxtSCb2h2LYPzNTPMazQ3JLdXOkzEnbO9
+	 dPiarnpQSTrAvVbMkj7CI0R/E74n3SD9xHQ4i0KKkeQ7t9NSALMoUI7NHhGtNNXQoZ
+	 G+c0+qL2GO/U7ma479zF25dycn37s+vDv/g3QLpJdSPnLDqyrx6tNXOTt285DZKpoE
+	 hcxKbqy4Reklsb+j5PFygcbvl8FDNYAmeaQWuL8Jf0p+Q4MpEaG//4eyRqqQVfn+D5
+	 G7B11SKM+v30w==
+Date: Wed, 16 Dec 2026 12:08:16 +0100
 From: Bartosz Golaszewski <brgl@kernel.org>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Linux GPIO <linux-gpio@vger.kernel.org>, 
-	Linus Walleij <linusw@kernel.org>, Andy Shevchenko <andy@kernel.org>
-Subject: Re: [GIT PULL] intel-gpio for 7.5-1
-Message-ID: <2kary4yt3y3ln6gda5vo2gemehqz5443lvwsgod5twf2splsjs@rmy3ngnng72m>
-References: <ayJVZIsCISbEwbY5@black.igk.intel.com>
+To: ShanShanZhang <shanshanzhang711@gmail.com>
+Cc: Linus Walleij <linusw@kernel.org>, 
+	Kunihiko Hayashi <hayashi.kunihiko@socionext.com>, Masami Hiramatsu <mhiramat@kernel.org>, 
+	linux-gpio@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, Masahiro Yamada <yamada.masahiro@socionext.com>, 
+	linux-rt-devel@lists.linux.dev, baijiaju1990@gmail.com
+Subject: Re: [PATCH v2] gpio: uniphier: Use raw spinlock for register updates
+Message-ID: <zkiiw3lq4533rl37ozmi2ib6zuboeabpunqh26kpbysmhtzrvs@ndqtzonbvmvd>
+References: <CAD++jLnGKRRcsR7JRXGT6A0G=BRc9-GTenYv_9AGM345z+3=fw@mail.gmail.com>
+ <20261216064457.101474-1-shanshanzhang711@gmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -58,16 +63,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ayJVZIsCISbEwbY5@black.igk.intel.com>
+In-Reply-To: <20261216064457.101474-1-shanshanzhang711@gmail.com>
 
-On Wed, Dec 16, 2026 at 10:09:56AM +0100, Andy Shevchenko wrote:
-> Hi Linux GPIO  maintainers,
+On Wed, Dec 16, 2026 at 02:44:57PM +0800, ShanShanZhang wrote:
+> The UniPhier GPIO IRQ chip implements .irq_mask(), .irq_unmask(), and
+> .irq_set_type(). These callbacks run with the IRQ descriptor raw spin
+> lock held. uniphier_gpio_reg_update() then takes priv->lock with
+> spin_lock_irqsave(), which is a sleeping lock on PREEMPT_RT and causes
+> an invalid wait context.
 > 
-> It was very quiet cycle (most of the patches came directly to GPIO tree) for
-> Intel GPIO, hence this very small PR with the content that was in Linux Next
-> for weeks without reported issues. Please, pull for v7.5-rc1.
+> Protect register updates with a raw spinlock. The lock only protects
+> short MMIO read-modify-write operations, so it is safe in atomic
+> context. Use the scoped guard helper to keep the lock and unlock paired.
 > 
+> This was found by static analysis; no runtime trace is available.
+> 
+> Fixes: dbe776c2ca54 ("gpio: uniphier: add UniPhier GPIO controller driver")
+> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+> ---
 
-Pulled, thanks.
+New iterations of series should be separate threads, not replies.
 
 Bartosz
