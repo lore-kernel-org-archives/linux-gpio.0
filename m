@@ -1,56 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.162
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434146;
-	b=mb4kXUusVAUMtJi0Z/KcNQUD6tFDjX1u1F+mI1m9vvREOHcgL4JXKVbRWUnFuCbb/H1L
-	 tYRYiMGsnEesjOtaH37OBBe51kvuI8QJNhlQFq9ODCI5wXbk54X+Kbwcfa6YJrQWdS1+L
-	 0Z+uJwHsnhIgfRBVnU6Uq1HlwF2lQgeNkyN6kf9vEPedvWtcktIMkFEf1un5gQ+f5ZEip
-	 uglMJFwo0r+W+vuWjm9KayltEAizZd+5IXOJ/zdjWcgMSJNdH4OOcGxKl9Aj8VXhP+xsy
-	 16oswFnt1vC/DvZ6Yn5b0qV35Bi5JTCCym6c9+PtSibxyhTAsPliDBnxQ66c2qybarw==
+	t=1797434901;
+	b=lXdg1coCl6WiuE6KpNgPMuw9Zl8hbRPS8LaJLZphjGEkscUte1bwS/neuU1j4fqTtxGc
+	 GCzXb65K521BM2wQXHUBDAV1r58gEkOFQYrGUDsIWFMMaQR93Rc1Sc3pJVd8hjNinY/3F
+	 jjKfgn5PuwfrbLMU9ev4ab0UgPV5GEkf9p8DBTWbr55zy6+V50Zhqp3FO1lt9ZgvLeHWg
+	 ec6hwH66Sy/As1/O7K35J5fao8sHeKjRkFCM0bbhcBSbGr9sOHwZWhHJ/jxJgrPJNMZ1A
+	 A/XwMQNfR0oLh8lOA4tYUirb3EILUodYhqbCOUWlDAPbmqlc4cAHqPiEjHGkfsjHAVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434146;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=A6b9Q/DFNmpC2vgP29aRH8i5wAKc+5yLwADrB0F3s1A=;
-	b=saGjXv/INcWeQZSod1kpz/Yf61ZfGdAMEUqynTgjP2tD3B3NH+SkV+3x+2lcPbN1DHHY
-	 qiAULGfeO04EEAihgS6mBfuZ9A+wNKR7gTeHhEpjJzE3EWdc4lr1mODPl+xBykBK/k1f6
-	 JBSwtrqzVx+jash8rKo6loW8NgDOWzTQUQRNNf3qwB8bS743HpSHm59grFFNEYuWnccCD
-	 e45K+BPjZkTvEUB/DdpCue3aOMYUM+7zL/6ZXNOPW0PmDZ+CL8c7d9qx27CCRVJ6nluqr
-	 GQDPd/QQIWZBI6jrYNHoL3EbsVbtscgmTDeOncXf7rj+ODZxheRp4kSTvqwvMiy7Zyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434901;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Ue5dJGZwpjCDuQnw7ABmNjncrrgFWaDE/ZXFlpsm/YE=;
+	b=LbiTA1l3PVMGU+O0G0BmTTt0x93YIft6shSkoK6P1XMYXc2CoIRvqQVSWCBPSSs9dl/q
+	 cKL3ob41ksDEKa4q/T7UbCZHKAk1KpFUv76Epq+fhIdV+v6sNxoVDizXXgLP5ZOFDaEFm
+	 FPJ7OHB4gakMPmFcfiL05h5HPjncfzOuKYI9om52Eq4HO05ohXiBlkDl7JRXggmIvCMrX
+	 gWQf2ZsaQzZf9Ep1U8J7ETGv+DjsXu5ThCAjejP60SVXNu7oa/ouKR6ObESkUPu6YGvyQ
+	 eBxg0UkdZdtb/RlrkscWLYFwcRM1q+6Xy2dOdPOHoU1siIxqP1cnPcHwMPnvBeki09A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WgM9YsBz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ac7w69U7;
+	arc=none smtp.remote-ip=91.218.175.162
+Received: from mta0.migadu.com (out-162.mta0.migadu.com [91.218.175.162])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9A583606A320;
-	Wed, 16 Dec 2026 15:15:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 289CE606A31D
+	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 15:28:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 289CE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WgM9YsBz
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5336E1F01566;
-	Wed, 16 Dec 2026 15:15:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797434146;
-	bh=A6b9Q/DFNmpC2vgP29aRH8i5wAKc+5yLwADrB0F3s1A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WgM9YsBzOcMof8grVZRbTblKQRuRF7BkSqK8DjP9McDy3VRuu9KDSzc4ihXbWmATQ
-	 cWVWk3bwtWCdrNf7BMX0THQXYopvj0Q8nh9v58L1+bPbypg1hjaA1B81Svo0XFRPgV
-	 bFayO8Sth7UZ1T6yqf4TaznzbGE/TapR0J0IRH2/Y2n3GJoorMmKnFmOVZLijJNMbN
-	 UnxF/wbedjp5wjlW7N7dGGjH0l1pLGcK5eyUD7RFe8aCWEDUsJxlBvQILLFQZ6h0CG
-	 tZmDdsWnapwsVecsyelNealKIMecaik3jZVNyGEsl6m4IDN9JMYk+OsQ2vPaV5vf5e
-	 tx9TLnQ5MwL/Q==
-Date: Wed, 16 Dec 2026 16:15:42 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Tzung-Bi Shih <tzungbi@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
-	Johan Hovold <johan@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Linus Walleij <linusw@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org
-Subject: Re: [PATCH v17 0/4] drivers/base: Introduce revocable
-Message-ID: <pjxhkjxl6qd54mljkhojoc6sson2du4udabfk4drx4vfyfkhvh@6lkcscbmeszs>
-References: <20261207033612.161242-1-tzungbi@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ac7w69U7
+X-Envelope-To: linux-gpio@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=8wLtMelXGWWPOLNZkRfEbX0JItJMZi+T3nqN2RjHdQg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797434897; v=1; x=1798039697;
+ b=ac7w69U77eA+8tJEjp0/ppjRXDa68uLjA1BKytAziOSspOy4VGZv3O688zBm1vAaVOXI95qN
+ DefCMQu+vfhnhyw0FiBe3k5zzAv5lIUlfEODopiFmMjbnujuINLB1UUIENEZrbudnMXkuKTdtRz
+ MNxB2VeStWBnWWuJvtf7iMKk=
+X-Envelope-To: linux-gpio@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id e8a873127c10b1a2;
+	Wed, 16 Dec 2026 15:28:17 +0000
+X-Mizu-Trace-ID: e8a873127c10b1a2
+X-Migadu-Flow: FLOW_OUT
+From: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
+To: Linus Walleij <linusw@kernel.org>,
+	Andrea della Porta <andrea.porta@suse.com>
+Cc: linux-gpio@vger.kernel.org,
+	Ching-Chun Huang <jserv@ccns.ncku.edu.tw>,
+	Chia-Ping Tsai <chia7712@gmail.com>,
+	yphbchou0911@gmail.com,
+	Cheng-Yang Chou <cheng-yang.chou@linux.dev>
+Subject: [PATCH 0/2] pinctrl: rp1: Fix pin group name typos
+Date: Wed, 16 Dec 2026 23:28:05 +0800
+Message-ID: <20261216152808.18902-1-cheng-yang.chou@linux.dev>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -60,52 +67,29 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207033612.161242-1-tzungbi@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 07, 2026 at 11:36:08AM +0800, Tzung-Bi Shih wrote:
-> This series introduces the "revocable" mechanism, a synchronization
-> primitive designed to prevent Use-After-Free errors.
-> 
-> - Patch 1 introduces the revocable which is an implementation of ideas
->   from the talk [1][2].
-> 
-> - Patch 2 adds KUnit test cases.
-> 
-> - Patch 3 transitions the UAF prevention logic within the GPIO core
->   (gpiolib) to use the "revocable" mechanism.
-> 
->   The existing code aims to prevent UAF issues when the underlying GPIO
->   chip is removed.  The patch replaces that custom logic with the
->   generic "revocable" API, which is designed to handle such lifecycle
->   dependencies.  There should be no changes in behavior.
-> 
-> - Patch 4 transitions the reset controller framework to use the
->   "revocable" mechanism.
->
+This series fix two pin group naming bugs.
 
-...
+- Patch 1 splits the accidentally merged "dpi_18bit" and
+  "dpi_18bit_cpadhi" strings in rp1_func_names[].
+- Patch 2 fixes the "gpio32" typo for "gpio23" in RP1_ALL_LEGACY_PINS.
 
-Regardless of where the discussion goes - this code encapsulates what we
-already do in several places in the kernel in a convenient API and as such,
-I don't see why we would reject it.
+This series is based on linux-pinctrl, commit 36727e33dc6a.
 
-Acked-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Cheers,
+Cheng-Yang
 
-> 
-> Tzung-Bi Shih (4):
->   revocable: Revocable resource management
->   revocable: Add KUnit test cases
+---
+Cheng-Yang Chou (2):
+  pinctrl: rp1: Split the dpi_18bit group names
+  pinctrl: rp1: Fix gpio23 typo in RP1_ALL_LEGACY_PINS
 
-The Ack is for the two commits above.
+ drivers/pinctrl/pinctrl-rp1.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
->   gpio: Leverage revocable for accessing struct gpio_chip
 
-This must not be queued that late into the cycle, so please leave it to
-me until at least the next cycle.
+base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+-- 
+2.56.0
 
->   reset: Leverage revocable for accessing struct reset_controller_dev
-> 
-
-Bart
