@@ -1,55 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410088;
-	b=IX8YjN6M9ii0Ofyo0Gqp5TZmE5wO7qxY35t6d00byFW6Ixzjvj54M9m9h8Bc4c6KeX9s
-	 r2z3zRdqEZ+ARA5gkVVL5sqApAVQWeA2C+U/8Oy0kaopDH4Kn7vLY2ZyNrwTP8+EiC+eN
-	 WglAFfBKNwhOKHzIKD0ViSLyenXZA0Li/YN8HQ8nsm/2t8UrwobZ6/TReTNUF9+PG5GGY
-	 0XKsYw5xMXOdxs2XDV5dl7FSpgz7UQYSFM86LP4zePPNFhb3IpPfIgGbnJoPHjmjhyxXW
-	 flpbzjNnQ6oG1Pqj5OIWQdHEfrzx2x1zLEUm0czs2eiCyu6usI5K3doT5K9ShmLZmYg==
+	t=1797410288;
+	b=uMTFg1phKAPNOwa7JC6rx/Q2Bmr4Tsqi4D5NzsG9mxukWMr7dkBjkiN/sqmjb9eLyRp/
+	 mSiYJWEEIQBnJwiYpxg1vsFXi3TQQEHb8cyl/pw/P4ZHe/AIjiRMn4QfmAso5bwriWEEn
+	 osFBCHMRmUIFD9Caynhawgql5l682whvVA8ZKxIZfc9389LoMnFREmVX2Fq/yG0MQdJdj
+	 V9i/SPdHv4N+NHXIJFs39C2JNmoPzCX/unIZvyP0sxOrrL094JlNLb7Ox0L1AYWOfeoXD
+	 byo/kxX7KypeDGhcrUO2Glx1Gm5SaChhqa9PPupdvRBlbTNSxiZ0AmOWV3BX082QYOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410088;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=w4Ibvde1fnbBq6wyzP37uLoYBpkLWmTSVqnA3y8oS/E=;
-	b=g0LbInfS4e5riINrskG3Hx4Y4X7+U/l5GnZhfdnOPDZchBihINYhKai+ptVfHGaKtcDN
-	 NGUttrQqVCLyB3fpsiYvACi9Z3MXnSWL3e3CLFuAElkgcNAAHTzv2JgSyzz4L69nMD0xw
-	 spl+kNH/XNCc8d8r41E8m/fPgOUuXQFaKLEbOqaMG93iGUt8XJ77CDn2e/b3dlNX31vfg
-	 4TleuGKjxYP+hVHtjMwhwOawVy8VjFOEioK75fx9ihUtAWkpe+L1WcYWP7GjUjb0JqDpz
-	 PdiDqCHJPOKqK/5eh/3LDhC/h9497iDoAEONSVTz/liaCuBWPa9EHBSJA53MheZGQSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410288;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=cd34yk4v2omI2Sfq8e/fD7ZDrMCqDBG/dpkjt3mlhf0=;
+	b=IxMrmcmcd61xlBUlaXgkl5yOoI0+1nHT3HqfCAkpkytfyAruoZtVonTkwJwBThCywp6B
+	 1UvnuIKkg7aUo8i9DZEA6Se5z6k8BYLBrjYWqkDNTYYYx21DhQji1I7KetRGKk5uBRMX/
+	 2WOjmZDx0wdjTG9BXWyhyOIfKV0PRZhH0eB1CRTsiUXE5/YCepa5sVMJ970Yo0QkYQnK3
+	 oM9/gi6mD0T9IdODOTEPnKwJ7O/jTsrG6BNG4MC1kelBpvIpPI1BrWGMhLsWjDw1+6nsL
+	 OT1PRDKE4Vg9/qkLOGyPgpJaxwpjS1xLIMG99HIkpGtX2XjA9/Z9wmJLx24BcmqI+nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZvez0Cp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=X0g2ujCh;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1ED1606A321
-	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 08:34:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94CE7606A31F;
+	Wed, 16 Dec 2026 08:38:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94CE7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZvez0Cp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADE5A1F0156F
-	for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 08:34:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797410088;
-	bh=w4Ibvde1fnbBq6wyzP37uLoYBpkLWmTSVqnA3y8oS/E=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=YZvez0Cp6Kq4iYmsRLmhaYBz3BkOjrQNJE1TB17oHcVdxnDTLKnkIs1yv2JWtJLf9
-	 2hBchCtojQmTXCIEKw7uzalGSqziZvu7uUIsxbERE11P+fB1JlbRKVnXcaixCI9V29
-	 TCMmMBHASaaIBqqA1rveENzoRDLIE0MQslFa2oYygCJb0qdtkKYspw0OIfuj7szGsd
-	 tq8qrN5kMg8hncrLLutnowCo0zDAsh1CmaOD7p57xk13yIL24jNPEDseoRfi5ZRRdT
-	 O7HBLErMF43Q517cdwbzyN1kI1arS15Wwk9TgleHXgsiqIv4pcHa78AfTKkprcPLat
-	 RQIZUaiJdV88w==
-Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5be3ed646a5so1394568e87.1
-        for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 00:34:48 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEPVMpPchyJG5JeYsZ5P/Wqwaa7OOCztGBkULP2XRiaBUwtHndPSovTu3niQW/shdXdFkY9+FtLELlD@vger.kernel.org
-X-Gm-Message-State: AB4q+uHx+XHpXikI+Kd7q1JSe74IV/HaeLjRK0cSL/rt6OYK15WQ/a0I
-	afQT5j3guok3dU0bxThu/Pf+9FIwQttqiAUvWCbmQtF4AN3aV/g8FK7yG0g6fOT5NwyAj710B2d
-	74IlG8kgxgj58zsXwr0WTyyT+gznk120=
-X-Received: by 2002:a05:6512:3b88:b0:5c0:bca:77cd with SMTP id
- 2adb3069b0e04-5c54dd37c8fmr459171e87.42.1797410087494; Wed, 16 Dec 2026
- 00:34:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=X0g2ujCh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797410288; x=1828946288;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=cd34yk4v2omI2Sfq8e/fD7ZDrMCqDBG/dpkjt3mlhf0=;
+  b=X0g2ujChn1sM31H7bLo8+9Xg1BYzxbxLvQBF7TqUAEdNO2n9Om1mCXTO
+   17UwLiu92916ASH1jdIgk3Hz89NQSTOIuu2vqbbZ0ZSJx58k6vTUgo6RP
+   CShb5k+/DIkYFI2mQgF2uXW0qZqfCiJojanjiAezNT7qBYDD88Yv2xYXk
+   EQKBQ6Bnh+vkwqZjliPDO9JuN7k9hnjXpKBwxYBqByRLVXL9F9C6AFF+z
+   c1zxnyyuEdff73bEdRsTBSM3XjRd3sAeqLyMhlpeBcSwGLSQwOQ99dzsV
+   LQaWJKbXHiJiWxZwoC+F9ms8Ye0RTbbjXa/KbjJ3pxYJicMTESLduKH5l
+   w==;
+X-CSE-ConnectionGUID: Fmr3LrzuQzumZdR4PQTmPw==
+X-CSE-MsgGUID: JtMz+VrET3icaOhMeoIYkQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6443832"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="6443832"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 00:37:47 -0800
+X-CSE-ConnectionGUID: BuykUfJRTymOrGnOtilvDQ==
+X-CSE-MsgGUID: WTDw4DfnTayyKLH9plIfVg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="17521219"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 00:37:45 -0800
+Date: Wed, 16 Dec 2026 10:37:42 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Sasha Levin <sashal@kernel.org>
+Cc: Mika Westerberg <mika.westerberg@linux.intel.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Mateus Seiboth <mateusseiboth@gmail.com>,
+	Linus Walleij <linusw@kernel.org>, linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] pinctrl: intel: Restore HOSTSW_OWN of IRQ-locked GPIO
+ lines on resume
+Message-ID: <ayJN1rymEvSgVUMK@ashevche-desk.local>
+References: <20261215120511.776619-1-mateusseiboth@gmail.com>
+ <179733787572.3430835.14218687571985779973.b4-ty@b4>
+ <20261216015820.1486865-1-sashal@kernel.org>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,55 +85,34 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209155314.2686390-1-mwalle@kernel.org> <20261209155314.2686390-4-mwalle@kernel.org>
- <CAD++jLmx=xYwdsvbuMMvZ_knweMm2MQ3iwZyGvKbwb-6eEWbvA@mail.gmail.com> <DNKASRC6Z54Y.MPBXYMCMCK68@kernel.org>
-In-Reply-To: <DNKASRC6Z54Y.MPBXYMCMCK68@kernel.org>
-From: Linus Walleij <linusw@kernel.org>
-Date: Wed, 16 Dec 2026 09:34:34 +0100
-X-Gmail-Original-Message-ID: <CAD++jLn_euZ5Gw+usN2A8m9YZneD9_UxsgS_LtCBq7Xr0g1oNQ@mail.gmail.com>
-X-Gm-Features: Aa3M54r7KXCQ4gffsS4YR5kd_kon04RArpt_AuxnV1wVLM9PG03eM8G-5xpKcfg
-Message-ID: <CAD++jLn_euZ5Gw+usN2A8m9YZneD9_UxsgS_LtCBq7Xr0g1oNQ@mail.gmail.com>
-Subject: Re: [PATCH v3 03/14] gpio: regmap: add callbacks to handle IRQ domains
-To: Michael Walle <mwalle@kernel.org>
-Cc: William Breathitt Gray <wbg@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
-	Petar Stepanovic <pstepanovic@axiado.com>, SriNavmani A <srinavmani@axiado.com>, 
-	Prasad Bolisetty <pbolisetty@axiado.com>, Tzu-Hao Wei <twei@axiado.com>, 
-	Karthikeyan Mitran <kmitran@axiado.com>, 
-	Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>, Lee Jones <lee@kernel.org>, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Long Zhao <longzhao@ambarella.com>, 
-	Joseph Telaak <joseph@telaak.dev>, linux-gpio@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, Long Zhao <zl020895@163.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261216015820.1486865-1-sashal@kernel.org>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Mon, Dec 14, 2026 at 9:04=E2=80=AFAM Michael Walle <mwalle@kernel.org> w=
-rote:
+On Tue, Dec 15, 2026 at 08:58:20PM -0500, Sasha Levin wrote:
+> On Tue, Dec 15, 2026 at 01:31:15PM +0100, Andy Shevchenko wrote:
+> >[1/1] pinctrl: intel: Restore HOSTSW_OWN of IRQ-locked GPIO lines on resume
+> >      commit: 94849e2fd360d626f7f95358cbc062bbc59ce321
+> 
+> This one doesn't build. The applied version drops the "unsigned int i"
+> declaration and declares i in the new loop instead, but
+> for_each_requested_gpio_in_range() right above it still needs it:
+> 
+> ../drivers/pinctrl/intel/pinctrl-intel.c: In function ‘intel_restore_hostown’:
+> ../drivers/pinctrl/intel/pinctrl-intel.c:1886:56: error: ‘i’ undeclared (first use in this function)
+>  1886 |         for_each_requested_gpio_in_range(&pctrl->chip, i, padgrp->gpio_base, padgrp->size, dummy)
+>       |                                                        ^
+> 
+> 
+> You need something like:
 
-> On Thu Dec 10, 2026 at 11:36 PM CET, Linus Walleij wrote:
-> > thanks for your patch!
-> >
-> > On Wed, Dec 9, 2026 at 4:53=E2=80=AFPM Michael Walle <mwalle@kernel.org=
-> wrote:
-> >
-> >> @@ -545,6 +556,16 @@ struct gpio_regmap *gpio_regmap_register(const st=
-ruct gpio_regmap_config *config
-> >>         if (ret < 0)
-> >>                 goto err_free_bitmap_output;
-> >>
-> >
-> > Maybe insert a check here like this:
-> >
-> > if (config->irq_domain && config->create_irq_domain) {
-> >      pr_err("passed a domain and also asked to create one?\n");
-> >      return -EINVAL;
-> > }
->
-> The check is added few hunks above - except for the error message.
-> I'm a bit reluctant to add the error message because it would be the
-> only check that yells ;)
+Right, sorry for that.
 
-OK then!
-Reviewed-by: Linus Walleij <linusw@kernel.org>
+-- 
+With Best Regards,
+Andy Shevchenko
 
-Yours,
-Linus Walleij
+
