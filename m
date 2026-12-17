@@ -1,61 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797538966;
-	b=Xndx0+6CxsZBeB+IpY7WtsEy1V24zCRYtBLA0OQXm3R03nGpYslNnseQHsZscQWvdZVy
-	 QW3ClXjd1D+MYw4DLB02k5wyMFfcCz3uowQXXdwMCZC7gB+k6jbKpZbutXHfk1iUdnZFg
-	 H/x0Rffy6GCnKED+PqCJOSkzsu1plYMWjbiZUzA5zzFwZ7Yp95o1HEH2N9FNu4YCz+mfh
-	 QKy5tSKsNrbB5svHJDaEdcx8EvGgFSCJymPN/WD17kuUKHZBMmAIZ+Dm6IAMwl5vR8zaX
-	 4zU3s0hDTnF+8SZI2v2k7LDKzlXM3+q8iUWDW5iGGIXhkzXAWUhO4eOolr3ofOFKsug==
+	t=1797539229;
+	b=ZjN3ysi7UiiWBCuld8AnTZSakC7QaS8otH5HBUrsf/RoRUE+KQk8vTTwEw1iwphtfiGJ
+	 180upDLgJANpQpHnRTsWn323nSrTbr7TrpHuUjORba5VPTQnNyCiWsgIH/qEwMYwI8AGS
+	 MxfIxosg6uO9+7erRWxPaIqENZlQNhVk4TfTcYT15/9b9koAsW7IPsfZgGbifD/NKqqAp
+	 0erM1kGawbEWT3CvfXQILPu56OBqXe+fr55FflrukIaJRA/1SYcMQF/QFYHs+oPw22pc9
+	 3nsxnxzTiwbl+rEslfPq6PXnsLKCx+9C6Bn7KAjnUgVG/z/IqV8yNNc0O7NhqAmT4yA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797538966;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797539229;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=wCLQKy7n5UubIEyWD1Q0b4vaCdo3+ViQSgrd88Hz3Ho=;
-	b=yExN935sWWCS+YtzuOzkQMuGMNF+wABi6f1IpB56q/hc+lTeJS+l0ZmP2v9NydlTZADT
-	 RmKiwDN1Db2coiWnZwJyVh5Oina3b+geRu6vQjEmE5HLC5lmdFk49BJ92qxsDH4XZJHEI
-	 d9iTcvrcr03FE6wEf0A15tCM4xV6VmKmXHOKDov8wdoD+8hco83/rEHP5eeYqsTwxYete
-	 HhLIiwctVH1l0q242bBuFTEGBBQTQzecuVDl5Wj36D81nUzL+IQbtBHzStr7Mq3HQR+Mo
-	 KkLsH4nYNjVgK6qFWlZbIHq4vAgosFPvQRSmHDTyf27Id+RxWbN8nimY8QXB8WLJZ4w==
+	bh=yDh4olEzM5sOPzIMd108N+LXwjViheOU3oFBJIWJaHU=;
+	b=spXdRpcI6mD+zYm9CAH6G5+QuITywHYoErwMkCMhyA71vWYW39be7h7Fel5vdUaWLvHF
+	 qvLrNFM24TXyU7kLUh6rSO1zfdU8D0bPD1QtsJuThCk7bMZO/1rz0wdtFc8eUE7xo+YGe
+	 BtQ6OKsyD8jamIPaPnFRxhdVv6LmbeVB9hsyeyKNYkkjVGHbeoJA2qqmGINT3b8fZIpzt
+	 lLqRnWXwivxX9ydl84lnyb/s/3TRVLzFUi3QyXrD2U1peviqj/vBOANgijljHhaBTj+Ek
+	 K3V+vkgmDTSLW4voZ7yGahNepAAjSgFUSH6u8dEeFgfSi8xpKW52fZwDc/zr2KrGbqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G6yek8V1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Qr/DVbRn";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D074606A31D;
-	Thu, 17 Dec 2026 20:22:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F39B7606A31D;
+	Thu, 17 Dec 2026 20:27:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G6yek8V1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BD6A1F000D9;
-	Thu, 17 Dec 2026 20:22:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qr/DVbRn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 377611F000D9;
+	Thu, 17 Dec 2026 20:27:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797538966;
-	bh=wCLQKy7n5UubIEyWD1Q0b4vaCdo3+ViQSgrd88Hz3Ho=;
+	s=k20260515; t=1797539228;
+	bh=yDh4olEzM5sOPzIMd108N+LXwjViheOU3oFBJIWJaHU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=G6yek8V1wq+tFxz0sAm06EsY2NRUvM9SgeDFLZV5AGrfkc7WV2kAQdmB49n6E1Q17
-	 rI1rlIroaiCqg1+LxuFzM2S7FlyENthsduXRUQjFqzR3zq4YPRBrE5jEosz8k+Id25
-	 oXfHjowyjmgHNNY9AB9UrHxwzeHC4eriCDH22qarVgMzBn3+YhaX0DA0R6dXKkLTAa
-	 Bak3CFH//Ek52ntIHIu1SI01WeoZVtzTFOlnH5ptOQCmzo20/kYm+MXq6pkbuZh1HV
-	 H/NpiWS0rxTiP/3FbgvqP/9Z0Eu6NKoTuNwp7jiUL8vKpgxNKXusjfCxLtEi0aGbmv
-	 UcaHlmoaCaPuA==
-Date: Thu, 17 Dec 2026 20:22:41 +0000
+	b=Qr/DVbRnm5Y8R6T+rmoDIOG6WbiDQj71/kTNRO1U6geheqP+ScwAURZYXWCbHUq7W
+	 xPm1pFnkAKvvh4on//i3HfeTcA+1cH2jmrMNZdZvuvdO9H40QqY+eTybSkDLx+zSGB
+	 qf8P50P0Q2FK8PBiyEFQ0lvbaTABuC5OPOONB6Cl1qnBEyLsSQJtNXxqfvVkab6cX2
+	 BXLUGHEiFfXCpTBbsOFNDyn/oGxFJ0epTUs8BTuQLY98Dp1x2PifO0/5GY9sJnICr0
+	 ELrBmnFNpG09uzeJJGgj1jWlmHcvt21bqj0kFeNJACXeGLYH8/pDfvkWJU/MRnGgjQ
+	 TInHxq7P39uwg==
+Date: Thu, 17 Dec 2026 20:27:04 +0000
 From: Conor Dooley <conor@kernel.org>
-To: jimmie.lin@gmail.com
+To: Minase Ray <nemu1.2500.o.o@gmail.com>
 Cc: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
 	Matthias Brugger <matthias.bgg@gmail.com>,
 	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Daniel Golle <daniel@makrotopia.org>,
 	Sean Wang <sean.wang@kernel.org>, linux-gpio@vger.kernel.org,
 	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH 1/3] dt-bindings: pinctrl: add MediaTek MT6835 pin
- controller
-Message-ID: <20261217-hardener-dividers-f9c7bbbc6af7@spud>
-References: <20261217-mt6835-pinctrl-v1-0-d20dbbb65f03@gmail.com>
- <20261217-mt6835-pinctrl-v1-1-d20dbbb65f03@gmail.com>
+Subject: Re: [PATCH 3/3] dt-bindings: pinctrl: mediatek,mt7981: Fix pins of
+ wa_aice3 group
+Message-ID: <20261217-condense-sculpture-69608b8790df@spud>
+References: <20261217-mt7981-wm-aice-v1-0-f98ec6b99943@gmail.com>
+ <20261217-mt7981-wm-aice-v1-3-f98ec6b99943@gmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -66,71 +67,26 @@ List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="5JiFyNWAwJzbzw2n"
+	protocol="application/pgp-signature"; boundary="6Jzaht0PS3gomdBN"
 Content-Disposition: inline
-In-Reply-To: <20261217-mt6835-pinctrl-v1-1-d20dbbb65f03@gmail.com>
+In-Reply-To: <20261217-mt7981-wm-aice-v1-3-f98ec6b99943@gmail.com>
 
---5JiFyNWAwJzbzw2n
+--6Jzaht0PS3gomdBN
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-
-On Thu, Dec 17, 2026 at 12:20:20AM -0500, Haipeng Lin via B4 Relay wrote:
-> +
-> +    pio: pinctrl@10005000 {
-
-nit: drop the label.
 
 Acked-by: Conor Dooley <conor.dooley@microchip.com>
 pw-bot: not-applicable
 
-> +        compatible =3D "mediatek,mt6835-pinctrl";
-> +        reg =3D <0x10005000 0x1000>,
-> +              <0x11b10000 0x1000>,
-> +              <0x11c40000 0x1000>,
-> +              <0x11d10000 0x1000>,
-> +              <0x11d30000 0x1000>,
-> +              <0x11d40000 0x1000>,
-> +              <0x11e30000 0x1000>,
-> +              <0x11eb0000 0x1000>,
-> +              <0x11ec0000 0x1000>,
-> +              <0x11e60000 0x1000>,
-> +              <0x11ee0000 0x1000>,
-> +              <0x11de0000 0x1000>,
-> +              <0x1c01e000 0x1000>;
-> +        reg-names =3D "base", "lm", "rb", "bl", "bm", "br", "lt", "rm", =
-"rt",
-> +                    "eint-w", "eint-e", "eint-s", "eint-c";
-> +        gpio-controller;
-> +        #gpio-cells =3D <2>;
-> +        gpio-ranges =3D <&pio 0 0 213>;
-> +        interrupt-controller;
-> +        interrupts =3D <GIC_SPI 239 IRQ_TYPE_LEVEL_HIGH 0>;
-> +        #interrupt-cells =3D <2>;
-> +
-> +        i2c1-pins {
-> +            pins-bus {
-> +                pinmux =3D <PINMUX_GPIO129__FUNC_SCL1>,
-> +                         <PINMUX_GPIO130__FUNC_SDA1>;
-> +                bias-pull-up;
-> +            };
-> +        };
-> +    };
->=20
-> --=20
-> 2.56.1
->=20
->=20
-
---5JiFyNWAwJzbzw2n
+--6Jzaht0PS3gomdBN
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayREkQAKCRB4tDGHoIJi
-0gpkAP9gtWlI/RUqkXHsgdh4ndmTm1NBEx/DYkoHGj2cuG1nvwEAmamDBxZhtQhr
-kq5/1O3hlWEMK7cbVBZqpTzMbJMF1g4=
-=+DCL
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayRFmAAKCRB4tDGHoIJi
+0g1AAP9wItWy05qOvRmgGjRcbGRPUHJ8fiyCc9GrM5YHHFQPwQEAxy5U4jifh+Cj
+2Rl1w527l2pNbFx5tnDzS0aQLrn12g0=
+=tZri
 -----END PGP SIGNATURE-----
 
---5JiFyNWAwJzbzw2n--
+--6Jzaht0PS3gomdBN--
