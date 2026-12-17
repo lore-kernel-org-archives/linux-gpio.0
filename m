@@ -1,97 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797486775;
-	b=jLM2deZ0c7tkUa10ZnKFHDVE9s1fDMPmV0YTaLFWk4T0ODgZEsZipbXSiMhZLhL2Te0V
-	 sdEhpEK1EOrW5N2P8HEsblas2rC+Nnrr+1Z6rx+ZqU5M6Ry5mHdfkcUsqwhYG3AbgO8h5
-	 vbzFwNmPnj7D0MgCml6JP1wMfkMNbxkotMI8p7ELWVezXDg+mQ9AFCyLqf/zemGbNguFi
-	 kV70jVOp1xcw9nCj/RfFi94NGIQbe244Pw+WuOmUXsC15/YIE+mNcTRnlvSyupx8CU5Vv
-	 aWYgEq+R8ENL2xlN4lpK7mQOjtmESne3XI3uSf8IZQz+lTELVjQblyLMCV9ZK/N3sKg==
+	t=1797487930;
+	b=3CQlcuR1kImHQIK/BUtbyLIDfi3sc4xWsPLum5qJtVu3N3bwDkIP/5zSR9/yst8cDQVZ
+	 i2SUKeETcfdd6nAodMIHxUUbxF8Xqq8sAXGDCncetvu7AjLBdmvssjPlNiNGXLIotR2HJ
+	 yPqemN7Rg+7IG0Zu4Bgx4EQkvhgQw0MhCIdgU9WcyxCzGuWcn2rFiREeSyJWr/8PbMiXB
+	 2Pxmv4Eud2YxDB8lKNHbtcAYsHvNLseHIqzwE8PivjMFY8nSJBjEog3fGqafpRDL9utpf
+	 pUKErYL/YAEm5FzU6BAheT9HFiyEqb6Yo0FGoKCDf0NaOZiSAMcD37soEJwhyrP3Uwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797486775;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=mnMvsjMWlzrIjMmMF6UHSCHaH9OaFp9eG5iEK57p+8Y=;
-	b=F9BYHOyvjNvZV0jaDrx4IZisry82SpnGPGN12wtCVtlpHH7r2F95NsWAQYekq+Bsfcle
-	 Os/OebZZ+JQec5uYXgp6ANFHlL1UsYpzzATRguEq6jhxepTVTqjaclhwAsd9lD54JGrh2
-	 wj6JHXwlkHXp4UFEDgqwPLVAU3zcOzr6KZdLsPWfTtgVB7H2G1uvmYkpTlOFwZxR/4bo6
-	 f/2xU99RY3Y6D5yR45qK1qMRzo0RPzPwFQPZMIDdSHgJHfXP3sJ1VBU9QxC8BM6fL+oOh
-	 ed7xSamX9zNIc2lCesv8iJLv72eQa/QHAquxEkJw7Bzp64mSnirARwo3pkGVzXzXhBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797487930;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=BWs75cl/H93r/2hZuwXxY/Ixf32zl2uZW8BEZ0AzYgw=;
+	b=s4uqvdbsW/8gVYL4I3Zlpn2uy1ria5nWBdEH4WX1uOHZ8viKsLI/G9hfNl8T1TK9OirJ
+	 KNytflaUb+oe8sXSFsB0dtmSoupIpWEGvoU5aVCBNvJI7x9o6szwumlfp9n1kXAeFJyYu
+	 iW4zKM4jTfKSSkSf/tPt/lTzFIV2mZBh3McRNVIPduBuXB0Hi5L69+YCSzNPNXXwXOb2b
+	 KMwwbE51d50k9k74VkWeSJ+gsYhN2Bh9zbUC5Kys10P2utcA7QbVd2DYUkrjFdCQrdstj
+	 z8QQfRL1Xq+Frnygdt8WjQKw1FoXV9d+eiC0AtpDAmaKVQcZ1NRk5QdemNp8AISjn+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=OECS6O9N;
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NkDZs4dk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2ACB606A320
-	for <linux-gpio@vger.kernel.org>; Thu, 17 Dec 2026 05:52:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2ACB606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 602B2606A31D;
+	Thu, 17 Dec 2026 06:12:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=OECS6O9N
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b8b7bc139fso180337a91.0
-        for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 21:52:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797486774; x=1798091574; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=mnMvsjMWlzrIjMmMF6UHSCHaH9OaFp9eG5iEK57p+8Y=;
-        b=OECS6O9NEqPfnZlCnDII7DArqKrhyt4MFr/JaYlY/aiGJ2sVfzNTv0Rm93xSTZ6S/6
-         Za3YdPHbLUubOgb4AQWj08BUAvD8Rv+maMjh6/tyTHMmrWnI8R8cPUqNpzsIzTlVmwfn
-         chyu12I+cjyi6+dDTqU83zKNvcfvEBejGjO/2kkCHKz7Th+pDt58XW6hAiQL9bV5IsAK
-         1kcJOKyept3DCawrvYEWamqH4oKH6mfIrHENrnjwTyyhVXv3jW6oEzU7/cu5KOYiIOAW
-         G81NJvcW20rdH2YhQLZp1eT0t5mKYL/zhvfYW+DexXjEpD9f0Auah08sNXwfkKfhLwqn
-         f8tw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797486774; x=1798091574;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mnMvsjMWlzrIjMmMF6UHSCHaH9OaFp9eG5iEK57p+8Y=;
-        b=dab2WS0dyAj8JfNRvfq9LnjT546d/QHR1GVePrAhIDHpwzOKu3SVZ180haWtj3a/Wc
-         NGrf3co34UeU09vPjMnpz0itcmo7yG9k/X2aA12uWfokf4w6S+VNUUMo/O8WLDf50Fsf
-         Wa0YCvKkr/cdpBLxpKhms6G7FyQEywiHOpvR9LSwcSmQdzCQX1FFJtZDsF35WJtT8inn
-         V7pAG3Zwbo2NaT2VQ8qa/XE0Q5WEhLL8qTq2Aq7cqAWEZEK6E5HbwBuEpRKF4n14dPz+
-         8swFA/BP0mXL7hY6bSP1ScvSfGluvI5O6zQa2yyYNSEqiLRMjOMuL6LYdcOy1J/8VZ36
-         qAiQ==
-X-Gm-Message-State: AB4q+uHRhryn+LXsz+RhzxOKizVFN1jqjJGDJ2edd/q57m2X5uVJTl2Z
-	tavxPhIjtYnt2zq++iT2ACO5rnyu1++TSoA/6h0zaeDtaCL+AVRtRm9q01CsN6AHoLI=
-X-Gm-Gg: AZFdTZdhyH3I7MgYrOV8WBr1Q6nlujU9UYRAi210y+r7W80tYSkrHbs/4Q4OpBLn4Hi
-	zzMdot0lPwDIG5oFO6bAEw4+YLDiwmP5g2XUzBVNmvF04KSkgrQ4RSWUYunAftVr7DW2oHHw6hd
-	K6/2Jr6dR9NF1psNs7rOWxMlYc3QZmKidKlU7Yp0qjvJJJmunpkUdp7aKhs9JfvUjXu7Z+rKCmg
-	zUMTW0lIlnibNuBM5anHrMxztENvbpSHDKKdbStEPcMwuoHyAOHIQ5j2jvBNmNXVmgpalmhyxgE
-	96fc+OO06gLapIFzltP5glcPBoixQrgqIeMl7NfI73ZTfBtM19Tv84cgR1oKSyycZssOe2YqKP/
-	R8SfR+0WmxkKSOnerIU/0r6YCSSnNM03WnjFFs28JWDbgO32e+sdVIf05HShgHzr8YIiVGo8lwh
-	du1wf9xe+TBIod5DLkc9BJ4p8Rncen1RzpC8z/HBJQXhTfXGlNT5apy2qvceOgwalQpb27ocgfX
-	Mh7ys6sWyCqBnCZR1exMhyXktbdeGe8oPt8RdFVGYk0GHUm2V+mTkuQr8IIiv9lTxWNWU96XpQM
-	vdH0WzzYuiElcc6HNjbKzKcjlwKT+BsRyTW4hIhtKGJoOK6w11E=
-X-Received: by 2002:a17:90b:5284:b0:3b8:b73b:7338 with SMTP id 98e67ed59e1d1-3b9702562acmr587517a91.32.1797486774093;
-        Wed, 16 Dec 2026 21:52:54 -0800 (PST)
-Received: from localhost ([122.172.83.31])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b96ac2119fsm1924865a91.7.2026.12.16.21.52.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 21:52:53 -0800 (PST)
-Date: Thu, 17 Dec 2026 11:22:50 +0530
-From: Viresh Kumar <viresh.kumar@linaro.org>
-To: Rosen Penev <rosenp@gmail.com>
-Cc: linux-gpio@vger.kernel.org,
-	"Enrico Weigelt, metux IT consult" <info@metux.net>,
-	Viresh Kumar <vireshk@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NkDZs4dk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C14E21F00936;
+	Thu, 17 Dec 2026 06:12:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797487929;
+	bh=BWs75cl/H93r/2hZuwXxY/Ixf32zl2uZW8BEZ0AzYgw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=NkDZs4dk/HKSRMzWIuIcZRVuzYy+O+6gUclRBWFpajyNNGBdWnar14Somei5Kagxj
+	 QLBdC4XiQJ4Oyb3Rks2i//3wteq1ofk11CBpC/MtQ0XuRMPdTn1TwX92kJ9nmMYn5j
+	 LXV5xWgn85xEcum9ZFe0QA6v0mmgATmVYxe7L2ov6wo1VwLSFOrdumefZhl7C6wGHq
+	 pvztPKuF722+s7/ESOyKDGZBXz5JVGUb4TgFunQj05QYvxNGSX3PNU2bzEKTQEV6Kd
+	 UcE9vMrKsDJ+ENoQebamQsod7fU4en7pT+VPCF6/4PfXHnLbbCvX67KKvykI0zRV9Z
+	 7n6edlrA7DbYg==
+Date: Wed, 16 Dec 2026 22:12:09 -0800
+From: Kees Cook <kees@kernel.org>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: Andy Shevchenko <andy@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Alejandro Colomar <alx+linux-hardening@kernel.org>,
+	Alejandro Colomar <alx@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	linux-hardening@vger.kernel.org,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	"Maciej W. Rozycki" <macro@orcam.me.uk>,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	Andreas Schwab <schwab@linux-m68k.org>,
+	Daniel Scally <djrscally@gmail.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Hans Verkuil <hverkuil-cisco@xs4all.nl>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Len Brown <lenb@kernel.org>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
 	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>, Kees Cook <kees@kernel.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	"open list:VIRTIO GPIO DRIVER" <virtualization@lists.linux.dev>,
-	"open list:KERNEL HARDENING (not covered by other areas):Keyword:b__counted_by(_le|_be|_ptr)?b" <linux-hardening@vger.kernel.org>
-Subject: Re: [PATCH v4] gpio: virtio: remove one devm_kzalloc_objs() call
-Message-ID: <ayN4srhPr6bl7o_3@vireshk-B250M-D3H>
-References: <20261217051017.841424-1-rosenp@gmail.com>
+	Namhyung Kim <namhyung@kernel.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Saravana Kannan <saravanak@kernel.org>,
+	Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org,
+	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-gpio@vger.kernel.org
+Subject: Re: Ping^2: [PATCH v8 0/4] Add strprefix() and fix a bug with it
+Message-ID: <202612162211.49F25A7F0@keescook>
+References: <DNMJN76PUNIJ.26KSGYRP089N6@kernel.org>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -103,68 +83,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261217051017.841424-1-rosenp@gmail.com>
+In-Reply-To: <DNMJN76PUNIJ.26KSGYRP089N6@kernel.org>
 
-On 16-12-26, 21:10, Rosen Penev wrote:
-> A flexible array member can be used to combine allocations.
+On Thu, Dec 17, 2026 at 12:25:32AM +0100, Danilo Krummrich wrote:
+> (Intentionally dropping In-Reply-To and References for visibility. I noticed
+> that some replies reference both the v1 and v8 cover letters, causing some mail
+> clients to thread v8 under v1.)
 > 
-> Signed-off-by: Rosen Penev <rosenp@gmail.com>
-> Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
-> ---
->  v4: use devm_kzalloc_flex()
->  v3: add counting field for __counted_by.
->  v2: add space in struct
->  drivers/gpio/gpio-virtio.c | 11 ++++-------
->  1 file changed, 4 insertions(+), 7 deletions(-)
+> On Mon Dec 14, 2026 at 9:47 AM CET, Bartosz Golaszewski wrote:
+> > I think it's not clear from the cover letter what the merging strategy is for
+> > this series. I'd suggest an Ack from Kees and have it go through the driver
+> > core tree but it's not explicitly said anywhere.
 > 
-> diff --git a/drivers/gpio/gpio-virtio.c b/drivers/gpio/gpio-virtio.c
-> index ff4b694db9da..436a2049a727 100644
-> --- a/drivers/gpio/gpio-virtio.c
-> +++ b/drivers/gpio/gpio-virtio.c
-> @@ -54,7 +54,6 @@ struct virtio_gpio {
->  	struct virtio_device *vdev;
->  	struct mutex lock; /* Protects virtqueue operation */
->  	struct gpio_chip gc;
-> -	struct virtio_gpio_line *lines;
->  	struct virtqueue *request_vq;
->  
->  	/* irq support */
-> @@ -62,6 +61,8 @@ struct virtio_gpio {
->  	struct mutex irq_lock; /* Protects irq operation */
->  	raw_spinlock_t eventq_lock; /* Protects queuing of the buffer */
->  	struct vgpio_irq_line *irq_lines;
-> +
+> Kees, if this is fine with you I'd queue this up in the driver-core tree.
 
-Maybe a comment here mentioning this should be the last entry ?
+Yes, sorry for the delay! Go ahead. :)
 
-> +	struct virtio_gpio_line lines[];
->  };
->  
->  static int _virtio_gpio_req(struct virtio_gpio *vgpio, u16 type, u16 gpio,
-> @@ -550,10 +551,6 @@ static int virtio_gpio_probe(struct virtio_device *vdev)
->  	u16 ngpio;
->  	int ret, i;
->  
-> -	vgpio = devm_kzalloc_obj(dev, *vgpio);
-> -	if (!vgpio)
-> -		return -ENOMEM;
-> -
->  	/* Read configuration */
->  	gpio_names_size =
->  		virtio_cread32(vdev, offsetof(struct virtio_gpio_config,
-> @@ -565,8 +562,8 @@ static int virtio_gpio_probe(struct virtio_device *vdev)
->  		return -EINVAL;
->  	}
->  
-> -	vgpio->lines = devm_kzalloc_objs(dev, *vgpio->lines, ngpio);
-> -	if (!vgpio->lines)
-> +	vgpio = devm_kzalloc_flex(dev, *vgpio, lines, ngpio);
-> +	if (!vgpio)
->  		return -ENOMEM;
->  
->  	for (i = 0; i < ngpio; i++) {
-
-Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+Reviewed-by: Kees Cook <kees@kernel.org>
 
 -- 
-viresh
+Kees Cook
