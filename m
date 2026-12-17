@@ -1,55 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797513282;
-	b=g5yJNgT5r4VjLbTMY8TF/nyCLqJ0OJcRuelcsUVLRbCA4Uhhlclh3OHGoF5IuwT/g3B9
-	 0fyoNUrX+eKudmpiYp0ZTZr1tRRHZ+FD/Lwv1nM3/gRpJH2OBq9WIRC4Kb5wLZLi3dAkB
-	 3ySdLLbD902SvhOrFtSQmXZOxERJMLOrrLwiHimjUYCsVqm5GeRiIAdXExPoLBqXBxAiZ
-	 nmMuBiD7s5t7av4e0cGIe6A3VBryhyeKDatV3R81YrITRBcfRfF1lhSLF5g5pxhHlF53z
-	 YZ2Bh8vrvl5duwQ91G9RIr2K+I3I7Rr0oeCOEU8XUvz7D/s3vRf19kCcMgR/dfgYrsQ==
+	t=1797521970;
+	b=12M9Zak2o68W3PnrlvCBTJJ43nYzd5H96Ij3TpOt6OZMiEibDrY+7/vvllQGtB4D3evn
+	 YYG9MZ09tiXRY5SSigy4XXH1eIk5w7M3pnFnIdZ2VyWXSX4p8VS3c0PFIWdr9feJu8U2e
+	 LSzkSw2zh6AY5lMcdMfqmgZzJBCNc6xHmBiBT8wDNJpH00VeBJIa1gxeiOnE/LrChPCik
+	 Tmpk4EFu1Mk2lWk/2HTk84tF1LzhMB/F1ZcQE/UR5hxlt38akx1mU5p1eCZzCzO/ONoF+
+	 ssrKBFoTRU3TMTYB75TFZOSERdvgAJdd7B2qsXPieM7gIH87o+MRNWsAmVnL+trTiAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797513282;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ynzBjHLgcacpC2xOrdTWUJi0g3SnABoOUz/FSJca3xs=;
-	b=QsAgU07Y1IFHDnbut8dHP15lWinO1a/3CDkkFvgRrFeSn4wYNysGODIj15eTvXZ3jxuA
-	 SxpNDwoo6ZHLxdjn+76xcQrmj8sWNgGBNIh+dPsjvqU+IjT3PBO1hH83qyDkjCz0dpoyB
-	 zza7zKSsAncNuEwa6VIDG4wpPV1eEpZ6qk6b/kZBu+kkhUQfyIJbCp2BU3cNvEn8j8M6z
-	 HK4pzl/YngfHFajr33PGKrFB/3ZpAv+wMbIbgLZFE7X5mDYE7o4GKAqeS1AK6KWm4L/hS
-	 /rjalaTv4di0ChdWSx8q53ez9oCx6oms/x2hyQKa5x6nCOeUa2t1UDFJeyk9kqtWSpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521970;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=dfVgAXHUktXVxSHZ52YJBIU0cK85/KzOT7M0TWUOdSE=;
+	b=Z0PHYei8TIh7587L/rlTe3LbOAoUnYS9En30U96KSaflgyip42c/JugV5I/jYmTlashY
+	 qlJw03UgBi5uEB8bmdZPfPREVHmMpm6mCeLXFnXNEaY/RYfc6ip1A4XWOJugjlt2SvoWK
+	 ykwWvVIjsSwQIzFi9QMkQipl5yEr/l12upD+OwWLYx5wWVbemG9dFT7TTbPNBKUJk8eYG
+	 8gZmuNa33oB00FT9skyUH6yhx6oBQV3/uKAceGR0kV//+EzPFKZSwBBdbReHh4NUo5hLT
+	 PHvqrqrC38KoS0VzEa7cWyIvqMxPUDZONB7BPkgjJjkfVtZjNW+PFmnY4ehi+OLrwlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVj1uNR1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIQpye6V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FEE8606A31D
-	for <linux-gpio@vger.kernel.org>; Thu, 17 Dec 2026 13:14:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BF0C606A31D;
+	Thu, 17 Dec 2026 15:39:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVj1uNR1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 290A91F00936;
-	Thu, 17 Dec 2026 13:14:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIQpye6V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AFA21F000DA;
+	Thu, 17 Dec 2026 15:39:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797513282;
-	bh=ynzBjHLgcacpC2xOrdTWUJi0g3SnABoOUz/FSJca3xs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eVj1uNR1rNPdfR5I1ONGGnuuHQqMV88O5H1yTeUAlRmud8vBxpzum/GxmN8cQWbDo
-	 QaBne6VW881lUbFunRycGARzVYVf2z5+L34jWHnjToZy8oMsRtozxWaJQZEpa3pyWM
-	 t55flR9vUF1Y+vFSaqabGzqXkysVua9aQUZUszc0AeF8ka37fLZLf63pOgGtI4E13X
-	 vXsWEqPc3tdsOYy6c27P6gry+B5+ZijZZCdSlJtiGnWu4MG3lDA6HQJhsnuTbkDEAA
-	 h4RlLBcRQdsu3tM5L6W/Q6o+MxwxLsx+V5hc0BfwmRKB0f4nWZY6zQNNs3hw9D5df9
-	 2Bpf47yCN0B6g==
-Message-ID: <sashiko-outbox-275313@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] gpio: mockup: mark the chip as sleeping
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sasha Levin" <sashal@kernel.org>
-Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261217130413.2741290-1-sashal@kernel.org>
-References: <20261217130413.2741290-1-sashal@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797521969;
+	bh=dfVgAXHUktXVxSHZ52YJBIU0cK85/KzOT7M0TWUOdSE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=dIQpye6V7XaVD3/x/kR6QM+Ml3LkkYWVXsz53a/w5rkygnc0NRTrvbxmGKrSMpbNT
+	 PIAdj26hxDypnXRNM2hWZGntmoEpEIFbVLlidCvkiJdPBan7B+/I7ZVjRbn6m7lZjs
+	 41BluIK4ZDzE3UliTdhc/c8pZmuM088PaielV3k+B35rfdj2o3UJBWEEqIqCo7nMsn
+	 jxoggBCvdEwMNLZqoUfdw6hQlM82xK0o6Ml5/xl5ZTj+ldr7zZDG3jxC03D+Z2rhXx
+	 JSpzRPLW6gdb9i2DBE6D1EI/iwjmpxUwh30SyiTyQRaucZy6fXc67O9kaxLPt6l5i7
+	 FvwigbTnBQqWQ==
+Date: Thu, 17 Dec 2026 09:39:28 -0600
+From: Rob Herring <robh@kernel.org>
+To: Anatoliy Oleinikov <admin@wizle.tech>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Robert Marko <robert.marko@sartura.hr>,
+	Bartosz Golaszewski <brgl@bgdev.pl>, linux-gpio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-watchdog@vger.kernel.org
+Subject: Re: [PATCH v4 1/2] dt-bindings: watchdog: gpio: Describe enable GPIOs
+Message-ID: <20261217153928.GA335147-robh@kernel.org>
+References: <20261215-gpio-wdt-enable-gpios-v4-0-864dc3536a14@wizle.tech>
+ <20261215-gpio-wdt-enable-gpios-v4-1-864dc3536a14@wizle.tech>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,45 +64,77 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 13:14:41 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215-gpio-wdt-enable-gpios-v4-1-864dc3536a14@wizle.tech>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] gpio: mockup: commit message misstates gpio-virtuser atomic
-  attr behavior
---
+On Tue, Dec 15, 2026 at 04:34:19AM +0000, Anatoliy Oleinikov wrote:
+> Some boards gate the reset output of a GPIO-fed watchdog with GPIOs: it
+> resets the system only while those lines are asserted. The TPV706 on
+> the TP-Link SG2218 switch needs two active-low lines.
+> 
+> Describe them as enable-gpios. They have to stay deasserted until the
+> watchdog is fed, so a gpio-hog cannot drive them.
+> 
+> The common GPIO consumer schema allows a single enable GPIO; allow two
+> for linux,wdt-gpio, as it allows more reset GPIOs for mmc-pwrseq-simple.
+> 
+> Assisted-by: Claude:claude-opus-5-5
+> Signed-off-by: Anatoliy Oleinikov <admin@wizle.tech>
+> ---
+>  .../devicetree/bindings/gpio/gpio-consumer-common.yaml | 18 +++++++++++++++++-
+>  .../devicetree/bindings/watchdog/linux,wdt-gpio.yaml   |  8 ++++++++
+>  2 files changed, 25 insertions(+), 1 deletion(-)
+> 
+> diff --git a/Documentation/devicetree/bindings/gpio/gpio-consumer-common.yaml b/Documentation/devicetree/bindings/gpio/gpio-consumer-common.yaml
+> index fa0148758b4b..3be0412ed230 100644
+> --- a/Documentation/devicetree/bindings/gpio/gpio-consumer-common.yaml
+> +++ b/Documentation/devicetree/bindings/gpio/gpio-consumer-common.yaml
+> @@ -18,7 +18,6 @@ select: true
+>  
+>  properties:
+>    enable-gpios:
+> -    maxItems: 1
+>      description:
+>        GPIO connected to the enable control pin.
+>  
+> @@ -60,5 +59,22 @@ allOf:
+>        properties:
+>          reset-gpios:
+>            maxItems: 1
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            enum:
+> +              - linux,wdt-gpio
+> +      required:
+> +        - compatible
+> +    then:
+> +      properties:
+> +        enable-gpios:
+> +          minItems: 1
+> +          maxItems: 2
+> +    else:
+> +      properties:
+> +        enable-gpios:
+> +          maxItems: 1
+>  
+>  additionalProperties: true
+> diff --git a/Documentation/devicetree/bindings/watchdog/linux,wdt-gpio.yaml b/Documentation/devicetree/bindings/watchdog/linux,wdt-gpio.yaml
+> index ae85f1b39206..c56f2f32d2be 100644
+> --- a/Documentation/devicetree/bindings/watchdog/linux,wdt-gpio.yaml
+> +++ b/Documentation/devicetree/bindings/watchdog/linux,wdt-gpio.yaml
+> @@ -18,6 +18,13 @@ properties:
+>      description: gpio connection to WDT reset pin
+>      maxItems: 1
+>  
+> +  enable-gpios:
+> +    description:
+> +      GPIOs that gate the reset output of the watchdog. It resets the system
+> +      only while all of them are asserted.
 
-commit 43882ccfd686ba817f58550a620248557dc0e6c4
-Author: Sasha Levin <sashal@kernel.org>
+Just rename this to something else. The semantics of this are different 
+than any other enable-gpios user.
 
-gpio: mockup: mark the chip as sleeping
-
-This commit sets gc->can_sleep =3D true in gpio_mockup_probe() so callers
-know that gpio-mockup callbacks acquire a mutex and may sleep.
-
-> Set can_sleep, as gpio-sim does. The aggregator then makes its
-> forwarder a sleeping chip and uses its mutex, gpio-virtuser refuses the
-> atomic attributes, and the character device and sysfs interfaces
-> already use the sleeping accessors.
-
-[Severity: Medium]
-Does setting gc->can_sleep actually make gpio-virtuser refuse the *_atomic
-debugfs attributes?
-
-gpio-virtuser never checks gpiod_cansleep().  It creates value_atomic,
-values_atomic, and direction_atomic unconditionally and queues hardirq work
-on access.
-
-In hardirq context, gpiolib's non-sleeping value accessors such as
-gpiod_get_value() only emit WARN_ON(desc->gdev->can_sleep) and still invoke
-the gpio-mockup callbacks, taking chip->lock.  The direction accessors do
-not check can_sleep at all.
-
-So setting can_sleep causes gpiolib to warn on the non-sleeping value
-accessors rather than making gpio-virtuser refuse the atomic attributes,
-and the gpio-virtuser hardirq mutex-locking bug on gpio-mockup lines still
-occurs.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217130413.2741=
-290-1-sashal@kernel.org?part=3D1
+Rob
