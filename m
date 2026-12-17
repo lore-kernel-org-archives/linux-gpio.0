@@ -1,56 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797479764;
-	b=zafmNJNmq47PwrNNSCYQ8wsJ7K7LNhni2wbqEljnYOFegoS4hDsynA0GOg4bmy1tihbO
-	 OyR5r04XokVVi+DkGvKSnoTEXE4ltHrFIDwThrkbw/YkWRBcNuQMArY8Hvio5LB1W34PZ
-	 o8Ga+Ztqbq3VWwT9e2oUv5pXjN9WGk9b2qlP45LICrP3tp2TGfKcUkFq0Zn2+6naXB13A
-	 a/6yhp1uw+sld1g1t1o9KxLB1BTUFkTvSlkWUt2HzJeVDR28i3lX0gqEK3OkEuYlT6C/O
-	 3yVy9Xp+92Z33LDLXIcZQ83soliipryL6ZWvbqmeSbQN5Tj+YJyFD/LX/Pol+l58oNw==
+	t=1797482102;
+	b=BemnQ9SD+7CmvYFBrdQjnJQuWTDIhv8koBHgvVM+knAidnb9xOv+EWFhyK9rcts/9F3I
+	 /nojJVDSvFef2Q0yAaybCvGmDSkdDaAKQ9QxvdLn0GNS/Ef155KMY7dQhpBhCAlbNPhZc
+	 5vFU97fYaYL+PjaWsFyNXME+jxn7KiSQxwcMMXjhUwTe2UA6R3TNRgSeGL6c3MmdETtvh
+	 Ozwl3VMOy+yWzD2F6h6gt5wiXMMWHx9achuxSkyiV840G/4Mo1vOpuBvxq9TRKOQKd4jr
+	 NIqQ41BytfAc50Y353no5nE9L7pTTV2cdaMF8Tbir6ZfXVivLNbVmbCkoTbHEdk2ZmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797479764;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=dGfQ8jO/hTqGWLO58MK6jaqoxCx9SZflDWBDAcuXXFA=;
-	b=f/3G2LTBMbWwRUcXe6AeVPu4VtBjw4EK4wJrSOACFsJZx60PkfW4qFGpkVYum4H9JYcD
-	 Ks45WQgFvlGVJQ1IMQ4a7f852jmhJbzSjxs1oVF2J2dkny+xwaNnT/TDRq3Bro39tevn5
-	 uMalOKhJMDYjPx1fEvl/AzL/9VbLXgbS8Q0csmUJC7LVKLusWrOqIlyhRGmcc8s1lObfK
-	 H7BNZPCQA8sESJnvT349NDu+fV0og4PycM8p64C1KKlzJ8GJWT8gz5MLfMFSP6vFDyzkN
-	 +AvPn5QrCAylxpfM4agwVSnwn1fOvHVaWZmcNl2lpgmRpjnYW7O8hchrwYVcTfzh35w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797482102;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=RYfHptIyDwS0ahGpdN/vts51ATsiQG66kmT28k2En2k=;
+	b=ZqbC0VaPJQAOYarLFk0OG502w2CHXACx5PFA9ll7YH+E85i2kGMi8vzeSmCeTa+x3sbb
+	 YG0kX5Odku2xizdCQXBJ7omzkbxRGVOmv5ThgP8nLHgqaCMTkH6V7/6DfYogL4u7e70JO
+	 tO3oNPnrJ4uT+uEWa8yFaXA8vT5u36M+IXjapZndiOCYVS2D70weB/lxhhqwSpPEsNZwL
+	 mliGgoWBqONa+khFznZ9IEK96E/XEpvmfJq2MgjsDGU1uLmnzdic68qNJLZ/1axRLI4pg
+	 b5eEnAaZ3jeNvYe1EPJerUYRqKM8YAxi/uG4R6YHBHjsA599ZwD9R1ms08i82lJkmqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjf1vLQd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="l/8fBRHi";
+	arc=none smtp.remote-ip=209.85.215.172
+Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 041F6606A31D
-	for <linux-gpio@vger.kernel.org>; Thu, 17 Dec 2026 03:56:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 877D4606A31D
+	for <linux-gpio@vger.kernel.org>; Thu, 17 Dec 2026 04:35:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 877D4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjf1vLQd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A7631F01564;
-	Thu, 17 Dec 2026 03:56:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797479763;
-	bh=dGfQ8jO/hTqGWLO58MK6jaqoxCx9SZflDWBDAcuXXFA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hjf1vLQdCDzr9mcsqx2X+NlaBPbVrqkQFiRJbmpwrmeRA2m+BKI9VlFpvGJfvT4L5
-	 ZwBaB1uz7wOWVNNlrSEfDe8oy6xIAsUGF29BMyC/hT83w1VGAllCHHrM4RmIiRaaKb
-	 M5MtLtl8dmqnrUtqqF77juenyX/4JR+HpCujUKeW3TnKZeW1xmGJSd/I71arAhRQ2P
-	 4jbbHytMmSlxVXes6WsWyC50OgSM+03NnIzcxkrr4Rg0aB/YqD9BsovhT9gMYJu+nk
-	 FqRpHFfYKXX8ukkxPu5jMNhLej/TqllJaCNJKtFyHO+OjKEBT6zCyNtfnZAUBaSdAf
-	 h34DxEqUWfr4g==
-Message-ID: <sashiko-outbox-274432@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] pinctrl: qcom: lpass-lpi: Keep the LPASS votes while
- pins are in use
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shawn Guo" <shengchao.guo@oss.qualcomm.com>
-Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261217034527.259113-1-shengchao.guo@oss.qualcomm.com>
-References: <20261217034527.259113-1-shengchao.guo@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=l/8fBRHi
+Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ce150734d53so179208a12.0
+        for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 20:35:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797482102; x=1798086902; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=RYfHptIyDwS0ahGpdN/vts51ATsiQG66kmT28k2En2k=;
+        b=l/8fBRHiXBeM54gLVxmcOTs5Ba1ACKyofE9JqNmCvcxppAR/WIXIksFUAtxr97D5kA
+         gfMZ8H8UMj3qDZg2fkHncf2PXssZbHrAs51k7HQprNunn7YdgePSXdrFDhJfh0ifa0HW
+         1G2xBJ5rRqm1WDyqIVjhxXUNs4Lj8+4ae7RrtOfunLua4mzzMEIfQIvFALV+ULobc0Ta
+         b1YZ0K+IacoInMskAKmJvT3y6ZBDwR7+PApQa+91uFuOxjrFEhFSjMUQSdXOy6binAoG
+         o2XqF5XI9VoU0UNb+ujgrr6jC74sfzm54MZ8uH6xRh28M61wBdGBmhWLPbD2XjatBffM
+         nsWQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797482102; x=1798086902;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RYfHptIyDwS0ahGpdN/vts51ATsiQG66kmT28k2En2k=;
+        b=F2hByvY6C0HiYcF3LFrz+arGzzZr8WPKH9UDRpauDXzgLj+OSkjcdNX64KouT/M4X7
+         NNum7xuK58Fpwh4GZneQ2l+GC5FBAHx9deUbZDVm13/HTYA0uk/wn2c4WEPyf5lJDK0/
+         0Bmv+sDkTRYOFj9iyg+ipDsfb8PI4YYNZN+DCwIpzEnGQGxbCkEbhKEEDaXIYPe0NvdC
+         Eo/VCrTdAAmEJ5lhVM0/J6XB6UGB/gmMNFk/qh336CHMhi/w6CDJ2kWJbSxIIL9EDiD/
+         Nt4h7beYWPcYhVE9I3QR6A+xepCO/EWWFLS84vLqyDEcasSvoEOpMHwKIekyXPXdpZbS
+         zDxA==
+X-Forwarded-Encrypted: i=1; AL+hErE7eIoJDk8QmECehxQrkAYYCEDJxUC/E7rE10ECEPK/xk2rLN0zP4GyU9jtGf6MouE6MZRVWVpIipE4@vger.kernel.org
+X-Gm-Message-State: AB4q+uFLS1iLBUYP6tDwSDvRN6iqC9zkcELgTk34Jv/RxQvkGG5nyG/u
+	5yxluCk6PziFbAxUx6F3OHG5SWmYRsIITrBueZQRv1LUrn85BSYWGO4BalMW81BQi408TRt5u4T
+	jhByZ7as=
+X-Gm-Gg: AZFdTZef+K5sDiVcIgJIziQEWBPyKQIyB82WPjvW4mKtbIDxdHtI86LbtPmXHil7CZo
+	kwcmmVVo8fdYE8j6jlSNNfXyFLfXEZ7aCXDncsLzl2G+/Uc+1B7z5YzqVzMgFFalyU0z93nL6ZU
+	fg2oZkkQi5pN9wDyFmWqMHz8ZN+zAmdEcRbrEgJW5yDWDELg9QGT1xj2ZHPIN8mhDDKa2iY8Coq
+	ErFe/OaW0e5Aub+x4gitbISWszM/YrYriMQ9hV2oIvub7UhpEu8pOpOPSa/l5FgquNNd3MMozPw
+	qqGdx0DQlNpFBZQ9agfbAnTkg/4K2ozFZEKP6tSPHWTaqvfEoUizAvYdfLYT6BKjD/pfNJEOYPy
+	bBOu2txxMDDJt+fd3mkYN5qJEQAmK9ZzZprPW+ORUOX3wn58MokkT6oxp3b4W+G4/gSw49uof+3
+	A0zziKtSMyosWjO5GV0uI58r7Xj6JGJjHvrRHT2QPuIMKOoKwRBTk+ywxbLC67R09Du11akOYFw
+	tdNX5bok8BiaUXsGLz+WW3OySYHKMCHsYcyxQHdVV8P+3+4+VuZXU4Kh0T8hinhfCqWPqKJt/P+
+	HqydT3wYALxGbTRd1SRykBxtV3RI1B+8rNVHJZnQC0lUMtlkdek=
+X-Received: by 2002:a05:6a20:2d2c:b0:3fa:cfec:228a with SMTP id adf61e73a8af0-429e97ae2camr708532637.38.1797482101713;
+        Wed, 16 Dec 2026 20:35:01 -0800 (PST)
+Received: from localhost ([122.172.83.31])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3e6d66eabsm2920858a12.15.2026.12.16.20.35.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 20:35:01 -0800 (PST)
+Date: Thu, 17 Dec 2026 10:04:58 +0530
+From: Viresh Kumar <viresh.kumar@linaro.org>
+To: Minwoo Choi <binast.c@proton.me>
+Cc: Viresh Kumar <vireshk@kernel.org>, Linus Walleij <linusw@kernel.org>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
+	"soc@lists.linux.dev" <soc@lists.linux.dev>,
+	"linux-gpio@vger.kernel.org" <linux-gpio@vger.kernel.org>
+Subject: Re: [PATCH] pinctrl: spear: Unprepare PLGPIO clock on IRQ allocation
+ failure
+Message-ID: <ayNmcoHRRT7szD-2@vireshk-B250M-D3H>
+References: <a4Bb3WfUsCMfqR0P7elZci3TMEvFeeFPUo5xFha2LM4b_MiL3aNqQSl7ukf4wxUQEpS3l6mjNJYTKhcarvasRfLai_jBwTZ3rwyPgnrW55c=@proton.me>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -60,148 +100,33 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 03:56:03 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <a4Bb3WfUsCMfqR0P7elZci3TMEvFeeFPUo5xFha2LM4b_MiL3aNqQSl7ukf4wxUQEpS3l6mjNJYTKhcarvasRfLai_jBwTZ3rwyPgnrW55c=@proton.me>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] pinctrl: qcom: lpass-lpi: stable v7.2+ backport missing v7.4
-  PM prerequisites
-- [Medium] pinctrl: qcom: lpass-lpi: runtime PM ref leak on
-  lpi_pinctrl_probe() failure
-- [Medium] pinctrl: qcom: lpass-lpi: pins_in_use race and PM ref leak on
-  remove
---
+On 16-12-26, 13:50, Minwoo Choi wrote:
+> plgpio_probe() prepares the controller clock before setting up its GPIO
+> IRQ parent. If allocating the parent IRQ array fails, the direct
+> -ENOMEM return bypasses the existing unprepare_clk cleanup label.
+> 
+> Set the error code and use that cleanup path so the clock prepare and
+> unprepare calls remain balanced.
+> 
+> An x86_64 QEMU KUnit test forced this allocation failure in the real
+> probe function. The test clock prepare count was one before the change
+> and zero after it.
+> 
+> OpenAI Codex assisted with source analysis, code and commit-message
+> drafting, and KUnit test preparation. KUnit was run in QEMU.
+> 
+> Fixes: face7c04b030 ("pinctrl: spear/plgpio: Pass irqchip when adding gpiochip")
+> 
+> Signed-off-by: Minwoo Choi <binast.c@proton.me>
+> ---
+>  drivers/pinctrl/spear/pinctrl-plgpio.c | 6 ++++--
+>  1 file changed, 4 insertions(+), 2 deletions(-)
 
-commit a06ff74f2d2439d45be86024a0a7f4b14db49fa3
-Author: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
 
-> pinctrl: qcom: lpass-lpi: Keep the LPASS votes while pins are in use
->
-> Since commit b719ede389d8 ("pinctrl: qcom: lpass-lpi: Switch to PM clock
-> framework for runtime PM"), the pin controller drops its LPASS clock
-> votes whenever it is runtime idle. Its consumers being idle doesn't mean
-> that its pins aren't needed: an idle SoundWire controller stops its bus
-> clock, but expects the peripherals on the bus to keep their state.
->
-> On the Lenovo Yoga Slim 7x, the SD_N lines and the SoundWire clock and
-> data lines of the four WSA884x amplifiers are LPI pins. Once the pin
-> controller has runtime suspended, the amplifiers are found reset at the
-> next clock stop exit, with their device numbers lost. Enumerating them
-> again doesn't always succeed, and when it fails, the speakers stay
-> silent until the next reboot. Keeping the pin controller runtime active
-> avoids this.
->
-> Hold a runtime PM reference from when a pin is first muxed or configured
-> until the driver is removed, so that a board using LPI pins keeps the
-> votes as it did before that commit, while one that doesn't use them
-> can still drop them. System sleep still forces the pin controller to
-> suspend.
->
-> Fixes: b719ede389d8 ("pinctrl: qcom: lpass-lpi: Switch to PM clock framew=
-ork for runtime PM")
-> Cc: stable@vger.kernel.org # v7.2+
-> Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-
-[Severity: Medium]
-Should the Cc: stable tag list commits d4a6257af491 ("pinctrl: qcom:
-lpass-lpi: Move dev_pm_ops to the common driver") and 55d571be69fa
-("pinctrl: qcom: lpass-lpi: Force runtime suspend on system sleep") as
-prerequisites for v7.2+?
-
-Those two commits were only added in v7.4-rc1 and neither carries a
-stable tag.  Backporting this patch alone to v7.2.y or v7.3.y leaves the
-driver without system sleep callbacks, so the held runtime PM reference
-keeps LPASS clock votes active across system suspend and prevents CX and
-DDR power collapse in s2idle.
-
-> diff --git a/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c b/drivers/pinctrl/q=
-com/pinctrl-lpass-lpi.c
-> index d855fa3bb3a6a..b368045102f79 100644
-> --- a/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
-> +++ b/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
-
-[ ... ]
-
-> @@ -121,6 +123,22 @@ static int lpi_gpio_get_function_groups(struct pinct=
-rl_dev *pctldev,
->  	return 0;
->  }
-> =20
-> +/*
-> + * The pins need the LPASS clock votes even while all the consumers are =
-idle:
-> + * an idle SoundWire controller stops its bus clock, but expects the
-> + * peripherals on the bus to keep their state. Keep the votes once a pin=
- has
-> + * been configured, by holding a runtime PM reference. Called with the
-> + * device runtime active.
-> + */
-> +static void lpi_pinctrl_hold(struct lpi_pinctrl *pctrl)
-> +{
-> +	if (pctrl->pins_in_use)
-> +		return;
-> +
-> +	pm_runtime_get_noresume(pctrl->dev);
-> +	pctrl->pins_in_use =3D true;
-> +}
-
-[Severity: Medium]
-Does lpi_pinctrl_hold() leak a runtime PM reference if
-lpi_pinctrl_probe() fails?
-
-During devm_gpiochip_add_data(), gpiochip_hog_lines() can configure a DT
-GPIO hog through lpi_config_set() -> lpi_pinctrl_hold() before a later
-step such as gpiochip_setup_dev() fails.  On failure, lpi_pinctrl_probe()
-jumps to err_pinctrl without putting the reference, and
-lpi_pinctrl_remove() is not invoked.
-
-Because pm_runtime_reinit() does not reset dev->power.usage_count, the
-leaked reference persists across subsequent re-probes and keeps the
-device from runtime suspending.  Releasing the reference via
-devm_add_action_or_reset() registered right after
-devm_pm_runtime_enable() would handle probe failures automatically.
-
-[ ... ]
-
-> @@ -672,6 +692,9 @@ void lpi_pinctrl_remove(struct platform_device *pdev)
->  	struct lpi_pinctrl *pctrl =3D platform_get_drvdata(pdev);
->  	int i;
-> =20
-> +	if (pctrl->pins_in_use)
-> +		pm_runtime_put_noidle(pctrl->dev);
-> +
->  	mutex_destroy(&pctrl->lock);
-> =20
->  	for (i =3D 0; i < pctrl->data->npins; i++)
-
-[Severity: Medium]
-Can lpi_pinctrl_remove() race with lpi_pinctrl_hold() on
-pctrl->pins_in_use and leak the runtime PM reference?
-
-__device_release_driver() calls device_remove() before
-device_unbind_cleanup() unregisters the devm-managed gpiochip and
-pinctrl devices, and lpi_pinctrl_remove() reads pctrl->pins_in_use
-without holding pctrl->lock:
-
-CPU0                                CPU1
-__device_release_driver()
-  lpi_pinctrl_remove()
-    pctrl->pins_in_use is false
-                                    lpi_config_set()
-                                      mutex_lock(&pctrl->lock)
-                                      lpi_pinctrl_hold()
-                                        pm_runtime_get_noresume()
-                                        pctrl->pins_in_use =3D true  <-- le=
-ak
-  device_unbind_cleanup()
-    devres_release_all()
-
-In addition to the data race on pctrl->pins_in_use, the reference taken
-on CPU1 is never dropped and survives pm_runtime_reinit() across
-rebinds.  Moving the release into a devm_add_action_or_reset() callback
-registered before devm_pinctrl_register() ensures it runs only after
-gpiochip_remove() and pinctrl_unregister() have finished.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217034527.2591=
-13-1-shengchao.guo@oss.qualcomm.com?part=3D1
+-- 
+viresh
