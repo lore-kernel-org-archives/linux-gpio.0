@@ -1,58 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.73
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797492097;
-	b=NXYvk1T3udO8ORL++F4woembpkoFsDUXe8QptpuKx5jSIElvY9W+cf5nVHIJI1Yyybzh
-	 6rALGKU0DtpI/de6X61ycXWc3FWE+kqKSqEYEtjwRmULKHPVnF0V2bQ2PE/8oZHAffc5s
-	 wzWT5h3kDXdl8N233w2BAckRcuuhoOMhVkIL86V2iIz68BuHonvr8uYwscDQcorRe98ji
-	 /SV5NgRwAmpH6MabBFTp9z92nUkHmaSVzzqeTMwWre8dKzLrZFOMdLaXbBQIeNwT/21UB
-	 6zWFcW1kG0edv01fubH4JLsR6mDxUbE8OycRmCWzMbZXfSEN2xxFJhUfpWtE7vByGqg==
+	t=1797492342;
+	b=BSwQ8vSkn8oZ1aojl6O3g+e3k9VYoiyJ8d8UzpecCZ31ZOdCWAEOZ82Rdv4wTzmlTO0S
+	 sqx/ikJURsASn/5/cKJhEN4PsgNE5WkIMOADtwvPLe5arRWDos/zJIXEBQxfFoXahB3Mt
+	 SUa/aS8l5N56MP+NjkJHqPp5puX3F+fDU540lvCa4wae2ftaQN+d1F+/du0cYUy4WkLSp
+	 sVzjlzZvoZcMBxmkPANRBini4nB9otZzdmIEimuD6pkrdtt0csgWgQfqtjt1aOTrjDSXp
+	 PNsLupkedkCPG5teYfFbHBXISZZ9xenomPg36qmYa2oMkwalJwIqWo7fpIz403n57nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797492097;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=pwhdZQK6zjuspXVCyPkN1AJe2vFyZMLreaxAoqBRFZc=;
-	b=fwTsudZyK/++0vxfd/trS9NDKlq7o9DHS1m2lUtxbbWZ6wWRPZz+p8sND3L+eb4rvto/
-	 2C4YbYvqnOyXX87XVpSMHQAtFvg4R3tjSx0AksWp3MuBE61CMDiPuMMLdkGfHcNxVykCg
-	 v13e1MnCuCT4E6+lR8F9OnsH7dt5khZPBavEqTJb6binkTti6AoSqQ5PVleADVrv1aKaa
-	 Bx5lMTqdSYy9DyOnR093UK0U8C/ZHAD2V9FVBrc8qsRsmCPtyXsSRm6I9+v7AQvVOjPHZ
-	 mSZM2Zx6XIJcFf2Zaqzqh1XD4UPgEdR2Sj/+hk8omnLt/3nBTXSxD+6tpZBDR7w4yGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797492342;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=4OymOGnVcmUFtXBroUjlhn0B2b11ugPWFRcliMgChH4=;
+	b=YNKABa0nFijXscErhthCWB7G57N7Dtf4w8uyar4glQGfuuhwk/KsOfzXBGCl2Q2MnH/9
+	 I0Dvs233vIMj1hEzf7MDZmsXKEySYDxh2QfypI9mA2qZ9NFCKHqsXv+P8xAv/jkmyonLi
+	 1EMy/daNnO3gOvKCFQpreKGYxYZjylxJY3T/izXPKkWcLGmDMrDBsrrxrd6rytE91kiFS
+	 rOnuruCk6STQ1n1rCPJqMK5VAsNUspenuEhCK9/n8w6WNhbFU4wmMy7NcuSyHzCCToRqi
+	 xF3/CB/3fojal/30R2wiPFZ3aX3e5niYtdthZLnuITZ+/yN3GPqc9J4Sth92ydG6rdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=aosRFbNK;
-	arc=none smtp.remote-ip=115.124.28.73
-Received: from out28-73.mail.aliyun.com (out28-73.mail.aliyun.com [115.124.28.73])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=VDl1yvRC;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B9F9606A6AA;
-	Thu, 17 Dec 2026 07:21:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B9F9606A6AA
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB5F1606A31D
+	for <linux-gpio@vger.kernel.org>; Thu, 17 Dec 2026 07:25:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB5F1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=aosRFbNK
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1797492086; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=pwhdZQK6zjuspXVCyPkN1AJe2vFyZMLreaxAoqBRFZc=;
-	b=aosRFbNKlGHMbKAkF1NKe65kQb3hl5sO3XG8Cy759tpVjO2cfWwfFnxMA9SErWSnTfNH/ZD9lgTETboprpFXYqD0q7Ol1eQflkgC4yiCpo5TeX/jTmJPhFGFynZ3ZvJEQDSh1fXqgJA1enmolNwR203cUjoCbKrbdChFXYpleAA=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07718883|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.00196484-0.00120315-0.996832;FP=8754432518882215591|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034254;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kPxVAYY_1797492085;
-Received: from localhost(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kPxVAYY_1797492085 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Thu, 17 Dec 2026 15:21:25 +0800
-From: Guo Zihao <guozh23@xiaopeng.com>
-To: Emil Renner Berthing <kernel@esmil.dk>,
-	Hal Feng <hal.feng@starfivetech.com>,
-	Linus Walleij <linusw@kernel.org>
-Cc: linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] pinctrl: starfive: check the pins of a group against the pin space
-Date: Thu, 17 Dec 2026 15:21:25 +0800
-Message-ID: <20261217072125.2323284-1-guozh23@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=VDl1yvRC
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f53e3f1f92so3344145ad.2
+        for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 23:25:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797492341; x=1798097141; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=4OymOGnVcmUFtXBroUjlhn0B2b11ugPWFRcliMgChH4=;
+        b=VDl1yvRCqdL4LMrEGkVTBWCad3q+WgWzTM1RgZJcUrVFVwYBpndEbyT8jOxnGXAVnS
+         +FCkdBsDZVCE/H7PuFJKEcEVLJPlz+rDxPFP7Mq0klACpbvMEM25J2BTVsEmRpyMRFNW
+         UD6I/FxTi8DMth5iLOp+gqeU7G9PERMKit1fxmS1mQ5wigH5kiE63utNMgwDidvS7l68
+         L5wrvRmgszdqo3DBKxVTpTGe8TFwT+xRpYtFZb4UiOZ5OtTTQzSOeOgIg0XIU1DvcC2E
+         JPg73EoP+d9fNsbyxS7pHcKNIQp+sQUW13ewR8OEVkYkHw8iNbPb+sGzKQq70Vx872LO
+         GTLA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797492341; x=1798097141;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4OymOGnVcmUFtXBroUjlhn0B2b11ugPWFRcliMgChH4=;
+        b=0BXjK9bxbLusUvfMCc6KiARog2UgH4JDRRtxV/aijj95cRU5Fj9ETcTVY12RkK+ZZI
+         sGNoc3HAFRv2M5RlvvVMVeFkGY6wAhaD33VB4lGMyP0F+SUkra/SpeGPc5S6PxVLhYK9
+         t7rdV/yE1kUsV+1k5xA5qK90QdtEHe8HwKTIMqOugK6RtCDFk+IK0sXd2S9pLlyxSbIL
+         SJ4tS7xj04n497Ul01S+cRaIxwbGI27az0h4WRBHqRTNO7oGrPuBxwbEed78bKKup5/v
+         ZP1MjmUEymcjQyhGytN9UVslEvXY1794qQgyRMO2PQEV/qTXgXqa2Ai+fymvf9Opspds
+         Q80w==
+X-Forwarded-Encrypted: i=1; AL+hErHOW4QERpZKpIU23Dvp5W2GrkWs4cfDkQyKLJj7Cvk85pIauoApARWbUschSd5cFD0x3CbUGD46lEgF@vger.kernel.org
+X-Gm-Message-State: AB4q+uE3qo+mbds8uz3iuvJICv8xvBpmNNGnFQXwoYpyVSPoN+b3lcwv
+	51sIF/KK2cBQdDaLOeL6D5a45VjBHxDaoahd7G3bmzVlcr6UeuUOf3+sgcy6h8rPz1g=
+X-Gm-Gg: AZFdTZdXUWrByDhtbDaJsBbhbswut/Tw0XhwSfnZgb95XM/tuyFnVqpiiJaKG3ZVPVs
+	tEjyv1dbTWqfk8ehV7aYpRd6282rsqPFaT6uVE7Pe30eYTf8r1vfr4Zr6MwxJGXXy++mAYnXFhe
+	s6jVL0XHyswmMsugORYpNVHJ2PO2U8b5MinG9P+umBhd/sSluoXTIiMMRPkc1nPeKpiArRia6S2
+	P6b5RJLiscR/2o4VRnTY/x+EgYqyWQoTHB6vXD80EhxltDx5AgZLqxo2/GxJyXMqiim+m/4g4jO
+	FuKrCiPRRiAqZ9zebiLeSynUrXjWgSTC+v3TrerKQvgZIlzCiv/DJAOlg4trf20MgM65M0ZsiFC
+	ea6w2fJJAH9T0J2Whn2aQ7qqIokPhorMij/BMIqCgs2N2sLNrBpbGaFGhKNOh5oaF1aQCfR/gUK
+	+gtYHxBm404kfg7hJRahPG+amUta9Pq4YDqXK2+1/be6+0Y/2YvbYko6aZPsFffOMdFzqTECLjH
+	0s4+lq7Bdy5YcA2jC8rnDQ0hYyLTRgeMKqsUxe6nfNflUjp5mecRKvl9PoEt88ulD8C7iMbu3XT
+	on28FBBNZBV8JA/VzkElDa0QF0AUscvhmQHRcCBjUeGGObZvbkGK3esiZurQKj0zBytxDs5o
+X-Received: by 2002:a17:902:e551:b0:2f5:319:a2e5 with SMTP id d9443c01a7336-2f548fef06amr9832605ad.62.1797492340742;
+        Wed, 16 Dec 2026 23:25:40 -0800 (PST)
+Received: from localhost ([122.172.83.31])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509b9cac2sm66336505ad.50.2026.12.16.23.25.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 23:25:39 -0800 (PST)
+Date: Thu, 17 Dec 2026 12:55:37 +0530
+From: Viresh Kumar <viresh.kumar@linaro.org>
+To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Cc: Linus Walleij <linus.walleij@linaro.org>,
+	Kent Gibson <warthog618@gmail.com>,
+	Vincent Fazio <vfazio@xes-inc.com>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Erik Wierich <erik@riscstar.com>, linux-gpio@vger.kernel.org,
+	brgl@kernel.org
+Subject: Re: [PATCH libgpiod 03/10] build: make Rust bindings depend on the
+ test suite
+Message-ID: <ayOOcYc3Eqfersog@vireshk-B250M-D3H>
+References: <20261216-build-opts-fixes-v1-0-855d88809c14@oss.qualcomm.com>
+ <20261216-build-opts-fixes-v1-3-855d88809c14@oss.qualcomm.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -62,62 +102,34 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216-build-opts-fixes-v1-3-855d88809c14@oss.qualcomm.com>
 
-starfive_dt_node_to_map() reads the pins of a group straight from the
-device tree:
+On 16-12-26, 15:34, Bartosz Golaszewski wrote:
+> The Rust workspace contains the gpiosim-sys crate which links against
+> libgpiosim and bindings/rust/meson.build passes the location of its
+> static archive to cargo. libgpiosim is only built as part of the test
+> suite though so enabling Rust bindings without the tests breaks the
+> configuration step:
+> 
+>   $ meson setup build -Dbindings-rust=enabled -Dtests=disabled
+>   bindings/rust/meson.build:6:47: ERROR: Unknown variable "libgpiosim_static".
+> 
+> The same happens with the default -Dtests=auto if any of the test
+> dependencies is missing.
+> 
+> Make the bindings-rust feature require the tests to be enabled: an
+> explicit -Dbindings-rust=enabled fails with a meaningful message and
+> 'auto' gets disabled.
+> 
+> Fixes: 97bab4cc87dd ("build: replace autotools with meson & ninja")
+> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> ---
+>  meson.build | 4 ++++
+>  1 file changed, 4 insertions(+)
 
-    for (i = 0; i < npins; i++) {
-            ret = of_property_read_u32_index(child, "pins", i, &v);
-            if (ret)
-                    goto free_map;
-            pins[i] = v;
-    }
+Reviewed-by: Viresh Kumar <viresh.kumar@linaro.org>
 
-The number is recorded as a pin of the controller without being compared
-against the pins that the controller describes, and the pin is later used
-to address the pad control register:
-
-    void __iomem *reg = sfp->padctl + 4 * (pin / 2);
-
-A group that names a pin beyond the last one therefore makes the pad
-control helper address a register that belongs to no pad, and for a large
-enough pin, memory outside the register window.
-
-Reject such a group while the map is built.
-
-A userspace copy of starfive_dt_node_to_map() and the group config path,
-given a group naming pin 2048 on the 4096-byte padctl window, is reported
-by AddressSanitizer:
-
-  ERROR: AddressSanitizer: heap-buffer-overflow
-  READ of size 4
-  0 bytes to the right of 4096-byte region
-
-Fixes: ec648f6b7686 ("pinctrl: starfive: Add pinctrl driver for StarFive SoCs")
-Cc: stable@vger.kernel.org
-Reviewed-by: Liu Chao <liuc63@xiaopeng.com>
-Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
----
- drivers/pinctrl/starfive/pinctrl-starfive-jh7100.c | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/drivers/pinctrl/starfive/pinctrl-starfive-jh7100.c b/drivers/pinctrl/starfive/pinctrl-starfive-jh7100.c
-index 37da176cad49..f941d3750675 100644
---- a/drivers/pinctrl/starfive/pinctrl-starfive-jh7100.c
-+++ b/drivers/pinctrl/starfive/pinctrl-starfive-jh7100.c
-@@ -577,6 +577,11 @@ static int starfive_dt_node_to_map(struct pinctrl_dev *pctldev,
- 				ret = of_property_read_u32_index(child, "pins", i, &v);
- 				if (ret)
- 					goto free_map;
-+				if (v >= pctldev->desc->npins) {
-+					dev_err(dev, "pin %u is out of range\n", v);
-+					ret = -EINVAL;
-+					goto free_map;
-+				}
- 				pins[i] = v;
- 			}
- 		} else {
 -- 
-2.50.1
-
+viresh
