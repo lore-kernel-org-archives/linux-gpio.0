@@ -1,91 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797485217;
-	b=PfQAHOsSF70LqNdBVOCudHLNQkWIL+AMtxSeMom3eKyNxPUZcBUDoExOkGFyv2YqhLkt
-	 Kjsz7+gTmeXybx19LQI5yadBEjfFtd9C1plZkWsnSjI2fnFvL4QIkufDCbepkgqES6tuI
-	 xyAamRQfZVYRpHPCmxJoZehe5WRcWvit48a6RASVs9HzQF5JPxICuU6Q2PA5dNCmqlGO4
-	 otmaEtdcD8Y23/l2a475kmt2mBZToZSRyY2q89Dq+6Qplk8CZCQB+94G5IcRpmT2oQfOO
-	 tbc0Q9GSe8k+XiY+pcoLZf1jrYu9pokFvoccPBwp3UOkbXga+Tbo13SdgU22aVj6IBQ==
+	t=1797485355;
+	b=CWRN14s7A9k8RUe5LYErixvkZ3agjgWgvrjicd6X/kxqMOeK7siIbKJE0Uen2cmhlRvB
+	 3qhj/7xbrgpkQJzUFlZI+GKz3PF0GJe9rj1Kk66QLLUBhsBhN35jRpQD17XKLOkBWI8ks
+	 k1DOixaHuviGcLx05UJ4GJSRpuNChfuieh/3oFk3q+d+2KeaS56QJhCTvDIzZb2Sc2Ujl
+	 LXtxIAN0JVrnkrQYTRtZzPoDy/dZDVh4EEWetgFKyoXJRQLd5Mn3HB6dcV/PDIyNrcr12
+	 uzq84rALNjjuh9cA/+SF7fV8tIGtIhRW7XrjENpgFFQEbKOkOi/i2ipZKLpUqoaMxNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797485217;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=50d5YZbbncKpfzNMYn4d6OYNpqA8CE3vzrpm+BMaukU=;
-	b=1pEtjXfBAc1HU74Mrh8ErrZ1cf5ibNcfhjHNvbRp4R6dkW+W1ywWeIgDhwykYXufI8a7
-	 myAdZ8BNGIr00gUAL3eLZa0OMhhHZf7HB8jazSeN2kDgRiEk7Qd/wDiReU8YP2sNbTybK
-	 pfFK8vm0/9rZgDxq7va5MvtkpKsQclb/fQvEIpRgwGcQ3gUjYrTm0NmxwA7hZF10QqVMZ
-	 LfPLtnBqFTeG+QyXcVt+uiMKk8aZKiNUrvBirxw/O9fofVPv5kulC0BZJUiKXSyl5ank1
-	 EHg8N9m8EIUX9gMXLpZEs4TgkGx2urnBzlNzomP7sofXR7Gwle2SIyvB5VHOIaRLYfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797485355;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=9YKibQet0fujaig8GNlYVS7Na1oM71Si3QXCvTBsIN4=;
+	b=z56lNqHYySVeLqj1hsT+U2WKaAKNer52cl2IrBr39b7WuL2EyDvZOuEF0HsgpWOZEPpZ
+	 qYL8VTqwASeJZNEpWmi7t+at3x4OiEn5+SdJ+gtXMpWaGf87Va0iSl4C00mWRh3MERTXn
+	 csUsgT6HeLVNSoLUoBQTwM4LUpfgf7csnGIUdnSej33c1xR24gxovJ1wvUIk6SAt/VuIr
+	 v37tgTLEhYZ2mDi7f9gWRVJNe2ULequ6cIMvQFUMWY2R/GJSxYK/+P1nBxjhKAfaM3mQ3
+	 oYQ2CfzQaJ2rhkbN/p6Ps5yHE1wvccg2N8N3cd8dAbjFSlEQXvrM362rx1kQpqlURnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ROid5g+i;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WZMv/wTr";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24384606A31D
-	for <linux-gpio@vger.kernel.org>; Thu, 17 Dec 2026 05:26:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24384606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4031A606A320;
+	Thu, 17 Dec 2026 05:29:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ROid5g+i
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b532dfb874so231360a91.3
-        for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 21:26:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797485216; x=1798090016; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=50d5YZbbncKpfzNMYn4d6OYNpqA8CE3vzrpm+BMaukU=;
-        b=ROid5g+iSwpk9CbeMFXXm83NYrJTHvRGZEgc9oNeszIrCuVEyeZBOFYcCswA7PxkSN
-         USt+HkdCjvteAcEigGHcJf5hnBpA+Ftv7ckmvKmjB4NwWzE8GC8IbncUvsbq0G6Ykw4d
-         SCZyNGeTGkKBACAdjS0z9BF1rm9gegCcayNDh6XmXyJkrlfD5WoRh8k8M9ooBB92pnxX
-         uARHYwaQr67mZTnn5hoq+Qgvwg7/L0j0toOPIVz1eGn6nOwjSN2pK7GYPVKQHSUK1Vfc
-         k95iVyC9SEIRGQON0AEb1ZGQ184Mr21seBBIh5ZZMSF6B94g0uNYmIy9ChPAW7Vtm+8u
-         CqPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797485216; x=1798090016;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=50d5YZbbncKpfzNMYn4d6OYNpqA8CE3vzrpm+BMaukU=;
-        b=t80mqYzNZgMgRIEXTtn7fNLYDVl+fpUD4oIjbDJjAnvuD6OfhwgGyd03xRxf5EErBZ
-         udFcSJy+9J7RfJ6SgfnFrj+tvIjBorxkk7OMpdptCBmt8RRkIMD3nrFOH+iUeKyFCcow
-         yNJpFmo6czTSBYTklrOOwCOEXFU5A6FLyGDrsPyJgFwG0HKH6Ik+Q0+XU5sOGS7DCZou
-         6Ng4xMQtSJDNKEr78wtTSgr+2ixkT/3HERRngQOVsngPpwSmNudVjET/YPvgT2V+VhY1
-         gR8nCNO7oH8pNzvoP7itrpdTwuHx9UZNFXz+8atkKzNoIUf8bKE+6FROgTbp8J9VnAcJ
-         KU5w==
-X-Gm-Message-State: AB4q+uGaFb3KLSYf3Uslp3MW5dpRmAuDoWMonyyxQvygKrEfvPRSlSNo
-	BGBjETfs3dWJKx8niRKqm58uJtx3erfjlayDpZ7UrbZgQtTNnWhl3I8Lg9tmHw==
-X-Gm-Gg: AZFdTZdUWV0abmqfsU1CTDzRrFSnf6fK+KyOcH8fS501UfRyRvbCsJz8Pkd9qo/fzRz
-	VZCQpBrtYIv2CNhuXbbUCZ9xFxZKF6DMKX58me9yXJMVRDYctTxg+dJb3Kid4ul5zMdQwmDPOMU
-	/JOXeOMUyvaECunkiFFAYBO+AGkbEgT8w47eVXqmVILSkOpr7blOZB9zOlOrNIRcQ3MBbA/qe42
-	CUNbAJojsA7zZcN6pZXxNx9XFY/ZcPhEGF+a0rQhD4xj7zpkeQkTjKJ7YLPJP/n3YAnkqq53D+S
-	MGsigpmSi2U6XhhSs6ZRwCRBkM4readHh9gLmn4kjCVPS2FtWQkzcbYD28sz9ZK7vizBY7eNAJu
-	nphbw3cAXqr+CuqyQpF+ETkV+r6Z30O+J2TJznhiD3M8DKy8FM5UAPZiBxsbF/sgrEvuqR20hGG
-	DKvLSEPmO9m5hxdqpSAw10I4JlCCoYB6jJgIEiMmMv6V/p9Y0Blfo9y6xNSZEgGS0eygRDr3xAB
-	uMnbYJKzQfcz4hmXKfkXLUYILmtpx+W7kMuydjxP45Rz+ek0gmgKrKZL99Asvr1BHvtUfq5OQAC
-	sJVeRk3+mVy5aPRCgKobknfSzJQQRczxHDtNj0WOtEHb0Xx3b5VqJ/tGV3cYhsY2nDn6Rl8zJJA
-	eL8snUfmDK4DKLea3Z+PgIAxwy5NWHALvQ5Q1xeWNFBPbYcBDeUX3B7eYlT0zFxQV93Lz1VLjUk
-	jCQiqnKZzrYG5O3nKxP4rz/tj0ZJXDEAYYKQoizzl1YYl6axH5xNZNl/7vxDM=
-X-Received: by 2002:a17:90b:55ce:b0:3b5:a3:442a with SMTP id 98e67ed59e1d1-3b9702534d2mr579266a91.40.1797485216259;
-        Wed, 16 Dec 2026 21:26:56 -0800 (PST)
-Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b950d5bc7csm7626435a91.10.2026.12.16.21.26.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 21:26:55 -0800 (PST)
-From: Rosen Penev <rosenp@gmail.com>
-To: linux-gpio@vger.kernel.org
-Cc: Bamvor Jian Zhang <bamv2005@gmail.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>
-Subject: [PATCH v2] gpio: mockup: allocate lines with main struct
-Date: Wed, 16 Dec 2026 21:26:54 -0800
-Message-ID: <20261217052654.851929-1-rosenp@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WZMv/wTr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A73991F0156B;
+	Thu, 17 Dec 2026 05:29:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797485354;
+	bh=9YKibQet0fujaig8GNlYVS7Na1oM71Si3QXCvTBsIN4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=WZMv/wTrn9xCKoo772DPnl5aJPBZRmxiYrjN+1m/8BuJ6sFgZVkKn1/kPU0rvzUsN
+	 2br5G7CK920NtnwOw4Ty4YjiT9KAcHq0gfrLt5TMj+Bs3InBHxHUAyyUVljzydY/YZ
+	 06BZflfYVA0zedXkM/MPVqP7+ArRyBx8KkM6bsPuryeodRVHfojvyRXuRPPG+THcAx
+	 eX79Rvh8E5sT5SXhVdWR+w5rvQOgJlyAqBVj9Z0hQfrG3YJZQd5DHLdPxfua1Eromq
+	 gPGEfS4r5zAEV8gMcEJlL2CwUgxf9oQto93Xjv8Pn2+xDXu5T1xAoJgcz8YFW+p6wC
+	 roMSjooMjiO/Q==
+Message-ID: <sashiko-outbox-274508@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/3] dt-bindings: pinctrl: add MediaTek MT6835 pin
+ controller
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Haipeng Lin" <jimmie.lin@gmail.com>
+Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261217-mt6835-pinctrl-v1-1-d20dbbb65f03@gmail.com>
+References: <20261217-mt6835-pinctrl-v1-0-d20dbbb65f03@gmail.com>
+ <20261217-mt6835-pinctrl-v1-1-d20dbbb65f03@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -95,52 +61,49 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 17 Dec 2026 05:29:14 +0000
 
-Remove no longer needed devm_kzalloc_objs() to simplify allocation.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: pinctrl: stale reference and redundant text in
+  #gpio-cells
+--
 
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
----
- v2: use devm_kzalloc_flex() and remove counting variable.
- drivers/gpio/gpio-mockup.c | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+commit 71b4024146d508f6d6748e605b0e6aa3f13bfd55
+Author: Haipeng Lin <jimmie.lin@gmail.com>
 
-diff --git a/drivers/gpio/gpio-mockup.c b/drivers/gpio/gpio-mockup.c
-index a53d9379d4a5..50d0957c96a2 100644
---- a/drivers/gpio/gpio-mockup.c
-+++ b/drivers/gpio/gpio-mockup.c
-@@ -52,10 +52,10 @@ struct gpio_mockup_line_status {
- 
- struct gpio_mockup_chip {
- 	struct gpio_chip gc;
--	struct gpio_mockup_line_status *lines;
- 	struct irq_domain *irq_sim_domain;
- 	struct dentry *dbg_dir;
- 	struct mutex lock;
-+	struct gpio_mockup_line_status lines[];
- };
- 
- struct gpio_mockup_dbgfs_private {
-@@ -436,7 +436,7 @@ static int gpio_mockup_probe(struct platform_device *pdev)
- 	if (rv)
- 		name = dev_name(dev);
- 
--	chip = devm_kzalloc_obj(dev, *chip);
-+	chip = devm_kzalloc_flex(dev, *chip, lines, ngpio);
- 	if (!chip)
- 		return -ENOMEM;
- 
-@@ -460,10 +460,6 @@ static int gpio_mockup_probe(struct platform_device *pdev)
- 	gc->request = gpio_mockup_request;
- 	gc->free = gpio_mockup_free;
- 
--	chip->lines = devm_kzalloc_objs(dev, *chip->lines, gc->ngpio);
--	if (!chip->lines)
--		return -ENOMEM;
--
- 	for (i = 0; i < gc->ngpio; i++)
- 		chip->lines[i].dir = GPIO_LINE_DIRECTION_IN;
- 
--- 
-2.56.1
+dt-bindings: pinctrl: add MediaTek MT6835 pin controller
 
+This commit adds the devicetree binding schema for the MediaTek MT6835 pin
+controller.
+
+> diff --git a/Documentation/devicetree/bindings/pinctrl/mediatek,mt6835-pi=
+nctrl.yaml b/Documentation/devicetree/bindings/pinctrl/mediatek,mt6835-pinc=
+trl.yaml
+> new file mode 100644
+> index 0000000000000..3488cc9cdb1fa
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/pinctrl/mediatek,mt6835-pinctrl.y=
+aml
+> @@ -0,0 +1,199 @@
+
+[ ... ]
+
+> +  '#gpio-cells':
+> +    description:
+> +      Number of cells in GPIO specifier. Since the generic GPIO binding =
+is used,
+> +      the amount of cells must be specified as 2. See the below mentione=
+d gpio
+> +      binding representation for description of particular cells.
+> +    const: 2
+
+[Severity: Low]
+Can this description be dropped?  It restates the const: 2 constraint and
+points to a gpio binding representation section below that does not exist in
+this file.  Recent sibling bindings such as mediatek,mt6858-pinctrl.yaml
+define '#gpio-cells' with just const: 2.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-mt6835-pin=
+ctrl-v1-0-d20dbbb65f03@gmail.com?part=3D1
