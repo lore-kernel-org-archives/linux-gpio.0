@@ -1,98 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797492342;
-	b=BSwQ8vSkn8oZ1aojl6O3g+e3k9VYoiyJ8d8UzpecCZ31ZOdCWAEOZ82Rdv4wTzmlTO0S
-	 sqx/ikJURsASn/5/cKJhEN4PsgNE5WkIMOADtwvPLe5arRWDos/zJIXEBQxfFoXahB3Mt
-	 SUa/aS8l5N56MP+NjkJHqPp5puX3F+fDU540lvCa4wae2ftaQN+d1F+/du0cYUy4WkLSp
-	 sVzjlzZvoZcMBxmkPANRBini4nB9otZzdmIEimuD6pkrdtt0csgWgQfqtjt1aOTrjDSXp
-	 PNsLupkedkCPG5teYfFbHBXISZZ9xenomPg36qmYa2oMkwalJwIqWo7fpIz403n57nw==
+	t=1797492377;
+	b=A2x3A9iScDiMSr16miDH44ioPRIvALa4aPb+fJGxyje7L6FlBka4bdY6y9MCWr9UQy13
+	 qaYGdHnW2F1VM6YmuwzJPr9Ex41vFAO6OuMgKnDvJnvKtSdNzCQ36pMDFtQv8rxmrKCSR
+	 bciTbOBP1gDqvAhLWOLsi3QFUPeav3NXyFelA4FcMUA46CrOrLNsRNy7wXk9VQtkFr7Xh
+	 EIeutja6vMATW1Qwn+M1E/72ExGwNP7tgv0txN+lYIMd/wYofuBZO+lMcAKlTZmUVzJt4
+	 bQb8m1pgZqsGhIO0w/7KUzdkH1KrT7LUo7KwbrcgP271gWI4bpjWrudHN35OV6lmHJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797492342;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=4OymOGnVcmUFtXBroUjlhn0B2b11ugPWFRcliMgChH4=;
-	b=YNKABa0nFijXscErhthCWB7G57N7Dtf4w8uyar4glQGfuuhwk/KsOfzXBGCl2Q2MnH/9
-	 I0Dvs233vIMj1hEzf7MDZmsXKEySYDxh2QfypI9mA2qZ9NFCKHqsXv+P8xAv/jkmyonLi
-	 1EMy/daNnO3gOvKCFQpreKGYxYZjylxJY3T/izXPKkWcLGmDMrDBsrrxrd6rytE91kiFS
-	 rOnuruCk6STQ1n1rCPJqMK5VAsNUspenuEhCK9/n8w6WNhbFU4wmMy7NcuSyHzCCToRqi
-	 xF3/CB/3fojal/30R2wiPFZ3aX3e5niYtdthZLnuITZ+/yN3GPqc9J4Sth92ydG6rdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797492377;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Jo3tVF8WrPJeI5qPASndsluTdHhN7GMucxTU5a8cvcA=;
+	b=AEwW1Xq7IPdlO/SHVLdNaxOzdir1dXZhUtrL623TW6G5nX2ptX1O6/6LtDzSlk0B0byZ
+	 nqalR3zl2zebTjIi0lo//PUzHoJlFaCk+XaOghL448pVZcMo08A60v8uF5yIMTkLHmSfb
+	 Ej/kGyT4lNmHeg3W6tRRb2Umerfjuh2CmDcjw5V3XjdS6ajMI4M4bg8uScsuLEOIllpCE
+	 rcQaazmuTYVts4i8wSGcaot6q9PN2cX+p0/oUj+x2cv8D4QtuRMqk3iYN6xu3As/1i4yz
+	 Owi/li9tmEfL+chGgVBrOFmdRTISiWvuG6BdoOzoLCSG1xh+ckd26KHOxTN6b37sL+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=VDl1yvRC;
-	arc=none smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UiEuG7uc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB5F1606A31D
-	for <linux-gpio@vger.kernel.org>; Thu, 17 Dec 2026 07:25:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB5F1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EEF4606A31D;
+	Thu, 17 Dec 2026 07:26:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=VDl1yvRC
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f53e3f1f92so3344145ad.2
-        for <linux-gpio@vger.kernel.org>; Wed, 16 Dec 2026 23:25:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797492341; x=1798097141; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4OymOGnVcmUFtXBroUjlhn0B2b11ugPWFRcliMgChH4=;
-        b=VDl1yvRCqdL4LMrEGkVTBWCad3q+WgWzTM1RgZJcUrVFVwYBpndEbyT8jOxnGXAVnS
-         +FCkdBsDZVCE/H7PuFJKEcEVLJPlz+rDxPFP7Mq0klACpbvMEM25J2BTVsEmRpyMRFNW
-         UD6I/FxTi8DMth5iLOp+gqeU7G9PERMKit1fxmS1mQ5wigH5kiE63utNMgwDidvS7l68
-         L5wrvRmgszdqo3DBKxVTpTGe8TFwT+xRpYtFZb4UiOZ5OtTTQzSOeOgIg0XIU1DvcC2E
-         JPg73EoP+d9fNsbyxS7pHcKNIQp+sQUW13ewR8OEVkYkHw8iNbPb+sGzKQq70Vx872LO
-         GTLA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797492341; x=1798097141;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4OymOGnVcmUFtXBroUjlhn0B2b11ugPWFRcliMgChH4=;
-        b=0BXjK9bxbLusUvfMCc6KiARog2UgH4JDRRtxV/aijj95cRU5Fj9ETcTVY12RkK+ZZI
-         sGNoc3HAFRv2M5RlvvVMVeFkGY6wAhaD33VB4lGMyP0F+SUkra/SpeGPc5S6PxVLhYK9
-         t7rdV/yE1kUsV+1k5xA5qK90QdtEHe8HwKTIMqOugK6RtCDFk+IK0sXd2S9pLlyxSbIL
-         SJ4tS7xj04n497Ul01S+cRaIxwbGI27az0h4WRBHqRTNO7oGrPuBxwbEed78bKKup5/v
-         ZP1MjmUEymcjQyhGytN9UVslEvXY1794qQgyRMO2PQEV/qTXgXqa2Ai+fymvf9Opspds
-         Q80w==
-X-Forwarded-Encrypted: i=1; AL+hErHOW4QERpZKpIU23Dvp5W2GrkWs4cfDkQyKLJj7Cvk85pIauoApARWbUschSd5cFD0x3CbUGD46lEgF@vger.kernel.org
-X-Gm-Message-State: AB4q+uE3qo+mbds8uz3iuvJICv8xvBpmNNGnFQXwoYpyVSPoN+b3lcwv
-	51sIF/KK2cBQdDaLOeL6D5a45VjBHxDaoahd7G3bmzVlcr6UeuUOf3+sgcy6h8rPz1g=
-X-Gm-Gg: AZFdTZdXUWrByDhtbDaJsBbhbswut/Tw0XhwSfnZgb95XM/tuyFnVqpiiJaKG3ZVPVs
-	tEjyv1dbTWqfk8ehV7aYpRd6282rsqPFaT6uVE7Pe30eYTf8r1vfr4Zr6MwxJGXXy++mAYnXFhe
-	s6jVL0XHyswmMsugORYpNVHJ2PO2U8b5MinG9P+umBhd/sSluoXTIiMMRPkc1nPeKpiArRia6S2
-	P6b5RJLiscR/2o4VRnTY/x+EgYqyWQoTHB6vXD80EhxltDx5AgZLqxo2/GxJyXMqiim+m/4g4jO
-	FuKrCiPRRiAqZ9zebiLeSynUrXjWgSTC+v3TrerKQvgZIlzCiv/DJAOlg4trf20MgM65M0ZsiFC
-	ea6w2fJJAH9T0J2Whn2aQ7qqIokPhorMij/BMIqCgs2N2sLNrBpbGaFGhKNOh5oaF1aQCfR/gUK
-	+gtYHxBm404kfg7hJRahPG+amUta9Pq4YDqXK2+1/be6+0Y/2YvbYko6aZPsFffOMdFzqTECLjH
-	0s4+lq7Bdy5YcA2jC8rnDQ0hYyLTRgeMKqsUxe6nfNflUjp5mecRKvl9PoEt88ulD8C7iMbu3XT
-	on28FBBNZBV8JA/VzkElDa0QF0AUscvhmQHRcCBjUeGGObZvbkGK3esiZurQKj0zBytxDs5o
-X-Received: by 2002:a17:902:e551:b0:2f5:319:a2e5 with SMTP id d9443c01a7336-2f548fef06amr9832605ad.62.1797492340742;
-        Wed, 16 Dec 2026 23:25:40 -0800 (PST)
-Received: from localhost ([122.172.83.31])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509b9cac2sm66336505ad.50.2026.12.16.23.25.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 23:25:39 -0800 (PST)
-Date: Thu, 17 Dec 2026 12:55:37 +0530
-From: Viresh Kumar <viresh.kumar@linaro.org>
-To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: Linus Walleij <linus.walleij@linaro.org>,
-	Kent Gibson <warthog618@gmail.com>,
-	Vincent Fazio <vfazio@xes-inc.com>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Erik Wierich <erik@riscstar.com>, linux-gpio@vger.kernel.org,
-	brgl@kernel.org
-Subject: Re: [PATCH libgpiod 03/10] build: make Rust bindings depend on the
- test suite
-Message-ID: <ayOOcYc3Eqfersog@vireshk-B250M-D3H>
-References: <20261216-build-opts-fixes-v1-0-855d88809c14@oss.qualcomm.com>
- <20261216-build-opts-fixes-v1-3-855d88809c14@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UiEuG7uc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07E201F00936;
+	Thu, 17 Dec 2026 07:26:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797492376;
+	bh=Jo3tVF8WrPJeI5qPASndsluTdHhN7GMucxTU5a8cvcA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=UiEuG7ucXPPKq3uASBN8aNxsxNJz7dJX+CCu9DsRK/M+Il56KJYHE85GfGebPFJqw
+	 BcrSJWv0tOjxT/4JrhqNSLDpyeJzmFEmdh7JXt7V8Pn0a54czYEA/7MhHskNsQBUsA
+	 329mwv9D3DSVp1uJ2Wdn61pl3o+XfjbAbsHHE00l6F3pS/tGuvjaCaXmwqzcsri/MT
+	 KJ1iwtKp5Y46UXiivK4joyme2FZyGDtgDI/v3hrgA9F4EzggUJPjxNh8eJ5yyGenxo
+	 fP2tSSx9VQ9pZKAf/M0Ql4f04SAu9EyNob0OoHDU9u3HpJZeT80QNfy9C5k/UoHQai
+	 xyor9J1CJQl1w==
+Date: Thu, 17 Dec 2026 08:26:13 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+	Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Taniya Das <taniya.das@oss.qualcomm.com>, Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-phy@lists.infradead.org, 
+	linux-usb@vger.kernel.org, Peter Chen <peter.chen@kernel.org>
+Subject: Re: [PATCH v2 2/8] dt-bindings: clock: qcom,gcc-msm8974: allow a
+ power domain
+Message-ID: <20261217-outstanding-amphibian-wrasse-8fb685@quoll>
+References: <20261215-msm8974-usb-hsic-v2-0-f0ecf46d43bb@oss.qualcomm.com>
+ <20261215-msm8974-usb-hsic-v2-2-f0ecf46d43bb@oss.qualcomm.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -102,34 +66,24 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261216-build-opts-fixes-v1-3-855d88809c14@oss.qualcomm.com>
+In-Reply-To: <20261215-msm8974-usb-hsic-v2-2-f0ecf46d43bb@oss.qualcomm.com>
 
-On 16-12-26, 15:34, Bartosz Golaszewski wrote:
-> The Rust workspace contains the gpiosim-sys crate which links against
-> libgpiosim and bindings/rust/meson.build passes the location of its
-> static archive to cargo. libgpiosim is only built as part of the test
-> suite though so enabling Rust bindings without the tests breaks the
-> configuration step:
+On Tue, Dec 15, 2026 at 08:51:39PM +0200, Dmitry Baryshkov wrote:
+> The GDSCs of this clock controller sit in the VDDCX power domain:
+> consumers of the GDSCs express corner requirements (the HSIC USB
+> controller requires nominal or above) that must be translated into
+> CX votes. Allow describing the CX power domain on the clock
+> controller so the GDSCs become its subdomains.
 > 
->   $ meson setup build -Dbindings-rust=enabled -Dtests=disabled
->   bindings/rust/meson.build:6:47: ERROR: Unknown variable "libgpiosim_static".
-> 
-> The same happens with the default -Dtests=auto if any of the test
-> dependencies is missing.
-> 
-> Make the bindings-rust feature require the tests to be enabled: an
-> explicit -Dbindings-rust=enabled fails with a meaningful message and
-> 'auto' gets disabled.
-> 
-> Fixes: 97bab4cc87dd ("build: replace autotools with meson & ninja")
-> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 > ---
->  meson.build | 4 ++++
->  1 file changed, 4 insertions(+)
+>  Documentation/devicetree/bindings/clock/qcom,gcc-msm8974.yaml | 5 +++++
+>  1 file changed, 5 insertions(+)
 
-Reviewed-by: Viresh Kumar <viresh.kumar@linaro.org>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
--- 
-viresh
+Best regards,
+Krzysztof
+
