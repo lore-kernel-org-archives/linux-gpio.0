@@ -1,60 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588105;
-	b=XAyhhFYdXc6iRymi8l+8V5a8IoqkUUK6CD3ZrlqvF5vpbxeQ0IVUknkYKdlyR7dHJXWt
-	 vXqwmjAyf5EDebg+/OzxQwja5QIzAe3lEgNxBp/lVjmE7UjGrA8OxQEf/3DFRGw2KfCil
-	 ikmsQ1pzLkr7ocj+Wgy0c3ohBkZR8gqcdrUTzDZSXl1XDGEWs1bcCsUNgmnvsnWQTP1UL
-	 WtFbggWZxKxZL8fhD8jiy549VsRCevCfbVs1NgUNuKLULSAn2PYwyVr8vFZtaPy7k61M4
-	 p5MuIyhHmiYVZAo988remJJTB3OW1owjSygXIqJVQtmsC0iLXuR+Em6G64ZXr3TmApQ==
+	t=1797588681;
+	b=ZwP8b4bnpoGzyuW96dTG++ZbrAkYT210YuezoIGTDygM80/nY2jytONrwHmCZyVINu0u
+	 Wt1vwGqrHzbrLU+CZ7YDVl2/15dXdBcVyEKq43QSF1DsuuVny59FsBKi/Vz01SNyphaEp
+	 RVKw/3d3z/hzDzDG0jk20mqgSGW4Cninvf85Q8VKr2KF7iVrxJ2hjNgtLgTBRUGuCixMT
+	 m+ICHibiEeO6WUWnK0Ag1/OrT6B3pgzRLDv3vvBRsIM1SdkHlBq3esWHlvn/LFsQhROZ1
+	 oLqdIKDVaQL+VIwKxZl0mfnpYsTFBghobjB0G+OmjW/Gy1lSH20Ur5pDtJ/IDho4l1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588105;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=AlB5aIzh9Doxfscei+q+OImG1ElmP86SUXolwUVFuBU=;
-	b=4sajQ5LtlgOWctKqwg1Oanu5jPtLERs40FgBL3YAqIKxX8CTtGInOd5fnVGvIyGa5KdD
-	 w9R8z7O/rGQVBh/FEUYW6rgTPGM+1R/zGW66v3rwIUNXTGWdAFL2z0LasEr/NNR9W66OJ
-	 ofBdS1XrhH+qCTHpftJC6CKL+SiWkns5RsN2nCesHeQICcjpaccU0Toqyfz6J1SNeqFT6
-	 INcUI5NSldZ5FDSxzy7F0SAGbYg9xbkT8yTsimFMp+BSKDIWgbp/JvT1b5cpg3DoV+HAN
-	 fy+s7kvNy446D062BPkjfKbfwiEqXAzAHss/mPU/Mg/3F59K4GGtA7IdtXo65A3sncA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588681;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=1N2FC6tUAREK4xYcrBwS6lkdeJ22Z00cuc7TThNdA9Y=;
+	b=LbROdkPWCC7x/JIHa99xgi9+Fffxe/xIYQzzaMmGx5U3hRnJ9u2+/qC4h32buDbvq3Bs
+	 tpmoEf5LESNbawYjJZFdwIRg8FlgEPAq4C/usWKrNDQY9v/A8J7J5+bS5qFWHqDOVa+C+
+	 3dXeUUaiF0jfYSeWPygsf9eD0GWNOsqVMBoUW1lvqk8H/wTDtVf25CYX/5xEOC1dP/+m0
+	 IiuJPp8BdiAPk7M59bTXh9k+HEl9FR7affMun04dd+i1X7B3kUR9cQA2ff9r93JcrmA23
+	 EJbNhi8DjJcypH2QponEAJuXepcExWAD3K4Chwvpq0++wyNTSrx9cGAAJ20mU1AA+Vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b="qYEgNSQ/";
-	arc=none smtp.remote-ip=109.224.244.17
-Received: from mail-24417.protonmail.ch (mail-24417.protonmail.ch [109.224.244.17])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QS8akVLD;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=h06astQS;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0736606A32E;
-	Fri, 18 Dec 2026 10:01:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0736606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44A0460A2620
+	for <linux-gpio@vger.kernel.org>; Fri, 18 Dec 2026 10:11:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44A0460A2620
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=qYEgNSQ/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797588102; x=1797847302;
-	bh=AlB5aIzh9Doxfscei+q+OImG1ElmP86SUXolwUVFuBU=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=qYEgNSQ/Jjz7Jd1G/5e9PGrzx7TfPIl8bilDGNk3SdYI4HMHdDGC4wvt2LNm5nTpm
-	 pC2CVkatWsjv2DcXl4UyvKMfTttgM68lC7hj4vHC5HcOKMg5IVVJGozcXhuqw/UN9G
-	 nqIEG/Y6ncPop8JyS1Ixk7xS6EoYuOzab4EGx6cmxL8Rcio+vq3Qp95kodILzBJCO+
-	 Vc6i41Fu+Hdm5Orh0cAPYJOxnHAzZRp0x4py7Rc9Ms8CQoL3N8wTZMOIBZSdbsB+22
-	 gHNciOF76d3Z4CCoitcGb6bIaounZHg5bxIakrdxdzKo4M2790b7k+adzFdPy8TvTS
-	 XDjXd6eUAVAKg==
-Date: Fri, 18 Dec 2026 10:01:39 +0000
-To: venkat.yadlapati@yahoo.com
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Alexander Letuchiy <asalde.le1@gmail.com>, Sean Wang <sean.wang@kernel.org>, linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
-Subject: Re: [PATCH v2 3/3] pinctrl: mediatek: Add MT6983 pin controller driver
-Message-ID: <eW9bTjNiEGpn7ZOa0rVBfGUX5iS6jIlbFSBHKP5N4RFmW7l5og39QARRxYPqdY-N5LI5BaVb-mIlvdLly9HEoBuPot0jXod63XA8SmXqyGY=@protonmail.com>
-In-Reply-To: <20261213-aries-pinctrl-v2-3-73445c27e3f6@yahoo.com>
-References: <20261213-aries-pinctrl-v2-0-73445c27e3f6@yahoo.com> <20261213-aries-pinctrl-v2-3-73445c27e3f6@yahoo.com>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 74d1eb9f3c3a6c159f6d054748bb646226d68443
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QS8akVLD;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=h06astQS
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7PtRB2852081
+	for <linux-gpio@vger.kernel.org>; Fri, 18 Dec 2026 10:11:19 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=1N2FC6tUAREK4xYcrBwS6l
+	kdeJ22Z00cuc7TThNdA9Y=; b=QS8akVLDxTsMOzP4wQlRfEasrZ6lh+hwMYQwim
+	JVK1zelFf5dEshGisV+pLLE2yVneICy2JjulHJ8wLc/clHA1AfD6L7ztsxST5Xx5
+	Q5CehSPzJKbdSIve7vCNc/RaW9wl/qwDOOovZx3A5b5JVIXdiLL/25cfeBhPBvUd
+	T39Le1NKuDd2CloNyFQUVGTux1m16X0TojfyGOOeci0lozLNPs2lkh+05NgALCQS
+	nOq9M/j57B3b7LkJVpCdtCkH01k22eriKfK879xPPIjzgnBaiUADVstiNUcuQgZm
+	3npk0SF4tptyNu9LA2ceX7ARMqAEIkFa2ico/X6rexgAP+4w==
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyfb8w83-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-gpio@vger.kernel.org>; Fri, 18 Dec 2026 10:11:19 +0000 (GMT)
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93f2c0e6653so337949085a.1
+        for <linux-gpio@vger.kernel.org>; Fri, 18 Dec 2026 02:11:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797588679; x=1798193479; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=1N2FC6tUAREK4xYcrBwS6lkdeJ22Z00cuc7TThNdA9Y=;
+        b=h06astQSytU3JIcywJoSoGuqZ6RFsMHKPWNq/PUkkJUp8vRJMOfA5nWZo+fO97xPlq
+         Wk59SZRy4rCeaRpcmO5smeW+82ejv+bCSObBu8z1VaeNSNhONwKWv4c/WXdBWQH12t2O
+         0KzcczLo4pegG8cZwNdr1GYFA/hufiTu40CN7CMVuQFyLwYjviHt5Ql4GEUvIYcP13D3
+         LhptBlW4l/tRgLcbbf8mMeaVFEXZ0kNdRAumtXAZuETdIp9dYaGtjLY4godPDLzZAxbm
+         1+90QrMxjOGoz6PVYsOwDp0THMJtbXPs6Y92l8I6QUTF9rScU0fPFVLLmBTvO4XUKbXi
+         9YSA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797588679; x=1798193479;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=1N2FC6tUAREK4xYcrBwS6lkdeJ22Z00cuc7TThNdA9Y=;
+        b=UlQptgV+sP/bkBvSw9CGGCw6vBiPqLpDaVxrOL274d1HjcFzrwfPrVLiLeeYc58t6s
+         Vbd98icB+Xw+hqRY24YVBKl2jrzcMOto0PJargehk2nsQnvp6dVwPRFrMPad/I6uJoz1
+         wC34aLCFKBtjwTvGGIJlCK/lc7tyZkTbdY8FrwrLcPEETWO4D2+wiic802v+72zi58x4
+         UVg9f5na1tqXIKWLfMqmO0q85XbaaMJ0jJkG39b8aGbCwlCowcvmmPlShbK+DSzyHoSs
+         i/Ka7brShIne5feiwtTd6alhRymFQfKt7DQ/8A0DCnkU3rJVeYDUYK9JlZw7c4zqgxnJ
+         br5A==
+X-Forwarded-Encrypted: i=1; AL+hErGESJ3OxDyaK6cgwXRh7Ej/tnP/1EvgnJVvlNYs59KPFxwyqVBW1jkOiHZq73ukMThMwSvEIkPCHYKZ@vger.kernel.org
+X-Gm-Message-State: AB4q+uH53vHI/5KOwk4AZLVffcbjG/pMO9smAlxfkfTdqlCUUIcLyoZq
+	Nx+9WjZ7S5a7f208TpGvv5eMYdXL5GtWLBg4RZ6jQGvj2xSkAInV4wKZCE65w7S8uDuTgwETgRg
+	aVr/vkoN7zYMX5XDqifV8hvrU7D8pHSuZOrvUKUR8GwrnrQQGubXG1TRjQZcl9u8T
+X-Gm-Gg: AZFdTZdYe1VDSfPMJfb8QvOdoONUBAUIf8AFYZwm/PsWF+8u8mtxj4TKbfWzXhySlxE
+	XxXU462H8xZ0yBIBZvtT5LGhwcKuhMSDbOhTzwndRRsRa/hdl/QMNjYhgqbscytPuoRJT1tbSBD
+	ELLOf2fItsQ909D7Ucw/PhFgUbmpsxDiiWTT1ABBGm0t24GwIg7wJbB005SPOVeb7S9F8m5ovoc
+	W/bUjQGpzWQ5HCE1OA6pBw4FV8HPz8yKhqe2cLv6Ct+keb8hxqmNPZnHcyTcwkj8Up70dYonu3p
+	WXJKnZuJ5Oz6uAz02H7KwP7um6fTujyADjGPbLF8SttYGcCAk9e9QEFLsT0jay6I5IW7dyG/a4y
+	A1JJoddA5xwQEMIwKbpbe4bJPsTSQYRxCoiZGqhVhzWDkMezFVOf6Umcourg/rGHq1Ax7AawXL5
+	tOiPKUdemXeEFelMHMDlA5IOgWlBOk+HOEL3ce/qWdyETC76DcwAkOy1XTamwewsiklPtKoIjm+
+	Q==
+X-Received: by 2002:a05:620a:29cf:b0:949:7069:3fa6 with SMTP id af79cd13be357-94f1384b239mr922431485a.75.1797588678528;
+        Fri, 18 Dec 2026 02:11:18 -0800 (PST)
+X-Received: by 2002:a05:620a:29cf:b0:949:7069:3fa6 with SMTP id af79cd13be357-94f1384b239mr922427285a.75.1797588677979;
+        Fri, 18 Dec 2026 02:11:17 -0800 (PST)
+Received: from brgl-qcom.local (2a01cb1d00dc7e0089167b9b97a26c96.ipv6.abo.wanadoo.fr. [2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb7a0f44a1sm13191216f8f.16.2026.12.18.02.11.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 02:11:17 -0800 (PST)
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 11:11:12 +0100
+Subject: [PATCH v2] gpio: shared-proxy: make the module built-in if
+ building the onboard USB hub
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -64,83 +116,117 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-gpio-shared-proxy-kconfig-usb-onboard-v2-1-f0ded4d5c1dd@oss.qualcomm.com>
+X-B4-Tracking: v=1; b=H4sIAL8GJWsC/5WNQQ6CMBBFr0K6dgjTohBX3sOwKLSFRu1gRwiEc
+ HcrN3Dzk/cX722CbfSWxTXbRLSzZ08hgTxloht06C14k1jIQl5QIkI/egIedLQGxkjLCo+OgvM
+ 9TNwChZZ0NFAodcbayboqjUiuMVrnl6NzbxIPnj8U1yM74+/9tzAjICipFbqqLI1xN2LO35N+d
+ vR65WlEs+/7F3aXkojhAAAA
+X-Change-ID: 20261211-gpio-shared-proxy-kconfig-usb-onboard-033518f2874d
+To: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
+        Chen-Yu Tsai <wenst@chromium.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>, James Clark <jjc@jclark.com>,
+        Arnd Bergmann <arnd@arndb.de>, Will Deacon <will@kernel.org>,
+        Thorsten Leemhuis <regressions@leemhuis.info>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+        linux-gpio@vger.kernel.org, stable@vger.kernel.org,
+        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1938;
+ i=bartosz.golaszewski@oss.qualcomm.com; h=from:subject:message-id;
+ bh=2uZOujc2csyAfKnrAmxQNDnLMqoNaKg4SGcjRD9kuuY=;
+ b=owEBbQKS/ZANAwAKAQWdLsv/NoTDAcsmYgBrJQbE1dFwM1Y6+mOm8UjiFo1FUHGS+6eubBrFt
+ cdK8FqUl9WJAjMEAAEKAB0WIQSR5RMt5bVGHXuiZfwFnS7L/zaEwwUCayUGxAAKCRAFnS7L/zaE
+ w/6oEACA8TFbEajDTZHleHffSgGVB0+pHT2F6pJQ1wELKjGbe+IVmQp29I8umNGGx6ncme3QEsz
+ WB0h03ZnpiiqXUl6/RU55E7vLFRvX9Q5zJdAS97/NGhJqFqGxjoBbbzarNtzaSbvbogCovBztZG
+ idVM1AARwRytu5tk5YMZCEIwpmd5WiRmB6ZG1wrNkUuWZK8se9sHNYdcjAb9LNJEdW67QEsrmgG
+ ToAhM3svJ+av7WqclXLs+rTz/qRwNwiPOmPA3bglbR7Th3xYC5ZnNkELOua4tTRpZ6S+5HyeY6M
+ 0P19/rareUehyRap0QkqHaT2WkLKAYSc/QMQET2TlDp3YUG+d8WXpz4Q857BZjeF3d8wTp9fBCH
+ 9I6TPsXdkmeUKfuVQa3ejMPR4gHhUgiqXuWcK0jPM4CZ6InJJEl95cXbtGCOaCyNrgiMBNCFVth
+ gMDxaehrLaGq8CA6v00NlPld3ZFYy5+1j1a7x9M3lqaJEEJj6Um+XM6YTGsmFgLjpjgNF78tZR8
+ /eeROkO98DqaGyotlWLMVlYxySh/D6mzemZrNLwwDKaE7IlyGpcHvAvyr4rhPmvBtH+i67T498X
+ JNS2ogqLzVdpwg2DlyxIruDc/Hjh3UvEeRM5YnqTwV7+k5vD5vSWFVY4xvI5ocImKzOwE9Gwzq6
+ QmrsPqPAd2rGTMQ==
+X-Developer-Key: i=bartosz.golaszewski@oss.qualcomm.com; a=openpgp;
+ fpr=169DEB6C0BC3C46013D2C79F11A72EA01471D772
+X-Proofpoint-GUID: QUO81PDzXpMyFBqPgHTR-6WBJHkqAg3b
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0MCBTYWx0ZWRfXxR3LhqpTVWVS
+ ruUghls4LtdvXivS5Gy4mr5PLqGnK/C4zlrfRg4WtjuvO3GtQab6rdxQnQnHiVePmDTr4BMLuVS
+ QS1io22w+q82GqjqviUhbbAcEKr0wVM=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0MCBTYWx0ZWRfX6wwM5GZdozMd
+ LkCfdL5aGCdoIFDDXSOJbIDkuZELmKbHQD5hHH/3XDCKsEFY9/Es6Q2t+bWeNETL/6fmTBWzAPx
+ z9DaRhzQr5SaAdi0p2fHwc5iI0ZJ2mGOVibzHfvHauDftFvPgGEjO37QopPA0VvFM/VLf1SXeHY
+ FZ9FAyCrjnB6WxmkLBqUyNDq1PbnTV4FtQp3Kh6N9AUTBqv/TZIQo1HIE/qHjP3hd82ul6Fw+UJ
+ o1PJOdoz0UOSjI2icKg9AuAxi5MQ6PgZvAg3DgOqiEdk+sNO8kvzQCM4kBfje9tC4Y07TrZKZiq
+ kXd9L0FdMKSRUU3DEvdrAJ/q1qoCIYKcd8NNT1YpuudQ6ILBJemX+/DoH65+ELyzbgZ1JEaeT4f
+ 1IFxzhgi7NO0Tb278ise17k/YtJZ8QeMaWXH4yXf5zKQzQ9WxGfz2ZpmkFIKmFZZ/lX8EJEzhXH
+ RBdNPgl5tSCgKlJeOWQ==
+X-Authority-Analysis: v=2.4 cv=GuHXaU1C c=1 sm=1 tr=0 ts=6b2506c7 cx=c_pps
+ a=50t2pK5VMbmlHzFWWp8p/g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=VwQbUJbxAAAA:8
+ a=pGLkceISAAAA:8 a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=cm27Pg_UAAAA:8
+ a=bSWYRtQkPsN6Q-GNILYA:9 a=QEXdDO2ut3YA:10 a=IoWCM6iH3mJn3m4BftBB:22
+ a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-ORIG-GUID: QUO81PDzXpMyFBqPgHTR-6WBJHkqAg3b
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 suspectscore=0 phishscore=0 spamscore=0 bulkscore=0
+ priorityscore=1501 clxscore=1015 lowpriorityscore=0 malwarescore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612180040
 
-On Sunday, December 13th, 2026 at 6:51 PM, Venkat Yadlapati via B4 Relay <d=
-evnull+venkat.yadlapati.yahoo.com@kernel.org> wrote:
+If the onboard hub platform device driver needs to request a shared GPIO
+manaded by gpio-shared-proxy as its reset pin and the shared-proxy
+driver is a loadable module, the hub driver will enter an endless
+deferred probe loop.
 
-> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
->=20
-> Add the pin controller driver for the MediaTek MT6983 (Dimensity 9000):
-> 234 pins configured through thirteen IO configuration groups, with
-> PU/PD and PUPD/R1/R0 bias, RSEL pull resistance selection and advanced
-> drive strength, and 245 external interrupts in five EINT blocks.
->=20
-> The pin, function and EINT tables are based on the MediaTek downstream
-> driver, with the register tables merged into ranges.
+Configure gpio-shared-proxy built-in if the onboard USB hub is enabled.
 
-If you're referring to vendor downstream driver, please use a Link tag.
+Cc: stable@vger.kernel.org
+Fixes: e992d54c6f97 ("gpio: shared-proxy: implement the shared GPIO proxy driver")
+Suggested-by: Arnd Bergmann <arnd@arndb.de>
+Reported-by: Chen-Yu Tsai <wenst@chromium.org>
+Closes: https://lore.kernel.org/all/CAGXv+5GFRCvWf7ahXyGcQHhth2yyOfGuknV1MM5-L2HjEQ4-Ew@mail.gmail.com/
+Tested-by: Chen-Yu Tsai <wenst@chromium.org>
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+---
+FWIW this could work as the alternative to reverting "arm64: enable
+HAVE_SHARED_GPIOS for all ARM64 platforms" but that ship seems to have
+sailed...
+---
+Changes in v2:
+- Don't leave 'm' as a valid option if USB_ONBOARD_HUB is built-in
+- Link to v1: https://patch.msgid.link/20261211-gpio-shared-proxy-kconfig-usb-onboard-v1-1-32a31f744ddf@oss.qualcomm.com
+---
+ drivers/gpio/Kconfig | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> ---
+diff --git a/drivers/gpio/Kconfig b/drivers/gpio/Kconfig
+index 221f48e6c27681e7c750fd8dd60f0b72240feac1..2c046e873e6e51d63a948e5f202459cd50e4ab3f 100644
+--- a/drivers/gpio/Kconfig
++++ b/drivers/gpio/Kconfig
+@@ -2223,7 +2223,8 @@ config GPIO_SIM
+ 	  driver.
+ 
+ config GPIO_SHARED_PROXY
+-	tristate "Proxy driver for non-exclusive GPIOs"
++	tristate "Proxy driver for non-exclusive GPIOs" if !USB_ONBOARD_DEV
++	default y if USB_ONBOARD_DEV=y
+ 	default m
+ 	depends on GPIO_SHARED || COMPILE_TEST
+ 	select AUXILIARY_BUS
 
-Few comments below, I didn't check the pin or register tables since
-I can't verify them, but from a quick look the rest seems fine.
-
-...
-
-> +static struct platform_driver mt6983_pinctrl_driver =3D {
-> +=09.driver =3D {
-> +=09=09.name =3D "mt6983-pinctrl",
-> +=09=09.of_match_table =3D mt6983_pinctrl_of_match,
-> +=09=09.pm =3D pm_sleep_ptr(&mtk_paris_pinctrl_pm_ops),
-> +=09},
-> +=09.probe =3D mtk_paris_pinctrl_probe,
-> +};
-> +
-> +static int __init mt6983_pinctrl_init(void)
-> +{
-> +=09return platform_driver_register(&mt6983_pinctrl_driver);
-> +}
-> +arch_initcall(mt6983_pinctrl_init);
-
-Perhaps use module_platform_driver like mt8163?
-
-> +MODULE_DESCRIPTION("MediaTek MT6983 Pinctrl Driver");
-> +MODULE_LICENSE("GPL");
-> diff --git a/drivers/pinctrl/mediatek/pinctrl-mtk-mt6983.h b/drivers/pinc=
-trl/mediatek/pinctrl-mtk-mt6983.h
-> new file mode 100644
-> index 000000000000..9eb625f08976
-> --- /dev/null
-> +++ b/drivers/pinctrl/mediatek/pinctrl-mtk-mt6983.h
-> @@ -0,0 +1,2921 @@
-> +/* SPDX-License-Identifier: GPL-2.0 */
-> +/*
-> + * Copyright (C) 2021 MediaTek Inc.
-> + * Copyright (C) 2026 Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> + *
-> + * Author: Light Hsieh <light.hsieh@mediatek.com>
-> + */
-> +
-> +#ifndef __PINCTRL_MTK_MT6983_H
-> +#define __PINCTRL_MTK_MT6983_H
-> +
-> +#include "pinctrl-paris.h"
-> +
-> +#define EINT_INVALID_BASE 0xff
-> +
-> +#define MTK_PIN_VEINT(_number)=09=09=09\
-> +=09MTK_PIN(=09=09=09=09\
-> +=09=09_number, "veint" #_number,=09\
-> +=09=09MTK_EINT_FUNCTION(0, _number),=09\
-> +=09=09DRV_GRP4,=09=09=09\
-
-DRV_FIXED, it's not a real GPIO.
-
-> +=09=09MTK_FUNCTION(0, NULL)=09=09\
-> +=09)
+---
+base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+change-id: 20261211-gpio-shared-proxy-kconfig-usb-onboard-033518f2874d
 
 Best regards,
-Roman
+-- 
+Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+
