@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797562500;
-	b=JR8f7PRz11+APbrTjtIU/iDa2ELgso9i74/sCSusyl5taV12CKDCcrgsg1FEhj1sxksX
-	 YEUjTO5LqWVQR4RldIGF9ri2pbony9K+PJjGg3a7ec5i/qWEaf93SXFvZMWtXQR9ZcBUr
-	 FCeYqm9rnZqTLs7qI6TpOVEc75/SUJ4F085dMWrzeS0yVuJ6TUJheQjkIxZGRyio0Y0hF
-	 gax1HjqcpEWGWiR5cZYiKxFjUDKrTByl136vz+fSIcCWNAt42byLAHxk9a1aHHTLuGGt4
-	 JyGcLTQr29BWCyff30+WIkWrVsXVXvoLCJ51mZtBvF6UNYAMzlZ/qA8ozFj+6R14vDQ==
+	b=ZGkr8D3br+pMC1Gg+jxKAuvjW0Rs3SHAqURXSH4eQz1yOgF60vKcmtbMizZr5Hc1hDnR
+	 0H6XzL/ePuzUDL6sqoDkHWCfnLGYoP7jz55azBXp0bfDkF/ZJmuhjqAq8jp5dq7+v7EUP
+	 33YpXP7JbiTbwyPcxkmwPIVxW24FRO0hUrMbviMU1bMZudkPyW+uplDLQetOQcOI/Rgdb
+	 2VPssuPNGJLHPfpaC7dJoJl5h8AK6gGTHeRgy+aE9vfiPxAFIvoQqCjgrBE9d36cywiOG
+	 jB+T2buPJwaek1iTjnJ/GTlxVFgwk7AtJlch70enrQk5zPkNWMFoZG3XUDU8ll69q0A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797562500;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=V5yG3gtWhS2D7+ZCSB/sFoGQ6bIE4CEdhBDrRnUqyj4=;
-	b=swHM83av0r6bZk8gJKG2UAjJip5H4CUx1qorGuG/3qulQtO8ZWgWHUVrcR1JZfYffNiD
-	 5yvLG5MyHIOB8nxoEpS2+1/cbkS0EX5w9W71r3e+xQ5joGQtOr5qgTK6jbgNcgZA3I7YE
-	 Gu++ekPYvl21rGKqZObjZDwoJle6G382MdxKbqIpmBv6h9I0RYHKkL/bkqtuHLUOMjcdz
-	 SvWsxxjUsZNQKysmKvV6R8OyorcHyzi2IPCQblnqEkFMjGTDPBk6coPOZxybj8I/b9W4G
-	 CXBOnlmgFtmjfI989Kj67wAxyUDIJrwdAXEDLGpileYoQkzhYlygJ4DV+Y57N1PKQkA==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=dZ61YiKjsQBG0oTd1+O+XB6NU/bZ8eidbzoEOI2kClg=;
+	b=lnRTul04cvnrtvHX/Utp1q/U97s5b2fJfv1o/2W5QCbdr/DqtmAvC5JCFzyFaBtVApwg
+	 FYtnsQVZs3jcwWHIlVAqE66CqkYSLX9lRcqgamZTPSo85t5aeLTDpXW2wRZN11a4znGZS
+	 pGZmZBcOee7J8AKIG1CEVhRL5ifYjm0XJoUOPUR9ufkxV1pkN+q6kgZYYt+XHF/pgxOez
+	 l/5SJxsv8/1xxlm1ujzULZK9mjiWMKnlIipWFNIjL5kQ8XrWxMRnv7DjQtBJvHezjE2aP
+	 NIzi30tzywsZiVHMDntbpgaKaKfIHTUqQY79Y4b3FHRtbG+z9KaorfnvCvNhNUn/yPg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e7Gwxg8L;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dqQ26PnJ;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DAF4606A31D;
-	Fri, 18 Dec 2026 02:54:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3071606A336;
+	Fri, 18 Dec 2026 02:55:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e7Gwxg8L
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dqQ26PnJ
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797562499;
-	b=gpkkC+tSQvo/T8ZPC+k8tyzTsfFmrr6i0qA/JvgzmjB2t8/yUoXGGb5VENNmBHi03odR
-	 iru+7/VEu4o85n1GoUVdGQn1GKk3rtejj4Z1+y5CAazFPtCYeey8L7Eh4gU1yWVfQNfkl
-	 epFZIrJPHDjfQAVFzqyolD0MBKlwOCYJpJ2SsniJKdhfC0Sh3+o6+si/HDUbSjGEU75Au
-	 3Qq5zaGXVxbaRn2OkAvYJg3XtdL/2+/MAjfD6sWjNUtdF2bm4jKNrlQNi0PAEqsURnIWo
-	 n45sUaADj2lOSmjjPXKVf9+C+0P2EvjYPkNwVU7F+amYMBfC1z/MrzECf0IfR0eFmRA==
+	t=1797562500;
+	b=TKXy/QtMr8+ODly2xjN/gVeQtbczc/F/Y4HJtiVX8CvHnrGjDAoYls8MxdiVuSkYB9Ox
+	 NH60Rwb3arBfo3wmJi/0jnmemjaTAzVnCdnCAzmRhfsOm+HAbuAHlK2hNTE9WEDNrxx/v
+	 euyrZKy5yJe6mrCvvNUWJyt10W/JkcqOyxv9v55DvGZS1KtmBzhsZIFCvBsLCcD3oXyeE
+	 TQkdqp+CTIoDUie/a39wwVgAk2udHeD6sCs6zRTMYpf9gxmSCB1JbHfO5Vg3t4aX7JEzp
+	 uvWnr9t5QuDg1dNqv4iS7egwvRXsLcYiwYxL0RLvCYBQCZaVNixVT7DMfPE7hKBP3Cg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797562499;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=V5yG3gtWhS2D7+ZCSB/sFoGQ6bIE4CEdhBDrRnUqyj4=;
-	b=ul+WAfJRVGNAHt7wz/wPR+I/zHJQfQeekd2e8nauJqdV1Y6rK+1V/lxX3+N/PUTkROt5
-	 7ZkSLwuFN8vYw0TNJZ/ekIJvKOczDKFYPy+XNCtSqqP0lu/BpO1no2dwmDo40tOrj7Zgl
-	 cfp24UxcHzleRmJl5oHV/TL525lYw9xQZgXoD9DRDwZdWlT+N7OYhJf+zaKkVli8WivZr
-	 FLsYxCsv6xSFS+3BeDwzX+0QhIXUyyEpE+WTxvSZJ2BrBGxrzoXDglSRIeLC99RgC/wYe
-	 Oc56hDgdy+iyZNHzQkYt8LO/0I2BnYlATTwOaCsuOhMsKRgIQO1u1wyZg3U4LjBB2uA==
+	c=relaxed/relaxed; t=1797562500;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=dZ61YiKjsQBG0oTd1+O+XB6NU/bZ8eidbzoEOI2kClg=;
+	b=dOzTWITbmF0/qhXIHw3y7b9swwLwa4+0KOQbIgYVnkvW88w/FrKhPmRkgy6YroayS2M6
+	 cBGhq7GGfvrpltD+WIcPuI+e/bEfdFm2A4Owfxqw9C4H0x8qsC5ZTacRzh9Syac2blvs0
+	 l8aKt5PJo4DQ1COYaqtcL+GMmjTrVwBts6UsmtBV34csodnvB1mf2lZKXPsVRcCkxFX2b
+	 grPWCq2XilGE5eKU4QwxIc4lMTEoKsLCEf7lAwVXcOkJgIGyCxnxBbPgMQHY3tlJLGzEM
+	 h3m29cBxxlPC+7K84VAfCDJV8w6TJR96bTttcn1YJZOgthAcIZLYRlCcupc9bhKARCw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 56C921F000D9;
+	by smtp.kernel.org (Postfix) with ESMTPS id CAD131F000DB;
 	Fri, 18 Dec 2026 02:54:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797562499;
-	bh=V5yG3gtWhS2D7+ZCSB/sFoGQ6bIE4CEdhBDrRnUqyj4=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=e7Gwxg8LYJ4vCfBZPgHnsE2fBseZhQWgUoVQX3y7OLWeenDNt8EaxKKWIAeHYJ6Dr
-	 bmDxx7ZLqEQMs9e9meojnkC+DojYAYNBrQQxU8N3gUZ2YSwFaTUa/XWFY5xjxMz05C
-	 lDZcVQ+uT9HA7zLw5FXs6TNKSyjWWlLrLAhnftowVK7aWifjIerZNm9o3dprQP1V3j
-	 1bKHVkG9eVMdkT9jxBymQCr+8dcDtt57uBgck8qQ8BFrEJOVOS7kcMXBg2XpmQZ/SD
-	 O+BBjRJAsfrsYn7UyN41ZmLhTUR/ZZp2zTetw3plpGGGfEisVqZ03PFxpBJSgo3/ln
-	 mwpw9IMUG6m2w==
+	s=k20260515; t=1797562500;
+	bh=dZ61YiKjsQBG0oTd1+O+XB6NU/bZ8eidbzoEOI2kClg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=dqQ26PnJGQTyAtOoHzbkbAk2r498Kl7nauulgDzFVFcmApU56gRdZRDKZpzw/xtaz
+	 FW7B2aMvJ9O4J+m6oeckl96LHqSJf+ap8PYKH2bFVG/xj3Y8Ybqvs4EMYqGr4QeHU7
+	 NlS0BPR5ssCA4nda8yL9kRFtABq8HsweeuhCFKzoH7mGLxv/PdWRsO/oNyrfEX+AQq
+	 WjQ+laImSQh7RS1gno7aUU1NWe81NO1xqBfyVVsDobei9omTwU/wdaJniWfoRK4qyq
+	 I+bhQFZdm/SYrpH8Eph8Ud+pQTLkbJ70Yranfze96xoAwYVZ6QhB6gS5qi6RHoGqlQ
+	 cPq8V2fn5E4YQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D486242647;
-	Fri, 18 Dec 2026 02:54:58 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 58FBA4264F;
+	Fri, 18 Dec 2026 02:54:59 +0000 (UTC)
 From: Minase Ray via B4 Relay <devnull+nemu1.2500.o.o.gmail.com@kernel.org>
-Subject: [PATCH v2 0/3] pinctrl: mediatek: mt7623: Fix and sort the pull
+Date: Fri, 18 Dec 2026 11:55:00 +0900
+Subject: [PATCH v2 2/3] pinctrl: mediatek: mt7623: Sort the PUPD, R0 and R1
  tables
-Date: Fri, 18 Dec 2026 11:54:58 +0900
-Message-Id: <20261218-mt7623-sort-pull-tables-v2-0-c82592633af8@gmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -85,12 +84,9 @@ List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNTQ6CMBBGr0Jm7RhaIj+uvIdhUdoRaoolnUI0h
- Ltb8AAuX/K+963AFCwxXLMVAi2WrX8lkKcM9KBePaE1iUHmshRS1DjGqpQFsg8Rp9k5jKpzxEg
- XqYwwua7zBtJ6CvSw76N8b3/Mc/ckHffcbgyWow+f43oRu/f/ZREosKlkUSSrNNrc+lFZd9Z+h
- Hbbti80Ne9R0AAAAA==
-X-Change-ID: 20261218-mt7623-sort-pull-tables-e52ad1d0c809
+Message-Id: <20261218-mt7623-sort-pull-tables-v2-2-c82592633af8@gmail.com>
+References: <20261218-mt7623-sort-pull-tables-v2-0-c82592633af8@gmail.com>
+In-Reply-To: <20261218-mt7623-sort-pull-tables-v2-0-c82592633af8@gmail.com>
 To: Sean Wang <sean.wang@kernel.org>, Linus Walleij <linusw@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
@@ -98,59 +94,181 @@ Cc: linux-mediatek@lists.infradead.org, linux-gpio@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  Minase Ray <nemu1.2500.o.o@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797562498; l=1926;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797562498; l=6685;
  i=nemu1.2500.o.o@gmail.com; s=20261215; h=from:subject:message-id;
- bh=XrBarXgJ2f3jPvytG8omhXCUpfCkfyTdM8wDW9VzCfA=;
- b=jrU48SsRW+pKfwcvN2uzi+/CXkTWfKGUtHyG5QKxy8/iZZhRjWwQTQU2EACiYS5U6zxdkFiVL
- fJyF0fWBo98DBtIKZ5FtdTNWBrfYUggzWPvvCRgFTq8o/9zn2bd+6I9
+ bh=Zs/t32RPajxlJtg/6fiwDbNfiGKj4/btfCHOKHFK7Ao=;
+ b=0mxTGUkW3eZ2njrgSTSyO19sbcBnazuqgmMzqUl2e9QGc+qDNKOQEn0Oma5ih/+RjQlRlp0eB
+ BO4R3Ok3/QgA5jSriqsLCk/F1EoGo/Bux9of8gaIzCwWMO9J2I7fTbY
 X-Developer-Key: i=nemu1.2500.o.o@gmail.com; a=ed25519;
  pk=9wd0CUTSeF6wZ8XfZxKudI3ko8o+Fe2XFmlv3pc3Q4M=
 X-Endpoint-Received: by B4 Relay for nemu1.2500.o.o@gmail.com/20261215 with
  auth_id=1884
 X-Original-From: Minase Ray <nemu1.2500.o.o@gmail.com>
 Reply-To: nemu1.2500.o.o@gmail.com
+Content-Transfer-Encoding: 7bit
 
-The PUPD, R1 and R0 tables of the MT7623 driver are not sorted by pin
-number, so the binary search in mtk_hw_pin_field_lookup() cannot find
-pins 105 to 121. Some entries also point to the wrong bits.
+From: Minase Ray <nemu1.2500.o.o@gmail.com>
 
-Patch 1 fixes the wrong entries and patch 2 sorts the tables. Patch 1
-has to come first, because sorting makes the wrong entries of pins 108
-to 110 reachable. Patch 3 fixes the same wrong entries in the MT2701
-driver, which is the driver that mt7623.dtsi uses.
+mtk_hw_pin_field_lookup() uses a binary search since commit 3de7deefce69
+("pinctrl: mediatek: Check gpio pin number and use binary search in
+mtk_hw_pin_field_lookup()"), so the tables must be sorted by pin number.
+The PUPD, R0 and R1 tables of MT7623 are not, and the lookup has failed
+for pins 105 to 121 since then.
 
-Pins 119 to 121 and 261 also do not follow the PUPD, R1, R0, SMT layout
-in the MT7623 driver, but there the SMT table looks wrong, not the pull
-tables. This series leaves them alone.
+mtk_pinconf_adv_pull_set() ignores the error, so the
+mediatek,pull-up-adv and mediatek,pull-down-adv properties silently have
+no effect on these pins.
 
-Only compile tested. Prepared with the help of Claude Code.
+Sort the tables. Also fix the comment of the MSDC2 pins in the PUPD
+table. No entry is changed.
 
-Changes in v2:
-- Add patch 1, which fixes the wrong entries before the tables are
-  sorted. The Sashiko review of v1 pointed out that v1 alone makes pin
-  110 write to the wrong register:
-  https://sashiko.dev/#/patchset/20261218-mt7623-sort-pull-tables-v1-1-972332186dcd@gmail.com?part=1
-- Patch 2 is the v1 patch, rebased on patch 1. Its commit message only
-  gains a note that it depends on patch 1.
-- Add patch 3 for the MT2701 driver.
-- Link to v1: https://patch.msgid.link/20261218-mt7623-sort-pull-tables-v1-1-972332186dcd@gmail.com
+This depends on the previous patch, which fixes the entries of pins
+108 to 110 that the sort makes reachable.
 
+No device tree in the kernel uses this driver, as mt7623.dtsi binds to
+the MT2701 driver. The bug was not seen on a real board.
+
+Found by code inspection with the help of Claude Code, which also
+drafted the fix and this message. Only compile tested.
+
+Fixes: 3de7deefce69 ("pinctrl: mediatek: Check gpio pin number and use binary search in mtk_hw_pin_field_lookup()")
 Signed-off-by: Minase Ray <nemu1.2500.o.o@gmail.com>
 ---
-Minase Ray (3):
-      pinctrl: mediatek: mt7623: Fix pull settings of some MSDC pins
-      pinctrl: mediatek: mt7623: Sort the PUPD, R0 and R1 tables
-      pinctrl: mediatek: mt2701: Fix pull settings of some MSDC pins
+ drivers/pinctrl/mediatek/pinctrl-mt7623.c | 84 +++++++++++++++----------------
+ 1 file changed, 42 insertions(+), 42 deletions(-)
 
- drivers/pinctrl/mediatek/pinctrl-mt2701.c | 10 ++--
- drivers/pinctrl/mediatek/pinctrl-mt7623.c | 86 +++++++++++++++----------------
- 2 files changed, 48 insertions(+), 48 deletions(-)
----
-base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
-change-id: 20261218-mt7623-sort-pull-tables-e52ad1d0c809
+diff --git a/drivers/pinctrl/mediatek/pinctrl-mt7623.c b/drivers/pinctrl/mediatek/pinctrl-mt7623.c
+index bb8abefd6..b333e2eb7 100644
+--- a/drivers/pinctrl/mediatek/pinctrl-mt7623.c
++++ b/drivers/pinctrl/mediatek/pinctrl-mt7623.c
+@@ -272,6 +272,20 @@ static const struct mtk_pin_field_calc mt7623_pin_tdsel_range[] = {
+ };
+ 
+ static const struct mtk_pin_field_calc mt7623_pin_pupd_range[] = {
++	/* MSDC2 */
++	PIN_FIELD16(85, 85, 0xda0, 0x10, 8, 1),
++	PIN_FIELD16(86, 86, 0xd90, 0x10, 8, 1),
++	PIN_FIELD16(87, 87, 0xdc0, 0x10, 0, 1),
++	PIN_FIELD16(88, 88, 0xdc0, 0x10, 4, 1),
++	PIN_FIELD16(89, 89, 0xdc0, 0x10, 8, 1),
++	PIN_FIELD16(90, 90, 0xdc0, 0x10, 12, 1),
++	/* MSDC1 */
++	PIN_FIELD16(105, 105, 0xd40, 0x10, 8, 1),
++	PIN_FIELD16(106, 106, 0xd30, 0x10, 8, 1),
++	PIN_FIELD16(107, 107, 0xd60, 0x10, 0, 1),
++	PIN_FIELD16(108, 108, 0xd60, 0x10, 4, 1),
++	PIN_FIELD16(109, 109, 0xd60, 0x10, 8, 1),
++	PIN_FIELD16(110, 110, 0xd60, 0x10, 12, 1),
+ 	/* MSDC0 */
+ 	PIN_FIELD16(111, 111, 0xd00, 0x10, 12, 1),
+ 	PIN_FIELD16(112, 112, 0xd00, 0x10, 8, 1),
+@@ -284,20 +298,6 @@ static const struct mtk_pin_field_calc mt7623_pin_pupd_range[] = {
+ 	PIN_FIELD16(119, 119, 0xcf0, 0x10, 8, 1),
+ 	PIN_FIELD16(120, 120, 0xcf0, 0x10, 4, 1),
+ 	PIN_FIELD16(121, 121, 0xcf0, 0x10, 0, 1),
+-	/* MSDC1 */
+-	PIN_FIELD16(105, 105, 0xd40, 0x10, 8, 1),
+-	PIN_FIELD16(106, 106, 0xd30, 0x10, 8, 1),
+-	PIN_FIELD16(107, 107, 0xd60, 0x10, 0, 1),
+-	PIN_FIELD16(108, 108, 0xd60, 0x10, 4, 1),
+-	PIN_FIELD16(109, 109, 0xd60, 0x10, 8, 1),
+-	PIN_FIELD16(110, 110, 0xd60, 0x10, 12, 1),
+-	/* MSDC1 */
+-	PIN_FIELD16(85, 85, 0xda0, 0x10, 8, 1),
+-	PIN_FIELD16(86, 86, 0xd90, 0x10, 8, 1),
+-	PIN_FIELD16(87, 87, 0xdc0, 0x10, 0, 1),
+-	PIN_FIELD16(88, 88, 0xdc0, 0x10, 4, 1),
+-	PIN_FIELD16(89, 89, 0xdc0, 0x10, 8, 1),
+-	PIN_FIELD16(90, 90, 0xdc0, 0x10, 12, 1),
+ 	/* MSDC0E */
+ 	PIN_FIELD16(249, 249, 0x140, 0x10, 0, 1),
+ 	PIN_FIELD16(250, 250, 0x130, 0x10, 12, 1),
+@@ -314,6 +314,20 @@ static const struct mtk_pin_field_calc mt7623_pin_pupd_range[] = {
+ };
+ 
+ static const struct mtk_pin_field_calc mt7623_pin_r1_range[] = {
++	/* MSDC2 */
++	PIN_FIELD16(85, 85, 0xda0, 0x10, 9, 1),
++	PIN_FIELD16(86, 86, 0xd90, 0x10, 9, 1),
++	PIN_FIELD16(87, 87, 0xdc0, 0x10, 1, 1),
++	PIN_FIELD16(88, 88, 0xdc0, 0x10, 5, 1),
++	PIN_FIELD16(89, 89, 0xdc0, 0x10, 9, 1),
++	PIN_FIELD16(90, 90, 0xdc0, 0x10, 13, 1),
++	/* MSDC1 */
++	PIN_FIELD16(105, 105, 0xd40, 0x10, 9, 1),
++	PIN_FIELD16(106, 106, 0xd30, 0x10, 9, 1),
++	PIN_FIELD16(107, 107, 0xd60, 0x10, 1, 1),
++	PIN_FIELD16(108, 108, 0xd60, 0x10, 5, 1),
++	PIN_FIELD16(109, 109, 0xd60, 0x10, 9, 1),
++	PIN_FIELD16(110, 110, 0xd60, 0x10, 13, 1),
+ 	/* MSDC0 */
+ 	PIN_FIELD16(111, 111, 0xd00, 0x10, 13, 1),
+ 	PIN_FIELD16(112, 112, 0xd00, 0x10, 9, 1),
+@@ -326,20 +340,6 @@ static const struct mtk_pin_field_calc mt7623_pin_r1_range[] = {
+ 	PIN_FIELD16(119, 119, 0xcf0, 0x10, 9, 1),
+ 	PIN_FIELD16(120, 120, 0xcf0, 0x10, 5, 1),
+ 	PIN_FIELD16(121, 121, 0xcf0, 0x10, 1, 1),
+-	/* MSDC1 */
+-	PIN_FIELD16(105, 105, 0xd40, 0x10, 9, 1),
+-	PIN_FIELD16(106, 106, 0xd30, 0x10, 9, 1),
+-	PIN_FIELD16(107, 107, 0xd60, 0x10, 1, 1),
+-	PIN_FIELD16(108, 108, 0xd60, 0x10, 5, 1),
+-	PIN_FIELD16(109, 109, 0xd60, 0x10, 9, 1),
+-	PIN_FIELD16(110, 110, 0xd60, 0x10, 13, 1),
+-	/* MSDC2 */
+-	PIN_FIELD16(85, 85, 0xda0, 0x10, 9, 1),
+-	PIN_FIELD16(86, 86, 0xd90, 0x10, 9, 1),
+-	PIN_FIELD16(87, 87, 0xdc0, 0x10, 1, 1),
+-	PIN_FIELD16(88, 88, 0xdc0, 0x10, 5, 1),
+-	PIN_FIELD16(89, 89, 0xdc0, 0x10, 9, 1),
+-	PIN_FIELD16(90, 90, 0xdc0, 0x10, 13, 1),
+ 	/* MSDC0E */
+ 	PIN_FIELD16(249, 249, 0x140, 0x10, 1, 1),
+ 	PIN_FIELD16(250, 250, 0x130, 0x10, 13, 1),
+@@ -356,6 +356,20 @@ static const struct mtk_pin_field_calc mt7623_pin_r1_range[] = {
+ };
+ 
+ static const struct mtk_pin_field_calc mt7623_pin_r0_range[] = {
++	/* MSDC2 */
++	PIN_FIELD16(85, 85, 0xda0, 0x10, 10, 1),
++	PIN_FIELD16(86, 86, 0xd90, 0x10, 10, 1),
++	PIN_FIELD16(87, 87, 0xdc0, 0x10, 2, 1),
++	PIN_FIELD16(88, 88, 0xdc0, 0x10, 6, 1),
++	PIN_FIELD16(89, 89, 0xdc0, 0x10, 10, 1),
++	PIN_FIELD16(90, 90, 0xdc0, 0x10, 14, 1),
++	/* MSDC1 */
++	PIN_FIELD16(105, 105, 0xd40, 0x10, 10, 1),
++	PIN_FIELD16(106, 106, 0xd30, 0x10, 10, 1),
++	PIN_FIELD16(107, 107, 0xd60, 0x10, 2, 1),
++	PIN_FIELD16(108, 108, 0xd60, 0x10, 6, 1),
++	PIN_FIELD16(109, 109, 0xd60, 0x10, 10, 1),
++	PIN_FIELD16(110, 110, 0xd60, 0x10, 14, 1),
+ 	/* MSDC0 */
+ 	PIN_FIELD16(111, 111, 0xd00, 0x10, 14, 1),
+ 	PIN_FIELD16(112, 112, 0xd00, 0x10, 10, 1),
+@@ -368,20 +382,6 @@ static const struct mtk_pin_field_calc mt7623_pin_r0_range[] = {
+ 	PIN_FIELD16(119, 119, 0xcf0, 0x10, 10, 1),
+ 	PIN_FIELD16(120, 120, 0xcf0, 0x10, 6, 1),
+ 	PIN_FIELD16(121, 121, 0xcf0, 0x10, 2, 1),
+-	/* MSDC1 */
+-	PIN_FIELD16(105, 105, 0xd40, 0x10, 10, 1),
+-	PIN_FIELD16(106, 106, 0xd30, 0x10, 10, 1),
+-	PIN_FIELD16(107, 107, 0xd60, 0x10, 2, 1),
+-	PIN_FIELD16(108, 108, 0xd60, 0x10, 6, 1),
+-	PIN_FIELD16(109, 109, 0xd60, 0x10, 10, 1),
+-	PIN_FIELD16(110, 110, 0xd60, 0x10, 14, 1),
+-	/* MSDC2 */
+-	PIN_FIELD16(85, 85, 0xda0, 0x10, 10, 1),
+-	PIN_FIELD16(86, 86, 0xd90, 0x10, 10, 1),
+-	PIN_FIELD16(87, 87, 0xdc0, 0x10, 2, 1),
+-	PIN_FIELD16(88, 88, 0xdc0, 0x10, 6, 1),
+-	PIN_FIELD16(89, 89, 0xdc0, 0x10, 10, 1),
+-	PIN_FIELD16(90, 90, 0xdc0, 0x10, 14, 1),
+ 	/* MSDC0E */
+ 	PIN_FIELD16(249, 249, 0x140, 0x10, 2, 1),
+ 	PIN_FIELD16(250, 250, 0x130, 0x10, 14, 1),
 
-Best regards,
---  
-Minase Ray <nemu1.2500.o.o@gmail.com>
+-- 
+2.53.0
 
 
