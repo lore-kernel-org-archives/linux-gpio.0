@@ -1,52 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598858;
-	b=el+41abyQD4/c5GZFM3KZPngLLwudC7SDn2muf0rr5MGROfWFQhzRkhEtjfJl3MDGb9y
-	 Y3jCuFeuwQp1KrqDbJgyup9IcbY6c5enIFSCpYX1SOm4wJ1TtzEYmLBnztW78YXPpE7de
-	 rL2sFKmIntUqALPvhlRfv4YNGZpRqv6No+yDzYX/NqydSiwzTb7mDR02NnBU3/Vzj2vi0
-	 WfuW+Xv2vIoHfx3VX7a79iWWIjygCOOS7nZpB2Mxri+qXNnIxlHSEGeg9M4p9k6Hy82j/
-	 KK51Tn1gi21/50HmfaIaXsm9+eRDaox+RNSZyMbBaukQVke45d7ibZp0qR2yzFGSopQ==
+	t=1797598860;
+	b=FPEuYsx/pBWOvngSKQfrO2tEFcqX06q+qP7tdQh7cNpT1BCLsW4NrH1q7EZJ6JfrzjDz
+	 qI8qELuXCoB5TgZT6HP9n/1OOV414xR0HuNyjigUhE2DqQXkZf7Mdssw8IaMGJ7/zCcSB
+	 Sjb8EuJLbCF0SdLOXQQYHRvfOWVviyOp6je3RWKDC67la0/8gF/VSZoAK8iHf9BbpQakQ
+	 jrg79MSEVvW3Y2hp6ic1FSNj+BIrDUkXZ8OntRI/G+QaMUZ+AHlRcw5iHe1WxMMeLlusz
+	 d+8QUsdSGyXFj/JBvpCvkpkqMJyoZCHltlRNww902ZaI7qvhAMpnw0mX7tSIHCLKRRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598858;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598860;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=co2j+BzMZrSH/sSx/RTrNNKeDpInXstgC1LWFp7aSi4=;
-	b=YaExT07rFup/EIDmQYmDljXlgroP05dHJG5PUaARg/tuXi89WRsE5X7FQzaqF3WV688h
-	 Kh21aAvOAYoMYBOJcbCywF2F8cx+myjKkW9G0hipqKqDI3eqYJeqkMh6ZMp/M21reuQyX
-	 BpZ4+FY2i1904obkz5skGPSnpTT9sKp80sEGtcVVfTmWyPUkyOi+MbpS5LGheiopHyGRL
-	 SPl3zmqtQAuWdRqE5mV1uMeWHyE6jVSCeV6AVslf4pxwcB41sravecW1cyLYUcRxGRlcp
-	 0etgmBg8Fd8adUxN2WRKYntO7EuDq4IIQ7rKWK+p4iF5dEu1Aws+mVYomckJAT1HVWg==
+	bh=UlvhDW/aFN9YkoqOLXmMX6Rw7yr+ly8cyALtsOO2bKk=;
+	b=1mRnU4veafFSvdOmvA/WQHKjU1xZSWBFwukbEc0BcL/EeNP0bS+/EgOrGTLYhF9jL3iM
+	 TNeabBiIH67Uz/Q221oyXiVGd+aLf/7jVvP7Vb/2VREekQleqUNi98kom1BcSmAMr6xXi
+	 ht0NqrDGYodgR8CFCqBLCherdBQ+k5pDhUyASZe2IH/pGosJx1B8kCwPc0PTtZpoo5A5I
+	 ZzH3mGDBvE4BOyfwv+zKISQLKvEk7TYivFpozrJgh5qlj4yQa5fQ1tnPZZZrbz0PduWJ0
+	 7+xukMnzRoij6529dSmauMaZn+ZPF7KiDxMQzzMcAfCZeUDMD84zBORQ1gH0+n6+kDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SAaY47qf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fBogrRkZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DA82606A6AF
-	for <linux-gpio@vger.kernel.org>; Fri, 18 Dec 2026 13:00:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB57D606A6BF;
+	Fri, 18 Dec 2026 13:01:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SAaY47qf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69D8B1F000DE;
-	Fri, 18 Dec 2026 13:00:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fBogrRkZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5864B1F000E8;
+	Fri, 18 Dec 2026 13:00:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797598857;
-	bh=co2j+BzMZrSH/sSx/RTrNNKeDpInXstgC1LWFp7aSi4=;
+	s=k20260515; t=1797598860;
+	bh=UlvhDW/aFN9YkoqOLXmMX6Rw7yr+ly8cyALtsOO2bKk=;
 	h=From:To:Cc:Subject:Date;
-	b=SAaY47qfbXEfntdocKsik2mAhReuDiW6bOrm5jvijtcR9TH+T9wAw4Ztkgp2GkUCn
-	 jhspvDNUxe02oIyJHGBsZDlVGKEaE1UcLP5scWeh3VortHzqWnsdNsbNCO5N5gjSrv
-	 aVp/bJJbCGzvfgdGDBTZ1KJCXMN2DBHIU4d5Uni/ASuMZxFVrNj4ZJm6Hw62gkyLRk
-	 NZOZHaUcry4Iw5u0dErH35W1rU4kbNES4daExKawYbIU/DlvqWg/hHZQSNpGgdUVSf
-	 cfuadliPqdt7M0MA1SkXIrIajbXFz0ZzhY8vFW4pWeymBVu4rjxOrn2lQCI2PZH89Y
-	 2JuTVU83/VAqg==
+	b=fBogrRkZfzHw3MEhRftCx58QZVGm3a8W10MGxuBh8BQyEmpttqn5MjSfrbtgKhY5a
+	 FUCaC93J0D2Nj74TttN5eS+kP+lTy/7zbZzWP0T1GDeXluAyTmGxh757GeQYBJSUWY
+	 dMUU3FvXnB6ju2OdS1n0Ik6Q+IuSbR5QnQJo7GKYZtfOnle9g7yuH/F2eHb3YxyvOK
+	 PKwsqzUufwodXacGlrvz2kpaZZ6s8FBBLdh7iDQlFnLY32XnJXTdOu8l3ue4APR1Oc
+	 ag0qyP9+JhMN/ibrxNj5gCpmaekRrnBiwRxYFnhB+Mc4Xfmh2Y0BtN3mkU89YAxFQh
+	 cUdywb33UtZUw==
 From: Sasha Levin <sashal@kernel.org>
-To: Bamvor Jian Zhang <bamv2005@gmail.com>,
-	Linus Walleij <linusw@kernel.org>,
+To: Linus Walleij <linusw@kernel.org>,
 	Bartosz Golaszewski <brgl@kernel.org>
-Cc: linux-gpio@vger.kernel.org
-Subject: [PATCH v2] gpio: mockup: mark the chip as sleeping
-Date: Fri, 18 Dec 2026 08:00:56 -0500
-Message-ID: <20261218130056.2898721-1-sashal@kernel.org>
+Cc: Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Shenwei Wang <shenwei.wang@nxp.com>,
+	linux-gpio@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH v2] gpio: imx-scu: mark the chip as sleeping
+Date: Fri, 18 Dec 2026 08:00:58 -0500
+Message-ID: <20261218130058.2898738-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
@@ -59,44 +65,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-gpio_mockup_get_multiple() and the other value, direction and request
-callbacks of gpio-mockup take chip->lock, which is a mutex. The chip
-does not set can_sleep, so gpiolib treats it as safe to use in atomic
-context. A GPIO aggregator over gpio-mockup lines then takes the mutex
-under its spinlock:
-
-  BUG: sleeping function called from invalid context at kernel/locking/mutex.c:623
-  in_atomic(): 1, irqs_disabled(): 1, non_block: 0, pid: 265, name: gpio-hammer
-   __mutex_lock+0x9b/0x1450
-   gpio_mockup_get_multiple+0x44/0x1a0 [gpio_mockup]
-   gpio_fwd_get_multiple+0x1c6/0x330 [gpio_aggregator]
-   gpio_fwd_get_multiple_locked+0x8c/0xc0 [gpio_aggregator]
+imx_scu_gpio_get() and imx_scu_gpio_set() take a mutex and call
+imx_sc_misc_get_control() and imx_sc_misc_set_control(), which take
+another mutex in imx_scu_call_rpc() and wait for the firmware's reply.
+The chip does not set can_sleep, so gpiolib treats it as safe to use in
+atomic context.
 
 Set can_sleep so gpiolib knows the chip sleeps.
 
-Found with slockdep.
+Found while looking for other instances of a report from slockdep.
 
-Fixes: 9212492f6eea ("gpio: mockup: add locking")
+Fixes: 0bd459ddf9e4 ("gpio: imx-scu: add imx-scu GPIO driver")
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 v2: shorter commit message, no code change.
-v1: https://lore.kernel.org/all/20261217130413.2741290-1-sashal@kernel.org/
+v1: https://lore.kernel.org/all/20261218011013.1668682-1-sashal@kernel.org/
 
- drivers/gpio/gpio-mockup.c | 1 +
+ drivers/gpio/gpio-imx-scu.c | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpio/gpio-mockup.c b/drivers/gpio/gpio-mockup.c
-index 0e37d2369b782..80115edcae5da 100644
---- a/drivers/gpio/gpio-mockup.c
-+++ b/drivers/gpio/gpio-mockup.c
-@@ -448,6 +448,7 @@ static int gpio_mockup_probe(struct platform_device *pdev)
- 	gc->label = name;
- 	gc->owner = THIS_MODULE;
+diff --git a/drivers/gpio/gpio-imx-scu.c b/drivers/gpio/gpio-imx-scu.c
+index fee133c6812bf..ec65a21909259 100644
+--- a/drivers/gpio/gpio-imx-scu.c
++++ b/drivers/gpio/gpio-imx-scu.c
+@@ -101,6 +101,7 @@ static int imx_scu_gpio_probe(struct platform_device *pdev)
  	gc->parent = dev;
+ 	gc->ngpio = ARRAY_SIZE(scu_rsrc_arr);
+ 	gc->label = dev_name(dev);
 +	gc->can_sleep = true;
- 	gc->get = gpio_mockup_get;
- 	gc->set = gpio_mockup_set;
- 	gc->get_multiple = gpio_mockup_get_multiple;
+ 	gc->get = imx_scu_gpio_get;
+ 	gc->set = imx_scu_gpio_set;
+ 	gc->get_direction = imx_scu_gpio_get_direction;
 -- 
 2.53.0
 
