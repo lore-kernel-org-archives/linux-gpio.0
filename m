@@ -1,56 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797560539;
-	b=mactNNnF1VSmZk2rdRq30K9xpA7q5oUO/xXcyN6YEx+EZ8rYasr/rf2FtL4YbNbPMD0F
-	 sij5+5Cwo2xtkGO6eAqSoVzH3y7+sIZ4dm5bw+WXhFDL6WGrApyPKOtzPbH3U3WlC9iNH
-	 2oPmiSL6/fHgiwWTnLtDdBIdMruRP8v6tCKMS1ZsmRh213A11BkUpUpM2B61du9QYAont
-	 yxRYjdIt4bYg94nQMw0aKZ6YPuCQGrn+KT5b9NfwfVRy1Cz/0UqatRmvwQroSzrD9E78x
-	 /DDJYlJFiwVRTcO72/5NsfBQ625e1LU7n8p8/3nHDkA4WmAUERO996k9R7zNOI0dtZQ==
+	t=1797560659;
+	b=g2qq7Cn2vpCPrqz4HJF83CyXlH3ION7dUlQ2m352UxvNXgMc2ZC0998Rs2t+68BJXwdA
+	 x/Mno18LI9UdpFF+1rLaiUmIE/z/beKcZtfclucavyThPq97pVhou2615cLzVlIzs29Yc
+	 a96pKCfjGz1104Q9PeMCQEKtxRuZpUNlbMdJVTqotjV+gfx4R3nXWBfHRfj4oLF3tV4pd
+	 Ce64JKzDuzBDq6NWCSiyxFmfWPi5onAO5Eo//hNjbml0+/IEuf1w7onA9AT4EhnlIFDMu
+	 fPZDyhE/i9cxLv2Jl0wXhqZxsa6T+Oi7oEYFzTdR19ZgSvggvDQdEZI84VfdST5yLhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797560539;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=7IsGNwPrBvrKl3nAE43UxOGtoLNVMkHDFQ6Hif/Hclc=;
-	b=3kWm2RQOYrKkfrh4kuPa2bi7UlNDvApzs9+BR19Yz+p0xfi5bYh4I6MsjnVMM4gYaAg3
-	 fEKjIGX0ffi1mmKOdn6BaVSpMFVW9VJWrfiDWHdsjTwAm9q4UXKDBNIuUmSLsu1e2oaBI
-	 YoFBJWHCSLOnp0H4DimcZqhap9p9yOnpg58/OcMeT/JF2GIWrATkVh2veZf5CPMZ5WzSY
-	 CZ0zROluOX9nzQaWeRAX24dF0z4IkwzT5yF9XTmuCAty+HGTHK+TJHe+ReaB+0iSGaACu
-	 kYB+vRrCYkneTvFNWRAfRjzfLFAmTP/pn9RmSTc3Uc9K74mMgrN7I15VuXIVObIxHBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797560659;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=6axvKYK8wkQdOPvLJKz6PA+xbhjJuGkKKIAoTyeY/iU=;
+	b=qJrOMgG5vxy+VZeimamfDTvHhsiZ5bOmfso4EoQec2GJZQcVlTttmp2aWF//sEAzuTWb
+	 mA07yQec91koL2osfmNadpEAn2xpjSLU9ouXO6Xi+vY+ghJcx82LPd/DOL0YiuwCBzvFi
+	 HW2xN7R52KMQAEji14aNgRFuITEDH9H5T0QNaIPegdDacfFcgMqmLiqrNIUDkJKRumEqh
+	 WZDqmRQkVMIAEMIz/ESIk5UsaUtxh5snH3P4+gDp8KoUZ1mhF/owYZBOrXHZ90f7KBntF
+	 NzPgrZZGQjMNggrxZs37zxbGPHzX0iD0yJPaLWDpEREZ59MINGWPyl8Jukj7xzT6geA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTVfAkgC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=PFcCvhXW;
+	arc=none smtp.remote-ip=115.124.28.50
+Received: from out28-50.mail.aliyun.com (out28-50.mail.aliyun.com [115.124.28.50])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0847606A31D
-	for <linux-gpio@vger.kernel.org>; Fri, 18 Dec 2026 02:22:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC3EE60A2617;
+	Fri, 18 Dec 2026 02:24:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC3EE60A2617
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTVfAkgC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 517DB1F000D9;
-	Fri, 18 Dec 2026 02:22:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797560538;
-	bh=7IsGNwPrBvrKl3nAE43UxOGtoLNVMkHDFQ6Hif/Hclc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JTVfAkgCTs/+maLW67YLbr1wfD525H2uHowkYN7CuYIrbbF6VfgAYHNwp0rpDdMmI
-	 b3dFX2Z42i2eOqFdMLccJ+aRQ6jRe2fYFPIWZtdn0b1miOvdzxtCq4VJ57srvX9vVU
-	 o45mo1EvRZq1J31fiRetw7z9yGS4bg5tf+0OMORdEOJ0j9R8fUmAt5mtZQzziCgrhH
-	 z7HUbjK8BUfWTcsGgim0dP//y34JqjGkPSUtvzU6/xV5KF+a6hzvlQHQpNkW0gLb5b
-	 jOCMD28bXe9PGm4S/ukOjRXgAbTHx9Y7z9IZhKTH4fLewFtHZ4usKh7EWFTnoJ2tSJ
-	 017TssY179AYw==
-Message-ID: <sashiko-outbox-276564@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] gpio: dwapb: Use chained IRQs for ACPI devices with
- several interrupts
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Tim Tang" <tim_tang@lecomputing.com>
-Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261218-gpio-v1-1-4f5d7152e65a@lecomputing.com>
-References: <20261218-gpio-v1-1-4f5d7152e65a@lecomputing.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=PFcCvhXW
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1797560650; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=6axvKYK8wkQdOPvLJKz6PA+xbhjJuGkKKIAoTyeY/iU=;
+	b=PFcCvhXWSB1eSIZ7PET16j43RSo10vYAYeC3kkXp7LyiaQXnt8pnCSn5o7jUHbhYpo4QXcHoNUx/fJmutfi4VDYW8kQMr7fmfywZw7TcZV1ZxMunNMb0mXkYqx8gOqEgK0u/SlzzLTAzuREEZ2kmQp3+NH8FXk943labwlCC9Bc=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07948492|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.0242083-0.00816166-0.96763;FP=2547335715006406278|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034184;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=7;RT=7;SR=0;TI=SMTPD_---.kQZqvPF_1797560649;
+Received: from localhost(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kQZqvPF_1797560649 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Fri, 18 Dec 2026 10:24:09 +0800
+From: Guo Zihao <guozh23@xiaopeng.com>
+To: Bjorn Andersson <andersson@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Linus Walleij <linusw@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] pinctrl: qcom-spmi-gpio: bound the bias lookup of the debug output
+Date: Fri, 18 Dec 2026 10:24:08 +0800
+Message-ID: <20261218022408.137034-1-guozh23@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -60,85 +63,51 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 02:22:17 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] gpio: dwapb: unclosed block comment in dwapb_configure_irqs()
-  breaks build
-- [High] gpio: dwapb: missing Signed-off-by trailer in commit message
-- [Low] gpio: dwapb: missing Fixes trailer for commit c1b291e96a6d
---
+pmic_gpio_config_dbg_show() prints the bias of a pad from a table:
 
-commit 8dd33fbf949634b099b46102cbf78f45dc2e3c7d
-Author: Tim Tang <tim_tang@lecomputing.com>
+    pad->pullup = val >> PMIC_GPIO_REG_PULL_SHIFT;
+    ...
+    seq_printf(s, " %-27s", biases[pad->pullup]);
 
-> gpio: dwapb: Use chained IRQs for ACPI devices with several interrupts
->
-> Since commit c1b291e96a6d ("gpio: dwapb: Unify ACPI enumeration checks
-> in get_irq() and configure_irqs()"), every ACPI-enumerated DesignWare
-> GPIO controller is assumed to have a single parental IRQ that may be
-> shared with other devices. Only the first interrupt is requested, with
-> IRQF_SHARED and dwapb_irq_handler_mfd(), and any other one is ignored.
->
-> This does not hold for all platforms. The DW_apb_gpio IP can be
-> configured with a dedicated interrupt output per Port A GPIO (see the
-> GPIO_INTR_IO parameter in the databook), and the firmware then
-> describes them as several Interrupt() resources in _CRS. The driver
-> already collects all of them in dwapb_get_irq(), and the non-ACPI path
-> installs a chained handler on each of them, but on ACPI the remaining
-> ones are never requested. The GPIOs behind them can be configured as
-> interrupt sources and gpiod_to_irq() succeeds, but their parental
-> interrupts are never enabled, so the events are not delivered.
->
-> Handle the interrupt as shared only when a single one is provided,
-> which is the case the existing comment describes. When there are
-> several, they are dedicated to the GPIOs, so use them as the parental
-> IRQs the same way as in the non-ACPI case. Platforms that provide a
-> single interrupt are not affected.
->
-> ---
-> Signed-off-by: Tim Tang <tim_tang@lecomputing.com>
-> ---
+The pull field of the register is three bits wide, so the value read back
+from the PMIC can describe a bias the driver does not program, while the
+table only covers the values it can program. The value is used as an index
+without a check.
 
-[Severity: High]
-The Signed-off-by trailer is placed below the "---" separator, so git
-strips it when applying the patch.  Moving it above "---" will preserve
-the required Signed-off-by tag in the commit message.
+Print a placeholder for a value that has no name.
 
-[Severity: Low]
-This fixes a regression introduced by commit c1b291e96a6d ("gpio: dwapb:
-Unify ACPI enumeration checks in get_irq() and configure_irqs()").  Should
-this include:
+A userspace copy of the debug output with a pullup value of 7, the largest
+the three bit field can hold, indexes past the six entry table and is
+reported by UBSan:
 
-  Fixes: c1b291e96a6d ("gpio: dwapb: Unify ACPI enumeration checks in get_i=
-rq() and configure_irqs()")
+  runtime error: index 7 out of bounds for type 'char *[6]'
 
-> diff --git a/drivers/gpio/gpio-dwapb.c b/drivers/gpio/gpio-dwapb.c
-> index 8020884489531..e8fb4b904252e 100644
-> --- a/drivers/gpio/gpio-dwapb.c
-> +++ b/drivers/gpio/gpio-dwapb.c
-> @@ -496,8 +496,13 @@ static void dwapb_configure_irqs(struct dwapb_gpio *=
-gpio,
->  	 * IRQ lane shared between several devices. In that case the parental
->  	 * IRQ has to be handled in the shared way so to be properly delivered
->  	 * to all the connected devices.
-> -	 */
-> -	if (has_acpi_companion(gpio->dev)) {
-> +	 *
-> +	 * The IP can also be configured with one interrupt per GPIO. Such
-> +	 * lanes are dedicated to the controller, so when more than one
-> +	 * parental IRQ is provided, handle them the same way as in the
-> +	 * non-ACPI case.
-> +	 * /
-> +	if (has_acpi_companion(gpio->dev) && pirq->nr_irqs <=3D 1) {
+Fixes: eadff3024472 ("pinctrl: Qualcomm SPMI PMIC GPIO pin controller driver")
+Cc: stable@vger.kernel.org
+Reviewed-by: Liu Chao <liuc63@xiaopeng.com>
+Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
+---
+ drivers/pinctrl/qcom/pinctrl-spmi-gpio.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-[Severity: High]
-Does the stray space in "* /" leave the block comment unclosed?  Without
-"*/", the comment swallows the rest of dwapb_configure_irqs() and the
-start of dwapb_gpio_add_port() up to the next comment closing delimiter,
-breaking compilation of drivers/gpio/gpio-dwapb.c.
+diff --git a/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c b/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c
+index 922c27177b5a..fc520d5f542a 100644
+--- a/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c
++++ b/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c
+@@ -708,7 +708,10 @@ static void pmic_gpio_config_dbg_show(struct pinctrl_dev *pctldev,
+ 		seq_printf(s, " %-4s", str_high_low(pad->out_value));
+ 		seq_printf(s, " %-7s", pmic_gpio_functions[function]);
+ 		seq_printf(s, " vin-%d", pad->power_source);
+-		seq_printf(s, " %-27s", biases[pad->pullup]);
++		if (pad->pullup < ARRAY_SIZE(biases))
++			seq_printf(s, " %-27s", biases[pad->pullup]);
++		else
++			seq_printf(s, " %-27s", "unknown");
+ 		seq_printf(s, " %-10s", buffer_types[pad->buffer_type]);
+ 		seq_printf(s, " %-7s", strengths[pad->strength]);
+ 		seq_printf(s, " atest-%d", pad->atest);
+-- 
+2.50.1
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-gpio-v1-1-=
-4f5d7152e65a@lecomputing.com?part=3D1
