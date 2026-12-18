@@ -1,75 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797609389;
-	b=HoissqmRvlOIvZFPugrYRfLjCuQxRD6ObxZcr0gV72tMjKdVNhrz9thRFFAnMlaTNcwY
-	 uld1VFxmDJTYjNFHXwJbNVCLTyRwi/iu/ONmuROZ8/uhDuKWIm1nswc13v0pO0+FMebWr
-	 1YGXgu7rnEs6iHBGTynL11T/KZV1QtAJaLotgSRof7XEd9W2z1T0aGbCN3SnAhU5eARiU
-	 1p2PLjIrCpiG4CwNXWa5NQ40NOUvzD69jIqG3tMjp1V13df0iatXB4Pc3X+xdVs95vabU
-	 QD7Um8v4lATN6SZ+gO29zc8lRXS+vUdLQRT1DknXUz1uEcbc9sk+ZMFzQXmEOqA0ogg==
+	t=1797611837;
+	b=VWLM5Ap6HJcXniOAWId23KA0xJPlKjZd9eCMxgw+fVJVRs8GArCEOwTKGPCaMGSaY9z1
+	 Y6Ic/aMBeHIU/9RN/4/B9a/LrdgIRl0aW2N39bZdmdDpkfjLSVg3+SHMg3l+ZLaKsNaFr
+	 mJx5SnsqHXQ7HFuF1gyjx7+9duiXzxMI7sOooLyt44ItR65kAhhlbzbrlLoQUYWHOo2N3
+	 ASYF1BVJB6Gok6RUZnRIXz85WX0ZYuHpo8y2jyX1M/IJScVPIHrK06jJz9daG/oSUMHA9
+	 JNkDKFyTbTiTuADeIZ9LFAGEv4Xzreq+6QVEfPTn83360oPQ88kW/mUZefVtQLXJ0aA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797609389;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=JBtakhQqRHfwDGdxPzek/MciKW7mmNeBQxTpAlGyNuM=;
-	b=dMXnluI9uFRgxm7Q1LHCRVUk/wPcs95dkEyLHGyZ3BZM3DOvYHPcxWVxt271myfO/sOL
-	 m7o8YGKpkSEKM8pjClMmt76hAzatyYRrHVelAq7Qf9N4nXVx+QpIpjmTUj7scBIGfvAY1
-	 t7vkm+VE2ZvWeMFq2BPjrCsLnL0JL8WY0NkV0XFXp9o67MhSKb4AfX1JyeVnVrJbkC0O4
-	 a1JKC9PZJZPrvj6rq6F4OB9i7MgHZey92R48GY0AcGrzMvKlUq1r4wPqahJStw8EiVbSi
-	 pLXHczyUtlg9P08UsUk+pIZr7bOZPqTHLUgQED62O2RILK6nvkuCeVhH7CF+TeDgjwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797611837;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
+	 In-Reply-To;
+	bh=OgXqm5wPq1xM9E28nxcQ8REV1vgIIYVStPwFE+eZ8ZI=;
+	b=qTt1ydMPhVMVCFZJmJjOfm4jeUd3+2Eqs8gHRYePzfR7N/nHRip1nUKlRWO3gD+sYAyQ
+	 FJNE6cRue76QskaXd5GJTjwps+f6VZVMMYaSW0Ve3pbrBgGN4BIbetH/AZ7qCyCUkR5hd
+	 m5eKcsw11ob+nfCiv48Dwq9lLlaosijiluNmHmJieQ+/aCnC5IrFoG2Ysf7VG1rIX/tbk
+	 5XQs13YihN18cQ8frCSBoWSqC3UxQG86N1bTEyDI9LeEei02mCkzjhYZ8phDFY1KFDozG
+	 873Mdf1vwVp/6wf+CTQ9unTyborikEzaJSQPPix5Q+/2udmJY/Tm7ph9j909ewk+VwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcbgQ7ma;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wowgmuG6;
+	arc=none smtp.remote-ip=95.215.58.49
+Received: from mta1.migadu.com (out-49.mta1.migadu.com [95.215.58.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2F78606A32D;
-	Fri, 18 Dec 2026 15:56:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAAD4606A331
+	for <linux-gpio@vger.kernel.org>; Fri, 18 Dec 2026 16:37:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAAD4606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcbgQ7ma
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85A7A1F000DB;
-	Fri, 18 Dec 2026 15:56:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797609389;
-	bh=JBtakhQqRHfwDGdxPzek/MciKW7mmNeBQxTpAlGyNuM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EcbgQ7maCMUytyjOk2R1GeOvq+lAcQ0A1Q1cawesUHQPCdY/QMGhTVuQz3OLmb4aJ
-	 pZbRKggTJdqq6vGeA3qhNdhZnYsEAYtfZQWsWrL0AflKbzzPaL9LijAiOg086yP5zE
-	 BiIOnbvm+Z2QMD4po7whtaY9Q+QYPL68BKzKKWd3XJz+j7FO7d9XCgPCCN7Y1yjs2S
-	 VQJRjG/74a8aMtGSjxni9XgQrK10OA9BQjT622795nMvOyrHb12VQ8Lf3QDmV58UZv
-	 tPuyk5OddgnOwp0GhHasyXGFn20afH0D68yKkLyvEYJjCfg6d6gczIVLHeNR7FXiJL
-	 7trhdGqR0VEpg==
-Received: from johan by xi.lan with local (Exim 4.100.2)
-	(envelope-from <johan@kernel.org>)
-	id 1xeaJm-0000000D3XR-38wA;
-	Fri, 18 Dec 2026 16:56:26 +0100
-Date: Fri, 18 Dec 2026 16:56:26 +0100
-From: Johan Hovold <johan@kernel.org>
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: Tzung-Bi Shih <tzungbi@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
-	Jason Gunthorpe <jgg@nvidia.com>
-Subject: Re: [PATCH v17 0/4] drivers/base: Introduce revocable
-Message-ID: <ayVXqi8FBOhq6OvB@hovoldconsulting.com>
-References: <DNJX5S13KZMP.14QF81CT8YGMG@kernel.org>
- <ax-fTqnkq-EmLz3d@hovoldconsulting.com>
- <ayKqpChUiPuq5_1e@tzungbi-laptop>
- <DNM9S9NYFSBN.2ALO7TK2649QK@kernel.org>
- <ayK4mBvTmt5VJJNs@hovoldconsulting.com>
- <DNMBHA09SS7T.1X578I917BUGP@kernel.org>
- <ayOc2m3w74jJvnFE@hovoldconsulting.com>
- <DNN07AYM4ISL.2ME3GHN3LGTOC@kernel.org>
- <ayVBwFveJMcD--Ws@hovoldconsulting.com>
- <DNNYGXWNF2Z9.37L3UHLZ3NIUC@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wowgmuG6
+X-Envelope-To: linux-gpio@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=g3oRNodl6X3ctU5CWFEQt1ffLulra9zKPdTcUIa1UiQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797611833; v=1; x=1798216633;
+ b=wowgmuG6Nrn5PQJ+i+UXFxp5teoXJTfBB0cDLL6iH/+yGBd+a/+U6+lf2pts2Zt0DHTPBGBl
+ x5ySzRk+ppHpSPXvxpyx+2EqjuxMG0zM3uaB29eI2jKKFOkhNHSRuZMsCdBsDsd50tMy6nWy+es
+ 3XFHoAAwwCe7i3dR/pFV1w3s=
+X-Envelope-To: linux-gpio@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id f34efef238d13d50;
+	Fri, 18 Dec 2026 16:37:13 +0000
+X-Mizu-Trace-ID: f34efef238d13d50
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -78,130 +55,139 @@ List-Subscribe: <mailto:linux-gpio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <DNNYGXWNF2Z9.37L3UHLZ3NIUC@kernel.org>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Sat, 19 Dec 2026 00:36:31 +0800
+Message-Id: <DNO074IGS4R9.24Y49ET1F7WED@linux.dev>
+Cc: <linux-gpio@vger.kernel.org>, <devicetree@vger.kernel.org>,
+ <robh@kernel.org>, <conor+dt@kernel.org>
+Subject: Re: [PATCH v2 2/4] pinctrl: k230: Select GPIO mode when a line is
+ requested
+From: "Ze Huang" <huang.ze@linux.dev>
+To: <sashiko-reviews@lists.linux.dev>, "Ze Huang" <huang.ze@linux.dev>
+X-Mailer: aerc 0.22.1.r2.gd81c772c
+References: <20261217-zehuang-k230-b4-gpio-v2-0-e12d4ad43fe9@linux.dev>
+ <20261217-zehuang-k230-b4-gpio-v2-2-e12d4ad43fe9@linux.dev>
+ <sashiko-outbox-273581@kernel.org>
+In-Reply-To: <sashiko-outbox-273581@kernel.org>
 
-On Fri, Dec 18, 2026 at 04:15:18PM +0100, Danilo Krummrich wrote:
-> On Fri Dec 18, 2026 at 3:22 PM CET, Johan Hovold wrote:
-> > On Thu, Dec 17, 2026 at 01:24:05PM +0100, Danilo Krummrich wrote:
-> >> On Thu Dec 17, 2026 at 9:27 AM CET, Johan Hovold wrote:
-> >> > And it's not just about the implementation, it's also the implications
-> >> > for the driver model where random resources can now go away from
-> >> > underneath a driver that is still in use
-> >> 
-> >> There are no (new) implications for the driver model. The driver model's
-> >> lifetime contract is that device resources must not outlive driver unbind.
-> >> 
-> >> Class device implementations have to synchronize unregister() with the file
-> >> operations of the underlying cdev, such that drivers calling unregister() from
-> >> remove() (or via devres) can safely release their device resources once
-> >> unregister() returns.
-> >> 
-> >> IOW, we have to revoke the association of the underlying cdev and any open files
-> >> with the driver and drain in-flight callbacks to complete before releasing the
-> >> device resources.
-> >> 
-> >> Subsystems use different approaches for this. The most common ones are srcu or
-> >> rwsem and some flag; the revocable implementation makes this more convinient as
-> >> patch 3 demonstrates.
-> >
-> > No one is arguing about any of that.
-> 
-> Great! But then I don't see a reason we can't go ahead with this.
+On Thu Dec 17, 2026 at 1:13 AM CST, sashiko-bot wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [Medium] pinctrl: k230: k230_pinconf_set_param() returns -EINVAL in
+>   default case
+> - [Medium] pinctrl: k230: non-atomic RMW in k230_pinconf_set_param()
+>   races GPIO req
+> - [Low] pinctrl: k230: unsynchronized k230_pins[].drv_data writes across
+>   paths
+> --
+>
+> commit 6e0692d8a05e2db8a3704b0fc70777a0a79f7da7
+> Author: Ze Huang <huang.ze@linux.dev>
+>
+> pinctrl: k230: Select GPIO mode when a line is requested
+>
+> This commit adds gpio_request_enable and function_is_gpio callbacks to th=
+e
+> K230 pinctrl driver so gpiolib requests select mux 0 with input and outpu=
+t
+> buffers enabled, and returns -ENOTSUPP for PIN_CONFIG_PERSIST_STATE.
+>
+>> diff --git a/drivers/pinctrl/pinctrl-k230.c b/drivers/pinctrl/pinctrl-k2=
+30.c
+>> index 668bb3c4dfbdb..48e9fab6a8d7f 100644
+>> --- a/drivers/pinctrl/pinctrl-k230.c
+>> +++ b/drivers/pinctrl/pinctrl-k230.c
+>
+> [ ... ]
+>
+>> @@ -356,6 +357,8 @@ static int k230_pinconf_set_param(struct pinctrl_dev=
+ *pctldev, unsigned int pin,
+>>  		else
+>>  			val &=3D ~K230_PC_SL;
+>>  		break;
+>> +	case PIN_CONFIG_PERSIST_STATE:
+>> +		return -ENOTSUPP;
+>>  	default:
+>>  		return -EINVAL;
+>>  	}
+>
+> [Severity: Medium]
+> Should the default branch return -ENOTSUPP instead of special-casing only
+> PIN_CONFIG_PERSIST_STATE?
+>
 
-Because it may not be the right tool for the job.
- 
-> >> In general the goal is to synchronize an asynchronous scope with driver unbind,
-> >> and not to revoke individual resources.
-> >> 
-> >> (However, there may also be a few cases where this can make sense on a subsystem
-> >> level. Patch 3 also provides an example for this with struct gpio_chip. AFAIK
-> >> there are (legitimate) cases where a gpio consumer has no lifetime relationship
-> >> with the gpio producer through the driver model.)
-> >
-> > That's the concern, that this particular abstraction promotes the kind
-> > of thinking that this is about individual resources that should be
-> > allowed to go away at any point in time and leaving a crippled device
-> > behind.
-> 
-> I don't see a reason why anyone would need to do this if the subsystems already
-> provide the corresponding synchronization as discussed above.
-> 
-> If this would be a huge intrinsic motivation for drivers to do this kind of
-> stuff, then it would be an indicator that the synchronization of the
-> corresponding subsystem is insufficient.
-> 
-> Otherwise, this is nothing that drivers couldn't do today with e.g. SRCU+flag.
+OK. I'll return -ENOTSUPP from the default branch and drop the
+special case for PIN_CONFIG_PERSIST_STATE.
 
-Perhaps they should not be doing that.
- 
-> Maybe picking a different name narrows the scope enough to make it clear that it
-> is a helper for class device implementations?
+> gpio-dwapb forwards configs through gpiochip_generic_config() into
+> k230_pinconf_set_param().  gpiolib helpers like
+> gpio_set_config_with_argument_optional() check for -ENOTSUPP to fall back=
+ or
+> ignore unsupported configs, so returning -EINVAL breaks those paths.
+>
+> [ ... ]
+>
+>> +static int k230_gpio_request_enable(struct pinctrl_dev *pctldev,
+>> +				    struct pinctrl_gpio_range *range,
+>> +				    unsigned int pin)
+>> +{
+>> +	struct k230_pinctrl *info =3D pinctrl_dev_get_drvdata(pctldev);
+>> +	int ret;
+>> +
+>> +	/* Select GPIO and let the GPIO controller drive direction. */
+>> +	ret =3D regmap_update_bits(info->regmap_base, pin * 4,
+>> +				 K230_PC_SEL | K230_PC_IE | K230_PC_OE,
+>> +				 (K230_MUX_GPIO << K230_SHIFT_SEL) |
+>> +				 K230_PC_IE | K230_PC_OE);
+>
+> [Severity: Medium]
+> Can a concurrent k230_pinconf_set_param() overwrite the K230_PC_SEL,
+> K230_PC_IE, and K230_PC_OE bits set here?
+>
+> With k230_function_is_gpio(), a GPIO-muxed pin can be requested via gpiol=
+ib
+> while pinctrl_select_state() configures it.  pinconf_apply_setting() runs
+> without pctldev->mutex, and k230_pinconf_set_param() does a separate
+> regmap_read() and regmap_write():
+>
+> CPU0                                  CPU1
+> pinctrl_select_state()
+>   ...
+>   k230_pinconf_set_param()
+>     regmap_read(..., &val)
+>                                       pinctrl_gpio_request()
+>                                         k230_gpio_request_enable()
+>                                           regmap_update_bits(...)
+>     regmap_write(..., val)            <-- clobbers SEL/IE/OE
+>
+> That leaves the GPIO pin misconfigured.  Converting
+> k230_pinconf_set_param() to regmap_update_bits() closes the window.
 
-Yeah, that may be a way forward.
+Yes, there might be concurrent problems for k230_pinconf_set_param and
+k230_gpio_request_enable. I can change pinconf set to regmap_update in
+another patch.
 
-> > GPIO and reset providers generally don't just go away unless root is
-> > unbinding the driver.
-> 
-> AFAIK there are hot-pluggable GPIO drivers (e.g. USB ones) and there are dynamic
-> GPIO aggregators, etc.
-> 
-> So, a GPIO provider can go away without root having to do anything.
-> 
-> Now, I don't know if it is possible or whether it makes sense to always enforce
-> that GPIO consumers are unbound before the corresponding producer completes
-> unbinding. If so, that'd of course be the better solution.
+>
+>> +	if (!ret)
+>> +		k230_pins[pin].drv_data =3D NULL;
+>
+> [Severity: Low]
+> Is this write to k230_pins[pin].drv_data racing with k230_set_mux()?
+>
+> k230_gpio_request_enable() holds pctldev->mutex, whereas
+> pinctrl_commit_state() -> pinmux_enable_setting() calls k230_set_mux()
+> without it.  With k230_function_is_gpio(), both paths can run concurrentl=
+y
+> on the same GPIO-muxed pin.
+>
+> The unsynchronized writes to k230_pins[pin].drv_data race with each other
+> and with the plain read in k230_pinctrl_pin_dbg_show(), causing a KCSAN
+> data race and potentially leaving a stale group pointer in debugfs output=
+.
 
-We have device links that can be used to unbind consumers when their
-providers go away, regardless of how they are unbound.
-
-And that already happens for most cases on OF platforms today with
-fw_devlink.
-
-> > We can deal with that by telling people to go away when they complain
-> > that hitting themselves in the head hurt. And we can enforce that
-> > message by tainting the kernel when they do so anyway.
-> >
-> > We could even consider suppressing unbind attributes.
-> >
-> > And if we really want to spend time on this (when we at the moment are
-> > drowning in real issues that need fixing), then we should look into
-> > unbinding consumers when their resource providers go away.
-> >
-> >> > (just because someone is hell-bent on causing mayhem by unbinding random
-> >> > drivers through sysfs).
-> >> 
-> >> I'm not sure why you are framing this as if we only need this to protect sysfs
-> >> unbind; class device implementations don't know about the underlying bus of
-> >> their associated parent device. So, they have to be capable to deal with device
-> >> unbind e.g. caused by hot-unplug.
-> >
-> > Because this is largely driven by that. Module references used to be
-> > enough to prevent root from unbinding something that's in use. The sysfs
-> > unbind attribute added a backdoor without any safe net, and 15-20 years
-> > later this becomes something that's suddenly a big issue for a couple of
-> > developers.
-> 
-> It is not driven by this at all; remove sysfs unbind entirely and class device
-> implementations still need the exact same synchronization because the underlying
-> bus device might be hot-pluggable.
-
-It sure seems to have been driven by that (gpio, reset) even if
-revocable started out as a way to solve the chardev issue (for misc
-devices because of an implementation detail with those).
-
-We generally don't have any consumers except chardev that stick around
-after hotpluggable resource providers go away. But any such consumer
-would be better to have unbound so that user space is notified, rather
-than keeping it around indefinitely in a broken state.
-
-> > Fixing this at the chardev level for the valid hotplug case may
-> > therefore be desirable
-> 
-> Did you see my reply in [1]?
-
-I only skimmed it. Will take a look again after the break.
-
-Johan
+Yes. Clearing drv_data adds another writer. The debugfs label shows
+the last group selected by k230_set_mux(), not the current hardware
+mux. Rather than add locking for the label, I'll restore the v1 GPIO
+request callback and leave drv_data untouched.
