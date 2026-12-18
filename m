@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797616290;
-	b=THtetOUyc4mhO156XvP33jNnNABTeZQxZlhX8ug2NIoNd75pGLVF5SJyVWDqXcv5T07V
-	 IN1HpoOJby/K0jQao87FYpbcZ79sh8VS3bar8RB4nEs+gkyTPdwuAPNoWRxNa6j9KekvW
-	 sKj+6K09vWN7DVogMauX5MbD27PrTRhxlN6iDYd3uRvtBiNihORTw9kSrsY9FI56FgUIC
-	 wQsvHMe6F98OrFRurVqeBwd31y7k3T9Xh4SQSED79JdcA5i9q7MvAyOGoPpidX+4Vvo/f
-	 nnrxfT8ayQx5XE4f4YkCEeh2YjBznXNdiWoHjpw9ZhSJazXAKuKPC3/sAArhtNAajsg==
+	t=1797616294;
+	b=yMMp2o1gXNeXHJ/R96XNGzrbcd8yGcMYkidmRhVOLPAL40Z+aSkqRO+8N9rlOoWmTuJ1
+	 pisgEjbzYu4kX+uN/PyQAW6ds8JimobcCJfZjEsEfYQ3JPe7ZMhhPpzC05rP0lrDLnAK6
+	 k7dmAR2cFgZuT/SzV432Ne6qkdFvP0RhlARS4zvGdCUnA9YIcmJjkZNSLHleh2/8F5A4A
+	 cBjD4+nv0J0ghcTWr04wNGfj3CQxxOJ/qpHirz/Psxn7qh1mJuz4J2JJOYT3PkRD22F31
+	 fKyNncebdE8OhLXN10MkUfm28O0dhT0yygPiXMeJfd4APlCTnN0XbsVS4+fG/wNRgCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797616290;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
-	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
-	bh=hbau3541JmJOs7xRwGIEBmxBLWv/Pq2XCvBzdGJ9/Zk=;
-	b=L4gVvtucmcc6ifJLsQ7g+ivxI0ls39X3F1JMJ1s30n6ynzgAYALR77uNs9bpIDiJS3Vv
-	 ILXCPhhZ4OA/y9UAwD/NLP93r+OqitWLiCGgrswkFhKY5Y/A2eWhNhfi1yQohTq2MgSVZ
-	 B8fAXNbiQ5sV+XFD+mBND9uKoX9Xz5L13feugvoimtkrKJsMKae1T5aT8JiUMICtlgkcl
-	 cCU/EfCJrdvgY0OeaAMoYrhMjntmLz7PMhkpWsMh3t0LEU5axp0JkgDBoXlevjQltGUN9
-	 uNTR/EYrXrALam2CzSr2Gxnat0AOhBLdLuCyCP1eBChlmWYxFR18yMdcGu2QXVdlspQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797616294;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Last-TLS-Session-Version;
+	bh=Wbeg1IoejhUpbOA179AG1+teivVMYmN+IsQl+auOg6M=;
+	b=fAnxgsYij+TJeWJuKAt+HXzGfdlocuaVzlGphmOxkDgWyhojk1D/sjss2F9J4fzt8lvE
+	 0mfLDaipAS1qUdJaPW4zZ6vYbN5SqIGbAHVhTU0arkZDnfP40lpKf+bWbHtdeULeLTEL7
+	 wm5w+hCoj0MLQ/i299NKugxGgdfI4eeb/oqrZbu2Lviopy8pW82lOzADto08DGD7dBL0b
+	 XsTOnxCK+B9Rr5Q695jFL6GhkGdqGWySCSyLLMVA5dOfHPLks4bcI22Fm5Ckrh7FFUTGV
+	 CqUj8IWwAHAaolAv7nufNpKRP9RAPgmEi5xfCqHouGurVgRlH944b9AxH/o2asZuFCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Yk7w+IOx;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=z1rCr1ez;
 	arc=none smtp.remote-ip=185.171.202.116
 Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8F45606A32D
-	for <linux-gpio@vger.kernel.org>; Fri, 18 Dec 2026 17:51:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8F45606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41374606A32D
+	for <linux-gpio@vger.kernel.org>; Fri, 18 Dec 2026 17:51:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41374606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Yk7w+IOx
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=z1rCr1ez
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 273DFC072BE;
-	Fri, 18 Dec 2026 17:51:45 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id A897EC026E9;
+	Fri, 18 Dec 2026 17:51:50 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 0E63D6044E;
-	Fri, 18 Dec 2026 17:51:27 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9FCD0103C1006;
-	Fri, 18 Dec 2026 18:51:18 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 98B086044E;
+	Fri, 18 Dec 2026 17:51:32 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2D1B5103C1AF3;
+	Fri, 18 Dec 2026 18:51:26 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797616281; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=hbau3541JmJOs7xRwGIEBmxBLWv/Pq2XCvBzdGJ9/Zk=;
-	b=Yk7w+IOxIU18XWMe8YlRqk49Ef3IOd2oA2we2TOQIooWekQr1rGjcuf82OG1k3/8xhaXYy
-	nuAhuE3SamtmuVKRzHu9JkxjzB8KYe541sf3abjvI3mZyLN82zMbXuk34rxFfioL5w4Hjm
-	trdAZ8OtBHfWWODlZwW3mDvMI+O8oqlRixGAWNEB7H/I4k5Vae1eJKoV8uhCwntjHqDCT4
-	By/c7Iln+ofS/fDLSaZBrLUzQIxDSwbLmuLp/ZMUbYVFkkF48ph4M1B8NbuJlEVTLofppr
-	yP9Mxnkxv7MsY7lO7tld+E4hysIqYeIpS/X5+BQDUm92yOjve6LZ4kupltPExw==
+	t=1797616287; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=Wbeg1IoejhUpbOA179AG1+teivVMYmN+IsQl+auOg6M=;
+	b=z1rCr1ez95D4E9lvEiKR8FMxyDiTOzoODXZYWFxVOO5uax99R2hoJVzo6dXu7+Zr9hkGxx
+	I7toiwNSX9/d2oUh7uneFLavBk5W9oDIaXZ3va39r0TqskrGlcyVuHYRe6AdJ1z8eJWBf7
+	vbjH/bakIGJknsBdOKSAdIVT/RC9iZZIKOa3NqWgtHi4q8S01mZOo6LFzHeftDamW0rUvr
+	VUymQZTKki3s3Ep4e/77PQquB2GOhBwn+Xe/1eJIDlA3f/fOjwxJzdEJ7663LXgJViOZKv
+	4K30E8645Vo1I3Pz9VVpTeDYUx9KnTu/PW/0Kcnb+iHVZMJLc0aEhgehgA2sDQ==
 From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Subject: [PATCH 0/2] gpio: nomadik: support running on PREEMPT_RT kernels
-Date: Fri, 18 Dec 2026 18:51:14 +0100
-Message-Id: <20261218-rt-gpio-nomadik-v1-0-20f2845369c3@bootlin.com>
+Date: Fri, 18 Dec 2026 18:51:15 +0100
+Subject: [PATCH 1/2] gpio: nomadik: make nmk_chip->lock a raw spinlock
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -64,10 +65,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAJJyJWsC/yXMMQ6DMAxA0atEnrGEPUDFVSqGQExwEQlKoKqEu
- HvTMr7h/xOyJJUMnTkhyVuzxlBAlYFxtsELqisGrrkhpgbTjn7TiCGu1umCPFDbWnYPmQhKtSW
- Z9PM/Pvvb+RheMu6/DVzXF3UvoatzAAAA
-X-Change-ID: 20261216-rt-gpio-nomadik-2b177a2d8ef1
+Message-Id: <20261218-rt-gpio-nomadik-v1-1-20f2845369c3@bootlin.com>
+References: <20261218-rt-gpio-nomadik-v1-0-20f2845369c3@bootlin.com>
+In-Reply-To: <20261218-rt-gpio-nomadik-v1-0-20f2845369c3@bootlin.com>
 To: Linus Walleij <linusw@kernel.org>, 
  Bartosz Golaszewski <brgl@kernel.org>, 
  Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
@@ -83,37 +83,100 @@ Cc: linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org,
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-irq_chip callbacks are ran in no-irq context but the spinlocks used are
-made sleeping when enabling PREEMPT_RT.
- - Turn nmk_chip->lock into a raw spinlock.
- - Avoid grabbing nmk_gpio_slpm_lock on EyeQ5.
+irq_chip callbacks cannot sleep, so they cannot grab nmk_chip->lock
+which is a sleeping spinlock with PREEMPT_RT=y.
 
-Tested on EyeQ5 with a PREEMPT_RT kernel. If you thought to
-yourself "but MIPS doesn't have PREEMPT_RT", a series is incoming.
+The (naive) fix is therefore to turn it into a raw spinlock.
 
-Note we don't fix the code to allow PREEMPT_RT for Nomadik/U8500
-platforms; that would require an in-depth rework wrt nmk_gpio_slpm_lock
-which cannot be made raw_spinlock because its critical section calls
-clk_enable().
-
-Have a nice day,
-Théo
+nmk_chip->lock is protecting tiny critical sections accessing hardware
+registers. It is all quick and straight-forward code.
 
 Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
 ---
-Théo Lebrun (2):
-      gpio: nomadik: make nmk_chip->lock a raw spinlock
-      gpio: nomadik: only take the sleep mode lock if there is a sleep mode
+ drivers/gpio/gpio-nomadik.c       | 14 +++++++-------
+ include/linux/gpio/gpio-nomadik.h |  2 +-
+ 2 files changed, 8 insertions(+), 8 deletions(-)
 
- drivers/gpio/gpio-nomadik.c               | 68 ++++++++++++++++++++-----------
- drivers/pinctrl/nomadik/pinctrl-nomadik.c |  2 -
- include/linux/gpio/gpio-nomadik.h         |  6 ++-
- 3 files changed, 48 insertions(+), 28 deletions(-)
----
-base-commit: 419c42b3231fbd381b78e5a50ba3d53ee7a56a62
-change-id: 20261216-rt-gpio-nomadik-2b177a2d8ef1
+diff --git a/drivers/gpio/gpio-nomadik.c b/drivers/gpio/gpio-nomadik.c
+index dfb74a05c965..eb2bccede0be 100644
+--- a/drivers/gpio/gpio-nomadik.c
++++ b/drivers/gpio/gpio-nomadik.c
+@@ -157,14 +157,14 @@ static void nmk_gpio_irq_maskunmask(struct nmk_gpio_chip *nmk_chip,
+ 
+ 	clk_enable(nmk_chip->clk);
+ 	spin_lock_irqsave(&nmk_gpio_slpm_lock, flags);
+-	spin_lock(&nmk_chip->lock);
++	raw_spin_lock(&nmk_chip->lock);
+ 
+ 	__nmk_gpio_irq_modify(nmk_chip, d->hwirq, NORMAL, enable);
+ 
+ 	if (!nmk_chip->is_mobileye_soc && !(nmk_chip->real_wake & BIT(d->hwirq)))
+ 		__nmk_gpio_set_wake(nmk_chip, d->hwirq, enable);
+ 
+-	spin_unlock(&nmk_chip->lock);
++	raw_spin_unlock(&nmk_chip->lock);
+ 	spin_unlock_irqrestore(&nmk_gpio_slpm_lock, flags);
+ 	clk_disable(nmk_chip->clk);
+ }
+@@ -199,7 +199,7 @@ static int nmk_gpio_irq_set_wake(struct irq_data *d, unsigned int on)
+ 
+ 	clk_enable(nmk_chip->clk);
+ 	spin_lock_irqsave(&nmk_gpio_slpm_lock, flags);
+-	spin_lock(&nmk_chip->lock);
++	raw_spin_lock(&nmk_chip->lock);
+ 
+ 	if (irqd_irq_disabled(d))
+ 		__nmk_gpio_set_wake(nmk_chip, d->hwirq, on);
+@@ -209,7 +209,7 @@ static int nmk_gpio_irq_set_wake(struct irq_data *d, unsigned int on)
+ 	else
+ 		nmk_chip->real_wake &= ~BIT(d->hwirq);
+ 
+-	spin_unlock(&nmk_chip->lock);
++	raw_spin_unlock(&nmk_chip->lock);
+ 	spin_unlock_irqrestore(&nmk_gpio_slpm_lock, flags);
+ 	clk_disable(nmk_chip->clk);
+ 
+@@ -230,7 +230,7 @@ static int nmk_gpio_irq_set_type(struct irq_data *d, unsigned int type)
+ 		return -EINVAL;
+ 
+ 	clk_enable(nmk_chip->clk);
+-	spin_lock_irqsave(&nmk_chip->lock, flags);
++	raw_spin_lock_irqsave(&nmk_chip->lock, flags);
+ 
+ 	if (enabled)
+ 		__nmk_gpio_irq_modify(nmk_chip, d->hwirq, NORMAL, false);
+@@ -252,7 +252,7 @@ static int nmk_gpio_irq_set_type(struct irq_data *d, unsigned int type)
+ 	if (!nmk_chip->is_mobileye_soc && (enabled || wake))
+ 		__nmk_gpio_irq_modify(nmk_chip, d->hwirq, WAKE, true);
+ 
+-	spin_unlock_irqrestore(&nmk_chip->lock, flags);
++	raw_spin_unlock_irqrestore(&nmk_chip->lock, flags);
+ 	clk_disable(nmk_chip->clk);
+ 
+ 	return 0;
+@@ -669,7 +669,7 @@ static int nmk_gpio_probe(struct platform_device *pdev)
+ 	 * so we can simply convert the resource address, without remapping
+ 	 */
+ 	nmk_chip->sleepmode = supports_sleepmode;
+-	spin_lock_init(&nmk_chip->lock);
++	raw_spin_lock_init(&nmk_chip->lock);
+ 
+ 	chip = &nmk_chip->chip;
+ 	chip->parent = dev;
+diff --git a/include/linux/gpio/gpio-nomadik.h b/include/linux/gpio/gpio-nomadik.h
+index 44c47645649c..bea1cfeae907 100644
+--- a/include/linux/gpio/gpio-nomadik.h
++++ b/include/linux/gpio/gpio-nomadik.h
+@@ -54,7 +54,7 @@ struct nmk_gpio_chip {
+ 	struct clk *clk;
+ 	unsigned int bank;
+ 	void (*set_ioforce)(bool enable);
+-	spinlock_t lock;
++	raw_spinlock_t lock;
+ 	bool sleepmode;
+ 	bool is_mobileye_soc;
+ 	/* Keep track of configured edges */
 
-Best regards,
---  
-Théo Lebrun <theo.lebrun@bootlin.com>
+-- 
+2.56.1
 
