@@ -1,45 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797612728;
-	b=d3Gi8XdT2i3EfXTjI8/E8yb357dk054rwmBlvdu4v/VhWVRqycQNN4SA7fFN7PmYodr6
-	 u8SD92TiyzQ9qaygGMh7696dtOeYVlIfwCfpg/US1iLf7RJQvJByrF7h4iNna8+bPb0sm
-	 T/mL/8P7q+H+Kqhen+AOp9QOWIlg7wyfVL+11ljiUsOdKKeqlYu4aDvylk0jN04lgyvYf
-	 wL++y9iVKi8oXSIOAQXAif3eiXtPbWor2Ezn/ULOTtF2WZJ2i7YtVdH8AUptsNGgvoGEl
-	 EXhRulOQp59Wy1PrwYVkXux5suCU+r17+IgTGM8/ERonyoBa7YH0L/u5UwFjpfgGTLg==
+	t=1797616290;
+	b=THtetOUyc4mhO156XvP33jNnNABTeZQxZlhX8ug2NIoNd75pGLVF5SJyVWDqXcv5T07V
+	 IN1HpoOJby/K0jQao87FYpbcZ79sh8VS3bar8RB4nEs+gkyTPdwuAPNoWRxNa6j9KekvW
+	 sKj+6K09vWN7DVogMauX5MbD27PrTRhxlN6iDYd3uRvtBiNihORTw9kSrsY9FI56FgUIC
+	 wQsvHMe6F98OrFRurVqeBwd31y7k3T9Xh4SQSED79JdcA5i9q7MvAyOGoPpidX+4Vvo/f
+	 nnrxfT8ayQx5XE4f4YkCEeh2YjBznXNdiWoHjpw9ZhSJazXAKuKPC3/sAArhtNAajsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612728;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:From:Subject:Cc:To:References:
-	 In-Reply-To;
-	bh=FAL6msgwwnv0eXpH6/2YUbYfWryq3SWZ9nEU1obmgf4=;
-	b=EhFDMzGWzF+DDO4FZu0ekn+8TWV4HtUnXohSj1J2k7GpDS1LnZgVKZ2y68lqDP+NYj+q
-	 Bw5vwbOjS/Ybb0ac1cq2jvahX2QXolUqEu8ABX1MfreO0cXtPxofsOSMPlNtBBM0wme+n
-	 AsP7ffWKErXnEcK7m4Ndku+v1tmuo4T6TiZojrQpuOf/6pfudFkbNmedui0+M8JGan0jk
-	 FrCfIwIHbQjtQqAbSpKDGqcvrsXTGoE6li5MYKedVeZ9Yb+qV996H7xrdLiKawjR7ulo6
-	 v0ETE1DLx3DUQd03MdnRVk8PN1ryu7wp3xgd1xo6ORSj8Z2Y27XvEWJDDeWA9zu6Aaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797616290;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
+	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
+	bh=hbau3541JmJOs7xRwGIEBmxBLWv/Pq2XCvBzdGJ9/Zk=;
+	b=L4gVvtucmcc6ifJLsQ7g+ivxI0ls39X3F1JMJ1s30n6ynzgAYALR77uNs9bpIDiJS3Vv
+	 ILXCPhhZ4OA/y9UAwD/NLP93r+OqitWLiCGgrswkFhKY5Y/A2eWhNhfi1yQohTq2MgSVZ
+	 B8fAXNbiQ5sV+XFD+mBND9uKoX9Xz5L13feugvoimtkrKJsMKae1T5aT8JiUMICtlgkcl
+	 cCU/EfCJrdvgY0OeaAMoYrhMjntmLz7PMhkpWsMh3t0LEU5axp0JkgDBoXlevjQltGUN9
+	 uNTR/EYrXrALam2CzSr2Gxnat0AOhBLdLuCyCP1eBChlmWYxFR18yMdcGu2QXVdlspQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aTacEre3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Yk7w+IOx;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7C8B606A334;
-	Fri, 18 Dec 2026 16:52:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8F45606A32D
+	for <linux-gpio@vger.kernel.org>; Fri, 18 Dec 2026 17:51:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8F45606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aTacEre3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B136D1F000DB;
-	Fri, 18 Dec 2026 16:52:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797612727;
-	bh=FAL6msgwwnv0eXpH6/2YUbYfWryq3SWZ9nEU1obmgf4=;
-	h=Date:From:Subject:Cc:To:References:In-Reply-To;
-	b=aTacEre3l4afOCsmyNYRlC1Fr0Vr35HnNU0FTAStk0a7lFwFVgI9W61fFyEivTlVj
-	 vIpiz0VmAQoEcPzoUG5IAXmMHmpg8r6T3S6z4H0gon2zmkCAiwt00HHUMZozB7j//n
-	 x9kg0M9qzzkATgzBIz6D4Hy6/KbU9W1vQ2hSl8e2aOAJep2Aj8Vf5j3EMWz+RurqbJ
-	 02KuHBvdMrD0CmoobWenzjEzSvUYw0vR4NRsGyd6p+n98k+6xtVueStlXBRGB3xnnJ
-	 bNBznsU8jZhNpgA3s98XYuGnD50GmZB6lCRns7uhOmlxC72tcJsENld+pQ3WX94Uy5
-	 74SDm60v0sFWQ==
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Yk7w+IOx
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 273DFC072BE;
+	Fri, 18 Dec 2026 17:51:45 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 0E63D6044E;
+	Fri, 18 Dec 2026 17:51:27 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9FCD0103C1006;
+	Fri, 18 Dec 2026 18:51:18 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797616281; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=hbau3541JmJOs7xRwGIEBmxBLWv/Pq2XCvBzdGJ9/Zk=;
+	b=Yk7w+IOxIU18XWMe8YlRqk49Ef3IOd2oA2we2TOQIooWekQr1rGjcuf82OG1k3/8xhaXYy
+	nuAhuE3SamtmuVKRzHu9JkxjzB8KYe541sf3abjvI3mZyLN82zMbXuk34rxFfioL5w4Hjm
+	trdAZ8OtBHfWWODlZwW3mDvMI+O8oqlRixGAWNEB7H/I4k5Vae1eJKoV8uhCwntjHqDCT4
+	By/c7Iln+ofS/fDLSaZBrLUzQIxDSwbLmuLp/ZMUbYVFkkF48ph4M1B8NbuJlEVTLofppr
+	yP9Mxnkxv7MsY7lO7tld+E4hysIqYeIpS/X5+BQDUm92yOjve6LZ4kupltPExw==
+From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
+Subject: [PATCH 0/2] gpio: nomadik: support running on PREEMPT_RT kernels
+Date: Fri, 18 Dec 2026 18:51:14 +0100
+Message-Id: <20261218-rt-gpio-nomadik-v1-0-20f2845369c3@bootlin.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -48,183 +61,59 @@ List-Subscribe: <mailto:linux-gpio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 18 Dec 2026 17:52:03 +0100
-Message-Id: <DNO0J0IX2G5W.186F5CEEXNFS7@kernel.org>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH v17 0/4] drivers/base: Introduce revocable
-Cc: "Tzung-Bi Shih" <tzungbi@kernel.org>, "Greg Kroah-Hartman"
- <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
- "Jonathan Corbet" <corbet@lwn.net>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>,
- "Bartosz Golaszewski" <brgl@kernel.org>, "Linus Walleij"
- <linusw@kernel.org>, "Philipp Zabel" <p.zabel@pengutronix.de>,
- <driver-core@lists.linux.dev>, <linux-kernel@vger.kernel.org>,
- <linux-gpio@vger.kernel.org>, "Laurent Pinchart"
- <laurent.pinchart@ideasonboard.com>, "Jason Gunthorpe" <jgg@nvidia.com>
-To: "Johan Hovold" <johan@kernel.org>
-References: <DNJX5S13KZMP.14QF81CT8YGMG@kernel.org>
- <ax-fTqnkq-EmLz3d@hovoldconsulting.com> <ayKqpChUiPuq5_1e@tzungbi-laptop>
- <DNM9S9NYFSBN.2ALO7TK2649QK@kernel.org>
- <ayK4mBvTmt5VJJNs@hovoldconsulting.com>
- <DNMBHA09SS7T.1X578I917BUGP@kernel.org>
- <ayOc2m3w74jJvnFE@hovoldconsulting.com>
- <DNN07AYM4ISL.2ME3GHN3LGTOC@kernel.org>
- <ayVBwFveJMcD--Ws@hovoldconsulting.com>
- <DNNYGXWNF2Z9.37L3UHLZ3NIUC@kernel.org>
- <ayVXqi8FBOhq6OvB@hovoldconsulting.com>
-In-Reply-To: <ayVXqi8FBOhq6OvB@hovoldconsulting.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAJJyJWsC/yXMMQ6DMAxA0atEnrGEPUDFVSqGQExwEQlKoKqEu
+ HvTMr7h/xOyJJUMnTkhyVuzxlBAlYFxtsELqisGrrkhpgbTjn7TiCGu1umCPFDbWnYPmQhKtSW
+ Z9PM/Pvvb+RheMu6/DVzXF3UvoatzAAAA
+X-Change-ID: 20261216-rt-gpio-nomadik-2b177a2d8ef1
+To: Linus Walleij <linusw@kernel.org>, 
+ Bartosz Golaszewski <brgl@kernel.org>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>
+Cc: linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, 
+ linux-rt-devel@lists.linux.dev, 
+ Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
+ Gregory CLEMENT <gregory.clement@bootlin.com>, 
+ =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
+ Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Fri Dec 18, 2026 at 4:56 PM CET, Johan Hovold wrote:
-> On Fri, Dec 18, 2026 at 04:15:18PM +0100, Danilo Krummrich wrote:
->> On Fri Dec 18, 2026 at 3:22 PM CET, Johan Hovold wrote:
->> > On Thu, Dec 17, 2026 at 01:24:05PM +0100, Danilo Krummrich wrote:
->> >> On Thu Dec 17, 2026 at 9:27 AM CET, Johan Hovold wrote:
->> >> > And it's not just about the implementation, it's also the implicati=
-ons
->> >> > for the driver model where random resources can now go away from
->> >> > underneath a driver that is still in use
->> >>=20
->> >> There are no (new) implications for the driver model. The driver mode=
-l's
->> >> lifetime contract is that device resources must not outlive driver un=
-bind.
->> >>=20
->> >> Class device implementations have to synchronize unregister() with th=
-e file
->> >> operations of the underlying cdev, such that drivers calling unregist=
-er() from
->> >> remove() (or via devres) can safely release their device resources on=
-ce
->> >> unregister() returns.
->> >>=20
->> >> IOW, we have to revoke the association of the underlying cdev and any=
- open files
->> >> with the driver and drain in-flight callbacks to complete before rele=
-asing the
->> >> device resources.
->> >>=20
->> >> Subsystems use different approaches for this. The most common ones ar=
-e srcu or
->> >> rwsem and some flag; the revocable implementation makes this more con=
-vinient as
->> >> patch 3 demonstrates.
->> >
->> > No one is arguing about any of that.
->>=20
->> Great! But then I don't see a reason we can't go ahead with this.
->
-> Because it may not be the right tool for the job.
+irq_chip callbacks are ran in no-irq context but the spinlocks used are
+made sleeping when enabling PREEMPT_RT.
+ - Turn nmk_chip->lock into a raw spinlock.
+ - Avoid grabbing nmk_gpio_slpm_lock on EyeQ5.
 
-Well, it generalizes what what every class has to open code in one or the o=
-ther
-way. And yes, it would be nice if chardev could already solve this instead =
-of
-providing a helper, but I don't see this happen any time soon for the reaso=
-ns
-mentioned previously.
+Tested on EyeQ5 with a PREEMPT_RT kernel. If you thought to
+yourself "but MIPS doesn't have PREEMPT_RT", a series is incoming.
 
->> >> In general the goal is to synchronize an asynchronous scope with driv=
-er unbind,
->> >> and not to revoke individual resources.
->> >>=20
->> >> (However, there may also be a few cases where this can make sense on =
-a subsystem
->> >> level. Patch 3 also provides an example for this with struct gpio_chi=
-p. AFAIK
->> >> there are (legitimate) cases where a gpio consumer has no lifetime re=
-lationship
->> >> with the gpio producer through the driver model.)
->> >
->> > That's the concern, that this particular abstraction promotes the kind
->> > of thinking that this is about individual resources that should be
->> > allowed to go away at any point in time and leaving a crippled device
->> > behind.
->>=20
->> I don't see a reason why anyone would need to do this if the subsystems =
-already
->> provide the corresponding synchronization as discussed above.
->>=20
->> If this would be a huge intrinsic motivation for drivers to do this kind=
- of
->> stuff, then it would be an indicator that the synchronization of the
->> corresponding subsystem is insufficient.
->>=20
->> Otherwise, this is nothing that drivers couldn't do today with e.g. SRCU=
-+flag.
->
-> Perhaps they should not be doing that.
+Note we don't fix the code to allow PREEMPT_RT for Nomadik/U8500
+platforms; that would require an in-depth rework wrt nmk_gpio_slpm_lock
+which cannot be made raw_spinlock because its critical section calls
+clk_enable().
 
-What I'm saying is that drivers will find ways to do odd things regardless =
-of us
-providing a subsystem helper.
+Have a nice day,
+Théo
 
->> Maybe picking a different name narrows the scope enough to make it clear=
- that it
->> is a helper for class device implementations?
->
-> Yeah, that may be a way forward.
+Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
+---
+Théo Lebrun (2):
+      gpio: nomadik: make nmk_chip->lock a raw spinlock
+      gpio: nomadik: only take the sleep mode lock if there is a sleep mode
 
-If you have a good idea, please let me know. So far I couldn't come up with=
- a
-name I find reasonable.
+ drivers/gpio/gpio-nomadik.c               | 68 ++++++++++++++++++++-----------
+ drivers/pinctrl/nomadik/pinctrl-nomadik.c |  2 -
+ include/linux/gpio/gpio-nomadik.h         |  6 ++-
+ 3 files changed, 48 insertions(+), 28 deletions(-)
+---
+base-commit: 419c42b3231fbd381b78e5a50ba3d53ee7a56a62
+change-id: 20261216-rt-gpio-nomadik-2b177a2d8ef1
 
->> > GPIO and reset providers generally don't just go away unless root is
->> > unbinding the driver.
->>=20
->> AFAIK there are hot-pluggable GPIO drivers (e.g. USB ones) and there are=
- dynamic
->> GPIO aggregators, etc.
->>=20
->> So, a GPIO provider can go away without root having to do anything.
->>=20
->> Now, I don't know if it is possible or whether it makes sense to always =
-enforce
->> that GPIO consumers are unbound before the corresponding producer comple=
-tes
->> unbinding. If so, that'd of course be the better solution.
->
-> We have device links that can be used to unbind consumers when their
-> providers go away, regardless of how they are unbound.
+Best regards,
+--  
+Théo Lebrun <theo.lebrun@bootlin.com>
 
-Yes, I'm aware of that, but I'm unsure whether a strict link works in all c=
-ases,
-e.g. maybe some of them are optional, etc. Let's see what Bartosz says.
-
->> >> > (just because someone is hell-bent on causing mayhem by unbinding r=
-andom
->> >> > drivers through sysfs).
->> >>=20
->> >> I'm not sure why you are framing this as if we only need this to prot=
-ect sysfs
->> >> unbind; class device implementations don't know about the underlying =
-bus of
->> >> their associated parent device. So, they have to be capable to deal w=
-ith device
->> >> unbind e.g. caused by hot-unplug.
->> >
->> > Because this is largely driven by that. Module references used to be
->> > enough to prevent root from unbinding something that's in use. The sys=
-fs
->> > unbind attribute added a backdoor without any safe net, and 15-20 year=
-s
->> > later this becomes something that's suddenly a big issue for a couple =
-of
->> > developers.
->>=20
->> It is not driven by this at all; remove sysfs unbind entirely and class =
-device
->> implementations still need the exact same synchronization because the un=
-derlying
->> bus device might be hot-pluggable.
->
-> It sure seems to have been driven by that (gpio, reset) even if
-> revocable started out as a way to solve the chardev issue (for misc
-> devices because of an implementation detail with those).
-
-I don't see how you get to this conclusion.  Anyway, my point is, the fact =
-that
-subsystems need to implement this kind of synchronization doesn't go away
-regardless and is completely independent of sysfs unbind.
