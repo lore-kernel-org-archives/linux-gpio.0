@@ -1,58 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797556215;
-	b=vh+dQJ6D5whZvHkmHjrV/v2CQLss+7yrzVspnVRxgYiHjgIu27dRTHD6w2Mf8p33mkLa
-	 JF/4tfX+o5s9P7/rmBhB4Hx/47kbV/UQMVEsBmPHsz4IQo928nwfBZdkxGexAl94pDhJq
-	 nsLlApOV9buhYrinFNt6KL4dZzVMeO9tV/JMXQTMaY6qUlKMOuN1ufrTPEuDQjbb5SbMh
-	 4+o8DWlKLuj7Wfh+hLfkCCsO3j7gA+kydLjGvwfocvqJ+fmaBPttg/qKBNLJXqbwgLeQy
-	 DvmzK0cEob6AU+lhKq1wAMLRZf9k3XmQNIPoxBfogMVCxggGSTUSrDtCofjtpz1Zb5w==
+	t=1797556218;
+	b=WhKx+0XwsPJZP8jA61rL+TZ70H/z0wm2W/4Da6sms/ZqkAyS+UkYyXJ+88AMi+cneLBp
+	 rgQMz5yAikupfT8eqIDWMRFdJrDK9+CRAIbCleIFMJURLUG6b0drMrAjGkztRVsebOytv
+	 dzKaoO2O/bQFi+XmTt2Bkx8m+GyobyCcoAM52RN+3fi7BBm6ox8d0utIXjO9HedZF+tOf
+	 cjx5skWpCP4B2HFtj1BQGnz9qWKoDZhOcmxCTAQCKciP4JVZIHvYBn0TMD0mnUtF+Zlbw
+	 6AGfhlxkhJC/PEdsA0B/m32Ruk4zc3z8cJ2tzBb7/NvY/ClF0pIutt49T6LiDZQk5Qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797556215;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797556218;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=B5KlmXhpf8kjvUNg9xZBGNRlenEgEhuoAccBJvH7gXg=;
-	b=qtWgPaEAfA445Fw19HZObNNfCnum6uV9G5Vf64YKI+1z+McYNtXGG9DOc9Ftmch8t7Y+
-	 YDc0XCXILfBLztxjElA3meoQSfCF8Vknqpsmz3835Ydc5l4cnSokvpb5Yb7H3jeyOVgxk
-	 J8eehifPg29APzicvKiwUdblmZUmTK4I4kECow4Bk1a1tWUvPHN1qG2DtMxLvSwsFvPD6
-	 gQGx1ln7U52HKScuQQ+6EFGcNXUoR6r1A550Bdsdsvke/tE71dL4j8pFkRmpBWy1Jo2xX
-	 NB18yuZIWpvadqRgF/QzsIOocZt/FEQDc3Jc/tNueeBJIIbszDoz26Xb66Dj70aJCfw==
+	bh=QdGIxl60HPbgevLZNFfXPmoFgFTcizd7pi605Xf1/SU=;
+	b=VjvoOYEIVndXmpNCSvV8HxJzhE2KuqlFsLrRP8amnsKmcuQSUAf01gkyBhTNABMkQrcG
+	 +65be/Qdqthi14+Q00Um58Kj9v3qNPoxKLp8tKMNUYdotiYEaPvojoCIUSB4rIIFRVkpR
+	 AtIl2rhAlyJN5IcS92zXczssAmGF0JESmo0koEqGjsrYYyhCFNM1eWMSScpEIyyj/ovta
+	 1oUU+HVW3h3hsuj2OHPI3FXWkz98JLV7Lc1gEYodJP4Llns2hZ6eM9LJwBQB16uB9cm1O
+	 Eq961/LAEEvm+mcL5EUQYt/wx4hDiuyh4/2i6rLSYfV5z+s+2F2gpPUihi3y8ZctNwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ch/9rfSk";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j38MjiRS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFB30606A33A;
-	Fri, 18 Dec 2026 01:10:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34DFA606A68F
+	for <linux-gpio@vger.kernel.org>; Fri, 18 Dec 2026 01:10:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ch/9rfSk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4BB91F000DC;
-	Fri, 18 Dec 2026 01:10:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j38MjiRS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 381D71F000DC;
+	Fri, 18 Dec 2026 01:10:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797556215;
-	bh=B5KlmXhpf8kjvUNg9xZBGNRlenEgEhuoAccBJvH7gXg=;
+	s=k20260515; t=1797556217;
+	bh=QdGIxl60HPbgevLZNFfXPmoFgFTcizd7pi605Xf1/SU=;
 	h=From:To:Cc:Subject:Date;
-	b=ch/9rfSkJ1+4/QMeF6aMcX8ypffL1srj6veUQpvL5S7LHjIqhsDEib0UOnBVXjcBk
-	 56cpsNz82u/kZTQMz8f+8pddepP6PAgx3Maf/uzmN0ZGCJFnd+gD9RcV3EC8/3L79L
-	 w3k3cqyO18K1yAmDdjQDK7xw2ypf1ME//zz9WfI1YSBigP4Qf8NrHn8mb/wIJb7nZs
-	 S1jRuKlJta/6KKnF1RUZNIWVc02055I9lvTwY7E15kCsLqJBEwjn0TNbRAYc9PSTtd
-	 i1v4ixBKxT+eGpS2V6iMzmYqNh3jfMbvmgut7lUp7jWyxjJap2E4so612Tfh4Pu/Z5
-	 D51AITCdnfBSQ==
+	b=j38MjiRS96C+/4faMz4cfNmItZdr+4znou+/1zrxBTk+GUnUB32pIA+NKo7W41aDm
+	 ZLQP3B1mt/1EJTFNOf0Q5iBeiPJp5M2C+1bp956WQzad12iPUOE1voW23Ty7xmb2CN
+	 oCzk6oRorQMSVYb2f5Y7Al+sZn91m9Pd4Rg0Lz1C7y80udiy54Wv/bwXn7ibz3D+mC
+	 66Jcy3xJTd5Eo2aTBkvdLTjJF2J4zrctNZcsv2rTEqc3wwinoYEUP5UfoEE+SONZV4
+	 Bc47Pwa9QRLnT+/uhizphO3m7TVc7R9DvP7vK5KLxjKLJ05ZcTb15Z0Rhe6rgxO86C
+	 4jxBp/PpRgC6A==
 From: Sasha Levin <sashal@kernel.org>
-To: Linus Walleij <linusw@kernel.org>,
+To: Thomas Richard <thomas.richard@bootlin.com>,
+	Linus Walleij <linusw@kernel.org>,
 	Bartosz Golaszewski <brgl@kernel.org>
-Cc: Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Shenwei Wang <shenwei.wang@nxp.com>,
-	linux-gpio@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH] gpio: imx-scu: mark the chip as sleeping
-Date: Thu, 17 Dec 2026 20:10:13 -0500
-Message-ID: <20261218011013.1668682-1-sashal@kernel.org>
+Cc: Lee Jones <lee@kernel.org>,
+	linux-gpio@vger.kernel.org
+Subject: [PATCH] gpio: cgbc: mark the chip as sleeping
+Date: Thu, 17 Dec 2026 20:10:16 -0500
+Message-ID: <20261218011016.1669155-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
@@ -65,48 +60,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The get and set callbacks of gpio-imx-scu take a mutex and access the
-line through imx_sc_misc_get_control() and imx_sc_misc_set_control().
-Those call imx_scu_call_rpc(), which takes the SCU IPC mutex and waits
-for the firmware's reply. The chip does not set can_sleep, so
+The value and direction callbacks of gpio-cgbc take the driver's mutex
+and then send a command to the board controller with cgbc_command(),
+which takes the controller's mutex. The chip does not set can_sleep, so
 gpiod_cansleep() is false for its lines and consumers may use them in
 atomic context.
 
-leds-gpio is one such consumer: for a line that cannot sleep it installs
-a non-blocking brightness_set callback, and the LED core calls it from a
-timer callback for the timer and heartbeat triggers. An LED on one of
-these lines with such a trigger then sleeps in atomic context each time
-it toggles. The GPIO aggregator likewise calls the line accessors under
-a spinlock with interrupts disabled when none of its lines can sleep,
-and the *_atomic attributes of gpio-virtuser call them from hard
-interrupt context.
+The GPIO aggregator does: when none of the lines of a forwarder can
+sleep, it calls gpiod_get_array_value() and gpiod_set_array_value()
+under a spinlock with interrupts disabled. Reading or setting the lines
+of an aggregator built over gpio-cgbc lines through its character device
+then takes both mutexes in atomic context. The *_atomic attributes of
+gpio-virtuser call the line accessors from hard interrupt context in the
+same way.
 
-Set can_sleep. leds-gpio then uses a blocking callback run from a work
-item, the aggregator uses its mutex and gpio-virtuser refuses the atomic
-attributes. The only in-tree user of these lines, the fixed regulator on
-the imx8dxl EVK, switches its line through the regulator core with
-gpiod_set_value_cansleep() and is not affected.
+Set can_sleep. The aggregator then makes its forwarder a sleeping chip
+and uses its mutex, gpio-virtuser refuses the atomic attributes, and the
+character device and sysfs interfaces already use the sleeping
+accessors. No in-tree driver consumes these lines.
 
 Found while looking for other instances of a report from slockdep.
 
-Fixes: 0bd459ddf9e4 ("gpio: imx-scu: add imx-scu GPIO driver")
+Fixes: 4342bf63b64b ("gpio: Congatec Board Controller gpio driver")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-imx-scu.c | 1 +
+ drivers/gpio/gpio-cgbc.c | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpio/gpio-imx-scu.c b/drivers/gpio/gpio-imx-scu.c
-index fee133c6812bf..ec65a21909259 100644
---- a/drivers/gpio/gpio-imx-scu.c
-+++ b/drivers/gpio/gpio-imx-scu.c
-@@ -101,6 +101,7 @@ static int imx_scu_gpio_probe(struct platform_device *pdev)
- 	gc->parent = dev;
- 	gc->ngpio = ARRAY_SIZE(scu_rsrc_arr);
- 	gc->label = dev_name(dev);
-+	gc->can_sleep = true;
- 	gc->get = imx_scu_gpio_get;
- 	gc->set = imx_scu_gpio_set;
- 	gc->get_direction = imx_scu_gpio_get_direction;
+diff --git a/drivers/gpio/gpio-cgbc.c b/drivers/gpio/gpio-cgbc.c
+index 488dc8212a822..1a2263bff0d73 100644
+--- a/drivers/gpio/gpio-cgbc.c
++++ b/drivers/gpio/gpio-cgbc.c
+@@ -167,6 +167,7 @@ static int cgbc_gpio_probe(struct platform_device *pdev)
+ 	chip->owner = THIS_MODULE;
+ 	chip->parent = dev;
+ 	chip->base = -1;
++	chip->can_sleep = true;
+ 	chip->direction_input = cgbc_gpio_direction_input;
+ 	chip->direction_output = cgbc_gpio_direction_output;
+ 	chip->get_direction = cgbc_gpio_get_direction;
 -- 
 2.53.0
 
