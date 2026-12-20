@@ -1,57 +1,87 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797807479;
-	b=YWGtq4IV+7GN1cuUoI8PtKAJxAQj4k6Gu1xDFfgN3zAQegwAunEAgts3qeaIy/AXfIAt
-	 qX4Q2Jog1Q55IkVRub4XqZVOSeR7kHMeXN5Pt8u0HceBpcQoLe2Wlko7wYSkm1/LB21u1
-	 fx3+fNVET/VT8k2bQ9YvxfNGhFoydvChP7xbr8XhxkFOU/awqIMSzGrGu98lYcPM/jYtE
-	 mj/EhDl9pX5KVLPoDC7prGfJofnqUE4qY75hzGRp9V0UBfjwONrD0eZ7frVWI8XCTSs/N
-	 4xpjmOolTqG1kpTsm2xoIUegXVvi9VfOjCchVnsBp5w7VTQvzMe0QfHIBqcMVjILtFw==
+	t=1797808585;
+	b=3EKqYGbWj1mxcbXjzxj/8bIGKWGTGBNVoxo9xCmguqS2J8jjfzDCL2dJBexjFK9I+MMv
+	 2MtetA+fX/fDUSny0cVHmWJbtujUYGsrGxGzMhvAW0E35IhuwKRFi1Vy8MilIpFgvSECz
+	 4By2g7PX+ehuXuOHOAs1K2JwAWCrEDAhlLKYAaNsU4opuXofuX/6p1yLmapGTP+or2bei
+	 RaSEQ+4OXhs9tOQGy7+ZQcIb3MlSqnM5RN8GD0yvM5r4EOJYnP/J0WhbWymw2MAdNSrFB
+	 sINZM1yjyjmrqrjPt+u1tuFAbRiNvIonGBqJMldTQ3oJ4cyMSags42eq43w518a9ysg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797807479;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=zAOh/GgiDy5luJAdRzQWj2quo+gDFD93zwg85KmS9ug=;
-	b=1Bcz30AP7HlfvPp0nR2lygMZi0mNLLIcofJo8xchs9K0le2P7JbOQm2AGMoTIKiD8f0T
-	 zXcNuWot+s0JgqGkORibz/pedsIYCvwSAfYdcWLyz1RWfSGWIEPc0o3rUFHl2ZvksXnjd
-	 YWtNIy7das6qb1krNqnQ3GzOrK33yFLIVK6rulkdUkNr/0Da406jAzzk7B1xcKoA/8+e9
-	 VYB9GLyf+ROiYBS0nWC08uEyBUPRlKYg/YhAQrj+XAid0e/yZOK6FFDa5j9HE2oeM8bfX
-	 N1/z74b2sajpJxcDU61e0ucRTKZ9J/mHzU8UDkTc1pMVbdpMJ6hiDEODDsAT1nOJTBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797808585;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=86RO/MwQqr/HNpZrSMqFoMDpjGz6NoKDcS9tt8o5LAA=;
+	b=q/6KdWaHKZsxxZLoQnglX+gZPKsjYcEhjr4iqpCTbo4S1KkpF4OkauabmLZ2jUqwQMZp
+	 8w6dfbrUIqi1sPPgR+dgC1Cq6vko4h3iXa+MMyw6T5S4t0rQVyOkF0O/9nZncbtY0Teq2
+	 JOFCYhyi2L1VU7H+0svKGjyT6yE5XdUMaZg46uK8Yn6zzR5tQtz1tdgl6aFqpcj6bwJkZ
+	 YDTp3X3qUyGksaP8r4OPw6OxJk+4/7l9BlHKLAvHS/WI6b0K1yJV26vSivobkW09nhar4
+	 c55pJV3vHycjGOU1NZxj1tpCYaJhpK1XcebxDoc8B8XZGMXEax7rQs6OfgPQLeshQOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUhsJzCA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzQD1sE1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08F33606A31A
-	for <linux-gpio@vger.kernel.org>; Sun, 20 Dec 2026 22:57:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D263606A31A;
+	Sun, 20 Dec 2026 23:16:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUhsJzCA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78D3B1F000D9;
-	Sun, 20 Dec 2026 22:57:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzQD1sE1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6ADB61F000D9;
+	Sun, 20 Dec 2026 23:16:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797807478;
-	bh=zAOh/GgiDy5luJAdRzQWj2quo+gDFD93zwg85KmS9ug=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YUhsJzCAXXPC8uRBaf2tQ4ezWVTA1Qao3fmCGrpgR68oIIr8gY3ARFSC+AFDovogc
-	 1iacQwRQQHSHpiNUhjmHdT/8tLm1U0sb4zcuI5lbeD60o9tOkhZixKQF1Yzqd2lx+C
-	 oQSSVtaE+Rn+IaVKEu5iMkVzp5ySG369yhebKI1s9jpYLtGFpBy/9qL0D7R2Bva/YU
-	 C46QjQFNGpQ36dh+rZoy+NEZ6v+P8LWQRf70TgEejpYst72iflXiBA10y9QdZf7PXu
-	 VYMtsJlXmlQzEjt36wGt4GbpxRCsLEVX8b5u49pIMC1kJWEpYgvhSrNhYsXttaLkop
-	 rHA5TLYZR8mIg==
-Message-ID: <sashiko-outbox-280706@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] gpio: mvebu: dispose of the irq mappings before
- removing the domain
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Rosen Penev" <rosenp@gmail.com>
-Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261220223921.262587-3-rosenp@gmail.com>
-References: <20261220223921.262587-1-rosenp@gmail.com>
- <20261220223921.262587-3-rosenp@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797808585;
+	bh=86RO/MwQqr/HNpZrSMqFoMDpjGz6NoKDcS9tt8o5LAA=;
+	h=From:To:Cc:Subject:Date;
+	b=dzQD1sE1sofOeJZ6kl2LWTD+y17lnwStXCjc7dytLzlXvLHsIejazeTcqGiXGDz3V
+	 5cDH4qcShJXP4SumI3KhtxIFEBpYyrOHUY6r7VW/VGTlGuQYggny8VR650kkfifXtR
+	 yKfiNAhyy5VcRbn9JPa9x/ofZ6Jlp0at9p0bswLkFcvnFh3RvdfFDcDmlsawl98+uH
+	 kmxZEuYJkwvoJBUJrjuP9nlorADIWXLHaG6qz0AEbXXCkL2mpztFrekUOp1d/sfuAR
+	 NjvPUS0GAko1U4KySZlkVj+mhEjgQu2m74AmhGxZsk30NerSm40a+qsCKHJ73kHIL6
+	 UhYTRRWOEJdBg==
+From: Danilo Krummrich <dakr@kernel.org>
+To: gregkh@linuxfoundation.org,
+	rafael@kernel.org,
+	dakr@kernel.org,
+	johan@kernel.org,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	broonie@kernel.org,
+	geert+renesas@glider.be,
+	linusw@kernel.org,
+	brgl@kernel.org,
+	vishal.l.verma@intel.com,
+	dave.jiang@intel.com,
+	alison.schofield@intel.com,
+	iweiny@kernel.org,
+	mst@redhat.com,
+	jasowangio@gmail.com,
+	eperezma@redhat.com,
+	xuanzhuo@linux.alibaba.com,
+	jgross@suse.com,
+	sstabellini@kernel.org,
+	oleksandr_tyshchenko@epam.com,
+	baohua@kernel.org,
+	xiaqinxin@huawei.com,
+	m.szyprowski@samsung.com,
+	robin.murphy@arm.com,
+	u.kleine-koenig@baylibre.com
+Cc: driver-core@lists.linux.dev,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-spi@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	nvdimm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org,
+	xen-devel@lists.xenproject.org,
+	iommu@lists.linux.dev
+Subject: [PATCH 00/10] driver core: Follow-up fixes for driver_override
+Date: Mon, 21 Dec 2026 00:15:44 +0100
+Message-ID: <20261220231616.2142382-1-dakr@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -61,55 +91,46 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 22:57:57 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] gpio: mvebu: irq_dispose_mapping() runs before
-  gpiochip_remove() on unbind
---
+This series follows up on commit 9472d33e3998 ("driver core: Disable driver
+overriding by default") by opting in a few more drivers for which binding via
+driver_override is an expected use case.
 
-commit cfe44e1799a21c6b9994b635cef5fb9bf261733f
-Author: Rosen Penev <rosenp@gmail.com>
+It also addresses a regression in SPI's new_device interface, which sets
+driver_override even when the named driver already matches the device.
 
-gpio: mvebu: dispose of the irq mappings before removing the domain
+The intent here is solely to avoid regressions. Whether driver_override is the
+right mechanism for each of these use cases is a separate question.
 
-This commit disposes of all IRQ mappings in mvebu_gpio_remove_irq_domain()
-before removing the generic chips and the IRQ domain on driver unbind.
+Danilo Krummrich (10):
+  driver core: fix allow_driver_override in the workaround comment
+  docs: driver-model: document driver_override restrictions
+  nvdimm: ramdax: Allow untainted use of driver_override
+  gpio: aggregator: Allow untainted use of driver_override
+  bus: simple-pm-bus: Allow untainted use of driver_override
+  vdpa: Allow untainted use of driver_override
+  xen/pciback: Allow untainted use of driver_override
+  dma-mapping: benchmark: Allow untainted use of driver_override
+  driver core: Add device_driver_override_excludes()
+  spi: Fix driver matching for devices created via new_device
 
-> diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
-> index 297f8d79a4f32..ded428d46a5ee 100644
-> --- a/drivers/gpio/gpio-mvebu.c
-> +++ b/drivers/gpio/gpio-mvebu.c
-> @@ -1246,6 +1246,9 @@ static void mvebu_gpio_remove_irq_domain(void *data)
->  							 NULL, NULL);
->  	}
-> =20
-> +	for (i =3D 0; i < mvchip->chip.ngpio; i++)
-> +		irq_dispose_mapping(irq_find_mapping(mvchip->domain, i));
-> +
->  	irq_domain_remove_generic_chips(mvchip->domain);
->  	irq_domain_remove(mvchip->domain);
->  }
+ .../driver-api/driver-model/binding.rst       | 10 ++-
+ Documentation/spi/instantiating-devices.rst   |  5 +-
+ drivers/base/bus.c                            | 72 +++++++++++++------
+ drivers/bus/simple-pm-bus.c                   |  1 +
+ drivers/gpio/gpio-aggregator.c                |  1 +
+ drivers/nvdimm/ramdax.c                       |  1 +
+ drivers/spi/spi.c                             | 18 +++--
+ drivers/vhost/vdpa.c                          |  1 +
+ drivers/virtio/virtio_vdpa.c                  |  1 +
+ drivers/xen/xen-pciback/pci_stub.c            |  1 +
+ include/linux/device.h                        |  2 +
+ kernel/dma/map_benchmark.c                    |  2 +
+ 12 files changed, 82 insertions(+), 33 deletions(-)
 
-[Severity: Medium]
-Does this dispose of irq_desc entries before gpiochip_remove() has torn
-down active line IRQs?
 
-In mvebu_gpio_probe(), mvebu_gpio_remove_irq_domain() is registered after
-devm_gpiochip_add_data(), so devres runs it before gpiochip_remove() on
-unbind.  With an active /dev/gpiochipN edge-event client,
-irq_dispose_mapping() deletes and RCU-frees the irq_desc first.
+base-commit: 35eaa53af173f9a52366eecf53205906e6e7415c
+-- 
+2.56.1
 
-When gpiochip_remove() then calls free_line_irq(), irq_has_action() sees a
-NULL irq_desc and skips free_irq().  That leaks the irqaction and leaves
-the threaded IRQ kthread running with dangling pointers to the freed
-irq_desc and cdev state.
-
-This regression is fixed later in the series by commit "gpio: mvebu: set
-up the irq domain before registering the gpiochip", so ordering that patch
-before this one avoids breaking bisect and standalone backports.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220223921.2625=
-87-1-rosenp@gmail.com?part=3D2
