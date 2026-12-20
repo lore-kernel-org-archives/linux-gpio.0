@@ -1,83 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797806506;
-	b=oRWr7NbTJT/lNrUfoCJZcp6tHanjKOqBC+StZAtZMxZAe1d1j2NeUZpniuV1wDGMPgFt
-	 OiPnnLOHDITHz3+iTbZLLWMknliawewIUis1Iecv1ezC+8kgEY4KSMMLDR62WUk7sqdi+
-	 D6/pfJ+7SrmVvFvSGh8XGM2CzBVm8wyYdLJ76HGmUWCXah1PXVCihA42tVBEVL1acUhwY
-	 69goUEHzzrP+G3t1Eodo8awWAAzWp9SSxP9dop723bc2DThlP+J/VmNQsGap+QqA0MYpX
-	 joBqzpqo7Wvzw2fkbcczHL59AnKAhm69u9s//y2FoS5O/amdCukVNRqHAD0ndnDoRnQ==
+	t=1797806512;
+	b=ka1SEkDs+phEKWwWe6HtFu2bbcOFg8R+89lgCyaaT0RjdK8fb7trlTlfniLU5YfYneiZ
+	 eZI3hvNkG9o/ygv0IKJs9aR3NRKKDWf8MOpd6/LgDaWxg9hvBKFXM20eEkqqpxS62GQTB
+	 gGT1sEv+VBlkulyStrs+S9ZYthyazL+VEk3LgcPWo0tYuBei4U1I67d8GWpzSqGxm3F/1
+	 yV3ZBtE+8ps3S8QaSVnsBrv2fc3fyJNRZb6JqZce5gdQtDWtbkiC/SqwSkqHf6PWyEuUP
+	 91pWAcIEgOxve6SO4JYCNpSdaRsyS7+eKNDq1liXTOGYgd7c5hNuFjAaKZ9dummuCJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797806506;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797806512;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=iX7aQ3AgWti6dLXAig7D3BSidSOS43M/jumXBL5B/+o=;
-	b=saBJOgq0H38wcif7k7CIXsU6rLexB6ZheSBSGobNHMpM/GqN8mRBDZKverBQ9tApEb4a
-	 4i5DApddkyK6iAtvrgM4Aj0ZzsPY7wjtu/J943mJg4pu4UWCMvcjL8Uw+MJjROJxjZT/7
-	 r3Fp/G5j6pQiZ3tvVApv9jSjXUZVHMdnw0F2Anu2Z7of4g+igNbiSH4TAowhAzL6j5fzF
-	 vze7J2TyNUpC6A0Sxtg4a8XAd5hOZCBL6oXcBshdMpw8RfDRkTz0lb8R+C8mRp0n+LPOl
-	 0yrg796mKh7spJdf6spRxb75IDlHB3j+gpcNXcE/lBgocFjBotcVEDqgrY7KxIgvQNA==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=CB3lq63gjF4hyPn+z3nrwNo0PKSJpA/pMBcLjBlAbA4=;
+	b=RW2ujYM2zU5sYNtYrznbjhFlJrxophzqDFNYrc6k+Zdi43eZK0vP2clFoKvf8dIOhJhw
+	 32T4nTXiwGyLXvP6tSiu6CglVYZPynrHPWyeyVcgNX3dBnbDmpMQzU+s0sEsC6AIB/iQo
+	 JaC2RbaCNo6hRYSaFa7MgunFXoB/+0tE+6s+5PEmrwpFXkn93xVZWX21xGt9migkLxn+Y
+	 6oynYUJe9NpEXUvg2QZRSusBfeGuwJez+gqanxj3PG16PoyDAX5d4dvTP8JC32hJyvBTf
+	 SlGKDZBm7u4ri0oLO3YOkdY/RScY3ufYg1Hwfs5ljTgrnE8FTDEsiDlHFRRWiJBcJsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B2VYSQC3;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PQ1Ybp+q;
 	arc=none smtp.remote-ip=209.85.215.175
 Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B311D606A6A8
-	for <linux-gpio@vger.kernel.org>; Sun, 20 Dec 2026 22:41:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B311D606A6A8
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E1EC5606A6A2
+	for <linux-gpio@vger.kernel.org>; Sun, 20 Dec 2026 22:41:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1EC5606A6A2
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B2VYSQC3
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce3f051738eso2078835a12.2
-        for <linux-gpio@vger.kernel.org>; Sun, 20 Dec 2026 14:41:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PQ1Ybp+q
+Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce41378f809so1619296a12.1
+        for <linux-gpio@vger.kernel.org>; Sun, 20 Dec 2026 14:41:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797806505; x=1798411305; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iX7aQ3AgWti6dLXAig7D3BSidSOS43M/jumXBL5B/+o=;
-        b=B2VYSQC3//y8tCG6dETw91QcRzpf+UEdVJrrHKvGrXRzQj0BacfzoGuBvj8GQHtHEJ
-         3uXnrDn40JeZUdJtw0GL2gZlMFNmLWhGN7cPbFQkg8953tW+0cyTDqulcYCtaX+U1Tu8
-         mfJwvnkbA4Yr10z+QCp7StGwSEJ9N++9hG2ibCTokFeKIwFlquQ4vrK1GqYdXYsIZJW3
-         s/OXnz56jAyNx43XIXq1motXqh64f/Jidr6jl/hSberkkPRxqomYJ9J7wrno581RVIoQ
-         sMSe4XR+3SVQqtpbaz9M1bAJuJBFo0+YCgK9wJaVg4HFp2DrX8jqKKJaD6nabyt7XfXE
-         RNbw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797806505; x=1798411305;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797806507; x=1798411307; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=iX7aQ3AgWti6dLXAig7D3BSidSOS43M/jumXBL5B/+o=;
-        b=GHoyvnSx3TDSC5JbboUJwIdznxKxOZJ54+Bg3Yg6hTNSvZbn4AOHiHo4vI7sw12HcD
-         9Nb/yaMRGAAQegKHPGoHubg7i9UOHgmP2qgsADHU56rzkBjrYFM1/nXXlyuS3w3TaKdf
-         ycku0pYBExsIS/CdkDxIJt2WVQO1JR6LsXURhMqhFeR+3hJ0rBhUodhb3VnH0fNCgbTk
-         BqWojKiPnjLV6mhVGmPVX5KeOg5o0PSkpvRvEe5cMYmhY7fDaBz0HikZTlGPEVLJpfOY
-         zJLHwi4U2bBwNRpJU0xZwW7yG58ZpTyeGuRabSv0/I645dMdL9jUkXb+XeaICOIZLkFH
-         B8fQ==
-X-Gm-Message-State: AB4q+uE0wp6A+5skvcXxNiLL/gUk6ZX2Mx4RqogEbSJzT7y0vjF00yrs
-	/bUNSxTB5kfXc8QIZulvyo4GXuqroohhuod/bEaHBSmePkDlKNKObF2Z
-X-Gm-Gg: AZFdTZcc2vqawDl/csun+aZ2nkkZzEBoHEC0NhFuETXYJBQHaeDRmlxRRqjO2dentRQ
-	gin86Jy6fjzVAqUXOnIxOeEil3S1gtmcSlVqjlHuSFJ11AN4xjD/Qb8D8ukCanZQH4v1LDfYM8V
-	7aBPpb8STFAP6wfS5QGyGsd2sUaJfPbW+sLiCLd/fnTetRS7nP0r+IFxLZ4wj5etelQdccUuWm2
-	DZ8Nqb9G0juzedxVt1Zqc0KW26ORgA4rj4YtSUtRigIqpSfZh7F0P7R/2Oe/80ayfEKrnABeCfA
-	WIUKgM2GJSCuAwDsqFKIQFPN2mL4bhSNAuI9NOILFYZ4DpSq0XrZ6Dq0Zfr1adSPoMZLaVQYEso
-	DWePdlKr2JyYLPANbZfL3zZS6KHuH7tn277MtUQuRItW8iGFP4MnMsEn0HeQM8/q3x0yezIFQcY
-	qx6sErvx4h5CAP4P+0lEa5Z09NX6JRQ/Pphg/J6IzSyoK7gxf/Zl+hhRkc6sQLXi0joFZZbnmI4
-	hwgfW6mbbM6JhGK9gm4mj1JV9YAvbr6zUaM5l/GpYjasBUtEMEnu6gE4AWgNuCswaGl+6XRTYEW
-	KVRDRKk1A6PBlYNLcTcWzqfSs/eZQWI0H8rSSiJwgrgu2eq5xFGqzsY60aHEnIzyTPeg9TNOd0z
-	9CkJ0OnCkea7RiYRMTgQJNhVIuGFX/8S5hhAX9kdQL0gzBE7pSUHwh0NORYMfIHtZNidSCrJcvj
-	y/tZQfrS623FQ5lr1Fkdn6jSRsC3stRzlkEFJMPqvKtEY9IhQzMya0x4p66X5Zykfvnk6NHk6AB
-	CvEjrTi4A==
-X-Received: by 2002:a05:6a20:3ca3:b0:400:8048:b929 with SMTP id adf61e73a8af0-42cd0dbd998mr3939221637.59.1797806504908;
-        Sun, 20 Dec 2026 14:41:44 -0800 (PST)
+        bh=CB3lq63gjF4hyPn+z3nrwNo0PKSJpA/pMBcLjBlAbA4=;
+        b=PQ1Ybp+qnTM7QXGzYTz0g4y6cwrfIRqEsRn+FkPU73tunAhAxNEBe6kkZOPDV8WMyK
+         pBWZSf6fvemEr/Xz6Slqqzff3Rk+sDfWNB4xPoEtf2rGNmaMp+YvOn5nG+q9oHOVwF3I
+         YzU61hue1IQ6Qt5GXdmMWkomL1jCdAixFCtA1lorlvlj4BeKa1kk4gxO6WKUeZqpWJj1
+         m+FfbB4nfRe1363Szoerony2oaTWrTIiqTAesm/i2D8rloyAm5ASVSaY6b9jIUFO9+m1
+         zMvGadbXniaA6gj5fTu6M7XyVTgkmL86g0DBS1KCmlBNe6u+aLK3HflLhyVpSYXldWpS
+         0G1w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797806507; x=1798411307;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CB3lq63gjF4hyPn+z3nrwNo0PKSJpA/pMBcLjBlAbA4=;
+        b=qsViK5aInYbL09L9EjbjBVc0HcJ7pn6rUrlPKaq35HXVc80g4Csu9p2iyKj1VIId5b
+         fMDj2hNANfiSad4ANRE2JwbziEHvvVwr/i4mSFtbQVhECcGvzwR6QrM7rrHNr/+Oz0Br
+         XLZQg6jJUwseBbR5cO6BMUc33mlb4cBTZ3McCo2TN17XVl4eAbsQbljjBbk+Cy7j2mYF
+         3Azu92OFCkOB2Mgf1ORQqdzZuadV0FyxrUnqtT1P3vN8NKrNYAUoUkwRbzYJF4hsJmHI
+         ZgB4X9ncriosVKUJCuoEa9Tu3fTpSP6HHJt+GNaOfq4kUvwNLrXQBcab/W41T0BzZYK7
+         f7sg==
+X-Gm-Message-State: AB4q+uHrSlixoaq48fMOzlKcP/3fupeoH7T0xY2s+aBv9ca7VoveOh/z
+	L6kRQ0ikjzrDy9jx471mPMF6BQVVj9K4wdQdR1mD802QWT2u8P0bMAFvqWs7gw==
+X-Gm-Gg: AZFdTZdlwPY4B4fVFowYAiYysU3S5A13fS2eRf3oGVc44T11akXjHfbgG4kD1Mp/1fE
+	m/0gHMMQ7u31AfKaKrsxhvZ94PstyR3cTfA0I0Zno5U66eYfnF1El17lJWfWJoeb58bhdKxUTTT
+	fVaRe1QtHRSk0ziFMeDR3UblQfROY2ltvK9yPpMUsj/Ue7tQBVGYq38+87twBVdu34b+t2F1urW
+	ad5XpaVYB7fggD7qZ6sD7JTU388/mHPIoXPafF5uRZAnguH879+TUjTfOjda8q2UEheJzrMwY5c
+	sot39znLQUTq0WTaikKQe9iH5mdx1CtFuI6foKujrdmJfsaTCXSxw3AGGbTzTLSshtOwxtZ3C3c
+	RRsxS1WNxPPMY7LQKWCpzwUIX7C/JSudom77DNew3GpG/9m/ImPiMvmpAKCI0Ca5rxStpMS0kQr
+	kReipy20YfKu2l6veMbmqbYL7wLH9fQ5KGi4MkXm19bc3bb6pXsLw5zETg9gl/gXO3GS1BSYvHx
+	PbdRa4dNyRBkwg1tHHQmjiI6jB4+V0nJsK/8PiqIrWaqCBPB9tuyFuWALZQ0aPErDoc+OmE+qJz
+	ynG6QkAakcu0DWKxQ7uv859H8nUAI00SHbjQMg4AVNpwwZN1shCgq/oL6S7CNamF3oP7G0iV7QT
+	/YW1AVq3Bbp/UHA0jcGJDhDnccm0xioClY8EBbfBbYvf2UO35yAmtYySGUZpXZr6q1Ik6GoSqTU
+	WWo8owyvXzaXJjen7eXp8/6z9v1iFVF/VJK+aGAFPHHp0A5B1GMta2yspPeLw=
+X-Received: by 2002:a05:6300:218d:b0:424:ae80:f3a7 with SMTP id adf61e73a8af0-42cb7293d0fmr5031153637.60.1797806507198;
+        Sun, 20 Dec 2026 14:41:47 -0800 (PST)
 Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d143acbsm4050134a12.11.2026.12.20.14.41.43
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d143acbsm4050134a12.11.2026.12.20.14.41.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 14:41:44 -0800 (PST)
+        Sun, 20 Dec 2026 14:41:46 -0800 (PST)
 From: Rosen Penev <rosenp@gmail.com>
 To: Linus Walleij <linusw@kernel.org>,
 	Bartosz Golaszewski <brgl@kernel.org>,
@@ -87,10 +88,12 @@ To: Linus Walleij <linusw@kernel.org>,
 	Uwe Kleine-König <u.kleine-koenig@pengutronix.de>,
 	Andy Shevchenko <andy.shevchenko@gmail.com>
 Cc: linux-gpio@vger.kernel.org
-Subject: [PATCH 0/3] gpio: mvebu: fix irq teardown on unbind
-Date: Sun, 20 Dec 2026 14:39:18 -0800
-Message-ID: <20261220223921.262587-1-rosenp@gmail.com>
+Subject: [PATCH 1/3] gpio: mvebu: remove the chained bank handlers on unbind
+Date: Sun, 20 Dec 2026 14:39:19 -0800
+Message-ID: <20261220223921.262587-2-rosenp@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261220223921.262587-1-rosenp@gmail.com>
+References: <20261220223921.262587-1-rosenp@gmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -102,53 +105,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The mvebu driver can be unbound through sysfs, but its interrupt
-teardown only removes the generic chips and the irq domain. This
-series fixes three problems with it.
+Probe installs mvebu_gpio_irq_handler() as the chained handler of each
+bank interrupt, with the devm-allocated mvebu_gpio_chip as its data,
+but nothing removes it again. The driver can be unbound through sysfs,
+after which a bank interrupt still runs the handler on the freed
+mvebu_gpio_chip and irq domain.
 
-Patch 1 removes the chained handlers of the bank interrupts. They were
-never removed, so a bank interrupt after unbind ran the handler on the
-freed mvebu_gpio_chip.
+Remove the chained handlers in the devm action that already removes
+the irq domain, before the domain goes away. The action now takes the
+mvebu_gpio_chip so it can reach the bank interrupts; an unused entry
+in bank_irq[] is zero and is skipped.
 
-Patch 2 disposes of the interrupt mappings before the domain is removed.
-Otherwise their descriptors leak and keep pointing to the freed domain.
+Fixes: fefe7b092345 ("gpio: introduce gpio-mvebu driver for Marvell SoCs")
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+---
+ drivers/gpio/gpio-mvebu.c | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-Patch 3 sets up the irq domain before the gpiochip is registered. That
-closes the window at probe where ->to_irq() runs with no domain, and
-makes unbind remove the gpiochip before the domain. Most of the diff
-moves the irq setup unchanged into a helper.
-
-A follow-up for gpio/for-next converts the driver to the gpiolib
-irqchip, which then handles this teardown itself.
-
-Tested on a Linksys WRT3200ACM (Armada 385) with the driver built as a
-module against an OpenWrt 6.18 kernel, unbinding and rebinding the first
-GPIO bank with gpio-keys rebound in between. Before the series, each
-cycle leaked the two gpio-keys interrupt descriptors, and raising a bank
-interrupt after unbind crashed the board, which then rebooted on panic.
-With patch 1 the interrupt is ignored, with patch 2 the descriptor
-count stays flat, and interrupt delivery tests pass after the cycles
-with each patch.
-
-Unbinding the bank while gpio-keys still holds its interrupts now warns
-from remove_proc_entry(), because patch 2 frees descriptors that still
-have an action. gpiolib's own irqchip teardown does the same.
-
-An AI coding assistant (Claude Code, Claude Opus 5.5) was used to
-review the teardown path, write the patches and the test modules, run
-the tests on the WRT3200ACM, and draft the commit messages and this
-cover letter.
-
-Rosen Penev (3):
-  gpio: mvebu: remove the chained bank handlers on unbind
-  gpio: mvebu: dispose of the irq mappings before removing the domain
-  gpio: mvebu: set up the irq domain before registering the gpiochip
-
- drivers/gpio/gpio-mvebu.c | 172 ++++++++++++++++++++++----------------
- 1 file changed, 99 insertions(+), 73 deletions(-)
-
-
-base-commit: 27791b886049fc664dc2cb1cd517807f0895450b
+diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
+index cda84338e1ee..297f8d79a4f3 100644
+--- a/drivers/gpio/gpio-mvebu.c
++++ b/drivers/gpio/gpio-mvebu.c
+@@ -1237,10 +1237,17 @@ static int mvebu_gpio_probe_syscon(struct platform_device *pdev,
+ 
+ static void mvebu_gpio_remove_irq_domain(void *data)
+ {
+-	struct irq_domain *domain = data;
++	struct mvebu_gpio_chip *mvchip = data;
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(mvchip->bank_irq); i++) {
++		if (mvchip->bank_irq[i])
++			irq_set_chained_handler_and_data(mvchip->bank_irq[i],
++							 NULL, NULL);
++	}
+ 
+-	irq_domain_remove_generic_chips(domain);
+-	irq_domain_remove(domain);
++	irq_domain_remove_generic_chips(mvchip->domain);
++	irq_domain_remove(mvchip->domain);
+ }
+ 
+ static int mvebu_gpio_probe(struct platform_device *pdev)
+@@ -1378,7 +1385,7 @@ static int mvebu_gpio_probe(struct platform_device *pdev)
+ 	}
+ 
+ 	err = devm_add_action_or_reset(&pdev->dev, mvebu_gpio_remove_irq_domain,
+-				       mvchip->domain);
++				       mvchip);
+ 	if (err)
+ 		return err;
+ 
 -- 
 2.56.1
 
