@@ -1,99 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797763610;
-	b=XOyj9qqSQ6ssBvPwOwrYwstrD/aDe16iJyzRrN0QDAKur1dYbsTrL4cBROrfSzG06F8g
-	 2ZbdAtEUt9Dq2uBYFk61scGAX7kaeKk5/GbgEAAzC3Z4o6/U6mvb0dGK63Vj9mJyZ44wt
-	 dTLx2uHPVreQI6dzxahv1FcPJba5pSW9FTlWKpWEvQsRgsOJah/DiDfsNNf3CUwVpNl1d
-	 +KuL1AOlBPLFVMxI2j0CKIhPKMdMqQNWlTf49/4t9JXbzsk0HID9flKC62GxV+JoXejL6
-	 goHo7PHWa/K6gIwL9C2DfjhvXsjCIglqMN7S4L+6Lr5O5HkJV3MJDONHbLYfRQgp0/A==
+	t=1797766731;
+	b=F9suwV6ou/9jQhDatO1r4E6vQZzG7gKv5E5h/5PcZnHDNVZWL5XX0e+LJ9oQUaX5fKXI
+	 G+rk4tJzmDyuzdqpPQN82Td1UaIJo6Fa6BMwBsML0hEddOGchZe0Nt/gK5DWOl08wd3pp
+	 Oqnb14cixjc/3uOuud0eJd8wOKsdHnaHpNs1QY0XVomglaHsaHUNVEPwSL7pZ5tN36TmP
+	 +E2FlEUm3zWTHp7rlyrk4oIdN6hOLZmHcivzr6KfGzgwFrOoI0w9qgs9aU/T4rNECf/dk
+	 RtLA4d+JHyAazWIINPABfoPDjaIfjEQFwO3Kv5evfj8b9tKyPPJjR04NB0pekJFkvPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797763610;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797766731;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=KX1C2pKfcfgYOh7ES5ai3oruS7HEBC+AuWRENTbqLwM=;
-	b=1awAnK57QvR6QC9zMNUwsv6uEv/1b/bVWaTzxf9oAybrPbtU+T5omWt+lSMODLMmkZ9B
-	 qz3YKNd+i8Ixtfl0KZerlxhLijPAPQ2fZuHQhuFOgX8+S627cwLBbEKbnK8lGVD85r+D2
-	 NgElpMOmPHuKHhPjMIlVK1M2i8GD7EkKuGdIaCVueFWzh3ZJ6B69kp/SFl8mded6pJc87
-	 shih1KUa5gwehLiseSrsWyuEixAFK94oq6kKASELdlLBOMMO7GVq1pkDgz/typymHCJqS
-	 nEB/+SADc4Dna2j6QO8HIv9TCuApDA8Yk6bXOzHGsBxAITU/a+x7AmT4HLTg6OpOZgg==
+	bh=QxC5udzmewKy9LASOvewQWX3WygPtiOlrDgaNiX/ugA=;
+	b=Nz3RMuEoJsjM4tte1iSnarQeod3PpESkPOrG9AncjScRQcGtwEziCE3jrbASEx041p70
+	 NOR3vHfTE8zjZvzkLS/90NMuqcpBbIf/R78G0c1WnrypIr/erv8E2OFp953cezDQ/keiY
+	 7ba0IY7hcXlB3dHbPEukn1J1oJQQDOPmh4n8jasofUkmnPFE+Upo9fbS78tmX8amxg4ij
+	 CcdT5ItmaOYm2v3DGM0YyB5IiQqoF3Z2IngHmIGHoqqFB+Shfnx8OJ5UBbUr6iULMsop8
+	 T6n0SaTlTMryvCEMlICsJwm4fWNJ4HN09uG9F9ZCKAE3RRg4XqI5cIWf+T4NKHw8liA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wkennington.com;
-	spf=pass smtp.mailfrom=wkennington.com;
-	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=yyqgaGmO;
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EAsKLQxp;
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7600606A325
-	for <linux-gpio@vger.kernel.org>; Sun, 20 Dec 2026 10:46:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7600606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wkennington.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CF63606A31A
+	for <linux-gpio@vger.kernel.org>; Sun, 20 Dec 2026 11:38:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CF63606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=yyqgaGmO
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8f242854902so937391b3a.1
-        for <linux-gpio@vger.kernel.org>; Sun, 20 Dec 2026 02:46:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington.com; s=google; t=1797763609; x=1798368409; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KX1C2pKfcfgYOh7ES5ai3oruS7HEBC+AuWRENTbqLwM=;
-        b=yyqgaGmORyywWLi4RffAqO5h5UTTTP4bgmZVCzOhbbRamgejXuFO+zG2KtRCDqBiJL
-         RWwNZM8EDvCgjGTY8iV6DtTn62CmeQx+/x0yLfkFzPZSoN83dNx3x3XWGqRjBi3zu3Pm
-         Sy1o78hNWdmnZN50sM5v8PpNIJRS/ey0EQW1HNLza1R9MlAj8EJF7gUrtcQfwuNu70+x
-         /GPV627giB4TOw9P/q/2soXyL58vb1JwcAGlP+4vwOkwDmrKp4BT0FyPk6ro4a9tHOpz
-         GtDdTDaJWuaxemk1kGeezbSEShkm3VdAZzu5zadsfd2QfB1tVQsWx0uMs0sDIgNYq+18
-         jozw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797763609; x=1798368409;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KX1C2pKfcfgYOh7ES5ai3oruS7HEBC+AuWRENTbqLwM=;
-        b=UkwPy1Kw+uvih9XbQCXxhGcLAupKORTmSHuzDinhJXZMeWJIH7ME8qcbQUGtLoLdNp
-         eRdzjSn/W8qWfbpUce/Ujhi1zqL6gWlRmpRgOgre/ypF5q6GkIlMDy2vEPgtSKsciIzB
-         4pS8wV1v4Mg4Sw4+L4FUM7QVcagGHC8maH0wa7M8LnRkxHfQRccMeuaiGS2QIM7dUyBq
-         imdQoG5U4dlzrg5M4krmtDZ7yXB25ovaaLeOtGEy1uoGL6eGsPNTqsqxBvqdwrqEa2rN
-         qQyokWWvBWd3eVk0st6chizi4c8k5vxlQX5bxCtbyFxuUPdwGn0gH8ZHGDpq69RJ/bdo
-         8P4Q==
-X-Forwarded-Encrypted: i=1; AL+hErH7WvOodu5WhUeLi0KZFW5aO1H1lTH2nTYA+6FLpmDhtXESzt1ehWM0AKNS3B97rwYFp4p6q5IZkCzv@vger.kernel.org
-X-Gm-Message-State: AB4q+uGOyoGCuotfrL08kbRqrmLlfl27hkTO2uFE74XXTP2FQtvAVmFU
-	OVsv2ENw56yRu84gfoqWN/+c8BjlU7u+x6g96zI69dcGp3q7MIGOuYs9Q8ScZdHjOYw=
-X-Gm-Gg: AZFdTZcR4vrnDA3LPCLALIKNQ4ekM5lTCyhLyyXcI0NfBcVJWVv5lfI0kw3SXECPJ2W
-	+jkpLa//9LqB209vxdxhfvqGCOsu7DLLOikOC9FAX03lSCdf6tXpV/kk89s+elV0hzrP/A72Z8Z
-	rQB3l/LIbM8XSMmrvNI85TXTWBEK7KoXf2g+jib46oJAyqURXGCz15yZpFZvktPZP2dECwYtsmQ
-	gwKA75nDgKzQ+lBDcGpgDw4pS8G4+wu6rK+9Tq56atiRqBCByvmZ5iR9IcgPXaikLzZEbrLE3nR
-	lvAU/XGd+5HOEpyLzEaucIGGhrRhpXoisLGSWO1nHVEBepAerOODpJ6+NaFJ4MdDlDr64OXEfJR
-	xqJmKUW/0ol4MO1k6owdoIKzvJ/RW7agbl4vrev+4QzlzA2d/NsF1+33hs6JXiYP/tts/zmt9ag
-	87ZWeDbywgFXuiu1b8Hwty+OHPe9rc4Tus5acvidod85aGE2mtcEdgXpWpUuBH6qiJI30KeZCdH
-	vM1nshVthev5za7vdxwkoGvA26RPM66xjc3Oc5735xkuLd+cghzUSUNgdvM6+G0xC7RbNGG1JQj
-	GV7Kz9yvaetzVgW6w0YuSBPnygOtHoIdblLpYCiUo+Rln1W3pNyNfS1sgH37tZ9AUDvSsP27AU2
-	BBMfZnfZ+AR0I2YSwq5nvH/SnDcLxk8TGV64=
-X-Received: by 2002:a17:90b:39b0:b0:3b9:ba83:1545 with SMTP id 98e67ed59e1d1-3b9ba831b22mr2768948a91.22.1797763609198;
-        Sun, 20 Dec 2026 02:46:49 -0800 (PST)
-Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626bad5sm2897962b3a.33.2026.12.20.02.46.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 02:46:48 -0800 (PST)
-From: "William A. Kennington III" <william@wkennington.com>
-To: Linus Walleij <linusw@kernel.org>
-Cc: Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Avi Fishman <avifishman70@gmail.com>,
-	Tomer Maimon <tmaimon77@gmail.com>,
-	Tali Perry <tali.perry1@gmail.com>,
-	Patrick Venture <venture@google.com>,
-	Nancy Yuen <yuenn@google.com>,
-	Benjamin Fair <benjaminfair@google.com>,
-	openbmc@lists.ozlabs.org,
-	linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] pinctrl: npcm7xx: clear pending GPIO events during init
-Date: Sun, 20 Dec 2026 10:46:47 +0000
-Message-ID: <20261220104647.883975-1-william@wkennington.com>
-X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EAsKLQxp
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797766731; x=1829302731;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=wZCtTNP2qUkoPGIEdXNuAebY5+MBBSsoNI1SZrhfeMg=;
+  b=EAsKLQxpVihb4ns+FqKKx2ltItCUtvkKm5P8+hXoJYP6yhSg6M6d9r/a
+   n4u7JCh8B9Tq7Kvgf4FFsdA4PEtZXt/2jwqzLfLvN7J/ITDzLXtHjgzP5
+   jv3RQ8R1kGkFGviFKaW3UCCk2EOULW+EmA0ATptINn1P8bDMx/dbnGqo2
+   d8Ms7gXku5bMy0HFstjeefDhWmxgjjk47A7zdZlABOsLp5ZhdIpf9U56j
+   P3X69dgQ0BhllzU9tOD9wGsAKOVB5E6SKKldTLsKqy9OwuhDIhRmI6/sk
+   HXE8vn8GyLFMndiCbXetLRHx3yQJpV19r9319qeSEEfZAcHSHVRKp/cPi
+   g==;
+X-CSE-ConnectionGUID: jDfjzUsWQbS+/tYZMbZoNg==
+X-CSE-MsgGUID: nulT+3d/S524YvKFTvcjkw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12001"; a="916136"
+X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; 
+   d="scan'208";a="916136"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 03:38:50 -0800
+X-CSE-ConnectionGUID: 9rwoZis+QLqBvyhGchYjXw==
+X-CSE-MsgGUID: muAuHK5yQYGeFbW97UYAng==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; 
+   d="scan'208";a="18518236"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa005.fm.intel.com with ESMTP; 20 Dec 2026 03:38:49 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1003)
+	id 4C32B99; Sun, 20 Dec 2026 12:38:48 +0100 (CET)
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	linux-gpio@vger.kernel.org
+Cc: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Subject: [PATCH v1 1/1] gpiolib: Group back the GPIO lookup table API implementations
+Date: Sun, 20 Dec 2026 12:38:46 +0100
+Message-ID: <20261220113846.1086404-1-andriy.shevchenko@linux.intel.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -105,37 +84,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A GPIO bank may retain pending event status and event enables across
-warm resets or when the bootloader does not clear the GPIO event
-registers. If probe leaves that state in place, the chained IRQ
-handler can see spurious events as soon as the irqchip is registered.
+For the unknown reason (probably a fuzzy patch application)
+the GPIO lookup table API implementations become separated.
+Group them back.
 
-Mirror commit cd39cce4cfd4 ("pinctrl: npcm8xx: clear pending GPIO
-events during init") by disabling event generation and clearing EVST
-for each NPCM7xx GPIO bank before registering it with gpiolib so the
-driver starts from a known state.
-
-Fixes: 3b588e43ee5c ("pinctrl: nuvoton: add NPCM7xx pinctrl and GPIO driver")
-Signed-off-by: William A. Kennington III <william@wkennington.com>
+Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 ---
- drivers/pinctrl/nuvoton/pinctrl-npcm7xx.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/gpio/gpiolib.c | 30 +++++++++++++++---------------
+ 1 file changed, 15 insertions(+), 15 deletions(-)
 
-diff --git a/drivers/pinctrl/nuvoton/pinctrl-npcm7xx.c b/drivers/pinctrl/nuvoton/pinctrl-npcm7xx.c
-index c5bdc8faa865c..15d6606afe732 100644
---- a/drivers/pinctrl/nuvoton/pinctrl-npcm7xx.c
-+++ b/drivers/pinctrl/nuvoton/pinctrl-npcm7xx.c
-@@ -1860,6 +1860,10 @@ static int npcm7xx_gpio_of(struct npcm7xx_pinctrl *pctrl)
- 			dev_err(dev, "No IRQ for GPIO bank %u\n", id);
- 			return -EINVAL;
- 		}
+diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
+index c89b87a68098..3c15b39df3a3 100644
+--- a/drivers/gpio/gpiolib.c
++++ b/drivers/gpio/gpiolib.c
+@@ -4636,21 +4636,6 @@ int gpiod_set_raw_array_value_cansleep(unsigned int array_size,
+ }
+ EXPORT_SYMBOL_GPL(gpiod_set_raw_array_value_cansleep);
+ 
+-/**
+- * gpiod_add_lookup_tables() - register GPIO device consumers
+- * @tables: list of tables of consumers to register
+- * @n: number of tables in the list
+- */
+-void gpiod_add_lookup_tables(struct gpiod_lookup_table **tables, size_t n)
+-{
+-	unsigned int i;
+-
+-	guard(mutex)(&gpio_lookup_lock);
+-
+-	for (i = 0; i < n; i++)
+-		list_add_tail(&tables[i]->list, &gpio_lookup_list);
+-}
+-
+ /**
+  * gpiod_set_array_value_cansleep() - assign values to an array of GPIOs
+  * @array_size: number of elements in the descriptor array / value bitmap
+@@ -4687,6 +4672,21 @@ void gpiod_line_state_notify(struct gpio_desc *desc, unsigned long action)
+ 	raw_notifier_call_chain(&desc->gdev->line_state_notifier, action, desc);
+ }
+ 
++/**
++ * gpiod_add_lookup_tables() - register GPIO device consumers
++ * @tables: list of tables of consumers to register
++ * @n: number of tables in the list
++ */
++void gpiod_add_lookup_tables(struct gpiod_lookup_table **tables, size_t n)
++{
++	unsigned int i;
 +
-+		iowrite32(0, pctrl->gpio_bank[id].base + NPCM7XX_GP_N_EVEN);
-+		iowrite32(0xffffffff, pctrl->gpio_bank[id].base + NPCM7XX_GP_N_EVST);
++	guard(mutex)(&gpio_lookup_lock);
 +
- 		pctrl->gpio_bank[id].irq = ret;
- 		pctrl->gpio_bank[id].irqbase = id * NPCM7XX_GPIO_PER_BANK;
- 		pctrl->gpio_bank[id].pinctrl_id = args.args[0];
++	for (i = 0; i < n; i++)
++		list_add_tail(&tables[i]->list, &gpio_lookup_list);
++}
++
+ /**
+  * gpiod_add_lookup_table() - register GPIO device consumers
+  * @table: table of consumers to register
 -- 
-2.98.0.rc2.307.g244b56dba8-goog
+2.50.1
 
