@@ -1,56 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.192
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797739051;
-	b=nuncfTZi/B7krNvbIe/hlOAu5Rof6TjmIrL2i7OtkfF5IZszMcpto+JzJyX10xK4NeFa
-	 A2X6u2hPjNZYzGyQRD6jLDsasWXDcHWy3jtccwlK55Iag7L1py07h+Yl1oTnrFhBTGO/z
-	 ckiECVal+bFUypub+btVEAbSCrPcXC6Bc0DJ4vhoy5o54Fy6cMznxXJB36LBKLN8+v5Mk
-	 tt7X7I3hP2B3dOvm1v17dZnfOP7DQvt/qh0XPzA/oBwGdAk2PEfutphGjL9RXrUtNkYzq
-	 NNYxVhlUNM8zfHULmeWhwEn/9+dbSOjhN30qt2Qc6yWRzx9ovGhz2Va+KtWjF/YZWkQ==
+	t=1797741147;
+	b=xu5BQuYKfEJEz0gLkqagIevV0PDI4IHrJCM9SZQzDcQjuBu3oS3hyx1ZZNJ2bI3fLvZI
+	 WWOqK1WzPq9DKbsjNhnBB1ouCE8/UX863NloZIImnejS/2Y2VWQhJYrpsYZQ50G4xrIn5
+	 Nw9Mns6r6pf4o60q5MEEVVUy3DS6lLFm2sWcIBVuSIiE+cB59mvZMYqR0hmVacBTYjLjG
+	 PtKwyBWKpC06vqemOcp41ZBMIFsqkR84IGWHcDIAG62EoR9cTPmipA63UxRRHTgo8I89j
+	 /PQXUWZRG7HP3FZGGkM3u13Ttfq7fq935rox7gGj1t0rbmKudMqwpo4kBz96sMsE4OQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797739051;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=RaYtESjjby9oE+EzYRBkgxqvPKVYBCo1PWY/OOPkapM=;
-	b=OvsTVTMU6N9fvhh6jBD1f8/Nl5d078VNbV4UWEqHFba189DY1GonSgxSDEX3XQCJA0TF
-	 jyn8vy4ZwAKN9t8doAojUuj/LzcMUiLjLadiWGqNwxFTzng6mR+Fuc4A+IhTuZJtt4TvU
-	 jhwbhBcmrgRf3wz3jmc4tB6AwBv6mjmRb75NeiKpw7qxzMHoZ7UCt8opqUH5mVq3GKxQi
-	 qUUa7lewA/Pyl1/kiMFy1KxLsguXFy2qQ91Nwp+cbTAuEPmuSHsaTsbLH9gdVfOnqoZV3
-	 FudZ8NioO0Md1/JOkGCIZ3ZT9+JS/kugor+NHmEdxULL8we7sX6P21S2iuSq13U/c2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797741147;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-XMRINFO:X-QQ-XMAILINFO:From:To:Cc:
+	 Subject:Mime-Version:Content-Type:Content-Transfer-Encoding:Date:
+	 X-Priority:Message-ID:X-QQ-MIME:X-Mailer:X-QQ-Mailer:References:
+	 In-Reply-To:X-QQ-mid;
+	bh=SOAXGeHTqvGrV2fbqYZ9IFBRVo6K0de0qZn+3wbA3y4=;
+	b=YesRDDJsUkxqIl1UtZLrEFuU2O1f9fenQesV3BfRhQau8J3+dhRRr599behw4FjEy/eo
+	 gMTgvqca60+exyA68QA0HgMuF0v31DCkB7A7I+P3YOl9AKamedRRXhXbUGuPps6foRxP3
+	 0Jd7+JjM+Ri/7tW2wwe/t6x1X0Yuv3IiEskVOFWlvDSDVHTCaYwkbU8XHT4bhPk8ZlHkC
+	 JarWFKrI0Ol2CTbV63Ds/iJFTc0m11TbJ++jxMZEHO1Q0ZWyUkGAfKj8H5KyzgJfQlfQr
+	 HMgQ+TnvO43Sx+N9wF4hiMFVUDAjaPiOuXB+a+IHl22HrPaPsTY2sN5KzvnsRi1BnTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQjvB+je;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=jsxDBW8C;
+	arc=none smtp.remote-ip=203.205.221.192
+Received: from out203-205-221-192.mail.qq.com (out203-205-221-192.mail.qq.com [203.205.221.192])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEE68606A31A
-	for <linux-gpio@vger.kernel.org>; Sun, 20 Dec 2026 03:57:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1A99606A31A
+	for <linux-gpio@vger.kernel.org>; Sun, 20 Dec 2026 04:32:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1A99606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQjvB+je
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A62A1F000D9;
-	Sun, 20 Dec 2026 03:57:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797739051;
-	bh=RaYtESjjby9oE+EzYRBkgxqvPKVYBCo1PWY/OOPkapM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gQjvB+jewamz9sCJj+ozKTIAnVEBWklHjLeBrhqleGrnH+uYjZVbBRoVrycTN9ax7
-	 XnmDFarqOTSuGPOu58xzMH7BJTglo7iZWJ5joyIEpgtYdIE5ohdlDNq76Q8ymN+hy0
-	 K59Nxs4sqGMmPyKgG9qNjgJVXNgRAQs4VKQFoa0yJvc4LNe9Jgegy/fdNohsn4pjEj
-	 /vup6+IsRPJ/4wzA68V5jwIOnPRHPaH961kPv/MEiEm+KjXONYZWFK8m3Z2bq+I2F+
-	 LW/cEG8h1MsRM7rTJa+I4GHgDOqharuB7/cbAiCmoeVIlkdxf1YM/OCf/YGiWmzIEQ
-	 8boPQO/agD2Kg==
-Message-ID: <sashiko-outbox-280095@kernel.org>
-From: sashiko-bot@kernel.org
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=jsxDBW8C
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797741135; bh=SOAXGeHTqvGrV2fbqYZ9IFBRVo6K0de0qZn+3wbA3y4=;
+	h=From:To:Cc:Subject:Date:References:In-Reply-To;
+	b=jsxDBW8Cr2BLAjGn6hOgUZbZwf+GJolF1Iq/lkX3cbAJlHxICOGL/hNClVrgr2G9O
+	 t2oHwnkS0KqaogwhV/bfYwQ2pXbBj31MTUBRvM/dbHYGKTUgEHKIjGXyiaYXxkRKdF
+	 Tv0GQSbJQCIydgezVGnY6vgIOKQRzxJ3BAfrr2G8=
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+X-QQ-XMAILINFO: NkQGnmzToUyFP+Jg0w93X5z2qlml6WrnlJBeyONL5LYzsGy4PA8c9UQzFwNl5s
+	 JO8HkNKLiBShKZtGorqWzZLgRAVbW+oLcbn7Mm2YZXOAUEjVl5GquxuxrqtroIeAs4p/+VhR5rguf
+	 Jlb773MA8MzkaLFKHLTH8IkVybPxZFhs5frr/upR/dJ799LDCKDTLJ9CzFLZcqQWhZ6iCvbDfW1eG
+	 JFg6vsf04Qmhx4M2+1yUgYoUiQ/w2uEBOwcEvM5EmYa3xeO2Dq9XpV4KsMxIU9amH8RUNpUhAVKuD
+	 MXA1hMe7FjCbRxMDKhNlqF7NS6iUIpkfzM9lNUKFyFTn/+oJkXEQDj/pT3+ytCjpfRp/Jimcoy2cP
+	 Kr394S9FhLXFpukT6UJC7pZ7u1StISGkokytd80ucv+3JgJXELiA4hMIv5W5W5hA0RfpcNQRYrA3m
+	 3w+QPhVMxuLkaL97mK6KSVvhiw35LZ8usDZMHPqqHtWU/88bVyE+VwFUSh02NtCBg7WnzIGHl/kWL
+	 aOV4GPjvEtzV2ZmdJGKB7AOnVJA5bO4JiUhZ3YBcHgrrJ8XfL0bbcO+CuHBJR16P2f13HemUO0vtJ
+	 Xgm/mshi9m8M63dAI6zZjW7LrwT7l+XdpaFjy3PZs8G5TtFBefxnQnYReYDsp/7q4mo7JRW7vdrs+
+	 /owYjGktKBubXFe4SZgGbjnzZ/56Wbn/9LZ9+Oxjq66Ym3Ucea5rqO+Iu7b96s+hk9Y3ayBLkq2lM
+	 wTpVI++omrhddZf6cwIMxCzw18dt+FVp8Xo4oJSMSsPX3fe5wFmiZpV6/dw0gPiuPSfdiRCKgS4vY
+	 x+Ld33v0RzJPA7Hf7PqqrIg7aTKMFP0ucjzvO0Eu3Hqd858XWfqK90RuWDjPZeao3I1xF7WNPf5eA
+	 /h7mcqp0c1W2ohqY96rz49aKnyndaEV2nD/0Lm/qpBBBxNvr0HpnUs0tGCN+ID0dTA0y7Df/PXdFZ
+	 nxB+rnlvgivuPB84G9q2bSn2HG19S94ohSgGPOlQt/NLa4z4TdF8fe96JSOwgn0IuWJT6q4PM2qqm
+	 NouiyTEEiCakZDEwb+I1e42Nq3tvpyaLh2/MOnux8zT4AiMUzGLVSeCTNQo1rm5SxDzVLWZk23MIM
+	 dIU=
+From: "=?utf-8?B?Q3VuaGFvIEx1?=" <1579567540@qq.com>
+To: "=?utf-8?B?c2FzaGlrby1yZXZpZXdz?=" <sashiko-reviews@lists.linux.dev>
+Cc: "=?utf-8?B?bGludXgtZ3Bpbw==?=" <linux-gpio@vger.kernel.org>
 Subject: Re: [PATCH v2 2/2] gpio: rockchip: Add RK3572 support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Cunhao Lu" <1579567540@qq.com>
-Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261220-add-board-ok3572-c-gpio-2-v2-2-7a10394f32d8@qq.com>
-References: <20261220-add-board-ok3572-c-gpio-2-v2-0-7a10394f32d8@qq.com>
- <20261220-add-board-ok3572-c-gpio-2-v2-2-7a10394f32d8@qq.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,73 +68,39 @@ List-Subscribe: <mailto:linux-gpio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 03:57:30 +0000
+Mime-Version: 1.0
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: base64
+Date: Sun, 20 Dec 2026 12:32:14 +0800
+X-Priority: 3
+Message-ID: <tencent_C0BFB2A62C1A7819B084B41184000EC43507@qq.com>
+X-QQ-MIME: TCMime 1.0 by Tencent
+X-Mailer: QQMail 2.x
+X-QQ-Mailer: QQMail 2.x
+References: <20261220-add-board-ok3572-c-gpio-2-v2-0-7a10394f32d8@qq.com>
+ <20261220-add-board-ok3572-c-gpio-2-v2-2-7a10394f32d8@qq.com>
+	<sashiko-outbox-280095@kernel.org>
+In-Reply-To: <sashiko-outbox-280095@kernel.org>
+X-QQ-mid: xmsezb41-0t1797741134tbmf4h17i
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] gpio: rockchip: RK3572 bank missing support for parent
-  interrupts 1-3
-- [High] pinctrl: rockchip: missing rockchip,rk3572-gpio-bank in
-  rockchip_bank_match
---
+SGksCgo+IERvZXMgYmluZGluZyB0byByb2NrY2hpcCxyazM1NzItZ3Bpby1iYW5rIGxlYXZl
+IHBhcmVudCBpbnRlcnJ1cHRzIDEgdGhyb3VnaCAzCj4gdW5oYW5kbGVkPwoKWWVzLiBUaGUg
+c2Vjb25kYXJ5IElSUXMgYXJlIHBhcnQgb2YgYW4gb3B0aW9uYWwgaW50ZXJydXB0IGdyb3Vw
+aW5nCm1lY2hhbmlzbS4gV2hlbiBhbGwgR1BJTyBpbnRlcnJ1cHRzIGFyZSByb3V0ZWQgdG8g
+Z3JvdXAgMCwgbGVhdmluZwp0aGUgc2Vjb25kYXJ5IElSUXMgdW51c2VkIGRvZXMgbm90IGFm
+ZmVjdCBub3JtYWwgb3BlcmF0aW9uLgoKVGhpcyBzZXJpZXMgaW1wbGVtZW50cyB0aGUgc3Vi
+c2V0IG9mIHRoZSB2ZW5kb3IgZHJpdmVyJ3MgZnVuY3Rpb25hbGl0eQp1c2VkIGJ5IHRoZSBk
+ZWZhdWx0IE9LMzU3Mi1DIGNvbmZpZ3VyYXRpb24uIEluIHRoYXQgY29uZmlndXJhdGlvbiwK
+dGhlIHZlbmRvciBkcml2ZXIgcmVnaXN0ZXJzIGEgaGFuZGxlciBvbmx5IGZvciB0aGUgcHJp
+bWFyeSBJUlEuCgpJIGRvbid0IGN1cnJlbnRseSBuZWVkIHRoZSBzZWNvbmRhcnkgSVJRcyBv
+biB0aGUgT0szNTcyLUMsIHNvIHN1cHBvcnQKZm9yIGdyb3VwcyAxIHRocm91Z2ggMyBpcyBv
+dXRzaWRlIHRoZSBzY29wZSBvZiB0aGlzIHNlcmllcy4KCj4gU2hvdWxkIHJvY2tjaGlwLHJr
+MzU3Mi1ncGlvLWJhbmsgYWxzbyBiZSBhZGRlZCB0byByb2NrY2hpcF9iYW5rX21hdGNoW10g
+aW4KPiBkcml2ZXJzL3BpbmN0cmwvcGluY3RybC1yb2NrY2hpcC5jPwoKVGhlIFJLMzU3MiBw
+aW5jdHJsIHBhdGNoIFsxXSBhbHJlYWR5IGFkZHMgdGhpcyBlbnRyeS4gSXQncyBpbiB0aGUK
+cGluY3RybCBmb3ItbmV4dCBicmFuY2ggYW5kIGlzIG1pc3NpbmcgZnJvbSB0aGUgR1BJTyB0
+cmVlIHVzZWQgYXMKdGhlIGJhc2UgZm9yIHRoaXMgc2VyaWVzLgoKWzFdIGh0dHBzOi8vbG9y
+ZS5rZXJuZWwub3JnL2FsbC8yMDI2MTAyMi1hZGQtYm9hcmQtb2szNTcyLWMtdjEtOC0wYjBm
+ZDg1YTMxZWVAcXEuY29tLwoKQmVzdCByZWdhcmRzLApDdW5oYW8gTHU=
 
-commit 42371c70e9ae71ac09312b6c3b0a1ed6a5ba8525
-Author: Cunhao Lu <1579567540@qq.com>
-
-gpio: rockchip: Add RK3572 support
-
-This commit adds RK3572 GPIO V2.7 support to gpio-rockchip by adjusting
-the debounce divider calculation for GPIO_TYPE_V2_7 and adding the
-rockchip,rk3572-gpio-bank compatible string.
-
-> diff --git a/drivers/gpio/gpio-rockchip.c b/drivers/gpio/gpio-rockchip.c
-> index 25e46f5af8bb5..16aeb3828a456 100644
-> --- a/drivers/gpio/gpio-rockchip.c
-> +++ b/drivers/gpio/gpio-rockchip.c
-
-[ ... ]
-
-> @@ -812,6 +821,7 @@ static void rockchip_gpio_remove(struct platform_devi=
-ce *pdev)
-> =20
->  static const struct of_device_id rockchip_gpio_match[] =3D {
->  	{ .compatible =3D "rockchip,gpio-bank" },
-> +	{ .compatible =3D "rockchip,rk3572-gpio-bank" },
->  	{ .compatible =3D "rockchip,rk3188-gpio-bank0" },
->  	{ }
->  };
-
-[Severity: High]
-Does binding to rockchip,rk3572-gpio-bank leave parent interrupts 1 through=
- 3
-unhandled?
-
-The rockchip,gpio-bank.yaml binding defines four parent interrupts (GPIO
-groups 0 to 3) for rockchip,rk3572-gpio-bank.  rockchip_get_bank_data() only
-fetches index 0 into bank->irq, and rockchip_interrupts_register() only
-hooks up rockchip_irq_demux() on that single IRQ.
-
-As a result, GPIO interrupts routed to groups 1 through 3 on RK3572 are
-never serviced.  rockchip_gpio_remove() will also need to tear down all
-configured parent interrupts.
-
-[Severity: High]
-Should rockchip,rk3572-gpio-bank also be added to rockchip_bank_match[] in
-drivers/pinctrl/pinctrl-rockchip.c?
-
-RK3572 GPIO bank nodes are children of the pinctrl node and use
-rockchip,rk3572-gpio-bank without a rockchip,gpio-bank fallback.  Without an
-entry in rockchip_bank_match[], rockchip_pinctrl_parse_dt() treats each GPIO
-bank as a pinmux function instead of skipping it.
-
-If any bank has a gpio-hog child, rockchip_pinctrl_parse_groups() fails with
--EINVAL for missing rockchip,pins and aborts rockchip_pinctrl_probe() before
-of_platform_populate() can probe the GPIO banks.
-
-Unmatched banks are also skipped during per-bank rockchip,grf IOC regmap
-lookup in rockchip_pinctrl_probe().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-add-board-=
-ok3572-c-gpio-2-v2-0-7a10394f32d8@qq.com?part=3D2
