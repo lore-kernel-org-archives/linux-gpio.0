@@ -1,57 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797763049;
-	b=2jc0gHskeagR4hKMGEbUkOamYksYx0TPcKUcr2sPjm+ZYl0yViIQZfGAsgqEJIBKje8P
-	 MSqCSfVmMZhmHCb79Q4tVe1Pq1gYejtdV4qUfrWjCPNGy/fpafMLqe2MgkBuiVF5sW06L
-	 l2dmdGzXPD5ZHcZxo5jCn4SFzoll3LGeV3C+0IUWWPBxGHLarwz0N3PqGTlpIXhTLoQEa
-	 jw6G5HCnnkAnXux4aNX3z/kMGN7zZVkN0Csj9O3H0e+Nuj8pitsrzfj0b8XlJvnQACC9N
-	 AftDSHf1tUp6HBLqtG80vAO3WcYYAz74G0kLyzAvnHiDpr18MYoDEaw8WauuiNY4QnQ==
+	t=1797763610;
+	b=XOyj9qqSQ6ssBvPwOwrYwstrD/aDe16iJyzRrN0QDAKur1dYbsTrL4cBROrfSzG06F8g
+	 2ZbdAtEUt9Dq2uBYFk61scGAX7kaeKk5/GbgEAAzC3Z4o6/U6mvb0dGK63Vj9mJyZ44wt
+	 dTLx2uHPVreQI6dzxahv1FcPJba5pSW9FTlWKpWEvQsRgsOJah/DiDfsNNf3CUwVpNl1d
+	 +KuL1AOlBPLFVMxI2j0CKIhPKMdMqQNWlTf49/4t9JXbzsk0HID9flKC62GxV+JoXejL6
+	 goHo7PHWa/K6gIwL9C2DfjhvXsjCIglqMN7S4L+6Lr5O5HkJV3MJDONHbLYfRQgp0/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797763049;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=/iynmD1uNPFzwaJPfmRuywJ29sLdNDFqnhDCWBJQYMI=;
-	b=USytY4Etsfyh8ah/9F4Ovnku4ywi/zVWtAk8ukYK7b+mWWHBQaWrLMH6NahSS5HpOudC
-	 F3fIQZ3CtFv9QDKYB+z630ViFCaiJn9owLtHis7JLFoBeMtRA6wpBIAy6EiZqE6EvR42G
-	 rYes8F59HTa2HsY3g/VBNwa6Utb2Hc/SEofAf9+fUzkMBJuSpg70froK1z2lgjMABpo7O
-	 SvQYvB0YQXtZ1fJu9LnQMq8L+LczV4nAtq79MiLpNsXVipFCMwThmiP0DBdaH6eggGMq0
-	 jnrQVljUSJMnI42nBb2mqlCyrNapBNkwsNA63/CiYsnXC6BJDGtu+FmHPzIlWDPKiOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797763610;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=KX1C2pKfcfgYOh7ES5ai3oruS7HEBC+AuWRENTbqLwM=;
+	b=1awAnK57QvR6QC9zMNUwsv6uEv/1b/bVWaTzxf9oAybrPbtU+T5omWt+lSMODLMmkZ9B
+	 qz3YKNd+i8Ixtfl0KZerlxhLijPAPQ2fZuHQhuFOgX8+S627cwLBbEKbnK8lGVD85r+D2
+	 NgElpMOmPHuKHhPjMIlVK1M2i8GD7EkKuGdIaCVueFWzh3ZJ6B69kp/SFl8mded6pJc87
+	 shih1KUa5gwehLiseSrsWyuEixAFK94oq6kKASELdlLBOMMO7GVq1pkDgz/typymHCJqS
+	 nEB/+SADc4Dna2j6QO8HIv9TCuApDA8Yk6bXOzHGsBxAITU/a+x7AmT4HLTg6OpOZgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n3yMaWmJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=wkennington.com;
+	spf=pass smtp.mailfrom=wkennington.com;
+	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=yyqgaGmO;
+	arc=none smtp.remote-ip=209.85.210.169
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA723606A31A
-	for <linux-gpio@vger.kernel.org>; Sun, 20 Dec 2026 10:37:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7600606A325
+	for <linux-gpio@vger.kernel.org>; Sun, 20 Dec 2026 10:46:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7600606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wkennington.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n3yMaWmJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63D471F000D9;
-	Sun, 20 Dec 2026 10:37:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797763048;
-	bh=/iynmD1uNPFzwaJPfmRuywJ29sLdNDFqnhDCWBJQYMI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=n3yMaWmJeZLssB25rXezceTW0UlhTocGlmOc5ricFdY2YcVB43Wba8ue11xXQOXpE
-	 oYLm+UdMG1F9MukE6EAEx1SkMvI+TRtW+SYIXi5hEa42i4inYxCes/6GsAhPAI3KCY
-	 ofjY5DAftYAfy7QlXxfZsM5GcvlLHASdfyzOO3UUwF+H4lJravV/h4aFoZitNE94K8
-	 kMuYMGuKaKqbussWnY9tD/6KcLStbLzPPOiY7lRVyhbuY/13O+/fJZ9T/bIFHAeh4w
-	 damesbtBtzokK/b3Ija4rsnBkp8iLG9ltab4kfXQ47Va9MfOQiweiENIdYGRjcipcy
-	 kCGoD8IdgSA+A==
-Message-ID: <sashiko-outbox-280267@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 9/9] gpiolib: kunit: add tests for bank references
- and gpio_device_find_by_reference()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Pufan Jin" <cyan2254650260@gmail.com>
-Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261220101410.70485-10-cyan2254650260@gmail.com>
-References: <20261220101410.70485-1-cyan2254650260@gmail.com>
- <20261220101410.70485-10-cyan2254650260@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=yyqgaGmO
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8f242854902so937391b3a.1
+        for <linux-gpio@vger.kernel.org>; Sun, 20 Dec 2026 02:46:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=wkennington.com; s=google; t=1797763609; x=1798368409; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KX1C2pKfcfgYOh7ES5ai3oruS7HEBC+AuWRENTbqLwM=;
+        b=yyqgaGmORyywWLi4RffAqO5h5UTTTP4bgmZVCzOhbbRamgejXuFO+zG2KtRCDqBiJL
+         RWwNZM8EDvCgjGTY8iV6DtTn62CmeQx+/x0yLfkFzPZSoN83dNx3x3XWGqRjBi3zu3Pm
+         Sy1o78hNWdmnZN50sM5v8PpNIJRS/ey0EQW1HNLza1R9MlAj8EJF7gUrtcQfwuNu70+x
+         /GPV627giB4TOw9P/q/2soXyL58vb1JwcAGlP+4vwOkwDmrKp4BT0FyPk6ro4a9tHOpz
+         GtDdTDaJWuaxemk1kGeezbSEShkm3VdAZzu5zadsfd2QfB1tVQsWx0uMs0sDIgNYq+18
+         jozw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797763609; x=1798368409;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KX1C2pKfcfgYOh7ES5ai3oruS7HEBC+AuWRENTbqLwM=;
+        b=UkwPy1Kw+uvih9XbQCXxhGcLAupKORTmSHuzDinhJXZMeWJIH7ME8qcbQUGtLoLdNp
+         eRdzjSn/W8qWfbpUce/Ujhi1zqL6gWlRmpRgOgre/ypF5q6GkIlMDy2vEPgtSKsciIzB
+         4pS8wV1v4Mg4Sw4+L4FUM7QVcagGHC8maH0wa7M8LnRkxHfQRccMeuaiGS2QIM7dUyBq
+         imdQoG5U4dlzrg5M4krmtDZ7yXB25ovaaLeOtGEy1uoGL6eGsPNTqsqxBvqdwrqEa2rN
+         qQyokWWvBWd3eVk0st6chizi4c8k5vxlQX5bxCtbyFxuUPdwGn0gH8ZHGDpq69RJ/bdo
+         8P4Q==
+X-Forwarded-Encrypted: i=1; AL+hErH7WvOodu5WhUeLi0KZFW5aO1H1lTH2nTYA+6FLpmDhtXESzt1ehWM0AKNS3B97rwYFp4p6q5IZkCzv@vger.kernel.org
+X-Gm-Message-State: AB4q+uGOyoGCuotfrL08kbRqrmLlfl27hkTO2uFE74XXTP2FQtvAVmFU
+	OVsv2ENw56yRu84gfoqWN/+c8BjlU7u+x6g96zI69dcGp3q7MIGOuYs9Q8ScZdHjOYw=
+X-Gm-Gg: AZFdTZcR4vrnDA3LPCLALIKNQ4ekM5lTCyhLyyXcI0NfBcVJWVv5lfI0kw3SXECPJ2W
+	+jkpLa//9LqB209vxdxhfvqGCOsu7DLLOikOC9FAX03lSCdf6tXpV/kk89s+elV0hzrP/A72Z8Z
+	rQB3l/LIbM8XSMmrvNI85TXTWBEK7KoXf2g+jib46oJAyqURXGCz15yZpFZvktPZP2dECwYtsmQ
+	gwKA75nDgKzQ+lBDcGpgDw4pS8G4+wu6rK+9Tq56atiRqBCByvmZ5iR9IcgPXaikLzZEbrLE3nR
+	lvAU/XGd+5HOEpyLzEaucIGGhrRhpXoisLGSWO1nHVEBepAerOODpJ6+NaFJ4MdDlDr64OXEfJR
+	xqJmKUW/0ol4MO1k6owdoIKzvJ/RW7agbl4vrev+4QzlzA2d/NsF1+33hs6JXiYP/tts/zmt9ag
+	87ZWeDbywgFXuiu1b8Hwty+OHPe9rc4Tus5acvidod85aGE2mtcEdgXpWpUuBH6qiJI30KeZCdH
+	vM1nshVthev5za7vdxwkoGvA26RPM66xjc3Oc5735xkuLd+cghzUSUNgdvM6+G0xC7RbNGG1JQj
+	GV7Kz9yvaetzVgW6w0YuSBPnygOtHoIdblLpYCiUo+Rln1W3pNyNfS1sgH37tZ9AUDvSsP27AU2
+	BBMfZnfZ+AR0I2YSwq5nvH/SnDcLxk8TGV64=
+X-Received: by 2002:a17:90b:39b0:b0:3b9:ba83:1545 with SMTP id 98e67ed59e1d1-3b9ba831b22mr2768948a91.22.1797763609198;
+        Sun, 20 Dec 2026 02:46:49 -0800 (PST)
+Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626bad5sm2897962b3a.33.2026.12.20.02.46.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 02:46:48 -0800 (PST)
+From: "William A. Kennington III" <william@wkennington.com>
+To: Linus Walleij <linusw@kernel.org>
+Cc: Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Avi Fishman <avifishman70@gmail.com>,
+	Tomer Maimon <tmaimon77@gmail.com>,
+	Tali Perry <tali.perry1@gmail.com>,
+	Patrick Venture <venture@google.com>,
+	Nancy Yuen <yuenn@google.com>,
+	Benjamin Fair <benjaminfair@google.com>,
+	openbmc@lists.ozlabs.org,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] pinctrl: npcm7xx: clear pending GPIO events during init
+Date: Sun, 20 Dec 2026 10:46:47 +0000
+Message-ID: <20261220104647.883975-1-william@wkennington.com>
+X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -61,115 +103,39 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 10:37:27 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] gpiolib: kunit: missing device_link_wait_removal() before
-  swnode register
-- [Low] gpiolib: kunit: leak args.fwnode if gdev cleanup action
-  registration fails
---
+A GPIO bank may retain pending event status and event enables across
+warm resets or when the bootloader does not clear the GPIO event
+registers. If probe leaves that state in place, the chained IRQ
+handler can see spurious events as soon as the irqchip is registered.
 
-commit 3610d2bf050e679ebb8acad2bc00284b060d74be
-Author: Pufan Jin <cyan2254650260@gmail.com>
+Mirror commit cd39cce4cfd4 ("pinctrl: npcm8xx: clear pending GPIO
+events during init") by disabling event generation and clearing EVST
+for each NPCM7xx GPIO bank before registering it with gpiolib so the
+driver starts from a known state.
 
-gpiolib: kunit: add tests for bank references and gpio_device_find_by_refer=
-ence()
+Fixes: 3b588e43ee5c ("pinctrl: nuvoton: add NPCM7xx pinctrl and GPIO driver")
+Signed-off-by: William A. Kennington III <william@wkennington.com>
+---
+ drivers/pinctrl/nuvoton/pinctrl-npcm7xx.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-This commit adds KUnit test cases in drivers/gpio/gpiolib-kunit.c for
-3-cell software-node bank references and gpio_device_find_by_reference().
+diff --git a/drivers/pinctrl/nuvoton/pinctrl-npcm7xx.c b/drivers/pinctrl/nuvoton/pinctrl-npcm7xx.c
+index c5bdc8faa865c..15d6606afe732 100644
+--- a/drivers/pinctrl/nuvoton/pinctrl-npcm7xx.c
++++ b/drivers/pinctrl/nuvoton/pinctrl-npcm7xx.c
+@@ -1860,6 +1860,10 @@ static int npcm7xx_gpio_of(struct npcm7xx_pinctrl *pctrl)
+ 			dev_err(dev, "No IRQ for GPIO bank %u\n", id);
+ 			return -EINVAL;
+ 		}
++
++		iowrite32(0, pctrl->gpio_bank[id].base + NPCM7XX_GP_N_EVEN);
++		iowrite32(0xffffffff, pctrl->gpio_bank[id].base + NPCM7XX_GP_N_EVST);
++
+ 		pctrl->gpio_bank[id].irq = ret;
+ 		pctrl->gpio_bank[id].irqbase = id * NPCM7XX_GPIO_PER_BANK;
+ 		pctrl->gpio_bank[id].pinctrl_id = args.args[0];
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
 
-> diff --git a/drivers/gpio/gpiolib-kunit.c b/drivers/gpio/gpiolib-kunit.c
-> index 4ebfaeaaa6a12..fe40f8e8b4157 100644
-> --- a/drivers/gpio/gpiolib-kunit.c
-> +++ b/drivers/gpio/gpiolib-kunit.c
-
-[ ... ]
-
-> @@ -277,9 +280,140 @@ static void gpio_swnode_lookup_by_secondary(struct =
-kunit *test)
-
-[ ... ]
-
-> +static void gpio_swnode_lookup_by_bank(struct kunit *test)
-> +{
-> +	struct property_entry properties[3] =3D { };
-> +	struct platform_device_info pdevinfo;
-> +	struct platform_device *cons;
-> +	struct fwnode_handle *prov_fwnode;
-> +	struct gpio_device *gdev0, *gdev1;
-> +	struct gpio_desc *desc;
-> +	int ret;
-> +
-> +	prov_fwnode =3D kunit_software_node_register(test, &gpio_test_provider_=
-swnode);
-> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, prov_fwnode);
-
-[Severity: Medium]
-Can kunit_software_node_register() fail with -EEXIST here due to an
-asynchronous device link teardown from gpio_swnode_lookup_by_secondary()?
-
-gpio_swnode_lookup_by_secondary() creates a managed device link referencing
-the provider device.  During teardown, devlink_dev_release() queues
-device_link_release_fn() on device_link_wq, so the provider's software node
-is not removed until an SRCU grace period completes:
-
-CPU0                              kworker (device_link_wq)
-gpio_swnode_lookup_by_secondary()
-  platform_device_unregister(...)
-    devlink_dev_release()
-      queue_work(..., &link->rm_work)
-gpio_swnode_lookup_by_bank()
-  kunit_software_node_register(...)
-    software_node_register()
-      software_node_to_swnode()   <-- returns -EEXIST
-                                  device_link_release_fn()
-                                    device_link_synchronize_removal()
-                                    put_device(link->supplier)
-                                      device_remove_software_node()
-
-Because gpio_test_register_drivers() does not call
-device_link_wait_removal() (unlike gpio_swnode_probe_order_test_init()),
-this test can fail spuriously.  gpio_find_by_reference_init() has the
-same omission for gpio_find_by_reference_swnode_bank().
-
-[ ... ]
-
-> @@ -995,12 +1129,354 @@ static struct kunit_suite gpio_lookup_tables_suit=
-e =3D {
-
-[ ... ]
-
-> +static void gpio_find_by_reference_swnode(struct kunit *test)
-
-[ ... ]
-
-> +	gdev =3D gpio_device_find_by_reference(cons_fwnode, "reset-gpios",
-> +					     &args, &offset, &lflags);
-> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, gdev);
-> +
-> +	ret =3D kunit_add_action_or_reset(test, gpio_device_put_wrapper, gdev);
-> +	KUNIT_ASSERT_EQ(test, ret, 0);
-> +
-> +	ret =3D kunit_add_action_or_reset(test, fwnode_handle_put_wrapper, args=
-.fwnode);
-> +	KUNIT_ASSERT_EQ(test, ret, 0);
-
-[Severity: Low]
-Does this leak the args.fwnode reference if the first
-kunit_add_action_or_reset() call fails?
-
-gpio_device_find_by_reference() transfers references to both gdev and
-args.fwnode.  If registering gpio_device_put_wrapper fails,
-KUNIT_ASSERT_EQ() aborts without releasing args.fwnode, leaving
-gpio_test_provider_swnode pinned so later tests fail with -EEXIST.
-
-Registering both cleanup actions before asserting on their return values
-avoids the leak.  The same pattern appears in
-gpio_find_by_reference_swnode_bank() and
-gpio_find_by_reference_secondary_fwnode().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220101410.7048=
-5-1-cyan2254650260@gmail.com?part=3D9
