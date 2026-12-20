@@ -1,56 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797698695;
-	b=oGXdOvdQ7tsFU5YqeeX78k3OXRILcFKttqo+SDAaF822vxA5OJTNQK8QvkvkXenOwq+Z
-	 m5MgNHJarOu1rl+Rfqp7wbB7iAL22KobsaMnfWMQjR/KTy6jGRaZrElilmZhZ81a4cucd
-	 Wy7ZDgn1HuZEUINTRKPImF7yuG2okC/HvEM+4zUs2KLQR57LOSWJKNo9+4ehVSxe2VdEe
-	 3uDtDWYgcbbAxc8VmAL3dfc6ek56LhKuDMCAn5ao4Orvkyr/BjGrIcAIrZmu9p0tsdJnq
-	 fD8FEDIrMaFKMvlMAe8rkXjtIuWigUuyy6nQzl4Z1v2QhOJ7Xtyu5PtodRF1gOgLddw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797698695;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=trr15YQ7c9R225qQtsMgF5D9pcCIBxsLYeDBBaByDFo=;
-	b=Pni8fV7UGsdSjph9HvlOZRb1Z/fYTb7nveGoVIfRxL49uYv2MIUQrubIreoQTaxSbvq8
-	 /3W4A4CBkk4v6I3fB0IR94LzL3I1EL70TUZQ6nr+4uWukBE3Vb5rfysXfyeXK+E1w/a+Q
-	 ONFp+N6QBuLeZXB4ypj7olYqbrFgrTJGpbmpVOJGlpthLwskIgg0CxwIwO/uYwtuVadpY
-	 qUEPdM/7Wf4G7q3au5fanDoP4VV/1Kmqw7FGdwQ5zSub6/1DXQ/QYXIIBpsvpu1zVtyJp
-	 BdAnmL6vg++pEYmx5EZb4WNRwcfF4I9/pyZpXNQuH8kthNCfr35e+U3mFUCT4ISC//Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="N/WhUvId";
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797738409;
+	b=PZg91iT+XDgUfZuF8s8Ax40mwhxAY/06qXIgoFaHUsDGa+S7OC4Fl+ucyzqmO0rPiSA3
+	 If9ze/EJrKU5oiaCVgybVb/6hrtKYEvXa+/Zb7e5tm3CZCzDFyf1MG2jc9XMjvUIWAdpQ
+	 eSnoOLDhB3J40Sd91bZNU6sn1nAjLLvAASr8ajuyLYbpfbE8A/pZ97GnY8aR8+EMoAGJz
+	 SZWWFVmBzgFqg9+FiA/C02UHPSMY2OQh/AzCFROn0zUWO/oH9TZqwxP1PZh+fY41YOUKN
+	 aeIrBojyqw+ULZFfLmCPlHxWQv5v1OEf1d0e84FX8GR5MZ4GXCX9R9K3EK4pGITRDZA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797738409;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ktwahvcGdbatRMh2fGkog6nDjA+QJBwwVLUNMedfJrc=;
+	b=nAkFnq7tAf79/CoticGCyjYDI6XwrbHi3QLWmkviWfmWFK02LIVJalu+KNfO8Ek4v524
+	 KyMBCP08T0SQwM8YSycyWLoyBARckBjOMtA31klOTgc7NniWngG8wLN6AldK/t2EtFN1+
+	 P4nvoG+zvLxrK+NetWcglm7n/jrTg16NHjCYGxJThbI32//miadUKZB9r1QMJZmvdFvbd
+	 YfE1EBbQk9JJl42UrK3o0otRMy2zqTwFm49eUIsd40ejy7+su5lFMdJHXAKL5UByV1FzY
+	 pqf3T0+mgHzysbEqRTMb+6AavBmXBg9//nbld6ltFyjpFbiyYu5INz2mnhirK5dpMTQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nrssw22q;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FCC8606A332;
-	Sat, 19 Dec 2026 16:44:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C167606A31A
+	for <linux-gpio@vger.kernel.org>; Sun, 20 Dec 2026 03:46:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N/WhUvId
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 308441F000DA;
-	Sat, 19 Dec 2026 16:44:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nrssw22q
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797738409;
+	b=OqjLD1c6ilkSvhGQLpZcvPA5uUC3ocnOQDYxEQp3k3iA5w+2N3T1mZ4TU1oOmu1Ow8Om
+	 Bj4YrnACCdOMKPO/mMk+h9cD85GMuuU2OaRAcdgw9s87oKloGdpP3tQurMxihn/rDTNHR
+	 xczX145Ye8mb0kBD/gQghy/UbTjlqBat9bJm7jtGqDICmk338DCkJmdE6CAggEQrQzoIx
+	 +D7+dUTJZ+EbO8H9nquS7jYUIBCfoETK8h2Hwsj17XKAIFluiTu4A2GUXUJ8NYREz8dc6
+	 AHYKZxZqaeqQLTmVpcxjMa77MhK3/+k8jAE1Dkkv+HGT2Rqgk/JWecNnKsCUYD6ltyQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797738409;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ktwahvcGdbatRMh2fGkog6nDjA+QJBwwVLUNMedfJrc=;
+	b=pJdnHwmYcqDloRGiM+5fS2wi7YsqQOJYVPDe4zIHQep8+G0NFV9tUyRo/EG6ifzxsGUJ
+	 p2QGlOhXtBMd4DQM7CO9rvhya6N3sns/kabde9nvwezzbBE7aPb0JdBNIoSL6XyUYkpAG
+	 q4/2yCK+SjeM9sv47TVybKXw2u8OqoUDXABd/fHLKMHyEinMMXVp6PM/eAOjJqtRhif7j
+	 KkE5VaOP/tg0QzSoOmpA0CFaW747mytLvYffVEIqe9I+h8Dxl61UT6KilJLnEX/1vul4h
+	 i9k1jLwxzX3VXOYpG9xHuUhuPg3tZDPwTGrcTEPpjRxwOWwlYjuTw2UjUiNYBhF2HEg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id BA0031F000DA;
+	Sun, 20 Dec 2026 03:46:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797698695;
-	bh=trr15YQ7c9R225qQtsMgF5D9pcCIBxsLYeDBBaByDFo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=N/WhUvIdQHWqEs5cGvgUoE18YYzA87YGM0sQQjUpLQR20Cwuq2l3Zyx2GxmpsGVAv
-	 YIEgBM4R3FIj/rT2FymU/lIO1GVKOr2q+vsuPdZto8T4UGLEJTxfn13AdbYQpafKn2
-	 mrvNEIx2kUvS4hAiLfBvX8Bs2hSJJX0UEgaQj+RqRv1YEg27P2GCLwAKPG8vN55uJb
-	 wWa4HdYVg7DUDVcLs+1sQNm8WoF/gckrlHGXXX45Lg5Tnx6zb9Huns3mCd5YgE1Csg
-	 CtafuepvTvh0Ynn+m5aywTcKrFYMVtG3LRalJKAmYqB7pc36RfdafGs+ba0sIffinJ
-	 uCNAHGs2BkD1g==
-Date: Sat, 19 Dec 2026 17:44:52 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Aditya Choudhury <mail@inferno0230.in>
-Cc: Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
-	linux-arm-msm@vger.kernel.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Linus Walleij <linusw@kernel.org>
-Subject: Re: [PATCH v4 2/2] pinctrl: qcom: Add Camano pinctrl driver
-Message-ID: <20261219-invaluable-ringtail-of-tornado-fdce3f@quoll>
-References: <20261218-camano-pinctrl-v4-0-11a73b40a6b7@inferno0230.in>
- <20261218-camano-pinctrl-v4-2-11a73b40a6b7@inferno0230.in>
+	s=k20260515; t=1797738409;
+	bh=ktwahvcGdbatRMh2fGkog6nDjA+QJBwwVLUNMedfJrc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=nrssw22qO3S6gnTMb+pHyTPZ+3kN7eSoHlc2XtNxLgDSav80xxvCZA/Q3R3vtFKS4
+	 JptCPaXwT5VlhNhpRe3iTR5HLQApO769XkFCTqoIGjJZf69xaDSPoemMD1buuG44sp
+	 CyhFNTinixiAN5drlY7X6CC+QbWqf6KV8I0VOXxMI6vRrQxOQHllkNQJSL7qlf8ATr
+	 BqTE59SOCrHE8pWU7KsazXHctbeI5QcrvRNG8PhXmMRWHXIlunXiurC8KrqfBgij08
+	 QvhAUgW816PzNru2yLpLLTdZGWZzCdx73s7JUJO0ntKwwaaoNoJoZ40NWbDfgr8fCf
+	 UELdU/OHlA1hw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4293F55AF2;
+	Sun, 20 Dec 2026 03:46:48 +0000 (UTC)
+From: Cunhao Lu via B4 Relay <devnull+1579567540.qq.com@kernel.org>
+Date: Sun, 20 Dec 2026 03:45:10 +0000
+Subject: [PATCH v2 1/2] pinctrl: rockchip: Add GPIO version ID to bank data
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -60,27 +82,61 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261218-camano-pinctrl-v4-2-11a73b40a6b7@inferno0230.in>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261220-add-board-ok3572-c-gpio-2-v2-1-7a10394f32d8@qq.com>
+References: <20261220-add-board-ok3572-c-gpio-2-v2-0-7a10394f32d8@qq.com>
+In-Reply-To: <20261220-add-board-ok3572-c-gpio-2-v2-0-7a10394f32d8@qq.com>
+To: Bartosz Golaszewski <brgl@kernel.org>, 
+ Linus Walleij <linusw@kernel.org>, Heiko Stuebner <heiko@sntech.de>
+Cc: Ye Zhang <ye.zhang@rock-chips.com>, linux-gpio@vger.kernel.org, 
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ Cunhao Lu <1579567540@qq.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797738406; l=1120;
+ i=1579567540@qq.com; s=20261015; h=from:subject:message-id;
+ bh=V+Y3cPdgiR995LxNYutm9x9v5Muu7OEbnFmoPzv2Yms=;
+ b=oGKbONECRod2pnLnGmxr3133TueuK1mWguRQVKuom9SxNbpnvOnyylZ06gtb3M74bMaAsfQW/
+ pP+A/AVOvsBD48Ptq6dEU3YnGVtlv7vpgzzV3JMDRnVfcHzDdRKv5vO
+X-Developer-Key: i=1579567540@qq.com; a=ed25519;
+ pk=sUTWrzlIwT4C7ctjNfVZAzzg0G7QUn2XxRGpYsw4RtM=
+X-Endpoint-Received: by B4 Relay for 1579567540@qq.com/20261015 with
+ auth_id=1177
+X-Original-From: Cunhao Lu <1579567540@qq.com>
+Reply-To: 1579567540@qq.com
+Content-Transfer-Encoding: 7bit
 
+From: Cunhao Lu <1579567540@qq.com>
 
-On Fri, 18 Dec 2026 12:01:15 +0000, Aditya Choudhury wrote:
-> Add pinctrl driver for TLMM block found in the Camano SoC.
-> 
-> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
-> ---
->  drivers/pinctrl/qcom/Kconfig.msm      |    9 +
->  drivers/pinctrl/qcom/Makefile         |    1 +
->  drivers/pinctrl/qcom/pinctrl-camano.c | 1496 +++++++++++++++++++++++++++++++++
->  3 files changed, 1506 insertions(+)
-> 
+GPIO revisions that share a register layout can use different
+debounce clock rates. Keep the version ID separate from gpio_type.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Cunhao Lu <1579567540@qq.com>
+---
+ drivers/pinctrl/pinctrl-rockchip.h | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Best regards,
-Krzysztof
+diff --git a/drivers/pinctrl/pinctrl-rockchip.h b/drivers/pinctrl/pinctrl-rockchip.h
+index 950097699643..13abfd338c7b 100644
+--- a/drivers/pinctrl/pinctrl-rockchip.h
++++ b/drivers/pinctrl/pinctrl-rockchip.h
+@@ -317,6 +317,7 @@ struct rockchip_drv {
+  * @gpio_chip: gpiolib chip
+  * @grange: gpio range
+  * @slock: spinlock for the gpio bank
++ * @version_id: raw GPIO hardware version ID
+  * @toggle_edge_mode: bit mask to toggle (falling/rising) edge mode
+  * @recalced_mask: bit mask to indicate a need to recalulate the mask
+  * @route_mask: bits describing the routing pins of per bank
+@@ -348,6 +349,7 @@ struct rockchip_pin_bank {
+ 	raw_spinlock_t			slock;
+ 	const struct rockchip_gpio_regs	*gpio_regs;
+ 	u32				gpio_type;
++	u32				version_id;
+ 	u32				toggle_edge_mode;
+ 	u32				recalced_mask;
+ 	u32				route_mask;
 
-
+-- 
+2.53.0
 
 
