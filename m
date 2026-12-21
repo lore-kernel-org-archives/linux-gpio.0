@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873397;
-	b=RCVsytHrySbNQht+O/GFqPQASD46Wc5hJi6o7rcBxLV2GNCojdMcjDbzkb+JxuKuDMIN
-	 PHbEaP7DSi+v+klNdt38H9BUj2AJ9+mA4LsY54NpveHABTAxTeG5XAILreuOFDOijJx3u
-	 gasn9V2KWO2ddbQqQ02B2CFga2IvRNlzW/whZ0W9hhiMCpjdMLXW/HNVn3dD/op2sO64S
-	 0oM6SZ2uso24YfV7KHKxY2e7o/nj3T17n34Y0iN87VrwN6cbY2/qOrgva+/WAWnqJfj4+
-	 jkeBvrtjBRNqsFbElvgyqrkntfSO+YtozMLVte1hFxz35AYTo1l4VcuKfQ3hiaqMEVg==
+	t=1797873527;
+	b=CSPppgGs6Y6SZgD8PSyzhfdCWEqk2W9jorSoVm7XMCUh6x+tbUG1x88VaKbcEswH4nxu
+	 kjSLlS4HjLMQ8DTFQyOaGGyGuUVgWYHPPDzyNxuFdqY7UE+sWbzBeUWDyuUBRDwoonfsB
+	 q6MLor3xd2HZhKTl4YQ4vUlxMM0T76L3bg0glF1BGLI5kqo8jy3RbQl69/gJCE9kTHQyd
+	 AW0V+LmlnxLf0cDPXeQjA/PcuvaTBmUopmqwwUmPlnGfGlVAD2rOsrTHIqu5AgE6tmJxo
+	 MCVb+djz5LaqPVJZwMjoHW/BKX0VGcnoBynQk7TXkMxmdkmroYHxnnUUoDwc7sVjXpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873397;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873527;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=X31cmGInE6NE1+cncavSvAMviYN9wiezp4M8PRH8O2U=;
-	b=LodkxQOpAI1wCVlh/cRB1OwJgNQTzObrGryxgvbxNOZQrlw49P9ZYgFYG/qNkdeB24EV
-	 VaZVBYl2P03kanvpRYWk32yioruV+iSuwN/dvRG+ig10JLF0G27T70GNRWHU2SFQfBL34
-	 jOwp1Wez3qm2dlzxPpOn2SBCli0BgHHZGTL4JFFSBGEOkRDpFpn/9rc2hh1kWStjkWbkd
-	 OeyZQxXbhtSXMbZxqiWrwRMErypXtBO5ysxMdftoElJhQy3soo1rQa5K8fTqZ+crGjynw
-	 yyLHpyhQeVjB+9HOEEYDiMel+U7UsPzG99oeF51xR79X9DrfSE94hXItvUor4A6rWrw==
+	bh=uV/pevmZwyzrC/hvZmtpVHuHl2FBRuerhM8M5HlSLgE=;
+	b=OB+C0ZHgK4uJesYgdMLJahRadtCSgc9ZzCd3/wF+a7emhaLEod2kFo38IJKzr5Sb1KYj
+	 LJb31716xdyx+C3I+XgjDM1WYQcjcOGrb/Vd66DgHxAtW4EL0kt0g2qCwbc9wZSwuVK8i
+	 ozRJY5yFcmDX8rRIQ4mHibqvcDkzxJ8gmznf2/0srFxFBauPeRpAitk+1YY8vZwuYDRKW
+	 4xPmoB2TtINVTVXLYqQjSnOrJ+3p729wXgAsgekyCXoGM07FnVnOJ13jpoym1W+1jpCLu
+	 AbcZua/Hs3nX3WMo7K8teA/nLbl800tqhfvfsEIFlcWDAS7ggMH39mS18hjyrdBGsAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fib2mRPh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oNaHy1In;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D1DC606A653;
-	Mon, 21 Dec 2026 17:16:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7A5E608DA83;
+	Mon, 21 Dec 2026 17:18:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fib2mRPh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3F1C1F000D9;
-	Mon, 21 Dec 2026 17:16:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oNaHy1In
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCF0B1F000E7;
+	Mon, 21 Dec 2026 17:18:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873397;
-	bh=X31cmGInE6NE1+cncavSvAMviYN9wiezp4M8PRH8O2U=;
+	s=k20260515; t=1797873526;
+	bh=uV/pevmZwyzrC/hvZmtpVHuHl2FBRuerhM8M5HlSLgE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Fib2mRPhiK2OoT4lyxwpslqbnshEBRSPZ1C7Nc8oBV5HkL8Ty/ynJ0R9/kAcPP8RZ
-	 jDW5RN+cRXVKz05glJD/q/5Fl+nM+bOzxeO6sIwMY4RmE8E6PhCJ465enNzV144x33
-	 ANcK0y7saymN9LgxKIjmE+MQiFv+cMn0nWf1tfmR9IgqbDPVf1muTA5MdbFBEJDLNd
-	 IMkucqfQDpyO8heljjldy61z9BEEPImc/nFoJ9z/GDCsZd0SKnL746nITublnyRXOy
-	 tvyXOmVuRy4WJ0310v8xyaYPE4h83iLmOIWx19zhDyYKaTI9y1x0NB14ILvvEvmLT1
-	 nV8MHrx9xOybA==
+	b=oNaHy1In7NQKby4CQG/q0FsxGot5y/4ZJ29jDG6u3k7m5IImxmL/r8+9KOljV3CEM
+	 M6IPYpENsPqCyluJwD4Vd8JPCATG7q8x57UolX5+haaIrzelX4WXfP5WEf0h+SkQ1n
+	 ZpkwE/oUI2/Zkxi5kGzYSWAB+2zISREiZoNvdglM0g7t7ToqafHNwzC2Q1VdOiI5eT
+	 yyjUoSTOagrS+CGJv2UOJE/OKfyiaGKKm5QgE2NsgWdccHz2ECI+Fwug2ONUSpo+z4
+	 KrvwygOEf3h9W8HlPpWQFQEoji+RLll6CiKZ/U8W1iJCcdw+sOeKts4pSjTKBMI8kH
+	 4Nh7isKvvjPuA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jiale Yao <yaojiale02@163.com>,
-	Linus Walleij <linusw@kernel.org>,
+Cc: Ridham Khurana <khurana.ridham222@gmail.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
+	t.scherer@eckelmann.de,
 	linus.walleij@linaro.org,
-	thierry.reding@gmail.com,
-	jonathanh@nvidia.com,
+	brgl@bgdev.pl,
 	linux-gpio@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] pinctrl: tegra: xusb: free maps on DT map failure
-Date: Mon, 21 Dec 2026 11:50:23 -0500
-Message-ID: <20261221171316.1184659-108-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] gpio: siox: normalize return value of gpio_get()
+Date: Mon, 21 Dec 2026 11:51:33 -0500
+Message-ID: <20261221171316.1184659-178-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,305 +72,293 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jiale Yao <yaojiale02@163.com>
+From: Ridham Khurana <khurana.ridham222@gmail.com>
 
-[ Upstream commit efd9330bb69732868a0ecc83df0a00553096bc8f ]
+[ Upstream commit 209fcf625880cd1128bc98ca835d4cb5c3b8e136 ]
 
-tegra_xusb_padctl_parse_subnode() can append mappings before a later
-child or configuration operation fails.  The top-level callback currently
-returns the error while retaining all mappings allocated for earlier
-children.
+gpio_siox_get() returns the masked bit from the cached input or output
+byte, so for most lines a high level reads back as a value between 2
+and 128 instead of 1. The GPIO get callback is expected to return 0 or
+1 (or a negative error code).
 
-Free the accumulated map on failure.  The caller ignores the output
-parameters when the mapping callback returns an error, so they do not need
-to be reset after freeing the map.
+Since commit 86ef402d805d ("gpiolib: sanitize the return value of
+gpio_chip::get()"), gpiolib rejected such values with -EBADE and reads
+of a high line failed. Commit ec2cceadfae7 ("gpiolib: normalize the
+return value of gc->get() on behalf of buggy drivers") made gpiolib
+clamp the value instead, but it now warns on every such read.
 
-Signed-off-by: Jiale Yao <yaojiale02@163.com>
-Signed-off-by: Linus Walleij <linusw@kernel.org>
+Normalize the value returned by gpio_siox_get() to the [0, 1] range.
+
+Signed-off-by: Ridham Khurana <khurana.ridham222@gmail.com>
+Link: https://patch.msgid.link/20260922211702.1480614-1-khurana.ridham222@gmail.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `efd9330bb6973` to the checked-out Linux v7.3.6 tree.** The
-legacy Tegra XUSB driver loses the map array and any configuration
-arrays it owns when device-tree parsing fails partway through. The
-pinctrl core returns before recording that map, so its later cleanup
-cannot recover it. The patch applies cleanly, preserves the original
-error, and passed an ARM driver build and six focused ownership tests.
+**Backport `209fcf625880` to the checked-out Linux 7.3.6 tree.** On this
+tree, reading a high level on 17 of the 20 SIOX GPIO lines makes gpiolib
+log a warning before returning the correct value. Polling one of those
+lines repeats the warning on every high read. The two-line fix corrects
+the driver’s return value and applies cleanly. The historical `-EBADE`
+read failure is already resolved in this tree. [SIOX
+callback](/home/sasha/linux-cve/drivers/gpio/gpio-siox.c:141) · [GPIO
+core read path](/home/sasha/linux-cve/drivers/gpio/gpiolib.c:3414)
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 | Subsystem `pinctrl: tegra: xusb`. Action `free`. The stated
-intent is to release mappings accumulated before a DT parsing error. |
-| 1.2 | The complete trailer list is `Signed-off-by: Jiale Yao
-<yaojiale02@163.com>` and `Signed-off-by: Linus Walleij
-<linusw@kernel.org>`. |
-| 1.3 | The author describes a child or configuration operation failing
-after earlier entries have been appended. The callback returns the error
-and loses the allocations. The message gives no affected version, crash
-trace, field report, or test result. |
-| 1.4 | This is an explicit memory-leak fix. The commit identifies both
-the lost allocation and the caller behavior that makes cleanup the
-driver's responsibility. |
+| 1.1 Subject | `gpio: siox:` is the subsystem prefix. The verb is
+*normalize*. The intent is to return a GPIO level from
+`gpio_siox_get()`. |
+| 1.2 Tags | `Signed-off-by: Ridham Khurana
+<khurana.ridham222@gmail.com>` · `Link: https://patch.msgid.link/2026092
+2211702.1480614-1-khurana.ridham222@gmail.com` · `Signed-off-by: Bartosz
+Golaszewski <bartosz.golaszewski@oss.qualcomm.com>`. These are the
+complete trailers. |
+| 1.3 Body | The driver returns the selected bit’s numeric weight. The
+message identifies `86ef402d805d` as the change that rejected values
+above `1`, and `ec2cceadfae7` as the change that warns and clamps them.
+It gives no release number, crash trace, or SIOX field report. |
+| 1.4 Hidden fix | *Normalize* describes a correctness fix. The GPIO
+callback contract explicitly requires `0` for low, `1` for high, or a
+negative error. [Callback contract](/home/sasha/linux-
+cve/include/linux/gpio/driver.h:346) |
 
-### Phase 2 — Diff and ownership
+### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 | One file, `drivers/pinctrl/tegra/pinctrl-tegra-xusb.c`, with **5
-insertions and 1 deletion**. Only `tegra_xusb_padctl_dt_node_to_map()`
-changes. |
-| 2.2 | The single hunk redirects the negative parser return to a
-cleanup label. That label calls `pinctrl_utils_free_map(pinctrl, *maps,
-*num_maps)` and returns the original `err`. Successful parsing still
-returns zero and hands the map to the caller. |
-| 2.3 | `pinctrl_utils_reserve_map()` allocates the outer array.
-`pinctrl_utils_add_map_configs()` duplicates each configuration array
-and increments `num_maps` only after storing a complete entry. The child
-parser frees its temporary `configs` buffer. The outer array and its
-completed entries belong to the callback until it succeeds. |
-| 2.4 | The driver already uses this destructor as `.dt_free_map`. It
-frees configuration arrays in completed entries, then frees the outer
-allocation, including when capacity was reserved but the entry count is
-zero. An initial `NULL` map with count zero is also safe. The scoped
-child iterator releases its node reference on the jump. |
+| 2.1 Inventory | One file, `drivers/gpio/gpio-siox.c`, one hunk, one
+function, two additions and two removals. |
+| 2.2 Before and after | On output offsets 12–19, the callback now
+converts the selected `setdata[0]` bit to `0` or `1`. On input offsets
+0–11, it does the same for the selected `getdata[]` bit. Both changes
+are on the normal read path. |
+| 2.3 Mechanism | A set bit at position 7 previously returned `128`.
+`!!` converts it to `1`. A clear bit still returns `0`. Only offsets 3,
+11, and 19 already returned `1` for high. |
+| 2.4 Quality | The hunk preserves the byte index, mask, and mutex
+scope. Both operands are masked cached bytes, so there is no negative
+error to lose through conversion. A compiled comparison passed all 5,120
+offset/byte combinations. [Changed function](/home/sasha/linux-
+cve/drivers/gpio/gpio-siox.c:141) |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 | Blame and the original source trace the leaking return to
-`dc0a393866870`, which introduced the driver. Ancestry checks place it
-after v3.16 and in v3.17-rc1, v3.17, and local `HEAD`. The first
-released kernel containing it was v3.17. |
-| 3.2 | The candidate has no `Fixes:` trailer to follow. Inspection of
-`dc0a393866870` independently confirmed that the original implementation
-reserved maps and returned directly on a later error. |
-| 3.3 | `11eefc0ac884b` changed child-node reference cleanup.
-`160d686fbf8f9` simplified locking elsewhere in the driver. The map
-ownership error survived both. The candidate was submitted in a four-
-driver series. |
-| 3.4 | Jiale Yao also authored the analogous Spreadtrum fix,
-`e873c665e503e`. `MAINTAINERS` identifies Linus Walleij, the candidate's
-committer and second signatory, as the pinctrl maintainer. |
-| 3.5 | The existing helper, its signature, the map count, and the
-callback registration are all present locally. The Tegra patch has no
-prerequisite from the series. |
+| 3.1 Blame | Both assignments date to `be8c8facc707d`, the original
+SIOX GPIO driver. Ancestry checks place it after v4.19 and in v4.20-rc1,
+making v4.20 the first release with the code. It is an ancestor of local
+`HEAD`. |
+| 3.2 Cited commits | The candidate has no `Fixes:` trailer. I inspected
+both commits cited in the body and verified both are ancestors of
+`HEAD`. The later commit replaced `-EBADE` with a warning followed by
+`!!ret`. |
+| 3.3 File history | Recent driver changes renamed the setter
+(`d9d87d90cc0b1`, `d5297b0f861a1`) and converted the IRQ chip
+(`5ff8240e47de3`). The getter’s two assignments survived those changes.
+|
+| 3.4 Author | Ridham Khurana also authored GPIO fixes for Xilinx and
+Zynq. `MAINTAINERS` lists Linus Walleij and Bartosz Golaszewski for
+GPIO, and Thorsten Scherer for SIOX. [GPIO
+maintainers](/home/sasha/linux-cve/MAINTAINERS:11245) · [SIOX
+maintainers](/home/sasha/linux-cve/MAINTAINERS:25127) |
+| 3.5 Prerequisites | The candidate uses only the existing expressions
+and C logical negation. The local driver matches the candidate’s parent
+blob exactly. No prerequisite or adaptation is needed. |
 
-### Phase 4 — Mailing-list review
-
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the committed patch by patch ID to **v2, patch
-3/4**. It found v1 on September 24 and v2 on October 3. Geert
-Uytterhoeven questioned the output resets on the Renesas sibling.
-Thierry Reding explained that the same reasoning applied across the
-series. V2 dropped the resets. Linus described the first series as
-nonurgent and later confirmed applying the v2 Tegra patch upstream. No
-objection to the v2 Tegra cleanup or stable nomination appeared in the
-retrieved threads. [V1 discussion](https://lore.kernel.org/all/202609241
-11856.622898-1-yaojiale02@163.com/) · [Tegra v2 discussion](https://lore
-.kernel.org/all/20261003083200.459705-4-yaojiale02@163.com/) |
-| 4.2 | `b4 dig -w` listed Jiale Yao, Linus Walleij, Tegra maintainers
-Thierry Reding and Jonathan Hunter, Krzysztof Kozlowski, and the `linux-
-gpio`, `linux-tegra`, and `linux-kernel` lists. The Tegra commit carries
-no formal `Reviewed-by` or `Tested-by` trailer. |
-| 4.3 | The commit contains no `Link:` or `Reported-by:` trailer.
-Neither revision's thread supplied a field incident, sanitizer report,
-or affected-user count. |
-| 4.4 | The other patches address Spreadtrum, Renesas RZ/N1, and Samsung
-callbacks in separate files. The cover letter identifies the generic
-mapping fix `17007cd70060` as precedent. [V2 cover letter](https://lore.
-kernel.org/all/20261003083200.459705-1-yaojiale02@163.com/) |
-| 4.5 | Stable archive searches by patch subject and parser name both
-returned “No results found.” No stable-specific nomination or objection
-was verified. |
-
-### Phase 5 — Call paths
+### Phase 4 — Mailing list
 
 | Step | Record: |
 |---|---|
-| 5.1 | The sole modified function is
-`tegra_xusb_padctl_dt_node_to_map()`. |
-| 5.2 | The legacy probe installs it in `tegra_xusb_padctl_pinctrl_ops`.
-The core dispatches to it from `dt_to_map_one_config()`. On a negative
-return, the core immediately propagates the error. Only a successful
-nonempty map reaches `dt_remember_or_free_map()`. |
-| 5.3 | The callback calls `tegra_xusb_padctl_parse_subnode()` for each
-child. Relevant callees reserve the map, append mux entries, and
-duplicate configuration entries. The new error branch calls the existing
-destructor. |
-| 5.4 | A consumer probe reaches the callback through
-`pinctrl_bind_pins()` → `devm_pinctrl_get()` → `pinctrl_get()` →
-`create_pinctrl()` → `pinctrl_dt_to_map()` → `dt_to_map_one_config()`.
-Controller registration can also reach it through `pinctrl_claim_hogs()`
-for the controller's own DT state. An owner-writable driver bind
-interface can initiate probing. Unprivileged triggerability is
-unverified. |
-| 5.5 | The sibling Tegra pinctrl driver already frees accumulated maps
-when a child fails, as does `pinconf_generic_dt_node_to_map()`. The
-generic fix does not cover this driver's private callback. |
+| 4.1 Discussion | `b4 dig` matched by exact patch ID. `-a` found one
+revision, v1. The retrieved thread contains the submission and Bartosz
+Golaszewski’s acceptance, with no objection, change request, or stable
+nomination. [Submission](https://patch.msgid.link/20260922211702.1480614
+-1-khurana.ridham222@gmail.com) · [Maintainer
+reply](https://lists.openwall.net/linux-kernel/2026/09/23/944) |
+| 4.2 Review | `b4 dig -w` confirmed that both GPIO maintainers, the
+SIOX maintainer, the Pengutronix Kernel Team, `linux-gpio`, and `linux-
+kernel` were recipients. Bartosz replied. The thread contains no
+independent review or testing endorsement. |
+| 4.3 Report and testing | The author reported an arm64 module build
+with `CONFIG_GPIO_SIOX=m` on `next-20260922` and explicitly said
+hardware testing was not performed. The bug search found the patch and
+reply. The number of affected installations is unverified. [Author’s
+test note](https://lists.openwall.net/linux-kernel/2026/09/22/3107) |
+| 4.4 Series | The maintainer identified it as `[1/1]`. The revision and
+author/subject searches found no companion patch. |
+| 4.5 Stable discussion | Stable-list searches for the SIOX subject and
+diagnostic found no matching discussion. The earlier generic core
+workaround carried a stable nomination of its own. |
+
+### Phase 5 — Code semantics and reachability
+
+| Step | Record: |
+|---|---|
+| 5.1 Function | `gpio_siox_get()` is the only modified function. |
+| 5.2 Callers | `gpio_siox_probe()` registers it as `gc->get` on a
+sleep-capable, 20-line chip. Gpiolib invokes it through `gpiochip_get()`
+for single reads and for array reads using the per-line fallback. SIOX
+registers no `get_multiple` callback. [Registration](/home/sasha/linux-
+cve/drivers/gpio/gpio-siox.c:217) · [Array fallback](/home/sasha/linux-
+cve/drivers/gpio/gpiolib.c:3473) |
+| 5.3 Callees | The getter calls `gpiochip_get_data()`, locks
+`ddata->lock`, reads the cache, and unlocks. It performs no bus
+transaction. |
+| 5.4 Userspace path | `GPIO_V2_LINE_GET_VALUES_IOCTL` →
+`linereq_get_values()` → `gpiod_get_array_value_complex()` →
+`gpio_chip_get_multiple()` → `gpiochip_get()` → `gpio_siox_get()`. The
+ioctl permits reads of requested input and output lines. [Ioctl
+dispatch](/home/sasha/linux-cve/drivers/gpio/gpiolib-cdev.c:1450) ·
+[Read implementation](/home/sasha/linux-cve/drivers/gpio/gpiolib-
+cdev.c:1256) |
+| 5.5 Similar patterns | `cgbc_gpio_get()` also returns `!!(val &
+BIT(offset))`. Within SIOX, the interrupt-processing code uses raw masks
+only as truth tests, where their numeric weight does not affect the
+result. [CGBC getter](/home/sasha/linux-cve/drivers/gpio/gpio-cgbc.c:36)
+· [SIOX interrupt handling](/home/sasha/linux-cve/drivers/gpio/gpio-
+siox.c:38) |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138e`. The
-unchecked cleanup obligation is visible at the direct error return in
-the [local callback](/home/sasha/linux-
-cve/drivers/pinctrl/tegra/pinctrl-tegra-xusb.c:246). |
-| 6.2 | The local file's blob is `c6a51bb212152`, exactly the
-candidate's preimage. `git apply --check` succeeded. Applying the diff
-in a temporary source tree produced the expected `fb70f8aee56ba` blob.
-No backport adjustment is needed. |
-| 6.3 | File history, the local callback, and the core dispatch confirm
-that no equivalent XUSB cleanup is present. The core's general error
-cleanup walks previously recorded maps and cannot reach this unrecorded
-allocation. |
+| 6.1 Affected tree | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The Makefile agrees. Both original masked returns are
+present. The workspace `.config` disables GPIOLIB and SIOX, so this
+configuration cannot exercise the driver. The source-tree decision
+covers supported builds that enable it. |
+| 6.2 Application | `git apply --check --verbose` passed. The local file
+and the candidate parent both have blob ID `958034b9f3f33`. |
+| 6.3 Existing mitigation | Local `gpiochip_get()` emits
+`gpiochip_warn()` and then clamps values above `1`. This protects the
+returned level but leaves the repeated diagnostic. The local driver
+history contains no equivalent getter fix. [Core
+mitigation](/home/sasha/linux-cve/drivers/gpio/gpiolib.c:3421) |
 
 ### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 | **PERIPHERAL** by exposure. The changed code is the legacy Tegra
-XUSB pinctrl implementation. The PHY probe selects it for the old DT
-layout without a `pads` child. |
-| 7.2 | Tegra pinctrl is actively maintained. Its local directory
-history includes 2026 pin-assignment, register-bank, and Kconfig
-changes. The latest local change to this particular file was the January
-2026 locking cleanup. |
+| 7.1 Criticality | **PERIPHERAL** for this change. It affects the SIOX
+fixed-direction GPIO driver. `CONFIG_GPIO_SIOX` depends on `SIOX`.
+[Driver configuration](/home/sasha/linux-cve/drivers/gpio/Kconfig:703) |
+| 7.2 Activity | The latest 20 local `drivers/gpio/` commits include
+core and driver fixes through November 23, 2026. The latest change to
+`gpio-siox.c` itself was the August 2025 setter rename. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 | Affected systems use `CONFIG_PINCTRL_TEGRA_XUSB` and the legacy
-Tegra124-compatible pad-controller binding. The binding documents a
-default state with multiple child configurations. |
-| 8.2 | The trigger is DT mapping failure after map storage has been
-allocated. Examples verified in code are a later child with an invalid
-lane list or a configuration-copy allocation failure. A new failed
-parsing attempt can lose another allocation. Field frequency is unknown.
-|
-| 8.3 | **MEDIUM severity.** The demonstrated consequence is unreclaimed
-kernel memory per affected mapping attempt. Parsing already returns an
-error. A crash, system-wide exhaustion, or security impact was not
-demonstrated. |
-| 8.4 | **Narrow, concrete benefit and very low regression risk.** The
-patch releases driver-owned memory on one error branch. The first-child,
-partially populated, and successful ownership cases all passed focused
-tests. |
+| 8.1 Population | Systems using the SIOX GPIO driver and hardware.
+Kernel GPIO consumers can reach the getter, as can userspace with GPIO
+character-device support and access to a requested line. |
+| 8.2 Trigger | A read of a cached high level on any of the 17 affected
+offsets. It is deterministic. A process holding a valid line-request
+file descriptor can issue the read without a capability check in the
+get-values handler. |
+| 8.3 Severity | **MEDIUM** for repeated kernel warnings during ordinary
+polling. `gpiochip_warn()` expands to ordinary `dev_warn()` with no
+once-only or rate-limit guard at this call site. Local gpiolib still
+returns the correct physical level. [Warning macro](/home/sasha/linux-
+cve/drivers/gpio/gpiolib.h:300) |
+| 8.4 Trade-off | **Moderate benefit for affected systems, very low
+regression risk.** Correcting the callback eliminates a warning on each
+qualifying read while preserving the level reported to consumers. |
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
 | Step | Record: |
 |---|---|
-| 9.1 | **For:** a longstanding, demonstrable leak, exact preimage
-match, existing destructor, reviewed ownership semantics, successful ARM
-compilation, and passing focused tests. **Against:** exposure is
-confined to a deprecated binding and a failed setup operation.
-**Unverified:** field incidence, unprivileged triggerability, and
-behavior on physical Tegra hardware. |
-| 9.2 | The six requested stable checks are recorded below. |
-| 9.3 | No exception category is needed. This is an ordinary resource-
-leak fix. |
-| 9.4 | Take the upstream change as written for the checked-out tree. |
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | **PASS** | Ownership traced through
-caller and destructor. Patched ARM objects built. Six isolated
-functional cases passed. |
-| 2. Fixes a real bug | **PASS** | The core discards the failed
-callback's outputs before map registration. |
-| 3. Important issue | **PASS** | A failed setup permanently loses
-kernel allocations. The consequence is concrete even though exposure is
-limited. |
-| 4. Small and contained | **PASS** | One function, one error branch,
-+5/−1 lines. |
-| 5. No new feature or API | **PASS** | The patch calls the driver's
-existing map destructor. |
-| 6. Applies to this tree | **PASS** | Exact preimage, clean
-application, expected postimage, successful build. |
+| 9.1 Evidence | In favor are the verified contract violation,
+repeatable warning, normal userspace read path, clean application, build
+report, and exhaustive value test. The limiting factors are the narrow
+hardware population and the core’s existing correction of the returned
+level. Physical-device behavior and field prevalence remain unverified.
+|
+| 9.2 Stable rules | **1 PASS** — the conversion is correct by
+inspection, build-tested by the author, and value-tested locally. **2
+PASS** — ordinary reads trigger the diagnostic. **3 PASS** — repeated
+kernel warnings during valid polling are a concrete operational issue of
+medium severity. **4 PASS** — two assignments in one function. **5
+PASS** — no feature or API addition. **6 PASS** — verified clean
+application to v7.3.6. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9) |
+| 9.3 Exceptions | None needed. This is a driver correctness fix. |
+| 9.4 Decision basis | Fixing the return value at its source removes the
+confirmed local symptom with two independently verifiable expression
+changes. |
 
 ### Verification
 
-- **Phase 1.** Located the exact subject in path-limited mainline
-  history, read the full commit and trailers with `git show`, and
-  verified mainline ancestry.
-- **Phase 2.** Checked the hunk and `--numstat`. Read the parser, the
-  reserve/append/free implementations, the scoped iterator definition,
-  and `kfree()`'s null handling. [Map helpers](/home/sasha/linux-
-  cve/drivers/pinctrl/pinctrl-utils.c:20) · [Scoped
-  iterator](/home/sasha/linux-cve/include/linux/of.h:1556)
-- **Phase 3.** Ran line-range blame, inspected the introducing commit
-  and iterator conversion, checked release ancestry with `merge-base
-  --is-ancestor`, and searched file, function-name, and author history
-  with path limits.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`; read both revision
-  mailboxes and searched by author and subject. Direct web opens and
-  initial archive GET searches failed. The thread mailboxes and archive
-  POST searches succeeded and supplied the reported results.
-- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
-  direct source reads to trace registration, both probe paths, core
-  error handling, and sibling destructors. [Core callback
-  dispatch](/home/sasha/linux-cve/drivers/pinctrl/devicetree.c:172) ·
-  [Recorded-map cleanup](/home/sasha/linux-
-  cve/drivers/pinctrl/devicetree.c:50) · [Sibling Tegra
-  cleanup](/home/sasha/linux-cve/drivers/pinctrl/tegra/pinctrl-
-  tegra.c:200)
-- **Phase 6.** Checked the release tag and Makefile, compared preimage
-  and postimage hashes, ran `git apply --check`, and searched local
-  history for an equivalent fix. The checkout's driver file remained
-  unchanged.
-- **Phase 7.** Checked `MAINTAINERS`, the latest 20 Tegra pinctrl
-  directory commits, the driver's match table, and the PHY probe's
-  legacy selection. [Legacy selection](/home/sasha/linux-
-  cve/drivers/phy/tegra/xusb.c:1183)
-- **Phase 8.** Checked Kconfig, the legacy DT example, and the driver-
-  bind path and permissions. Built the patched driver and pinctrl
-  utility objects using ARM `tegra_defconfig`. Ran the actual patched
-  callback, parser, and map helpers in a host harness with DT and
-  allocation stubs under AddressSanitizer and
-  UndefinedBehaviorSanitizer. All six cases passed with balanced
-  allocations: empty success, populated success, failure before
-  allocation, failure with reserved storage and zero entries, failure
-  after a mux entry, and failure after a completed child. This was an
-  isolated test, with no physical-board run. [Test harness](/tmp/tegra-
-  map-review.r6OiKnZ7/check.c)
-- **Phase 9.** Compared the verified scope, resource ownership, test
-  coverage, and local applicability against the [checked-out stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:11).
+- **Phase 1** — Path-limited subject searches located the exact commit
+  on `origin/master`. `git show` verified the subject, body, author,
+  committer, and all three trailers. The local GPIO header verified the
+  return contract.
+- **Phase 2** — `git show --numstat -p` verified the sole hunk and
+  `+2/−2` scope. I compiled the original and patched callback bodies
+  with data-access and mutex stubs. Across 20 offsets and all 256 values
+  of the selected byte, 2,176 original results exceeded `1`, spanning 17
+  offsets. Every patched result matched the expected bit value.
+- **Phase 3** — Line-limited `git blame`, inspection of the introducing
+  commit, and `git merge-base --is-ancestor` established provenance and
+  release bounds. Both cited core diffs and their local ancestry were
+  checked. Path-limited file, function, and author histories plus
+  `MAINTAINERS` verified related changes and roles.
+- **Phase 4** — `b4 dig -c`, `-a`, `-w`, and `-m` verified patch
+  identity, revisions, recipients, and the two-message thread. Direct
+  lore web fetches failed and direct search requests returned HTTP 403.
+  The b4 archive retrieval and public mailing-list mirror supplied the
+  messages. After initializing b4’s configuration, the archive subject
+  and diagnostic searches completed, with no SIOX-specific stable match.
+- **Phase 5** — `git grep`, source inspection, and the GPIO ioctl
+  documentation verified callback registration, sleepable single reads,
+  array fallback, userspace dispatch, output readback, and the
+  comparison with sibling code.
+- **Phase 6** — `git describe`, the Makefile, and tag resolution
+  verified the checkout. Blob comparison, `git apply --check`, `git diff
+  --check`, and local file history verified applicability. The source
+  and `.config` checks distinguished supported configurations from the
+  current build.
+- **Phase 7** — Kconfig, `MAINTAINERS`, and the latest path-limited GPIO
+  and SIOX histories verified the subsystem scope and activity.
+- **Phase 8** — The callback test, `ret > 1` branch, logging macro
+  expansion, and line-request ioctl verified the trigger, repeated
+  warning, and access conditions. Hardware execution and field frequency
+  remain unverified.
+- **Phase 9** — I checked the six requested criteria against the local
+  stable rules and verified the candidate is in mainline ancestry. The
+  recommendation rests on the behavior of the checked-out tree.
 
 **YES**
 
- drivers/pinctrl/tegra/pinctrl-tegra-xusb.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ drivers/gpio/gpio-siox.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/pinctrl/tegra/pinctrl-tegra-xusb.c b/drivers/pinctrl/tegra/pinctrl-tegra-xusb.c
-index c6a51bb212152..fb70f8aee56ba 100644
---- a/drivers/pinctrl/tegra/pinctrl-tegra-xusb.c
-+++ b/drivers/pinctrl/tegra/pinctrl-tegra-xusb.c
-@@ -248,10 +248,14 @@ static int tegra_xusb_padctl_dt_node_to_map(struct pinctrl_dev *pinctrl,
- 						      &reserved_maps,
- 						      num_maps);
- 		if (err < 0)
--			return err;
-+			goto err_free_map;
+diff --git a/drivers/gpio/gpio-siox.c b/drivers/gpio/gpio-siox.c
+index 958034b9f3f33..d60680ace144d 100644
+--- a/drivers/gpio/gpio-siox.c
++++ b/drivers/gpio/gpio-siox.c
+@@ -148,11 +148,11 @@ static int gpio_siox_get(struct gpio_chip *chip, unsigned int offset)
+ 	if (offset >= 12) {
+ 		unsigned int bitpos = 19 - offset;
+ 
+-		ret = ddata->setdata[0] & (1 << bitpos);
++		ret = !!(ddata->setdata[0] & (1 << bitpos));
+ 	} else {
+ 		unsigned int bitpos = 11 - offset;
+ 
+-		ret = ddata->getdata[bitpos / 8] & (1 << (bitpos % 8));
++		ret = !!(ddata->getdata[bitpos / 8] & (1 << (bitpos % 8)));
  	}
  
- 	return 0;
-+
-+err_free_map:
-+	pinctrl_utils_free_map(pinctrl, *maps, *num_maps);
-+	return err;
- }
- 
- static const struct pinctrl_ops tegra_xusb_padctl_pinctrl_ops = {
+ 	mutex_unlock(&ddata->lock);
 -- 
 2.53.0
 
