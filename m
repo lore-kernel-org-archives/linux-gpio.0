@@ -1,62 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874143;
-	b=iMNSbeiYVaOqHa5OEZtWO5FqsWiNjVdNHX8v0X1ESIBORqWc/ZFORvRJMI2BV9w3ADex
-	 vWeP/HrPxo7l9TAOF6nH4qubmtmmEVDc5p3ReVEFV75NUN8505mn1tYR7Lz56kf1/7y8k
-	 RRHYqZsWanQ0awimEDjlon8RE1Kgk6MvKUG2K5ORcL/bxqzpD/GE4j7uPJbkAVDpS9/kR
-	 gsJBfjsJfxIDJWmHQKPUyClvG/heOQkWex08DyQ+4dUE3lECG1rmrGH2X6CHDB79fkD10
-	 V9b6X240LdN0XMWBE0IGTaYN47H3vhEBvaH6atCqD5tVv2fJuZAa1kAS+cze7cJmbYQ==
+	t=1797874509;
+	b=BD+fH2OsJFZh31yuojSzdWqxB3OH0T/Dttu2xDWykimtC5Z+vrqGEmm2Ts0Yn/wPxJ22
+	 rnRxibE3idU3WX6KQ7eiRTZFuTFz+zefjecti0+8RjGLJJyaF7gM5TX00si2oEBUUXNW0
+	 CDCvNd6vAZSLCK9EXul2eujFxLKKSOTElVBcncJAmjF6WQX/YuZ3UDkXso+Nb+z0GYoCu
+	 9TJmJCr6CtIyFkWW6NWXd+rQPlhfHhkqZGghy9GKQjA9EAb2J20rVciezSKHn9FMjJ5He
+	 F1GJ6dfDDpHk4gTJDiXMoU1FmPd2siqc8aqhlkMlhzCCJoV9l4sq4C1GMhuYQAms8kQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874143;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874509;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=3/9ClSDhQ0f8vPCXp1Y3eqoEBfPyTC3GolD/8aUxU8M=;
-	b=JcV2CyvwAkt8zppZXcyAvYxG0pEfBDEALCFFTFXOzRUbCqrutRWm1Y7IMCbETYgu2/sV
-	 fyNopfn2jVUxy8j+p6/5gC+SXUITEyyzSoOFyOS7XNtaiyHLdBy5pts+n8sfG8eFxiLZ9
-	 FXjv+Qp4f+3gId2sOEINpQBaNk+hTFOSg19MIFUOrQngTGYR2S+xT8Rv7eVn2MXJmVwhA
-	 ztkHC8qFINwF1KzN9YyrK0zL9nmyhGug2IT2gnt6WsV5epmJcIgfO521ojWK8EmjWCHwR
-	 cLtjnUGHSOtxg/lDTa61VE45CMCcs8OqTfysPWG4l9icsAfPh77lwgATzVWvFZECvkA==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=QeCPNLz+UBd5AaJQy6BIegPTaiF4HrLsNwsnLYDSm9U=;
+	b=REbwEq16SZbbSr/8Y5zhFoVcHXaX1gg662eVmvpwAnmU0scfnzxo8D0Yvo1hDFNwh97t
+	 KNCdcxIgkvIHwpG+HQnoxIL6woQykCcNdpESkwHHRWx0ZUAVcU+/q9u4WAs4INeAz+V2k
+	 5g1UYJkmXoWNDUAlK5GkpQ9NaPzUTpSHJF9uqOlWylpVTkVGnv6/OQyk2XBFSoTz6vgT6
+	 fT3GodR4K0TpXuz6+BtHvP7FT8U4De2LuCYt4F80NR4/MscRspEApAJ6vV9t/WCLHXtqt
+	 xiWXYoZmMipXyLbfjaIuJ2QbJacfKNhaYQLqDncT2ea9JqiQjFyf/EGuDU6r0hsSZrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h77jzogs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lZS2UKUn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 306B86093160;
-	Mon, 21 Dec 2026 17:29:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31697607EABE;
+	Mon, 21 Dec 2026 17:35:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h77jzogs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA8E51F00AC4;
-	Mon, 21 Dec 2026 17:29:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lZS2UKUn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 980C51F000E7;
+	Mon, 21 Dec 2026 17:35:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874143;
-	bh=3/9ClSDhQ0f8vPCXp1Y3eqoEBfPyTC3GolD/8aUxU8M=;
+	s=k20260515; t=1797874508;
+	bh=QeCPNLz+UBd5AaJQy6BIegPTaiF4HrLsNwsnLYDSm9U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=h77jzogsQCjcs7jWYD9pAm8b9eyg7KEUOFpQuDUr8AhD3s9BrJ+r54A5KI9+fYPrP
-	 VWN1BC+r/KklkJqPri55L/lAnOa0lRAKXCWypZwLQk0uZHaST9X5XCTU/BRx4C9Rpk
-	 ImYflhXgF3ieUHWAX0jXNRRkzki61a3I7z7bPMd0PEpmD5WOw7OnyILH+BVfCVcvgq
-	 BFgqSjNOSvS7hnOjkeX01OoTa7THRD+V3iPYidon1yNgX0SCL+rVvYGB8agIrxll6x
-	 ah42Ro4UH/RF3pRatAILRvtacyRAm2G7U2MAsRp4Q4G2vYxmAgQn5oeMXcR2/TlxSp
-	 eeJsD4rmJYSmw==
+	b=lZS2UKUn5FzEBak8wRdG+Xg2ZkhMo6ujhbZ6Ti7XJr/BoFhL05ouBVQONArRknRfi
+	 qxrzS9j84ewH+wRxIKhOdTyqTKIj77/2Uuf0FC8wH11WZXqu4hqj1cXXsNfLLza5GN
+	 wwnd7NS6qTickv9CEeEKc40PiwpmNY8muLPzu2ptCCKGv0IUEyLvq1HRJ3EKhFu0AW
+	 zX1xZP/4fxg9RHX0TsWq0d2fJVYQsveI8qPtBpes+1tpz6RKZsELIiYm/3Ddp380uj
+	 3Da2f3CFq/cZVP9GVIWYDmnya9YzRREHhgfJcEVOpMHvdDQVF6os+tnyYOQlcnyVrj
+	 FkoXuaDxdYbNg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ju Nan <junan76@163.com>,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@pengutronix.de>,
-	Linus Walleij <linusw@kernel.org>,
+Cc: Kivan <vaknins33@gmail.com>,
+	"Mario Limonciello (AMD)" <superm1@kernel.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
 	linus.walleij@linaro.org,
-	mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com,
+	brgl@bgdev.pl,
 	linux-gpio@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] pinctrl: stm32: program the EXTI mux from .alloc instead of .activate
-Date: Mon, 21 Dec 2026 11:56:56 -0500
-Message-ID: <20261221171316.1184659-501-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] gpiolib: acpi: Add ignore_wake quirk for ASUS ZenBook UX425UA_UM425UA
+Date: Mon, 21 Dec 2026 12:00:23 -0500
+Message-ID: <20261221171316.1184659-708-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,413 +66,412 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ju Nan <junan76@163.com>
+From: Kivan <vaknins33@gmail.com>
 
-[ Upstream commit f33a24cc012d34f25bb9942681bd478a1757b806 ]
+[ Upstream commit 1900b5a41493e7050c68c1e62780d6fb9a209457 ]
 
-stm32_gpio_domain_activate() writes the EXTI interrupt multiplexer
-through a regmap obtained from the generic syscon driver. The irq core
-calls .activate from __setup_irq() with the raw desc->lock held, so this
-happens in a raw atomic section. regmap-mmio sets fast_io, and syscon
-does not ask for a raw spinlock, so the regmap is protected by a
-spinlock_t. On PREEMPT_RT that is a sleeping lock, which must not be
-taken there. lockdep reports it as soon as a GPIO interrupt is
-requested:
+The ASUS ZenBook UX425UA_UM425UA (with AMD Ryzen 7 5700U SoC) fails
+to stay suspended in s2idle (Modern Standby), prematurely waking
+after 1-3 seconds with 0% hardware sleep achieved.
 
- [ BUG: Invalid wait context ]
- 7.1.13 #7 Not tainted
- -----------------------------
- kworker/u8:1/29 is trying to lock:
- (syscon:117:(&syscon_config)->lock){....}-{3:3}, at: regmap_lock_spinlock
- other info that might help us debug this:
- context-{5:5}
- 5 locks held by kworker/u8:1/29:
-  #0: ((wq_completion)async){+.+.}-{0:0}, at: process_one_work
-  #1: ((work_completion)(&entry->work)){+.+.}-{0:0}, at: process_one_work
-  #2: (&dev->mutex){....}-{4:4}, at: __device_attach_async_helper
-  #3: (&desc->request_mutex){+.+.}-{4:4}, at: __setup_irq
-  #4: (&irq_desc_lock_class){-...}-{2:2}, at: __setup_irq
+In the laptop's ACPI SSDT tables (SSDT15), GPIO Pin 24 (hex 0x18) is
+defined in _AEI as ExclusiveAndWake targeting the PCIe bridge device
+\_SB.PCI0.GPP3:
 
-The driver was already aware of running in atomic context there: it uses
-the _in_atomic() hwspinlock primitives around the very same access. The
-syscon lock is the one lock in that section it does not control.
+    GpioInt (Edge, ActiveLow, ExclusiveAndWake, PullNone, 0x0000,
+             "\\_SB.GPIO", ...) { 0x0018 }
 
-Program the mux from .alloc instead, which runs in a sleepable context.
-That callback already owns this resource: it reserves the mux line in
-pctl->irqmux_map under irqmux_lock, so writing the value it just claimed
-is a natural fit, and the value only depends on the bank.
+When the SoC powers down PCIe root ports into low-power states during
+s2idle, an electrical edge transition triggers a spurious wake interrupt
+on GPIO Pin 24. This signals the AMD GPIO controller (AMDI0030:00 / IRQ 7
+via pinctrl_amd), aborting sleep across the system.
 
-Nothing requires the mux to be reprogrammed at interrupt startup time:
-the domain has no .deactivate, .free() only releases the irqmux_map bit
-without touching the registers.
+Booting with kernel parameter "gpiolib_acpi.ignore_wake=AMDI0030:00@24"
+completely resolves the issue: amd_gpio reports ignoring the wakeup on
+pin 24, and interrupt counts in /proc/interrupts remain at 0 during sleep
+cycles, allowing uninterrupted s2idle until intentionally woken by the
+user.
 
-Keep the access inside the existing irqmux_lock section rather than
-after it. hwspin_lock_timeout_in_atomic() deliberately skips the local
-lock that the other hwspinlock modes take, so its caller is responsible
-for disabling preemption and for excluding other local contexts; every
-other hwspinlock user in this driver relies on bank->lock for that.
-irqmux_lock plays the same role here, and it also turns the mux
-reservation and the mux write into a single critical section. Nesting
-the regmap spinlock_t inside irqmux_lock, itself a spinlock_t, is what
-the wait-context checker expects.
+Add a DMI quirk entry to ignore wake events on AMDI0030:00@24 for this
+system.
 
-Note that this bounds the semaphore hold time on !PREEMPT_RT only. On
-PREEMPT_RT spinlock_t disables neither interrupts nor preemption, so the
-hardware semaphore can be held across a preemptible section and a
-coprocessor contending for it may poll for an unbounded time. That is
-not introduced here: bank->lock is a spinlock_t too, so every existing
-hwspinlock user in this driver behaves the same way on PREEMPT_RT.
-Removing that exposure requires the EXTI mux regmap to be raw-spinlock
-based, which the syscon core does not currently offer, and is left for a
-separate change.
-
-While moving the code, release the mux reservation when the hwspinlock
-cannot be taken, which the .activate callback had no way of doing.
-
-Reported-by: Uwe Kleine-König <u.kleine-koenig@pengutronix.de>
-Closes: https://lore.kernel.org/all/20220202174430.pf37tt6lua2op3gc@pengutronix.de/
-Signed-off-by: Ju Nan <junan76@163.com>
-Signed-off-by: Linus Walleij <linusw@kernel.org>
+Signed-off-by: Kivan <vaknins33@gmail.com>
+Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
+Link: https://patch.msgid.link/20260821070651.39763-1-vaknins33@gmail.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# pinctrl: stm32: program the EXTI mux from .alloc instead of .activate
-(upstream f33a24cc012d3), evaluated for v7.3.6
+The ASUS ZenBook UX425UA_UM425UA s2idle wake quirk belongs in this 7.3.6
+tree. The GPIO ACPI DMI table and `ignore_wake` path are already here,
+and the new entry only changes that one product.
 
-**Recommendation: backport to this tree.** The patch fixes a raw-
-spinlock nesting violation on PREEMPT_RT that lockdep reports on
-stm32mp1 boards when a GPIO interrupt is requested. It applies cleanly
-here. Its one prerequisite is already in 7.3.6. I found one narrow
-suspend/resume edge case that the patch could break; it is not verified
-on hardware and is described under "Concerns".
+## Phase 1: Commit message forensics
 
-## Phase 1: Commit message
+**Step 1.1.** Record: [gpiolib: acpi] [Add] [DMI `ignore_wake` quirk for
+ASUS ZenBook UX425UA_UM425UA]. The verb is “Add”, and the change is a
+hardware suspend quirk, the same class as the existing entries in this
+file.
 
-- **1.1 Subject:** subsystem `pinctrl: stm32:`. The verb is "program …
-  from .alloc instead of .activate", a move of code that is really a
-  locking fix.
-- **1.2 Tags:**
-  - Reported-by: Uwe Kleine-König (Pengutronix).
-  - Closes: Uwe's 2022 lore report, titled "lockdep splat on stm32, v5.8
-    .. v5.17-rc1".
-  - Signed-off-by: Ju Nan (author) and Linus Walleij (pinctrl
-    maintainer).
-  - No Fixes:, Cc: stable, Tested-by or Reviewed-by tags. Sebastian
-    Siewior's Acked-by on v3 was not carried into the commit.
-- **1.3 Body:** `.activate` runs from `__setup_irq()` with the raw
-  `desc->lock` held. It writes through a syscon regmap that is fast_io
-  and protected by a `spinlock_t`. On PREEMPT_RT that lock sleeps, so
-  taking it there is invalid. The message includes the lockdep "Invalid
-  wait context" splat, reproduced on 7.1.13. As a side fix, the mux
-  reservation is now released when the hwspinlock times out.
-- **1.4 Hidden fix?** Yes. It reads like a code move, but it is a lock-
-  context fix for a long-standing bug that was reported in 2022.
+**Step 1.2.** Tags in the commit message:
+
+- Signed-off-by: Kivan \<vaknins33@gmail.com\> (author)
+- Reviewed-by: Mario Limonciello (AMD) \<superm1@kernel.org\>
+- Link:
+  https://patch.msgid.link/20260821070651.39763-1-vaknins33@gmail.com
+- Signed-off-by: Bartosz Golaszewski
+  \<bartosz.golaszewski@oss.qualcomm.com\> (GPIO maintainer;
+  `MAINTAINERS` lists him on GPIO SUBSYSTEM)
+- No `Fixes:` tag (expected for this review)
+- No `Cc: stable`
+- No `Reported-by:` / syzbot
+- No `Tested-by:` tag, but the body describes a successful test of the
+  existing module parameter
+- Sasha Levin’s pipeline `Signed-off-by` is not present
+
+**Step 1.3.** Record: On the UX425UA_UM425UA (Ryzen 7 5700U, BIOS
+UX425UA.301), s2idle wakes itself after 1–3 seconds and reports 0%
+hardware sleep. SSDT15 lists GPIO pin 24 (`0x18`) as `ExclusiveAndWake`
+on `\_SB.GPIO` for `\_SB.PCI0.GPP3`. Powering down that PCIe root port
+during s2idle produces a spurious edge on AMD GPIO `AMDI0030:00` IRQ 7.
+Booting with `gpiolib_acpi.ignore_wake=AMDI0030:00@24` stops the wake;
+`/proc/interrupts` stays at 0 for that line across sleep, and the
+machine stays in s2idle until the user wakes it. The patch puts that
+same string into the DMI table.
+
+**Step 1.4.** Record: This is not a hidden bug fix. It is an explicit
+machine quirk for a reproduced suspend failure.
 
 ## Phase 2: Diff analysis
 
-- **2.1 Scope:** one file, `drivers/pinctrl/stm32/pinctrl-stm32.c`,
-  +19/−27. It removes `stm32_gpio_domain_activate()`, adds the mux write
-  to `stm32_gpio_domain_alloc()` and drops `.activate` from
-  `stm32_gpio_domain_ops`. Surgical, single file.
-- **2.2 Flow change:**
-  - **Before:** `.alloc` reserves the `irqmux_map` bit under
-    `irqmux_lock`. On every `request_irq`, `.activate` takes the
-    hwspinlock and calls `regmap_field_write()` inside the raw
-    `desc->lock` region.
-  - **After:** `.alloc` reserves the bit, takes the hwspinlock, writes
-    the mux and releases the hwspinlock, all inside `irqmux_lock`. On
-    hwspinlock timeout it clears the bit again.
-  - The `-EBUSY` check still runs before the write, so a second bank
-    asking for the same line cannot overwrite the mux.
-- **2.3 Bug category:** synchronization / lock-context (wait-context)
-  violation, plus a small reservation leak on the error path.
-- **2.4 Quality:** small and readable, and the lock nesting is valid
-  (`spinlock_t` inside `spinlock_t`). The real behaviour change is
-  timing: the mux is now programmed once, when the mapping is allocated,
-  not on each `request_irq`.
+**Step 2.1.** Record: One file, `drivers/gpio/gpiolib-acpi-quirks.c`.
+About +13 lines, one new `dmi_system_id` element inserted before the
+table terminator. No function bodies change. Scope: single-file,
+surgical.
+
+**Step 2.2.** Record: Before, `gpiolib_acpi_quirks[]` ends with the Dell
+Precision 7780 `VEN_0488:00@355` entry (this tree, lines 373–394) and
+`{}`. After, an ASUS match is added:
+
+- `DMI_SYS_VENDOR` = `ASUSTeK COMPUTER INC.`
+- `DMI_PRODUCT_NAME` = `ZenBook UX425UA_UM425UA`
+- `.ignore_wake` = `AMDI0030:00@24`
+
+`acpi_gpio_setup_params()` is unchanged. It already copies
+`quirk->ignore_wake` into the `ignore_wake` module parameter when the
+user did not set one (`postcore_initcall`, lines 398–424).
+
+**Step 2.3.** Record: Hardware workaround. Category (h).
+`acpi_gpio_irq_is_wake()` (`drivers/gpio/gpiolib-acpi-core.c`) returns
+false when `acpi_gpio_in_ignore_list(ACPI_GPIO_IGNORE_WAKE,
+dev_name(parent), pin)` matches, and logs `Ignoring wakeup on pin %u`.
+`acpi_gpiochip_request_irq()` then skips `enable_irq_wake()`. The IRQ
+handler is still registered; only the wakeup arming is dropped. Pin 24
+decimal is `0x18`, which matches the SSDT pin in the commit message. The
+parser in `acpi_gpio_in_ignore_list()` uses base-10 `simple_strtoul`, so
+`@24` is the right encoding. The same controller string is already used
+in this file (`AMDI0030:00@18`, `@11`, `@8`).
+
+**Step 2.4.** Record: The fix is the same pattern as every other
+`ignore_wake` row. It does not touch locking, allocation, or shared
+behavior. A wrong DMI string means the quirk does not match and the bug
+stays. A correct match only affects this product name. Regression risk
+for other machines is very low. `dmi_first_match()` returns only the
+first hit; none of the earlier rows match this vendor plus product name
+(the UX325UAZ row is a different product name; ProArt PX13 matches a
+different family).
 
 ## Phase 3: Git history
 
-- **3.1 Blame:** `.activate` comes from 0eb9f683336d (2016). The regmap
-  write dates from 2018–2019 and the hwspinlock use from 290a9f937e5a
-  (2020). The code is present in this tree.
-- **3.2 Fixes: tag:** none, so there is nothing to follow.
-- **3.3 Series:** this is patch 2/2 of v4. Patch 1/2 is 544b3f8042dd7
-  ("Fix the unit of the hwspinlock timeout", which introduced the
-  `HWSPNLCK_TIMEOUT_MS` name). It is already in 7.3.6 as 60b667cd95104.
-- **3.4 Author:** Ju Nan, an occasional contributor. They also wrote the
-  irqchip/stm32mp-exti timeout fix d31fbbade43f8.
-- **3.5 Dependencies:** the only one is 1/2, which is present. The file
-  blob at the upstream parent (`241684cd383b5`) is identical to the blob
-  at HEAD, and `git apply --check` succeeds.
+**Step 3.1.** Record: The insertion point is the Dell Precision 7780
+entry from `2d967310c49ed` (Askar Safin, 2025-12-06) and the terminator
+from `92dc572852ddc` (Andy Shevchenko, 2025-05-13, “gpiolib: acpi: Move
+quirks to a separate file”). There is no buggy line to blame. The
+failure is firmware: a wake-capable GPIO that fires when the PCIe root
+port powers down. The mechanism that honors `ignore_wake` has been in
+this tree since `2ccb21f5516af` (2020-03-11, “Rework honor_wakeup option
+into an ignore_wake option”); `git merge-base --is-ancestor
+2ccb21f5516af HEAD` succeeds.
 
-## Phase 4: Mailing list
+**Step 3.2.** Record: No `Fixes:` tag. Not applicable. This is not a
+regression from a single commit.
 
-- **4.1 Thread:** `b4 dig` found v4 at
-  `20261014160917.139241-4-junan76@163.com`.
-  - v1 used a raw-spinlock regmap approach and was dropped after review.
-  - v2 and v3 moved the write to `.alloc`.
-  - Sebastian Andrzej Siewior (PREEMPT_RT) acked v3: "It makes sense."
-  - Antonio Borneo (ST) raised a concern on v3: PA5 and PB5 would both
-    write the mux. v4 answers it by writing only after the `irqmux_map`
-    check passes; I confirmed this in the diff.
-  - The sashiko AI review of v4 2/2 found no issues. Its v4 findings
-    were on 1/2 only, about the PREEMPT_RT hwspinlock behaviour that
-    already exists.
-  - Linus Walleij applied the series for 7.4 and said: "perfect is the
-    enemy of good… follow up with separate fixes."
-- **4.2 Reviewers:** the pinctrl maintainer, the ST pinctrl developer
-  and the RT maintainer were all involved.
-- **4.3 Bug report:** Uwe's 2022 report shows the splat on stm32mp1 DK2
-  while booting 5.17-rc1, triggered when the stpmic1 PMIC probe requests
-  its IRQ. That is a common boot path on that board.
-- **4.4 Related:** this is 2/2 of the v4 series; 1/2 (the timeout fix)
-  is already in 7.3.6 (Phase 3).
-- **4.5 Stable discussion:** a lore search for the subject found only
-  the v1–v3 posting threads, nothing on the stable list.
+**Step 3.3.** Record: Recent history of `drivers/gpio/gpiolib-acpi-
+quirks.c` is a series of the same kind of quirk: Dell Precision 7780,
+GPD G1619-05, ASUS ProArt PX13 (`23800ad1265f1`), Acer Nitro V15. No
+prerequisite refactor is missing. The subject is not “patch X/Y”. The
+message id ends in `-1`; nothing in the diff depends on a sibling patch.
+Standalone.
 
-## Phase 5: Code semantics
+**Step 3.4.** Record: `git log --author=Kivan -- drivers/gpio/` is empty
+in this tree, so this is that author’s first GPIO change here. Bartosz
+Golaszewski is a GPIO maintainer (`MAINTAINERS` GPIO SUBSYSTEM). Mario
+Limonciello (AMD) is a maintainer of several AMD platform drivers in
+this tree; the Reviewed-by address `superm1@kernel.org` matches the AMD
+HALO LED entry. GPIO ACPI itself is maintained by Mika Westerberg and
+Andy Shevchenko.
 
-- **5.1 Functions:** `stm32_gpio_domain_alloc()` is modified;
-  `stm32_gpio_domain_activate()` is removed.
-- **5.2 Old and new callers:**
-  - Old path: `request_threaded_irq` → `__setup_irq`. That function
-    takes `raw_spin_lock_irqsave(&desc->lock)` at
-    `kernel/irq/manage.c:1596`, then calls `irq_activate()` at line
-    1744, which reaches `__irq_domain_activate_irq` → `ops->activate`.
-  - New path: `irq_create_fwspec_mapping()`, reached from
-    `stm32_gpio_to_irq()` or from DT interrupt parsing. That path
-    already sleeps (domain mutex).
-- **5.3 Callees:**
-  - The syscon regmap is fast_io; `drivers/mfd/syscon.c` sets no
-    `use_raw_spinlock`.
-  - On ARM, `PROVE_RAW_LOCK_NESTING` is `default y if ARCH_SUPPORTS_RT`
-    and cannot be turned off there. Every lockdep kernel on this
-    platform therefore hits the splat, and lockdep then disables itself.
-- **5.4 Reachability:** any GPIO IRQ request on STM32, typically at
-  boot.
-- **5.5 Similar code:** every other hwspinlock user in this driver
-  already runs under `bank->lock` (`spinlock_t`). The new `.alloc` code
-  follows the same pattern.
+**Step 3.5.** Record: No referenced prerequisite commits. `struct
+acpi_gpiolib_dmi_quirk` already has `ignore_wake`. The string format is
+already parsed. The patch can apply on its own. `git log --grep=UX425 --
+drivers/gpio/` finds nothing.
+
+## Phase 4: Mailing list and external research
+
+**Step 4.1.** Record: Lore, msgid.link, lkml.org, and yhbt.net all
+returned an Anubis challenge or an error. `b4 dig` needs a commit
+object, and this commit is not in the checkout, so there is no hash to
+pass. Patchwork’s API for message id
+`20260821070651.39763-1-vaknins33@gmail.com` returned `[]`. The review
+thread, series revisions, and any stable nomination on the list are
+**UNVERIFIED**. The tags that are in the commit message itself still
+stand: Mario reviewed it, and Bartosz applied it.
+
+**Step 4.2.** Record: `b4 dig -w` could not be run (no local commit).
+Recipients are **UNVERIFIED**. From `MAINTAINERS`, the relevant lists
+are `linux-gpio` and `linux-acpi`.
+
+**Step 4.3.** Record: No bugzilla, syzbot, or GitLab link in the
+message. The reproduction is the author’s: s2idle aborts in 1–3 seconds,
+and the existing `ignore_wake` parameter fixes it. User count beyond
+that report is **UNVERIFIED**.
+
+**Step 4.4.** Record: No series context could be fetched. The diff is
+one table row and does not need another patch.
+
+**Step 4.5.** Record: The stable-list search could not be fetched (same
+Anubis block). No local evidence that stable rejected this quirk.
+
+## Phase 5: Code semantic analysis
+
+**Step 5.1.** Record: No function is modified or added. The only new
+data is one `gpiolib_acpi_quirks[]` element, consumed by the existing
+`acpi_gpio_setup_params()`.
+
+**Step 5.2.** Callers of the affected behavior:
+
+- `acpi_gpio_setup_params()` is a `postcore_initcall`, immediately after
+  `dmi_setup()`.
+- `acpi_gpio_irq_is_wake()` is called from `acpi_gpiochip_alloc_event()`
+  (the `_AEI` path, `chip->parent` is the GPIO controller) and from
+  `acpi_populate_gpio_lookup()` (consumer GPIO lookup; that parent is
+  the consumer device, so `AMDI0030:00@24` does not match it).
+- `acpi_gpiochip_request_interrupts()` is called from
+  `gpiochip_add_irqchip()` in `drivers/gpio/gpiolib.c`.
+- `pinctrl-amd` reaches that path through `gpiochip_add_data()`
+  (`drivers/pinctrl/pinctrl-amd.c` around line 1240).
+
+The `_AEI` registration path is the one this string targets. It runs
+when the AMD GPIO controller is probed, which is a normal boot path on
+this laptop.
+
+**Step 5.3.** Record: On a match, `acpi_gpio_in_ignore_list()` returns
+true, `acpi_gpio_irq_is_wake()` returns false, and
+`acpi_gpiochip_request_irq()` does not call `enable_irq_wake()`. The
+threaded IRQ is still requested. Freeing still checks `irq_is_wake`
+before `disable_irq_wake()`, so the flag stays consistent.
+
+**Step 5.4.** Record: Reachable on every boot of this DMI product when
+`CONFIG_GPIO_ACPI` is built (`drivers/gpio/Makefile`: `gpiolib-acpi-y :=
+gpiolib-acpi-core.o gpiolib-acpi-quirks.o`). The trigger during use is
+s2idle: `pinctrl-amd` registers `acpi_s2idle_dev_ops`. An unprivileged
+user can enter suspend if the system policy allows it. The wake itself
+is firmware/hardware, not a userspace memory-safety bug.
+
+**Step 5.5.** Record: The same table already ignores wake or interrupt
+on other AMD and ASUS machines (ZenBook UX325UAZ `AMDI0030:00@18` is
+`ignore_interrupt` for a storm; ProArt PX13, GPD, Acer Nitro, Dell, HP).
+No second copy of `ZenBook UX425UA_UM425UA` exists.
+`drivers/input/serio/i8042-acpipnpio.h` has a different i8042 reset
+quirk for product names `Zenbook UX425QA_UM425QA` and `ZenBook UX425`.
+Those strings do not match this GPIO entry, and they do not share code
+with it.
 
 ## Phase 6: This tree
 
-- **6.1** The tree is v7.3.6 and the buggy `.activate` is present. ARM
-  and arm64 both `select ARCH_SUPPORTS_RT`, so PREEMPT_RT can be built
-  here.
-- **6.2** It applies cleanly (identical blob).
-- **6.3** No alternative fix is in the tree. Mainline is at 7.4-rc5 and
-  has no follow-up or Fixes: tag referencing f33a24cc012d3.
+**Step 6.1.** Record: `git describe HEAD` is `v7.3.6`. `Makefile` is
+`VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. `drivers/gpio/gpiolib-
+acpi-quirks.c` exists. `ignore_wake` and the DMI table exist. The
+UX425UA_UM425UA row is not in the file. The suspend bug is present for
+that laptop on this tree because the wake-capable `_AEI` handler is
+still armed.
 
-## Phase 7: Subsystem
+**Step 6.2.** Record: Clean apply. The hunk context is the Dell
+Precision 7780 block that this file already has at lines 373–394, then
+the terminator. No conflicting local edit.
 
-- **7.1** STM32 pinctrl/GPIO IRQ, a peripheral driver. STM32MP1 is
-  widely used in industrial systems, which is where PREEMPT_RT is
-  common.
-- **7.2** The file is actively maintained, with several fixes in the
-  7.3.y line.
+**Step 6.3.** Record: `git log --grep` on `drivers/gpio/` does not
+contain this product. No earlier fix for the same wake pin is in this
+tree.
+
+## Phase 7: Subsystem context
+
+**Step 7.1.** Record: GPIO ACPI (`drivers/gpio/gpiolib-acpi-quirks.c`),
+used by x86 ACPI laptops including AMD `pinctrl-amd`. Criticality:
+IMPORTANT for suspend on the matched laptop, PERIPHERAL for everyone
+else because the match is one DMI product.
+
+**Step 7.2.** Record: The quirk file is actively extended (five quirk
+commits in the recent history listed above). The table is the maintained
+place for this kind of fix.
 
 ## Phase 8: Impact and risk
 
-- **8.1 Who is affected:** STM32 (MP1, MP13, MP25, F4/F7/H7) users. The
-  real benefit goes to PREEMPT_RT and lockdep kernels.
-- **8.2 Trigger:** any GPIO interrupt request, for example at boot.
-- **8.3 Severity:**
-  - On RT, a sleeping lock is taken inside a raw, irqs-off section. That
-    produces a might-sleep/lockdep splat on every request.
-  - If the regmap lock is contended (async probing, which is the context
-    in the reported splat), it becomes scheduling while atomic. That
-    needs a race on a single register write.
-  - On lockdep kernels the splat at boot disables lockdep for the rest
-    of the run.
-  - On !RT production kernels there is no functional bug.
-- **8.4 Benefit vs. risk:** medium benefit for RT users, and the fix is
-  small and single-file. The risk is low to medium because it changes
-  when the hardware is programmed.
+**Step 8.1.** Record: Platform-specific. Only systems whose DMI vendor
+is `ASUSTeK COMPUTER INC.` and whose product name is exactly `ZenBook
+UX425UA_UM425UA`. Requires `CONFIG_GPIO_ACPI`, which is how this machine
+describes the pin.
 
-## Concerns
+**Step 8.2.** Record: Every s2idle cycle on that laptop, as reported:
+wake after 1–3 seconds when the PCIe root port drops power. Not a race.
+The author states that the module parameter, which writes the same
+`ignore_wake` string this quirk installs, stops it.
 
-These are inferred from reading the code and are not verified on
-hardware.
+**Step 8.3.** Record: Failure mode is failed suspend (immediate resume,
+no hardware sleep, battery drain). Severity HIGH for owners of this
+laptop. It is not an oops, UAF, or data corruption.
+`Documentation/process/stable-kernel-rules.rst` lists a hardware quirk
+as a problem that bothers people and is eligible for stable.
 
-1. **Suspend edge case.** `stm32_pinctrl_restore_gpio_regs()` restores
-   the irqmux only for pins where `gpiochip_line_is_irq()` is true at
-   resume_early. Consider an IRQ that was mapped earlier but is not
-   requested at suspend time, for example a gpio-cdev line event fd that
-   was released, or a driver that calls `free_irq()` in suspend and
-   `request_irq()` in resume. If the SoC loses EXTICR context, that IRQ:
-   - was reprogrammed by `.activate` before this patch;
-   - stays at the reset mux value after this patch.
+**Step 8.4.** Record: Benefit is high for that model (s2idle works).
+Risk is very low: one DMI row, existing mechanism, no API change, no
+effect on other DMI ids. The tested workaround and the quirk are the
+same assignment.
 
-   The window is narrow, it exists in mainline too, and nobody has
-reported it.
-2. **Failed parent allocation.** When `irq_domain_alloc_irqs_parent()`
-   fails (for example `-EPERM` for an EXTI event reserved for the secure
-   world or another CID), the mux has now already been written. Whether
-   the hardware ignores non-secure writes for such lines is not
-   verified. Before this patch no write happened in that case. Reaching
-   it requires a DT misconfiguration.
+## Phase 9: Synthesis
 
-## Phase 9: Decision
+Evidence for backporting:
 
-**9.1 Evidence**
-- For:
-  - It is a real, reported bug that has been reproducible since 5.8.
-  - The RT maintainer acked it, and the ST review concern was addressed.
-  - It is small, applies cleanly, and its prerequisite is already in the
-    tree.
-  - There is precedent for PREEMPT_RT sleeping-lock fixes in irq paths
-    going to stable, for example gpio: sch raw_spinlock.
-- Against:
-  - There is no functional benefit on !RT.
-  - It shifts hardware programming to a different time, which opens the
-    edge cases above.
-- Unresolved: whether EXTICR context is actually lost in the suspend
-  modes in use.
+- Reproduced s2idle failure on shipping hardware, with a tested
+  workaround that this tree already implements as
+  `gpiolib_acpi.ignore_wake`.
+- Stable rules explicitly accept hardware quirks. This tree already
+  carries the same kind of GPIO ACPI wake/interrupt quirks.
+- About 13 lines, one file, obviously correct, no new API, clean context
+  match against v7.3.6.
+- Reviewed by an AMD platform maintainer and applied by a GPIO
+  maintainer, according to the commit tags.
+- Wake is dropped only for pin 24 on that DMI id. The IRQ is still
+  requested, so runtime ACPI events on that pin are unchanged. The
+  author reports intentional wake still works.
 
-**9.2 Stable rules checklist**
+Evidence against:
 
-| # | Criterion | Result | Notes |
-|---|-----------|--------|-------|
-| 1 | Obviously correct and tested | PASS | Reproduced and tested by the
-author; reviewed |
-| 2 | Fixes a real bug | PASS | Reported 2022, reproduced 2026 |
-| 3 | Important issue | PASS (medium) | Invalid atomic sleep on RT;
-possible scheduling while atomic |
-| 4 | Small and contained | PASS | +19/−27, one file |
-| 5 | No new features or APIs | PASS | |
-| 6 | Applies to the local tree | PASS | Clean apply |
+- Not a crash, leak, or security bug. Impact is one laptop model.
+- The lore thread could not be fetched, so list discussion, NAKs, and an
+  explicit stable nomination were not confirmed.
+- If pin 24 were also a required wake source, this would drop it. The
+  commit describes it as the GPP3 bridge `ExclusiveAndWake` line, and
+  the parameter test is reported to leave user-initiated wake working.
 
-**9.3 Exception category:** none applies.
+Unresolved: mailing-list thread body; how many users beyond the author;
+the SSDT bytes themselves (taken from the commit message).
 
-**9.4 Decision:** YES, with the suspend edge case recorded as a known
-residual risk.
+Stable checklist:
 
-## Verification
+1. Obviously correct and tested? **PASS** — same string the author
+   already booted with; identical to neighboring quirk entries.
+2. Fixes a real bug that affects users? **PASS** — s2idle does not stay
+   down on this ZenBook.
+3. Important issue? **PASS** — hardware quirk / broken suspend, which
+   the stable rules name directly. Severity HIGH for that platform, not
+   a universal crash.
+4. Small and contained? **PASS** — one table element, well under 100
+   lines.
+5. No new features or APIs? **PASS** — no new parameter, struct field,
+   or exported symbol.
+6. Applies to this tree? **PASS** — the table, `ignore_wake`, and the
+   Dell 7780 context are in v7.3.6; the new row is not.
 
-- [Phase 1] Read the full upstream message with `git show
-  f33a24cc012d3`. It has Reported-by and Closes tags; Fixes: and Cc:
-  stable are absent.
-- [Phase 2] Diff: +19/−27 in `pinctrl-stm32.c`. The write happens only
-  after the `-EBUSY` check, and the bit is cleared on hwspinlock
-  failure.
-- [Phase 3] `git blame`: `.activate` from 0eb9f683336d (2016) and the
-  hwspinlock from 290a9f937e5a (2020). The prerequisite 544b3f8042dd7 is
-  present as 60b667cd95104 (`[ Upstream commit … ]`).
-- [Phase 3] `git log f33a24cc012d3..origin/master --
-  drivers/pinctrl/stm32/` shows only the unrelated treewide
-  4dd10fbbeb9c3, so there is no follow-up fix. Mainline is at 7.4-rc5.
-- [Phase 4] `b4 dig -a` found the v4 series. Read the v4 thread: the
-  sashiko review of 2/2 was clean and Walleij applied it. Read the v1–v3
-  thread: Siewior's Acked-by on v3, Antonio Borneo's PA5/PB5 concern,
-  and v4's cover letter addressing it.
-- [Phase 4] Read Uwe's 2022 report: the stm32mp1 DK2 boot splat via
-  stpmic1 → `__setup_irq` → `stm32_gpio_domain_activate`.
-- [Phase 4] A lore subject search found no stable-list discussion.
-- [Phase 5] `kernel/irq/manage.c:1596` and `:1744` confirm
-  `irq_activate` runs under the raw `desc->lock`. `irqdomain.c:1978`
-  shows `.activate` is optional.
-- [Phase 5] `syscon.c` sets no `use_raw_spinlock`. In
-  `lib/Kconfig.debug`, `PROVE_RAW_LOCK_NESTING` is forced on with
-  `ARCH_SUPPORTS_RT`.
-- [Phase 5] The resume restore at `pinctrl-stm32.c:2048` and `:2088`
-  keys on `gpiochip_line_is_irq()`. It was added by e2f3cf18c3e2 to cope
-  with register loss across suspend.
-- [Phase 5] The parent `stm32mp_exti_domain_alloc()` returns `-EPERM`
-  for reserved events (line 514).
-- [Phase 6] `git describe` gives v7.3.6. The blob is identical to the
-  upstream parent and `git apply --check` succeeds.
-- UNVERIFIED: whether the STM32 low-power modes in use actually lose
-  EXTICR, so whether Concern 1 can happen in practice.
-- UNVERIFIED: whether non-secure EXTICR writes for secure-reserved lines
-  are ignored by the hardware (Concern 2).
+Exception category: hardware quirk / workaround for broken suspend on a
+specific DMI id.
+
+This should be backported to the checked-out 7.3.6 tree.
+
+Verification:
+
+- [Phase 1] Parsed subject and tags from the supplied commit message:
+  author Kivan, Reviewed-by Mario Limonciello (AMD), Link msgid
+  `20260821070651.39763-1-vaknins33@gmail.com`, SOB Bartosz Golaszewski.
+  No `Fixes:`, no syzbot, no `Cc: stable`.
+- [Phase 2] Read `drivers/gpio/gpiolib-acpi-quirks.c` lines 24–28,
+  73–117, 133–137, 373–424. The new row is absent;
+  `acpi_gpio_setup_params()` already applies `.ignore_wake`.
+- [Phase 2] Read `acpi_gpio_irq_is_wake()` (lines 340–358) and
+  `acpi_gpiochip_request_irq()` (lines 214–228): a match logs `Ignoring
+  wakeup on pin %u` and skips `enable_irq_wake()`.
+- [Phase 3] `git blame -L 373,424 -- drivers/gpio/gpiolib-acpi-
+  quirks.c`: Dell entry `2d967310c49ed`, setup function `92dc572852ddc`
+  (2025-05-21). `git merge-base --is-ancestor 2ccb21f5516af HEAD` exit
+  0. `git merge-base --is-ancestor 0e3b175f07924 HEAD` exit 0.
+- [Phase 3] `git log --oneline -30 -- drivers/gpio/gpiolib-acpi-
+  quirks.c`: quirk-only history, no UX425 commit. `git log
+  --author=Kivan -- drivers/gpio/` empty.
+- [Phase 4] WebFetch and curl of lore, msgid.link, and lkml returned
+  Anubis HTTP 200 challenge pages. yhbt.net HTTP 503. Patchwork mbox
+  HTTP 404. Patchwork API `[]`. `b4` is installed but `b4 dig` requires
+  a commitish that is not in this repo.
+- [Phase 5] `gpiochip_add_data()` calls `gpiochip_add_irqchip()`
+  (`gpiolib.c` 1346), which calls `acpi_gpiochip_request_interrupts()`
+  (`gpiolib.c` 2294). `pinctrl-amd.c` 1240 calls `gpiochip_add_data()`.
+  Second caller `acpi_populate_gpio_lookup()` line 742 uses the consumer
+  device, not `AMDI0030:00`.
+- [Phase 5] `drivers/gpio/Makefile` builds the quirk file under
+  `CONFIG_GPIO_ACPI`. Tree grep for `UX425` / `UM425` hits only
+  `i8042-acpipnpio.h` product names `Zenbook UX425QA_UM425QA` and
+  `ZenBook UX425`, which are different strings and a different
+  subsystem.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. `make kernelversion` =
+  `7.3.6`. HEAD commit `1a0388846138e` “Linux 7.3.6”. Quirk row not
+  present. Diff context matches lines 375–395.
+- [Phase 7] `MAINTAINERS`: GPIO SUBSYSTEM maintainers include Bartosz
+  Golaszewski \<brgl@kernel.org\>; GPIO ACPI maintainers Mika Westerberg
+  and Andy Shevchenko; Mario Limonciello (AMD) \<superm1@kernel.org\> is
+  a listed AMD driver maintainer.
+- [Phase 8] `Documentation/process/stable-kernel-rules.rst` lines 9–20:
+  patches must exist upstream, be obviously correct and tested, stay
+  within 100 lines, and may fix a hardware quirk.
+- UNVERIFIED: lore review comments, whether anyone else hit the bug, and
+  the raw SSDT bytes. Those gaps do not change the code match in this
+  tree.
 
 **YES**
 
- drivers/pinctrl/stm32/pinctrl-stm32.c | 46 +++++++++++----------------
- 1 file changed, 19 insertions(+), 27 deletions(-)
+ drivers/gpio/gpiolib-acpi-quirks.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/drivers/pinctrl/stm32/pinctrl-stm32.c b/drivers/pinctrl/stm32/pinctrl-stm32.c
-index 241684cd383b5..98cf9c6f4b598 100644
---- a/drivers/pinctrl/stm32/pinctrl-stm32.c
-+++ b/drivers/pinctrl/stm32/pinctrl-stm32.c
-@@ -600,30 +600,6 @@ static int stm32_gpio_domain_translate(struct irq_domain *d,
- 	return 0;
- }
- 
--static int stm32_gpio_domain_activate(struct irq_domain *d,
--				      struct irq_data *irq_data, bool reserve)
--{
--	struct stm32_gpio_bank *bank = d->host_data;
--	struct stm32_pinctrl *pctl = dev_get_drvdata(bank->gpio_chip.parent);
--	int ret = 0;
--
--	if (pctl->hwlock) {
--		ret = hwspin_lock_timeout_in_atomic(pctl->hwlock,
--						    HWSPNLCK_TIMEOUT_MS);
--		if (ret) {
--			dev_err(pctl->dev, "Can't get hwspinlock\n");
--			return ret;
--		}
--	}
--
--	regmap_field_write(pctl->irqmux[irq_data->hwirq], bank->bank_ioport_nr);
--
--	if (pctl->hwlock)
--		hwspin_unlock_in_atomic(pctl->hwlock);
--
--	return ret;
--}
--
- static int stm32_gpio_domain_alloc(struct irq_domain *d,
- 				   unsigned int virq,
- 				   unsigned int nr_irqs, void *data)
-@@ -645,10 +621,27 @@ static int stm32_gpio_domain_alloc(struct irq_domain *d,
- 	if (pctl->irqmux_map & BIT(hwirq)) {
- 		dev_err(pctl->dev, "irq line %ld already requested.\n", hwirq);
- 		ret = -EBUSY;
--	} else {
--		pctl->irqmux_map |= BIT(hwirq);
-+		goto unlock;
-+	}
-+
-+	pctl->irqmux_map |= BIT(hwirq);
-+
-+	if (pctl->hwlock) {
-+		ret = hwspin_lock_timeout_in_atomic(pctl->hwlock,
-+						    HWSPNLCK_TIMEOUT_MS);
-+		if (ret) {
-+			dev_err(pctl->dev, "Can't get hwspinlock\n");
-+			pctl->irqmux_map &= ~BIT(hwirq);
-+			goto unlock;
-+		}
- 	}
- 
-+	regmap_field_write(pctl->irqmux[hwirq], bank->bank_ioport_nr);
-+
-+	if (pctl->hwlock)
-+		hwspin_unlock_in_atomic(pctl->hwlock);
-+
-+unlock:
- 	spin_unlock_irqrestore(&pctl->irqmux_lock, flags);
- 	if (ret)
- 		return ret;
-@@ -683,7 +676,6 @@ static const struct irq_domain_ops stm32_gpio_domain_ops = {
- 	.translate	= stm32_gpio_domain_translate,
- 	.alloc		= stm32_gpio_domain_alloc,
- 	.free		= stm32_gpio_domain_free,
--	.activate	= stm32_gpio_domain_activate,
+diff --git a/drivers/gpio/gpiolib-acpi-quirks.c b/drivers/gpio/gpiolib-acpi-quirks.c
+index a0116f004975a..dd4db58d36ad0 100644
+--- a/drivers/gpio/gpiolib-acpi-quirks.c
++++ b/drivers/gpio/gpiolib-acpi-quirks.c
+@@ -392,6 +392,19 @@ static const struct dmi_system_id gpiolib_acpi_quirks[] __initconst = {
+ 			.ignore_wake = "VEN_0488:00@355",
+ 		},
+ 	},
++	{
++		/*
++		 * Spurious wakeups from GPP3 PCIe bridge interrupt
++		 * Found in BIOS UX425UA.301
++		 */
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "ASUSTeK COMPUTER INC."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "ZenBook UX425UA_UM425UA"),
++		},
++		.driver_data = &(struct acpi_gpiolib_dmi_quirk) {
++			.ignore_wake = "AMDI0030:00@24",
++		},
++	},
+ 	{} /* Terminating entry */
  };
  
- /* Pinctrl functions */
 -- 
 2.53.0
 
