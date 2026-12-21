@@ -1,99 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797895067;
-	b=v0+HoFh6A39ufkm/G0EyJ2Lpy3t0pjR3/cvyMPlUyRC1vXf7fuq0WTPiHOs/Unuc3+j2
-	 I9Re41V9aPA9iW6PjOLZL+J5ZZ9853Dz5AF3OeITUu6DI+P+fCT+yqSCScqTzwigCe2ZK
-	 rb928DC/FrFIqEzDT/78rFzKq3cT0Ptzf0uUzaD6TI9HyU/LAEznAXWLQD/J8iY8+MguB
-	 RgvdcwMl73F5Diq4f0Sy02dSr9xBX0zUn5pL4QXIJfLKwXjoJ+gw3ktzIdEVTW3Mo1aNA
-	 gDk25IT0jf0F4ALnoW25bm3xymPSaHEU6OpyqKvfP9H4mF3Pm2J7loDWc3dEBgULixQ==
+	t=1797895074;
+	b=vi0eBlYAGeP/blRICo/Bge43yKTeOA+GAaLRLOUd2VFT7Xl+I5kRKibyM7kLXxvhw/XJ
+	 BAogqCxtRsScEgqNbmH5g2jDSt7D1N/zWvFJd3LaN68IyFE4CK8E5OVP46JHcBIKn1qSt
+	 tR0QG3LTvWei+69/MpZ9GLvgzTDW+aGUYxGXJRcBv5C0RguKCLEv67CQqEsBeG7dfNgkv
+	 27XHP6cmgZiWYKXoSAbvA8iA4/VyqvRLwsUb6IjTyNIknNO/U+B1ZXuNrtjmjOU5VTPre
+	 6iyHZao3J4YBw23LfINxlLWjVzGSGeYIOequmDsNByJ11Ip/1rMhJECOR2sT1f0A64w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797895067;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=RR+75INKd4dnVXFyXAivWOuEbaZzBSt1M22tWngm/vo=;
-	b=iBZYMejw7Wt35H5/TQU+Z8HHS0x96K8ePZnpK/C9gDe97vQMi9VgM47b8p7d0wTszpx+
-	 H7m0xCpO8jDCUdO+QFXS7MeJzPgim+SAwOdJOaKFrUG/4qodKcC0GJHbi/EEGvL3tUeT2
-	 PefldnRsnLjRj5pZkKMkUmW1lKVCdEbiKa/HQIZsgukIC7W4UXDK7OzMee5d8wzA3yaL6
-	 3LwuooH6zcZqnDohak/WsXStPwgX99cRiIdDXq8WPquIu/9voC7PkFctGxKV2pr7G8pZC
-	 yB2ha1RnIYoEmvD8h99ICz5mtd75+bVP14BPlgLs9oE92bSw3zSB/h1VBtzH9uxz1Sw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797895074;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=PNZzrGlv7NitGZsCaxdxlK2dnuJvmBSibRYOYIoaS5M=;
+	b=g2+jUx1g2X6pSOWSCwdeaXEaatRX0a/PTWC2WgnN2lkk+mzGVRhIkxEZgIKk/BG2sJ3q
+	 i5apESUQm1NGU6GG8HLtARzvd4xTcv5ELIjbZuWix2p8Gu7ylvH0m/Xsi7NWIL9Ub1L39
+	 DGZVD7Uq1cHB1S0jV4yC5KGVm+MO/hgeZoJYP2a7b+E/QVo9bHLVN0qH0Wv3S/7LdZTU2
+	 DgqvnIZJXaKEAYmgw2OrbGN4T5fRGFO51Wgei0sYUZnAckCNxePsUxZxWgFB5sdpBkEEE
+	 H05m9A8cksLYNdrtnIAUXaw/tfWw4GKts7D4wmG8w97XsSFOvvnfr7l9jQGsaSfOelA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uiwmdZYU;
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FHpW7A3J;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 693A1606A31A
-	for <linux-gpio@vger.kernel.org>; Mon, 21 Dec 2026 23:17:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 693A1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE027606A31A;
+	Mon, 21 Dec 2026 23:17:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uiwmdZYU
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b501791bb5so68994a91.1
-        for <linux-gpio@vger.kernel.org>; Mon, 21 Dec 2026 15:17:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797895067; x=1798499867; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RR+75INKd4dnVXFyXAivWOuEbaZzBSt1M22tWngm/vo=;
-        b=uiwmdZYU+o2AsA0D2qBNQ3lKI+niF21EU62k4jAAqe+AvkV94c/O4zBy8TM/W1r4HP
-         b3Ke4uVDDfCYFu5T1AmWlYz042Rfq0A/uDYJBgx9yOxH9bU1P80FEoxR+4Nl83P5fu5L
-         pVsrFBnLb8zTn7ofgQQ4BMKAHI/SeQ65sLt+PEoymaM+KAyFybgQlXzqTUEct4ZxTK4n
-         p5g29VB/2UOT9xTyxO+fx0zrO0vMH/vj/GcWpQEl4eoBpERN/hrOjS+DekxCox+ZpC5O
-         Y77Ry/9L0tGUHqHdlZkw5p0jWM8VcBKIsYWFwoX5xOH7g1Bq0cuf81toUQ1Vbu5DSUgv
-         rbSA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797895067; x=1798499867;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RR+75INKd4dnVXFyXAivWOuEbaZzBSt1M22tWngm/vo=;
-        b=zysLfJK2G1XT9x3rwOxjToMm8OrKe2qC2sfAs3uOZCrqAHzspwNNlnLLFmSPXqcZO1
-         o2uihAfDet88R6Jqfz3WGaOSFbo/SDgv6PUs7g5mTlvYmOTPc3QAL98GLrcOoUrh3vfi
-         PTT/5NOy99koLShfZarH3miBIZ7Je9X1+uUoZey4YLmuKZHSrOWIjs0s3BEGuB1UJykG
-         bCW0IfE5gqasetTOdfbcbReNwm8TdRrrc+MzDeIqKQcF2WlJcCvtKmtQgaDNPXFbjGnY
-         CXCeX4TQmDwrJr03/BZUkGGm/2q8JrMrCKvIWgO6qY00JOtLIms9Nznrr2D3m2xQ/sUn
-         jsCw==
-X-Gm-Message-State: AB4q+uEOKLAF4LGSrwpkC11BEQBDCB17uwadvJRXHJZDVD1TCMjnFQvk
-	oP6I4xgvs3lrCLqe4a/4qP7frSqqicHTGZWarRO2wSiz5RqZMDjoD0zu
-X-Gm-Gg: AZFdTZfoGjPRvQR37H/gxwkSAoWhA7sH77XdIIfJUGbCbi5inTViGqEWOc4T9felnC8
-	SohaFKkgFlCcpM7DIlbvNtXrfj/772Jav+EtMOmrXmtEZ/B1iKWfdSXN3fZca0Joz6kd7QD4LIU
-	H2RC01XtjnovNcyLls93xHceYNiBuofOJF/INjJr8lQm3RowuPhbaEXNcPjFRjHtPoIEzteRv1/
-	iv/nesPoXKcBBQMTUvFirlEFJdkTTB7TOe44ZR9yh7LR24pgAoF3pb/Xy4Xi5o2mzgqNDIcxohg
-	nmgbggceXMXXXlf/dSMcHBi2455lNkYr6ZSg3IYvz9S99OWNTznttdrAhtiUJYowdlyEdWDgt5n
-	gGqsw06Yw3r2fRxtlCOytdfR+hVuyOyFK/5gZVG+pUqfxGMDOcFsY5Rm4qAOdxhsXkac3RygXmH
-	HWnKORkfoxgABOQdPren+WiU2rUH1QrnOIzQ4FeM/upbPaIxkdDFbUcqKaxRI40XbgEOTd983Ku
-	DK7ybADP+blnzDrQyZOlaDiN+kHhQsPALw43HWV9o1JhPZILm19R2m2J703vi1nLQJrWFJTWvHr
-	I8x2fQ2lkfTB/+YyT+7AnBaff8IYX2Xnq39AjZ0tyH4aKzrbd5pmLBpAGdnijwrKn+ILFfcZHLM
-	G714Rn04zgMlr6/KN1Ex94+yTHUQ9tNqzDYCfHYoxNB4KVthEDYpUD4T0viu+BRsszJ6SA1smtL
-	gNfyefe47BYKpxsGCmiD04KKsn/6ntyhazt9AqfZxXPdG5+QDhuAr13Zu2n1s=
-X-Received: by 2002:a17:90b:1c08:b0:3b9:70bb:e858 with SMTP id 98e67ed59e1d1-3bbbb7bdd27mr232932a91.33.1797895066793;
-        Mon, 21 Dec 2026 15:17:46 -0800 (PST)
-Received: from ryzen.lan ([2601:644:8000:37f::e35])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6b5c49esm14406997a91.16.2026.12.21.15.17.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 15:17:46 -0800 (PST)
-From: Rosen Penev <rosenp@gmail.com>
-To: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Thomas Petazzoni <thomas.petazzoni@free-electrons.com>,
-	Jason Cooper <jason@lakedaemon.net>,
-	Andy Shevchenko <andy.shevchenko@gmail.com>,
-	Uwe Kleine-König <u.kleine-koenig@pengutronix.de>
-Cc: linux-gpio@vger.kernel.org
-Subject: [PATCH v2 3/3] gpio: mvebu: dispose of the IRQ mappings before removing the domain
-Date: Mon, 21 Dec 2026 15:17:34 -0800
-Message-ID: <20261221231734.26516-4-rosenp@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261221231734.26516-1-rosenp@gmail.com>
-References: <20261221231734.26516-1-rosenp@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FHpW7A3J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67B251F000D9;
+	Mon, 21 Dec 2026 23:17:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797895073;
+	bh=PNZzrGlv7NitGZsCaxdxlK2dnuJvmBSibRYOYIoaS5M=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=FHpW7A3J+ye8EcpiPxLXyMuA5aNZW52yoNhP8h2W+2XSKOZfYNx7dfY94O9zC5f2Y
+	 S4NE9Xstw2R8lUQHKxzKh+laLDTGv8X49osCq2/f6C4tBwRLBxiRxwwlmstf2Qo5MP
+	 xt0tAplhwUdBUJ8eqzNrD6vmpxjcdxok5L3Iy3NNiiM6Zbkug0kWtE5BCb4hTWD2vq
+	 f4fIDAxND1KD27jilatX99TAvKKndzAwPrt+UV6TrnDy8x2qypkm2gqkQGfjoONjkP
+	 6g30NBfzreDUgdWCkYMJ9YcaAwE9YW1JARPCvPdS4TsiiZisKNFsgsBYbR0FaH6H0c
+	 7bADJKveibAkw==
+Message-ID: <sashiko-outbox-283468@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 03/10] nvdimm: ramdax: Allow untainted use of
+ driver_override
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Danilo Krummrich" <dakr@kernel.org>
+Cc: linux-gpio@vger.kernel.org, nvdimm@lists.linux.dev, kvm@vger.kernel.org, virtualization@lists.linux.dev, "Michael
+ S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261220231616.2142382-4-dakr@kernel.org>
+References: <20261220231616.2142382-1-dakr@kernel.org>
+ <20261220231616.2142382-4-dakr@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -103,40 +62,71 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Mon, 21 Dec 2026 23:17:52 +0000
 
-The devm action added by commit 644ee70267a9 ("gpio: mvebu: fix irq
-domain leak") removes the generic chips and the IRQ domain on unbind,
-but leaves every interrupt mapped through mvebu_gpio_to_irq() or a DT
-consumer in place. irq_remove_generic_chip() only resets their chip and
-handler, so the descriptors leak and their irq_data still points to the
-freed domain.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] nvdimm: ramdax: missing non-OF device validation in
+  ramdax_probe()
+--
 
-Dispose of the mappings before the generic chips and the domain are
-removed, as gpiolib does for its own irqchips. The gpiochip is removed
-before this action runs, so the interrupts its line consumers
-requested through ->to_irq() have already been freed by then.
+commit 74fceae4075b488269ebbe41ab0783866995e4dc
+Author: Danilo Krummrich <dakr@kernel.org>
 
-Fixes: 644ee70267a9 ("gpio: mvebu: fix irq domain leak")
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
----
- drivers/gpio/gpio-mvebu.c | 3 +++
- 1 file changed, 3 insertions(+)
+nvdimm: ramdax: Allow untainted use of driver_override
 
-diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
-index 7333247e1d1c..a1522114c02f 100644
---- a/drivers/gpio/gpio-mvebu.c
-+++ b/drivers/gpio/gpio-mvebu.c
-@@ -1304,6 +1304,9 @@ static void mvebu_gpio_remove_irq_domain(void *data)
- 			irq_set_handler_data(mvchip->bank_irq[i], NULL);
- 	}
- 
-+	for (i = 0; i < mvchip->chip.ngpio; i++)
-+		irq_dispose_mapping(irq_find_mapping(domain, i));
-+
- 	irq_domain_remove_generic_chips(domain);
- 	irq_domain_remove(domain);
- }
--- 
-2.56.1
+This commit sets .support_driver_override on ramdax_driver so ramdax can
+bind via driver_override without the allow_driver_override boot parameter.
 
+> diff --git a/drivers/nvdimm/ramdax.c b/drivers/nvdimm/ramdax.c
+> index e76fca736d767..4965bff9b6b4e 100644
+> --- a/drivers/nvdimm/ramdax.c
+> +++ b/drivers/nvdimm/ramdax.c
+> @@ -272,6 +272,7 @@ static struct platform_driver ramdax_driver =3D {
+>  	.remove =3D ramdax_remove,
+>  	.driver =3D {
+>  		.name =3D "ramdax",
+> +		.support_driver_override =3D true,
+>  	},
+>  };
+
+[Severity: Medium]
+Should ramdax_probe() validate non-OF platform devices before opting into
+untainted driver_override?
+
+When dev_of_node(&pdev->dev) is NULL, ramdax_probe() does not check
+pdev->name (for example against "e820_pmem") before walking global legacy
+PMEM resources:
+
+drivers/nvdimm/ramdax.c:ramdax_probe() {
+	...
+	nvdimm_bus =3D nvdimm_bus_register(dev, &nd_desc);
+	if (!nvdimm_bus)
+		goto err;
+
+	np =3D dev_of_node(&pdev->dev);
+	if (np)
+		rc =3D ramdax_probe_of(pdev, nvdimm_bus, np);
+	else
+		rc =3D walk_iomem_res_desc(IORES_DESC_PERSISTENT_MEMORY_LEGACY,
+					 IORESOURCE_MEM, 0, -1, nvdimm_bus,
+					 ramdax_register_dimm);
+	...
+}
+
+Because walk_iomem_res_desc() walks the global iomem_resource tree
+regardless of pdev and ramdax_register_dimm() calls memremap() without
+reserving the region, binding ramdax to an unrelated non-OF platform device
+succeeds and aliases the same physical memory.
+
+Concurrent ramdax_get_config_data() and ramdax_set_config_data() calls on
+two ramdax buses then race on the aliased 128 KiB label_area under separate
+nvdimm_bus->reconfig_mutex locks, or corrupt live e820_pmem data.
+
+ramdax_probe() also calls nvdimm_bus_register() before checking device
+compatibility on either path, transiently creating and tearing down an
+ndbus whenever an incompatible device is bound.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220231616.2142=
+382-1-dakr@kernel.org?part=3D3
