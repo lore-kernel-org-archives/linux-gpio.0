@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797895076;
-	b=0dXU77aPhDn51zbKIoRzcWp0eCiHwIbXbKvGioayXHfimeZDElMYxxz7xEYe49+hmn1d
-	 +wExJsFcnZ31ZfIYeFofEU1zuiTxbwqRe150bu4IVzQC3TmPrD4ssRTX9MnrPG3U9Z0/F
-	 +rXuFBElQsrNz4kCEEAY0qwpruWr4WmbHsyFEhdPSZe7H2ZD/nouvx879hj4wY35ExZhy
-	 wCB2Y+WMuZbKrm+aHBL5iz1n/Kh4TnQjAF4D/Zxuep/A4Qy/hnZU5zB+9WOZcNGEEThyC
-	 gtCc9or0GjcvXmitGbSuOQbWYu0vcGdEN5xEHDYVkCCFeVw3YTghO37GCCHwhrYToLw==
+	t=1797895701;
+	b=vNTMqPj+IHEMBlV5IYZs/WpL1RFvfGeEDpJTkZ0819oPN6pWHcRrEwAz9UeBN17Uzbuy
+	 o6gfp8qwEEdg+NCZmdWKxJNlzZlnXfRWomHcy6AOsUyMSutnf13hlqW8gt80t6i9domAk
+	 ozeQpTVAz5cG2vcTLOq9H+Xe3ZxC6mYJhdj+xRab4n3n0h/564g9OfoFpxosMRWIYTYzS
+	 mg33EMve+zlQsPDqO1msZtkkZ3/KDnz5eoWmXKuPpCPPrg3ua88ZNLcbGe9iro9Y79R13
+	 rpKaLE3huo1wlawLHTvGRn/Lj9Zvokrkt0FBu2XXLV0OnlK39FBk0zCdmv9OPPqwgfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797895076;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797895701;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=LiSP4sIV/mNa1B8gn7ZJG4mFhgG7D47KSufW7hgzotQ=;
-	b=OPW29Rjj1ypSjvn0//l6i7ccVdnm56ZJrtLbFDRsgf+3BjxKUYgq9RWXRCnJfgm4H7EF
-	 NbO0GHZ1JpPU74rDoYuQ8jWm3KOQ5MkNrCk2z1e5LfRFjJs/jFEJLHvwWyCGp+XIxVMT4
-	 fhIUvCIQxKMyrGJi7hcnjTIOFEf+toKu5x8e6qZpvcrJcfOmLoV3C3WY1jzldF5DNGJXJ
-	 eaKhfjRQMszFq2LvTgJgGfLjHJLE/AxOI+MNByD9mpYD+I/mewWrGwmhB4ph+Pq0HZVgh
-	 csqduLNNV7jpHwm8AWKmf2CZG5y6GNyRWYqwC92uHM6690xXhBtiuTMfh6oqFr2D/qQ==
+	bh=TH4z7d27K3l2FvIfHiU5D1zMz5k8Um7zQebVdwDLwqc=;
+	b=xi4ly+xi/NiKvJtIgjZCOtWPj5Abv9MAaOk9ayC+5HoRjWgZB+yzoqM8O0kaRaBIW5Co
+	 Y46CQqB5MwA/BdY/AWcYGVkS1ZwVf6QR5Un8REo9R+lrxESv0/YrCG2i4g3UIhfnMXdqm
+	 Kao+nQLm946rdLMwjpYEMoFK8+8sWfRWxvAC+mBB01qrWsiSftT+jaQ/96g7cIOCB4HVm
+	 +fScil0unyh6UvH2JiWs2euAgIlWjRhiV1sw7E5cGDMDLHUf0vUeJeHN63FQbdXZG95NE
+	 L8Iz1svmRlCqVjvZyg9WK7hOIk7Js2seXtLszsyIWTqJN7wWTvaL1rfekOIaleneyKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bkbnZrET;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EZ8Bi+7m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57DFC606A699;
-	Mon, 21 Dec 2026 23:17:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A00BE606A333
+	for <linux-gpio@vger.kernel.org>; Mon, 21 Dec 2026 23:28:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bkbnZrET
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5CC81F000D9;
-	Mon, 21 Dec 2026 23:17:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EZ8Bi+7m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 188271F000D9;
+	Mon, 21 Dec 2026 23:28:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797895076;
-	bh=LiSP4sIV/mNa1B8gn7ZJG4mFhgG7D47KSufW7hgzotQ=;
+	s=k20260515; t=1797895701;
+	bh=TH4z7d27K3l2FvIfHiU5D1zMz5k8Um7zQebVdwDLwqc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bkbnZrETS7VzlPVOjC6hJraWj3yLPstiXIsB6v3rrcgAAK8lcnEtccq+Z93GEeb52
-	 QWxNkExC+NovZldGRgumKILoHe503+lS3CG3oWtFljZqzs8R4PIGAzOYiS/xXl9Jnj
-	 AQkpMFIgdEvZUf0ZrE+bJ3Wu7E8jAccl2Fz5EpekD5te1d5oNBkHHN+3iQ4tLifcta
-	 sgZPyrRoss73i/BWjdx2O5aVJZ4GSTkYbuWRgc2W7Kwp7LDwLKu4kSrjOoUbFt4yTp
-	 g59yYAGijCIakbaHJSqmwRpP1f6UcJb5ELO79ziFibZEjmPtdijEhbPs1TlWbluaCx
-	 h2v/1Snk8SQ1g==
-Message-ID: <sashiko-outbox-283475@kernel.org>
+	b=EZ8Bi+7mcYZ9EoapF/90C9cd/3MhNAF0Uoj6Raq1AZNWa+fdI4X49qxhk0609dkqM
+	 59cPbAGfOxDSNFxMJYL58HtKajMSUxgdXaVYGu99JoNz70h9DzvaJ6PjlTgN3id/5y
+	 8Gj1ZujaXBaHBGeQLfOR4ATurrny7rf4MPSJdgr4Hn53UG644j7YZwBa25QrLK924p
+	 x8QazLLamidcQdQSmh+qiiG68VEhIUVuZcN2XwlRU2hsAN/JuWEenx+2aZCDQdmSf6
+	 flwbutZcgSZHiVFx26Ogag4GOrLDz/2OVFqSI8Seln/iHpWSOUkFsKFq1j5ss/jG5s
+	 O4gfObALgAiIA==
+Message-ID: <sashiko-outbox-283482@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 10/10] spi: Fix driver matching for devices created via
- new_device
+Subject: Re: [PATCH v2 2/3] gpio: mvebu: set up the IRQ domain before
+ registering the gpiochip
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Danilo Krummrich" <dakr@kernel.org>
-Cc: linux-gpio@vger.kernel.org, nvdimm@lists.linux.dev, kvm@vger.kernel.org, virtualization@lists.linux.dev, "Michael
- S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261220231616.2142382-11-dakr@kernel.org>
-References: <20261220231616.2142382-1-dakr@kernel.org>
- <20261220231616.2142382-11-dakr@kernel.org>
+To: "Rosen Penev" <rosenp@gmail.com>
+Cc: linux-gpio@vger.kernel.org
+In-Reply-To: <20261221231734.26516-3-rosenp@gmail.com>
+References: <20261221231734.26516-1-rosenp@gmail.com>
+ <20261221231734.26516-3-rosenp@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
@@ -62,69 +61,91 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 23:17:55 +0000
+Date: Mon, 21 Dec 2026 23:28:20 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] spi: partial match check in spi_match_device() leaves dead code
-  and asymmetry
+- [Medium] gpio: mvebu: early IRQ domain publication before deferrable
+  probe steps
 --
 
-commit 4e97e9919b4ea9e75ae31267bf62bba72b01d42d
-Author: Danilo Krummrich <dakr@kernel.org>
+commit 8845070dddcbff49feaa2f6f7cf23208e7738545
+Author: Rosen Penev <rosenp@gmail.com>
 
-spi: Fix driver matching for devices created via new_device
+gpio: mvebu: set up the IRQ domain before registering the gpiochip
 
-This commit allows SPI drivers whose name matches the device modalias
-(and SPI ID table, if present) to bind when driver_override is set,
-without requiring .support_driver_override.
+This commit moves IRQ domain setup into mvebu_gpio_probe_irq() and calls it
+before devm_gpiochip_add_data(), and hoists the -EPROBE_DEFER check for
+devm_clk_get() ahead of IRQ setup.
 
-> diff --git a/drivers/spi/spi.c b/drivers/spi/spi.c
-> index 8a06fb4e309a9..11fa7c919f6fd 100644
-> --- a/drivers/spi/spi.c
-> +++ b/drivers/spi/spi.c
+> diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
+> index a5d65035b5671..7333247e1d1c6 100644
+> --- a/drivers/gpio/gpio-mvebu.c
+> +++ b/drivers/gpio/gpio-mvebu.c
 
 [ ... ]
 
-> @@ -561,7 +558,16 @@ static int spi_match_device(struct device *dev, cons=
-t struct device_driver *drv)
->  	const struct spi_driver	*sdrv =3D to_spi_driver(drv);
->  	int ret;
+> @@ -1381,6 +1463,17 @@ static int mvebu_gpio_probe(struct platform_device=
+ *pdev)
 > =20
-> -	/* Check override first, and if set, only use the named driver */
+>  	mvebu_gpio_mask_irqs(mvchip);
+> =20
 > +	/*
-> +	 * new_device sets both the modalias and the override to the driver
-> +	 * name. If the driver already matches, the override only restricts
-> +	 * driver selection; it does not force an otherwise invalid match.
+> +	 * Set up the IRQ domain before the gpiochip is registered, so that
+> +	 * ->to_irq() never sees it missing, and the gpiochip is removed
+> +	 * before the domain on unbind.
 > +	 */
-> +	if (streq(spi->modalias, drv->name) &&
-> +	    (!sdrv->id_table || spi_match_id(sdrv->id_table, spi->modalias)))
-> +		return !device_driver_override_excludes(dev, drv);
+> +	if (have_irqs) {
+> +		err =3D mvebu_gpio_probe_irq(pdev, mvchip, ngpios);
+> +		if (err)
+> +			return err;
+> +	}
 > +
-> +	/* Otherwise, check the override before normal bus matching. */
->  	ret =3D device_match_driver_override(dev, drv);
->  	if (ret >=3D 0)
->  		return ret;
+>  	err =3D devm_gpiochip_add_data(&pdev->dev, &mvchip->chip, mvchip);
+>  	if (err)
+>  		return dev_err_probe(&pdev->dev, err,
 
-[Severity: Low]
-Should spi_match_device() run the full normal bus match before checking
-driver_override, instead of hoisting only the drv->name =3D=3D spi->modalias
-case?
+[Severity: Medium]
+Can devm_gpiochip_add_data() still defer probe after mvebu_gpio_probe_irq()
+has already published mvchip->domain?
 
-Hoisting only the drv->name check leaves OF, ACPI, and other id_table
-matches behind device_match_driver_override().  On a DT device matching
-ti,dac124s085, setting driver_override to dac124s085 works, whereas
-ti-dac082s085 is rejected despite matching via of_match_table and id_table.
+The commit message assumes the clock is the only deferral after domain setu=
+p,
+but devm_gpiochip_add_data() calls of_gpiochip_add() ->
+of_gpiochip_add_pin_range(), which returns -EPROBE_DEFER when the pinctrl
+provider in DT gpio-ranges (such as on armada-38x) has not probed yet.
 
-This also duplicates spi_match_id() and makes the trailing
-strcmp(spi->modalias, drv->name) =3D=3D 0 always return 0, since reaching it
-implies !sdrv->id_table and the early check already handled matching names.
+CPU0                                   CPU1
+mvebu_gpio_probe()
+  mvebu_gpio_probe_irq()
+    irq_domain_create_linear()
+      /* publishes mvchip->domain */
+                                       of_irq_get()
+                                         irq_create_fwspec_mapping()
+                                           fwspec_to_domain() -> domain
+  devm_gpiochip_add_data()
+    of_gpiochip_add_pin_range()
+      of_pinctrl_get() =3D=3D NULL
+      return -EPROBE_DEFER
+  /* devres unwind */
+  mvebu_gpio_remove_irq_domain()
+    irq_domain_remove_generic_chips()
+                                           irq_map_generic_chip()
+                                             d->gc  <-- use-after-free
+    irq_domain_remove()
 
-Factoring normal SPI matching (OF, ACPI, id_table, or drv->name) into a
-helper, returning !device_driver_override_excludes(dev, drv) on a match,
-and falling back to device_match_driver_override(dev, drv) > 0 otherwise
-would treat all natively matching drivers uniformly and drop the dead code.
+Because irq_domain_create_linear() publishes mvchip->domain immediately, a
+concurrently probing consumer can resolve it while devm_gpiochip_add_data()
+is deferring.  Devres rollback then runs mvebu_gpio_remove_irq_domain(),
+freeing the generic chips while the domain is still listed and removing the
+domain before freeing mvchip, causing a use-after-free in the consumer.
+
+A non-deferral failure in mvebu_pwm_probe() hits the same teardown path aft=
+er
+devm_gpiochip_add_data() has succeeded, and gpiochip_remove() does not
+release those consumer IRQs because this driver does not use GPIOLIB_IRQCHI=
+P.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220231616.2142=
-382-1-dakr@kernel.org?part=3D10
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221231734.2651=
+6-1-rosenp@gmail.com?part=3D2
