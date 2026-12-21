@@ -1,59 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873527;
-	b=CSPppgGs6Y6SZgD8PSyzhfdCWEqk2W9jorSoVm7XMCUh6x+tbUG1x88VaKbcEswH4nxu
-	 kjSLlS4HjLMQ8DTFQyOaGGyGuUVgWYHPPDzyNxuFdqY7UE+sWbzBeUWDyuUBRDwoonfsB
-	 q6MLor3xd2HZhKTl4YQ4vUlxMM0T76L3bg0glF1BGLI5kqo8jy3RbQl69/gJCE9kTHQyd
-	 AW0V+LmlnxLf0cDPXeQjA/PcuvaTBmUopmqwwUmPlnGfGlVAD2rOsrTHIqu5AgE6tmJxo
-	 MCVb+djz5LaqPVJZwMjoHW/BKX0VGcnoBynQk7TXkMxmdkmroYHxnnUUoDwc7sVjXpg==
+	t=1797873533;
+	b=HkOg7AWY9bbcm/JqMt2L/0/B7DjlSOI22rSCwd5FZrz4phJt3dEeTJLi5svM5suocfQS
+	 z4sTcKmxTfcBZDBFiedkpvFJRV1IKap7kKgf7M4zaouIpoSpQYH2kMaJlni4ZihIH8pJs
+	 I1vdBM/Cqdv4vlZNBwN+VZ56FXLzh2tHt2QDKOnWywUk4XddWatlS4mPgTd/A3t8nVmE/
+	 Q+VGcc1aHIo6tsyOmLJTnE7VdgxE1Fuf6rTtpLmOeTP8QD66MhwxpSi3vIomX5Wg/Casa
+	 5YdIsmEys8eGj5LA+N9250AciHV/VhC0Y7hKBFfpcqWkyyAREgoSqBd/tu6CW+qFmkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873527;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873533;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=uV/pevmZwyzrC/hvZmtpVHuHl2FBRuerhM8M5HlSLgE=;
-	b=OB+C0ZHgK4uJesYgdMLJahRadtCSgc9ZzCd3/wF+a7emhaLEod2kFo38IJKzr5Sb1KYj
-	 LJb31716xdyx+C3I+XgjDM1WYQcjcOGrb/Vd66DgHxAtW4EL0kt0g2qCwbc9wZSwuVK8i
-	 ozRJY5yFcmDX8rRIQ4mHibqvcDkzxJ8gmznf2/0srFxFBauPeRpAitk+1YY8vZwuYDRKW
-	 4xPmoB2TtINVTVXLYqQjSnOrJ+3p729wXgAsgekyCXoGM07FnVnOJ13jpoym1W+1jpCLu
-	 AbcZua/Hs3nX3WMo7K8teA/nLbl800tqhfvfsEIFlcWDAS7ggMH39mS18hjyrdBGsAA==
+	bh=3k3ebXdKDYPBcATzt8q9vJcLeUHNk/SfCQlWd7cdzZ4=;
+	b=2UAWtI0Td+R6Ksu71HjpxpmLGhSsqY4xb5CaPytpPAR/Ta6Gd4M7duWUng9VWAMmNbak
+	 96HnJ0lMTr5hdccBX6QUfHPRn83xYG03Y68KT/xRuWgLlX58mhN4iYIs+iZfN3WeqyMXU
+	 Z0uYeYabU8Ockm3f23UocOJ7aYRh3SmJewlnQdoCpdExRfA4rcOltpNm3hTqMbB8ydjtt
+	 6FBve8dhyH2+A8JJ7JWVKhYMrnrOFf6uCa6yZdq/Cu7DnSo3+B3789p6HkLS4TvfAn6pf
+	 y6u1wHEe7J6h42ZBz0hS49eU1iD32xS9Lw65CDQ6YtdrPIBd0NyqQjobVgWjhwS667w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oNaHy1In;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RVufkQuQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7A5E608DA83;
-	Mon, 21 Dec 2026 17:18:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D1946075424;
+	Mon, 21 Dec 2026 17:18:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oNaHy1In
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCF0B1F000E7;
-	Mon, 21 Dec 2026 17:18:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RVufkQuQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B18CD1F000E7;
+	Mon, 21 Dec 2026 17:18:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873526;
-	bh=uV/pevmZwyzrC/hvZmtpVHuHl2FBRuerhM8M5HlSLgE=;
+	s=k20260515; t=1797873533;
+	bh=3k3ebXdKDYPBcATzt8q9vJcLeUHNk/SfCQlWd7cdzZ4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oNaHy1In7NQKby4CQG/q0FsxGot5y/4ZJ29jDG6u3k7m5IImxmL/r8+9KOljV3CEM
-	 M6IPYpENsPqCyluJwD4Vd8JPCATG7q8x57UolX5+haaIrzelX4WXfP5WEf0h+SkQ1n
-	 ZpkwE/oUI2/Zkxi5kGzYSWAB+2zISREiZoNvdglM0g7t7ToqafHNwzC2Q1VdOiI5eT
-	 yyjUoSTOagrS+CGJv2UOJE/OKfyiaGKKm5QgE2NsgWdccHz2ECI+Fwug2ONUSpo+z4
-	 KrvwygOEf3h9W8HlPpWQFQEoji+RLll6CiKZ/U8W1iJCcdw+sOeKts4pSjTKBMI8kH
-	 4Nh7isKvvjPuA==
+	b=RVufkQuQQwRPPGO0qoexHH/QzFdAuKk4bqd951T42bBV75+XkafmVjgxSp5WByisn
+	 5RsKQ7PfHvfQ1yvStsEnP/B8YQHxA64nY8VGzoKVsV4DHOYOz9PQXnEqYIT45cZ93w
+	 1lm0VYeUJqdn/mizjPKXByZZPgWatg3m/t4uVBicn7qLjkRJsvz/6Tl8VAAq6bamAp
+	 nYZqVpD/oAGZ36IngewHTpxwkzOnx6W6PQfWncRQkApKlIEfEy7IpUI535QaVT18Gz
+	 kQ/1LjRbGKVU0m9mDyI6QhHhFXc0hk52TO24363oPmVc7bx+2drW0+4I7AoFjH5WAQ
+	 8nP/0S+8dOQqQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ridham Khurana <khurana.ridham222@gmail.com>,
+Cc: Dhruvin Rajpura <drajpura@qti.qualcomm.com>,
+	Shawn Guo <shengchao.guo@oss.qualcomm.com>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	t.scherer@eckelmann.de,
+	andersson@kernel.org,
+	agross@kernel.org,
 	linus.walleij@linaro.org,
-	brgl@bgdev.pl,
+	linux-arm-msm@vger.kernel.org,
 	linux-gpio@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] gpio: siox: normalize return value of gpio_get()
-Date: Mon, 21 Dec 2026 11:51:33 -0500
-Message-ID: <20261221171316.1184659-178-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] pinctrl: qcom: spmi-gpio: Add PMAU0102 GPIO support
+Date: Mon, 21 Dec 2026 11:51:36 -0500
+Message-ID: <20261221171316.1184659-181-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,293 +74,305 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ridham Khurana <khurana.ridham222@gmail.com>
+From: Dhruvin Rajpura <drajpura@qti.qualcomm.com>
 
-[ Upstream commit 209fcf625880cd1128bc98ca835d4cb5c3b8e136 ]
+[ Upstream commit 1cc8b87bd9719f5c496d27a1b4d2892947ba70d5 ]
 
-gpio_siox_get() returns the masked bit from the cached input or output
-byte, so for most lines a high level reads back as a value between 2
-and 128 instead of 1. The GPIO get callback is expected to return 0 or
-1 (or a negative error code).
+Add support for the PMAU0102 PMIC GPIO block, which has 12 GPIOs,
+used on Nord platform.
 
-Since commit 86ef402d805d ("gpiolib: sanitize the return value of
-gpio_chip::get()"), gpiolib rejected such values with -EBADE and reads
-of a high line failed. Commit ec2cceadfae7 ("gpiolib: normalize the
-return value of gc->get() on behalf of buggy drivers") made gpiolib
-clamp the value instead, but it now warns on every such read.
-
-Normalize the value returned by gpio_siox_get() to the [0, 1] range.
-
-Signed-off-by: Ridham Khurana <khurana.ridham222@gmail.com>
-Link: https://patch.msgid.link/20260922211702.1480614-1-khurana.ridham222@gmail.com
+Signed-off-by: Dhruvin Rajpura <drajpura@qti.qualcomm.com>
+Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260830042939.144376-3-shengchao.guo@oss.qualcomm.com
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `209fcf625880` to the checked-out Linux 7.3.6 tree.** On this
-tree, reading a high level on 17 of the 20 SIOX GPIO lines makes gpiolib
-log a warning before returning the correct value. Polling one of those
-lines repeats the warning on every high read. The two-line fix corrects
-the driver’s return value and applies cleanly. The historical `-EBADE`
-read failure is already resolved in this tree. [SIOX
-callback](/home/sasha/linux-cve/drivers/gpio/gpio-siox.c:141) · [GPIO
-core read path](/home/sasha/linux-cve/drivers/gpio/gpiolib.c:3414)
+The PMAU0102 change is a one-line OF compatible added to the existing
+SPMI PMIC GPIO driver. It should be backported to this 7.3.6 tree.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `gpio: siox:` is the subsystem prefix. The verb is
-*normalize*. The intent is to return a GPIO level from
-`gpio_siox_get()`. |
-| 1.2 Tags | `Signed-off-by: Ridham Khurana
-<khurana.ridham222@gmail.com>` · `Link: https://patch.msgid.link/2026092
-2211702.1480614-1-khurana.ridham222@gmail.com` · `Signed-off-by: Bartosz
-Golaszewski <bartosz.golaszewski@oss.qualcomm.com>`. These are the
-complete trailers. |
-| 1.3 Body | The driver returns the selected bit’s numeric weight. The
-message identifies `86ef402d805d` as the change that rejected values
-above `1`, and `ec2cceadfae7` as the change that warns and clamps them.
-It gives no release number, crash trace, or SIOX field report. |
-| 1.4 Hidden fix | *Normalize* describes a correctness fix. The GPIO
-callback contract explicitly requires `0` for low, `1` for high, or a
-negative error. [Callback contract](/home/sasha/linux-
-cve/include/linux/gpio/driver.h:346) |
+**Step 1.1:** Record: [pinctrl: qcom: spmi-gpio] [Add] [PMAU0102 GPIO
+support — 12 GPIOs on the Nord platform].
 
-### Phase 2 — Diff
+**Step 1.2:** Tags on `1cc8b87bd9719f5c496d27a1b4d2892947ba70d5`:
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/gpio/gpio-siox.c`, one hunk, one
-function, two additions and two removals. |
-| 2.2 Before and after | On output offsets 12–19, the callback now
-converts the selected `setdata[0]` bit to `0` or `1`. On input offsets
-0–11, it does the same for the selected `getdata[]` bit. Both changes
-are on the normal read path. |
-| 2.3 Mechanism | A set bit at position 7 previously returned `128`.
-`!!` converts it to `1`. A clear bit still returns `0`. Only offsets 3,
-11, and 19 already returned `1` for high. |
-| 2.4 Quality | The hunk preserves the byte index, mask, and mutex
-scope. Both operands are masked cached bytes, so there is no negative
-error to lose through conversion. A compiled comparison passed all 5,120
-offset/byte combinations. [Changed function](/home/sasha/linux-
-cve/drivers/gpio/gpio-siox.c:141) |
+- Signed-off-by: Dhruvin Rajpura `<drajpura@qti.qualcomm.com>` (author)
+- Signed-off-by: Shawn Guo `<shengchao.guo@oss.qualcomm.com>`
+- Link: `https://patch.msgid.link/20260830042939.144376-3-
+  shengchao.guo@oss.qualcomm.com`
+- Signed-off-by: Bartosz Golaszewski
+  `<bartosz.golaszewski@oss.qualcomm.com>` (pinctrl maintainer,
+  committer)
 
-### Phase 3 — Git history
+No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Acked-by:, or Cc:
+stable on this commit. The `-3` message id is the third mail in the
+thread (cover, binding, driver), and the series itself is two patches.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Both assignments date to `be8c8facc707d`, the original
-SIOX GPIO driver. Ancestry checks place it after v4.19 and in v4.20-rc1,
-making v4.20 the first release with the code. It is an ancestor of local
-`HEAD`. |
-| 3.2 Cited commits | The candidate has no `Fixes:` trailer. I inspected
-both commits cited in the body and verified both are ancestors of
-`HEAD`. The later commit replaced `-EBADE` with a warning followed by
-`!!ret`. |
-| 3.3 File history | Recent driver changes renamed the setter
-(`d9d87d90cc0b1`, `d5297b0f861a1`) and converted the IRQ chip
-(`5ff8240e47de3`). The getter’s two assignments survived those changes.
-|
-| 3.4 Author | Ridham Khurana also authored GPIO fixes for Xilinx and
-Zynq. `MAINTAINERS` lists Linus Walleij and Bartosz Golaszewski for
-GPIO, and Thorsten Scherer for SIOX. [GPIO
-maintainers](/home/sasha/linux-cve/MAINTAINERS:11245) · [SIOX
-maintainers](/home/sasha/linux-cve/MAINTAINERS:25127) |
-| 3.5 Prerequisites | The candidate uses only the existing expressions
-and C logical negation. The local driver matches the candidate’s parent
-blob exactly. No prerequisite or adaptation is needed. |
+**Step 1.3:** Record: The PMAU0102 PMIC GPIO block has 12 GPIOs and is
+used on Nord. Without this compatible, a node with `qcom,pmau0102-gpio`
+does not bind, so those pins never register. No crash, version range, or
+stack trace is described. The cover letter states the block uses the
+existing SPMI PMIC GPIO programming model, so the change is a new
+compatible plus pin count.
 
-### Phase 4 — Mailing list
+**Step 1.4:** Record: This is hardware enablement, not a hidden bugfix.
+It matches the device-ID exception in `Documentation/process/stable-
+kernel-rules.rst` ("fix a real bug … or just add a device ID").
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion | `b4 dig` matched by exact patch ID. `-a` found one
-revision, v1. The retrieved thread contains the submission and Bartosz
-Golaszewski’s acceptance, with no objection, change request, or stable
-nomination. [Submission](https://patch.msgid.link/20260922211702.1480614
--1-khurana.ridham222@gmail.com) · [Maintainer
-reply](https://lists.openwall.net/linux-kernel/2026/09/23/944) |
-| 4.2 Review | `b4 dig -w` confirmed that both GPIO maintainers, the
-SIOX maintainer, the Pengutronix Kernel Team, `linux-gpio`, and `linux-
-kernel` were recipients. Bartosz replied. The thread contains no
-independent review or testing endorsement. |
-| 4.3 Report and testing | The author reported an arm64 module build
-with `CONFIG_GPIO_SIOX=m` on `next-20260922` and explicitly said
-hardware testing was not performed. The bug search found the patch and
-reply. The number of affected installations is unverified. [Author’s
-test note](https://lists.openwall.net/linux-kernel/2026/09/22/3107) |
-| 4.4 Series | The maintainer identified it as `[1/1]`. The revision and
-author/subject searches found no companion patch. |
-| 4.5 Stable discussion | Stable-list searches for the SIOX subject and
-diagnostic found no matching discussion. The earlier generic core
-workaround carried a stable nomination of its own. |
+## Phase 2: Diff analysis
 
-### Phase 5 — Code semantics and reachability
+**Step 2.1:** Record: `drivers/pinctrl/qcom/pinctrl-spmi-gpio.c`, +1/−0.
+Function touched: `pmic_gpio_of_match[]` only. Scope: single-file, one
+table entry.
 
-| Step | Record: |
-|---|---|
-| 5.1 Function | `gpio_siox_get()` is the only modified function. |
-| 5.2 Callers | `gpio_siox_probe()` registers it as `gc->get` on a
-sleep-capable, 20-line chip. Gpiolib invokes it through `gpiochip_get()`
-for single reads and for array reads using the per-line fallback. SIOX
-registers no `get_multiple` callback. [Registration](/home/sasha/linux-
-cve/drivers/gpio/gpio-siox.c:217) · [Array fallback](/home/sasha/linux-
-cve/drivers/gpio/gpiolib.c:3473) |
-| 5.3 Callees | The getter calls `gpiochip_get_data()`, locks
-`ddata->lock`, reads the cache, and unlocks. It performs no bus
-transaction. |
-| 5.4 Userspace path | `GPIO_V2_LINE_GET_VALUES_IOCTL` →
-`linereq_get_values()` → `gpiod_get_array_value_complex()` →
-`gpio_chip_get_multiple()` → `gpiochip_get()` → `gpio_siox_get()`. The
-ioctl permits reads of requested input and output lines. [Ioctl
-dispatch](/home/sasha/linux-cve/drivers/gpio/gpiolib-cdev.c:1450) ·
-[Read implementation](/home/sasha/linux-cve/drivers/gpio/gpiolib-
-cdev.c:1256) |
-| 5.5 Similar patterns | `cgbc_gpio_get()` also returns `!!(val &
-BIT(offset))`. Within SIOX, the interrupt-processing code uses raw masks
-only as truth tests, where their numeric weight does not affect the
-result. [CGBC getter](/home/sasha/linux-cve/drivers/gpio/gpio-cgbc.c:36)
-· [SIOX interrupt handling](/home/sasha/linux-cve/drivers/gpio/gpio-
-siox.c:38) |
+**Step 2.2:** Record: Before, the OF table has no `qcom,pmau0102-gpio`,
+so probe never runs for that node. After, the entry supplies match data
+`12`, which `pmic_gpio_probe()` uses as `npins` via
+`device_get_match_data()`. Only the probe path for that compatible
+changes. Existing PMICs are unchanged.
 
-### Phase 6 — Local applicability
+**Step 2.3:** Record: [Hardware ID / OF compatible] [`.data` is only the
+GPIO count, the same pattern as `qcom,pm8550-gpio` and `qcom,pmm8654au-
+gpio`. No new registers, quirks, or subtypes.]
 
-| Step | Record: |
-|---|---|
-| 6.1 Affected tree | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The Makefile agrees. Both original masked returns are
-present. The workspace `.config` disables GPIOLIB and SIOX, so this
-configuration cannot exercise the driver. The source-tree decision
-covers supported builds that enable it. |
-| 6.2 Application | `git apply --check --verbose` passed. The local file
-and the candidate parent both have blob ID `958034b9f3f33`. |
-| 6.3 Existing mitigation | Local `gpiochip_get()` emits
-`gpiochip_warn()` and then clamps values above `1`. This protects the
-returned level but leaves the repeated diagnostic. The local driver
-history contains no equivalent getter fix. [Core
-mitigation](/home/sasha/linux-cve/drivers/gpio/gpiolib.c:3421) |
+**Step 2.4:** Record: Obviously correct and minimal. Regression risk is
+limited to a wrong pin count on this new compatible. Other match entries
+are untouched. No new API, module parameter, or locking change. `git
+apply --check` against this tree succeeded.
 
-### Phase 7 — Subsystem context
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for this change. It affects the SIOX
-fixed-direction GPIO driver. `CONFIG_GPIO_SIOX` depends on `SIOX`.
-[Driver configuration](/home/sasha/linux-cve/drivers/gpio/Kconfig:703) |
-| 7.2 Activity | The latest 20 local `drivers/gpio/` commits include
-core and driver fixes through November 23, 2026. The latest change to
-`gpio-siox.c` itself was the August 2025 setter rename. |
+**Step 3.1:** Record: The insertion sits between `qcom,pma8084-gpio`
+(`4afc2a0c62a372`, 2021) and `qcom,pmc8380-gpio` (`db43edf669eafc`,
+2024). The driver file starts at `eadff3024472f`. The same one-line
+pattern is already in this tree for PMG1110 (`8a762912365d4e`), PM8010
+(`bdb939247b269`), and PMCX0102/PMH01xx/PMK8850 (`120b6d1a22ee46`).
 
-### Phase 8 — Impact and risk
+**Step 3.2:** Record: No Fixes: tag. Nothing to follow.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Systems using the SIOX GPIO driver and hardware.
-Kernel GPIO consumers can reach the getter, as can userspace with GPIO
-character-device support and access to a requested line. |
-| 8.2 Trigger | A read of a cached high level on any of the 17 affected
-offsets. It is deterministic. A process holding a valid line-request
-file descriptor can issue the read without a capability check in the
-get-values handler. |
-| 8.3 Severity | **MEDIUM** for repeated kernel warnings during ordinary
-polling. `gpiochip_warn()` expands to ordinary `dev_warn()` with no
-once-only or rate-limit guard at this call site. Local gpiolib still
-returns the correct physical level. [Warning macro](/home/sasha/linux-
-cve/drivers/gpio/gpiolib.h:300) |
-| 8.4 Trade-off | **Moderate benefit for affected systems, very low
-regression risk.** Correcting the callback eliminates a warning on each
-qualifying read while preserving the level reported to consumers. |
+**Step 3.3:** Record: Recent history of this file is direction-handling
+and more PMIC IDs (`19fc4240358be` and the ID commits above). Those
+edits are around `pmic_gpio_get_direction()` / direction in/out, not the
+match table. The driver patch does not depend on them. The series mate
+is only the DT binding (`25f42a33ecf9`), which is documentation.
 
-### Phase 9 — Synthesis
+**Step 3.4:** Record: No earlier pinctrl commits by Dhruvin Rajpura in
+this tree. Shawn Guo has prior Qualcomm pinctrl work here, including
+`pinctrl: qcom: nord`. Bartosz Golaszewski committed it as the pinctrl
+maintainer.
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | In favor are the verified contract violation,
-repeatable warning, normal userspace read path, clean application, build
-report, and exhaustive value test. The limiting factors are the narrow
-hardware population and the core’s existing correction of the returned
-level. Physical-device behavior and field prevalence remain unverified.
-|
-| 9.2 Stable rules | **1 PASS** — the conversion is correct by
-inspection, build-tested by the author, and value-tested locally. **2
-PASS** — ordinary reads trigger the diagnostic. **3 PASS** — repeated
-kernel warnings during valid polling are a concrete operational issue of
-medium severity. **4 PASS** — two assignments in one function. **5
-PASS** — no feature or API addition. **6 PASS** — verified clean
-application to v7.3.6. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9) |
-| 9.3 Exceptions | None needed. This is a driver correctness fix. |
-| 9.4 Decision basis | Fixing the return value at its source removes the
-confirmed local symptom with two independently verifiable expression
-changes. |
+**Step 3.5:** Record: No prerequisite code. `pmic_gpio_probe()` already
+consumes match data as a pin count (`drivers/pinctrl/qcom/pinctrl-spmi-
+gpio.c` line 1114). The patch applies standalone. The binding patch is
+not required for the driver to bind.
 
-### Verification
+PMAU0102 regulators are already in this tree: `bb6ea5ae0b278`
+(`regulator: rpmh-regulator: Add RPMH regulator support for Nord`,
+2026-04-28), `qcom,pmau0102-rpmh-regulators` in `drivers/regulator/qcom-
+rpmh-regulator.c` and the regulator binding.
 
-- **Phase 1** — Path-limited subject searches located the exact commit
-  on `origin/master`. `git show` verified the subject, body, author,
-  committer, and all three trailers. The local GPIO header verified the
-  return contract.
-- **Phase 2** — `git show --numstat -p` verified the sole hunk and
-  `+2/−2` scope. I compiled the original and patched callback bodies
-  with data-access and mutex stubs. Across 20 offsets and all 256 values
-  of the selected byte, 2,176 original results exceeded `1`, spanning 17
-  offsets. Every patched result matched the expected bit value.
-- **Phase 3** — Line-limited `git blame`, inspection of the introducing
-  commit, and `git merge-base --is-ancestor` established provenance and
-  release bounds. Both cited core diffs and their local ancestry were
-  checked. Path-limited file, function, and author histories plus
-  `MAINTAINERS` verified related changes and roles.
-- **Phase 4** — `b4 dig -c`, `-a`, `-w`, and `-m` verified patch
-  identity, revisions, recipients, and the two-message thread. Direct
-  lore web fetches failed and direct search requests returned HTTP 403.
-  The b4 archive retrieval and public mailing-list mirror supplied the
-  messages. After initializing b4’s configuration, the archive subject
-  and diagnostic searches completed, with no SIOX-specific stable match.
-- **Phase 5** — `git grep`, source inspection, and the GPIO ioctl
-  documentation verified callback registration, sleepable single reads,
-  array fallback, userspace dispatch, output readback, and the
-  comparison with sibling code.
-- **Phase 6** — `git describe`, the Makefile, and tag resolution
-  verified the checkout. Blob comparison, `git apply --check`, `git diff
-  --check`, and local file history verified applicability. The source
-  and `.config` checks distinguished supported configurations from the
-  current build.
-- **Phase 7** — Kconfig, `MAINTAINERS`, and the latest path-limited GPIO
-  and SIOX histories verified the subsystem scope and activity.
-- **Phase 8** — The callback test, `ret > 1` branch, logging macro
-  expansion, and line-request ioctl verified the trigger, repeated
-  warning, and access conditions. Hardware execution and field frequency
-  remain unverified.
-- **Phase 9** — I checked the six requested criteria against the local
-  stable rules and verified the candidate is in mainline ancestry. The
-  recommendation rests on the behavior of the checked-out tree.
+## Phase 4: Mailing list
+
+**Step 4.1:** Record: Thread `https://lore.kernel.org/all/20260830042939
+.144376-1-shengchao.guo@oss.qualcomm.com/` (saved via `b4 mbox`). Cover:
+"support amounts to documenting and registering a new compatible
+string." Series is v1 only, two patches. Krzysztof Kozlowski Acked-by
+the binding. Bartosz applied both on 2026-09-02 (`1cc8b87bd971` driver,
+`25f42a33ecf9` binding). No NAK and no request for a new revision. No
+Cc: stable suggestion.
+
+An automated review on the binding asked whether `qcom,pmau0102` should
+also be added to `Documentation/devicetree/bindings/mfd/qcom,spmi-
+pmic.yaml`. That is schema coverage for the parent node.
+`drivers/mfd/qcom-spmi-pmic.c` already matches the `qcom,spmi-pmic`
+fallback (`N_USIDS(1)`), which is how this PMIC’s regulators are already
+described.
+
+**Step 4.2:** Record: To Bartosz Golaszewski. Cc: Bjorn Andersson, Linus
+Walleij, Rob Herring, Krzysztof Kozlowski, Conor Dooley, Manivannan
+Sadhasivam, linux-arm-msm, linux-gpio, devicetree. Binding maintainer
+acked patch 1/2; pinctrl maintainer applied both.
+
+**Step 4.3:** Record: No bug report, syzbot, or user crash. The "report"
+is new-PMIC enablement for Nord.
+
+**Step 4.4:** Record: Patch 1/2 adds `qcom,pmau0102-gpio` to `qcom,pmic-
+gpio.yaml` (compatible enum, 12-GPIO `gpio-line-names` group, and the
+gpio1–gpio12 note). Patch 2/2 is this driver line. Runtime needs only
+patch 2/2. The binding is schema/documentation and is also absent from
+this tree.
+
+**Step 4.5:** Record: `https://lore.kernel.org/stable/?q=pmau0102`
+returned no hits.
+
+## Phase 5: Code semantics
+
+**Step 5.1:** Record: `pmic_gpio_of_match` modified. `pmic_gpio_probe`
+is the consumer and is not edited.
+
+**Step 5.2:** Record: `pmic_gpio_of_match` is referenced only as
+`.of_match_table` and `MODULE_DEVICE_TABLE(of, ...)`. The platform core
+calls `pmic_gpio_probe()` when the compatible matches. Not an interrupt
+or syscall path.
+
+**Step 5.3:** Record: Probe reads `reg`, takes `npins` from match data,
+allocates pin descriptors and pads, and registers a gpiochip of that
+size. Parent SPMI USID comes from `dev->parent`. No per-PMIC register
+quirk is selected from the table.
+
+**Step 5.4:** Record: Reachable only when firmware/DT contains
+`qcom,pmau0102-gpio`. No in-tree DTS under `arch/arm64/boot/dts/qcom`
+names Nord or `pmau0102`. Users of an out-of-tree or later Nord DT hit
+this path. Unprivileged users cannot trigger it.
+
+**Step 5.5:** Record: The file is a long list of the same `{
+.compatible, .data = ngpios }` entries, including several with 12 GPIOs.
+This commit follows that pattern. The driver does not match a generic
+`qcom,spmi-gpio` fallback, so the specific compatible is what binds the
+device.
+
+## Phase 6: This tree
+
+**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`,
+`PATCHLEVEL=3`, `SUBLEVEL=6`). `drivers/pinctrl/qcom/pinctrl-spmi-
+gpio.c` and `pmic_gpio_of_match` are present. `qcom,pmau0102-gpio` is
+absent. `git merge-base --is-ancestor 1cc8b87bd971 HEAD` is false (exit
+1). The commit is in `next-20260903` and not in 7.3.6. v7.3 was tagged
+2026-10-18; v7.3.6 on 2026-11-23. The missing ID is the gap this
+backport fills.
+
+**Step 6.2:** Record: Clean apply. The only difference between the patch
+parent’s copy of the file and HEAD is the direction get/set locking
+added in 7.3 (`19fc4240358be`, about 29 lines around line 737). The
+match-table context is identical, and `git apply --check` succeeded.
+
+**Step 6.3:** Record: No earlier `pmau0102` GPIO entry and no alternate
+fix in this file. Regulator support for the same PMIC is already
+present.
+
+## Phase 7: Subsystem
+
+**Step 7.1:** Record: [pinctrl / Qualcomm SPMI PMIC GPIO] [IMPORTANT for
+Nord and other Qualcomm boards that use this driver; PERIPHERAL relative
+to the whole kernel. The driver itself is shared by every PMIC in the
+table.]
+
+**Step 7.2:** Record: Active. Multiple PMIC IDs and a direction-locking
+fix landed in 2025–2026 and are in this tree.
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** Record: Driver-specific and platform-specific. Affects
+Nord boards whose DT uses `qcom,pmau0102-gpio`. Every other PMIC GPIO
+user is unaffected. Nord clocks, mailbox, and PMAU0102 regulators are
+already in 7.3; the GPIO block is the missing piece.
+
+**Step 8.2:** Record: Trigger is probe of that compatible. It does not
+happen on other hardware. An unprivileged user cannot trigger it.
+
+**Step 8.3:** Record: Without the entry the GPIO provider does not bind,
+so Nord PMIC GPIOs stay unavailable (no oops). With a wrong count, only
+this new device would expose the wrong number of pins. Severity for
+stable is the device-ID class: hardware does not work until the ID is
+present. Not a crash, leak, or corruption fix.
+
+**Step 8.4:** Record: Benefit is real for Nord on 7.3, where the rest of
+this PMIC’s regulator support already exists. Risk is one line in a
+match table, no shared behavior change. Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1:** For: one-line ID in a driver that already exists; pin
+count only; same pattern as IDs already shipped in 7.3; maintainer
+applied it; binding maintainer acked the sibling doc patch; cover letter
+states register compatibility; regulators for this PMIC are already in
+this tree; patch applies cleanly; stable rules explicitly allow device
+IDs.
+
+Against: not a crash or corruption fix; no in-tree board DTS uses the
+compatible yet; the YAML binding and the parent `qcom,pmau0102` MFD
+schema entry are separate and still absent (schema only; probe uses the
+`qcom,spmi-pmic` fallback).
+
+Unresolved: the electrical pin count 12 is taken from the Qualcomm
+author and the binding text; it is not independently verified from a
+datasheet.
+
+**Step 9.2:**
+
+1. Obviously correct and tested? PASS — one table entry, maintainer
+   applied, context matches this file.
+2. Fixes a real bug that affects users? PASS — stable rules treat a new
+   device ID as sufficient; Nord GPIO does not probe without it.
+3. Important issue? PASS — device-ID enablement for a PMIC whose
+   regulators are already in this tree. Not a CRITICAL oops.
+4. Small and contained? PASS — +1 line, one file.
+5. No new features or APIs? PASS — no new ABI; new compatible on an
+   existing driver.
+6. Applies to this tree? PASS — `git apply --check` succeeded.
+
+**Step 9.3:** Record: Device ID addition (OF compatible) to an existing
+driver. The sibling YAML update is a DT binding documentation addition
+and is not part of this commit.
+
+**Step 9.4:** Backport the driver line to 7.3.6. It enables PMAU0102
+GPIOs on Nord without changing any other PMIC.
+
+Verification:
+- [Phase 1] `git show -s --format=fuller 1cc8b87bd971`: subject, SOBs,
+  Link, no Fixes/Reported-by/Cc: stable
+- [Phase 2] Diff is one line in `pmic_gpio_of_match`; probe uses
+  `(uintptr_t) device_get_match_data()` as `npins` (line 1114)
+- [Phase 2] `git apply --check` of the lore driver diff: APPLY_OK
+- [Phase 3] `git blame -L 1278,1290`: neighbors from 2021 and 2024;
+  PMG1110/PMCX0102 ID commits already in HEAD
+- [Phase 3] `git merge-base --is-ancestor bb6ea5ae0b278 HEAD`: PMAU0102
+  regulator support is in this tree
+- [Phase 3] `git log --author='Dhruvin Rajpura' -- drivers/pinctrl`: no
+  prior commits; Shawn Guo has prior qcom pinctrl commits including Nord
+- [Phase 4] `b4 mbox` of `20260830042939.144376-3-...`: 6-message
+  thread, series 2/2, Krzysztof Acked-by on the binding, Bartosz
+  "Applied" both
+- [Phase 4] lore.kernel.org/stable/?q=pmau0102: no matches
+- [Phase 5] Grep: `pmic_gpio_of_match` used only by the platform driver
+  and `MODULE_DEVICE_TABLE`; no `qcom,spmi-gpio` fallback in the driver
+- [Phase 5] Grep of `arch/arm64/boot/dts/qcom`: no `pmau0102` and no
+  nord DTS
+- [Phase 6] `git describe HEAD`: v7.3.6; Makefile
+  VERSION/PATCHLEVEL/SUBLEVEL 7.3.6
+- [Phase 6] `git merge-base --is-ancestor 1cc8b87bd971 HEAD`: exit 1,
+  not in this tree; `git name-rev`: `next-20260903`
+- [Phase 6] Diff of the driver vs the patch parent is only direction-
+  locking hunks near line 737; match table context matches
+- [Phase 7] `drivers/mfd/qcom-spmi-pmic.c` matches `qcom,spmi-pmic` with
+  `N_USIDS(1)`; `qcom,pmau0102` is absent from that table and from
+  `qcom,spmi-pmic.yaml`
+- [Phase 8] Failure mode is "GPIO node does not bind", confirmed by OF
+  match being the only way into `pmic_gpio_probe()`
+- UNVERIFIED: PMAU0102’s pin count of 12 was not checked against a
+  datasheet; it comes from the commit message and the binding patch
 
 **YES**
 
- drivers/gpio/gpio-siox.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/pinctrl/qcom/pinctrl-spmi-gpio.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpio/gpio-siox.c b/drivers/gpio/gpio-siox.c
-index 958034b9f3f33..d60680ace144d 100644
---- a/drivers/gpio/gpio-siox.c
-+++ b/drivers/gpio/gpio-siox.c
-@@ -148,11 +148,11 @@ static int gpio_siox_get(struct gpio_chip *chip, unsigned int offset)
- 	if (offset >= 12) {
- 		unsigned int bitpos = 19 - offset;
- 
--		ret = ddata->setdata[0] & (1 << bitpos);
-+		ret = !!(ddata->setdata[0] & (1 << bitpos));
- 	} else {
- 		unsigned int bitpos = 11 - offset;
- 
--		ret = ddata->getdata[bitpos / 8] & (1 << (bitpos % 8));
-+		ret = !!(ddata->getdata[bitpos / 8] & (1 << (bitpos % 8)));
- 	}
- 
- 	mutex_unlock(&ddata->lock);
+diff --git a/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c b/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c
+index 37c25bb0094a7..26dd9e22ff302 100644
+--- a/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c
++++ b/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c
+@@ -1285,6 +1285,7 @@ static const struct of_device_id pmic_gpio_of_match[] = {
+ 	{ .compatible = "qcom,pm8994-gpio", .data = (void *) 22 },
+ 	{ .compatible = "qcom,pm8998-gpio", .data = (void *) 26 },
+ 	{ .compatible = "qcom,pma8084-gpio", .data = (void *) 22 },
++	{ .compatible = "qcom,pmau0102-gpio", .data = (void *) 12 },
+ 	{ .compatible = "qcom,pmc8380-gpio", .data = (void *) 10 },
+ 	{ .compatible = "qcom,pmcx0102-gpio", .data = (void *)14 },
+ 	{ .compatible = "qcom,pmd8028-gpio", .data = (void *) 4 },
 -- 
 2.53.0
 
