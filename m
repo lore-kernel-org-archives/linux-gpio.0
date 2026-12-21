@@ -1,64 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873533;
-	b=HkOg7AWY9bbcm/JqMt2L/0/B7DjlSOI22rSCwd5FZrz4phJt3dEeTJLi5svM5suocfQS
-	 z4sTcKmxTfcBZDBFiedkpvFJRV1IKap7kKgf7M4zaouIpoSpQYH2kMaJlni4ZihIH8pJs
-	 I1vdBM/Cqdv4vlZNBwN+VZ56FXLzh2tHt2QDKOnWywUk4XddWatlS4mPgTd/A3t8nVmE/
-	 Q+VGcc1aHIo6tsyOmLJTnE7VdgxE1Fuf6rTtpLmOeTP8QD66MhwxpSi3vIomX5Wg/Casa
-	 5YdIsmEys8eGj5LA+N9250AciHV/VhC0Y7hKBFfpcqWkyyAREgoSqBd/tu6CW+qFmkQ==
+	t=1797873734;
+	b=iZe/hRq224QRhpvfRsQdOPOmBsUe7nyf1+zpdu9RPt2/Us66VfkSjHu83R/m/XVqcBcT
+	 vFltNgj60TnRbl/5WO2qxWGuRdFz8VfykXj7/h1CpWGaAuJRFtRxIxHgwYHunDst+4sZb
+	 q6ZbE1LYAm0bv5SEzS2x8EKw8Mj9uEczsFzp0FqbENerQlhidQoE/wgSGmzKQ7GZJiheL
+	 IPe/haWDb33wbsgU02FslbTat4a1NQlxrluIOb5A8eGr7s9nc9HwfFHkiTQU9gp20do9O
+	 lf7oqTlTUfJYVupL+cvbSFv0fRE51MEer39q5I24Uk3i2Fn9gLIcn69pCDrUhKMn66g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873533;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=3k3ebXdKDYPBcATzt8q9vJcLeUHNk/SfCQlWd7cdzZ4=;
-	b=2UAWtI0Td+R6Ksu71HjpxpmLGhSsqY4xb5CaPytpPAR/Ta6Gd4M7duWUng9VWAMmNbak
-	 96HnJ0lMTr5hdccBX6QUfHPRn83xYG03Y68KT/xRuWgLlX58mhN4iYIs+iZfN3WeqyMXU
-	 Z0uYeYabU8Ockm3f23UocOJ7aYRh3SmJewlnQdoCpdExRfA4rcOltpNm3hTqMbB8ydjtt
-	 6FBve8dhyH2+A8JJ7JWVKhYMrnrOFf6uCa6yZdq/Cu7DnSo3+B3789p6HkLS4TvfAn6pf
-	 y6u1wHEe7J6h42ZBz0hS49eU1iD32xS9Lw65CDQ6YtdrPIBd0NyqQjobVgWjhwS667w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873734;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=F4YJerAb2m9BN6COQQ6IlHRwqv92Sy9TYfHpNgy1I44=;
+	b=i6C7Hy5//YOYW+MfukMP+BCWXzY+AKSaf+8HhBrYUPtS/zYgpaE69gAloO16cfoNEahS
+	 f8/uhw2T/Euk/tizTw7yQxo4vetdBB1gn5hcxUO3OzKBGlwegxnEfAvaXNDkqFdNx5B4v
+	 tmJfH93zarDGlOA9iSkFGO0a/LyI++Nb/Nq3xbXtuZGitCYK8IGmKmddFUJJfV6BXbeRL
+	 l7wsDN/FyXAQBxuNIBHwDBwWZbmdvQwlxy82Ly+OXI7+iiDlvijM6L6dBnnAuzgf+6uwI
+	 xxRk/3iakjiNLHaA2NJQDPS68Eek+V5ODRQiQkIWgQaJnSaCqcAphVeq6eQ+Zzk81mA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RVufkQuQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="ma8qE8+/";
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D1946075424;
-	Mon, 21 Dec 2026 17:18:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 886F5606A636;
+	Mon, 21 Dec 2026 17:22:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 886F5606A636
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RVufkQuQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B18CD1F000E7;
-	Mon, 21 Dec 2026 17:18:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873533;
-	bh=3k3ebXdKDYPBcATzt8q9vJcLeUHNk/SfCQlWd7cdzZ4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RVufkQuQQwRPPGO0qoexHH/QzFdAuKk4bqd951T42bBV75+XkafmVjgxSp5WByisn
-	 5RsKQ7PfHvfQ1yvStsEnP/B8YQHxA64nY8VGzoKVsV4DHOYOz9PQXnEqYIT45cZ93w
-	 1lm0VYeUJqdn/mizjPKXByZZPgWatg3m/t4uVBicn7qLjkRJsvz/6Tl8VAAq6bamAp
-	 nYZqVpD/oAGZ36IngewHTpxwkzOnx6W6PQfWncRQkApKlIEfEy7IpUI535QaVT18Gz
-	 kQ/1LjRbGKVU0m9mDyI6QhHhFXc0hk52TO24363oPmVc7bx+2drW0+4I7AoFjH5WAQ
-	 8nP/0S+8dOQqQ==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Dhruvin Rajpura <drajpura@qti.qualcomm.com>,
-	Shawn Guo <shengchao.guo@oss.qualcomm.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Sasha Levin <sashal@kernel.org>,
-	andersson@kernel.org,
-	agross@kernel.org,
-	linus.walleij@linaro.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] pinctrl: qcom: spmi-gpio: Add PMAU0102 GPIO support
-Date: Mon, 21 Dec 2026 11:51:36 -0500
-Message-ID: <20261221171316.1184659-181-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ma8qE8+/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797873734; x=1829409734;
+  h=message-id:subject:from:to:cc:date:in-reply-to:
+   references:content-transfer-encoding:mime-version;
+  bh=F4YJerAb2m9BN6COQQ6IlHRwqv92Sy9TYfHpNgy1I44=;
+  b=ma8qE8+/8/u4OjaRfUCZk25RjtZQBk8KhHZ9iBgHKhQv0aLBMBhnVO0B
+   cUwOWY0nnUo4/v10bAn6o2iD6VZjsIlHQYtKurl7KokjVKL7Q+nbXUa7r
+   MHLbUymP+UIdrGpVximwwprZOQYLef6FyU2d3xIx9/FhnVelO5plpbDR7
+   Q419yF0s3ZLL7XXAR+ebypP2byrZwbLaUEpVrevh9O7AnKmAVEYrXcqlz
+   mc4xFI5uJkGXx/TqAYtfbZhPTiR0+MGR5hGx8ov3GojFV2/tYLUBXKpis
+   tSOHpdbR3cIIPddgjehDBdjZkqeBEReAFWHmiLusQG3qrDwTabGEvK5J7
+   w==;
+X-CSE-ConnectionGUID: UyePZZIbTy+20FaQrGQhqw==
+X-CSE-MsgGUID: RgEa4uH8RgmI9wQoz0/ISw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6870661"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="6870661"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 09:22:13 -0800
+X-CSE-ConnectionGUID: mEkE52d6T/Gh4vqCvVPSvQ==
+X-CSE-MsgGUID: yK3k9kuESOO+qliaWujjPQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="18690366"
+Received: from ettammin-mobl3.ger.corp.intel.com ([10.245.245.197])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 09:22:10 -0800
+Message-ID: <89d15fb1644725ab1fd6d1b1dbe007ec013ae476.camel@linux.intel.com>
+Subject: Re: [BUG] ACPI: Persistent GPE 0x6F interrupt storm on ASUS N6506MJ
+ (Meteor Lake), two pending GPIO SCI sources
+From: Alan Borzeszkowski <alan.borzeszkowski@linux.intel.com>
+To: Theodore Winterbottom <TheodoreWinterbottom20661@outlook.com>, Andy
+ Shevchenko <andriy.shevchenko@intel.com>
+Cc: Andy Shevchenko <andy.shevchenko@gmail.com>,
+ "linux-acpi@vger.kernel.org"	 <linux-acpi@vger.kernel.org>,
+ "linux-gpio@vger.kernel.org"	 <linux-gpio@vger.kernel.org>,
+ "rafael@kernel.org" <rafael@kernel.org>,  "lenb@kernel.org"	
+ <lenb@kernel.org>, "mika.westerberg@linux.intel.com"	
+ <mika.westerberg@linux.intel.com>, "andy@kernel.org" <andy@kernel.org>
+Date: Mon, 21 Dec 2026 18:22:07 +0100
+In-Reply-To: <BY5PR12MB5511761EB0252A5BE1F41448F95D2@BY5PR12MB5511.namprd12.prod.outlook.com>
+References:
+	 	<BY5PR12MB5511DCDA81590EB57E7F9F40F9512@BY5PR12MB5511.namprd12.prod.outlook.com>
+						 <ax6sDfTWg6xmFj29@ashevche-desk.local>
+						 <CAHp75VdUwPzTNmL7_+7JxZzuMi1WS+0RcPti0Yjm9eg75aHr7Q@mail.gmail.com>
+						 <BY5PR12MB551130360898CD468C689067F9502@BY5PR12MB5511.namprd12.prod.outlook.com>
+						 <ax_ff6gjLQy88GgA@ashevche-desk.local>
+						 <BY5PR12MB55111AE82D3AA69EB7ACBA72F9502@BY5PR12MB5511.namprd12.prod.outlook.com>
+						 <BY5PR12MB5511B1195A42117233A2CBAEF95F2@BY5PR12MB5511.namprd12.prod.outlook.com>
+		 <665a283a5516217a16ece64849aa05908e276d12.camel@linux.intel.com>
+		 <BY5PR12MB5511761EB0252A5BE1F41448F95D2@BY5PR12MB5511.namprd12.prod.outlook.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -68,311 +97,159 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-From: Dhruvin Rajpura <drajpura@qti.qualcomm.com>
+Hi Theodore,
 
-[ Upstream commit 1cc8b87bd9719f5c496d27a1b4d2892947ba70d5 ]
+Thanks for uploading.
 
-Add support for the PMAU0102 PMIC GPIO block, which has 12 GPIOs,
-used on Nord platform.
+This dump pretty much confirms its firmware issue. To sum up:
+1. RP12 (the dGPU slot) has specified GPE 0x6F in its _PRW() method,
+yet this GPE has nothing to service RP12 wake - see _L6F in 'dsdt.dsl'.
+2. Two pads, GPP_B_20 and GPP_D_23 linked to GPE 0x6F, are constantly
+asserted but nothing can service them (_L6F method again). They cause
+interrupt storm once corresponding GPE is enabled by the OS.
 
-Signed-off-by: Dhruvin Rajpura <drajpura@qti.qualcomm.com>
-Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260830042939.144376-3-shengchao.guo@oss.qualcomm.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
+I found more related issues, three of them on N6506 laptop family:
+https://discussion.fedoraproject.org/t/nvidia-gpu-not-detected-on-laptop-fe=
+dora-42-dmesg-shows-nvrm-no-nvidia-gpu-found/154696/19
+https://bugzilla.kernel.org/show_bug.cgi?id=3D221668
+https://discussion.fedoraproject.org/t/vivobook-pro-15-oled-issues-with-sle=
+ep-on-fedora-41-and-40/133875/9
+https://bugs.launchpad.net/ubuntu/+source/linux/+bug/2126636
 
-LLM Generated explanations, may be completely bogus:
+But, to be fair, I don't see vendor stating Linux support for these
+laptops. IMO, a proper fix belongs in the firmware itself but its up to
+OEM.
 
-The PMAU0102 change is a one-line OF compatible added to the existing
-SPMI PMIC GPIO driver. It should be backported to this 7.3.6 tree.
+As a workaround, I recommend adding 'acpi_mask_gpe=3D0x6F' kernel
+parameter and disabling RP12 wakeup, so interrupt storm and instant
+s2idle resume respectively no longer appear.
+Given your config, side-effects are unlikely but something might break.
 
-## Phase 1: Commit message forensics
+Thanks,
+Alan
 
-**Step 1.1:** Record: [pinctrl: qcom: spmi-gpio] [Add] [PMAU0102 GPIO
-support — 12 GPIOs on the Nord platform].
-
-**Step 1.2:** Tags on `1cc8b87bd9719f5c496d27a1b4d2892947ba70d5`:
-
-- Signed-off-by: Dhruvin Rajpura `<drajpura@qti.qualcomm.com>` (author)
-- Signed-off-by: Shawn Guo `<shengchao.guo@oss.qualcomm.com>`
-- Link: `https://patch.msgid.link/20260830042939.144376-3-
-  shengchao.guo@oss.qualcomm.com`
-- Signed-off-by: Bartosz Golaszewski
-  `<bartosz.golaszewski@oss.qualcomm.com>` (pinctrl maintainer,
-  committer)
-
-No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Acked-by:, or Cc:
-stable on this commit. The `-3` message id is the third mail in the
-thread (cover, binding, driver), and the series itself is two patches.
-
-**Step 1.3:** Record: The PMAU0102 PMIC GPIO block has 12 GPIOs and is
-used on Nord. Without this compatible, a node with `qcom,pmau0102-gpio`
-does not bind, so those pins never register. No crash, version range, or
-stack trace is described. The cover letter states the block uses the
-existing SPMI PMIC GPIO programming model, so the change is a new
-compatible plus pin count.
-
-**Step 1.4:** Record: This is hardware enablement, not a hidden bugfix.
-It matches the device-ID exception in `Documentation/process/stable-
-kernel-rules.rst` ("fix a real bug … or just add a device ID").
-
-## Phase 2: Diff analysis
-
-**Step 2.1:** Record: `drivers/pinctrl/qcom/pinctrl-spmi-gpio.c`, +1/−0.
-Function touched: `pmic_gpio_of_match[]` only. Scope: single-file, one
-table entry.
-
-**Step 2.2:** Record: Before, the OF table has no `qcom,pmau0102-gpio`,
-so probe never runs for that node. After, the entry supplies match data
-`12`, which `pmic_gpio_probe()` uses as `npins` via
-`device_get_match_data()`. Only the probe path for that compatible
-changes. Existing PMICs are unchanged.
-
-**Step 2.3:** Record: [Hardware ID / OF compatible] [`.data` is only the
-GPIO count, the same pattern as `qcom,pm8550-gpio` and `qcom,pmm8654au-
-gpio`. No new registers, quirks, or subtypes.]
-
-**Step 2.4:** Record: Obviously correct and minimal. Regression risk is
-limited to a wrong pin count on this new compatible. Other match entries
-are untouched. No new API, module parameter, or locking change. `git
-apply --check` against this tree succeeded.
-
-## Phase 3: Git history
-
-**Step 3.1:** Record: The insertion sits between `qcom,pma8084-gpio`
-(`4afc2a0c62a372`, 2021) and `qcom,pmc8380-gpio` (`db43edf669eafc`,
-2024). The driver file starts at `eadff3024472f`. The same one-line
-pattern is already in this tree for PMG1110 (`8a762912365d4e`), PM8010
-(`bdb939247b269`), and PMCX0102/PMH01xx/PMK8850 (`120b6d1a22ee46`).
-
-**Step 3.2:** Record: No Fixes: tag. Nothing to follow.
-
-**Step 3.3:** Record: Recent history of this file is direction-handling
-and more PMIC IDs (`19fc4240358be` and the ID commits above). Those
-edits are around `pmic_gpio_get_direction()` / direction in/out, not the
-match table. The driver patch does not depend on them. The series mate
-is only the DT binding (`25f42a33ecf9`), which is documentation.
-
-**Step 3.4:** Record: No earlier pinctrl commits by Dhruvin Rajpura in
-this tree. Shawn Guo has prior Qualcomm pinctrl work here, including
-`pinctrl: qcom: nord`. Bartosz Golaszewski committed it as the pinctrl
-maintainer.
-
-**Step 3.5:** Record: No prerequisite code. `pmic_gpio_probe()` already
-consumes match data as a pin count (`drivers/pinctrl/qcom/pinctrl-spmi-
-gpio.c` line 1114). The patch applies standalone. The binding patch is
-not required for the driver to bind.
-
-PMAU0102 regulators are already in this tree: `bb6ea5ae0b278`
-(`regulator: rpmh-regulator: Add RPMH regulator support for Nord`,
-2026-04-28), `qcom,pmau0102-rpmh-regulators` in `drivers/regulator/qcom-
-rpmh-regulator.c` and the regulator binding.
-
-## Phase 4: Mailing list
-
-**Step 4.1:** Record: Thread `https://lore.kernel.org/all/20260830042939
-.144376-1-shengchao.guo@oss.qualcomm.com/` (saved via `b4 mbox`). Cover:
-"support amounts to documenting and registering a new compatible
-string." Series is v1 only, two patches. Krzysztof Kozlowski Acked-by
-the binding. Bartosz applied both on 2026-09-02 (`1cc8b87bd971` driver,
-`25f42a33ecf9` binding). No NAK and no request for a new revision. No
-Cc: stable suggestion.
-
-An automated review on the binding asked whether `qcom,pmau0102` should
-also be added to `Documentation/devicetree/bindings/mfd/qcom,spmi-
-pmic.yaml`. That is schema coverage for the parent node.
-`drivers/mfd/qcom-spmi-pmic.c` already matches the `qcom,spmi-pmic`
-fallback (`N_USIDS(1)`), which is how this PMIC’s regulators are already
-described.
-
-**Step 4.2:** Record: To Bartosz Golaszewski. Cc: Bjorn Andersson, Linus
-Walleij, Rob Herring, Krzysztof Kozlowski, Conor Dooley, Manivannan
-Sadhasivam, linux-arm-msm, linux-gpio, devicetree. Binding maintainer
-acked patch 1/2; pinctrl maintainer applied both.
-
-**Step 4.3:** Record: No bug report, syzbot, or user crash. The "report"
-is new-PMIC enablement for Nord.
-
-**Step 4.4:** Record: Patch 1/2 adds `qcom,pmau0102-gpio` to `qcom,pmic-
-gpio.yaml` (compatible enum, 12-GPIO `gpio-line-names` group, and the
-gpio1–gpio12 note). Patch 2/2 is this driver line. Runtime needs only
-patch 2/2. The binding is schema/documentation and is also absent from
-this tree.
-
-**Step 4.5:** Record: `https://lore.kernel.org/stable/?q=pmau0102`
-returned no hits.
-
-## Phase 5: Code semantics
-
-**Step 5.1:** Record: `pmic_gpio_of_match` modified. `pmic_gpio_probe`
-is the consumer and is not edited.
-
-**Step 5.2:** Record: `pmic_gpio_of_match` is referenced only as
-`.of_match_table` and `MODULE_DEVICE_TABLE(of, ...)`. The platform core
-calls `pmic_gpio_probe()` when the compatible matches. Not an interrupt
-or syscall path.
-
-**Step 5.3:** Record: Probe reads `reg`, takes `npins` from match data,
-allocates pin descriptors and pads, and registers a gpiochip of that
-size. Parent SPMI USID comes from `dev->parent`. No per-PMIC register
-quirk is selected from the table.
-
-**Step 5.4:** Record: Reachable only when firmware/DT contains
-`qcom,pmau0102-gpio`. No in-tree DTS under `arch/arm64/boot/dts/qcom`
-names Nord or `pmau0102`. Users of an out-of-tree or later Nord DT hit
-this path. Unprivileged users cannot trigger it.
-
-**Step 5.5:** Record: The file is a long list of the same `{
-.compatible, .data = ngpios }` entries, including several with 12 GPIOs.
-This commit follows that pattern. The driver does not match a generic
-`qcom,spmi-gpio` fallback, so the specific compatible is what binds the
-device.
-
-## Phase 6: This tree
-
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`,
-`PATCHLEVEL=3`, `SUBLEVEL=6`). `drivers/pinctrl/qcom/pinctrl-spmi-
-gpio.c` and `pmic_gpio_of_match` are present. `qcom,pmau0102-gpio` is
-absent. `git merge-base --is-ancestor 1cc8b87bd971 HEAD` is false (exit
-1). The commit is in `next-20260903` and not in 7.3.6. v7.3 was tagged
-2026-10-18; v7.3.6 on 2026-11-23. The missing ID is the gap this
-backport fills.
-
-**Step 6.2:** Record: Clean apply. The only difference between the patch
-parent’s copy of the file and HEAD is the direction get/set locking
-added in 7.3 (`19fc4240358be`, about 29 lines around line 737). The
-match-table context is identical, and `git apply --check` succeeded.
-
-**Step 6.3:** Record: No earlier `pmau0102` GPIO entry and no alternate
-fix in this file. Regulator support for the same PMIC is already
-present.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** Record: [pinctrl / Qualcomm SPMI PMIC GPIO] [IMPORTANT for
-Nord and other Qualcomm boards that use this driver; PERIPHERAL relative
-to the whole kernel. The driver itself is shared by every PMIC in the
-table.]
-
-**Step 7.2:** Record: Active. Multiple PMIC IDs and a direction-locking
-fix landed in 2025–2026 and are in this tree.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Record: Driver-specific and platform-specific. Affects
-Nord boards whose DT uses `qcom,pmau0102-gpio`. Every other PMIC GPIO
-user is unaffected. Nord clocks, mailbox, and PMAU0102 regulators are
-already in 7.3; the GPIO block is the missing piece.
-
-**Step 8.2:** Record: Trigger is probe of that compatible. It does not
-happen on other hardware. An unprivileged user cannot trigger it.
-
-**Step 8.3:** Record: Without the entry the GPIO provider does not bind,
-so Nord PMIC GPIOs stay unavailable (no oops). With a wrong count, only
-this new device would expose the wrong number of pins. Severity for
-stable is the device-ID class: hardware does not work until the ID is
-present. Not a crash, leak, or corruption fix.
-
-**Step 8.4:** Record: Benefit is real for Nord on 7.3, where the rest of
-this PMIC’s regulator support already exists. Risk is one line in a
-match table, no shared behavior change. Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1:** For: one-line ID in a driver that already exists; pin
-count only; same pattern as IDs already shipped in 7.3; maintainer
-applied it; binding maintainer acked the sibling doc patch; cover letter
-states register compatibility; regulators for this PMIC are already in
-this tree; patch applies cleanly; stable rules explicitly allow device
-IDs.
-
-Against: not a crash or corruption fix; no in-tree board DTS uses the
-compatible yet; the YAML binding and the parent `qcom,pmau0102` MFD
-schema entry are separate and still absent (schema only; probe uses the
-`qcom,spmi-pmic` fallback).
-
-Unresolved: the electrical pin count 12 is taken from the Qualcomm
-author and the binding text; it is not independently verified from a
-datasheet.
-
-**Step 9.2:**
-
-1. Obviously correct and tested? PASS — one table entry, maintainer
-   applied, context matches this file.
-2. Fixes a real bug that affects users? PASS — stable rules treat a new
-   device ID as sufficient; Nord GPIO does not probe without it.
-3. Important issue? PASS — device-ID enablement for a PMIC whose
-   regulators are already in this tree. Not a CRITICAL oops.
-4. Small and contained? PASS — +1 line, one file.
-5. No new features or APIs? PASS — no new ABI; new compatible on an
-   existing driver.
-6. Applies to this tree? PASS — `git apply --check` succeeded.
-
-**Step 9.3:** Record: Device ID addition (OF compatible) to an existing
-driver. The sibling YAML update is a DT binding documentation addition
-and is not part of this commit.
-
-**Step 9.4:** Backport the driver line to 7.3.6. It enables PMAU0102
-GPIOs on Nord without changing any other PMIC.
-
-Verification:
-- [Phase 1] `git show -s --format=fuller 1cc8b87bd971`: subject, SOBs,
-  Link, no Fixes/Reported-by/Cc: stable
-- [Phase 2] Diff is one line in `pmic_gpio_of_match`; probe uses
-  `(uintptr_t) device_get_match_data()` as `npins` (line 1114)
-- [Phase 2] `git apply --check` of the lore driver diff: APPLY_OK
-- [Phase 3] `git blame -L 1278,1290`: neighbors from 2021 and 2024;
-  PMG1110/PMCX0102 ID commits already in HEAD
-- [Phase 3] `git merge-base --is-ancestor bb6ea5ae0b278 HEAD`: PMAU0102
-  regulator support is in this tree
-- [Phase 3] `git log --author='Dhruvin Rajpura' -- drivers/pinctrl`: no
-  prior commits; Shawn Guo has prior qcom pinctrl commits including Nord
-- [Phase 4] `b4 mbox` of `20260830042939.144376-3-...`: 6-message
-  thread, series 2/2, Krzysztof Acked-by on the binding, Bartosz
-  "Applied" both
-- [Phase 4] lore.kernel.org/stable/?q=pmau0102: no matches
-- [Phase 5] Grep: `pmic_gpio_of_match` used only by the platform driver
-  and `MODULE_DEVICE_TABLE`; no `qcom,spmi-gpio` fallback in the driver
-- [Phase 5] Grep of `arch/arm64/boot/dts/qcom`: no `pmau0102` and no
-  nord DTS
-- [Phase 6] `git describe HEAD`: v7.3.6; Makefile
-  VERSION/PATCHLEVEL/SUBLEVEL 7.3.6
-- [Phase 6] `git merge-base --is-ancestor 1cc8b87bd971 HEAD`: exit 1,
-  not in this tree; `git name-rev`: `next-20260903`
-- [Phase 6] Diff of the driver vs the patch parent is only direction-
-  locking hunks near line 737; match table context matches
-- [Phase 7] `drivers/mfd/qcom-spmi-pmic.c` matches `qcom,spmi-pmic` with
-  `N_USIDS(1)`; `qcom,pmau0102` is absent from that table and from
-  `qcom,spmi-pmic.yaml`
-- [Phase 8] Failure mode is "GPIO node does not bind", confirmed by OF
-  match being the only way into `pmic_gpio_probe()`
-- UNVERIFIED: PMAU0102’s pin count of 12 was not checked against a
-  datasheet; it comes from the commit message and the binding patch
-
-**YES**
-
- drivers/pinctrl/qcom/pinctrl-spmi-gpio.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c b/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c
-index 37c25bb0094a7..26dd9e22ff302 100644
---- a/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c
-+++ b/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c
-@@ -1285,6 +1285,7 @@ static const struct of_device_id pmic_gpio_of_match[] = {
- 	{ .compatible = "qcom,pm8994-gpio", .data = (void *) 22 },
- 	{ .compatible = "qcom,pm8998-gpio", .data = (void *) 26 },
- 	{ .compatible = "qcom,pma8084-gpio", .data = (void *) 22 },
-+	{ .compatible = "qcom,pmau0102-gpio", .data = (void *) 12 },
- 	{ .compatible = "qcom,pmc8380-gpio", .data = (void *) 10 },
- 	{ .compatible = "qcom,pmcx0102-gpio", .data = (void *)14 },
- 	{ .compatible = "qcom,pmd8028-gpio", .data = (void *) 4 },
--- 
-2.53.0
-
+On Thu, 2026-12-17 at 20:44 +0000, Theodore Winterbottom wrote:
+> Hi Alan,
+>=20
+> Thank you for reviewing the findings and providing your
+> interpretation.
+>=20
+> Your explanation regarding the underlying GPIO sources remaining
+> pending while the aggregate GPE status is cleared is consistent with
+> my experimental observations.
+>=20
+> I have uploaded the requested ACPI dump to the openSUSE Bugzilla
+> report:
+>=20
+> https://bugzilla.suse.com/show_bug.cgi?id=3D1295382
+>=20
+> The dump contains 48 tables, including the DSDT and all 25 collected
+> SSDTs. Only the MSDM table was excluded for privacy. All applicable
+> table checksums have been verified.
+>=20
+> ASUS Executive Care has also agreed to consult its R&D team regarding
+> the physical GPIO assignments and intended firmware configuration. I
+> have submitted the relevant technical questions.
+>=20
+> Thank you for pointing me toward NVIDIA issue #905. I would be happy
+> to test any relevant patches or perform additional diagnostics
+> following your review of the ACPI tables.
+>=20
+> Best regards,
+> Theodore Winterbottom
+>=20
+> ________________________________________
+> From: Alan Borzeszkowski <alan.borzeszkowski@linux.intel.com>
+> Sent: Thursday, December 17, 2026 13:48
+> To: Theodore Winterbottom; Andy Shevchenko
+> Cc: Andy Shevchenko; linux-acpi@vger.kernel.org;
+> linux-gpio@vger.kernel.org; rafael@kernel.org; lenb@kernel.org;
+> mika.westerberg@linux.intel.com; andy@kernel.org
+> Subject: Re: [BUG] ACPI: Persistent GPE 0x6F interrupt storm on ASUS
+> N6506MJ (Meteor Lake), two pending GPIO SCI sources
+>=20
+> Hi Theodore,
+>=20
+> Thank you for the extensive report, this really helps in diagnosing
+> issues.
+>=20
+> Based on your evidence, it looks like wrong firmware configuration,
+> at
+> least for Linux. The GPP_B_20, GPP_D_23 pads are always pending and
+> look like they belong in tier-2 GPEs, so they end up triggering SCI
+> once the 0x6F GPE is enabled but firmware offers essentially empty
+> control method (_L06F). This causes interrupt storm because pads are
+> not really serviced and OS only clears the 'aggregate' GPE status.
+>=20
+> The runtime-suspend of RP12 only triggers this storm because kernel
+> enables specified 0x6F GPE during transition.
+>=20
+> This begs the question if 0x6F GPE should be enabled at all, or is
+> the
+> proper control method missing. Checking Windows behavior would give
+> us
+> another perspective, although I'm inclined to think its not an issue
+> there.
+>=20
+> Also I found related issue but on Lenovo laptops. Might be worth a
+> look:
+> https://github.com/NVIDIA/open-gpu-kernel-modules/issues/905
+>=20
+> Regardless of the cause, I would like to look into ACPI tables. Can
+> you
+> provide full ACPI dump?
+>=20
+>=20
+> On Tue, 2026-12-15 at 10:59 +0000, Theodore Winterbottom wrote:
+> > Hi Andy and Alan,
+> >=20
+> > I have some additional experimental results to share following
+> > Andy's
+> > suggestions.
+>=20
+> [...]
+>=20
+> >=20
+> > **5. Questions and further investigation**
+> >=20
+> > Alan, I would particularly appreciate your perspective on the
+> > following:
+> >=20
+> > - What would be the preferred method of directly identifying the
+> > GPE
+> > responsible for the non-EC ACPI wakeup during s2idle?
+>=20
+> Usually checking /sys/firmware/acpi/interrupts is enough. But I think
+> your test already proves its 0x6F. If I understand correctly,
+> disabling
+> RP12 wakeup makes 0x6F GPE EN bit not set during suspend which
+> prevents
+> instant resume, regardless of pads config.
+>=20
+> > - Could the shared GPE mapping between GPP_B_20, GPP_D_22 and
+> > GPP_D_23 explain why enabling RP12 system wakeup results in
+> > immediate
+> > resume?
+>=20
+> yes as above
+>=20
+> > - Given that selectively disabling the GPE routing of GPP_B_20 and
+> > GPP_D_23 eliminates the runtime interrupt storm while retaining
+> > GPP_D_22, would a platform-specific workaround be appropriate, or
+> > should this be handled differently?
+>=20
+> I would check with ASUS folks first. And check behavior on Windows.
+>=20
+> > - Are there additional ACPI or PMC diagnostics that would help
+> > distinguish the remaining S0ix failure from the GPE-related
+> > problems?
+>=20
+> The S0ix issue you mention is unrelated IMO. I would investigate it
+> separately.
+>=20
+> [...]
+> >=20
+>=20
+> Thanks,
+> Alan
