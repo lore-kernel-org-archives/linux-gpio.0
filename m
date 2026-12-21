@@ -1,109 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797872968;
-	b=CpqiEjV66bB1uhbE3sPfvxsYw+aXPyUDL6TLQt/vJvdxWWi0m/ihGbn/YBmEhX7j675F
-	 NXTq5B7Sim7ASXZkPmRDDEaqew2lA5CVwArl2Zpw0DEXCzOz50ohWk3RKxnPxkfbECKkT
-	 NzuhkY5s+I6zwHwiPVTS5+oVThDRoGD3F/+svEiueeXw5FM1YtKZde8FqyvLJY0cMc7eS
-	 IxS/HvVXsYH4dK8+xYXhsKgKE7jsdhc5i0Ng13qm5IEEYDLCqog8BLH5tv2LoKHevSOhW
-	 2xKdIX1Mq14f+IA50QtCk8I6bEsnN8sNGJCI2OCncYAJgLHBv4L3KbMeHuB1mxbYsNg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797872968;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=3GJDsKJWnihcUnvC+HjhkE5GrxlxEkIvdR8SLg/QOC0=;
-	b=0tc0kbi8LmlCwC/yK47dugYuLAXnNixvY/wlsmGhTN7X/V0oBaT85Zk8NaPkGwIrdB77
-	 0v7sLaxtfaqGePwFE9aUP9b137o0q0UhLVsifcHvj2hptm7WPT45kE3DgWcsdrji1qivU
-	 SLDn5mPk7HIhJMg9xR9uGdFONhIfJWWvEh4kCo5oz+D0vp+U5eqZd32ePxt82ocpMYM89
-	 ETtDXmy7x1PsJH1PNHA0RZv0K+8yJ8dqOiNJ1Hgk1WZwWdZuWk60y8tt6GcfWS16QRtTD
-	 sFnnuz7ClgfPE3opPnvReG0jVnyuZWRDJVsFz8kauIY7nBWhyCiKv+ZqnJZo2TympdA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=FEGL3xQM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.54
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010054.outbound.protection.outlook.com [52.101.56.54])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797873397;
+	b=RCVsytHrySbNQht+O/GFqPQASD46Wc5hJi6o7rcBxLV2GNCojdMcjDbzkb+JxuKuDMIN
+	 PHbEaP7DSi+v+klNdt38H9BUj2AJ9+mA4LsY54NpveHABTAxTeG5XAILreuOFDOijJx3u
+	 gasn9V2KWO2ddbQqQ02B2CFga2IvRNlzW/whZ0W9hhiMCpjdMLXW/HNVn3dD/op2sO64S
+	 0oM6SZ2uso24YfV7KHKxY2e7o/nj3T17n34Y0iN87VrwN6cbY2/qOrgva+/WAWnqJfj4+
+	 jkeBvrtjBRNqsFbElvgyqrkntfSO+YtozMLVte1hFxz35AYTo1l4VcuKfQ3hiaqMEVg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873397;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=X31cmGInE6NE1+cncavSvAMviYN9wiezp4M8PRH8O2U=;
+	b=LodkxQOpAI1wCVlh/cRB1OwJgNQTzObrGryxgvbxNOZQrlw49P9ZYgFYG/qNkdeB24EV
+	 VaZVBYl2P03kanvpRYWk32yioruV+iSuwN/dvRG+ig10JLF0G27T70GNRWHU2SFQfBL34
+	 jOwp1Wez3qm2dlzxPpOn2SBCli0BgHHZGTL4JFFSBGEOkRDpFpn/9rc2hh1kWStjkWbkd
+	 OeyZQxXbhtSXMbZxqiWrwRMErypXtBO5ysxMdftoElJhQy3soo1rQa5K8fTqZ+crGjynw
+	 yyLHpyhQeVjB+9HOEEYDiMel+U7UsPzG99oeF51xR79X9DrfSE94hXItvUor4A6rWrw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fib2mRPh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CA07606A31A;
-	Mon, 21 Dec 2026 17:09:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CA07606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D1DC606A653;
+	Mon, 21 Dec 2026 17:16:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=FEGL3xQM
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=MG0Fjq/QrpCMxhpaDa/5dbnmtlhASfW6BLCLhAbJ3gN8rGhTt52chCDLn0EsEWHDm4UcXjtMI/93joiSHm5zvI1h+NjojZNuy7PIlpjhofDZk29+TlvYe+lvUy8JfSPXJNY439HpPp6gwl+iCsMLp+9wOMMnpyRhES5jnJjPingSlHir2nksDlBqmGFbaGKOKNHmnAz9sYUnSXTQYgd6I51ekDj6Pv3ngoBgOXCf4qeRd6+tDVeFnYBzC+y1Eu6odN6Pp95+xIp9hxosb/Arj7RqKpBNiW9OmuGZvvpTcA/d2l9u+IjI582AlSzkcC+iiytZfKN90bC6mGFu2DJZAA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=3GJDsKJWnihcUnvC+HjhkE5GrxlxEkIvdR8SLg/QOC0=;
- b=HobCgZpLcyvNJnOcwkJrg/p8OKU2lqsD20cHmcYjDWm5IgxCZIlkFd5QiT/MoFdjQzMxppP93WLR7FiUnZnOubBFAzbgSxp7R4UlAMC3V7MGWIUKfkz8tEaRcDgAOqlEiF8LLW/ttUoAJFLnfVxvTB0D4X2sIvZB+1SkXGvy2x4qkMD2R5Ojy0n0O5wsd4Q4GOW5wkIBCSbncRXVGCV/EPiZo3pHFV35ABo/8p1orxLgCLVQGNbeg56sI/FaAWrMLkWSYb7XXD4UTz1PEAPH3VMzCedwwC4tqw/dgIIv+jFK1raB9JmYjYe50qhQk3BPTsGmRmazkJrmDQRDhMPnAw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=3GJDsKJWnihcUnvC+HjhkE5GrxlxEkIvdR8SLg/QOC0=;
- b=FEGL3xQMhm1R+8MGbHEe8YzEUUXLf6A8oPTLi7SU3R1Qm6rlHlKDPaQf0RLHXeehSATo9rzXtSFnkpUSgsIf8p+QcGUlMauxdbwqhSbqBVjFmA1D9NbrBsoKMXjkbD6JLW4/4wH8uRCeBObZMIpwcf/vqttJHxtOaOnOU9zCVIdjXgTqnn3BKP3UqIOENUXEU4WCPZ6oi+nzHY7VESi1RneOnHIuxPXGuUZoRTg/F3M7N5tQO0JzCWoDSNHGBLU5UhtpfbwrlBpOE5tHuYSI4i7W/nw2oGg+jmwsqrF10AMgBZ90bzvhVGFTABV3fUPJeQWhh7iwW3U0Isq+CEXG9Q==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by SA3PR12MB7784.namprd12.prod.outlook.com
- (2603:10b6:806:317::20) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Mon, 21 Dec
- 2026 17:09:24 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 17:09:24 +0000
-Date: Mon, 21 Dec 2026 13:09:23 -0400
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: Johan Hovold <johan@kernel.org>, Tzung-Bi Shih <tzungbi@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fib2mRPh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3F1C1F000D9;
+	Mon, 21 Dec 2026 17:16:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797873397;
+	bh=X31cmGInE6NE1+cncavSvAMviYN9wiezp4M8PRH8O2U=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Fib2mRPhiK2OoT4lyxwpslqbnshEBRSPZ1C7Nc8oBV5HkL8Ty/ynJ0R9/kAcPP8RZ
+	 jDW5RN+cRXVKz05glJD/q/5Fl+nM+bOzxeO6sIwMY4RmE8E6PhCJ465enNzV144x33
+	 ANcK0y7saymN9LgxKIjmE+MQiFv+cMn0nWf1tfmR9IgqbDPVf1muTA5MdbFBEJDLNd
+	 IMkucqfQDpyO8heljjldy61z9BEEPImc/nFoJ9z/GDCsZd0SKnL746nITublnyRXOy
+	 tvyXOmVuRy4WJ0310v8xyaYPE4h83iLmOIWx19zhDyYKaTI9y1x0NB14ILvvEvmLT1
+	 nV8MHrx9xOybA==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Jiale Yao <yaojiale02@163.com>,
 	Linus Walleij <linusw@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Subject: Re: [PATCH v17 0/4] drivers/base: Introduce revocable
-Message-ID: <20261221170923.GG130723@nvidia.com>
-References: <ayK4mBvTmt5VJJNs@hovoldconsulting.com>
- <DNMBHA09SS7T.1X578I917BUGP@kernel.org>
- <ayOc2m3w74jJvnFE@hovoldconsulting.com>
- <DNN07AYM4ISL.2ME3GHN3LGTOC@kernel.org>
- <ayVBwFveJMcD--Ws@hovoldconsulting.com>
- <DNNYGXWNF2Z9.37L3UHLZ3NIUC@kernel.org>
- <ayVXqi8FBOhq6OvB@hovoldconsulting.com>
- <DNO0J0IX2G5W.186F5CEEXNFS7@kernel.org>
- <20261221145933.GB130723@nvidia.com>
- <DNQKLZW0FEC0.1PDDR4AUKJDUQ@kernel.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <DNQKLZW0FEC0.1PDDR4AUKJDUQ@kernel.org>
-X-ClientProxiedBy: YT4PR01CA0123.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:d5::26) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+	Sasha Levin <sashal@kernel.org>,
+	linus.walleij@linaro.org,
+	thierry.reding@gmail.com,
+	jonathanh@nvidia.com,
+	linux-gpio@vger.kernel.org,
+	linux-tegra@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.12] pinctrl: tegra: xusb: free maps on DT map failure
+Date: Mon, 21 Dec 2026 11:50:23 -0500
+Message-ID: <20261221171316.1184659-108-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -113,75 +67,311 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|SA3PR12MB7784:EE_
-X-MS-Office365-Filtering-Correlation-Id: 988f9a0b-4e21-4880-df6a-08df5f852970
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|56012099006|4143699003|11063799006|5023799004|18002099003|22082099003|261028144727099003|261026140227099003|261026121527099003|261022075727099003|261102123227099003|261022105027099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	1+8nBUSHB7En1HgXdQ8gf5wmIeOXh5PHrRx8+9CeWichQHzBrL267qK0RB7grCEjS1IqiMZqgSscvt7eRRGf8dkL5KlCmr3p7iVe3Gvs0xglACWiALsf5BHUglJm0OGGjBWufljK+yc/hNCUkLTZc9gJ6Vyc/osfmPrqd07vsI5XMTEUr3WwYhVMY9yR1jUxyg1nn4fi3rqWjARxn0TskCFavn8luWWjsctbJHuJmS71P4iBVBvblKXDhuT0Svuscl+gLINZtBXwCEpt6xqIe8ErKiXcc/FfpVpxg1s5zICy4DgevYwZ0PxG2VtjjvdiSxUAXO7hCSjINukHdj5tEp3MLLASQ8X+4YeYCIs9VPoUVrKFeWDKwWJKg7AXKKPztrNJmDX7oZJKFCp1lEJd9nuteNBvP2UXjuzjYuXt6iF3vCewFnkHSfkf88JzGTjC6XI36F8bMhU09Ksh22/3JOrFf6Pe6VH8RIEyqy3B4j2YCLX4zl76RbvBZ85+9XzUN0Wtq8SLxCAPsE60YsQbxE9U58HkImXHWxG4ouNFYth72m5uT5mcA9YtsL59/vSg14M16qqq6LvJw3CDGUyF4PG1QZhQVLZ+7mwu1sSWO2Ba/MN0YMMK1QRyVfYUd01Mv4zHcBXaSGTxOT7Xf0rHHb8ZkLBPy03IbG/TilrKAQk=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(56012099006)(4143699003)(11063799006)(5023799004)(18002099003)(22082099003)(261028144727099003)(261026140227099003)(261026121527099003)(261022075727099003)(261102123227099003)(261022105027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?T714iLJtD3DVMvdLdobk0bZEk1QnvRY9YFbzadX4YpNsn090R2xczbrKrIw6?=
- =?us-ascii?Q?3epvTp3tInYPyLW1SxIcN6Ixy4XVGnDkPs0XusCtPBrz382IrHyWqcvmmbKt?=
- =?us-ascii?Q?yN2Hkt8/4K/x/FW7OefnjkjkklTJDwqNdQbHTNcV4sFaIWZAk3+SIQCsS3Hi?=
- =?us-ascii?Q?VAa0KtHkbTp8BZobHvhKSxwYax15FWfgZjfmdoCDiN1CZo4t8lAAVnZpi6GQ?=
- =?us-ascii?Q?EVXeUbeglBVeOH2i4opFf+G8ddIDwJbZUgDDtDulhIrHhg2lyfYyO4HphthC?=
- =?us-ascii?Q?gKB0via67M4F0NndMdC/hp7mjDnIeegiKq30TilzO+dWikwvySV8IRnWO6BL?=
- =?us-ascii?Q?Hht5pOAN4pJ77hMZfYxdRsQVnRwiHVSyE6B0MyIHSOAm/heoxc9QEACpaTj3?=
- =?us-ascii?Q?myc9VTAc5bJ3F88ucZK38ZIcVfXOcqxKXuLZJqPY2ZTfcmEBr5ZMoTH2hdEz?=
- =?us-ascii?Q?s7wVpNbja3OsYOHbPmLIYelxIGZr6Ujau+3kn+oHTP5g62T1MODM1ecJNSxd?=
- =?us-ascii?Q?dD7hKKQepVhsQ75XNKDzaaRkwZ7PY5sjYMRX5kn8799PliL9LthgQuT4nEri?=
- =?us-ascii?Q?rtn8/+3VYZgJnEuXwmp93RkZki/E86PgO0LJ40EN6jxRiLpEph5oyxHi5njW?=
- =?us-ascii?Q?yqTSTANuoPmB1b95JzrGC/5FVZaMtAIzPtmJUFIfogBVs33VV5gluDfxV5eK?=
- =?us-ascii?Q?H1rAD1TPV1Fo5uUC+0Cxc4GY2qn1oBy7wxQmEHbd/c3di0bO0iTrU4C3Vnso?=
- =?us-ascii?Q?LlN+MXYzc8DcWOElNTU6472D9ADJBaFnTddtnw9d6QbxDh8i7Lb6JVSU30Jz?=
- =?us-ascii?Q?UDB4kRbMTTXOsTRX2vfAC6ub2q4Pgyrj70vbc4TjIPJEGaNvMJLM2x7Sa733?=
- =?us-ascii?Q?HXAfSqp86+QUUH0bBbzVXZGrXA9Xk1pUByCqwfR0qnUMvjxSU6r0sRnPu5Ii?=
- =?us-ascii?Q?grv7VByPuCheiWrr3jTYslRQEwNE/jsfrYtOqOVV+THmYgXaifKj7NUApzEO?=
- =?us-ascii?Q?t0VwBT6Ad2rP/RgeYieiD2EMzQQtEOSRciQGNFWbs4qhx+RCBvB5ea8ReagX?=
- =?us-ascii?Q?a18OYwLdBrxnF5DcE9p+5Hz6J7OiL163r/2coqGe5I0q8uG2j1JKsdxMcVZZ?=
- =?us-ascii?Q?r8tZMvHFYX9OsLAeH4A9bkHK7gR5auPL8iVGqqLNelaHO5Mn54uoymnz9fzL?=
- =?us-ascii?Q?aGhA8YNIHf7VzDa9J7MNu3sABFhmc8+1yMXjv0NQfLjnahklTjsg/Vpgph4H?=
- =?us-ascii?Q?UfdQM6q19GIKxOgpAsdzzn/LMWbV/wRfoktIg3l30cNeRyZMMmGMgsZP2gb4?=
- =?us-ascii?Q?EELHc+8QGxCrAcm2Ghcm3bOHveIUS3GJEuFJq0OXXHKITca7szOVLhns4QmN?=
- =?us-ascii?Q?R9VsHIul6PJQcL2taj0Tbx/+V1YoBtVc8jEXucbNCc5hDaYNozdzcapXNMJi?=
- =?us-ascii?Q?eG7i4g4VJG6zzhAXxqFWf95H/Fj2wxtJ4kcfIeRw+XOm6g5auK3ILxAuovYp?=
- =?us-ascii?Q?7yCWOaeNdZaagdv9qH7JZcjZLTj+6A3RMDbREw/s8z5uawb+HFZtiVKrX1Zx?=
- =?us-ascii?Q?4EbNKaXjf9a0USJD3scz9oHRJTl2PIxTvXVyn1Rh1gAQTYWnLKltGFZJp0nU?=
- =?us-ascii?Q?k5uvsxHR4dl1gUjhFCbKh6alosnkjAvbNw1HPOi18M2w3npnevXPzqdiybom?=
- =?us-ascii?Q?jKB+kqcRZucDdJj+Tm5QZwSy/G6vsckEDOchJuMD+hrfuJTJ?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 988f9a0b-4e21-4880-df6a-08df5f852970
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 17:09:24.1526
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: wRK9QENXhlHhYrgZTCQSfvp/E665POe8N63/oCOUZtgJ/uCnrs2Ah6eyQ176U/Dg
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB7784
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 21, 2026 at 06:01:38PM +0100, Danilo Krummrich wrote:
-> > This is my fear, the mechanism and marketing encourage people to just
-> > use this *everywhere* without any thought to what they are even
-> > doing.
-> 
-> I also said that if we are concerned about the name calling for abuse for
-> individual resources, we can rename it to something that more specifically
-> points at synchronizing cdev fops in class device implementations.
+From: Jiale Yao <yaojiale02@163.com>
 
-If you have narrowed the purpose to only be a helper to only fix fops,
-I would call it exactly that (fops sync or something) and I'd look to
-implement it using the negative atomic scheme kernfs uses and
-generalize that existing code.
+[ Upstream commit efd9330bb69732868a0ecc83df0a00553096bc8f ]
 
-The few places that need SRCU for performance can open code it, it
-isn't difficult..
+tegra_xusb_padctl_parse_subnode() can append mappings before a later
+child or configuration operation fails.  The top-level callback currently
+returns the error while retaining all mappings allocated for earlier
+children.
 
-Jason
+Free the accumulated map on failure.  The caller ignores the output
+parameters when the mapping callback returns an error, so they do not need
+to be reset after freeing the map.
+
+Signed-off-by: Jiale Yao <yaojiale02@163.com>
+Signed-off-by: Linus Walleij <linusw@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+
+LLM Generated explanations, may be completely bogus:
+
+**Backport `efd9330bb6973` to the checked-out Linux v7.3.6 tree.** The
+legacy Tegra XUSB driver loses the map array and any configuration
+arrays it owns when device-tree parsing fails partway through. The
+pinctrl core returns before recording that map, so its later cleanup
+cannot recover it. The patch applies cleanly, preserves the original
+error, and passed an ARM driver build and six focused ownership tests.
+
+### Phase 1 — Commit message
+
+| Step | Record: |
+|---|---|
+| 1.1 | Subsystem `pinctrl: tegra: xusb`. Action `free`. The stated
+intent is to release mappings accumulated before a DT parsing error. |
+| 1.2 | The complete trailer list is `Signed-off-by: Jiale Yao
+<yaojiale02@163.com>` and `Signed-off-by: Linus Walleij
+<linusw@kernel.org>`. |
+| 1.3 | The author describes a child or configuration operation failing
+after earlier entries have been appended. The callback returns the error
+and loses the allocations. The message gives no affected version, crash
+trace, field report, or test result. |
+| 1.4 | This is an explicit memory-leak fix. The commit identifies both
+the lost allocation and the caller behavior that makes cleanup the
+driver's responsibility. |
+
+### Phase 2 — Diff and ownership
+
+| Step | Record: |
+|---|---|
+| 2.1 | One file, `drivers/pinctrl/tegra/pinctrl-tegra-xusb.c`, with **5
+insertions and 1 deletion**. Only `tegra_xusb_padctl_dt_node_to_map()`
+changes. |
+| 2.2 | The single hunk redirects the negative parser return to a
+cleanup label. That label calls `pinctrl_utils_free_map(pinctrl, *maps,
+*num_maps)` and returns the original `err`. Successful parsing still
+returns zero and hands the map to the caller. |
+| 2.3 | `pinctrl_utils_reserve_map()` allocates the outer array.
+`pinctrl_utils_add_map_configs()` duplicates each configuration array
+and increments `num_maps` only after storing a complete entry. The child
+parser frees its temporary `configs` buffer. The outer array and its
+completed entries belong to the callback until it succeeds. |
+| 2.4 | The driver already uses this destructor as `.dt_free_map`. It
+frees configuration arrays in completed entries, then frees the outer
+allocation, including when capacity was reserved but the entry count is
+zero. An initial `NULL` map with count zero is also safe. The scoped
+child iterator releases its node reference on the jump. |
+
+### Phase 3 — Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 | Blame and the original source trace the leaking return to
+`dc0a393866870`, which introduced the driver. Ancestry checks place it
+after v3.16 and in v3.17-rc1, v3.17, and local `HEAD`. The first
+released kernel containing it was v3.17. |
+| 3.2 | The candidate has no `Fixes:` trailer to follow. Inspection of
+`dc0a393866870` independently confirmed that the original implementation
+reserved maps and returned directly on a later error. |
+| 3.3 | `11eefc0ac884b` changed child-node reference cleanup.
+`160d686fbf8f9` simplified locking elsewhere in the driver. The map
+ownership error survived both. The candidate was submitted in a four-
+driver series. |
+| 3.4 | Jiale Yao also authored the analogous Spreadtrum fix,
+`e873c665e503e`. `MAINTAINERS` identifies Linus Walleij, the candidate's
+committer and second signatory, as the pinctrl maintainer. |
+| 3.5 | The existing helper, its signature, the map count, and the
+callback registration are all present locally. The Tegra patch has no
+prerequisite from the series. |
+
+### Phase 4 — Mailing-list review
+
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the committed patch by patch ID to **v2, patch
+3/4**. It found v1 on September 24 and v2 on October 3. Geert
+Uytterhoeven questioned the output resets on the Renesas sibling.
+Thierry Reding explained that the same reasoning applied across the
+series. V2 dropped the resets. Linus described the first series as
+nonurgent and later confirmed applying the v2 Tegra patch upstream. No
+objection to the v2 Tegra cleanup or stable nomination appeared in the
+retrieved threads. [V1 discussion](https://lore.kernel.org/all/202609241
+11856.622898-1-yaojiale02@163.com/) · [Tegra v2 discussion](https://lore
+.kernel.org/all/20261003083200.459705-4-yaojiale02@163.com/) |
+| 4.2 | `b4 dig -w` listed Jiale Yao, Linus Walleij, Tegra maintainers
+Thierry Reding and Jonathan Hunter, Krzysztof Kozlowski, and the `linux-
+gpio`, `linux-tegra`, and `linux-kernel` lists. The Tegra commit carries
+no formal `Reviewed-by` or `Tested-by` trailer. |
+| 4.3 | The commit contains no `Link:` or `Reported-by:` trailer.
+Neither revision's thread supplied a field incident, sanitizer report,
+or affected-user count. |
+| 4.4 | The other patches address Spreadtrum, Renesas RZ/N1, and Samsung
+callbacks in separate files. The cover letter identifies the generic
+mapping fix `17007cd70060` as precedent. [V2 cover letter](https://lore.
+kernel.org/all/20261003083200.459705-1-yaojiale02@163.com/) |
+| 4.5 | Stable archive searches by patch subject and parser name both
+returned “No results found.” No stable-specific nomination or objection
+was verified. |
+
+### Phase 5 — Call paths
+
+| Step | Record: |
+|---|---|
+| 5.1 | The sole modified function is
+`tegra_xusb_padctl_dt_node_to_map()`. |
+| 5.2 | The legacy probe installs it in `tegra_xusb_padctl_pinctrl_ops`.
+The core dispatches to it from `dt_to_map_one_config()`. On a negative
+return, the core immediately propagates the error. Only a successful
+nonempty map reaches `dt_remember_or_free_map()`. |
+| 5.3 | The callback calls `tegra_xusb_padctl_parse_subnode()` for each
+child. Relevant callees reserve the map, append mux entries, and
+duplicate configuration entries. The new error branch calls the existing
+destructor. |
+| 5.4 | A consumer probe reaches the callback through
+`pinctrl_bind_pins()` → `devm_pinctrl_get()` → `pinctrl_get()` →
+`create_pinctrl()` → `pinctrl_dt_to_map()` → `dt_to_map_one_config()`.
+Controller registration can also reach it through `pinctrl_claim_hogs()`
+for the controller's own DT state. An owner-writable driver bind
+interface can initiate probing. Unprivileged triggerability is
+unverified. |
+| 5.5 | The sibling Tegra pinctrl driver already frees accumulated maps
+when a child fails, as does `pinconf_generic_dt_node_to_map()`. The
+generic fix does not cover this driver's private callback. |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138e`. The
+unchecked cleanup obligation is visible at the direct error return in
+the [local callback](/home/sasha/linux-
+cve/drivers/pinctrl/tegra/pinctrl-tegra-xusb.c:246). |
+| 6.2 | The local file's blob is `c6a51bb212152`, exactly the
+candidate's preimage. `git apply --check` succeeded. Applying the diff
+in a temporary source tree produced the expected `fb70f8aee56ba` blob.
+No backport adjustment is needed. |
+| 6.3 | File history, the local callback, and the core dispatch confirm
+that no equivalent XUSB cleanup is present. The core's general error
+cleanup walks previously recorded maps and cannot reach this unrecorded
+allocation. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL** by exposure. The changed code is the legacy Tegra
+XUSB pinctrl implementation. The PHY probe selects it for the old DT
+layout without a `pads` child. |
+| 7.2 | Tegra pinctrl is actively maintained. Its local directory
+history includes 2026 pin-assignment, register-bank, and Kconfig
+changes. The latest local change to this particular file was the January
+2026 locking cleanup. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 | Affected systems use `CONFIG_PINCTRL_TEGRA_XUSB` and the legacy
+Tegra124-compatible pad-controller binding. The binding documents a
+default state with multiple child configurations. |
+| 8.2 | The trigger is DT mapping failure after map storage has been
+allocated. Examples verified in code are a later child with an invalid
+lane list or a configuration-copy allocation failure. A new failed
+parsing attempt can lose another allocation. Field frequency is unknown.
+|
+| 8.3 | **MEDIUM severity.** The demonstrated consequence is unreclaimed
+kernel memory per affected mapping attempt. Parsing already returns an
+error. A crash, system-wide exhaustion, or security impact was not
+demonstrated. |
+| 8.4 | **Narrow, concrete benefit and very low regression risk.** The
+patch releases driver-owned memory on one error branch. The first-child,
+partially populated, and successful ownership cases all passed focused
+tests. |
+
+### Phase 9 — Stable decision
+
+| Step | Record: |
+|---|---|
+| 9.1 | **For:** a longstanding, demonstrable leak, exact preimage
+match, existing destructor, reviewed ownership semantics, successful ARM
+compilation, and passing focused tests. **Against:** exposure is
+confined to a deprecated binding and a failed setup operation.
+**Unverified:** field incidence, unprivileged triggerability, and
+behavior on physical Tegra hardware. |
+| 9.2 | The six requested stable checks are recorded below. |
+| 9.3 | No exception category is needed. This is an ordinary resource-
+leak fix. |
+| 9.4 | Take the upstream change as written for the checked-out tree. |
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| 1. Obviously correct and tested | **PASS** | Ownership traced through
+caller and destructor. Patched ARM objects built. Six isolated
+functional cases passed. |
+| 2. Fixes a real bug | **PASS** | The core discards the failed
+callback's outputs before map registration. |
+| 3. Important issue | **PASS** | A failed setup permanently loses
+kernel allocations. The consequence is concrete even though exposure is
+limited. |
+| 4. Small and contained | **PASS** | One function, one error branch,
++5/−1 lines. |
+| 5. No new feature or API | **PASS** | The patch calls the driver's
+existing map destructor. |
+| 6. Applies to this tree | **PASS** | Exact preimage, clean
+application, expected postimage, successful build. |
+
+### Verification
+
+- **Phase 1.** Located the exact subject in path-limited mainline
+  history, read the full commit and trailers with `git show`, and
+  verified mainline ancestry.
+- **Phase 2.** Checked the hunk and `--numstat`. Read the parser, the
+  reserve/append/free implementations, the scoped iterator definition,
+  and `kfree()`'s null handling. [Map helpers](/home/sasha/linux-
+  cve/drivers/pinctrl/pinctrl-utils.c:20) · [Scoped
+  iterator](/home/sasha/linux-cve/include/linux/of.h:1556)
+- **Phase 3.** Ran line-range blame, inspected the introducing commit
+  and iterator conversion, checked release ancestry with `merge-base
+  --is-ancestor`, and searched file, function-name, and author history
+  with path limits.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`; read both revision
+  mailboxes and searched by author and subject. Direct web opens and
+  initial archive GET searches failed. The thread mailboxes and archive
+  POST searches succeeded and supplied the reported results.
+- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
+  direct source reads to trace registration, both probe paths, core
+  error handling, and sibling destructors. [Core callback
+  dispatch](/home/sasha/linux-cve/drivers/pinctrl/devicetree.c:172) ·
+  [Recorded-map cleanup](/home/sasha/linux-
+  cve/drivers/pinctrl/devicetree.c:50) · [Sibling Tegra
+  cleanup](/home/sasha/linux-cve/drivers/pinctrl/tegra/pinctrl-
+  tegra.c:200)
+- **Phase 6.** Checked the release tag and Makefile, compared preimage
+  and postimage hashes, ran `git apply --check`, and searched local
+  history for an equivalent fix. The checkout's driver file remained
+  unchanged.
+- **Phase 7.** Checked `MAINTAINERS`, the latest 20 Tegra pinctrl
+  directory commits, the driver's match table, and the PHY probe's
+  legacy selection. [Legacy selection](/home/sasha/linux-
+  cve/drivers/phy/tegra/xusb.c:1183)
+- **Phase 8.** Checked Kconfig, the legacy DT example, and the driver-
+  bind path and permissions. Built the patched driver and pinctrl
+  utility objects using ARM `tegra_defconfig`. Ran the actual patched
+  callback, parser, and map helpers in a host harness with DT and
+  allocation stubs under AddressSanitizer and
+  UndefinedBehaviorSanitizer. All six cases passed with balanced
+  allocations: empty success, populated success, failure before
+  allocation, failure with reserved storage and zero entries, failure
+  after a mux entry, and failure after a completed child. This was an
+  isolated test, with no physical-board run. [Test harness](/tmp/tegra-
+  map-review.r6OiKnZ7/check.c)
+- **Phase 9.** Compared the verified scope, resource ownership, test
+  coverage, and local applicability against the [checked-out stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:11).
+
+**YES**
+
+ drivers/pinctrl/tegra/pinctrl-tegra-xusb.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/pinctrl/tegra/pinctrl-tegra-xusb.c b/drivers/pinctrl/tegra/pinctrl-tegra-xusb.c
+index c6a51bb212152..fb70f8aee56ba 100644
+--- a/drivers/pinctrl/tegra/pinctrl-tegra-xusb.c
++++ b/drivers/pinctrl/tegra/pinctrl-tegra-xusb.c
+@@ -248,10 +248,14 @@ static int tegra_xusb_padctl_dt_node_to_map(struct pinctrl_dev *pinctrl,
+ 						      &reserved_maps,
+ 						      num_maps);
+ 		if (err < 0)
+-			return err;
++			goto err_free_map;
+ 	}
+ 
+ 	return 0;
++
++err_free_map:
++	pinctrl_utils_free_map(pinctrl, *maps, *num_maps);
++	return err;
+ }
+ 
+ static const struct pinctrl_ops tegra_xusb_padctl_pinctrl_ops = {
+-- 
+2.53.0
+
