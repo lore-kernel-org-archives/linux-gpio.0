@@ -1,93 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873734;
-	b=iZe/hRq224QRhpvfRsQdOPOmBsUe7nyf1+zpdu9RPt2/Us66VfkSjHu83R/m/XVqcBcT
-	 vFltNgj60TnRbl/5WO2qxWGuRdFz8VfykXj7/h1CpWGaAuJRFtRxIxHgwYHunDst+4sZb
-	 q6ZbE1LYAm0bv5SEzS2x8EKw8Mj9uEczsFzp0FqbENerQlhidQoE/wgSGmzKQ7GZJiheL
-	 IPe/haWDb33wbsgU02FslbTat4a1NQlxrluIOb5A8eGr7s9nc9HwfFHkiTQU9gp20do9O
-	 lf7oqTlTUfJYVupL+cvbSFv0fRE51MEer39q5I24Uk3i2Fn9gLIcn69pCDrUhKMn66g==
+	t=1797873806;
+	b=m6Xk9oDMybJUq+CFITYoSJRyS5ITZ09DHTuKoI82/d+JdQoZ24/CYk0YLGc8LwdHNh0s
+	 pHmpi86K5qq582PFK8DuMX1GW3PDP7wBz3OKVi+9jtE+hLd+OqKOCGpLnkuBScbB/REk4
+	 cHMwOgmuV5k/LsYy950jhZRXrnwGv8jDNN66YGHGv7d2JzYz+b0lhadnYULMAw6wvU6p9
+	 cJLByfRIUjAdTScXHb4FYn0sYk6m9vxf9Ji3zpyvvscwFGo3Siw2QlTtCZJTk6sd3wnTl
+	 PE/pJWdSjWQapH7AcUQpR4DkpKo+TTiB5W2JM5d4n/beElQBFXTy0GdMoRUhjmEI9sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873734;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=F4YJerAb2m9BN6COQQ6IlHRwqv92Sy9TYfHpNgy1I44=;
-	b=i6C7Hy5//YOYW+MfukMP+BCWXzY+AKSaf+8HhBrYUPtS/zYgpaE69gAloO16cfoNEahS
-	 f8/uhw2T/Euk/tizTw7yQxo4vetdBB1gn5hcxUO3OzKBGlwegxnEfAvaXNDkqFdNx5B4v
-	 tmJfH93zarDGlOA9iSkFGO0a/LyI++Nb/Nq3xbXtuZGitCYK8IGmKmddFUJJfV6BXbeRL
-	 l7wsDN/FyXAQBxuNIBHwDBwWZbmdvQwlxy82Ly+OXI7+iiDlvijM6L6dBnnAuzgf+6uwI
-	 xxRk/3iakjiNLHaA2NJQDPS68Eek+V5ODRQiQkIWgQaJnSaCqcAphVeq6eQ+Zzk81mA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873806;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=tshCVNU0LotWqCIHvNG21kfY2XIwd/UWOaIbeR04gW0=;
+	b=wrthWLL1scPB1A/7AdwWYLgsbT5KvhInQDSF2UQEOGkHw/4D88kJYGHrig/uUOgMYTLN
+	 WV2Vq+maO0WldddqQD7XezOC5wH4bLRwaktULZ+VXqREG47hll/qhHwmdBFc7c9hIKSwg
+	 bf/wnpIkAqjzSyGZpQvulwq8gqVKH9Ksqh5lLiRPj7WpQmmp0Gh2WislutQq51RO7RRBF
+	 st8lk3lWPCqgh0DaBoUhylGGpgSdd8illiMrg/Km42qU5xGTybDT7me3Frs0C83/ydBjo
+	 hPI4wtm8a+65kvve7fnWSLQVkCKNnAtKi4vLk61tNTj49okSOBi08ZdlcREpa5csYLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="ma8qE8+/";
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BPD7UnVq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 886F5606A636;
-	Mon, 21 Dec 2026 17:22:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 886F5606A636
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4271606CB69;
+	Mon, 21 Dec 2026 17:23:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ma8qE8+/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797873734; x=1829409734;
-  h=message-id:subject:from:to:cc:date:in-reply-to:
-   references:content-transfer-encoding:mime-version;
-  bh=F4YJerAb2m9BN6COQQ6IlHRwqv92Sy9TYfHpNgy1I44=;
-  b=ma8qE8+/8/u4OjaRfUCZk25RjtZQBk8KhHZ9iBgHKhQv0aLBMBhnVO0B
-   cUwOWY0nnUo4/v10bAn6o2iD6VZjsIlHQYtKurl7KokjVKL7Q+nbXUa7r
-   MHLbUymP+UIdrGpVximwwprZOQYLef6FyU2d3xIx9/FhnVelO5plpbDR7
-   Q419yF0s3ZLL7XXAR+ebypP2byrZwbLaUEpVrevh9O7AnKmAVEYrXcqlz
-   mc4xFI5uJkGXx/TqAYtfbZhPTiR0+MGR5hGx8ov3GojFV2/tYLUBXKpis
-   tSOHpdbR3cIIPddgjehDBdjZkqeBEReAFWHmiLusQG3qrDwTabGEvK5J7
-   w==;
-X-CSE-ConnectionGUID: UyePZZIbTy+20FaQrGQhqw==
-X-CSE-MsgGUID: RgEa4uH8RgmI9wQoz0/ISw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6870661"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6870661"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 09:22:13 -0800
-X-CSE-ConnectionGUID: mEkE52d6T/Gh4vqCvVPSvQ==
-X-CSE-MsgGUID: yK3k9kuESOO+qliaWujjPQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18690366"
-Received: from ettammin-mobl3.ger.corp.intel.com ([10.245.245.197])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 09:22:10 -0800
-Message-ID: <89d15fb1644725ab1fd6d1b1dbe007ec013ae476.camel@linux.intel.com>
-Subject: Re: [BUG] ACPI: Persistent GPE 0x6F interrupt storm on ASUS N6506MJ
- (Meteor Lake), two pending GPIO SCI sources
-From: Alan Borzeszkowski <alan.borzeszkowski@linux.intel.com>
-To: Theodore Winterbottom <TheodoreWinterbottom20661@outlook.com>, Andy
- Shevchenko <andriy.shevchenko@intel.com>
-Cc: Andy Shevchenko <andy.shevchenko@gmail.com>,
- "linux-acpi@vger.kernel.org"	 <linux-acpi@vger.kernel.org>,
- "linux-gpio@vger.kernel.org"	 <linux-gpio@vger.kernel.org>,
- "rafael@kernel.org" <rafael@kernel.org>,  "lenb@kernel.org"	
- <lenb@kernel.org>, "mika.westerberg@linux.intel.com"	
- <mika.westerberg@linux.intel.com>, "andy@kernel.org" <andy@kernel.org>
-Date: Mon, 21 Dec 2026 18:22:07 +0100
-In-Reply-To: <BY5PR12MB5511761EB0252A5BE1F41448F95D2@BY5PR12MB5511.namprd12.prod.outlook.com>
-References:
-	 	<BY5PR12MB5511DCDA81590EB57E7F9F40F9512@BY5PR12MB5511.namprd12.prod.outlook.com>
-						 <ax6sDfTWg6xmFj29@ashevche-desk.local>
-						 <CAHp75VdUwPzTNmL7_+7JxZzuMi1WS+0RcPti0Yjm9eg75aHr7Q@mail.gmail.com>
-						 <BY5PR12MB551130360898CD468C689067F9502@BY5PR12MB5511.namprd12.prod.outlook.com>
-						 <ax_ff6gjLQy88GgA@ashevche-desk.local>
-						 <BY5PR12MB55111AE82D3AA69EB7ACBA72F9502@BY5PR12MB5511.namprd12.prod.outlook.com>
-						 <BY5PR12MB5511B1195A42117233A2CBAEF95F2@BY5PR12MB5511.namprd12.prod.outlook.com>
-		 <665a283a5516217a16ece64849aa05908e276d12.camel@linux.intel.com>
-		 <BY5PR12MB5511761EB0252A5BE1F41448F95D2@BY5PR12MB5511.namprd12.prod.outlook.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BPD7UnVq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC58D1F000DD;
+	Mon, 21 Dec 2026 17:23:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797873805;
+	bh=tshCVNU0LotWqCIHvNG21kfY2XIwd/UWOaIbeR04gW0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=BPD7UnVqfVSlCG9iP2PE5THXz5qX0LBzgXJ+l2S8tzhh3mtSGFyK60UCf0idr6Jsq
+	 D8EwuNOHbnV+AIGzR5vaWir3tjZb0PmWlhpCjFNSvZOTMVkDGtScxtwy+d4lf8SgOl
+	 qWtJnFbmJEzkCxjcm3nyJtaWW9N4f5ec5qgcHSsuomkcMqlpBt6iW0x6M+XncK4A1t
+	 RtaSSNw0yDCKi4c0SfaaEJm2tyA5qLbI274v3lBqi2fd6Vj5vfLZ/DgDAh/h1VzACR
+	 ilUTWBZAekOBZZrqdEv86n4SFG4hAhXQo/SMWKulwpHU/vxsXa7RMWe1V7RADeEzQw
+	 kXhz5M+n+tWZw==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Mario Limonciello <mario.limonciello@amd.com>,
+	Mark Pearson <mpearson-lenovo@squebb.ca>,
+	Nikodem Sanecki <nikodemsanecki@gmail.com>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Sasha Levin <sashal@kernel.org>,
+	linus.walleij@linaro.org,
+	brgl@bgdev.pl,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.12] gpiolib: acpi: Ignore GPIO 11 interrupt on ThinkPad L13 Gen 2a
+Date: Mon, 21 Dec 2026 11:54:06 -0500
+Message-ID: <20261221171316.1184659-331-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -97,159 +68,279 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Theodore,
+From: Mario Limonciello <mario.limonciello@amd.com>
 
-Thanks for uploading.
+[ Upstream commit ac46dac1613a7c971e28e16d3a7a6ad4b1ae6c5a ]
 
-This dump pretty much confirms its firmware issue. To sum up:
-1. RP12 (the dGPU slot) has specified GPE 0x6F in its _PRW() method,
-yet this GPE has nothing to service RP12 wake - see _L6F in 'dsdt.dsl'.
-2. Two pads, GPP_B_20 and GPP_D_23 linked to GPE 0x6F, are constantly
-asserted but nothing can service them (_L6F method again). They cause
-interrupt storm once corresponding GPE is enabled by the OS.
+The ThinkPad L13 Gen 2a firmware declares GPIO 11 as an edge-triggered
+interrupt in _AEI, but the EC uses the same GPIO as an output to drive the
+Caps Lock LED.
 
-I found more related issues, three of them on N6506 laptop family:
-https://discussion.fedoraproject.org/t/nvidia-gpu-not-detected-on-laptop-fe=
-dora-42-dmesg-shows-nvrm-no-nvidia-gpu-found/154696/19
-https://bugzilla.kernel.org/show_bug.cgi?id=3D221668
-https://discussion.fedoraproject.org/t/vivobook-pro-15-oled-issues-with-sle=
-ep-on-fedora-41-and-40/133875/9
-https://bugs.launchpad.net/ubuntu/+source/linux/+bug/2126636
+When gpiolib registers the ACPI event, the pin is configured as an input and
+firmware writes can no longer control the LED.
 
-But, to be fair, I don't see vendor stating Linux support for these
-laptops. IMO, a proper fix belongs in the firmware itself but its up to
-OEM.
+Add a DMI quirk to ignore the erroneous interrupt declaration automatically.
 
-As a workaround, I recommend adding 'acpi_mask_gpe=3D0x6F' kernel
-parameter and disabling RP12 wakeup, so interrupt storm and instant
-s2idle resume respectively no longer appear.
-Given your config, side-effects are unlikely but something might break.
+Cc: Mark Pearson <mpearson-lenovo@squebb.ca>
+Reported-by: Nikodem Sanecki <nikodemsanecki@gmail.com>
+Closes: https://lore.kernel.org/linux-gpio/CAAUQFRPW-rbcZV-=qV1NMjF_358sdJTiGvQuRxRqAsehY+J9Qg@mail.gmail.com/
+Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Link: https://patch.msgid.link/20261015193924.4081906-1-mario.limonciello@amd.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
 
-Thanks,
-Alan
+LLM Generated explanations, may be completely bogus:
 
-On Thu, 2026-12-17 at 20:44 +0000, Theodore Winterbottom wrote:
-> Hi Alan,
->=20
-> Thank you for reviewing the findings and providing your
-> interpretation.
->=20
-> Your explanation regarding the underlying GPIO sources remaining
-> pending while the aggregate GPE status is cleared is consistent with
-> my experimental observations.
->=20
-> I have uploaded the requested ACPI dump to the openSUSE Bugzilla
-> report:
->=20
-> https://bugzilla.suse.com/show_bug.cgi?id=3D1295382
->=20
-> The dump contains 48 tables, including the DSDT and all 25 collected
-> SSDTs. Only the MSDM table was excluded for privacy. All applicable
-> table checksums have been verified.
->=20
-> ASUS Executive Care has also agreed to consult its R&D team regarding
-> the physical GPIO assignments and intended firmware configuration. I
-> have submitted the relevant technical questions.
->=20
-> Thank you for pointing me toward NVIDIA issue #905. I would be happy
-> to test any relevant patches or perform additional diagnostics
-> following your review of the ACPI tables.
->=20
-> Best regards,
-> Theodore Winterbottom
->=20
-> ________________________________________
-> From: Alan Borzeszkowski <alan.borzeszkowski@linux.intel.com>
-> Sent: Thursday, December 17, 2026 13:48
-> To: Theodore Winterbottom; Andy Shevchenko
-> Cc: Andy Shevchenko; linux-acpi@vger.kernel.org;
-> linux-gpio@vger.kernel.org; rafael@kernel.org; lenb@kernel.org;
-> mika.westerberg@linux.intel.com; andy@kernel.org
-> Subject: Re: [BUG] ACPI: Persistent GPE 0x6F interrupt storm on ASUS
-> N6506MJ (Meteor Lake), two pending GPIO SCI sources
->=20
-> Hi Theodore,
->=20
-> Thank you for the extensive report, this really helps in diagnosing
-> issues.
->=20
-> Based on your evidence, it looks like wrong firmware configuration,
-> at
-> least for Linux. The GPP_B_20, GPP_D_23 pads are always pending and
-> look like they belong in tier-2 GPEs, so they end up triggering SCI
-> once the 0x6F GPE is enabled but firmware offers essentially empty
-> control method (_L06F). This causes interrupt storm because pads are
-> not really serviced and OS only clears the 'aggregate' GPE status.
->=20
-> The runtime-suspend of RP12 only triggers this storm because kernel
-> enables specified 0x6F GPE during transition.
->=20
-> This begs the question if 0x6F GPE should be enabled at all, or is
-> the
-> proper control method missing. Checking Windows behavior would give
-> us
-> another perspective, although I'm inclined to think its not an issue
-> there.
->=20
-> Also I found related issue but on Lenovo laptops. Might be worth a
-> look:
-> https://github.com/NVIDIA/open-gpu-kernel-modules/issues/905
->=20
-> Regardless of the cause, I would like to look into ACPI tables. Can
-> you
-> provide full ACPI dump?
->=20
->=20
-> On Tue, 2026-12-15 at 10:59 +0000, Theodore Winterbottom wrote:
-> > Hi Andy and Alan,
-> >=20
-> > I have some additional experimental results to share following
-> > Andy's
-> > suggestions.
->=20
-> [...]
->=20
-> >=20
-> > **5. Questions and further investigation**
-> >=20
-> > Alan, I would particularly appreciate your perspective on the
-> > following:
-> >=20
-> > - What would be the preferred method of directly identifying the
-> > GPE
-> > responsible for the non-EC ACPI wakeup during s2idle?
->=20
-> Usually checking /sys/firmware/acpi/interrupts is enough. But I think
-> your test already proves its 0x6F. If I understand correctly,
-> disabling
-> RP12 wakeup makes 0x6F GPE EN bit not set during suspend which
-> prevents
-> instant resume, regardless of pads config.
->=20
-> > - Could the shared GPE mapping between GPP_B_20, GPP_D_22 and
-> > GPP_D_23 explain why enabling RP12 system wakeup results in
-> > immediate
-> > resume?
->=20
-> yes as above
->=20
-> > - Given that selectively disabling the GPE routing of GPP_B_20 and
-> > GPP_D_23 eliminates the runtime interrupt storm while retaining
-> > GPP_D_22, would a platform-specific workaround be appropriate, or
-> > should this be handled differently?
->=20
-> I would check with ASUS folks first. And check behavior on Windows.
->=20
-> > - Are there additional ACPI or PMC diagnostics that would help
-> > distinguish the remaining S0ix failure from the GPE-related
-> > problems?
->=20
-> The S0ix issue you mention is unrelated IMO. I would investigate it
-> separately.
->=20
-> [...]
-> >=20
->=20
-> Thanks,
-> Alan
+# Should "gpiolib: acpi: Ignore GPIO 11 interrupt on ThinkPad L13 Gen
+2a" go to 7.3.y?
+
+**Tree:** v7.3.6 (`git describe HEAD` = `v7.3.6`; Makefile 7.3.6).
+**Upstream commit:** ac46dac1613a7, first in v7.4-rc1
+(`v7.4-rc1~97^2~12`).
+
+## Phase 1: commit message
+
+- **1.1 Subject.** Record: [gpiolib: acpi] [Ignore] [DMI quirk so
+  gpiolib skips GPIO 11 in `_AEI` on the ThinkPad L13 Gen 2a]
+- **1.2 Tags.** Record:
+  - Reported-by: Nikodem Sanecki (one real user)
+  - Closes: a linux-gpio lore report
+  - Cc: Mark Pearson (Lenovo)
+  - Reviewed-by: Andy Shevchenko (gpiolib-acpi reviewer)
+  - Signed-off-by: Mario Limonciello (AMD) and Bartosz Golaszewski (GPIO
+    maintainer)
+  - Link:
+    patch.msgid.link/20261015193924.4081906-1-mario.limonciello@amd.com
+  - No Fixes:, no Cc: stable, no syzbot.
+- **1.3 Body.** Record: The firmware lists GPIO 11 as an edge-triggered
+  `_AEI` interrupt, but the EC drives that pin as an output for the Caps
+  Lock LED. When gpiolib registers the ACPI event, it requests the pin
+  as an input. After that the firmware can no longer drive the LED. The
+  in-code comment names BIOS R1QET54W (1.40).
+- **1.4 Hidden fix?** Record: This is an open hardware-quirk fix, not a
+  hidden one. It belongs to the "QUIRKS and WORKAROUNDS" exception.
+
+## Phase 2: diff
+
+- **2.1 Inventory.** Record: one file, `drivers/gpio/gpiolib-acpi-
+  quirks.c`, +17/-0. It adds one entry to the `__initconst` table
+  `gpiolib_acpi_quirks[]`. No functions change. It is a single-file,
+  data-only change.
+- **2.2 Flow.** Record:
+  - Before: on a LENOVO system with "21AB" in the product name,
+    `acpi_gpiochip_alloc_event()` requests pin 11 of AMDI0030:00 as an
+    ACPI event input.
+  - After: `acpi_gpio_setup_params()` matches the entry and sets
+    `ignore_interrupt = "AMDI0030:00@11"`. `acpi_gpiochip_alloc_event()`
+    (core.c:399) then logs "Ignoring interrupt on pin 11" and skips the
+    request.
+- **2.3 Category.** Record: (h) hardware workaround, a DMI quirk-table
+  entry.
+- **2.4 Quality.** Record: The entry has exactly the shape of the
+  existing Acer Nitro V 14/15 entries next to it, which also use
+  `AMDI0030:00@11` and `@8`.
+  - If the command-line `gpiolib_acpi.ignore_interrupt=` is set, it
+    still takes precedence, because the quirk only applies when that is
+    NULL.
+  - Regression risk is limited to machines matching LENOVO plus "21AB".
+    Such a machine loses only an event that the firmware wrongly
+    declares on an output pin.
+
+## Phase 3: git history
+
+- **3.1 Blame.** Record: The quirk infrastructure is present. It came
+  via 92dc572852ddc ("Move quirks to a separate file"), and
+  `ignore_interrupt` handling exists at quirks.c:30 and :136. The table
+  neighbours (Acer Nitro V 14/15, ASUS ProArt PX13) are all in this
+  tree. The underlying behaviour (requesting `_AEI` pins as inputs) is
+  long-standing.
+- **3.2 Fixes: target.** Record: none; not applicable to a quirk
+  addition.
+- **3.3 File history.** Record: In v7.3..origin/master, the other
+  changes to these files are:
+  - 6da1f3437435c (Acer Nitro V 16S AI)
+  - 5a088d1b72662 (Acer Nitro 16S AI)
+  - 8d37f20173a27 (IdeaPad Slim 3 15ABR8)
+  - 1900b5a41493e (ZenBook UX425UA)
+  - 3fd4bf93d586c (relative-path lookup fix)
+
+  All are independent. None is a prerequisite.
+- **3.4 Author.** Record: Mario Limonciello (AMD) wrote most of the AMD-
+  platform `gpiolib_acpi` quirks in this file.
+- **3.5 Dependencies.** Record: none. `git apply --check` of the
+  upstream diff on v7.3.6 succeeds cleanly.
+
+## Phase 4: mailing list
+
+- **4.1 Submission.** Record: `b4 dig` found v1 only, which is the
+  version applied. Andy Shevchenko replied with Reviewed-by and asked
+  Bartosz to "add this to your fixes branch". Bartosz said he had
+  already sent his final fixes PR and would queue it with upcoming
+  fixes. Both maintainers treated it as a fix. There were no NAKs or
+  concerns.
+- **4.2 Recipients.** Record: Mika Westerberg, Andy Shevchenko, Linus
+  Walleij, Bartosz Golaszewski, linux-gpio, linux-acpi, plus Mark
+  Pearson (Lenovo) and the reporter.
+- **4.3 Bug report.** Record: UNVERIFIED. The Closes: thread returned
+  404 from lore through both curl and lei. Its details rest on the
+  commit text and the in-code comment.
+- **4.4 Series.** Record: standalone single patch.
+- **4.5 Stable discussion.** Record: none found. Nobody nominated it for
+  stable in the thread.
+
+## Phase 5: code semantics
+
+- **5.1 Functions.** Record: no function is modified. The new table
+  entry is consumed by `acpi_gpio_setup_params()` (postcore_initcall).
+- **5.2 Callers.** Record: the result is used through
+  `acpi_gpio_in_ignore_list(ACPI_GPIO_IGNORE_INTERRUPT, …)` in
+  `acpi_gpiochip_alloc_event()`. That runs once at GPIO chip
+  registration and boot.
+- **5.3 Callees.** Record: `dmi_first_match()`, which is substring
+  matching via `DMI_MATCH`.
+- **5.4 Reachability.** Record: every boot on the affected laptop. A
+  user cannot trigger it; it is boot-time hardware behaviour.
+- **5.5 Similar patterns.** Record: same pin, same controller and same
+  failure class as the Acer Nitro entries already in this file.
+
+## Phase 6: this tree
+
+- **6.1 Bug present?** Record: Yes. v7.3.6 has the `_AEI` request path
+  and no entry for 21AB, so the Caps Lock LED is broken on this machine
+  with this kernel.
+- **6.2 Backport difficulty.** Record: applies cleanly.
+- **6.3 Related fixes?** Record: none already here. The sibling quirks
+  from v7.4-rc1 are also absent, but they are independent candidates.
+
+## Phase 7: subsystem
+
+- **7.1** Record: gpiolib ACPI quirks, PERIPHERAL (one laptop model).
+- **7.2** Record: the quirk table is active and gets steady device
+  additions.
+
+## Phase 8: impact
+
+- **8.1 Who is affected.** Record: ThinkPad L13 Gen 2a (machine type
+  21AB) owners only.
+- **8.2 Trigger.** Record: every boot on that hardware. No user action
+  is needed.
+- **8.3 Severity.** Record: the Caps Lock LED does not work, a
+  functional hardware defect. Severity LOW to MEDIUM, with no crash or
+  corruption.
+- **8.4 Risk/benefit.** Record: small but real benefit for owners of the
+  machine. Near-zero risk: data-only and confined by DMI. The worst case
+  is that some other LENOVO product whose name contains "21AB" loses one
+  GPIO 11 `_AEI` event. That is unlikely given Lenovo's machine-type
+  naming, and the 82XM entry uses the same pattern.
+
+## Phase 9: synthesis
+
+- **For:**
+  - It is a hardware quirk for a real user-reported defect on shipping
+    hardware.
+  - It is a 17-line data entry identical in shape to its neighbours.
+  - It was reviewed by Andy Shevchenko and routed toward the GPIO fixes
+    branch.
+  - It applies cleanly and needs nothing else.
+- **Against:** the impact is cosmetic-ish (an LED) and limited to one
+  model.
+- **Unresolved:** I could not read the original report thread (lore
+  404). I did not compile it; it is a pure table entry using existing
+  struct fields.
+
+**Stable rules checklist:**
+1. Obviously correct: PASS
+2. Fixes a real bug: PASS (reported by a user)
+3. Important issue: FAIL on strict severity, but quirks are an explicit
+   exception
+4. Small and contained: PASS (+17 lines, one table)
+5. No new features or APIs: PASS
+6. Applies to this tree: PASS (clean)
+
+**Exception category:** hardware quirk/workaround (DMI quirk table).
+
+The commit makes the Caps Lock LED work on ThinkPad L13 Gen 2a machines
+under 7.3.6. The firmware wrongly lists the LED's output pin as an
+interrupt, and gpiolib grabs it as an input. The fix is the same kind of
+DMI quirk entry this table already carries for Acer machines with the
+same AMD GPIO 11 problem. It is data-only, confined to matching
+hardware, reviewed, and applies cleanly to this tree. That puts it
+squarely in the hardware-quirk exception.
+
+## Verification
+
+- [Phase 1] Read the full upstream commit message (`git show
+  ac46dac1613a7`). Tags are as listed above, with no syzbot, Fixes: or
+  stable tag.
+- [Phase 2] Diff: +17/-0 in `gpiolib-acpi-quirks.c`, one `dmi_system_id`
+  entry with `.ignore_interrupt = "AMDI0030:00@11"`.
+- [Phase 2] Read `acpi_gpio_setup_params()` (quirks.c:400-421) and
+  `acpi_gpio_in_ignore_list()`. The quirk applies only when the module
+  parameter is unset.
+- [Phase 2] Read `acpi_gpiochip_alloc_event()`. The ignore check at
+  core.c:399 skips `acpi_request_own_gpiod()` for the pin.
+- [Phase 3] `git log` on the quirk file: infrastructure from
+  92dc572852ddc and neighbouring quirks are present in v7.3.6.
+- [Phase 3] `git log v7.3..origin/master` on gpiolib-acpi files: the
+  sibling quirks are all absent locally and none is a prerequisite.
+- [Phase 3] `git describe --contains ac46dac1613a7` gives
+  v7.4-rc1~97^2~12. `git merge-base --is-ancestor` shows it is not in
+  HEAD.
+- [Phase 4] `b4 dig -a`: v1 only. In the saved thread, Andy gave
+  Reviewed-by and asked for the fixes branch, and Bartosz said he would
+  queue it with upcoming fixes.
+- [Phase 4] UNVERIFIED: the Closes: report thread returned 404 from lore
+  through curl and lei.
+- [Phase 5] `git grep` for "21AB" and "L13 Gen 2" in drivers/ and sound/
+  found no other quirk referencing this machine.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` of the
+  upstream diff gives APPLY-OK.
+- UNVERIFIED: I did not compile it. It is a table entry using existing
+  fields of `struct acpi_gpiolib_dmi_quirk` (quirks.c:133-137).
+- UNVERIFIED: that "21AB" maps only to the L13 Gen 2a. This relies on
+  the commit and on Lenovo being Cc'd.
+
+**YES**
+
+ drivers/gpio/gpiolib-acpi-quirks.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/drivers/gpio/gpiolib-acpi-quirks.c b/drivers/gpio/gpiolib-acpi-quirks.c
+index 3fe05221ba53c..c91d7a07e3977 100644
+--- a/drivers/gpio/gpiolib-acpi-quirks.c
++++ b/drivers/gpio/gpiolib-acpi-quirks.c
+@@ -372,6 +372,23 @@ static const struct dmi_system_id gpiolib_acpi_quirks[] __initconst = {
+ 			.ignore_interrupt = "AMDI0030:00@8",
+ 		},
+ 	},
++	{
++		/*
++		 * ACPI incorrectly declares GPIO 11 as an interrupt in _AEI,
++		 * although the EC uses the pin to control the Caps Lock LED.
++		 * Requesting the interrupt configures the pin as an input and
++		 * prevents the LED from working.
++		 * Found in BIOS R1QET54W (1.40).
++		 * https://lore.kernel.org/linux-gpio/CAAUQFRPW-rbcZV-=qV1NMjF_358sdJTiGvQuRxRqAsehY+J9Qg@mail.gmail.com/
++		 */
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "21AB"),
++		},
++		.driver_data = &(struct acpi_gpiolib_dmi_quirk) {
++			.ignore_interrupt = "AMDI0030:00@11",
++		},
++	},
+ 	{
+ 		/*
+ 		 * Spurious wakeups from TP_ATTN# pin
+-- 
+2.53.0
+
