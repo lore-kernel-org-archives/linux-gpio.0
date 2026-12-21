@@ -1,111 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797834301;
-	b=NJwjPzYvJ9rCEzXrGJ7bMkQ7PzU9jJEK5320b8xhz71yQBRje3AK1ieS4Y1d31c2bIIG
-	 o90TxofgOi0jCgjulQKnJJM3/mbhj96xLyE8J5pUsseN1k5QJ8v2FXuqGE4fs/kw9eIIX
-	 c8vVy+7YSCfpKVlHH++493h+qrdVIwfZT3mxYsTHWBkA4zOZ+E9swQ9Pjx/aECEeCozpQ
-	 78rpK/n61ljD6yXt4jJ9Hu+IBJ531bFXQrEMO8F7U7WRgf3H5co0hI8tShcvsY1jZjUXa
-	 TO55EkaBz7CmEWzPwzHWo+4GyrNRalj2bFngo3giptDm+E2Nv2zxJTsjp6tzoM8MDBw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797834301;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Content-Disposition;
-	bh=taiuT4X8hY7dXVWN0oHHMGK/WoUJjl2S6cLGvz8yDa4=;
-	b=NvGZzh7Q77bBHhoxZLdiPp3avn8MsNBs7sWcPruARXYfoQvfPTWTJc+KuYJZebyUD66e
-	 mb9z7EgWfr+0EYFrdZl4eaH+xpD6cHY4MdOGzuevXGDLJFGiIfWac6c6/78RL10kuTiYI
-	 B01guxyP9Diyr4xkzpY70gnAKNFW+Seyvh08WCxLI/k57kUMD1UNBP0FN5ukIp1aSg2Y7
-	 kjAVrA4wZzQlyQZ0pYD1Dgoj+fgJZ3HObRoR2C49eIdqX2TMWW+dhNcj+HBsOtan/lUS/
-	 5GfKreyfm7G49YEvIlCr4vykGs6uZxG/WXstMHTgHx/0JRMa4MeAM5dn28FufTtkH1Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z1UbAevY;
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797840638;
+	b=pdlte2s3FmajotobZqxXcsZhARMR5ZCbuO67qcy1IfVwpa/I0wlPIHvfAYnOoAt5oWa1
+	 DtFNNpZqqoaJcR/izibmxINlY/QgAbYUbjnxbg9pZLc9hSy2WDv7V44HOhJrdHTbGtYVr
+	 97u3iIfWoXq6EJXWyxReiNcrD2+nkcG7riw5CXWthoVoMNqY4HHhM/zOA3KvONYsxNZpX
+	 1svn6Ct+7EW1p8pzzzOuanRaBu0GU4QavLuFzU2dIZJfrYkAf3hcXSSliap/q3liNrRq8
+	 sLh7iXfNjsMMn6xG8r5fQnpsydYjSxtCSdt05pC6jEwhWXxjWfC5xXxgKeop1qtV5Sg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797840638;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=rG2j7JD7Fq+XsPrSoYIdJn24SHGzxsq0C2t2j3LV4rQ=;
+	b=iZcD9y1Rg5JmZDyVYLMT3UYBD9FkXHxmctXjjbe2fZBws2GmNehKAL15f0/zk1WbcLnX
+	 ptRQ/TgqHD1mqwWAaT3m5rMDhIkYFHEk7ktIur56PWKSaUrM80FlGEoY2I54tfMlgxZA3
+	 dSS6Gec6TJ+UsNZfCOKvNmxtaJtmjenTwo1+fcOL+ag+0pIrTr4vcX/0JYDgadJNotn7Z
+	 4GdfVAzeG64KpoqLfk5BQm7FBjy2M4pjDAkiJMGY55FR+i6zk7lVhcQHU9a+Ljf7k65yL
+	 Vti4b4eiBgrXY7zdkIOE2xiQ5gFF51p3wbpd6fuiSQRBgrv2c+/UmaMn63z5mhk0GbQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7w+0qWA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A687606A339;
+	Mon, 21 Dec 2026 08:10:38 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7w+0qWA
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797840638;
+	b=ED/NxnugGNbeYP5V09bEUSOwiH7p9mYBdoI0Ka0etxQGLczCDqErvp2ZWaUlXQD+GYfR
+	 p0WW+WNFZiIlwPaLNHEq0z8skeJ5FxfjgIYnNqIro7nDSFB7KfmNSLVV1gv9QAKDaY6HV
+	 Q72spQXfCKYsYzYPJP1dcnWtJLY2guGxMWGv51Sd2ODoa59k87cOL9tyj0NRVE2/1tLRf
+	 tfofibw1qqT0+NNAYcWBfQfdt94nHmAFeE7APBAeaB20fRG+a6jSl8tI3iceoEpTutPxe
+	 hQcGP3E1UMeZ3vorE5RJEn/Fu3H9aUYgFt5T5NUBFOOwkx4PN9O7W/5fxOk7pwjPF3Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797840638;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=rG2j7JD7Fq+XsPrSoYIdJn24SHGzxsq0C2t2j3LV4rQ=;
+	b=XgUJNFKuUj9a2kyf04X9651kl37H6UDvExpdizK221Cy+lpRwRf+W/pP3RNXGGdxYGWV
+	 gkAqbucLEt50u2UiXRn0xL6599iOdMEi13B9TOq68IaYAk/Tu7s92odJFLz2qu33qRdz6
+	 rc8LzxwH73nI7XbwZD48jHBdqgpS7wAdKFe6Gpu++EO9unJiHulVkqZIaaakcJCNmfIlx
+	 owz1iCA7w2zfatTYtQF0nbbYvQKhfKxKcqwqf4wFuckCGHb1f1t0hPSN4jMqd5ruSSuH8
+	 20LVGNKLIt74J+n60gdUb7EM87kq7Hj6diVwTJ+ZiDi+nt1QKPe69rk4kzDvJG4tc5Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44FEB606A334
-	for <linux-gpio@vger.kernel.org>; Mon, 21 Dec 2026 06:25:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44FEB606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z1UbAevY
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso6657576c88.0
-        for <linux-gpio@vger.kernel.org>; Sun, 20 Dec 2026 22:25:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797834300; x=1798439100; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=taiuT4X8hY7dXVWN0oHHMGK/WoUJjl2S6cLGvz8yDa4=;
-        b=Z1UbAevYjqdytohNTNG4tR5X/uyK+9X7IeVwMcXrKDMuIHm9Gy8PPN6hluSc7RD8bO
-         xdtRNJxWFfNR34H6/mVYUP5+EaUtCDfXVCo2KeCBTiFfDGsVmDtYYGWj6FavaIdbVaDI
-         WYAfVk1RHS1abNW40KbvMQx9BVHOh5a3iiqfp4eRg3gc/Q/EmeV2ACcPIV64kGvwTG2z
-         oLHubaXvkDC2zsl5EC5EiHSw/PMSW9V0hH/ecwiTMkU3S3pGMQl9uEH/+gFf5q3CiGWd
-         ePVVT/fayu7IsTOUfYadI0sHTUEAoMVVvP2r2D32OAlZs9ECkp2HmP03m9QFly7By9Kz
-         zltg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797834300; x=1798439100;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=taiuT4X8hY7dXVWN0oHHMGK/WoUJjl2S6cLGvz8yDa4=;
-        b=pnZVXGTm2yCWbFi50UeeRffToZt7gOlKBoKgzDk/+q2xbsk6pWToQWEBKNVfZzZfdY
-         vjO8QKXA4n4sdjizOg+o8uUiZmmVwf4PYuIEzkQ7RIRnc6rEkb/EsCgmR11/koI7kLKq
-         PPPgN8ZMEr9WfPOCqMyQU0dWGF8POMM1zOqDgyvKL8Ot34NS+gS67A2Ed7QPEG2IOOJa
-         lw8FpCbvf9cGFW3fcSJe2anSW8wo+Z64ORV6Wa7F3Sg9922ATaE0Y+a5hiHMDmx33h84
-         vK3bTlKPyFsQBSyZpQDxjlpu6SarS8rIJEy0glutc3095np7W5AQ/nK6jLD32cm31msX
-         N67g==
-X-Forwarded-Encrypted: i=1; AL+hErHc1ylXTiI/Vp4GZ22zWLABAHlF/dqq2cgBkqO+6CCoafpkdgpDyGpt60h3WMr0iJsNVp2oef0ovTdQ@vger.kernel.org
-X-Gm-Message-State: AB4q+uHd1tb2zWWBEHwu/j64gmAkAd6Ux7s0qJaa0sZYix3vcdeMfshW
-	HwgYk9XztrjuaDmTEpEY0ruyz3suj298MZ4uaCuqmxJbp7pi+1cJKhbF
-X-Gm-Gg: AZFdTZcmg3mAkP645M04o/UFRvqnHxIlSSPNZhF+KuRSLygijWWOokoHjh+pSz4UbJ8
-	PucLJHQBW/z3Mmz4+Ux3S0C8fmpIdV9E7TfEauvrwSrDHGGjuVdxLtTJgJVovoXwmRzmvEqzwqN
-	zYzFZcwUsw4X3Ne1bsCPfliJK2sqSyu+B4TUH74LTH3JCN1Utpu4HT1MeOZn3V/ij6DhaA/t/jY
-	LBI/TS0pwjGnnkOkSa/yIa0mYP9Wu6M6gCYAls+4SUuIl6Ytc5bESiBhVDCesLAGZQmvSnK5j5L
-	zUSgLFAf+JK6SpDg0ac94giOu+WFM4noliNqy7LZZRIx/Hp2rMA4SuJUJO8DcQhvrVogSN0BS5c
-	SUEpa3dAKDAVv8zUUySzt/7dfqLirLE1EW7x3H6PL0KDptFqPCwDxYO4KMoCnv5Mp37BuLUf6D3
-	KTQrvyrlx3KrVSGVf9xDcmw68ePb5za+4cUauzLPtEwN5gLiomnLzqejmYnwAu4+ouhs+CS+BWR
-	RiZOYFE/Yg0Nd5UyU3zsj3kv/TheGoxL3Q/CosdxQH86dqgB02vZBNoVtCI2qX5bhhqTsK2S+TN
-	3OIj0YIRbi2NoY4HRN8WUx9FcVLl29Ria8sJrvcMYglu1eV9e+Hph+xTR7F7iKh++wD+1ivu1wA
-	ttxgdEs0ongPI0haJ
-X-Received: by 2002:a05:7022:1405:b0:1b6:b42:34eb with SMTP id a92af1059eb24-1c14f186b3fmr6911903c88.20.1797834299985;
-        Sun, 20 Dec 2026 22:24:59 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:2160:8954:6bc2:ce8c])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c153320c87sm22316860c88.0.2026.12.20.22.24.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 22:24:59 -0800 (PST)
-Date: Sun, 20 Dec 2026 22:24:59 -0800
-Message-ID: <92ad2e1432ed562377e51ea76abefda3@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Pufan Jin <cyan2254650260@gmail.com>
-Cc: Bartosz Golaszewski <brgl@kernel.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Doug Berger <opendmb@gmail.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Vladimir Zapolskiy <vz@mleia.com>,
-	Yixun Lan <dlan@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	linux-gpio@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 0/9] gpiolib / reset: resolve GPIO references via gpiolib
-In-Reply-To: <20261220101410.70485-1-cyan2254650260@gmail.com>
-References: <20261220101410.70485-1-cyan2254650260@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 8C3A91F000E8;
+	Mon, 21 Dec 2026 08:10:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797840638;
+	bh=rG2j7JD7Fq+XsPrSoYIdJn24SHGzxsq0C2t2j3LV4rQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=I7w+0qWAsFDkH9bfoam2/3VEIzYdBGFYKdNNoCcZRGDCT1eU6WjAz9wRouUm7G4Tk
+	 apKaE0Uy75crTXrQgi6kCH3xYcBxewhnC4jhvEAlMvxJjGpKGe2XmN3rGl2+N7MMqC
+	 80SZjXxQ7cbGitzg90LfGcgS3x24Y2QKiJsxSQOJ1ieV77V619J18ipQoE9NJHDu3L
+	 NsfQH1Bj/ahq2w0rOl/7f8zQoRSwsCnoB+jjffCWH9xWsLkAiWEbob7TRy1PZU5985
+	 qmKWA+SdqB5U65QR0K78fVxDQ/QcXG6VOWHCW6aAv4/zFqOhEEWpqJMO6xaD5S4GRT
+	 9r74WgnENIOAQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1E10A56069;
+	Mon, 21 Dec 2026 08:10:37 +0000 (UTC)
+From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
+Date: Mon, 21 Dec 2026 08:10:26 +0000
+Subject: [PATCH 1/2] pinctrl: mediatek: common: fix MT8135 input-enable and
+ schmitt bits
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -115,34 +83,90 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-b4-mt8135-pinctrl-fixes-v1-1-054e384f8299@enser.io>
+References: <20261221-b4-mt8135-pinctrl-fixes-v1-0-054e384f8299@enser.io>
+In-Reply-To: <20261221-b4-mt8135-pinctrl-fixes-v1-0-054e384f8299@enser.io>
+To: Sean Wang <sean.wang@kernel.org>, Linus Walleij <linusw@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Bartosz Golaszewski <brgl@kernel.org>
+Cc: Akari Tsuyukusa <akkun11.open@gmail.com>, 
+ linux-mediatek@lists.infradead.org, linux-gpio@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Erik Peterson <emcp@enser.io>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797840636; l=2304;
+ i=emcp@enser.io; s=ultron; h=from:subject:message-id;
+ bh=b3pQ+ncLWRca9kaiYEL92Em8Dk/ievjRN3DOX1WjwEk=;
+ b=vZ19Ij0qGsr0Y6SwtpGVR4/GJKMS3mj0wrC90od16DV6KOmrn5NI2em6tOzmn0PhgEZ2xOG/9
+ FjOoP8mbjV+AYdj2mX/Xpz+IiBlLGdqaIUXTVTXL+eM0C3wLl3r2U9L
+X-Developer-Key: i=emcp@enser.io; a=ed25519;
+ pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
+X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
+X-Original-From: Erik Peterson <emcp@enser.io>
+Reply-To: emcp@enser.io
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
 
-Hi Pufan,
+From: Erik Peterson <emcp@enser.io>
 
-On Sun, Dec 20, 2026 at 06:14:01PM +0800, Pufan Jin wrote:
-> This series moves fwnode GPIO reference parsing and translation for
-> reset-gpios into gpiolib and adds explicit bank ID support for
-> multi-bank controllers sharing a single firmware node:
-...
-> Changes since v3:
-> - Rebased onto gpio/for-next (7744d7b5ca3e).
-> - Replaced v3 Patch 2 with explicit bank ID support on gpio_chip and
->   gpio_device plus 3-cell software-node references as suggested by
->   Dmitry Torokhov (Patches 1 to 4).
+mtk_pconf_set_ies_smt() has two bugs on its generic path. Only MT8135
+uses that path: the other SoCs set spec_ies_smt_set or do not support
+these settings.
 
-Thanks for picking up the bank ID approach. I left some comments on the
-individual patches.
+1. The bit is derived from the register offset instead of the pin, so
+   every request changes bit 0 of the port register.
 
-FWIW, I also worked through the bank ID, software-node, and multi-bank
-gpiolib-shared pieces locally while checking the corner cases. If you
-and Bartosz would like to split that part out into a prep series so this
-series can stay focused on gpio_device_find_by_reference() and
-reset-gpio, or if you just want to see it for reference, I am happy to
-post it.
+2. The bit is written to the "set" or "clear" alias of the register. For
+   IES and SMT on MT8135 the "set" alias stores the value instead of
+   ORing it in, so each write clears the bits of the other pins.
 
-Thanks.
+Derive the bit from the pin, and read-modify-write the register.
+
+On an Amazon Fire HD 7 (2014), the eMMC pins request input-enable.
+Without this patch the inputs stay off and the card fails with "Card
+stuck being busy". With it, the eMMC works.
+
+Prepared with help from an AI coding assistant.
+
+Fixes: 9f940d8ecf92 ("pinctrl: mediatek: don't hardcode mode encoding in common code")
+Fixes: a6df410d420a ("pinctrl: mediatek: Add Pinctrl/GPIO driver for mt8135.")
+Signed-off-by: Erik Peterson <emcp@enser.io>
+---
+ drivers/pinctrl/mediatek/pinctrl-mtk-common.c | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/pinctrl/mediatek/pinctrl-mtk-common.c b/drivers/pinctrl/mediatek/pinctrl-mtk-common.c
+index 9b642d3a2be0..88bca5966ef7 100644
+--- a/drivers/pinctrl/mediatek/pinctrl-mtk-common.c
++++ b/drivers/pinctrl/mediatek/pinctrl-mtk-common.c
+@@ -138,15 +138,16 @@ static int mtk_pconf_set_ies_smt(struct mtk_pinctrl *pctl, unsigned pin,
+ 	else
+ 		offset = pctl->devdata->smt_offset;
+ 
+-	bit = BIT(offset & pctl->devdata->mode_mask);
+-
+-	if (value)
+-		reg_addr = SET_ADDR(mtk_get_port(pctl, pin) + offset, pctl);
+-	else
+-		reg_addr = CLR_ADDR(mtk_get_port(pctl, pin) + offset, pctl);
++	bit = BIT(pin & pctl->devdata->mode_mask);
++	reg_addr = mtk_get_port(pctl, pin) + offset;
+ 
+-	regmap_write(mtk_get_regmap(pctl, pin), reg_addr, bit);
+-	return 0;
++	/*
++	 * Read-modify-write the register itself: on MT8135, the only SoC
++	 * that takes this path, the IES/SMT +port_align "set" alias stores
++	 * the written value instead of OR-ing it in.
++	 */
++	return regmap_update_bits(mtk_get_regmap(pctl, pin), reg_addr, bit,
++				  value ? bit : 0);
+ }
+ 
+ int mtk_pconf_spec_set_ies_smt_range(struct regmap *regmap,
 
 -- 
-Dmitry
+2.56.1
+
+
