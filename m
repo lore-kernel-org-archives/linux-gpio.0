@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875262;
-	b=cAvFRp9ZkxtuOOOPKBygBZKGtU93eaboAP3vD56l6qo1iFvoAWsQVzJ5W3QbGFl7IE5k
-	 yxzVjKWmBIdscOZY1UIpHB3WY1uWUhqFjT04k5COYhA3C0ZpXxGP/b+VCuBKUg3U1BJPo
-	 mJosq6DfVwWn6Tg4QNrHYmuzt2LIb3SG4qKtgnJRgHVDQ20b4M1RC4PvxDeNcuVqiBvmA
-	 NEKkMQH0JqIelmKYPPZVcJFaKhKaqMTbdt6SUutEKiG75EcXAlmv9Kn1lbaJahNn0OMlm
-	 6ehIJ5q841qE7JfRuGJFpnGpRF9spmcjBVH3dvqdZ3rUCWh4oaJ35QitOA34yFwZGSQ==
+	t=1797875276;
+	b=t8UaZrYQKy9zptwetzAIv5ikHbdZa1aI+OqryAvhdwaYjyZvdrnen33VFINdfPbaPbNa
+	 dZLS312XPvipud2PI2TUv0JAI9EwRF3+BkT86gQ0jbMhfEgSrntLVn5GpesjM7e2SlSQU
+	 smXq1caJq+r0rTFlzf0XrO5Cv+8jpLoB6wfwrhI4eMUjBadnNa/XZUlYKeX19LkHmBjfF
+	 9ScUduxXzbX2bZ/ttULIsMeJONwRexKGBEytNKhAL3GKwjhqOCHxERod0F5EATpJ81j4A
+	 XYe5YTu6/jIiUB7M4OUfS5A1dr2Eeo46Tf9V6ppjBs5/5+QjFCgAsR3FRrLSDnUMFrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875262;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875276;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=jzGFR3QVobVnc3ov9a/dL5v2u6/cWDfemLoTujcEmUQ=;
-	b=fsLsn1yLoEGxdJFy4IVh9rqireOyHV/YgE5AGrkjYh2mMyfubJXgLaE6rH+S0jQQ5dZL
-	 YiN2P45exmnJQ0/SrximyDSpAu/zDbPlJv3Wdx3mtVovBMdZtBPjkWeocfSoZr9NVs/yr
-	 UV8yLdkT6RDzSCGh+Yw2B0B0LeAFTeEZ4ttcB/f4j9c/Uu27Nr8j575ESvYUNjbRIaOGM
-	 aoBQ9FYEiP+sIaP+KPC1Litj2OHXYQb1gN7aglMX7UvM069Mx9UvftmxPkvhZ7q8HMOZv
-	 ezIiYDludem7w/N1wPz5v92z+vq6319zZcafSvo9LmF2TOiEQ4WkR3GZxjT0cWxnu7g==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=H8MHipaZO/TI5EpaGwViJr8KWToBexhbiexDEcA9SgM=;
+	b=GFA0ktztSuGGhtxDYNX9a4SoceJnEvzFCeMCteQ7ZsyZUoTRf8XSmKyRrVGCwZT5Hwup
+	 Q7d3TP0x3v8IzzAAIBNoZi4c29beP2wuIsoZ269oD10l1G6MNF6ZuQbCSYYSoughYgGfa
+	 /3qMqm8BF7NrDmf33k7O29inDZORhBdEY6hQ5HuNbfgvkkPMnrjwnACJMmK0Eie5QMZK7
+	 bnx9bNxpZluF+cOKUqucLry7sZ5FV2B9b61QaAMQcOxinR7VDzyYG2HwVvh6gVSi+ZClN
+	 pqaKUjS5qXP+LQ9tWDVxVPH7kLiRx6KdJ9189eyLGL6Zsff1Yx4kle9APR3QY/+d4qQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NIC2mMhn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQ8RfYvC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 390D6608BA7C;
-	Mon, 21 Dec 2026 17:47:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4B31619845C;
+	Mon, 21 Dec 2026 17:47:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NIC2mMhn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E28081F000E4;
-	Mon, 21 Dec 2026 17:47:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQ8RfYvC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C6FF1F000DB;
+	Mon, 21 Dec 2026 17:47:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875262;
-	bh=jzGFR3QVobVnc3ov9a/dL5v2u6/cWDfemLoTujcEmUQ=;
+	s=k20260515; t=1797875276;
+	bh=H8MHipaZO/TI5EpaGwViJr8KWToBexhbiexDEcA9SgM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NIC2mMhnS9L6jS3aSFWgW+pjUywvlJfYcTGcRDT0/DVUbKstj8BPAHXeSHafJQRE3
-	 k3EYi8JbRAxkmk/qFOjOmBw4Shz0p5N4KT8BVn/LhyX3tT7L8XXU9j8u01CZWknIoX
-	 weE48KPgiuoHPyqLJ5H+3gvbpa8jvPVam1mgaOGNcIdMBOMsGGI6zb2bYkYg0o+Kdi
-	 1w8gt9DssPWzCLHXMjvOK/1rDlUc8aGUl9o7+Moh/5o88byTztpTlqNwZVHys3fdZW
-	 Uc9Uye83b0y+s53WfBhoXjriH6Xqt93tQ0HhZlNgmCcx26dW1QKzkLJWJPqLTmAQXF
-	 RMppDfgVYedgw==
+	b=WQ8RfYvC4bNRi9VCgWQb5vwC3IpWm2mEbMvjSlCa1Ll5ZC48x6HEZXJRoQP0CSw9A
+	 h+moLUfwoAXKw2rF8vIWyopPeFb+pda0+SpIwbHwuo8fRos5lkLq7rnBEuz0D1SAcY
+	 0pI6ol0T7p2k/4kd+bRxHgKlbzIiVpNxkENHWD2RhdXQGKPUmlW2XBy4XyjQWxQ/Hp
+	 3RVVX5Q1HjGLpGjSFM81c0+rGot28p2ykjtpV0nJ+XixbGkUKiGKeNgLex3zQg5/pY
+	 WGNvs4nsLQEc4TID3N+sGmfoVcieaJdlYFNlBs+lBtQ7672cdy3RKnGVur0VRFIo1A
+	 VZb7kcA3N0AFw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	=?UTF-8?q?Radek=20V=C3=A1lko?= <rvalko@lipicko.cz>,
-	Mika Westerberg <mika.westerberg@linux.intel.com>,
+Cc: Abduvaliy Abdulazizov <abduvaliy.hbai@gmail.com>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	andy@kernel.org,
 	linus.walleij@linaro.org,
+	brgl@bgdev.pl,
 	linux-gpio@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] pinctrl: intel: Try to retrieve driver data for pure platform drivers
-Date: Mon, 21 Dec 2026 12:07:20 -0500
-Message-ID: <20261221171316.1184659-1125-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] gpiolib: acpi: Ignore GPIO 11 interrupt on Acer Nitro V 16S AI
+Date: Mon, 21 Dec 2026 12:07:27 -0500
+Message-ID: <20261221171316.1184659-1132-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,434 +65,259 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+From: Abduvaliy Abdulazizov <abduvaliy.hbai@gmail.com>
 
-[ Upstream commit c016587866e573fa8dff50c3bdae9734c4418099 ]
+[ Upstream commit 6da1f3437435c82eaa15b121022474bb358ffe20 ]
 
-The Denverton pinctrl device can be instantiated by the Intel LPC
-driver as an MFD platform device named "denverton-pinctrl".
+On the Acer Nitro V 16S AI (ANV16S-41) the internal USB camera
+(0408:4035) works on Windows but never shows up on Linux.
 
-On affected systems the platform device does not carry the INTC3000
-ACPI match data itself. As a result, intel_pinctrl_probe_by_hid()
-fails to obtain the SoC data using device_get_match_data() and
-returns -ENODATA.
+The firmware drives GPIO 11 of AMDI0030 high to power the camera. The
+same pin is listed in \_SB.GPIO._AEI as an edge-triggered, active-low
+wake interrupt whose _EVT case only writes a debug code. gpiolib-acpi
+requests _AEI pins as inputs, which clears the output enable bit, so
+the camera loses power during boot.
 
-This might be also true for other platforms that can be enumerated
-by ACPI _HID. Fix the above by trying the pure platform driver data
-in case the firmware node is not set or doesn't carry the necessary
-information.
+After boot the pin register reads 0x00447a00 (output value 1, output
+enable 0, line low). With the xHCI controller kept away from Linux
+(pci-stub), the camera port shows CSC=1, CCS=0: the camera was
+connected during boot and then dropped off.
 
-Reported-by: Radek Válko <rvalko@lipicko.cz>
-Closes: https://lore.kernel.org/r/20260827184259.32386-1-rvalko@lipicko.cz
-Tested-by: Radek Válko <rvalko@lipicko.cz>
-Acked-by: Mika Westerberg <mika.westerberg@linux.intel.com>
+Booting with gpiolib_acpi.ignore_interrupt=AMDI0030:00@11 keeps the
+camera powered; it enumerates and works with uvcvideo. Add a DMI quirk
+so this works out of the box, like the existing one for the Acer
+Nitro V 14 on the same pin.
+
+Closes: https://lore.kernel.org/linux-usb/CAPGafdkBb49YFV+d0rYjbi4QjifCUr1Wos6C5TZtDQzN6-pn+g@mail.gmail.com/
+Assisted-by: LLM
+Signed-off-by: Abduvaliy Abdulazizov <abduvaliy.hbai@gmail.com>
 Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The Denverton pinctrl driver fails to probe on this 7.3.6 tree when the
-LPC driver creates it as a plain platform device. The fix is a small,
-tested fallback and should be backported here.
+**Verdict: YES.** This is a hardware quirk (a DMI table entry) for an
+existing mechanism. It fixes a laptop whose built-in camera never shows
+up, it applies cleanly to this tree (v7.3.6), and the GPIO maintainer
+sent it as a fix for the v7.3 release.
 
-## Phase 1: Commit message forensics
+## Phase 1: Commit message
 
-**Step 1.1**
-Record: [pinctrl: intel] [Try / fix] When `device_get_match_data()`
-finds nothing, read SoC data from the platform device id table so pure
-platform drivers can probe.
+- **1.1 Subject:** subsystem `gpiolib: acpi`; verb "Ignore"; it adds a
+  DMI quirk so the GPIO 11 `_AEI` interrupt is ignored on the Acer Nitro
+  V 16S AI.
+- **1.2 Tags:**
+  - `Closes:` points to a linux-usb lore report from the author.
+  - `Assisted-by: LLM`.
+  - Signed-off-by the author and Andy Shevchenko (Intel GPIO/ACPI
+    maintainer).
+  - No `Fixes:`, `Cc: stable`, `Reported-by:` or `Tested-by:`.
+  - Mika Westerberg acked it on the list, but the ack is not in the
+    committed tags.
+- **1.3 Body:**
+  - The firmware drives AMDI0030 GPIO 11 high to power the internal USB
+    camera (0408:4035).
+  - The same pin is also listed in `_AEI` with an `_EVT` handler that
+    only writes a debug code.
+  - gpiolib-acpi requests `_AEI` pins as inputs. That clears output-
+    enable, so the camera loses power during boot and never enumerates.
+  - The author gives register evidence (0x00447a00) and xHCI port status
+    (CSC=1, CCS=0).
+  - Booting with `gpiolib_acpi.ignore_interrupt=AMDI0030:00@11` fixes
+    it.
+- **1.4 Hidden fix?** Not hidden. It is an explicit hardware quirk for a
+  device that does not work.
 
-**Step 1.2**
-Record: Tags present:
-- Reported-by: Radek Válko `<rvalko@lipicko.cz>` (one real user)
-- Closes:
-  https://lore.kernel.org/r/20260827184259.32386-1-rvalko@lipicko.cz
-- Tested-by: Radek Válko `<rvalko@lipicko.cz>`
-- Acked-by: Mika Westerberg `<mika.westerberg@linux.intel.com>` (Intel
-  pinctrl maintainer)
-- Signed-off-by: Andy Shevchenko `<andriy.shevchenko@linux.intel.com>`
-- No Fixes: tag and no Cc: stable (expected for this review)
-- No syzbot tag
+## Phase 2: Diff
 
-**Step 1.3**
-Record: On Atom C3000 / Denverton, `drivers/mfd/lpc_ich.c` instantiates
-an MFD platform device named `denverton-pinctrl` when ACPI does not
-already expose HID `INTC3000`. That device has no ACPI match data, so
-`intel_pinctrl_probe_by_hid()` gets NULL from `device_get_match_data()`
-and returns `-ENODATA` (-61). The reporter’s dmesg is `probe with driver
-denverton-pinctrl failed with error -61`. After a working fix,
-`denverton-pinctrl.0` binds and `gpiochip0` exposes 154 lines. Root
-cause: the probe helper only consults the firmware node and ignores
-`platform_device_id.driver_data`, which the Denverton driver already
-sets to `&dnv_soc_data`.
-
-**Step 1.4**
-Record: This is an explicit bug fix, not a disguised cleanup. The
-subject verb is “try”, and the body describes a failed probe.
-
-## Phase 2: Diff analysis
-
-**Step 2.1**
-Record: One file, `drivers/pinctrl/intel/pinctrl-intel.c`. About +22 /
-−3. New static helper `intel_pinctrl_get_soc_data_by_hid()`;
-`intel_pinctrl_probe_by_hid()` is the only caller. Single-file surgical
-change. No header or exported-API change.
-
-**Step 2.2**
-Record:
-- Before: `intel_pinctrl_probe_by_hid()` calls `device_get_match_data()`
-  and returns `-ENODATA` if that is NULL.
-- After: the helper still returns firmware match data when it is non-
-  NULL. If it is NULL, it uses `platform_get_device_id()` →
-  `id->driver_data` as one `struct intel_pinctrl_soc_data *`. No id
-  entry yields `-ENODEV`. A null `driver_data` yields `-ENODATA`. The
-  caller passes a valid pointer into the existing
-  `intel_pinctrl_probe()`.
-- Path affected: platform probe of every `intel_pinctrl_probe_by_hid`
-  driver. ACPI/firmware matches keep the old path.
-
-**Step 2.3**
-Record: Logic / hardware-enumeration bug. `device_get_match_data()` is
-`fwnode_call_ptr_op()`, which returns NULL when the device has no
-firmware node (or the node has no match-data op). Denverton’s MFD cell
-has no software node and is created only when
-`acpi_dev_present("INTC3000")` is false (`lpc_ich_init_pinctrl()`). The
-id table already carries `&dnv_soc_data`. The helper reads that pointer.
-It must not reuse `intel_pinctrl_get_soc_data()`: that function treats
-platform `driver_data` as a table and indexes it with `pdev->id`.
-Denverton stores a single struct, and LPC registers the cell with id 0,
-so the UID helper would treat `.pins` as a soc-data pointer. Andy noted
-that on the list (“it won’t work as direct replacement”).
-
-**Step 2.4**
-Record: The change is obviously correct for the only `probe_by_hid`
-driver that has an id table. ACPI matches with non-NULL driver data are
-unchanged. Other `probe_by_hid` drivers have no `id_table`, so
-`id_entry` stays NULL and probe still fails (`-ENODEV` instead of
-`-ENODATA` only on that already-failing path). Regression risk is low:
-no new lock, no API, no change to the successful ACPI path.
-`platform_get_device_id()` is a read of `id_entry` and accepts the const
-device pointer used by the new helper.
+- **2.1 Scope:** one file, `drivers/gpio/gpiolib-acpi-quirks.c`, +16
+  lines. It adds one entry to the `gpiolib_acpi_quirks[]` table, with no
+  code changes.
+- **2.2 Before/after:** before, the `_AEI` pin 11 is requested as an
+  input and the camera loses power. After, on systems matching DMI
+  vendor "Acer" and family "Acer Nitro V 16S AI", the pin is skipped and
+  the camera stays powered.
+- **2.3 Category:** (h), a hardware quirk / DMI match table entry.
+- **2.4 Quality:**
+  - The entry is identical in form to the existing Nitro V 14 entry for
+    the same pin (`AMDI0030:00@11`).
+  - `DMI_MATCH` is a substring match. "Acer Nitro V 16S AI" does not
+    overlap the other Acer family strings in this tree ("Acer Nitro V
+    14", "Acer Nitro V 15").
+  - Risk is limited to this one laptop family.
 
 ## Phase 3: Git history
 
-**Step 3.1**
-Record: `intel_pinctrl_probe_by_hid()` comes from `70c263c42c385` (Andy
-Shevchenko, 2018-08-30). The `-ENODATA` return is from `ff360d62d9fe02`
-(2020-07-29). Both are ancestors of this tree. The platform id table was
-added by `cec422ab8c1ef3` (“pinctrl: denverton: Enable platform device
-in the absence of ACPI enumeration”, 2023-09-27). The LPC cell was added
-by `b4e40505f90a9` (“mfd: lpc_ich: Add a platform device for pinctrl
-Denverton”, 2023-11-01). Both are ancestors of HEAD. The bug is the 2023
-enablement never teaching `probe_by_hid` to read the id table it added.
-
-**Step 3.2**
-Record: No Fixes: tag. Not applicable. The introducing commits above are
-in this tree.
-
-**Step 3.3**
-Record: Recent history of `pinctrl-intel.c` is capability/PWM/const work
-and does not add this fallback. `intel_pinctrl_get_soc_data_by_hid` is
-absent. On the mailing list this was patch 3/3 of “retrieve pure
-platform driver data as well”. Patches 1 and 2 only move
-`intel_pinctrl_get_soc_data()` and const-qualify its parameter. This
-commit does not call that function. v1 of this same fallback was tested
-on 6.12 without those two patches.
-
-**Step 3.4**
-Record: Andy Shevchenko wrote the Denverton platform-id support and the
-LPC cell, and this fix. Mika Westerberg wrote the original Denverton
-driver, reviewed v1 (only asked for a const parameter), and Acked-by is
-on the committed patch. Linus Walleij was Cc’d.
-
-**Step 3.5**
-Record: No functional prerequisite. `device_get_match_data`,
-`platform_get_device_id`, `ERR_PTR`/`IS_ERR`/`PTR_ERR`, the Denverton id
-table, and `intel_pinctrl_probe()` are all already in this tree. The
-const-ification of `intel_pinctrl_get_soc_data()` is not in this tree
-(`struct platform_device *`, non-const `struct device *dev`) and is not
-required.
+- **3.1 Blame:** the neighbouring Nitro V 14 entry with the same pin
+  dates from 92dc572852ddc ("Move quirks to a separate file"). The quirk
+  infrastructure is already in this tree.
+- **3.2 Fixes: tag:** none, so there is nothing to follow.
+- **3.3 Related commits:**
+  - Follow-up 5a088d1b72662 ("Ignore GPIO 11 interrupt on Acer Nitro 16S
+    AI") adds a sibling entry whose comment refers to "the Acer Nitro V
+    16S AI above". It is independent in code but is a natural companion.
+  - Other new quirks from the same cycle are also absent here:
+    8d37f20173a27, 1900b5a41493e, ac46dac1613a7.
+  - None of these are prerequisites for this patch.
+- **3.4 Author:** an outside contributor who owns the hardware. It was
+  applied by the Intel GPIO maintainer (Andy Shevchenko).
+- **3.5 Dependencies:** none. It uses only the existing
+  `acpi_gpiolib_dmi_quirk.ignore_interrupt` field and
+  `acpi_gpio_in_ignore_list()`.
 
 ## Phase 4: Mailing list
 
-**Step 4.1**
-Record: The commit is not in this checkout, so `b4 dig -c <sha>` cannot
-be used. lore.kernel.org returned an Anubis challenge. Mirrors show:
-- Bug/patch: https://lists.openwall.net/linux-kernel/2026/08/27/1836
-  (`20260827184259.32386-1-rvalko@lipicko.cz`)
-- Andy’s reply: use a core helper, then “Ah, it won’t work as direct
-  replacement” (https://lore.jethome.com/lkml/apCJrj-rORIXCIAQ@ashevche-
-  desk.local/T/)
-- v1: https://lists.openwall.net/linux-kernel/2026/09/01/1387
-- v2 cover: https://lists.openwall.net/linux-kernel/2026/09/03/1511
-- v2 patch 3/3: https://lists.openwall.net/linux-kernel/2026/09/03/1450
+- **4.1 Original submission:** `b4 dig -a` found a single version, v1,
+  at 20261002101800.51506-1-abduvaliy.hbai@gmail.com.
+  - Andy worried that the pin might be used for something else and asked
+    for an acpidump.
+  - The author supplied the dump and explained it: pin 0x0B appears only
+    in `_AEI`, there is no `GpioIo` for it, and it is not one of the
+    NVMe reset pins.
+  - Andy waited for Mika, who replied "No objections, Acked-by". Andy
+    then applied it.
+- **4.2 Reviewers:** linux-gpio, linux-acpi, Mika Westerberg, Linus
+  Walleij and Bartosz Golaszewski were all on Cc.
+- **4.3 Bug report:** the reporter is the author on their own laptop;
+  the effect is that the camera does not work.
+- **4.4 Pull request:** Andy's pull "intel-gpio for 7.3-1" said:
+  "Please, pull and send as a fix set for current, v7.3, release". It
+  was merged for v7.4-rc1 instead. So the maintainer considered it a fix
+  for the 7.3 release, which is this tree.
+- **4.5 Stable list:** lei search found no stable-specific discussion or
+  objection.
 
-v1 → v2: Mika asked to const-qualify `pdev`; v2 does that. The committed
-diff matches v2’s functional change. No NAK.
+## Phase 5: Code semantics
 
-**Step 4.2**
-Record: Recipients were linux-gpio, linux-kernel, Mika Westerberg, Andy
-Shevchenko, Linus Walleij, and the reporter. The subsystem maintainer
-reviewed it.
+- `acpi_gpiochip_alloc_event()` in `gpiolib-acpi-core.c:399` checks
+  `acpi_gpio_in_ignore_list(ACPI_GPIO_IGNORE_INTERRUPT, ...)` before
+  `acpi_request_own_gpiod()`.
+- The quirk list is applied through
+  `dmi_first_match(gpiolib_acpi_quirks)` at `gpiolib-acpi-quirks.c:403`,
+  and only when the module parameter is not set.
+- This runs at boot on every ACPI GPIO controller, but only the matching
+  DMI system is affected.
+- Similar pattern: the existing Nitro V 14 entry handles the same pin.
 
-**Step 4.3**
-Record: Reporter’s hardware is Intel Atom C3000, LPC/eSPI PCI
-`8086:19dc` (this tree’s `lpc_ich_ids[]` maps `0x19dc` to `LPC_DNV`, and
-`LPC_DNV.gpio_info` is `&dnv_gpio_info`). Symptom is a failed probe and
-no GPIO controller, not a panic. One reporter, reproduced on 6.12.105
-and 6.12.107. With the patch: `denverton-pinctrl.0` binds and 154 GPIO
-lines appear (Denverton’s pin table is 154 pins, indices 0–153).
+## Phase 6: Local tree
 
-**Step 4.4**
-Record: Series mates are a function move and a const qualifier. This
-patch stands alone. The reporter’s Denverton-only probe wrapper was
-replaced by this core fallback, which matches how `probe_by_hid` already
-interprets ACPI `driver_data` (one soc-data pointer, not a table).
-
-**Step 4.5**
-Record: No stable-list thread showed up in search. That absence is not a
-reason to reject the fix.
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1**
-Record: `intel_pinctrl_get_soc_data_by_hid()` added;
-`intel_pinctrl_probe_by_hid()` modified.
-
-**Step 5.2**
-Record: `intel_pinctrl_probe_by_hid` is `.probe` for tigerlake,
-alderlake, cannonlake, cedarfork, denverton, emmitsburg, jasperlake,
-lakefield, lewisburg, meteorlake, meteorpoint, sunrisepoint, and
-icelake. Only Denverton also sets `.id_table`. Broxton has an id table
-but uses `intel_pinctrl_probe_by_uid`, which this patch does not change.
-Call context is platform probe during PCI/LPC or ACPI enumeration, not a
-hot path and not interrupt context.
-
-**Step 5.3**
-Record: The helper calls `device_get_match_data()` and
-`platform_get_device_id()`, then `intel_pinctrl_probe()`. No allocation
-or locking in the new code.
-
-**Step 5.4**
-Record: Reachable from driver probe. On `8086:19dc` without an
-`INTC3000` ACPI device, `lpc_ich_init_pinctrl()` → `mfd_add_devices()`
-creates `denverton-pinctrl`, the id table matches the name, and probe
-runs. Userspace does not call this directly; boot-time device
-enumeration does. Confirmed by the reporter’s `-61` failure on that PCI
-id.
-
-**Step 5.5**
-Record: `intel_pinctrl_get_soc_data()` already falls back to the
-platform id, but it indexes a pointer table by `pdev->id`. Broxton’s id
-data is such a table (`apl_pinctrl_soc_data` / `bxt_pinctrl_soc_data`).
-Denverton’s id data is `&dnv_soc_data`, the same shape as its ACPI HID
-data. The new helper follows the HID shape. No sibling `probe_by_hid`
-driver in this tree has an id table that would be misread.
-
-## Phase 6: This tree
-
-**Step 6.1**
-Record: `git describe HEAD` is `v7.3.6` (`VERSION = 7`, `PATCHLEVEL =
-3`, `SUBLEVEL = 6`). `intel_pinctrl_probe_by_hid()` still returns
-`-ENODATA` when match data is missing (lines 1705–1714 of
-`drivers/pinctrl/intel/pinctrl-intel.c`). Denverton’s id table and LPC
-cell are present. The helper is absent. The bug is in this tree.
-
-**Step 6.2**
-Record: `git apply --check` of the functional hunk (the v2 change, which
-is what landed) succeeded: `APPLY_OK`. The pre-change lines match this
-file at line 1702. A full mainline hunk that also carries the later
-const signature of `intel_pinctrl_get_soc_data()` as trailing context
-would not match those two lines; that signature change is not part of
-the fix. Backport difficulty: clean apply of the functional change.
-
-**Step 6.3**
-Record: No other fix for this `-ENODATA` path is in this tree. `git grep
-intel_pinctrl_get_soc_data_by_hid` is empty.
+- **6.1** The tree is v7.3.6. The quirk file, the `ignore_interrupt`
+  plumbing and the Nitro V 14 entry are all present. The commit is not
+  in HEAD; it first appears in mainline at v7.4-rc1.
+- **6.2** `git apply --check` of the upstream diff succeeds cleanly.
+- **6.3** There is no existing "Nitro V 16S" entry in the tree.
 
 ## Phase 7: Subsystem
 
-**Step 7.1**
-Record: pinctrl/GPIO, Intel SoC pin controller. Criticality: IMPORTANT
-for Denverton boards (GPIO, pinmux, pinconf), peripheral relative to the
-whole kernel.
-
-**Step 7.2**
-Record: `pinctrl-intel.c` is still actively changed (PWM, pad ownership,
-capability bits). The broken probe path itself has been stable since the
-2023 platform-device enablement.
+- The subsystem is gpiolib ACPI quirks, an important subsystem but this
+  change is a platform-specific table entry.
+- The quirk table is active, with several new laptop entries each cycle.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1**
-Record: Driver-specific. Intel Atom C3000 / Denverton systems whose LPC
-bridge is `8086:19dc` and which do not already have an ACPI `INTC3000`
-device. ACPI-enumerated Denverton is unchanged because `INTC3000`’s
-driver_data is `&dnv_soc_data`, which is non-NULL.
-
-**Step 8.2**
-Record: Every boot on those machines, during LPC MFD probe. Not a race.
-Not triggerable as an unprivileged attack; the result is a missing GPIO
-controller. The reporter hit it on production 6.12.y kernels. The same
-probe function is in 7.3.6.
-
-**Step 8.3**
-Record: Probe failure `-ENODATA`. No pinctrl device and no 154-line GPIO
-chip, so pinmux and GPIO consumers on that SoC do not work. Severity
-HIGH for affected boards (platform device dead), not a panic or memory-
-safety bug.
-
-**Step 8.4**
-Record: Benefit is high for those boards: it makes an already-shipped
-driver actually bind. Risk is low: ~25 lines, tested by the reporter on
-6.12.105 and 6.12.107, acked by the maintainer, ACPI success path
-preserved, and the only id-table user of this probe is Denverton with
-the correct pointer type.
+- **8.1 Who is affected:** owners of the Acer Nitro V 16S AI
+  (ANV16S-41).
+- **8.2 Trigger:** every boot on that hardware.
+- **8.3 Severity:** MEDIUM–HIGH. A piece of built-in hardware (the
+  camera) never works.
+- **8.4 Risk vs benefit:** very low risk, since it is a DMI-scoped table
+  entry with no code change. The benefit is real hardware enablement.
 
 ## Phase 9: Synthesis
 
-**Step 9.1**
-For: real probe failure reported and tested on Atom C3000; same code is
-in 7.3.6; LPC `0x19dc` and the Denverton id table are already wired up;
-fix is small, correct, and maintainer-acked; it applies cleanly; series-
-mates are const/move only.
+**Evidence for:**
+- It is a hardware quirk exception category.
+- The mechanism and register evidence are concrete, and the author
+  confirmed the fix with the module parameter.
+- The maintainer asked for the acpidump and analysed it, and Mika acked.
+- The maintainer intended it as a v7.3 fix.
+- It is 16 lines and applies cleanly, with no follow-up fixes.
 
-Against: impact is one SoC’s non-ACPI enumeration path, not a crash or
-security bug. Missing match data on other HID drivers now returns
-`-ENODEV` instead of `-ENODATA`, and those probes already failed. No
-stable@ discussion was found.
+**Evidence against:** none of substance. The only open point is that
+there is no independent `Tested-by` beyond the author.
 
-Unresolved: the upstream commit SHA is not in this tree, so `b4 dig` was
-not run. No later revert or fixup turned up in the list discussion that
-was fetched.
+**Stable rules checklist:**
 
-**Step 9.2**
-1. Obviously correct and tested? PASS. Reporter tested the fallback on
-   the affected board; maintainer acked; local code matches the
-   described failure.
-2. Fixes a real bug that affects users? PASS. Probe returns -61 and the
-   GPIO controller never registers.
-3. Important issue? PASS. The SoC pin controller does not come up on
-   hardware this driver already claims to support. That is a serious
-   functional failure for those systems, in the same class as other
-   small driver probe fixes stable takes.
-4. Small and contained? PASS. One static helper and one probe function.
-5. No new features or APIs? PASS. The id table and MFD device have been
-   in-tree since 2023; this only uses them.
-6. Can apply to the local tree? PASS. `git apply --check` succeeded.
-   Prerequisites are already in v7.3.6.
+| # | Criterion | Result |
+|---|-----------|--------|
+| 1 | Obviously correct and tested | PASS (copy of an existing entry;
+author-tested via the parameter) |
+| 2 | Fixes a real bug | PASS |
+| 3 | Important issue | PASS (non-working built-in device; quirk class)
+|
+| 4 | Small and contained | PASS (+16 lines) |
+| 5 | No new features or APIs | PASS |
+| 6 | Applies to this tree | PASS |
 
-**Step 9.3**
-Record: Not a new device id, quirk table entry, DT update, build fix, or
-documentation fix. It is a probe bugfix for hardware enumeration that is
-already declared in this tree.
+**Exception category:** hardware quirk / DMI quirk table entry.
 
-**Step 9.4**
-This tree still has the broken `intel_pinctrl_probe_by_hid()` path, the
-Denverton platform id pointing at `dnv_soc_data`, and the LPC MFD cell
-for PCI `8086:19dc`. The patch makes that existing path work, does not
-depend on the accompanying const/move commits, and has been tested on
-the same probe code. It should be backported to 7.3.6.
+The companion 5a088d1b72662 (Acer Nitro 16S AI, which also restores the
+microphones) is worth taking alongside this one. It is independent,
+though.
 
-Verification:
-- [Phase 1] Parsed subject and tags from the supplied commit: Reported-
-  by, Closes, Tested-by, Acked-by Mika Westerberg, SOB Andy Shevchenko
-- [Phase 2] Read `intel_pinctrl_probe_by_hid()` at
-  `drivers/pinctrl/intel/pinctrl-intel.c:1705-1714`; it returns
-  `-ENODATA` when `device_get_match_data()` is NULL
-- [Phase 2] Read `device_get_match_data()`
-  (`drivers/base/property.c:1356`) and `fwnode_call_ptr_op`
-  (`include/linux/fwnode.h:203`); NULL fwnode or missing op returns NULL
-- [Phase 2] Read `intel_pinctrl_get_soc_data()` (`pinctrl-
-  intel.c:1729-1756`); platform fallback indexes `driver_data` as a
-  table with `pdev->id`
-- [Phase 2] Denverton id table is `{ .name = "denverton-pinctrl",
-  .driver_data = (kernel_ulong_t)&dnv_soc_data }` (`pinctrl-
-  denverton.c:251-252`)
-- [Phase 2] `platform_get_device_id()` is `#define
-  platform_get_device_id(pdev) ((pdev)->id_entry)`
-  (`include/linux/platform_device.h:44`)
-- [Phase 3] `git blame` on the probe function: `70c263c42c385` and
-  `ff360d62d9fe02`; id table from `cec422ab8c1ef3`; both introducing
-  commits are ancestors of HEAD
-- [Phase 3] `git merge-base --is-ancestor` confirmed `cec422ab8c1ef3`
-  and `b4e40505f90a9` are in this tree
-- [Phase 3] `git log --oneline` on `pinctrl-intel.c`, `pinctrl-
-  denverton.c`, and `lpc_ich.c` shows no existing fallback
-- [Phase 4] lore.kernel.org fetch blocked by Anubis; discussion read
-  from openwall and lore.jethome mirrors listed above
-- [Phase 4] Reporter test on 6.12.105 and 6.12.107: `-ENODATA` gone, 154
-  GPIO lines present
-- [Phase 4] Mika’s v1 review asked only that `pdev` be const; v2 and the
-  committed diff do that; commit carries his Acked-by
-- [Phase 4] `b4 dig` not run: commit object is not in this checkout.
-  UNVERIFIED: full lore thread beyond the mirrored messages
-- [Phase 5] `git grep` of `.probe = intel_pinctrl_probe_by_hid` and
-  `id_table`: only Denverton combines both; Broxton uses `probe_by_uid`
-- [Phase 5] `lpc_ich.c`: `dnv_gpio_devices[]` name `denverton-pinctrl`;
-  `lpc_ich_init_pinctrl()` skips creation if
-  `acpi_dev_present(info->hid)`; `mfd_add_devices(..., 0, ...)`; PCI
-  `0x19dc` → `LPC_DNV` → `&dnv_gpio_info`
-- [Phase 6] `git describe HEAD` = `v7.3.6`; helper absent; `git apply
-  --check` of the functional patch printed `APPLY_OK`
-- [Phase 8] Failure mode verified from the reporter’s message and from
-  the `-ENODATA` return in this tree: GPIO controller not registered
-- UNVERIFIED: no stable@ thread was found; could not confirm with `b4
-  dig` whether a later mainline fixup exists, because the commit is not
-  in this tree and lore search was blocked
+## Verification
+- [Phase 1] Read the commit via `git show 6da1f3437435c`: tags as
+  listed, no Fixes:/Cc: stable.
+- [Phase 2] Diff: a single +16-line table entry, with the same pin and
+  form as the Nitro V 14 entry.
+- [Phase 3] `git blame`: the Nitro V 14 entry is from 92dc572852ddc and
+  present in this tree.
+- [Phase 3] `git describe --contains`: 6da1f3437435c first appears in
+  v7.4-rc1 and is not an ancestor of HEAD.
+- [Phase 3] `git log 6da1f3437435c..origin/master` on the quirk and core
+  files: no follow-up fixes to this commit.
+- [Phase 4] `b4 dig -a`: single v1. The mbox shows Andy's acpidump
+  request, the author's analysis, Mika's Acked-by and Andy's "Applied".
+- [Phase 4] Lei search: the intel-gpio-v7.3-1 pull asked for this to go
+  in as a fix for the v7.3 release. A linux-next conflict with
+  5a088d1b72662 was trivial. Nothing found on the stable list.
+- [Phase 5] `gpiolib-acpi-core.c:399`: the ignore-list check happens
+  before `acpi_request_own_gpiod`. `gpiolib-acpi-quirks.c:403` uses
+  `dmi_first_match`.
+- [Phase 6] `git describe HEAD`: v7.3.6. `git apply --check` is clean.
+  There is no "Nitro V 16S" string in the tree.
+- UNVERIFIED: the DSDT details and the register readings are the
+  author's claims. I did not examine the acpidump myself.
 
 **YES**
 
- drivers/pinctrl/intel/pinctrl-intel.c | 25 ++++++++++++++++++++++---
- 1 file changed, 22 insertions(+), 3 deletions(-)
+ drivers/gpio/gpiolib-acpi-quirks.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/drivers/pinctrl/intel/pinctrl-intel.c b/drivers/pinctrl/intel/pinctrl-intel.c
-index 261ec2ee63ef5..56e5c95558221 100644
---- a/drivers/pinctrl/intel/pinctrl-intel.c
-+++ b/drivers/pinctrl/intel/pinctrl-intel.c
-@@ -1702,13 +1702,32 @@ int intel_pinctrl_probe(struct platform_device *pdev,
- }
- EXPORT_SYMBOL_NS_GPL(intel_pinctrl_probe, "PINCTRL_INTEL");
- 
-+static const struct intel_pinctrl_soc_data *
-+intel_pinctrl_get_soc_data_by_hid(const struct platform_device *pdev)
-+{
-+	const struct intel_pinctrl_soc_data *data;
-+	const struct device *dev = &pdev->dev;
-+	const struct platform_device_id *id;
-+
-+	data = device_get_match_data(dev);
-+	if (data)
-+		return data;
-+
-+	id = platform_get_device_id(pdev);
-+	if (!id)
-+		return ERR_PTR(-ENODEV);
-+
-+	data = (const struct intel_pinctrl_soc_data *)id->driver_data;
-+	return data ?: ERR_PTR(-ENODATA);
-+}
-+
- int intel_pinctrl_probe_by_hid(struct platform_device *pdev)
- {
- 	const struct intel_pinctrl_soc_data *data;
- 
--	data = device_get_match_data(&pdev->dev);
--	if (!data)
--		return -ENODATA;
-+	data = intel_pinctrl_get_soc_data_by_hid(pdev);
-+	if (IS_ERR(data))
-+		return PTR_ERR(data);
- 
- 	return intel_pinctrl_probe(pdev, data);
- }
+diff --git a/drivers/gpio/gpiolib-acpi-quirks.c b/drivers/gpio/gpiolib-acpi-quirks.c
+index dd4db58d36ad0..3fe05221ba53c 100644
+--- a/drivers/gpio/gpiolib-acpi-quirks.c
++++ b/drivers/gpio/gpiolib-acpi-quirks.c
+@@ -343,6 +343,22 @@ static const struct dmi_system_id gpiolib_acpi_quirks[] __initconst = {
+ 			.ignore_interrupt = "AMDI0030:00@11",
+ 		},
+ 	},
++	{
++		/*
++		 * GPIO 11 is the power enable of the internal USB camera.
++		 * The firmware drives it high but also lists it in _AEI with
++		 * an empty handler. Requesting it as an input turns the camera
++		 * off, so it never enumerates.
++		 * Found in BIOS V1.14
++		 */
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
++			DMI_MATCH(DMI_PRODUCT_FAMILY, "Acer Nitro V 16S AI"),
++		},
++		.driver_data = &(struct acpi_gpiolib_dmi_quirk) {
++			.ignore_interrupt = "AMDI0030:00@11",
++		},
++	},
+ 	{
+ 		/*
+ 		 * Wakeup only works when keyboard backlight is turned off
 -- 
 2.53.0
 
