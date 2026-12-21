@@ -1,62 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797853776;
-	b=VDUQMIHbI83/wK7KznrpnoRO45NMZV+NBCj4v+ahFjbaFJU6fB8+09yUV4zoqiPlQNc4
-	 FcNIbXWQDhrjxr/ZdiQc0+Lc4aTcvMVSM350ncSTDFxhuSPdmNANIksMaIJLE5FgdaiXG
-	 o1GuNNWwHUhaM89Tg26DcQA10PdejNHo++Yb2cX3n0YIrKyJ5Wf+DcLqm4vRy4wLC/ZJg
-	 f3aicZutEoEYMRiy2wEUf9eA1Tjwri64i9jx5z1SGnXsSlBlC4sugl0xm9XRyG2hO0nGI
-	 TW0tVQbjCUichL0ZcPkh7Xk7PQKAx9JTZEMLtf0qre/aKw5Z0HgYJmm3Y6YyRFuhGiw==
+	t=1797858872;
+	b=M774yhkQzGPkLR4PggkDyQSKs2a1gvWbt67GkAl+2bGfUDvTmKpOC72B08AS0K066uwP
+	 5lEYOs6csWcj8RdJ2WY/82tAT0AYq6IG7oavjsbJoMtBNxo83NOToiFSinpb/UpbJ99rK
+	 1cUyOYS0ADrS5mOIltrFkfUb3PGuPf4U+iXKoa+pflP5YxgqrWMb81dg5wW5k4SBrcUuF
+	 Kyc3kiRstKIVKybJrC+CQZefyseS3mTMc/O4Z/XL1vAn4lyH2VXiNk7RtZaWSDO+0BHLE
+	 b72Comw53FBEUwai/zfQBsJM5UTf1jKPsAiew54oJyVNOSLdsVkLJLm+DOVa3YK8ohQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797853776;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=plzblgdtNHBAxGFGJfx/yTFEHEC7j9heKuwnVVgJe/g=;
-	b=yTgzJrbEwggk7j8fzd/eCnGjHYiU5FO2rIhAhL20TtpESdkNbpNazDchf8EMyPGsbvVm
-	 PrHbDbYPpMb+VyvuhiIssj0g1yTd4urKa1UpYdZfMD5j+llaytQB5uVLGrCDz+HsLdCEg
-	 /5RzFFVQ8gS2uzgdL7mtUyNMfxe6ZqzTlBHvD7WDYz9XTDRleC9THJdw7lC2FhGYZgaXK
-	 aIp9koaoIhSRbV4os839cafrjRAqm81JevmD8diL0d/1JZ5jrhHCKnTq9G7fTP8jLDeG8
-	 Pp+wb6dZQTsLzTVCDblwV+DtU4wly8fVVYS8HgGe15WHfGdMu35HP1f+AhnS6cIhNyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797858872;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=4vkaLSNq5ZWixgLHd6vYl9UliI30J5Zu8M/moHGCJfw=;
+	b=Vke4N9OB8mk2gdq0c7AsGrRmufvnyDdMySh7aBgK+3S9ectNdkxMEoueSdP+1bA3bZ+m
+	 pQXCiyxbQCrMX3wwpAPRng1hW8YNyPhqxDXS+Jbd7cXe+4OJQUvZHSTNZJOJ5GFP7m3PJ
+	 FgAmBmxFrDyeI1dPD7QERQbuHLMUoI3yRzwJ/p/IWtfTlDsNHcoZQ3U9b0uiA18dkoqom
+	 Yf8psB+Wgn2UBgacCPgtF9dlROX685+3NjX2Vcu5EtTtDT2Xe4zdxLmj0Xj+J8Y9tYUWG
+	 Qoqgr5r7GGooeWdDEXsU8OXxZnH7j8CLU73eKVA9P26h24JoBoQ6KDLSsuarPbPuStQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XozI/zUW";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XAjiqnFG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51873606A335;
-	Mon, 21 Dec 2026 11:49:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23076606A31A;
+	Mon, 21 Dec 2026 13:14:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XozI/zUW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DFC31F000DA;
-	Mon, 21 Dec 2026 11:49:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XAjiqnFG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 459ED1F000D9;
+	Mon, 21 Dec 2026 13:14:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797853776;
-	bh=plzblgdtNHBAxGFGJfx/yTFEHEC7j9heKuwnVVgJe/g=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XozI/zUWjoxQNqn6TkR5pfnHZP2CM2Bx4q56clKrblEFd1Gw4SgxDtYVrC72O3bOD
-	 5M+1qEoj7L8NBEOoIw3BEChpahyJ/l3satg4VNep7yNU0SSrDQLBfRm7CT9IOVwfQI
-	 u7QRqKfamGUlJ5vIlN3vJBSW2763ydBKSdpegz4P2HWOzcju3RnxiDmRE4v7pMVQO0
-	 KBsAso/29wXdIx/anxrtDEXTIZyO12OPj6ZcbHoAoOwX5p7K81NIQYAXxv8JW6Sgir
-	 gtNquVbLWu3Ph5XCHjfqe/y9SJu2S7JG7u2Htx49oD3U2aNoOemzM1rb0OZgmzBOSd
-	 fBcE0xxxtmvxw==
-Date: Mon, 21 Dec 2026 12:49:33 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Taniya Das <taniya.das@oss.qualcomm.com>
-Cc: Konrad Dybcio <konradybcio@kernel.org>, linux-clk@vger.kernel.org, 
-	Rob Herring <robh@kernel.org>, Richard Cochran <richardcochran@gmail.com>, 
-	Stephen Boyd <sboyd@kernel.org>, devicetree@vger.kernel.org, 
-	Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Bjorn Andersson <andersson@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Linus Walleij <linusw@kernel.org>, 
-	Imran Shaik <imran.shaik@oss.qualcomm.com>, Abel Vesa <abelvesa@kernel.org>, netdev@vger.kernel.org, 
-	linux-gpio@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
-	Ajit Pandey <ajit.pandey@oss.qualcomm.com>, Brian Masney <bmasney+clk@redhat.com>, 
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 01/14] dt-bindings: clock: qcom: Add PDM GP_MN clock
- divider
-Message-ID: <20261221-wonderful-gorgeous-buffalo-b4eeaf@quoll>
-References: <20261221-b4-pdm_clk_gp_mnd_v2-v4-0-48b583f54dd6@oss.qualcomm.com>
- <20261221-b4-pdm_clk_gp_mnd_v2-v4-1-48b583f54dd6@oss.qualcomm.com>
+	s=k20260515; t=1797858871;
+	bh=4vkaLSNq5ZWixgLHd6vYl9UliI30J5Zu8M/moHGCJfw=;
+	h=From:To:Cc:Subject:Date;
+	b=XAjiqnFGLiBAF7sTqKBM4focYgsHTL3DkCdX/Ta/AjXJzhiPUIE6aw/OtZhH9Lbw6
+	 +0UAanWaZQJ5G6ioL16RKEdFlEvbo+oCoBpstVCNqoPR0x2TiyZHZrXUd5hN8sRrXz
+	 vwlRJzwHAmsRx9Y+Mn27TE9HoODlig1ZuRQQEh2P7azeEOHatuXmb0062eqQQJTnGK
+	 OlUr6/c1VBHJG7PiBnShnEhHZgQT0RQ7BAhvGp9EX7j9snbLQ3vDAg7kqdP1I43HJI
+	 9HB6xs3Zy9z5w0YXUD1X3cIlaNL+qSxnoAQZjAvf1UrZ65uNIKPsSv6zNgtxlY/j0x
+	 PQUMem5g1/eMQ==
+From: Chen-Yu Tsai <wens@kernel.org>
+To: Linus Walleij <linusw@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej@kernel.org>,
+	Samuel Holland <samuel@sholland.org>,
+	Andre Przywara <andre.przywara@arm.com>
+Cc: linux-gpio@vger.kernel.org,
+	linux-sunxi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH] pinctrl: sunxi: Fix automatic voltage detection value on A733
+Date: Mon, 21 Dec 2026 21:13:56 +0800
+Message-ID: <20261221131357.2904549-1-wens@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -66,29 +61,62 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261221-b4-pdm_clk_gp_mnd_v2-v4-1-48b583f54dd6@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
 
+Commit 04b93ac5f082 ("pinctrl: sunxi: use automatic voltage detection on
+A733") writes 0x55555555 (0b01 per two-bit field) to GPIO_POW_MOD_SEL
+and SGPIO_POW_MOD_SEL, following the field descriptions in sections
+18.14.6.1 and 18.14.7.20 of the A733 User Manual.
 
-On Mon, 21 Dec 2026 11:44:59 +0530, Taniya Das wrote:
-> Add device tree bindings for the Qualcomm Peripheral Web's PDM GP_MN
-> clock divider. The hardware generates a fractional output frequency
-> from a fixed input clock (typically TCXO4) using the relation
-> Fout = Fin * (M / N), with duty cycle controlled by a separate D
-> register. The clock output is routed over a gpio controlled pin.
-> 
-> Signed-off-by: Taniya Das <taniya.das@oss.qualcomm.com>
-> ---
->  .../bindings/clock/qcom,sc7280-gp-mnd.yaml         | 96 ++++++++++++++++++++++
->  1 file changed, 96 insertions(+)
-> 
+However, those register field descriptions contradict both the hardware
+reset defaults (0x2 / 0b10 for every bank in sections 18.14.6.1 and
+18.14.7.20) and section 18.14.4 ("Configuring Group Withstand Voltage"),
+which states that the GPIO groups default to adaptive mode and that
+"In adaptive mode, each bit is set as 10 in GPIO_POW_MOD_SEL."
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Hardware testing on a Radxa Cubie A7A (discovered while debugging eMMC
+initialization failures with a coding agent) confirms that 0b01 actually
+forces 3.3 V mode rather than automatic detection:
+- On 3.3 V banks (such as PH for RGMII on Orange Pi 4 Pro and Cubie A7A),
+  0b01 worked by coincidence because it matched the 3.3 V rail.
+- On 1.8 V banks (such as PC for mmc2 eMMC on Cubie A7A), 0b01 and 0b11
+  leave the pads in 3.3 V withstand mode, causing high-speed signal
+  degradation and eMMC initialization failures (-84 / -EILSEQ at 50 MHz).
+- Writing 0b10 (0xaaaaaaaa) enables adaptive mode as intended, restoring
+  1.8 V eMMC at 150 MHz 8-bit HS200 while keeping 3.3 V banks (SD card
+  on PF and RGMII Gigabit Ethernet on PH) working simultaneously.
 
-Best regards,
-Krzysztof
+Write 0xaaaaaaaa (0b10 per bank) instead of 0x55555555 for
+BIAS_VOLTAGE_PIO_POW_AUTO. Hardware-tested on Radxa Cubie A7A (A733).
 
+Fixes: 04b93ac5f082 ("pinctrl: sunxi: use automatic voltage detection on A733")
+Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
+---
+Another case of the user manual being wrong.
+---
+ drivers/pinctrl/sunxi/pinctrl-sunxi.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-
+diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi.c b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
+index 3b48c214add8..16d70a0fba58 100644
+--- a/drivers/pinctrl/sunxi/pinctrl-sunxi.c
++++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
+@@ -1680,9 +1680,13 @@ int sunxi_pinctrl_init_with_flags(struct platform_device *pdev,
+ 	if (IS_ERR(clk))
+ 		return PTR_ERR(clk);
+ 
+-	/* Select auto (01) for every bank, including shared VCC-IO. */
++	/*
++	 * Select auto (10) for every bank, including shared VCC-IO.
++	 * The manual's register definition is wrong. Follow the value
++	 * given in the "Power Configuration" section instead.
++	 */
+ 	if (desc->io_bias_cfg_variant == BIAS_VOLTAGE_PIO_POW_AUTO)
+-		writel(0x55555555, pctl->membase + pctl->pow_mod_sel_offset);
++		writel(0xaaaaaaaa, pctl->membase + pctl->pow_mod_sel_offset);
+ 
+ 	/*
+ 	 * Seed the output latch shadow from the hardware so pins the
+-- 
+2.53.0
 
