@@ -1,87 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797943386;
-	b=zWyJRxcS6FL33nMI/HObAW0nNnVwclSiQ2N/IOK9tblCsP/pnC3TeT5TjMeJJgd/fta3
-	 1FMsEiQIZQZtXSYGYc3B/rw7wJrGnVwPnfTQvccxCat2zjPY3ly60t2pKSJsKxluPJEhH
-	 zBe4DPZyFpcY6FlB4y8rKJmJNgaIHnzA7WUcAa11vyWjk/4FyrTLCb6EnTMGmEMFg6cMO
-	 oQUJMLfjANi73xJ3g1qbW3ZJcTKk0RMX4DtjHZW/ZbkwKPAj1OTXzvo2aYCdgRMgK6v4G
-	 Oi25Ig4zlsDMFJXxcnjj2g2DNtr056fLVeFOmYf6ziv8gPzO3HYrajNG0nWvbDsKI0w==
+	b=MY/Zt27v7BS95TIqEbUJXg3ZwaFcgrq1e6eaAphR0fXoUR2JH1qbXOWU9kCyL0Bj5U9g
+	 IVrsF8V34uO3UuEBSS8R1wZPzBr+x1eBBFxuHvUXJjfEGL1CNbgbZvWBV9I8onLfIsVzc
+	 AuT0bSloEoMpAa/a1XlLaNUI47gB87NMjKxjpHSIBXKZ7VTkd2KP93/Vpw9rb2WZmf6uH
+	 RtN8suCHlqm41hy64bBIVCyrzGOD6cBSGL10l5dCIlipmg8XeTYU9egGwZPZ9YbXWY3bN
+	 VJyH1wCTKGwAYsHF/qjB1yGrj+X90+A6pTmNOp9MNc2QEbr3yu8PdKbJCfuvVNLlw3Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797943386;
 	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=QOXqaviyXiCikcq2HTijxzQHoVh4rn62jVkgyc4+LII=;
-	b=WaWvIBny6YZGaPxt/KZp6ny2yLiv+rlKWrXWdIF+vhIjk7H9SQeJhqXmGEBxU5lJYvdR
-	 81tIjUQgt0JFj5EWs3Gi1loEkt3PQalFz9m+tfQIPjwSnfZzzYMk6hWnFGjnoYQOLn9Wy
-	 +ob0KoYARA4imuOtwXFU/69j335LOs+UCFxSOrZByjozOdpRtnfZp9QIdaqSMFLRrp3CV
-	 8aoPoxedZiwraUMpgGAWiOZdij90qWQ/lmBZjzzjXrLXp5m+0hYJ8+xm6tjKMeV86Pprz
-	 qr2i2TUr/1Isqd53P/UP6XQUr4hNgCbCHCpdu0Fc0+fFlNbFxR1qiWiodhhxU85hInw==
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=SIO0i8TA8kk8ge7wGYGVzvWsy8BSSTlTkb0qLANv3rQ=;
+	b=a1Hk364Vwzy0t9p2/Z1BrWu7Ne5f0vFM4h7x58l7sA2259WDWP5cRw9PgdncHLg98Fdh
+	 d4vNrLy6dwrvyLX7Iw3+CqUceH2YJ4vW7M/WLdGbeHyruk9+0n7x+zo2TkaUw8lUyjLZ+
+	 i13CaUG4GcZXiyUGTZSUPW1QqTxQMCuh6BUvGTfQe14/DsMgAqhHp4YYVSxoZMu935tlv
+	 OLjLYzE9QzQtmULgAor1xrPY9eipf8S1I+v2RQhJdNE6fjNn/bkL6KDFWFCJJvdcvi2Mn
+	 8kwFI+cO4Rsh2AzDEnldZaXr5sT+5bTNnq7tWA80tRiS+bPaULpqXY2gNVvC0aONBWw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iw8gosbJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CnI2scxr;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8A04606A680;
-	Tue, 22 Dec 2026 12:43:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02490606A31A;
+	Tue, 22 Dec 2026 12:43:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iw8gosbJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CnI2scxr
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797943386;
-	b=JmRpqzSQEUdL3zJXz9/xPDJMr8RLOU3yYnstghNRNSFho5TAtL4LDmhBghUoOc2Vh5Mt
-	 8zrVddzpxCEuHOro5A8XhCTZH86y4ZR8rqHGzhn6mWN3G1+0AH8jOIj1RoQ2oVztTxRCz
-	 vVErrwuRaF69uYRT50fxBwMhLXP5TD4VweDRVFen3MgHF3EjSG6dF1y8wmUiBhPe3Lwo3
-	 oLx+ibTAFM2jG+nnvk+j7bg93NIEHXplyrUdPmlZhJGBQeZKhqeUyekHZMtsvzM9smhsg
-	 GqF+2jjyBFXeufaWA7EH1MLTLz+x1ODL9/sXFIxYzq6L4Xo+vgbfh61oVrgfeCF74pg==
+	t=1797943385;
+	b=DjYGeOKEnDNhEtLdpP8NWz+4j+PhpnVAlftjk07AOLH3cKNAzmJ7yKAGRA8Ad+i+Mnoe
+	 +9yOezODCVdYjriXIz7mFG5+NlCSAFIZhiOWU+p3SjVKSBvPKaRork7wWCzK6fKaWu06u
+	 22wcLqBy22nhHenZdz1Yx63btcRD7NxcdJ1wn1SOTA+0QNcM30fdWhTUHCR8YufKqpLbe
+	 wEmNt0kYijV8CvbPKstqL5DFt1lwmrwG5bKfY4hfLckNmjy9gcJSL5gyIm8BTSpEFbClB
+	 VKACX4jcDPtSUhdo7YB49sIFqcV9OAm08OPDtFCQTuqPkTwVIRud/NdlnOSwz2dQ3Gg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797943386;
+	c=relaxed/relaxed; t=1797943385;
 	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=QOXqaviyXiCikcq2HTijxzQHoVh4rn62jVkgyc4+LII=;
-	b=FryM2tL8HGHGhyLuX2gkXvJz+v66I0eHl1iRG/57UzQvOySdlngP7e6NU72ajWWfuRV7
-	 oOWyODIMllHF+ObwR2JDMSlmWc02ovakAF/aK/mCTv11NVMCfidDV9m+ZH26S5pd1094e
-	 Z0WAvJN+f53sH8NZ9eFDJAH6AbcDDhpB/1MXcnjIrs72ddhx7eunwQO169E88oO7KDoFU
-	 VGPpaIn8/SXhqPc/u92YaiKwHDjCmHxlu5sNe7ik7PNBXuUQJcTaRVHPRc15ZmiiIKzeD
-	 roo5MzpsZ6JGq2VQ0EiX5Dggc5W157MiV0kKLDylDWBncU4nZ7iPBwpgj77AB1UOQRQ==
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=SIO0i8TA8kk8ge7wGYGVzvWsy8BSSTlTkb0qLANv3rQ=;
+	b=EAGGeVpQ8q5vJDSJAzvI5EAKRz8e/y8Z7DiZtuQvkVRMWY7meCBLHlmBzlL4bFbgP4sM
+	 ghGY5kwM/xvHcx8O9HgslHnEivJ3BBE/xZftITlnXegiIWK4x7dulnRy88dDdWKEM6rLA
+	 z1mVHzslHjqdCVfH4NEhqLVAJvTSyVFGhcQAY7GoDr/RTFoVy2cTHqCY5HmgclDKI5fK4
+	 sit689ZD0HlECdAtI80dPKbvXT/xvajh+a42N0fjb5LgahSMAjhjo9L7B//Ps8LL57I4t
+	 VrHdLxHH071jSOnMQ4HdY1LkeJVekfmUd+nHd6fKP19dtM9oY8ICBpHv1mAehH3fWWg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DF5AE1F000E8;
+	by smtp.kernel.org (Postfix) with ESMTPS id 553421F000D9;
 	Tue, 22 Dec 2026 12:43:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797943386;
-	bh=QOXqaviyXiCikcq2HTijxzQHoVh4rn62jVkgyc4+LII=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=iw8gosbJb63o5u1sIY1T6V9Cv87lO/BYjIZsZtmdiM2LlE4pufo5l6ElXCOQ5O7Fe
-	 EWmHaEtuLFLI9Rg2yQ/VW1tfyOOsOz4Js7bB8d/UgxuFT0J4hCGl4m93wx22ygu3dV
-	 +q5sMzcuwHBFYqyQh6pSnuEjZ07ejXif4U43/Bqhadxv/jDI+0GnAmUr5/4P0pmXD4
-	 lnpW+yMSUVyzkNaJSmNAiXCa4wV8XLFwvBB0QSPlPKiRQ3zOeKd2Or+ii4Cgs18Od0
-	 5+oX5Frh+3ESfHoL437XjtfVAx4iYk4t8/xa4mz10qCdISuWhKu+3qBVXzkLOr49E4
-	 GMOYyVcY+xk0g==
+	s=k20260515; t=1797943385;
+	bh=SIO0i8TA8kk8ge7wGYGVzvWsy8BSSTlTkb0qLANv3rQ=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=CnI2scxrSrf5dlX433IEzHPU8WA4LqcqLc7kLZpuw18XViwkJh8KJEjNCtFTdS7+K
+	 K1qfAV5Q0d5LsnnxTwaJh/7dHoT2+ua8MPpVKcQ+YP4carMrSxMWC5k7HB7DJq3EWL
+	 nVz7W4wlFbQGGM4BcENM0Y3LN0lBkJeWnSt04/ad0bRbYu02sdTwcuDRq2UQytyF1F
+	 hJ9gnJdDvqDsnJoY51Uu8VZUX5jyecBvfSR64ly4rO6WCtDcUKSs/wFiQ+9KtUSpM8
+	 oNaFVTsAJfLdk3fvETG7lfMv2JAd8ss3Lg78rfiPHG9sJ27VL7PC/TK98cLHBhiHDl
+	 8C93sOGgu4xfA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 67462567AF;
-	Tue, 22 Dec 2026 12:43:05 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id A778D567A7;
+	Tue, 22 Dec 2026 12:43:04 +0000 (UTC)
 From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
 To: Linus Walleij <linusw@kernel.org>, 
  Bartosz Golaszewski <brgl@kernel.org>, 
  Geert Uytterhoeven <geert+renesas@glider.be>
-Cc: linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-Subject: [PATCH 3/3] gpio: aggregator: serialize configfs dependency
- locking
-Date: Tue, 22 Dec 2026 20:43:06 +0800
-Message-ID: <20261222124303.496-4-luob87709@gmail.com>
-In-Reply-To: <20261222124303.496-1-luob87709@gmail.com>
-References: <20261222124303.496-1-luob87709@gmail.com>
+Cc: linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH 0/3] gpio: fix configfs dependency locking races in virtual
+ GPIO drivers
+Date: Tue, 22 Dec 2026 20:43:03 +0800
+Message-ID: <20261222124303.496-1-luob87709@gmail.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-gpio@vger.kernel.org
@@ -94,11 +91,11 @@ List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797943383; l=5421;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797943383; l=2070;
  i=luob87709@gmail.com; h=from:subject:message-id;
- bh=4LnRdKyHg/cXXsKY892dsqou359mXkD45lerEw3ls6E=;
- b=12pLawy81ob3ILewpC3LXFZTPmETEJGy/JtXL5HrItufAhWV+9Vwp08Y8Q543WBKpDgEEiJBN
- pDmMDcePCd9CIupKX/UJ0/qZPBSu7DJhum1pKxOqTddKy9NedQq7y/A
+ bh=LKcmt9JjwbabZfMQ7lw+DGwvOsPM/6eN2rSpzF7hgG0=;
+ b=gMWkuFFrdi1+9st4O+nYs0KumFtGYEkGVgCJnPDn9w/3ihNGbIJ7tInKWlqCXYwGmW140gnUo
+ SscrXeZaIxAAn4m4LL/5cXM/It18vr3ly1+Qq3xFQFzbAGZ+py9jt+C
 X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
  pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
 X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
@@ -106,176 +103,44 @@ X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
 X-Original-From: Bin Luo <luob87709@gmail.com>
 Reply-To: luob87709@gmail.com
 
-From: Bin Luo <luob87709@gmail.com>
+The three configfs-based virtual GPIO drivers (gpio-sim, gpio-virtuser,
+and gpio-aggregator) share the same *_lockup_configfs() pattern in their
+live attribute store handlers, calling configfs_depend_item_unlocked()
+and configfs_undepend_item_unlocked() outside dev->lock / aggr->lock.
 
-gpio_aggregator_lockup_configfs() traverses aggr->list_head without
-holding aggr->lock in gpio_aggregator_device_live_store(), and ignores
-the return value of configfs_depend_item_unlocked(), while
-gpio_aggregator_device_make_group() and gpio_aggregator_line_release()
-mutate and free entries in aggr->list_head under aggr->lock.
+This causes KASAN slab-use-after-free, list-poison GPF, and
+BUG_ON(sd->s_dependent_count < 1) crashes in configfs_undepend_item()
+under concurrent live_store() vs mkdir/rmdir operations (and in gpio-sim
+even single-threaded by creating a hog directory while live=1, because
+gpio_sim_line_config_make_hog_item() does not reject live devices).
 
-Concurrent live_store() calls racing with mkdir/rmdir of line
-directories can traverse unlinked or freed line entries or proceed after
-configfs_depend_item_unlocked() returns -ENOENT, causing the subsequent
-unlock pass to call configfs_undepend_item_unlocked() on an item whose
-s_dependent_count is 0 and triggering BUG_ON(sd->s_dependent_count < 1)
-in configfs_undepend_item() while holding configfs_dirent_lock.
+This series fixes all three drivers consistently by:
+- Serializing configfs dependency locking under subsys->su_mutex ->
+  dev->lock (aggr->lock), releasing su_mutex before device activation
+  while keeping the device mutex held across activation and rollback.
+- Checking item->ci_group and configfs_depend_item_unlocked() return
+  values and tracking depended items explicitly so partial failures and
+  deactivation always undepend the exact set of depended items.
+- Locking empty leaf groups (banks in gpio-sim, lookups in
+  gpio-virtuser) and rejecting hog creation while live in gpio-sim.
 
-Serialize configfs dependency locking under subsys->su_mutex followed by
-aggr->lock (matching configfs mkdir/rmdir lock order), release su_mutex
-before calling gpio_aggregator_activate() while keeping aggr->lock held,
-check configfs_depend_item_unlocked() errors, and track depended lines
-so partial lockup failures and activation failures roll back cleanly.
+Verified on x86_64 KVM with KASAN and PROVE_LOCKING (lockdep) enabled:
+all single-threaded and multi-threaded crash reproducers fail cleanly
+with zero KASAN/lockdep/WARN/BUG splats, and full functional + teardown
+regression tests pass across all three drivers (including gpio-aggregator
+legacy sysfs new_device/delete_device).
 
-Fixes: 86f162e73d2d ("gpio: aggregator: introduce basic configfs interface")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
- drivers/gpio/gpio-aggregator.c | 94 +++++++++++++++++++++++++---------
- 1 file changed, 71 insertions(+), 23 deletions(-)
+Bin Luo (3):
+  gpio: sim: serialize configfs dependency locking and reject hog while
+    live
+  gpio: virtuser: serialize configfs dependency locking
+  gpio: aggregator: serialize configfs dependency locking
 
-diff --git a/drivers/gpio/gpio-aggregator.c b/drivers/gpio/gpio-aggregator.c
-index 01ee8ed..306384b 100644
---- a/drivers/gpio/gpio-aggregator.c
-+++ b/drivers/gpio/gpio-aggregator.c
-@@ -69,6 +69,7 @@ struct gpio_aggregator_line {
- 	int offset;
- 
- 	enum gpio_lookup_flags flags;
-+	bool depended;
- };
- 
- struct gpio_aggregator_pdev_meta {
-@@ -1003,11 +1004,28 @@ static void gpio_aggregator_deactivate(struct gpio_aggregator *aggr)
- 	fwnode_remove_software_node(swnode);
- }
- 
--static void gpio_aggregator_lockup_configfs(struct gpio_aggregator *aggr,
--					    bool lock)
-+static void gpio_aggregator_unlock_configfs(struct gpio_aggregator *aggr)
-+{
-+	struct gpio_aggregator_line *line;
-+
-+	lockdep_assert_held(&aggr->lock);
-+
-+	list_for_each_entry(line, &aggr->list_head, entry) {
-+		if (line->depended) {
-+			configfs_undepend_item_unlocked(&line->group.cg_item);
-+			line->depended = false;
-+		}
-+	}
-+}
-+
-+static int gpio_aggregator_lock_configfs(struct gpio_aggregator *aggr)
- {
- 	struct configfs_subsystem *subsys = aggr->group.cg_subsys;
- 	struct gpio_aggregator_line *line;
-+	int ret;
-+
-+	lockdep_assert_held(&subsys->su_mutex);
-+	lockdep_assert_held(&aggr->lock);
- 
- 	/*
- 	 * The device only needs to depend on leaf lines. This is
-@@ -1015,13 +1033,27 @@ static void gpio_aggregator_lockup_configfs(struct gpio_aggregator *aggr,
- 	 * instantiated, alive device depends on.
- 	 */
- 	list_for_each_entry(line, &aggr->list_head, entry) {
--		if (lock)
--			configfs_depend_item_unlocked(
--					subsys, &line->group.cg_item);
--		else
--			configfs_undepend_item_unlocked(
--					&line->group.cg_item);
-+		if (!line->group.cg_item.ci_group) {
-+			ret = -EBUSY;
-+			goto err_unlock;
-+		}
-+
-+		ret = configfs_depend_item_unlocked(subsys,
-+						    &line->group.cg_item);
-+		if (ret) {
-+			if (ret == -ENOENT)
-+				ret = -EBUSY;
-+			goto err_unlock;
-+		}
-+
-+		line->depended = true;
- 	}
-+
-+	return 0;
-+
-+err_unlock:
-+	gpio_aggregator_unlock_configfs(aggr);
-+	return ret;
- }
- 
- static ssize_t
-@@ -1185,6 +1217,7 @@ gpio_aggregator_device_live_store(struct config_item *item, const char *page,
- 				  size_t count)
- {
- 	struct gpio_aggregator *aggr = to_gpio_aggregator(item);
-+	struct configfs_subsystem *subsys = aggr->group.cg_subsys;
- 	int ret = 0;
- 	bool live;
- 
-@@ -1195,26 +1228,41 @@ gpio_aggregator_device_live_store(struct config_item *item, const char *page,
- 	if (!try_module_get(THIS_MODULE))
- 		return -ENOENT;
- 
--	if (live && !aggr->init_via_sysfs)
--		gpio_aggregator_lockup_configfs(aggr, true);
--
--	scoped_guard(mutex, &aggr->lock) {
-+	if (live && !aggr->init_via_sysfs) {
-+		mutex_lock(&subsys->su_mutex);
-+		mutex_lock(&aggr->lock);
- 		if (gpio_aggregator_is_activating(aggr) ||
--		    (live == gpio_aggregator_is_active(aggr)))
-+		    gpio_aggregator_is_active(aggr)) {
- 			ret = -EPERM;
--		else if (live)
-+			mutex_unlock(&aggr->lock);
-+			mutex_unlock(&subsys->su_mutex);
-+			goto out_put;
-+		}
-+
-+		ret = gpio_aggregator_lock_configfs(aggr);
-+		mutex_unlock(&subsys->su_mutex);
-+		if (!ret) {
- 			ret = gpio_aggregator_activate(aggr);
--		else
--			gpio_aggregator_deactivate(aggr);
-+			if (ret)
-+				gpio_aggregator_unlock_configfs(aggr);
-+		}
-+		mutex_unlock(&aggr->lock);
-+	} else {
-+		scoped_guard(mutex, &aggr->lock) {
-+			if (gpio_aggregator_is_activating(aggr) ||
-+			    live == gpio_aggregator_is_active(aggr)) {
-+				ret = -EPERM;
-+			} else if (live) {
-+				ret = gpio_aggregator_activate(aggr);
-+			} else {
-+				gpio_aggregator_deactivate(aggr);
-+				if (!aggr->init_via_sysfs)
-+					gpio_aggregator_unlock_configfs(aggr);
-+			}
-+		}
- 	}
- 
--	/*
--	 * Undepend is required only if device disablement (live == 0)
--	 * succeeds or if device enablement (live == 1) fails.
--	 */
--	if (live == !!ret && !aggr->init_via_sysfs)
--		gpio_aggregator_lockup_configfs(aggr, false);
--
-+out_put:
- 	module_put(THIS_MODULE);
- 
- 	return ret ?: count;
+ drivers/gpio/gpio-aggregator.c |  94 ++++++++++++++++++------
+ drivers/gpio/gpio-sim.c        | 126 ++++++++++++++++++++++++++-------
+ drivers/gpio/gpio-virtuser.c   | 115 ++++++++++++++++++++++++------
+ 3 files changed, 264 insertions(+), 71 deletions(-)
+
 -- 
 2.43.0
 
