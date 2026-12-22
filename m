@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.71
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.5
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797982966;
-	b=bd2Uuumds95YeqI4vk6JWTki+EAyIokaBxHJb8Ufg9o/hMxV7meDSvV9e+YwcuooGPH4
-	 yf3gUov3At46UD35ClWRSdy3kiA/A1KPQzayH3hgo7hlJKMKG22dayaPKrnEiBkwsSOAB
-	 E7qz0tYCT51SnyNgruDJbs9oNK0M9oqOpXcVGn+C/bqM82vjbVdnfFM+urpDZblbr4xv/
-	 q6mfa3QRdztSXtO04zPYA1I2W0BeVxktJ9CRttLxMVu/I76VwnYSGm0O6DZBy5BWohg+D
-	 Se037E8cZIWYYbAm3ChSEPIItBnGybcCqmMeEI6Yv2RRFnCeN0hKGdP/NsxVXtQZy9w==
+	t=1797982971;
+	b=FD0hGPAAMp8Zd6rAuN1/wugNLyMo7RCCmiGNv6a9V7jROzEl5vaRsXQPhLWaG2GElrMP
+	 BeVrQf3oVyl66FzlKBoS06MDGljJ48aSnXwo6n5Wpd84aVDG+wSeKXiYFas32+VGPvUya
+	 Mi91iXjrzlPfYI2snzOQGfNgguV+D/T95NofFYNtJVuKE0nEHCTZqLOKk7PI98w6FaO0s
+	 jM2qlUbMmwzIDZ9RPljjyIbRpMa4e3dHNUcIm8r9XPXvLKSjzOgoVXxE9sHHwjNcKQxed
+	 1yGqShn00ujBrliq3aPYMjqd+/Z7Q4ugmH+ErYxrJXwE38W5M82RR/uzsdTe4wn8+kw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797982966;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797982971;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
@@ -27,35 +27,35 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=zQogYTSamcY3C6QmSERDFed+WERSAiNJiNeY6eiHxQY=;
-	b=q6F7RkNJtYXXN/J4THambSc52iEYi1VDGVqeX3ZB8PpzfQCRNO9/QQbW0ANCYQxD05sT
-	 LYYWaLkH+u7sM2oVXCCVssiRlfdDKwqYTw2SUXHaUFzsuHD6QxP0ynybGSlRh07p15VdW
-	 6lSZDW015ijLe/Bx4WpsdPEIAaaPldEyavwBN8vGGSpr+ihgazHj3ZxtPhH4wbKy+PFVT
-	 uZ0uZ5BrAIy/2BFsfIhauTGoMMA8B1WcvccCaglYDL22zpE/ebEkt/9n6mKlU8F9V9YiX
-	 l5u2TZqwUPSRcSxvlkEvT/XXAvEYsgdmiNRxzbfE9CcNaZeOxLnsbZeHhjPkX/3/tcw==
+	bh=DvpVGn+TnsVigbJvvjXPJuxVXzC2EqorJJ6J5O4WaqY=;
+	b=uGLHD59al1Ib22QjIdDdPRthj+R0QBL/lh0Go0C8OByMhDHc/IdJTM6c2R6evgARIQSr
+	 eb19sbbl5JulyAGrj+odJSWp5IRm0ieASnu8+psuNrmT699zsKXG2vYGh+prZ383QztKM
+	 BewxLE6J/ufRD99YuSQmJ/Ue2YLMJPN43iPOJzqynwRJVg/Ugf4Vu20DyVtZnQByv3uX7
+	 UJxPfgUm1ZekDSMnucZemfvy/xSFkyyYvJ0cpT6/M6FP/QFKUZhg8VmJtEETf7YtBYqtA
+	 OsWcF2FZj62d65clj0qE+yjKQV7mfc0IbdtGD1ekzZl89yYacV6jxBaTaLNV+Mqrz4Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=leica-geosystems.com;
 	spf=fail smtp.mailfrom=leica-geosystems.com;
-	dkim=pass header.d=leica-geosystems.com header.i=@leica-geosystems.com header.a=rsa-sha256 header.s=selector1 header.b=Yip2pi92;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.71
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013071.outbound.protection.outlook.com [52.101.83.71])
+	dkim=pass header.d=leica-geosystems.com header.i=@leica-geosystems.com header.a=rsa-sha256 header.s=selector1 header.b=u7MmqkgE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.5
+Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013005.outbound.protection.outlook.com [52.101.72.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9043A606A33C;
-	Tue, 22 Dec 2026 23:42:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9043A606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32E6C606A33A;
+	Tue, 22 Dec 2026 23:42:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32E6C606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=leica-geosystems.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=leica-geosystems.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=leica-geosystems.com header.i=@leica-geosystems.com header.a=rsa-sha256 header.s=selector1 header.b=Yip2pi92
+	dkim=pass (1024-bit key, unprotected) header.d=leica-geosystems.com header.i=@leica-geosystems.com header.a=rsa-sha256 header.s=selector1 header.b=u7MmqkgE
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=J+iTHE/gOOSBz1gyI6QhQ2zfRYGDwfj7Vl/KVWT0SEa0/uBNBwocJNGgRfoJSGSH3QbAF2vDjWa9hjH3mE1Ws5jhFNENpYZPvETOglgya+T1oECStcVRk6UYoqdbf2aDPDClxKbnHatSKD/0Lp93NUV3SUDr6qYk6TGY55jP+IUnsddq3pV/oe4MTpUQtUFMUummEpfM0giJpJjRSfDRpvydTBRxPMwzWqveoDkGak8pShF69MjwxJNn3XNlYJgYGFhP8Bl+4geEjFITcG+ktlJ0bP1QT9iD/wyicTHnXj0d/wZqEBx3quFaZcZzN6KCsbYDoCDPLX9gFoWhzS+H2w==
+ b=LxZjPTPv91bCB/4vrXjjhJeBZVnG0Hwj9czRp6Cd15MJMo8ZfXZBi6jcGhmm9BjbYxIC6Rj5kukpYROQv7edZzH2AGsoSPR5Z8YGT/+fSu2/TS/lMgfT9cIQGiKXwluvKYqHuUwauxOpFd5/gTQw7Dc1HhguqwpxCW8u9KjI81H/6I+IBZ9/8jEQtFpwfyRoOrv5QoQ5jINm0yJEBe6NXXBjaDV08KSVM0gRVErPvWZcKk7B5qLaX3Z9oevXK5KcpgnYiDb09qswt3lLwggiIiOwPQcX0fhkSF4bdAYSex/2FzxVbAq6YAivIrq3bo9Nvnr0cpJu4hXom7vywXA89Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=zQogYTSamcY3C6QmSERDFed+WERSAiNJiNeY6eiHxQY=;
- b=PDg+aUKVEBNHvJOmhDHLbYjNrHKLtMS2PniutQb5chpGd96f83B8LfTOEFW/wIWJ1k3tZg2xAyIlL/qAE4UH6OLNIVij7yY+JZpaqDrBlWzVJF4Ug+a+mr4DaKenk01poEmMbiUC84PpntLHHceNYtRIz7oRxPEdt5YovWvez97wqfe4ZfNBAYPzkRoUjYj6Ss1jSY3bfqeE5ayF1mZVowWYxvC1Uc3EQ2KiXuucH1v3xZobyLTo5r5dkGh1BHTVBCTw17LTN4Xn8Pn2ErBv8uYc5OvuU/3UJSxS8q6Z/HK/ep8YjyRUb1g3PrbWe8fiqY2wFiOdeoDHL75TQGqokw==
+ bh=DvpVGn+TnsVigbJvvjXPJuxVXzC2EqorJJ6J5O4WaqY=;
+ b=TFjThOOYqHjFUpNKq1/+Rz3QKE5KJbfK2f05Hupx2JVnO2CILApKtLuGytZRtZXicAKwU0qa16i/FNVgZrB/2qKQM5PBvJ3TTAfZd4hjUWBg9RagAsPDirer6jfN5SFUWs5dZuY/UDp4PndoVIwEgW1pC2HHH0R5dhQnfJW1GyvbchD171E3BZjRZDIatYPoeCYHenBCNN/2wiPzAovwhiTAGGvgocUe9V3dor22ag4wL696RM0s37CmfYGxN+/FALkoqaSOBM3krZQLLYg8cpOH66g33xXoQYgGvyZ6YzXYG14hVn4tsc0UKuzxbWCHbozjjecHHlZPoAg/gTCMuA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  193.8.40.99) smtp.rcpttodomain=vger.kernel.org
  smtp.mailfrom=leica-geosystems.com; dmarc=pass (p=reject sp=reject pct=100)
@@ -64,18 +64,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=leica-geosystems.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=zQogYTSamcY3C6QmSERDFed+WERSAiNJiNeY6eiHxQY=;
- b=Yip2pi92gQLEyue/GuQRckaZpo8w50cdqwQk9ESNmfi/by0+o11e396H6MKNLjmUQHDIe2G+L9/gqIhih5RZFOx9KOUD+CdkuaWBjpgtlAEQy4bM4I7geRSpOmtsS71ObGpJ62AZctdvm5yytFJ6C8nlij5VDnw5uYfcE5KTpGk=
+ bh=DvpVGn+TnsVigbJvvjXPJuxVXzC2EqorJJ6J5O4WaqY=;
+ b=u7MmqkgEBY8viEgpQ+0/oe0mrN7zaR7kvOwjnPiXcauZ9qFnid3qXQVc8Tdbr4KCgOaQHdpY8f4pExEQq3bqmm1pHm+SAOvIh+9CcOLQxgMQk6cob2iK+OusdHYAiyj/ApVkWpj503CSvMXaP+bKz6MlNilFWBv4qhYfflZo+rU=
 Received: from AM6PR05CA0035.eurprd05.prod.outlook.com (2603:10a6:20b:56::14)
- by AM9PR06MB7858.eurprd06.prod.outlook.com (2603:10a6:20b:3a7::18) with
+ by DUZPR06MB8905.eurprd06.prod.outlook.com (2603:10a6:10:4ae::20) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Tue, 22 Dec
- 2026 23:42:41 +0000
+ 2026 23:42:45 +0000
 Received: from AM7PEPF00000051.EURPRD83.prod.outlook.com
- (2603:10a6:20b:56:cafe::86) by AM6PR05CA0035.outlook.office365.com
+ (2603:10a6:20b:56:cafe::9f) by AM6PR05CA0035.outlook.office365.com
  (2603:10a6:20b:56::14) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13 via Frontend
- Transport; Tue, 22 Dec 2026 23:42:41 +0000
+ Transport; Tue, 22 Dec 2026 23:42:45 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 193.8.40.99) smtp.mailfrom=leica-geosystems.com; dkim=none (message not
  signed) header.d=none;dmarc=pass action=none
@@ -86,9 +86,9 @@ Received-SPF: Pass (protection.outlook.com: domain of leica-geosystems.com
 Received: from hexagon.com (193.8.40.99) by
  AM7PEPF00000051.mail.protection.outlook.com (10.167.242.37) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.779.0 via Frontend Transport; Tue, 22 Dec 2026 23:42:39 +0000
+ 15.21.779.0 via Frontend Transport; Tue, 22 Dec 2026 23:42:43 +0000
 Received: from aherlnxbspsrv01.lgs-net.com ([10.61.228.61]) by hexagon.com with Microsoft SMTPSVC(10.0.17763.1697);
-	 Wed, 23 Dec 2026 00:42:37 +0100
+	 Wed, 23 Dec 2026 00:42:38 +0100
 From: Johannes Schneider <johannes.schneider@leica-geosystems.com>
 To: Andi Shyti <andi.shyti@kernel.org>
 Cc: Rob Herring <robh@kernel.org>,
@@ -100,9 +100,9 @@ Cc: Rob Herring <robh@kernel.org>,
 	devicetree@vger.kernel.org,
 	linux-gpio@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/3] dt-bindings: i2c: add NXP SC18IM704 UART to I2C bus bridge
-Date: Tue, 22 Dec 2026 23:42:35 +0000
-Message-ID: <20261222234237.4193143-2-johannes.schneider@leica-geosystems.com>
+Subject: [PATCH 3/3] i2c: sc18im704: add GPIO support
+Date: Tue, 22 Dec 2026 23:42:37 +0000
+Message-ID: <20261222234237.4193143-4-johannes.schneider@leica-geosystems.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261222234237.4193143-1-johannes.schneider@leica-geosystems.com>
 References: <20261222234237.4193143-1-johannes.schneider@leica-geosystems.com>
@@ -116,150 +116,360 @@ List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-OriginalArrivalTime: 22 Dec 2026 23:42:37.0997 (UTC) FILETIME=[207AF5D0:01DD926E]
+X-OriginalArrivalTime: 22 Dec 2026 23:42:38.0090 (UTC) FILETIME=[208926A0:01DD926E]
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AM7PEPF00000051:EE_|AM9PR06MB7858:EE_
+X-MS-TrafficTypeDiagnostic: AM7PEPF00000051:EE_|DUZPR06MB8905:EE_
 Content-Type: text/plain
-X-MS-Office365-Filtering-Correlation-Id: 6671fc0d-6823-4904-1c80-08df608543f7
+X-MS-Office365-Filtering-Correlation-Id: 4aa087ac-77ce-4113-30f1-08df6085467d
 X-SET-LOWER-SCL-SCANNER: YES
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|82310400026|36860700016|23010399003|1800799024|56012099006|11063799006|13003099007|3023799007|22082099003|18002099003|261102123227099003|261026140227099003|261026121527099003|261028144727099003|261021121427099003|261009223027099003|261022105027099003|10067099003;
+	BCL:0;ARA:13230040|23010399003|1800799024|36860700016|376014|82310400026|261009223027099003|261102123227099003|261009220027099003|261028144727099003|10067099003|3023799007|261009221727099003|261009223327099003|261009221227099003|13003099007|11063799006|261022105027099003|261022075727099003|261021121427099003|261021123027099003|261026140227099003|261026121527099003|56012099006|5023799004|18002099003|22082099003;
 X-Microsoft-Antispam-Message-Info:
-	iotbcvvGzQhGMhF6rah3zhalbAL7HavYJ2Tx/uw5MapCIjX/T9TE2u7O5cPS6U9vA6gRG3aRKlExiBtPZGPBEogp4fyrNY8T0826Bn+Ob0R/agYdt7lFFXtoZ0TJZfTtRch+/rOqEHiEr4D+qpEYRhJNHsv141K/xkmzugPAP7Oznz8a/F3WF9KkkmK+TJQjDEA5iSYbSnmmXHsDvlogHOnJqxkZ3B+SEInPU7zkGnr5nwiuPo+Kdz1mu0nGodCLmCEdwV1uRNDybG2AT+00Lzvtot37XUbCJuuhbKPYsO52+VNcJ3x1Q5G72zEtcXy9JfkA9/sTfYJSYL6tjS3S6ylLSuAVVjvrAxU/XouRLu+sFFX0ZhkHOkCIARQKZ6GSFUooQBvbN7vDdY8g8uB40KE0wEImwykGWTuHiq/DPFuAyfqo5Rv2rUGg5uOjoofXoM4RYzPzxb5xGbDkC7uXyfJ4cLxCdPzYzrfzUIr7Pd5nUhOgnE6CYy3CoOm+ebMPamiHHWgxS2irHPxJVr4ojU7kNf/vwUNwgUku5A+r0tjP09kNZgHOZuKyG0rVP3SUrPE9yc/zQJTwyyo5tCpvMUmkmUuibqLicVW3wItQ5q8uxsXirdL6m8OJGdxu1vbmN5DY92NS/oB6EezQ9oVu6A==
+	AruF4B4vXJds2as2heR/zIxqqNo9r0qpfO0F3uDNYIrJurph65pSZ0S8/gW+cKlWq80ycaqcpP4SD61V5LoieUaWD0cOiyresCK8U6RFNTvGD/laHAGDUXkzUw1MlW3/tUhN6kLqGf5SYcdEjL/m48SKCNDngl8M+RMXh6d4BsIgx9w96UdbZKIxbwCxDQYPuNXAbFEzk2nQQhH2vBTgC81jTIbzphmUVBjQhuJI/tnd1a8gx/t6R1kcILYVSuHiCBod4tqg9u+NKEy+kxU2xSk3FKPVwAxWsr30iKLm3r2XbVkdL0Saqxrx8EqoIOwFCfcPHCNs2TIYxNVKSGFbE8e9/7jQxepkm7nddqr2EJ3YapM4g2Fk69dFsCUihT09nMAZ3QVoF08m7MzetTXpOk8Q8hF9H0zbQPMfCiut8jSnG3AjbhLXNAo9DlSOaRWGTR/VFwBrHUfgT7Ehnt1q9MswxSQu6JyQF5F/XN1dmu6TXo4te5jaNjyHluceFppUNBCDu1J/qguTr9RNOaPKQAOLWV3JIGRq7+LUpjdLXKN49FbQxxL80/Julqv4oruDnNEqlzcSVsAxHHwcq0OatQDR0gqDWu7I1mPw8aZdA+YRoaAFbfX6ES5/K1gXLj0tPFmWRMZ++tkyrm8pzasGHQ==
 X-Forefront-Antispam-Report:
-	CIP:193.8.40.99;CTRY:CH;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:hexagon.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(376014)(82310400026)(36860700016)(23010399003)(1800799024)(56012099006)(11063799006)(13003099007)(3023799007)(22082099003)(18002099003)(261102123227099003)(261026140227099003)(261026121527099003)(261028144727099003)(261021121427099003)(261009223027099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:193.8.40.99;CTRY:CH;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:hexagon.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(36860700016)(376014)(82310400026)(261009223027099003)(261102123227099003)(261009220027099003)(261028144727099003)(10067099003)(3023799007)(261009221727099003)(261009223327099003)(261009221227099003)(13003099007)(11063799006)(261022105027099003)(261022075727099003)(261021121427099003)(261021123027099003)(261026140227099003)(261026121527099003)(56012099006)(5023799004)(18002099003)(22082099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	J4qdytLE3ikNQ6of+VHRyEmginTC3GqogoGml7wv1YEkwAMnqe92vgHBsrFLtVHFXsbV89e/5GEBEAIO6ZzyAzuvPmBD9sn8pC1C77MEpBFozBwwwDhmry58tky/W+rSTC5ArNCS3xjXuGpprq7TOf/rBAevlqo97RT3aogclNvAKFFm0MW6l7U6XE+P4tbJadFDvv3mp5JkbQ04mfWgNm97fM1mS04XG+uDyd5VoXjywNdXKtaU3mJ/SbEK4V15gs9jKa0FZR+qg0yreUOsHV2Ii2XbdGK+yT+LFZRZ9mm/djdYGdF2uUDAzAS33Zx5jWnF6FvZe9Wt+aoBnK8s9TJEk7UWmw9AGz2j2Hjlfso6541azkU6FsMsvvrXZShpE+HCyJAWEX9MjFgT56uwLHKewiTvccFNxgaRnhiPH/X5UJ6RKMOuocOqCcpmrCUA
+	cHoCHzAn7/F5qHFuvZAy9LQwTzrktX2js0u136Lgbojau5vjuKtgS3wGo8LLNH7Yc5XBb3RiOMOITCmYFdt9dIMiyOKP0vqdNnHcDYTjVCtM4NySXOjUrtcqeWsQOqIgbuvEHtayCeFLaQG7FgdU+RmjmycNd8+PB610FgViO9hCU5N18DCyetMkmbh26eHV+X2e2xIuMF+bTuAyxht5iTObjZZCgYxvRJ1Y1EXEM2vLzcB/KsSwqpla20wiDx5sCakGSNJdr6xrDvB8mx2w7UDd/5uIjRKx29kz0/UzlQafum9VAr9zz9JzyGtF2f4QsNVIqRu3MOy0M9ZF9Ak20TNqR/CyaeeNa1DgX9PzrPjTbh3hiSzHPRtYDfEH3K6XZ1eZ097hQ3ScIeD9J2h2cwC89IbueSZAgrBlUXkoFPwHQCNv9Dj9JTkxwV1VNZgg
 X-OriginatorOrg: leica-geosystems.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 23:42:39.6133
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 23:42:43.8436
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6671fc0d-6823-4904-1c80-08df608543f7
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4aa087ac-77ce-4113-30f1-08df6085467d
 X-MS-Exchange-CrossTenant-Id: 1b16ab3e-b8f6-4fe3-9f3e-2db7fe549f6a
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=1b16ab3e-b8f6-4fe3-9f3e-2db7fe549f6a;Ip=[193.8.40.99];Helo=[hexagon.com]
 X-MS-Exchange-CrossTenant-AuthSource:
 	AM7PEPF00000051.EURPRD83.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9PR06MB7858
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DUZPR06MB8905
 
-The SC18IM704 is an I2C bus controller that a host drives over a UART
-with an ASCII command protocol, and has eight GPIOs, described as a GPIO
-controller. It is a child of the UART it is connected to.
+Register a gpio_chip for the bridge's eight GPIOs. Each pin is an
+input, or a push-pull output; open-drain lines are left to gpiolib's
+emulation.
 
-max-speed is the baud rate the driver switches the bridge to after
-reset; without it the bridge stays at its reset rate of 9600 baud.
-clock-frequency is bounded by the bridge's divider range, 7.4 kHz to
-375 kHz.
+The PortConf and IOState registers are read at probe and shadowed, so
+a bridge that kept running across a driver reload keeps its outputs.
+Direction changes write the output latch before PortConf, in one
+command, so a pin turning into an output starts at the requested
+level. The bridge has no interrupt output, so the lines have no IRQs.
+
+I2C transfers and GPIO accesses share the UART and are serialised by
+a mutex.
 
 Signed-off-by: Johannes Schneider <johannes.schneider@leica-geosystems.com>
 ---
- .../bindings/i2c/nxp,sc18im704.yaml           | 75 +++++++++++++++++++
- MAINTAINERS                                   |  6 ++
- 2 files changed, 81 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/i2c/nxp,sc18im704.yaml
+ drivers/i2c/busses/Kconfig         |   5 +-
+ drivers/i2c/busses/i2c-sc18im704.c | 212 +++++++++++++++++++++++++++++
+ 2 files changed, 215 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/i2c/nxp,sc18im704.yaml b/Documentation/devicetree/bindings/i2c/nxp,sc18im704.yaml
-new file mode 100644
-index 000000000000..1fe86978e57e
---- /dev/null
-+++ b/Documentation/devicetree/bindings/i2c/nxp,sc18im704.yaml
-@@ -0,0 +1,75 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/i2c/nxp,sc18im704.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: NXP SC18IM704 UART to I2C bus bridge
-+
-+maintainers:
-+  - Johannes Schneider <johannes.schneider@leica-geosystems.com>
-+
-+description:
-+  I2C bus controller with eight GPIOs, driven through an ASCII command
-+  protocol over a UART. The bridge is a child node of the UART it is
-+  connected to.
-+
-+allOf:
-+  - $ref: /schemas/i2c/i2c-controller.yaml#
-+  - $ref: /schemas/serial/serial-peripheral-props.yaml#
-+
-+properties:
-+  compatible:
-+    const: nxp,sc18im704
-+
-+  clock-frequency:
-+    minimum: 7353
-+    maximum: 400000
-+    default: 100000
-+
-+  max-speed:
-+    description:
-+      UART baud rate to switch the bridge to. Without it the bridge stays at
-+      its reset rate of 9600 baud.
-+    enum: [9600, 19200, 38400, 57600, 115200, 230400, 460800]
-+
-+  reset-gpios:
-+    maxItems: 1
-+
-+  gpio-controller: true
-+
-+  '#gpio-cells':
-+    const: 2
-+
-+  gpio-line-names:
-+    minItems: 1
-+    maxItems: 8
-+
-+required:
-+  - compatible
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/gpio/gpio.h>
-+
-+    serial {
-+        i2c {
-+            compatible = "nxp,sc18im704";
-+            max-speed = <115200>;
-+            clock-frequency = <100000>;
-+            reset-gpios = <&gpio1 5 GPIO_ACTIVE_LOW>;
-+            gpio-controller;
-+            #gpio-cells = <2>;
-+            gpio-line-names = "OC_FAULT", "AL_PWR_EN", "LED",
-+                              "HW_VER2", "HW_VER1", "HW_VER0";
-+            #address-cells = <1>;
-+            #size-cells = <0>;
-+
-+            eeprom@50 {
-+                compatible = "atmel,24c02";
-+                reg = <0x50>;
-+            };
-+        };
-+    };
-diff --git a/MAINTAINERS b/MAINTAINERS
-index e73a0dd44097..b4374d8cf786 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -20487,6 +20487,12 @@ S:	Maintained
- F:	Documentation/devicetree/bindings/extcon/extcon-ptn5150.yaml
- F:	drivers/extcon/extcon-ptn5150.c
+diff --git a/drivers/i2c/busses/Kconfig b/drivers/i2c/busses/Kconfig
+index 7a7df38cec5b..da08595da955 100644
+--- a/drivers/i2c/busses/Kconfig
++++ b/drivers/i2c/busses/Kconfig
+@@ -1459,10 +1459,11 @@ config I2C_ROBOTFUZZ_OSIF
+ config I2C_SC18IM704
+ 	tristate "NXP SC18IM704 UART to I2C bridge"
+ 	depends on SERIAL_DEV_BUS
++	depends on GPIOLIB
+ 	help
+ 	  If you say yes to this option, support will be included for the
+-	  NXP SC18IM704 UART to I2C bus bridge, described in the device tree
+-	  as a child of the UART it is connected to.
++	  NXP SC18IM704 UART to I2C bus bridge and its eight GPIOs, described
++	  in the device tree as a child of the UART it is connected to.
  
-+NXP SC18IM704 UART TO I2C BUS BRIDGE DRIVER
-+M:	Johannes Schneider <johannes.schneider@leica-geosystems.com>
-+L:	linux-i2c@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/i2c/nxp,sc18im704.yaml
+ 	  This driver can also be built as a module.  If so, the module
+ 	  will be called i2c-sc18im704.
+diff --git a/drivers/i2c/busses/i2c-sc18im704.c b/drivers/i2c/busses/i2c-sc18im704.c
+index 53f5f61fa26f..68c2ced6bdec 100644
+--- a/drivers/i2c/busses/i2c-sc18im704.c
++++ b/drivers/i2c/busses/i2c-sc18im704.c
+@@ -5,15 +5,19 @@
+  * Datasheet: https://www.nxp.com/docs/en/data-sheet/SC18IM704.pdf
+  */
+ 
++#include <linux/bits.h>
++#include <linux/cleanup.h>
+ #include <linux/completion.h>
+ #include <linux/delay.h>
+ #include <linux/device.h>
+ #include <linux/gpio/consumer.h>
++#include <linux/gpio/driver.h>
+ #include <linux/i2c.h>
+ #include <linux/jiffies.h>
+ #include <linux/math64.h>
+ #include <linux/mod_devicetable.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
+ #include <linux/property.h>
+ #include <linux/serdev.h>
+ #include <linux/spinlock.h>
+@@ -24,9 +28,14 @@
+ #define SC18IM704_CMD_STOP		'P'
+ #define SC18IM704_CMD_READ_REG		'R'
+ #define SC18IM704_CMD_WRITE_REG		'W'
++#define SC18IM704_CMD_READ_GPIO		'I'
++#define SC18IM704_CMD_WRITE_GPIO	'O'
+ 
+ #define SC18IM704_REG_BRG0		0x00
+ #define SC18IM704_REG_BRG1		0x01
++#define SC18IM704_REG_PORT_CONF1	0x02
++#define SC18IM704_REG_PORT_CONF2	0x03
++#define SC18IM704_REG_IO_STATE		0x04
+ #define SC18IM704_REG_I2C_CLK_L		0x07
+ #define SC18IM704_REG_I2C_CLK_H		0x08
+ #define SC18IM704_REG_I2C_STAT		0x0a
+@@ -46,6 +55,13 @@
+ #define SC18IM704_I2C_CLK_MAX		255
+ #define SC18IM704_I2C_CLK_RESET		19
+ 
++/* two PortConf bits per GPIO: 0x input, 10 push-pull, 11 open-drain */
++#define SC18IM704_NGPIO			8
++#define SC18IM704_GPIO_CONF_MASK	0x3
++#define SC18IM704_GPIO_CONF_IN		0x1
++#define SC18IM704_GPIO_CONF_OUT		0x2
++#define SC18IM704_GPIO_SHIFT(off)	(2 * (off))
 +
- NXP SGTL5000 DRIVER
- M:	Fabio Estevam <festevam@gmail.com>
- L:	linux-sound@vger.kernel.org
+ #define SC18IM704_FIFO_SIZE		256
+ #define SC18IM704_STARTUP_MS		100
+ #define SC18IM704_CMD_TIMEOUT_MS	700
+@@ -60,9 +76,15 @@ static const u8 sc18im704_stat_cmd[] = {
+ struct sc18im704 {
+ 	struct serdev_device *serdev;
+ 	struct i2c_adapter adap;
++	struct gpio_chip gc;
+ 	unsigned int baud;
+ 	unsigned int i2c_hz;
+ 
++	/* serialises commands and the GPIO register shadows */
++	struct mutex lock;
++	u16 gpio_conf;
++	u8 gpio_out;
++
+ 	/* protects the rx_* fields against the serdev receive path */
+ 	spinlock_t rx_lock;
+ 	struct completion rx_done;
+@@ -207,6 +229,8 @@ static int sc18im704_xfer(struct i2c_adapter *adap, struct i2c_msg *msgs,
+ 	u8 *tx = priv->tx_buf;
+ 	int i, ret;
+ 
++	guard(mutex)(&priv->lock);
++
+ 	for (i = 0; i < num; i++) {
+ 		struct i2c_msg *msg = &msgs[i];
+ 		bool rd = msg->flags & I2C_M_RD;
+@@ -281,6 +305,187 @@ static const struct i2c_adapter_quirks sc18im704_quirks = {
+ 	.max_write_len = SC18IM704_FIFO_SIZE - 4,
+ };
+ 
++static int sc18im704_gpio_read_port(struct sc18im704 *priv)
++{
++	static const u8 cmd[] = { SC18IM704_CMD_READ_GPIO, SC18IM704_CMD_STOP };
++	int ret;
++
++	ret = sc18im704_xchg(priv, cmd, sizeof(cmd), 1,
++			     sc18im704_timeout(priv, sizeof(cmd) + 1, 0, 0));
++	if (ret < 0)
++		return ret;
++
++	return ret == 1 ? priv->rx_buf[0] : -ETIMEDOUT;
++}
++
++static int sc18im704_gpio_write_port(struct sc18im704 *priv, u8 out)
++{
++	u8 cmd[] = { SC18IM704_CMD_WRITE_GPIO, out, SC18IM704_CMD_STOP };
++	int ret;
++
++	ret = sc18im704_send(priv, cmd, sizeof(cmd));
++	if (ret < 0)
++		return ret;
++
++	priv->gpio_out = out;
++
++	return 0;
++}
++
++static int sc18im704_gpio_write_conf(struct sc18im704 *priv, unsigned int off,
++				     u8 conf, u8 out)
++{
++	unsigned int shift = SC18IM704_GPIO_SHIFT(off);
++	u16 gpio_conf = (priv->gpio_conf & ~(SC18IM704_GPIO_CONF_MASK << shift)) |
++			conf << shift;
++	/* the output latch is written before the pin turns into an output */
++	u8 cmd[] = {
++		SC18IM704_CMD_WRITE_REG,
++		SC18IM704_REG_IO_STATE, out,
++		off < 4 ? SC18IM704_REG_PORT_CONF1 : SC18IM704_REG_PORT_CONF2,
++		off < 4 ? gpio_conf & 0xff : gpio_conf >> 8,
++		SC18IM704_CMD_STOP,
++	};
++	int ret;
++
++	ret = sc18im704_send(priv, cmd, sizeof(cmd));
++	if (ret < 0)
++		return ret;
++
++	priv->gpio_conf = gpio_conf;
++	priv->gpio_out = out;
++
++	return 0;
++}
++
++static int sc18im704_gpio_get_direction(struct gpio_chip *gc, unsigned int off)
++{
++	struct sc18im704 *priv = gpiochip_get_data(gc);
++
++	guard(mutex)(&priv->lock);
++
++	if ((priv->gpio_conf >> SC18IM704_GPIO_SHIFT(off)) & SC18IM704_GPIO_CONF_OUT)
++		return GPIO_LINE_DIRECTION_OUT;
++
++	return GPIO_LINE_DIRECTION_IN;
++}
++
++static int sc18im704_gpio_direction_input(struct gpio_chip *gc,
++					  unsigned int off)
++{
++	struct sc18im704 *priv = gpiochip_get_data(gc);
++
++	guard(mutex)(&priv->lock);
++
++	return sc18im704_gpio_write_conf(priv, off, SC18IM704_GPIO_CONF_IN,
++					 priv->gpio_out);
++}
++
++static int sc18im704_gpio_direction_output(struct gpio_chip *gc,
++					   unsigned int off, int val)
++{
++	struct sc18im704 *priv = gpiochip_get_data(gc);
++	u8 out;
++
++	guard(mutex)(&priv->lock);
++
++	out = val ? priv->gpio_out | BIT(off) : priv->gpio_out & ~BIT(off);
++
++	return sc18im704_gpio_write_conf(priv, off, SC18IM704_GPIO_CONF_OUT, out);
++}
++
++static int sc18im704_gpio_get(struct gpio_chip *gc, unsigned int off)
++{
++	struct sc18im704 *priv = gpiochip_get_data(gc);
++	int ret;
++
++	guard(mutex)(&priv->lock);
++
++	ret = sc18im704_gpio_read_port(priv);
++	if (ret < 0)
++		return ret;
++
++	return !!(ret & BIT(off));
++}
++
++static int sc18im704_gpio_get_multiple(struct gpio_chip *gc,
++				       unsigned long *mask, unsigned long *bits)
++{
++	struct sc18im704 *priv = gpiochip_get_data(gc);
++	int ret;
++
++	guard(mutex)(&priv->lock);
++
++	ret = sc18im704_gpio_read_port(priv);
++	if (ret < 0)
++		return ret;
++
++	*bits = ret & *mask;
++
++	return 0;
++}
++
++static int sc18im704_gpio_set(struct gpio_chip *gc, unsigned int off, int val)
++{
++	struct sc18im704 *priv = gpiochip_get_data(gc);
++
++	guard(mutex)(&priv->lock);
++
++	return sc18im704_gpio_write_port(priv, val ? priv->gpio_out | BIT(off) :
++						     priv->gpio_out & ~BIT(off));
++}
++
++static int sc18im704_gpio_set_multiple(struct gpio_chip *gc,
++				       unsigned long *mask, unsigned long *bits)
++{
++	struct sc18im704 *priv = gpiochip_get_data(gc);
++
++	guard(mutex)(&priv->lock);
++
++	return sc18im704_gpio_write_port(priv, (priv->gpio_out & ~*mask) |
++					       (*bits & *mask));
++}
++
++static int sc18im704_gpio_init(struct sc18im704 *priv)
++{
++	static const u8 cmd[] = {
++		SC18IM704_CMD_READ_REG,
++		SC18IM704_REG_PORT_CONF1,
++		SC18IM704_REG_PORT_CONF2,
++		SC18IM704_REG_IO_STATE,
++		SC18IM704_CMD_STOP,
++	};
++	struct device *dev = &priv->serdev->dev;
++	struct gpio_chip *gc = &priv->gc;
++	int ret;
++
++	ret = sc18im704_xchg(priv, cmd, sizeof(cmd), 3,
++			     sc18im704_timeout(priv, sizeof(cmd) + 3, 0, 0));
++	if (ret < 0)
++		return ret;
++	if (ret != 3)
++		return -ETIMEDOUT;
++
++	priv->gpio_conf = priv->rx_buf[0] | priv->rx_buf[1] << 8;
++	priv->gpio_out = priv->rx_buf[2];
++
++	gc->label = dev_name(dev);
++	gc->parent = dev;
++	gc->owner = THIS_MODULE;
++	gc->base = -1;
++	gc->ngpio = SC18IM704_NGPIO;
++	gc->can_sleep = true;
++	gc->get_direction = sc18im704_gpio_get_direction;
++	gc->direction_input = sc18im704_gpio_direction_input;
++	gc->direction_output = sc18im704_gpio_direction_output;
++	gc->get = sc18im704_gpio_get;
++	gc->get_multiple = sc18im704_gpio_get_multiple;
++	gc->set = sc18im704_gpio_set;
++	gc->set_multiple = sc18im704_gpio_set_multiple;
++
++	return devm_gpiochip_add_data(dev, gc, priv);
++}
++
+ static void sc18im704_set_host_baud(struct sc18im704 *priv, unsigned int baud)
+ {
+ 	serdev_device_set_baudrate(priv->serdev, baud);
+@@ -379,6 +584,9 @@ static int sc18im704_probe(struct serdev_device *serdev)
+ 	priv->serdev = serdev;
+ 	priv->baud = SC18IM704_RESET_BAUD;
+ 	priv->i2c_hz = SC18IM704_I2C_CLK / (8 * SC18IM704_I2C_CLK_RESET);
++	ret = devm_mutex_init(dev, &priv->lock);
++	if (ret)
++		return ret;
+ 	spin_lock_init(&priv->rx_lock);
+ 	init_completion(&priv->rx_done);
+ 	serdev_device_set_drvdata(serdev, priv);
+@@ -417,6 +625,10 @@ static int sc18im704_probe(struct serdev_device *serdev)
+ 	if (ret)
+ 		return ret;
+ 
++	ret = sc18im704_gpio_init(priv);
++	if (ret)
++		return ret;
++
+ 	priv->adap.owner = THIS_MODULE;
+ 	priv->adap.algo = &sc18im704_algo;
+ 	priv->adap.quirks = &sc18im704_quirks;
 -- 
 2.53.0
 
