@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797959241;
-	b=j+KOC8RUg+r2DnvZS1g7zPDzJCgsQ/Rq8Ui1H2AhKDbmQBh4OHzI1jTdhLS6tc0runWP
-	 Qlq/iiRO4QUn/bZaTisSdIAkDiOrTckmJ78Cv9PNoovAp4igAldgvgp0ALpe9+GDCLDD5
-	 pM0tI+FSWtYeYPY6EoL4ejhntKe4vMuepRYpYVOpMEm+04VVcj7khre7RtQX6Fixhvrwl
-	 RkSiszvrrz8InWKNkCnvcWPo0F9FpcUCTAyxbXkA6P0hMgkPYS3/V1fGJRozwTIrm9Oai
-	 3D3sj+DgvquoIwyaQBIumVrBgzb9qNM6WgU3uzM2A5Wu21MLtreRRyQOxCdLJTqMGRA==
+	t=1797959242;
+	b=rJevXuJmgdEBzetpnUuAMpFofAYHWwnmHlL9NLYRef1ztlyQNEQItRZyDmWjrjMOdqrP
+	 chsxc6dsi6SsJ/edTqDdiiLFwbINqzcN+ChbG88LrIUFeYpQ1CaaJiuajC9QL7vD86Ifk
+	 3Ji/u/8uD1rnSmkCNOzpBGRk6E35qcXoXmYM0yqOnkxF1MwH5E4/4ZtRSCqu6pKKyhhDn
+	 2FSOWbsppUaJEJbJIuzoipnSUXVSEh39njHBhEnNSER0o/Hs21d21SVvT4u0iwHur98rJ
+	 gLuKz+2M5xiUtSzSj3NEaaYMCTXDHp0Vox3QTsmH0KuUuDXsPJQPJf+Sgq8tKGlUbWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797959241;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797959242;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:MIME-Version:
 	 Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:Content-Type:
 	 X-RootMTR:X-EPHeader:X-CMS-RootMailID:References;
-	bh=JRCQXEe8QWG0Re4j0kP5ws7Z5mnle6rBtFarJRwDEfs=;
-	b=mxqs5Y7eQD/yiCffOdBpWMGQ+IDJyfuj/HYzEWVJlD2KqRcPnzvJ3WXTrRtQIR+MotH3
-	 2mbj3kA1hh80h6iGnJZE5oj2nDJrZyLJQt9JFA6tKn4s//1CNoWbB3WFq88EHcTsZrxRF
-	 bQ90soX3XCpIF1WMuM1R/XWDyWAg6M3evhv+ycHUaGQYuQkjA9DzVm8Y+1y5V81XLUH4Z
-	 4Lnp2qMARq+cz5OOYMAWUsHSaX+S48SxpimsNigz+uqerBiwNWPHZxVM/mdb9mMZ3DaMs
-	 V65k5J9FQZrVoDWUcaPgI0kwVj85xy4f1fgAl1Z2dpVVjGvHjLUl2NDLu2E2pllmDbA==
+	bh=SXoDVqS83EpVqO4QldVAjDVwnZ6qQhsNEGRpqEVLZYc=;
+	b=lnvGjxYFJ7vQdoZLA5AWbUSUytWfeJfLymLatBqldHBvX2xaRzKYj9CSvCjkM9G1IiXA
+	 KCyqHu3sz3vtdv2cd1BycYV8YFYqBS527on1S7T3joLa92E9ALPQvl5uwtP1z1h37W8u+
+	 XpngDOJDOxoK+KUTTTfIpXCswqUkB6B2Xv29oEasX9B9KIpRADL9gNL9E17f0MLdb3FGv
+	 kecoAoQaxUphafl975nVmEx573rT622uMDSoN4BF+hHOq+O8hO22pn2tD4J9HiHY7ZQr2
+	 CuhoLVALnmVDZ3skEX9Y6R9eZ/2ny2w3/QB77q4KES0uoBnb1Z5nt4DdUVxJ404J4Ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samsung.com;
 	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b="ubxqg/Th";
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=uuPvakFT;
 	arc=none smtp.remote-ip=210.118.77.12
 Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9557606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B95BE606A338
 	for <linux-gpio@vger.kernel.org>; Tue, 22 Dec 2026 17:07:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9557606A337
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B95BE606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=ubxqg/Th
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261222170718euoutp02b73d8a7d7db9640bec558a99962e785e~zombAnvMK3233132331euoutp02W
-	for <linux-gpio@vger.kernel.org>; Tue, 22 Dec 2026 17:07:18 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261222170718euoutp02b73d8a7d7db9640bec558a99962e785e~zombAnvMK3233132331euoutp02W
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=uuPvakFT
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261222170719euoutp02d9ce0b4ad131a7d9bed7bb1a77b66ade~zombyzjqG0579505795euoutp02U
+	for <linux-gpio@vger.kernel.org>; Tue, 22 Dec 2026 17:07:19 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261222170719euoutp02d9ce0b4ad131a7d9bed7bb1a77b66ade~zombyzjqG0579505795euoutp02U
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1797959238;
-	bh=JRCQXEe8QWG0Re4j0kP5ws7Z5mnle6rBtFarJRwDEfs=;
+	s=mail20170921; t=1797959239;
+	bh=SXoDVqS83EpVqO4QldVAjDVwnZ6qQhsNEGRpqEVLZYc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=ubxqg/Th223CAaBzYqhxL71Bc/VazRACWDpinGyAkbBHdR1R/PxWBuuhUEwC9z1IU
-	 t+TU17KGZ4d0O+7DkZqWAgpkRnftzXASjjxbE6dkaLHUQqSaN13U/lOLoOrsv46jEg
-	 ofdFf2OQhK3XQKuAZ52cU7jdxILLrJFGA9qqWUFw=
+	b=uuPvakFT2TBjrgpOvplIz2iUp4mAgLld5UGI5Wm2PeqrqteLz7GOY0wIWGuxL5q7x
+	 vc8eJqWzLYgQfeWKc7YVuYLrect4h9/QQIwrirGVquS4uV1jgIo+X/cofChMHD5uoO
+	 ZC/ktIcV8IjWkkJ4ooK5t2l9QU6nwzeifpWXLQGI=
 Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261222170718eucas1p28ad7cd180ddfdf890ba297be3df76ee7~zomao7vX32831928319eucas1p2P;
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261222170718eucas1p1b3b37823f858481ffb271f09c553e27c~zombbfKzS1827618276eucas1p1g;
 	Tue, 22 Dec 2026 17:07:18 +0000 (GMT)
 Received: from AMDC4653.digital.local (unknown [106.120.51.32]) by
 	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261222170717eusmtip2ffb423b895a868b64d4c33350481510f~zomZ8uneI0249202492eusmtip2h;
-	Tue, 22 Dec 2026 17:07:17 +0000 (GMT)
+	20261222170718eusmtip262794a9f681cf06f08f82ab90a42256d~zomau5dnB2007720077eusmtip2U;
+	Tue, 22 Dec 2026 17:07:18 +0000 (GMT)
 From: Marek Szyprowski <m.szyprowski@samsung.com>
 To: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
 	linux-gpio@vger.kernel.org
@@ -62,9 +62,10 @@ Cc: Marek Szyprowski <m.szyprowski@samsung.com>, Srinivas Kandagatla
 	Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai
 	<tiwai@suse.com>, Bartosz Golaszewski <brgl@kernel.org>, Bjorn Andersson
 	<andersson@kernel.org>, Linus Walleij <linusw@kernel.org>
-Subject: [PATCH v1 1/4] soundwire: qcom: Honour the irq trigger type from DT
-Date: Tue, 22 Dec 2026 18:07:07 +0100
-Message-ID: <e3b383f2364363a710ef5e971f3749c4e4f14c05.1797612032.git.m.szyprowski@samsung.com>
+Subject: [PATCH v1 2/4] ASoC: qcom: q6dsp: Re-probe clock consumers after
+ registering the controller
+Date: Tue, 22 Dec 2026 18:07:08 +0100
+Message-ID: <d7863a4f62096fe5dc3e0ed63f680f4590193213.1797612032.git.m.szyprowski@samsung.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1797612032.git.m.szyprowski@samsung.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
@@ -77,51 +78,115 @@ List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261222170718eucas1p28ad7cd180ddfdf890ba297be3df76ee7
+X-CMS-MailID: 20261222170718eucas1p1b3b37823f858481ffb271f09c553e27c
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261222170718eucas1p28ad7cd180ddfdf890ba297be3df76ee7
+X-RootMTR: 20261222170718eucas1p1b3b37823f858481ffb271f09c553e27c
 X-EPHeader: CA
-X-CMS-RootMailID: 20261222170718eucas1p28ad7cd180ddfdf890ba297be3df76ee7
+X-CMS-RootMailID: 20261222170718eucas1p1b3b37823f858481ffb271f09c553e27c
 References: <cover.1797612032.git.m.szyprowski@samsung.com>
-	<CGME20261222170718eucas1p28ad7cd180ddfdf890ba297be3df76ee7@eucas1p2.samsung.com>
+	<CGME20261222170718eucas1p1b3b37823f858481ffb271f09c553e27c@eucas1p1.samsung.com>
 
-The controller irq is requested with IRQF_TRIGGER_RISING, while all the
-DTs and the binding describe it as a level high interrupt. Requesting the
-irq with a trigger type changes it for good and freeing the irq does not
-restore the original one.
+The clock controller is a child of the APR service device, so it is
+removed and registered again each time the audio DSP is restarted. The
+device links to the removed device are deleted with it, hence nothing
+probes the consumers of its clocks which the driver core unbound when it
+went away.
 
-When the driver is bound again, of_irq_get() compares the type from DT
-with the changed one, fails with "irq: type mismatch, failed to map
-hwirq" and returns 0, so the probe ends with:
+Once the clock provider is registered, attach drivers to all platform
+devices without a driver from a work item. Do not use
+bus_rescan_devices(), as it stops at the first device which defers its
+probe, and do not probe the consumers from the probe of their supplier.
 
-  qcom-soundwire a610000.soundwire: error -EINVAL: request_irq(0) ...
-  qcom-soundwire a610000.soundwire: Failed to request soundwire irq
-  qcom-soundwire a610000.soundwire: probe with driver qcom-soundwire failed with error -22
+Nothing changes when there are no unbound devices.
 
-This happens e.g. when the audio DSP is restarted and the controller is
-probed again.
-
-Do not force a trigger type, so the one from DT is used.
-
-Fixes: 02efb49aa805 ("soundwire: qcom: add support for SoundWire controller")
 Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
 ---
- drivers/soundwire/qcom.c | 1 -
- 1 file changed, 1 deletion(-)
+ sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c | 51 ++++++++++++++++++++++-
+ 1 file changed, 50 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
-index e882052201cc..0b2c2461f4d3 100644
---- a/drivers/soundwire/qcom.c
-+++ b/drivers/soundwire/qcom.c
-@@ -2044,7 +2044,6 @@ static int qcom_swrm_probe(struct platform_device *pdev)
+diff --git a/sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c b/sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c
+index c3628f90fdb2..de203a655754 100644
+--- a/sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c
++++ b/sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c
+@@ -9,6 +9,7 @@
+ #include <linux/platform_device.h>
+ #include <linux/of.h>
+ #include <linux/slab.h>
++#include <linux/workqueue.h>
+ #include <dt-bindings/sound/qcom,q6dsp-lpass-ports.h>
+ #include "q6dsp-lpass-clocks.h"
  
- 	ret = devm_request_threaded_irq(dev, ctrl->irq, NULL,
- 					qcom_swrm_irq_handler,
--					IRQF_TRIGGER_RISING |
- 					IRQF_ONESHOT,
- 					"soundwire", ctrl);
- 	if (ret) {
+@@ -31,6 +32,7 @@ struct q6dsp_cc {
+ 	struct device *dev;
+ 	struct q6dsp_clk *clks[Q6DSP_MAX_CLK_ID];
+ 	const struct q6dsp_clk_desc *desc;
++	struct work_struct rescan_work;
+ };
+ 
+ static int clk_q6dsp_prepare(struct clk_hw *hw)
+@@ -126,6 +128,42 @@ static struct clk_hw *q6dsp_of_clk_hw_get(struct of_phandle_args *clkspec,
+ 	return ERR_PTR(-ENOENT);
+ }
+ 
++static int q6dsp_attach_dev(struct device *dev, void *data)
++{
++	int ret;
++
++	/*
++	 * Unlike bus_rescan_devices() don't stop on the first device, which
++	 * defers its probe: the other ones may be able to probe.
++	 */
++	if (!dev->driver) {
++		ret = device_attach(dev);
++		if (ret < 0 && ret != -EPROBE_DEFER)
++			dev_dbg(dev, "re-probe failed: %d\n", ret);
++	}
++
++	return 0;
++}
++
++/*
++ * Consumers of these clocks (LPASS macros, LPI pinctrl) get unbound by the
++ * driver core when this device goes away together with the APR service, i.e.
++ * when the ADSP is stopped. Device links to the removed device are gone with
++ * it, so nothing would probe those consumers again once the new instance of
++ * the clock controller is registered. Do it here.
++ */
++static void q6dsp_rescan_consumers(struct work_struct *work)
++{
++	bus_for_each_dev(&platform_bus_type, NULL, NULL, q6dsp_attach_dev);
++}
++
++static void q6dsp_cancel_rescan(void *data)
++{
++	struct q6dsp_cc *cc = data;
++
++	cancel_work_sync(&cc->rescan_work);
++}
++
+ int q6dsp_clock_dev_probe(struct platform_device *pdev)
+ {
+ 	struct q6dsp_cc *cc;
+@@ -180,6 +218,17 @@ int q6dsp_clock_dev_probe(struct platform_device *pdev)
+ 			return ret;
+ 	}
+ 
+-	return devm_of_clk_add_hw_provider(dev, q6dsp_of_clk_hw_get, cc);
++	ret = devm_of_clk_add_hw_provider(dev, q6dsp_of_clk_hw_get, cc);
++	if (ret)
++		return ret;
++
++	INIT_WORK(&cc->rescan_work, q6dsp_rescan_consumers);
++	ret = devm_add_action_or_reset(dev, q6dsp_cancel_rescan, cc);
++	if (ret)
++		return ret;
++
++	schedule_work(&cc->rescan_work);
++
++	return 0;
+ }
+ EXPORT_SYMBOL_GPL(q6dsp_clock_dev_probe);
 -- 
 2.43.0
 
