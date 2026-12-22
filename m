@@ -1,80 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797930502;
-	b=Vj8OxdLFWV7GGKXnLFwlzOHFEl3YPEjxpJMv22rSV1qo/8ApUTsfFMgZx9ihQ+FZB5mH
-	 BYDLNqBmWUFeO+ubcW5+gjQRTZaorm5fS7VTMgg2DaTv/av85oTGhg8Lym6Qs5bRfBj3q
-	 N9Y+T9R8s+eo8rSUNazOJqiXOS8NoRi3bOLTPfAZ9nzWtYyzKcg+4ii8Dc8oHPLSDaNbo
-	 t+3gKw3kn734aBfIhPtf6sDwl8vldUwpTKic/bsXZemief8S3b2vmjWpwRo7V8/aZzK8W
-	 jWXs3LpFn7da5RZZUDcxk6ozEypTnAflkBKlCY1GGIYqnsCDglg1TlDMr8zHPltunHg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797930502;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:In-Reply-To:References:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=GhsFa00fqFzRG5WX/7/O/YUBJEUyUryNYhvYjfcc0SY=;
-	b=pj15yLqGSy0y/aEy8buzQQ9XiRYD5LROSOiWzpaAa5BVOo1UV4xke8cyoidX5q6njhDS
-	 AO03lN40lqxBhasmWDpCNxPATvidbqC3Ou1b3fU5KRynfWpuG98EVex4oPRdkFztK0gpU
-	 yF5Uk81ye5avhm+Hj17rr84DJ68GAHAxkYqJEcskjQ0ys2SneExAHwq5e4KilIVDQToUA
-	 nsVYz+KEG9diOb7a6QA6qxdqv+dqDzNUpkwp5dze2Wy8EzLYcCaJZ+8Nf3yvopib8ihYv
-	 8a9ZE8b0nAeNSQYinNgVaNJHimnRx4qWIuHvCaZ6Ykey6f+8aWdsszdjGcDWgZfXr0Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D+UjyBFp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 960C6606A33E;
-	Tue, 22 Dec 2026 09:08:22 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D+UjyBFp
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797930502;
-	b=g+zfBqH1XJJE7R4yYAl+8ulqjvR3fxRYriS3b13NckIEAxeJfdQB1JQFVPkpos+r0tVX
-	 u/GeFrMbE5FQXJs6xmADSR58pxgxwS8JSdjNGwByYWVYLTww/TzFLTtaJHStXt0IoeG7o
-	 gCysOL4cGqtUs7J1EloAihEPWJqTLSDrjFngx/kwHkOTPlRVutpOjv+R9ItmIKTWDmrSg
-	 ZfHqKNOh2fGq83+H6e4KaExI9dmWHLhdVtR8Z0Dx6QIB+gcU1fm2NM13MFOIbLhg/asv8
-	 UJkmrCEAX7LYfRylK9yR0HQ46aOwbcWQ8Ytm7TsZluo7biLuB4fSm+GGmP3rovYLPJQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797930502;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:
-	 In-Reply-To:References:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=GhsFa00fqFzRG5WX/7/O/YUBJEUyUryNYhvYjfcc0SY=;
-	b=zNXOOf0j76s1gEzei+npJp25Em0c9qarxZC/etd7FGAmTFHcAWcldlTJ8ONWNlt+HiDD
-	 rWbeeu7xiiaR3XOpg7q/PsZ3zct+yriDUSsV3dcWaK1gXlUwr6S5Rdw+f1kwot2J03AgT
-	 pr64wvo3dUb8qEm7N6/wge4s7aael6kVzI5RC2D82siFh7GlMVwBhbe0GQDpYv/AGYTsn
-	 9ThlB+WTKLnHQFg6qKPslzFeFgi3pRM4cd7fn53fKPSMveZukYqmn7Ot7uiJ8Z3Z4IRaJ
-	 CRD6r9iWdz7YLWfE/L9sbrafXg/aM2nB/y/p4PMnN4fnoIjMQOtOHm4eTOKbTbPKXCg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.128.198.184
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797935419;
+	b=uotR7pzieB+iofv+O9jPx/nPkwieVBkUxmTpkQYdosK10jHju2ImkjLcu3HjqXBlvk8P
+	 YqXQUbPwd+Qz/OT80aXSXdsV1EKXbGWjEqnPxCMsSwZoXr2xWJzZuowsf4EyGaLS+6HQ8
+	 j3aMmB9lIcNEx0hB+ujcOtTKzm+yDGVPcgQGdj99d4kkgBPl9ZXo6x7/qCM0Z4qGH+07c
+	 oK73txpzGgqmlBzNT7qdBDNY9YzHRF0BYKMhrgzuCfkiDuGmxhRGw/HEv3WKeDzWnyfFv
+	 839ZYIq8ZvB05Px1XKPiIpL+Lt5lkc8BAF/xaxvRjJ0oJqu5MOgNoIB/d5d4YiWkvlQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797935419;
+	h=DMARC-Filter:Received:Received:Received:From:To:CC:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
+	 X-DKIM-Results:X-DNSRBL:X-SPAM-SOURCE-CHECK:X-MAIL;
+	bh=SxpWipFlutU0JROWtpjJzXaN8T+V3DZiS74PE0LwfkI=;
+	b=AGrWZcnbiwHj0q1RNmE87La5/5D3Whm+trBBS6yJcSHjlSfWlriq2RklsIxrEigGmisd
+	 mqclbtUFhybVZVzS5WYumEvdkQvjV/XVB36zxzDDs4uYPS9K9yE8b3AiVKm6KrmKOYflv
+	 rsG/zxEVp0azjeyeow4X3xq+SbLUxorrVmNbT+8IhiP5VgBusqNt9y0xJpXexmjzg8NuF
+	 r6DA5Bd/qTaVbskEPhLwyT5U77k57K/aN89HsqDun2Dz7uO88hLtgjgEPC3C/gNRpChXP
+	 G3EmB89ZkcGohNL/0ECp8okqu4XyiiUvmbk5pr9mr6bqvascOXlDCAMKnLeKyMpunFQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=andestech.com;
+	spf=pass smtp.mailfrom=andestech.com;
+	arc=none smtp.remote-ip=220.128.198.184
+Received: from Atcsqr.andestech.com (atcsqr.andestech.com [220.128.198.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 734F41F00AE7;
-	Tue, 22 Dec 2026 09:08:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797930502;
-	bh=GhsFa00fqFzRG5WX/7/O/YUBJEUyUryNYhvYjfcc0SY=;
-	h=From:Subject:Date:In-Reply-To:References:To:Cc:Reply-To;
-	b=D+UjyBFp453Nak1GHGnuNDnftLdZpBDzlQ9b1cJrwDsqi6ZyV/Ej4cFDCRYmfAZgx
-	 4kvnlrBovvWQx4juK58PgLRZG6HEx01uDvorFHvVjtJ/0UPxWq8ed3eB9WRiwxKq1Z
-	 r4HTjqcJT+B2l5M9wilMmzqHA/fR0UIw1piak4wR/Hm80fRgFkCzSdpW/sQCHOFUuA
-	 4se7IMkn7EIROWg5vmBPce4jz+5ynYC8H196H4u4ShPMB77aYE4VC/brGdQqI49ZrZ
-	 c/SL/tzwQqkKxIB8Nni7+TYtiG/JVyYz0PLM964lvGSOgUEbqHYT16pDy5BzEM3vmx
-	 CVGg25quXWpbw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0076D566D4;
-	Tue, 22 Dec 2026 09:08:21 +0000 (UTC)
-From: Mayank Raut via B4 Relay <devnull+msingh2127.gmail.com@kernel.org>
-Subject: [PATCH v2 0/2] pinctrl: meson: Add Amlogic SC2 pin controller
-Date: Tue, 22 Dec 2026 09:08:19 +0000
-Message-Id: <20261222-sc2-pinctrl-v2-0-1c5966113162@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1915C606A337;
+	Tue, 22 Dec 2026 10:30:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1915C606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andestech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andestech.com
+Received: from mail.andestech.com (atcpcs54.andestech.com [10.0.1.154])
+	by Atcsqr.andestech.com with ESMTPS id 6BMATr5H008576
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Tue, 22 Dec 2026 18:29:53 +0800 (+08)
+	(envelope-from cl634@andestech.com)
+Received: from ATCPCS34.andestech.com (10.0.1.134) by atcpcs54.andestech.com
+ (10.0.1.154) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.56; Tue, 22 Dec
+ 2026 18:29:53 +0800
+Received: from swlinux02.andestech.com (10.0.15.183) by ATCPCS34.andestech.com
+ (10.0.1.134) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.39; Tue, 22 Dec
+ 2026 18:29:53 +0800
+From: CL Wang <cl634@andestech.com>
+To: Linus Walleij <linusw@kernel.org>
+CC: CL Wang <cl634@andestech.com>, Bartosz Golaszewski <brgl@kernel.org>,
+        "Rob
+ Herring" <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        "Conor
+ Dooley" <conor+dt@kernel.org>,
+        =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?=
+	<u.kleine-koenig@baylibre.com>,
+        <linux-gpio@vger.kernel.org>, <devicetree@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>, <tim609@andestech.com>
+Subject: Re: [PATCH v2 2/3] gpio: atcgpio100: Add ATCGPIO100 GPIO driver
+Date: Tue, 22 Dec 2026 18:29:34 +0800
+Message-ID: <20261222102934.553492-1-cl634@andestech.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <CAD++jL=Q9PyGsyHJ+dWghBgEFaqjVWon-+h6j1MiqwNhUJHXKQ@mail.gmail.com>
+References: <20261202004636.1969718-1-cl634@andestech.com> <20261202004636.1969718-3-cl634@andestech.com> <CAD++jL=Q9PyGsyHJ+dWghBgEFaqjVWon-+h6j1MiqwNhUJHXKQ@mail.gmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -84,99 +71,69 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAM+KmsC/22Oyw6CMBBFf4V07Zi2ahFX/odh0ccUaqCQthIM4
- d+lsHV5JveeuQuJGBxG8igWEnBy0Q1+A34qiG6lbxCc2ZhwygXjnELUHEbndQodWFoJIdGYu72
- RrTEGtG7eba/64PhRb9QpK3JCyYiggvS6zacsU1fwOCc4PrAyx1oX0xC++6qJZd3/ARMDCra8C
- F5VhmqFz6aXrjvroSf1uq4/v7+wEd8AAAA=
-X-Change-ID: 20261220-sc2-pinctrl-f0966aedd8f5
-In-Reply-To: <20261220-sc2-pinctrl-v1-0-f736299d0cbe@gmail.com>
-References: <20261220-sc2-pinctrl-v1-0-f736299d0cbe@gmail.com>
-To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Bartosz Golaszewski <brgl@kernel.org>, linux-gpio@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797930500; l=2852;
- i=msingh2127@gmail.com; s=20261216; h=from:subject:message-id;
- bh=plDWLR3kPkH8hnqSO/bONx/szOE2x44FbEZsAa+lB0M=;
- b=7stL7o/jFBPHBbtnPVril54pMwPyJunB0VVOIZ6ihlRUi+WNrY5eP71l7FeISSK1tOvZeCOUo
- 0nYe/t/FRLCA5s3WMcfLy6u6FKoWE4+Fd8EPy35ulpWXnIoZ754IKtf
-X-Developer-Key: i=msingh2127@gmail.com; a=ed25519;
- pk=ovdfAebwOSneWpC4XMCc7d3WfD6+yQ/WxX4HXjHzoWc=
-X-Endpoint-Received: by B4 Relay for msingh2127@gmail.com/20261216 with
- auth_id=1898
-X-Original-From: Mayank Raut <msingh2127@gmail.com>
-Reply-To: msingh2127@gmail.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: ATCPCS33.andestech.com (10.0.1.100) To
+ ATCPCS34.andestech.com (10.0.1.134)
+X-DKIM-Results: atcpcs54.andestech.com; dkim=none;
+X-DNSRBL: 
+X-SPAM-SOURCE-CHECK: pass
+X-MAIL:Atcsqr.andestech.com 6BMATr5H008576
 
-Add the 87-pin SC2 peripheral controller using the AXG pinmux
-driver. The tables are adapted from Amlogic's 5.4 kernel, with
-the bank D interrupt range and group names corrected.
+Hi Linus,
 
-The SC2 device tree will need the GPIO IDs in patch 1. Please
-make the binding patch available on an immutable branch if needed.
+Thanks for your review.
 
-The GPIO header and the driver tables are adapted from Amlogic's
-dual-licensed Linux 5.4 sources [1][2], keeping their copyright notices.
+>> +static void atcgpio_write(struct atcgpio_priv *priv, unsigned int reg, u32 val) {
+>> +       writel(val, priv->base + reg); }
+>Why this indirection?
+>Just inline readl() writel() everywhere, this indirection has no purpose.
 
-Testing: Booted the combined SC2 series on next-20261217 on a Jio
-JMSC200A. Unused clock and power domain shutdown were disabled.
-The board booted from eMMC and SDIO enumerated at SDR104. GPIOA_14
-and GPIOA_15 were unclaimed; I did not measure drive strength.
+Based on your comment, v3 uses regmap instead of these helpers.
 
-[1] https://nest-open-source.googlesource.com/manifest_repos/kernel/+/3826944a9160b6e9b8cc883d9696bc516f4cf019/include/dt-bindings/gpio/meson-sc2-gpio.h
-[2] https://nest-open-source.googlesource.com/manifest_repos/kernel/+/3826944a9160b6e9b8cc883d9696bc516f4cf019/drivers/pinctrl/meson/pinctrl-meson-sc2.c
+>> +static void atcgpio_update_bits(struct atcgpio_priv *priv, unsigned int reg,
+>> +                               u32 mask, u32 val) {
+>> +       u32 tmp;
+>> +
+>> +       tmp = atcgpio_read(priv, reg);
+>> +       tmp = (tmp & ~mask) | (val & mask);
+>> +       atcgpio_write(priv, reg, tmp); }
+> If you want this kind of helper use regmap-mmio and use the standard helper regmap_update_bits(). Otherwise I'd just inline this kind of stuff.
 
-Tool use: Claude (Anthropic) and GPT (OpenAI) assisted with porting,
-review, builds, hardware tests and drafting the submission.
+This function is removed in v3 since the driver uses regmap for register access.
 
----
-Changes in v2:
-- Set the bank A drive-strength offset to 14. The core doubles it
-  to bit 28 of register 0x77.
-- Clarify the original source license and use Dual MIT/GPL for the
-  driver module. The GPIO binding header is unchanged.
-- Move the source references from the commit messages to this letter.
-- Link to v1: https://lore.kernel.org/r/20261220-sc2-pinctrl-v1-0-f736299d0cbe@gmail.com
+>> +static u64 atcgpio_calc_cycles(u32 clk_rate, u32 debounce_us) {
+>> +       if (!clk_rate)
+>> +               return 0;
+>Isn't this an error?
 
-To: Linus Walleij <linusw@kernel.org>
-To: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>
-To: Neil Armstrong <neil.armstrong@linaro.org>
-To: Kevin Hilman <khilman@baylibre.com>
-To: Jerome Brunet <jbrunet@baylibre.com>
-To: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-To: Bartosz Golaszewski <brgl@kernel.org>
-Cc: linux-gpio@vger.kernel.org
-Cc: devicetree@vger.kernel.org
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-amlogic@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org
+No, it is not an error. ATCGPIO100 can work fine without extclk.
+A rate of 0 only means that clock cannot be used for debounce,
+and the other clock is used instead.
 
----
-Mayank Raut (2):
-      dt-bindings: pinctrl: amlogic: Add SC2 peripherals pin controller
-      pinctrl: meson: Add Amlogic SC2 pin controller
+>> +       return DIV_ROUND_UP_ULL((u64)debounce_us * clk_rate, 1000000);
+>In that case just inline this into set_debounce() after a bailout for !clk_rate.
 
- .../bindings/pinctrl/amlogic,meson-pinctrl-a1.yaml |    3 +-
- drivers/pinctrl/meson/Kconfig                      |   12 +
- drivers/pinctrl/meson/Makefile                     |    1 +
- drivers/pinctrl/meson/pinctrl-meson-sc2.c          | 1364 ++++++++++++++++++++
- .../dt-bindings/gpio/amlogic,sc2-periphs-pinctrl.h |  105 ++
- 5 files changed, 1484 insertions(+), 1 deletion(-)
----
-base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-change-id: 20261220-sc2-pinctrl-f0966aedd8f5
+atcgpio_calc_cycles() is merged into atcgpio_set_debounce() in v3.
+
+>> +static int atcgpio_set_debounce(struct atcgpio_priv *priv,
+>> +                               unsigned int gpio,
+>> +                               unsigned int debounce_us) {
+>> +       unsigned long flags;
+>> +       u64 ext_cycles, pclk_cycles, cycles;
+>> +       u32 ctrl_val;
+>> +       u32 active_users, current_ctrl;
+>> +
+>> +       if (!debounce_us) {
+>> +               gpio_generic_chip_lock_irqsave(&priv->chip, flags);
+>> +               atcgpio_update_bits(priv, REG_DEBOUNCE_EN, BIT(gpio), 0);
+>> +               gpio_generic_chip_unlock_irqrestore(&priv->chip, flags);
+>> +               return 0;
+>If you instead use regmap_update_bits() I think regmap can manage the locking as well with its own lock or a custom lock or callback, look into it.
+
+v3 uses regmap to access registers, and keeps gpio_generic_chip_lock_irqsave(),
+since several functions (set_debounce(), set_irq_type()) access more than
+one register and need one lock around the whole sequence.
 
 Best regards,
---  
-Mayank Raut <msingh2127@gmail.com>
-
-
+CL
