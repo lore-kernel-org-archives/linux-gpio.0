@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797976767;
-	b=gF5IQypKfGp9OPcaKlH8z3thfkGDlzKgHds+16KztgQsvwEqDMdwPGFJdj8Kwe2eCcGM
-	 UCco1Z+MtPUdNZ/glTvftgOwa4BvnZVVCrOXhFiFIai+NuJZX5Ljon1hYkkNkHFkcI+Ro
-	 O66AHYYzj+pAbSTBe1MQ6j2PFDD/vnvOhNP/iahbD1Pn67ekzlWmNazzu2I/atAlqp0NY
-	 4VlONSisJntJYK68+Gc3GwcBT/kUd2UV7dUI9FG46UZpvpuAXzYX88FiqRAsnz2KY6VZD
-	 wpgFwiqEzCcvFgnbqB4zceA7PU2dqTz5avb/P4AtpgSt5oQP/zy97peH2I+hVKOc7xg==
+	t=1797976770;
+	b=Q3MkOLS0ug7xM8mKOTT5xT8y0KttKDeyxbpZtqZW7me5siDScM/yfSQFhHm3In6MutR3
+	 5fwfsxbCCMToLUOOoakoQSuZG69jJmS3pypmFjSkztCD6Icvz/niapmA4ub/tSkypxOq7
+	 9dNjI0LQUkcHy8NLUGMC25/MdrMUyZoAcV8XOCE0apTjuYfbjf06utngsb+DgGk7HPYI7
+	 GRY75djkRQ6vmxziSziViRGPeUx2HgdRS5/Fx8czHujALmw95gmsAushKBj+uTMdsGtWB
+	 XhoFjvMYLBg6lm/cROlIjeWlNPKykLS6LpUgmkJvQu/44RTAfpI3cBR8d3/oPpdIB1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797976767;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797976770;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-WP-MailID:X-WP-AV:X-WP-SPAM;
-	bh=fxH4w0HJ3iQNSbA+QvZIG5mwJpctBymqPMKbjgFSHCs=;
-	b=C1fZB1Fa603WudfcWYAKbljgYT6d5IKvgj0ah49R85hJS6cL7IGMnrvRnUW6drvdPELT
-	 HPpc4+RBpEWS5/TzadaLxLC8/713g2ZDBVvV3C5BH4groH5d1Cm0ymqZth4UEGWcBwn/T
-	 l9ZxnpOnsVwOtpl5eRnUcPg4MHzk63iTEwWb9OktjoJ9Ceo6/dfDIb3Xt4D7jdsCiyZDc
-	 qj+540Wz+hFfXtnh8WwtjITjWsb4iJMFsFZweL7xqvCU1AYglOnDLMZIbAmSs66dexCJ0
-	 jMrV7T7m/q9jO0ZAM1/RuZ/PdIwJTtimbTANrNh78gvqfk3k0270tLsU96pXkshNVzw==
+	bh=y9vKGv3rln9kTJg+0V/wdVgG7Ffq3ozaRYOgoZorJ+4=;
+	b=Bu+SS/Mj5gkr0T2TAVVSDFAGebNnIE9WjoFR4x1Kx6Bp52zIk2u42gwnmaqfrQRG+d44
+	 LY4rW15R58/larN1yOQLj82zOjoVcHQ6EIXe1v0C25tE1ux+EczdYRqVvE9fhKLvCoM5R
+	 yeCAE7boTXv+Bg58zQaxp0URhE+noLl0jfBGo1DkBLK8i2KTs8Vp02umBsR7sO4wrS59E
+	 sfpRQb14USBLVhN7gaBGolyXOGgUjDN3TyiYQATXCco2hCQ9yzUZfXZnPlc9qEqwI7Jyn
+	 S/lZcPpIkrvTWERYn0mqiy/tiNYUAK/0gfx7Yeos+/8BF3lcXr94qiUqCKjaaXiBi2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=wp.pl;
 	spf=pass smtp.mailfrom=wp.pl;
-	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=QHWTMiUs;
+	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=GndNekl7;
 	arc=none smtp.remote-ip=212.77.101.9
 Received: from mx3.wp.pl (mx3.wp.pl [212.77.101.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE0B9606A31A
-	for <linux-gpio@vger.kernel.org>; Tue, 22 Dec 2026 21:59:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE0B9606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4596F606A31A
+	for <linux-gpio@vger.kernel.org>; Tue, 22 Dec 2026 21:59:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4596F606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=QHWTMiUs
-Received: (wp-smtpd smtp.wp.pl 24325 invoked from network); 22 Dec 2026 22:59:19 +0100
+	dkim=pass (2048-bit key) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=GndNekl7
+Received: (wp-smtpd smtp.wp.pl 26652 invoked from network); 22 Dec 2026 22:59:20 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
-          t=1797976759; bh=fxH4w0HJ3iQNSbA+QvZIG5mwJpctBymqPMKbjgFSHCs=;
+          t=1797976760; bh=y9vKGv3rln9kTJg+0V/wdVgG7Ffq3ozaRYOgoZorJ+4=;
           h=From:To:Subject;
-          b=QHWTMiUsXDeEUfUO7sDj7QRaVDQRy3hh6JZTb79TA6OOPNoAtRXUUD3gGcwFBAabi
-           JL3cTNUQqPBbvtRPojePDUHi+M9AKVLQUF84LEXP3wsACrdcQOcRbmFurrjzWK+FIf
-           DAvPNLsWuQ5oqltZwr79Lui9N/l7emkBfjAv2NTT6SoQrfXXXcDdfoTTRaZR1P2U/C
-           +6f3V5EvCs2Y0Y6XmKZ58iS8+6OKydvFSticXGyOwhmVtc1rXo1IgbScHFIocBgZjX
-           NNkx7+hdmOkVs6/i0imEkdBZ5G+dynMePLLcgfRBIUS0PNBNn1mxnqeGg0fzA1uI2X
-           UWDCtaka2kWsg==
+          b=GndNekl7AayDk749tW0HvN/bv1c4t/NcSXxZX6h/ViGgJKku5jV7sPRLS1AZIk7OP
+           pG1TsJKoCu2CUggDqqo6X9AheIuKl3V5G4JzUC28uHaUDTNMBnmiMhrOFPdyEdbRU2
+           6Y18Dqh6oRaA+yYOpH7NlBdCovt+1vbWc5tVRLwbccProg0AkE6zix3f01lQghtklT
+           g9Lb8unL9yGV+tkmwZkMASDdXYZxqjIEOOJvS2OagGmIy3jHgLLHNAlhM8qFWpTpFi
+           snovRf7l7yI2lqGFWGgFOlHzlDYi4tu1CX9c+HjBL1+7WiglRjyE/T2r/wnQzXrkDO
+           4bCbi3OqyTV4A==
 Received: from abajkowski.lan (83.5.166.210.ipv4.supernova.orange.pl [83.5.166.210])
           (envelope-sender <olek2@wp.pl>)
-          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP; 22 Dec 2026 22:59:19 +0100
+          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP; 22 Dec 2026 22:59:20 +0100
 From: Aleksander Jan Bajkowski <olek2@wp.pl>
 To: linusw@kernel.org,
 	brgl@kernel.org,
 	gregd72002@gmail.com,
 	olek2@wp.pl,
 	linux-gpio@vger.kernel.org
-Subject: [PATCH v3 2/3] gpio: stp-xway: properly mask reserved gpio on ar10 and grx390
-Date: Tue, 22 Dec 2026 22:57:16 +0100
-Message-ID: <20261222215913.244626-2-olek2@wp.pl>
+Subject: [PATCH v3 3/3] gpio: stp-xway: convert homebrew version of valid_mask to a generic one
+Date: Tue, 22 Dec 2026 22:57:17 +0100
+Message-ID: <20261222215913.244626-3-olek2@wp.pl>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261222215913.244626-1-olek2@wp.pl>
 References: <20261222215913.244626-1-olek2@wp.pl>
@@ -67,46 +67,82 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-WP-MailID: 2a93be2729a316e294331aebfc496ebb
+X-WP-MailID: 0d797349622293047832fef8aec14e51
 X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
-X-WP-SPAM: NO 000000A [EVN0]                               
+X-WP-SPAM: NO 000000A [cTOU]                               
 
-Expand the reserved gpio mask to u32. In the ar10 and grx390 families, bits
-8–10 and 17–19 may also be masked. u8 is not sufficient here.
+Convert homebrew version of valid_mask to a generic one.
 
-Fixes: 329afb94e005 ("gpio: stp-xway: automatically drive GPHY leds on ar10 and grx390")
 Signed-off-by: Aleksander Jan Bajkowski <olek2@wp.pl>
 ---
 v3:
-- add fixes tag
+- introduce patch
 ---
- drivers/gpio/gpio-stp-xway.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/gpio/gpio-stp-xway.c | 23 ++++++++++++-----------
+ 1 file changed, 12 insertions(+), 11 deletions(-)
 
 diff --git a/drivers/gpio/gpio-stp-xway.c b/drivers/gpio/gpio-stp-xway.c
-index 0d6c17a933c8..6da4ef5c9f79 100644
+index 6da4ef5c9f79..622e0077d023 100644
 --- a/drivers/gpio/gpio-stp-xway.c
 +++ b/drivers/gpio/gpio-stp-xway.c
 @@ -88,7 +88,7 @@ struct xway_stp {
  	u8 phy2;	/* 3 bits can be driven by phy2 */
  	u8 phy3;	/* 3 bits can be driven by phy3 */
  	u8 phy4;	/* 3 bits can be driven by phy4 */
--	u8 reserved;	/* mask out the hw driven bits in gpio_request */
-+	u32 reserved;	/* mask out the hw driven bits in gpio_request */
+-	u32 reserved;	/* mask out the hw driven bits in gpio_request */
++	u32 reserved;	/* mask out the hw driven GPIOs */
  };
  
  /**
-@@ -152,7 +152,7 @@ static int xway_stp_request(struct gpio_chip *gc, unsigned int gpio)
+@@ -142,20 +142,21 @@ static int xway_stp_dir_out(struct gpio_chip *gc, unsigned int gpio, int val)
+ }
+ 
+ /**
+- * xway_stp_request() - gpio_chip->request
+- * @gc:     Pointer to gpio_chip device structure.
+- * @gpio:   GPIO signal number.
++ * xway_stp_init_valid_mask() - gpio_chip->init_valid_mask
++ * @gc:         Pointer to gpio_chip device structure.
++ * @valid_mask: Pointer to valid GPIO bitmap.
++ * @ngpios:     Number of GPIOs.
+  *
+  * We mask out the HW driven pins
+  */
+-static int xway_stp_request(struct gpio_chip *gc, unsigned int gpio)
++static int xway_stp_init_valid_mask(struct gpio_chip *gc,
++				    unsigned long *valid_mask,
++				    unsigned int ngpios)
  {
  	struct xway_stp *chip = gpiochip_get_data(gc);
++	unsigned long reserved = chip->reserved;
  
--	if ((gpio < 8) && (chip->reserved & BIT(gpio))) {
-+	if (chip->reserved & BIT(gpio)) {
- 		dev_err(gc->parent, "GPIO %d is driven by hardware\n", gpio);
- 		return -ENODEV;
+-	if (chip->reserved & BIT(gpio)) {
+-		dev_err(gc->parent, "GPIO %d is driven by hardware\n", gpio);
+-		return -ENODEV;
+-	}
++	bitmap_andnot(valid_mask, valid_mask, &reserved, ngpios);
+ 
+ 	return 0;
+ }
+@@ -212,7 +213,7 @@ static void xway_stp_hw_init(struct xway_stp *chip)
+ 				XWAY_STP_CON1);
  	}
+ 
+-	/* mask out the hw driven bits in gpio_request */
++	/* Record the hardware-driven GPIOs. */
+ 	chip->reserved = (chip->phy4 << 17) | (chip->phy3 << 8) | (chip->phy2 << 5)
+ 		| (chip->phy1 << 2) | chip->dsl;
+ 
+@@ -250,7 +251,7 @@ static int xway_stp_probe(struct platform_device *pdev)
+ 	chip->gc.direction_output = xway_stp_dir_out;
+ 	chip->gc.get = xway_stp_get;
+ 	chip->gc.set = xway_stp_set;
+-	chip->gc.request = xway_stp_request;
++	chip->gc.init_valid_mask = xway_stp_init_valid_mask;
+ 	chip->gc.base = -1;
+ 	chip->gc.owner = THIS_MODULE;
+ 
 -- 
 2.55.0
 
