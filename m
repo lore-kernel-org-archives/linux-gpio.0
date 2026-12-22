@@ -1,89 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797938935;
-	b=5q2XPFH1zm9FuW5L5qRRum1tDQBSYrDvboVSPQXNzIRdh7pbI00qaVpxDZDBYfD6XdSk
-	 egO3K6xhYk4d7tqZ+9WoPoKp+RsCBIvfoQq76Ck3tbUPZLCGAjPPtoEy36aHxa4Vi9NqR
-	 FDachyE4xWMwOX/5hF+KZ/PRMT3EHCUpYaHaNiPhw1REYZaly4T6SbFhHPDkCETdKW51f
-	 YQYp6G2OG1sHJ9bwhNseETalvhY7BlcuMZ/ZGvHSq4HJMGjt/Ku7VP/rC1nITQhnaBvwD
-	 aopY2rPkqbBtGmV/HxqOEvpAP7XACfipYUqR7+a/SHzEvigiFsK9xqUKkFlKdCNJyCw==
+	b=1rSVoYlYfslGY1ZbY7fT+T6UMiAYdllGC2cq1e+niHYLaEwr1gzX6C5h13Rm+jxURmrI
+	 cRpzmpfVLIEpey5snROqGCdqCBgtnTFc/cAUklfXHN2ZrjproRMHHe9Tr63twpka/g6wS
+	 7DZZ+YqErMmcvxu7UEcAjpt3+YZoxdtKzfRqTrcJQsiRVAx34R5ENQv9RGZBCzV669gwb
+	 gi++cuk4peVtq2J0vje9sRjJlqFbAvMHSHiKReJcNZC4cyW3nsaRc/Pbf/wjZrcNtcgI+
+	 jTseeEyd6QnyuRQgRwkCeVETusD7bubJU9HAd8tcHv+Ygw5DCRTykpKXM37Ek0vzIlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797938935;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=BJouKk2O9Y+Ao7xT1wGDzStET+w9jhtu2vLDO2xZCek=;
-	b=E/e//gmalDZXPWP/2X/eM1RqK5VLV8mhloQAaKZdF9BLMNC16+RBoecaxbTW+zx6c2nW
-	 GfoWHoTfBgXuK5QE+eK2Li5x4hZY3hdjbxEyA6dNpJlflo3oawPBt5Ic+8uuJR7++P8jJ
-	 w8UZVUiAeWoh3NsEzJGFOQUp4OQV/jDzX2nWkXkvgui0L88h4sqjIywiKE0w64aRmQE3M
-	 hMLHI/UBIL2c1gAcdvzB85kXat/gznvb1eLaClkaupI+j067IZhg7yRgidj0FnTT3zaEd
-	 MbJCRufQ0GRifuAWjM7ETMqc46/dpql1iBUSDh2jnj2yBtX3mYZg7T/deo1cfW8SZFg==
+	bh=7As/nlc2oyACPmCwQfXKEy0qt9p679p9jjWVR4A9aP0=;
+	b=cNcrSqZ/Q2b7pMoDSHO/EaECWPd4Ffvm9QAGNs3GunJgHurGz6DG8nHhDWOxRCIN0z9c
+	 icuF2R82yIqz3qixjgTMcdgufZ1NLl8AS6kKDMhcHj9Wunsq87ClPdRO7fbGx5NmQNeky
+	 XqA+pQ22TOc1ygE57mfAZyi5rtBmu+dWUtiZH5hFtjzCDyGktQh9MjfIIoyAOfUL9YV6O
+	 OT46HPGaXn/ngJHk7a5JpJ4/zZiIYBdt8Xhr3KhIVO6xdUpbYLF1nSTsqtax4f6hHh1Fq
+	 Qpes1NdbXrZOrhmouDQLBSCzfR2HMZFDvQKEr5ePJmQ7M2DnD8NcBZbVfciqkcMC3Eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wvS3NyZC;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JzPmVtu3;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2172606A333
-	for <linux-gpio@vger.kernel.org>; Tue, 22 Dec 2026 11:28:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2172606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 320AA606A33B
+	for <linux-gpio@vger.kernel.org>; Tue, 22 Dec 2026 11:28:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 320AA606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wvS3NyZC
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4eff3b8cf92so356283f8f.0
-        for <linux-gpio@vger.kernel.org>; Tue, 22 Dec 2026 03:28:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JzPmVtu3
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bdd16d737bso4214595e9.3
+        for <linux-gpio@vger.kernel.org>; Tue, 22 Dec 2026 03:28:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1797938933; x=1798543733; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=BJouKk2O9Y+Ao7xT1wGDzStET+w9jhtu2vLDO2xZCek=;
-        b=wvS3NyZCDL5RFd6yiF3Y5yhTaRUCNU1/EeW6rg+r263F1fVS6SwGgVk60A/82KUn09
-         Sg4mmJ7Kp1vAqqrJOZ7+s7xkxVeNmX/RuDzbUDu52Bd2RoaPjx8IV9YaIvGaxvOlFcPj
-         4fIhxbwVhpG5XZknZLgpv3GQGg5fIl4eyayuXRNuvb3P6CTRQ6LAtOUG0JOCKZGo9z1S
-         qjJK6k2qC+2eJv0/6giUDF6/0+6jbj46BOGUjv2jd1O/+QaeDovTIniccIZ8OH7wpOli
-         vwmM4r5HhULqe0PtRwOlGiHEXbcwA0NcDCXO3rm4M8APuYpjnGL4RcPgu0pNdhpFadJR
-         CEOg==
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7As/nlc2oyACPmCwQfXKEy0qt9p679p9jjWVR4A9aP0=;
+        b=JzPmVtu3NSZYeWyS2DlO4+IXcXzz27spv9Hc/P7U2O12mE01kX8kumJoSVa8FlNYi7
+         LWhH/Vj04qybyIscsAlLurDijz/3tMilqcD631L6rwxjmOLH7jB+9qjkqmBHD78ybBNY
+         ptEq1M+TEO+fQ6RePhGJKDTmCbzMPVo5LnX0DojcmyU/tHwq8vysmSbAjHCoSET9aMa6
+         BPBHS8G/Nnw+ZY2GxzPR5WkmNZSOUxVnrRY7d1UFJZfrsoBChzRpRn2lG2OC/5rqdSzv
+         fAX7q7xQyPpnxt3ci6Y5ljNH8GM5X2svqeivd8QJePpKcmzzYhhrfBHD2uVNz/CGccZg
+         KBRQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797938933; x=1798543733;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=BJouKk2O9Y+Ao7xT1wGDzStET+w9jhtu2vLDO2xZCek=;
-        b=Q4FAsc1L0gAk9cGrZqhWPJxZBbjw2Q+oeCfdoaYPVlXaNNwnCk5I32GAj8FwbBQlfp
-         YWvf2JTByWuro/ujqZf0SQwTOCu+YKNdfZ0YnaUsq4cTIAGj+z8L218MAidC7hilMPpZ
-         /2MSJdYwIYS7EV/UY1WqqH6eGbphnStPlkX06FQn3mAfochDa+C3GOxOXljICkClLo8T
-         JHsqmPXZWB5wr6yV0RTjw4WEpaALyI/pEbMhaM9PUI/qZ5xWTNe5KqqsVlCr7Ah+kFMx
-         Yk3W9hTAZnk8UsSgYv7PJt9s5cBq3sujDkkDV8r0XEhnzejISGmxRygUhTAzDpTq981l
-         9tsA==
-X-Forwarded-Encrypted: i=1; AL+hErFyQ9PQe9TcdtR9oXmaj5gqwY4c0FmjUkbhQyLklc3+ZVjuIoxClV4Xk7EBNNVYU0/0S+RUQaNl6gJV@vger.kernel.org
-X-Gm-Message-State: AB4q+uETlh5KBQOvGdUKiUDzgzwNz3OQ++u2jisK2a/YRJRjiDSamrar
-	dsjcm2xAOyzVTC15C16RmT0JHavx2w2bDirWpmFek52ut/iA/I7EDZ4a
-X-Gm-Gg: AZFdTZde+sTst7QA0oyecv0uRyHQtwPENdkyV/JoRsmSYlESzF3WjK/UOki5665dk/H
-	k/DF/uhgya+hnuOQ9InfMhYhdd8661pLPYGzWDOJ1tHKasnQxPsFuwqvNMPZctw+bixgx2mzgZW
-	XUDoOWEBNfP2qal/um/o9Lm3XaY0uWFGD0KcGnspdN33u10z925gmdo5O7rzgpB3VsOLz5qvjfZ
-	hZt+77utzrnvE3ejau9iDMZbwmMzY7o90keTDA0b0MF9izc4P2ogqEW5hI+h7mLLCiiUHU7SMyQ
-	nzljTDOPWGBkHIXCaNCcyDvsPpikiCXw6gGHKQUZn8DpUlBASCMAXW8kUqt9u2O0ofzBMgtEhiG
-	+eG/K9wkP243shi1cJFcl9QPYR1A1iPdhAx4XN0V5kxMAI4+8KgG1ZznybUWe4nxtCKhwISJNfe
-	hzsBbbbwH9N/gL/Ru2uuIbmitYmCp6bcPZ7QVAjCZxYbEYN2d+k+eP4lD4kexWJmQhTtJXIRJj0
-	P3VgYR4LKNYtRwzARxtbSc6STjbnO7d+qHsHy398pO6a44EKsE6HP9NaIXwh7Wc0vofhpYmy82m
-	UySqdTsR89xXpijE2htX6rc3Jl1R0GKc8tTBR3y57DxSJU7OkSL01PWG18wb4bSonS1l5gB9dXg
-	IjU32HMPjIszwLkYY3SDhOuKAiusNSzw8rrI=
-X-Received: by 2002:adf:e00c:0:10b0:4a6:4f35:336b with SMTP id ffacd0b85a97d-4effb7b5564mr2328570f8f.5.1797938932819;
-        Tue, 22 Dec 2026 03:28:52 -0800 (PST)
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7As/nlc2oyACPmCwQfXKEy0qt9p679p9jjWVR4A9aP0=;
+        b=wY0sCyefWcGshCVxtzafSiJAgP8ZjniSkmOWTDPtGmJ3COWh7viMJAkR3gQZ1rrsi0
+         H4ZMMBKsmzb+5FMH2E7MY03QzpZ3UrJfLLsfih75qoVVAIrmfimN/zIsr9yBbipx6aww
+         Z3VHRSmQtJNCrxgBbrYraAZB3UoCuvvXFLrhAwgWq0WvLrCEiZta/bdZDlqDVwCHiCfo
+         xXc1h/ZyONNSlcTX89itHwBX7QObbzTXtgAPEny6LSg6/9M+paDcgg9nvdn0s0w3s6vX
+         YkbB6gXhHI1N+KYt50TfbHPqTS9c0hiVtE3TbngZhn6jWY+vLtcH55R5Miy3/J02/iDC
+         TnEA==
+X-Forwarded-Encrypted: i=1; AL+hErEPXUITXcYGwSYN/k+W6T4Hvv2ePwb6oyJsA1wchYRIFpNJq3x7peAVHV1IAuDThYjN7EzqYIFhaIbF@vger.kernel.org
+X-Gm-Message-State: AB4q+uECUJgx3zCq6Yh1Rm8Mfw9lufaE0JQ6m3TPNIc2+fxY9YcijtqB
+	1VyxBC+9Ni7iu/8Ae4p107BnOg4FNe3eVHYsPJM5PvSwPhe+a3ueG7aT
+X-Gm-Gg: AZFdTZf4cQJ/lQhHs/hcIMsBqBxI/q5wQSWuxTdBYdLYRULcua6ZOFpKOV2BYNiCFFa
+	Rbj6fgBK5f74rJz73jbmzWgRS++1DwPBdKvkPcaABqjgSf3IgaJZHt/wOYnjOufDf/0wUhGjzAq
+	P4PK+M895tYmifld6s2PKlrn4v3rNlVof7bqvayFGzcmxrSFF90YvAy3FDW3Bhgd3tQSshHQxfI
+	qVCAjwAvWPKdAcwBOkpDrZB16vnE+IuFyavlICkqIn+sSDTD7Nm2mDJGqmYf1YZ/lhjrejUV466
+	2Saflh0zhXbW4T9V6niGgpPFIm22139dfYdrE2RjIZ6uWw/LulpIar2s00eSCJ3RkCvbG7HBrKq
+	GfHw2JbZ2oi6RTrGFs+sqax7exp7FZoc6t9ANmOJ8l3CvRfPp6ttcqq6YG1K0FQIlI0eaPBnABt
+	TEnSfpbMapZsk5uRKAqWQZcc0g8PPz1jVmwnK7ASxwYCG+xQchdSQu3jpjzA0lN/5hVEd3ZS5mm
+	ZxoglsI/GGfs/9Pxa0xHIIzpeRbuNHJ4zq2BZUwgc+gzxSBcKWIYE9qxD1pR2AB+cWKg3VXdDI5
+	P0YkpnGaKmsduDzNFecbg5bxftfVPDjAH3rV+T7MYU1E/si67loG/iqHEAqwsfh1LVTSb+3DOp7
+	GxiZ+WLXeHMAo
+X-Received: by 2002:a05:600c:8b74:b0:4bd:b730:83ab with SMTP id 5b1f17b1804b1-4bdcf8916bfmr31365015e9.5.1797938933503;
+        Tue, 22 Dec 2026 03:28:53 -0800 (PST)
 Received: from [127.0.1.1] ([2a00:23c4:a702:d301:7ddb:5f94:bbb8:c0d2])
         by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee141a31dsm23625352f8f.29.2026.12.22.03.28.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 03:28:52 -0800 (PST)
+        Tue, 22 Dec 2026 03:28:53 -0800 (PST)
 From: Biju Das <biju.das.au@gmail.com>
-Subject: [PATCH 0/6] Add xSPI support for Renesas RZ/G3L
-Date: Tue, 22 Dec 2026 11:28:50 +0000
-Message-Id: <20261222-xspi_rzg3l-v1-0-0dce0df2eb7d@bp.renesas.com>
+Date: Tue, 22 Dec 2026 11:28:51 +0000
+Subject: [PATCH 1/6] dt-bindings: memory: renesas,rzg3e-xspi: Document
+ RZ/G3L support
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -95,9 +96,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAPJeKmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIyMj3Yrigsz4oqp04xzdNEOTVMNUoyTDVHMDJaCGgqLUtMwKsGHRsbW
- 1APdNtmBcAAAA
+Message-Id: <20261222-xspi_rzg3l-v1-1-0dce0df2eb7d@bp.renesas.com>
+References: <20261222-xspi_rzg3l-v1-0-0dce0df2eb7d@bp.renesas.com>
+In-Reply-To: <20261222-xspi_rzg3l-v1-0-0dce0df2eb7d@bp.renesas.com>
 To: Krzysztof Kozlowski <krzk@kernel.org>, Rob Herring <robh@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
  Geert Uytterhoeven <geert+renesas@glider.be>, 
@@ -109,46 +110,153 @@ Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
  linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org, 
  linux-gpio@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797938932; l=1496;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797938932; l=3640;
  i=biju.das.jz@bp.renesas.com; s=20261205; h=from:subject:message-id;
- bh=JcUdOX59YWvWqodxCR7FQ1IY3dd32gh98M2MSy60BYo=;
- b=GfUZeYwrP1JMkNGRnjL8rwjzpQW6BC74CRFvY9itPFeX1tP+dTzSv9nYgWYKtutbVcGqhJBa6
- F30uuGPypAZDPEFnMOjpjj11V7o0pIuDJ5F5YER4Q7xaadww+6USA5A
+ bh=p1SplJ94XoO1K7S4N+bwKiYc/kJEUNIdsDBI7UDk3ng=;
+ b=FLRiVJly7JImL8wUq1ly7mPSHs7CMhMj2yOpXKp68tTODBcPy2xxzpBi/zPlQ89hz++sbs7HM
+ H9Mtdoih+/hBn+9AzUitpbOJLBfY7vdyQcCkubj9cr6goeStdbXhjtB
 X-Developer-Key: i=biju.das.jz@bp.renesas.com; a=ed25519;
  pk=wpRHOgCByxZTTs+qorVps0x0LsJ7aUCGsJMLE38BkeA=
 
-Hi All,
+From: Biju Das <biju.das.jz@bp.renesas.com>
 
-This series adds support for the xSPI controller on the Renesas RZ/G3L
-SoC and enables the SPI NOR flash on the RZ/G3L SMARC SoM.
+Document the xSPI controller found on the Renesas RZ/G3L SoC. It is
+identical to the one on the RZ/G3E SoC, except that its interrupts are
+level-triggered rather than pulse (edge) signals. The trigger type is
+described by the interrupt specifier, so keep the existing
+interrupt-names and use RZ/G3E as the fallback compatible.
 
-The xSPI IP is the same as on RZ/G3E, apart from its interrupts being
-level-triggered, so RZ/G3E is used as the fallback compatible and no
-memory driver change is needed. Clock and pin control support is
-specific to RZ/G3L: the xSPI pins have their own I/O voltage (XSPI_POC)
-and output enable (XSPI_OEN) registers.
+Drop "pulse" from the interrupt descriptions, as it does not apply to
+all supported SoCs.
 
 Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
 ---
-Biju Das (6):
-      dt-bindings: memory: renesas,rzg3e-xspi: Document RZ/G3L support
-      clk: renesas: r9a08g046: Add XSPI clocks and resets
-      pinctrl: renesas: rzg2l: Add XSPI POC support for RZ/G3L
-      pinctrl: renesas: rzg2l: Add XSPI output enable control for RZ/G3L
-      arm64: dts: renesas: r9a08g046: Add XSPI node
-      arm64: dts: renesas: rzg3l-smarc-som: Enable XSPI flash
+ .../memory-controllers/renesas,rzg3e-xspi.yaml     | 87 +++++++++++++---------
+ 1 file changed, 53 insertions(+), 34 deletions(-)
 
- .../memory-controllers/renesas,rzg3e-xspi.yaml     |  87 ++++++-----
- arch/arm64/boot/dts/renesas/r9a08g046.dtsi         |  22 +++
- arch/arm64/boot/dts/renesas/rzg3l-smarc-som.dtsi   |  50 +++++++
- drivers/clk/renesas/r9a08g046-cpg.c                |  39 +++++
- drivers/pinctrl/renesas/pinctrl-rzg2l.c            | 164 ++++++++++++++++++++-
- 5 files changed, 322 insertions(+), 40 deletions(-)
----
-base-commit: bdbc0fc2b9e25ec827737a8a44bc2cc6091ee0fc
-change-id: 20261222-xspi_rzg3l-f14e1e2b1e70
+diff --git a/Documentation/devicetree/bindings/memory-controllers/renesas,rzg3e-xspi.yaml b/Documentation/devicetree/bindings/memory-controllers/renesas,rzg3e-xspi.yaml
+index cdeca4c795f3..eaf5ee9a0fda 100644
+--- a/Documentation/devicetree/bindings/memory-controllers/renesas,rzg3e-xspi.yaml
++++ b/Documentation/devicetree/bindings/memory-controllers/renesas,rzg3e-xspi.yaml
+@@ -18,9 +18,6 @@ description: |
+   subnode:
+   -  "jedec,spi-nor";
+ 
+-allOf:
+-  - $ref: /schemas/spi/spi-controller.yaml#
+-
+ properties:
+   compatible:
+     oneOf:
+@@ -28,6 +25,7 @@ properties:
+ 
+       - items:
+           - enum:
++              - renesas,r9a08g046-xspi  # RZ/G3L
+               - renesas,r9a09g056-xspi  # RZ/V2N
+               - renesas,r9a09g057-xspi  # RZ/V2H(P)
+               - renesas,r9a09g077-xspi  # RZ/T2H
+@@ -46,13 +44,13 @@ properties:
+ 
+   interrupts:
+     items:
+-      - description: Interrupt pulse signal by factors excluding errors
+-      - description: Interrupt pulse signal by error factors
++      - description: Interrupt signal by factors excluding errors
++      - description: Interrupt signal by error factors
+ 
+   interrupt-names:
+     items:
+-      - const: pulse
+-      - const: err_pulse
++      - enum: [pulse, level]
++      - enum: [err_pulse, err_level]
+ 
+   clocks:
+     oneOf:
+@@ -121,33 +119,54 @@ required:
+   - '#address-cells'
+   - '#size-cells'
+ 
+-if:
+-  properties:
+-    compatible:
+-      contains:
+-        enum:
+-          - renesas,r9a09g077-xspi
+-          - renesas,r9a09g087-xspi
+-then:
+-  properties:
+-    clocks:
+-      maxItems: 2
+-    clock-names:
+-      maxItems: 2
+-    resets:
+-      maxItems: 1
+-    reset-names:
+-      maxItems: 1
+-else:
+-  properties:
+-    clocks:
+-      minItems: 4
+-    clock-names:
+-      minItems: 4
+-    resets:
+-      minItems: 2
+-    reset-names:
+-      minItems: 2
++allOf:
++  - $ref: /schemas/spi/spi-controller.yaml#
++
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - renesas,r9a09g077-xspi
++              - renesas,r9a09g087-xspi
++    then:
++      properties:
++        clocks:
++          maxItems: 2
++        clock-names:
++          maxItems: 2
++        resets:
++          maxItems: 1
++        reset-names:
++          maxItems: 1
++    else:
++      properties:
++        clocks:
++          minItems: 4
++        clock-names:
++          minItems: 4
++        resets:
++          minItems: 2
++        reset-names:
++          minItems: 2
++
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: renesas,r9a08g046-xspi
++    then:
++      properties:
++        interrupt-names:
++          items:
++            - const: level
++            - const: err_level
++    else:
++      properties:
++        interrupt-names:
++          items:
++            - const: pulse
++            - const: err_pulse
+ 
+ unevaluatedProperties: false
+ 
 
-Best regards,
 -- 
-Biju Das <biju.das.jz@bp.renesas.com>
+2.43.0
 
