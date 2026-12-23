@@ -1,56 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797993779;
-	b=eLZVu39p9LPr25kq1HCFYmyyLYYiYgwoKrCmBYmpTayYekx1Ai6qGj5juNXL3AP3Rx4W
-	 rnR1x9J7zrvCLDWdUNgQVIp/zEZM1MXChMYDspgYG71pDbOcAkzfP7gQdNMd0r79xKa06
-	 bGA5JRTUeZggQbv9PWoPq1oG6Z8JkGqPYsaFKH1AIC8GBL2HPeSlTDgS5U3HEez/OIYMc
-	 DC+MRdtFnsAzmi5vvcf0OTtnToqUcIZx3XKLnN37BCL0FcfP6joISFWRxFmZLlEgJYqm7
-	 8BIQBzg+ALqFSyJxHPYVcRcwifjdtBwUGpQIkB/PAXjqevYtbEuPGwvrBUmdOi82WHw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797993779;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=nFhbm+8WZ6POuUHx5D+lnNEBDucRzI4bBGbzqMDY+Uo=;
-	b=oUQEs5yI7GjYVitB4kYa+czjodjWG0Ty4qu8Wsf9naIxJ8haWZ8ITQQNYaydFMkLNo2g
-	 L44bZW08Bp0fPICB7KkdO7+5KcouNjgKX8VDOIAKxStZDZdJT5xRBh8/MT0W2vnSPL6n/
-	 mQxNg70HsWDtHBm1Oy3pd5ZNmyBZIm9apnoKz90NnPcO5eK8Bord4UUkaQZWDyh/61N82
-	 LfelF3XfMF7tdCPnPy47REdJMPZrPXfFX646wYl5TTpD7MS3HYKszDkyaQ52NNXUjZNXm
-	 yXRRGCRDL8y+KdkfD4JQSIyWX8XjiqxWadlaxcRRIJfnagt1Lk6I6K4uCvaDYTPwysw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=biVqOa46;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798007593;
+	b=FpuJ/HuIpb5lOP97S7ySooqeE+4sXkynuqEmqTQEc/H7f1DC11hjVxuJ5g9NxpO3oFhr
+	 1Olu6KebxxNHM10BEhrgTum3rO7I0yysZLGZIvBMMtx8fhf4fNBFIjzMRnnq+ddi4jPe6
+	 BkYsTGFAZJxqocL9XGcqxtYfxOjHInaO2FubM+utm+7OI9UqUGE99jsyDINAGfB4NAxm0
+	 3WU+vwdF4FLbIn1Fu9EsC5cKUEr4Em5QRdTam+iM36ej35ZtMKl4iaZISUrqg+u/VXOdQ
+	 iQfPbAjBth+PxOXoAzuV+jcGtRrmfooKz5lYxqx3TCbf+g2dkO2IlN2dx9kFK02pdqg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798007593;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-OriginalArrivalTime:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:Content-Type:
+	 X-MS-Office365-Filtering-Correlation-Id:X-SET-LOWER-SCL-SCANNER:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=2iNkxREYVE+GP9vSZT049T9I6R4PINd/vxbJRvGyW8U=;
+	b=TWTq3yUIVeArZQUxTH3VBkqP9eRQ29Dn+eS71+HzJLL16fKYWqvhZ1P0i3nhFAHoi9uC
+	 jmptiY74FhAEwC6y5QMtwtktWzAWEQJXhd5/3ozKCr8qBe8abs2TQK4Ay56w4Q9M+/qAE
+	 YTBeDUZgfJTfFd1qixeyZ3QLMivzk+32FME5jjGG2BAeR2nVXmcVL8KEq+2geFDdT5Ado
+	 WpLUQxM36S2X3cYgKFazkeuQJGB23Qz0SiWCyi7N46aWGmwVyYdRrbzBIi/XCWhJ9rt5I
+	 E48uybQ5a1zW5Db05E/G2PKNH04zyM5R2OqDnkFJ2zcWybqwMQszzWBI54SPr3NYuqg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=leica-geosystems.com;
+	spf=fail smtp.mailfrom=leica-geosystems.com;
+	dkim=pass header.d=leica-geosystems.com header.i=@leica-geosystems.com header.a=rsa-sha256 header.s=selector1 header.b=kIRvFnHQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.14
+Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010014.outbound.protection.outlook.com [52.101.69.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96BD1606A31A;
-	Wed, 23 Dec 2026 02:42:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65235606A333;
+	Wed, 23 Dec 2026 06:33:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65235606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=leica-geosystems.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=leica-geosystems.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=biVqOa46
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF16D1F000D9;
-	Wed, 23 Dec 2026 02:42:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797993779;
-	bh=nFhbm+8WZ6POuUHx5D+lnNEBDucRzI4bBGbzqMDY+Uo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=biVqOa46d2REScSo5uOlI2YI4evw+riC2ZYm78Ghp8ruEhwX4Z7U1oG96e/e5I4Rx
-	 FUqwHSxZiyaUCYFpQbqlB1TEAMsYaRt47dRlaKUBuZhLNdQdQjPU2Mya7FL161WNGf
-	 U1Y30A/hJHwlfltrOAxiigvpWzF/KyQHPMr4ojhnRql34CuS2gTgyfOl49SCrgP8+y
-	 NcftD1It5edtbCQbeQBhWYWt/rrbztEBgxvraWX2fik7Y1o7kJKIYmZH+JULQ1YkaR
-	 xIraGVDH3z/6x7XG/z3sP6hMZnI2YWXcl1Wdf+8bG4Vaump3MeROAQJtvMShtuaKog
-	 1oJ3QLn0YjEFw==
-Message-ID: <sashiko-outbox-285285@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6/6] drm/panel: Add Freenove EK79007 panel driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Zhentao Lin" <173039613@qq.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, linux-gpio@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <tencent_6159BC9DD00341DFF26D0AA3BB9CC832F205@qq.com>
-References: <tencent_3C94F3588A3C2BB563790CEA93BC85631C0A@qq.com>
- <tencent_6159BC9DD00341DFF26D0AA3BB9CC832F205@qq.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=leica-geosystems.com header.i=@leica-geosystems.com header.a=rsa-sha256 header.s=selector1 header.b=kIRvFnHQ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jqCWQ+XSQ/8YXgTRgUyq6SgDJMGLTwE/+FrtARREO3VHRzYUxe+tZKX+7SG/VAxL5s64WI1nPVuzUtwshREFf9P9Xt3Js082gwiYrmmTkpTQApd252LdK6++0POxXeK9XoRcQPRARftxR59RcMGZYVSD9vMNIu9qrcZ8NNJjonGFrTICq6X9Qxtq6AYV0JHoKqHilor5Z9NliOHelg+tthVs1zqPbsXb2NySFoV6wrmfWrb6mgWyMdnk7a9p0KWZHVZ9metg7WdqacINGW4QRgBgtw3utsfOjnllGm4ptqSaGugZ/YU3xUQ+IAOcLst/VC9aGDqbZrwXmrtaCvC8zA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=2iNkxREYVE+GP9vSZT049T9I6R4PINd/vxbJRvGyW8U=;
+ b=lSr/2bVzqGgorvi1JjTS3FuXGCdEsYlXhl9IYUnme5mMmmkKtabB5lThO11MrtCl+ujQtEPktMSoqHnW76Ro2tHsB1CkncWrm8LExkaU63pHgOCPpGMSViuag9uwUx5OzwCQDD04J9MzpY/Pf9FPGlKV66KMDJ3PudOMAa5GMnLiZRLb/SU5Ek498fNEQTPh9cF2iFCVDPCXUPR/lx/mW3Eb9uqVDp7ZdAN2rzFQ05z8sPdukajFqYcwYQJPjLU3DApUCyg49EG7Jmx9mnoF3hGPy2Yfb/rKO+HsEZ/CIQqMYDeB7we/retaEtdcvGM/Dyh0cH4pi8IOOe4t0Lm+Jg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 193.8.40.99) smtp.rcpttodomain=vger.kernel.org
+ smtp.mailfrom=leica-geosystems.com; dmarc=pass (p=reject sp=reject pct=100)
+ action=none header.from=leica-geosystems.com; dkim=none (message not signed);
+ arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=leica-geosystems.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=2iNkxREYVE+GP9vSZT049T9I6R4PINd/vxbJRvGyW8U=;
+ b=kIRvFnHQGRBfWNCz1ErcYhMFQCSkN9Coayp63ISlYIQ/xSgqPXFZUKkJKuTOc9U/za2iXYoh4NuZYf31lkZ6nYyEK+mZL6QB00zuBf9OM/a8yz1IdeBhKWr/y/Ktp5HYCXtHYuZ4T1U0zzOVMM0qKrNqiC1Y1/xvKKnGpwABD84=
+Received: from DB9PR01CA0003.eurprd01.prod.exchangelabs.com
+ (2603:10a6:10:1d8::8) by OSKPR06MB10074.eurprd06.prod.outlook.com
+ (2603:10a6:e10:9d::19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Wed, 23 Dec
+ 2026 06:33:05 +0000
+Received: from DB1PEPF000509E6.eurprd03.prod.outlook.com
+ (2603:10a6:10:1d8:cafe::93) by DB9PR01CA0003.outlook.office365.com
+ (2603:10a6:10:1d8::8) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.13 via Frontend Transport; Wed,
+ 23 Dec 2026 06:33:05 +0000
+X-MS-Exchange-Authentication-Results: spf=pass (sender IP is 193.8.40.99)
+ smtp.mailfrom=leica-geosystems.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=leica-geosystems.com;
+Received-SPF: Pass (protection.outlook.com: domain of leica-geosystems.com
+ designates 193.8.40.99 as permitted sender) receiver=protection.outlook.com;
+ client-ip=193.8.40.99; helo=hexagon.com; pr=C
+Received: from hexagon.com (193.8.40.99) by
+ DB1PEPF000509E6.mail.protection.outlook.com (10.167.242.56) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.13 via Frontend Transport; Wed, 23 Dec 2026 06:33:04 +0000
+Received: from aherlnxbspsrv01.lgs-net.com ([10.61.228.61]) by hexagon.com with Microsoft SMTPSVC(10.0.17763.1697);
+	 Wed, 23 Dec 2026 07:33:03 +0100
+From: Johannes Schneider <johannes.schneider@leica-geosystems.com>
+To: Andi Shyti <andi.shyti@kernel.org>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Markus Probst <markus.probst@posteo.de>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	linux-i2c@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-serial@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/4] i2c: add NXP SC18IM704 UART to I2C bus bridge
+Date: Wed, 23 Dec 2026 06:32:59 +0000
+Message-ID: <20261223063303.990787-1-johannes.schneider@leica-geosystems.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -60,199 +115,120 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 02:42:58 +0000
+Content-Transfer-Encoding: 8bit
+X-OriginalArrivalTime: 23 Dec 2026 06:33:03.0889 (UTC) FILETIME=[76A7E010:01DD92A7]
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DB1PEPF000509E6:EE_|OSKPR06MB10074:EE_
+Content-Type: text/plain
+X-MS-Office365-Filtering-Correlation-Id: d00db889-fa08-4c19-ac45-08df60be9967
+X-SET-LOWER-SCL-SCANNER: YES
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|1800799024|82310400026|23010399003|376014|56012099006|11063799006|6133799003|13003099007|3023799007|18002099003|261009221227099003|261021121427099003|261021123027099003|261009223327099003|261026140227099003|261009223027099003|261028144727099003|261022105027099003|261022075727099003|261009220027099003|261102123227099003|261009221727099003|10067099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info:
+	dSn0PUMde6OHLgiXcvA2OxsYU9+d/MGe5SocgEZr2frTIXu58sS+qdu+HK1Mr/+LsH/jl5Gz4TCodnnAHqG2ImDHdRyFT8K9/158Zyg0Vf348TQNOz8eKViYH5vVUpjhwuKKF/kOk9Qw2j+QHkKRYrGykt96ODcPkF6jSd1ZcgucyptY3yM+4nw4+zTb8yU8WSrSwHHw7jV/15hwYHKM/7h8xiuY5TiW5u5bHW8cq18q6IFL/SyH3dQQnSCvSiIe4Nyev/peWRo3wTgVJgGI+24zEAfWzC18dRA2nT9Zf7grA5hY5ltDosN39CUqH3h2SEDkJmMnBtE68a7nXd+bll8nlAb424R3KJ3AgaVvi9zgOCF4nuLqqaT/Ug2LmBrQgR+kOizkHZqDpYBSEqCZPCVop129vfUHfjR5AlICCnmPwRhN2EHOQ0PtsbyJDxYSMR0kqIuq9sDUx6XSWnlQ3sMhgaD3FG8UHo0nmL79cyeSZiuGw3NQnen9xeayfKhY34TYPW7ngX9J1vv1KqZfizzp5zwCo2Kaqo5itSX5EVH2qXwVxSCaxGTqSB/HWEjArIMqHAGIBai/jBdm8kbYSahi/kLeDr0uJjHKEcjFppv/BLnquY5yk48rXkb0He+En32ZdIceqaIwiVcWaHlGNQ==
+X-Forefront-Antispam-Report:
+	CIP:193.8.40.99;CTRY:CH;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:hexagon.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(82310400026)(23010399003)(376014)(56012099006)(11063799006)(6133799003)(13003099007)(3023799007)(18002099003)(261009221227099003)(261021121427099003)(261021123027099003)(261009223327099003)(261026140227099003)(261009223027099003)(261028144727099003)(261022105027099003)(261022075727099003)(261009220027099003)(261102123227099003)(261009221727099003)(10067099003)(261026121527099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	BrZ2rIFyFqS5RMPNdA9HqMw3NwFF703nR8oEapILOJdKWfGk++vmGAR2euppHLisD3VFvsNKoV91+1JnoIP09CbbsIE/FE99C9hxS6RPUqB69S5G1Y2UfH6+eabHiHUPhGgljoHUzhPu33k39OJgE2X90zXHnIYYJcMdTtd+AROfkFE4vWgkb/qANg1cvSyPl3pi/IjGqRGBwmdxBy+sVasIi8HPiwHoVDznq/WQwYxvFistY6dJeLW1cZW3ukaSynjnblpZSKIVoK8qrQgqCI3up59MshXwyYVsqcYX5mx9UR8EueFyHhvXZBhnxh/yNZIjer/MOB+1S4SImPhi7JB385ZMUpusL/LY0gTSWWp/0CM6GXjsi6XoU2YejpvmGaljgdjCOK6ju6a0DDsWlL9bzyieQptAiHoBwusCVmpVly/3omBMxyGZXwW6j2Kw
+X-OriginatorOrg: leica-geosystems.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 06:33:04.2222
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: d00db889-fa08-4c19-ac45-08df60be9967
+X-MS-Exchange-CrossTenant-Id: 1b16ab3e-b8f6-4fe3-9f3e-2db7fe549f6a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=1b16ab3e-b8f6-4fe3-9f3e-2db7fe549f6a;Ip=[193.8.40.99];Helo=[hexagon.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	DB1PEPF000509E6.eurprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSKPR06MB10074
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] drm/panel: MODULE_AUTHOR mismatches commit author and
-  Signed-off-by metadata
-- [Medium] drm/panel: post-registration orientation attach in
-  freenove_panel_get_modes()
-- [Low] drm/panel: open-coded fixed mode setup in
-  freenove_panel_get_modes()
-- [Low] drm/panel: manual registration and DSI attach instead of devm
-  helpers
-- [Low] drm/panel: raw msleep(120) ignores dsi_ctx error in
-  freenove_panel_unprepare()
-- [Low] drm/panel: missing GPIOLIB dependency for
-  DRM_PANEL_FREENOVE_EK79007
---
+The NXP SC18IM704 is an I2C bus controller with eight GPIOs that a
+host drives over a UART with an ASCII command protocol. This series
+adds its DT binding and a serdev driver that registers an I2C adapter
+and a GPIO chip. Patch 1 lets a UART node have an i2c child at all.
 
-commit c992d9c8a7e26a483ad4a5a9240ea812fb89c147
-Author: Zhentao Lin <173039613@qq.com>
+The bridge limits what the adapter can offer:
 
-drm/panel: Add Freenove EK79007 panel driver
+- A transfer goes out as one command frame that must fit the 256-byte
+  FIFO: reads up to 255 bytes, writes up to 252.
+- The length field is one byte and cannot be zero, so there are no
+  zero-length messages and no SMBus quick command.
+- The datasheet only documents a repeated START after a write, so a
+  read must be the last message of a transfer; anything else gets
+  -EOPNOTSUPP. SMBus emulation never needs more.
+- A failed transfer returns only the status byte, so a NACKed read
+  waits for the full reply timeout. The timeout is derived from the
+  configured rates; a NACKed read takes about 40 ms at 115200 baud and
+  100 kHz.
+- The bridge has no interrupt output, so the GPIOs have no IRQs.
 
-This commit adds a MIPI-DSI DRM panel driver for the Freenove FNK0118C
-7-inch 1024x600 panel based on the EK79007 controller, along with its
-Kconfig, Makefile, and MAINTAINERS entries.
+Tested on an i.MX8MP EVK with the bridge on a UART and a PCA9632
+(leds-pca963x) behind it, on this base:
 
-> diff --git a/drivers/gpu/drm/panel/Kconfig b/drivers/gpu/drm/panel/Kconfig
-> index 7a520b4d60fef..d8e7468de24b0 100644
-> --- a/drivers/gpu/drm/panel/Kconfig
-> +++ b/drivers/gpu/drm/panel/Kconfig
-> @@ -190,6 +190,16 @@ config DRM_PANEL_FOCALTECH_OTA7290B
->  	  to enable support for this panel. To compile this driver as a module,
->  	  choose M here.
-> =20
-> +config DRM_PANEL_FREENOVE_EK79007
-> +	tristate "Freenove FNK0118C EK79007 MIPI-DSI panel"
-> +	depends on OF
-> +	depends on DRM_MIPI_DSI
-> +	depends on BACKLIGHT_CLASS_DEVICE
-> +	help
-> +	  Say Y here if you want to enable support for the Freenove FNK0118C
-> +	  7" 1024x600 MIPI-DSI touch panel, which is based on the EK79007
-> +	  controller. To compile this driver as a module, choose M here.
-> +
+- 255-byte reads and 252-byte writes read back without corruption
+- -ENXIO for an address NACK, -EOPNOTSUPP for a read that is not last
+- 100 consecutive write/read transfers without error
+- GPIO get/set, single and multiple, concurrently with I2C traffic
+- module unload and reload with leds-pca963x bound
+- max-speed absent (460800 baud), 115200 and 20000 (19200 baud);
+  clock-frequency 100 kHz, 400 kHz (375 kHz) and 1 MHz (rejected)
+- an SMBus read with PEC reaches the device (the PCA9632 has no PEC,
+  so it ends in -EBADMSG instead of v1's -EOPNOTSUPP)
+- a GPIO write takes 1.7 ms at 115200 baud, up from 43 us in v1, which
+  returned before the command was on the wire
 
-[Severity: Low]
-Should DRM_PANEL_FREENOVE_EK79007 depend on GPIOLIB?
+v1 also ran at baud rates from 9600 to 460800 and bus clocks from
+10 kHz to 400 kHz. The bridge takes longer per written byte than the
+bus clock implies, from 0.09 ms at 115200 baud and 400 kHz to 0.9 ms at
+460800 baud and 100 kHz, so the write timeout budgets 1 ms per byte.
 
-None of DRM, DRM_PANEL, DRM_MIPI_DSI, OF, or BACKLIGHT_CLASS_DEVICE select
-or depend on GPIOLIB, while freenove_panel_probe() unconditionally requires
-a reset GPIO via devm_gpiod_get().  With CONFIG_GPIOLIB=3Dn, the stub retur=
-ns
-ERR_PTR(-ENOSYS) and probe always fails.
+The driver, the bindings and the commit messages were written with
+Claude Code (Claude Opus 5.5) from the datasheet and from measurements
+on the hardware above, and the tests were run with it. I reviewed the
+code and the results. Build-tested with W=1 and sparse for arm64 and
+um, checked with checkpatch --strict --codespell and dt_binding_check,
+and an i.MX8MP EVK DT with the bridge under a UART passes dt-validate.
 
-> diff --git a/drivers/gpu/drm/panel/panel-freenove-ek79007.c b/drivers/gpu=
-/drm/panel/panel-freenove-ek79007.c
-> new file mode 100644
-> index 0000000000000..e5d699b7e9f77
-> --- /dev/null
-> +++ b/drivers/gpu/drm/panel/panel-freenove-ek79007.c
+Changes in v2, from the Sashiko review of v1:
+- New patch 1: allow i2c as a child node of a UART.
+- dt-bindings: max-speed is a cap as in serial-peripheral-props: the
+  bridge runs at the fastest standard rate up to it, 460800 baud by
+  default. Add vdd-supply. Document that clock-frequency above 375 kHz
+  runs at 375 kHz.
+- Fix bytes arriving after an exchange being copied past rx_buf.
+- Register and GPIO writes end with a status read, so they have taken
+  effect when they return.
+- After a partial write or a garbled status byte, wait out the
+  bridge's command timeout.
+- Accept I2C_CLIENT_PEC, which SMBus emulation passes on.
+- Validate clock-frequency before computing the divider.
+- Not changed: appending the 3-byte status read to a 256-byte frame
+  does not overflow the FIFO; 252-byte writes at 460800 baud get their
+  status reply.
+- Link to v1: https://lore.kernel.org/all/20261222234237.4193143-1-johannes.schneider@leica-geosystems.com/
 
-[ ... ]
+Johannes Schneider (4):
+  dt-bindings: serial: allow i2c as child node
+  dt-bindings: i2c: add NXP SC18IM704 UART to I2C bus bridge
+  i2c: add NXP SC18IM704 UART to I2C bus bridge driver
+  i2c: sc18im704: add GPIO support
 
-> +static int freenove_panel_unprepare(struct drm_panel *panel)
-> +{
-> +	struct freenove_panel *ctx =3D to_freenove_panel(panel);
-> +	struct mipi_dsi_multi_context dsi_ctx =3D { .dsi =3D ctx->dsi };
-> +
-> +	mipi_dsi_dcs_enter_sleep_mode_multi(&dsi_ctx);
-> +	msleep(120);
+ .../bindings/i2c/nxp,sc18im704.yaml           |  81 ++
+ .../devicetree/bindings/serial/serial.yaml    |   2 +-
+ MAINTAINERS                                   |   7 +
+ drivers/i2c/busses/Kconfig                    |  12 +
+ drivers/i2c/busses/Makefile                   |   1 +
+ drivers/i2c/busses/i2c-sc18im704.c            | 699 ++++++++++++++++++
+ 6 files changed, 801 insertions(+), 1 deletion(-)
+ create mode 100644 Documentation/devicetree/bindings/i2c/nxp,sc18im704.yaml
+ create mode 100644 drivers/i2c/busses/i2c-sc18im704.c
 
-[Severity: Low]
-Should this use mipi_dsi_msleep(&dsi_ctx, 120) instead of raw msleep(120)?
 
-With raw msleep(), dsi_ctx.accum_err is ignored and a failed
-MIPI_DCS_ENTER_SLEEP_MODE transfer still stalls for 120 ms before asserting
-reset and disabling the regulators.
+base-commit: 0662b78f24f4917e5ee43cb7a8e976e92c3a686b
+-- 
+2.53.0
 
-[ ... ]
-
-> +static int freenove_panel_get_modes(struct drm_panel *panel,
-> +				    struct drm_connector *connector)
-> +{
-> +	struct freenove_panel *ctx =3D to_freenove_panel(panel);
-> +	struct drm_display_mode *mode;
-> +
-> +	mode =3D drm_mode_duplicate(connector->dev, &freenove_panel_mode);
-> +	if (!mode)
-> +		return -ENOMEM;
-> +
-> +	mode->type |=3D DRM_MODE_TYPE_DRIVER | DRM_MODE_TYPE_PREFERRED;
-> +	drm_mode_set_name(mode);
-> +	drm_mode_probed_add(connector, mode);
-> +
-> +	connector->display_info.width_mm =3D 154;
-> +	connector->display_info.height_mm =3D 86;
-
-[Severity: Low]
-Can this reuse drm_connector_helper_get_modes_fixed() instead of open-coding
-the fixed-mode setup?
-
-Setting .width_mm =3D 154, .height_mm =3D 86, and .type =3D DRM_MODE_TYPE_D=
-RIVER
-on freenove_panel_mode lets freenove_panel_get_modes() delegate directly to
-drm_connector_helper_get_modes_fixed(connector, &freenove_panel_mode).
-
-> +
-> +	drm_connector_set_panel_orientation(connector, ctx->orientation);
-> +
-> +	return 1;
-> +}
-
-[Severity: Medium]
-Does calling drm_connector_set_panel_orientation() here attach a property
-to an already-registered connector?
-
-freenove_panel_funcs already implements .get_orientation, and
-drm_connector_set_panel_orientation() must not be called from a panel after
-drm_dev_register().  With a rotation property in Device Tree and a DSI host
-that does not set orientation before registration (such as
-sun6i_mipi_dsi.c), the first mode probe calls drm_object_attach_property()
-on a registered connector and hits WARN_ON() in
-drm_object_attach_property().
-
-drm_object_attach_property() also updates obj->properties with plain writes
-under mode_config.mutex while concurrent ioctls read obj->properties without
-it:
-
-CPU0                                   CPU1
-drm_mode_getconnector()
-  lock(mode_config.mutex)
-  freenove_panel_get_modes()
-    drm_object_attach_property()
-      properties[count] =3D prop
-      count++
-                                       drm_mode_obj_get_properties_ioctl()
-                                         drm_mode_object_get_properties()
-                                           prop =3D properties[i]
-                                           prop->flags  <-- NULL deref
-
-On weakly ordered architectures such as ARM64, observing the incremented
-count before properties[count] is visible can cause a NULL pointer
-dereference.  Removing this call and relying on .get_orientation avoids
-both the warning and the race.
-
-[ ... ]
-
-> +	drm_panel_add(&ctx->base);
-> +
-> +	ret =3D mipi_dsi_attach(dsi);
-> +	if (ret < 0) {
-> +		drm_panel_remove(&ctx->base);
-> +		return dev_err_probe(dev, ret, "failed to attach to DSI host\n");
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static void freenove_panel_remove(struct mipi_dsi_device *dsi)
-> +{
-> +	struct freenove_panel *ctx =3D mipi_dsi_get_drvdata(dsi);
-> +	int ret;
-> +
-> +	ret =3D mipi_dsi_detach(dsi);
-> +	if (ret < 0)
-> +		dev_err(&dsi->dev, "failed to detach from DSI host: %d\n", ret);
-> +
-> +	drm_panel_remove(&ctx->base);
-> +}
-
-[Severity: Low]
-Can this use devm_drm_panel_add() and devm_mipi_dsi_attach() instead of
-manual registration and rollback?
-
-Since ctx is already allocated with devm_drm_panel_alloc(), both helpers
-unwind in reverse order on probe failure and unbind, removing the error
-cleanup, mipi_dsi_set_drvdata(), and freenove_panel_remove().
-
-[ ... ]
-
-> +MODULE_AUTHOR("SuhaylZhao <895761900@qq.com>");
-
-[Severity: Medium]
-Why does MODULE_AUTHOR credit SuhaylZhao when the commit Author, sole
-Signed-off-by, MAINTAINERS entry, and DT binding all list Zhentao Lin?
-
-Commit "dt-bindings: Add freenove vendor prefix" earlier in this series
-shows SuhaylZhao and Zhentao Lin are distinct contributors.  If SuhaylZhao
-authored or co-authored this driver, their Signed-off-by (and From or
-Co-developed-by) trailer is required; otherwise MODULE_AUTHOR should match
-the actual author.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_3C94F3588A3=
-C2BB563790CEA93BC85631C0A@qq.com?part=3D6
