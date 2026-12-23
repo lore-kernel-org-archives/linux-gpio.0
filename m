@@ -1,57 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798008614;
-	b=fNBBw9B1kPgETg5vDQ1LQtO/fz34rDdKiPIdF6IZhTEBRdsT50EDM7nZqSkO58jXHMUn
-	 6Hv9yiKGUD7icNpcplcN6OxEPwUjoDlwktO2oRQyevUFwG5UqHFF/77cBLzpA4+1rxMl9
-	 C2NAFfTTDTxtEDXUCAlGT/E83w7DD/f8MIB1YRwQTMWxrh2pTKBvXYnzEV+u0E3Wy1ZSn
-	 mEAdr+qCEmBjVmfST4lVoOuHb3CopEac6fSewgER8ZXLSfiQrZFMs0CQ26DWPVQuzqklj
-	 osOU8g1+RUsI62an2wC+T57WPT6IkEOJgJ854Rr/lDMylKKu/4eJY/30PMfk6TPmxOQ==
+	t=1798022514;
+	b=aZODvuWvk+vP7EvfXIkwqfEcyNUKoPi1ETa6e6nc7onDY5DTi0v0YQKGxeX8AXSzsPIE
+	 V63ZrlSlLmcIhBoELbCJDh1HHsLgh5DnEhU2AHHTs6yMVEceeanD+3w7SB0DY8sA/WLGo
+	 T00nr66dqqAdDN0f5TmZsEK7gJ9gAzMC2haW74mTG4pUGwl0+eihDwqhaDsmd9+7WN4/W
+	 fhYkajwk4Z8uxCwYHl0VEHlYgQc1YOZKw0Efu4I+7rcMaVJoK94gJE23mo0RL2jDgUCEe
+	 mXmu/9B2zlDfJig0k8zW7KHb33sKr46fw1GdLrfmB2RV5ja4dPD9+fAtBhhBznyPs0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798008614;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=D8nbslelaXAeXMd9QXnKummIOH7/WWbtjmgbiPnHm8U=;
-	b=aUnQQu3/9X9GAzUTQNJ8Q5QgMykg9VTpB3gT4+uR4Z0pNezBm/ddyR5Qj3KXH6YFfIj7
-	 d2nDMjokY8S5mioM4yxjk8rgtwtE4xPShZBvuZGewUVhEPWaKUBPDQRUBrxBeJ3hMswpE
-	 RvjqefB/l/x4ADht8PB87iXNPI0eofhnPPPulhRdzDSqWdxeTeGVaGf1t/v9AB2jvrTRv
-	 uSHqZ4PlTYv1qXxlsDxwcz0hGn0z/9e2+OzbNXm7rLzrB541avNxBGkKb6wk84fvcH9f2
-	 4RSVG4rbtAgIt24hIRkvc7KPRvvVecjs+kaPeqBu1uN+jzf/xXBw28qIbYuaWc9JR4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798022514;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=KF05g4Q5qP5tPIvryIbwiTKZyrmfOuM7LnRLMUS+9Go=;
+	b=BtK1GhPRdf8fCiSsoYSIi2KUqfWwsdjp05YwScGCiLxGOSDNB5bmAdaFHPnyBFi2FQrx
+	 hJ3M7R2tHfpGqlVnnnW/LuWLV1vTq59090bD4I5RUohMc5KtGw9XwliQxTX9MVUmtjFuL
+	 SIEgbHfVOnl517rOKSkRXVshjEQuDTlhIa23zXv0KxmctHgJd5gKifcIelQOQAL1R9IRf
+	 LhRKeQYb5FkevAE166EPy+GxsT7c+C6c8vHB8c83f8P05EAZQtFNc+qllHXglb61PiJtw
+	 eYCiTGho5H9mzTy1HXKkqD94jx8Q36m4wib50im+Jam0pWxmNsAQY9qa9Myr3ELb5FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvO9gGEx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=dolcini.it;
+	spf=pass smtp.mailfrom=dolcini.it;
+	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=zv2h9fxE;
+	arc=none smtp.remote-ip=217.194.8.81
+Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8199F606A31A;
-	Wed, 23 Dec 2026 06:50:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DDCD606A339;
+	Wed, 23 Dec 2026 10:41:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DDCD606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvO9gGEx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C16E01F000D9;
-	Wed, 23 Dec 2026 06:50:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798008614;
-	bh=D8nbslelaXAeXMd9QXnKummIOH7/WWbtjmgbiPnHm8U=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dvO9gGEx84YoOVX5OwGsWYiYXlUj4cjPOq1Sj8qpvU3r4LtDnizqYdRNC3GMIJODm
-	 y/gf0UEU55myAWU89O0UeA7cwCxcnRwvhvb///SQg8P2YVu84rpGhaMvmv2secGOiz
-	 B57JC6jZtgvSJAaAfXB4fSgB1BjqJ91g8uiCXz+pcs+6mV9/OiTQLHNU9Ws+BWy0dw
-	 RC54fHgpqfGk2+XcUbY+b71hxsFlgXq0aiwgKQJhbWWVzvGxFnNC6YXRS/P+WO1nt2
-	 Gw0feRsoIMqfaYdXtJQtKgxFYUAY46Y6AsU/h0vz3RfmpCo2cDvV/9MvYZCnjSkZrd
-	 QOwWlu/QlFO1w==
-Message-ID: <sashiko-outbox-285666@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/4] i2c: add NXP SC18IM704 UART to I2C bus bridge
- driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Johannes Schneider" <johannes.schneider@leica-geosystems.com>
-Cc: devicetree@vger.kernel.org, linux-serial@vger.kernel.org, linux-gpio@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261223063303.990787-4-johannes.schneider@leica-geosystems.com>
-References: <20261223063303.990787-1-johannes.schneider@leica-geosystems.com>
- <20261223063303.990787-4-johannes.schneider@leica-geosystems.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=zv2h9fxE
+Received: from francesco-nb.. (xcpe-178-82-167-143.dyn.res.sunrise.net [178.82.167.143])
+	by mail11.truemail.it (Postfix) with ESMTPA id D69BB213A8;
+	Wed, 23 Dec 2026 11:41:49 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
+	s=default; t=1798022510;
+	bh=KF05g4Q5qP5tPIvryIbwiTKZyrmfOuM7LnRLMUS+9Go=; h=From:To:Subject;
+	b=zv2h9fxEQqAtOusMyYwRwXZAYUApfaTBGcRzV87zv7QLuFwWTIq8U1OWYIBE0rvxq
+	 sMDWlgXsmaZlLsiJJg3OqrEmHBUVom9w4+S55XkqW3Jjxv/ZwN88X3uHPR55rzNrRA
+	 jkuqA75xPrz8rtL9zMcbZEME7uAc3mx1MYYe+h1ZjlH9yJJuwors8vCv3/wqDht1vi
+	 A3TZWQc5RuCTs1cJ1ow5iZmZelybUkVN/H68fJEVrnM4LEhh5igwre7UFeJJh0lqGm
+	 7f3ISQOmcdjoK5jyQ2+LCS3snA1uPetIlfRJuwRApgCuOB6mcqfzYYZt/ef6fM4V/G
+	 u8OHidx63uyxA==
+From: Francesco Dolcini <francesco@dolcini.it>
+To: Francesco Dolcini <francesco.dolcini@toradex.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Linus Walleij <linusw@kernel.org>
+Cc: linux-bsp@toradex.com,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-gpio@vger.kernel.org
+Subject: [PATCH v1 1/3] dt-bindings: pinctrl: imx8qxp: add ENET and GPIORHB COMP_CTL pad macros
+Date: Wed, 23 Dec 2026 11:41:37 +0100
+Message-ID: <20261223104142.130916-2-francesco@dolcini.it>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261223104142.130916-1-francesco@dolcini.it>
+References: <20261223104142.130916-1-francesco@dolcini.it>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -61,117 +76,32 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 06:50:13 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] i2c: sc18im704: missing timeout recovery on EPROTO in
-  sc18im704_xfer()
-- [Medium] i2c: sc18im704: sc18im704_xfer() sends up to 259 bytes into
-  256-byte FIFO
-- [Medium] i2c: sc18im704: reset GPIO not reasserted before vdd disable
-  on teardown
-- [Low] i2c: sc18im704: commit message describes unimplemented GPIO
-  writes
---
+From: Francesco Dolcini <francesco.dolcini@toradex.com>
 
-commit b3ce091071472368ad573476b8347f7f283bba01
-Author: Johannes Schneider <johannes.schneider@leica-geosystems.com>
+Add _PAD macros for the ENETB0, ENETB1 and GPIORHB compensation control
+pads, as pads-imx8qm.h does for its ENET ones, so that a devicetree can
+configure them by name in fsl,pins.
 
-i2c: add NXP SC18IM704 UART to I2C bus bridge driver
+Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
+---
+ include/dt-bindings/pinctrl/pads-imx8qxp.h | 3 +++
+ 1 file changed, 3 insertions(+)
 
-This commit adds a serdev driver registering an I2C adapter for the NXP
-SC18IM704 UART-to-I2C bridge, along with Kconfig, Makefile, and
-MAINTAINERS entries.
+diff --git a/include/dt-bindings/pinctrl/pads-imx8qxp.h b/include/dt-bindings/pinctrl/pads-imx8qxp.h
+index fbfee7ecf844..35474d15f93e 100644
+--- a/include/dt-bindings/pinctrl/pads-imx8qxp.h
++++ b/include/dt-bindings/pinctrl/pads-imx8qxp.h
+@@ -747,5 +747,8 @@
+ #define IMX8QXP_QSPI0B_SS1_B_LSIO_QSPI1A_SS1_B                     IMX8QXP_QSPI0B_SS1_B                  1
+ #define IMX8QXP_QSPI0B_SS1_B_LSIO_KPP0_ROW3                        IMX8QXP_QSPI0B_SS1_B                  2
+ #define IMX8QXP_QSPI0B_SS1_B_LSIO_GPIO3_IO24                       IMX8QXP_QSPI0B_SS1_B                  4
++#define IMX8QXP_COMP_CTL_GPIO_1V8_3V3_ENET_ENETB0_PAD              IMX8QXP_COMP_CTL_GPIO_1V8_3V3_ENET_ENETB0 0
++#define IMX8QXP_COMP_CTL_GPIO_1V8_3V3_ENET_ENETB1_PAD              IMX8QXP_COMP_CTL_GPIO_1V8_3V3_ENET_ENETB1 0
++#define IMX8QXP_COMP_CTL_GPIO_1V8_3V3_GPIORHB_PAD                  IMX8QXP_COMP_CTL_GPIO_1V8_3V3_GPIORHB     0
+ 
+ #endif /* _IMX8QXP_PADS_H */
+-- 
+2.47.3
 
-> Register and GPIO writes end with a status
-> read, so they have taken effect when they return.
-
-[Severity: Low]
-This commit does not implement bridge GPIO support or bridge GPIO writes;
-sc18im704_send() is only called from sc18im704_set_i2c_clk(), and bridge
-GPIO support is added later in commit "i2c: sc18im704: add GPIO support".
-Should the mention of GPIO writes be dropped from this commit message?
-
-> diff --git a/drivers/i2c/busses/i2c-sc18im704.c b/drivers/i2c/busses/i2c-=
-sc18im704.c
-> new file mode 100644
-> index 0000000000000..f877a310d5da1
-> --- /dev/null
-> +++ b/drivers/i2c/busses/i2c-sc18im704.c
-
-[ ... ]
-
-> +		/* START, address, length, data and the final STOP */
-> +		if (tx_len + 3 + (rd ? 0 : msg->len) + 1 > SC18IM704_FIFO_SIZE ||
-> +		    rx_len + (rd ? msg->len : 0) > SC18IM704_FIFO_SIZE)
-> +			return -EOPNOTSUPP;
-
-[ ... ]
-
-> +	tx[tx_len++] =3D SC18IM704_CMD_STOP;
-> +	memcpy(tx + tx_len, sc18im704_stat_cmd, sizeof(sc18im704_stat_cmd));
-> +	tx_len +=3D sizeof(sc18im704_stat_cmd);
-
-[Severity: Medium]
-Can sc18im704_xfer() overflow the bridge's 256-byte UART receive FIFO?
-
-The bounds check above only accounts for the I2C frame up to
-SC18IM704_FIFO_SIZE, and sc18im704_quirks.max_write_len allows 252-byte
-writes.  Appending the 3-byte sc18im704_stat_cmd then sends up to 259
-bytes in one unthrottled serdev_device_write() burst with flow control
-disabled.
-
-At higher baud rates such as 460800 baud, all 259 bytes arrive in ~5.6 ms
-while the bridge is still executing the write, overflowing the FIFO by up
-to 3 bytes, dropping the status read, and failing the transfer with
--ETIMEDOUT plus a 700 ms recovery stall.  Both this check and
-sc18im704_quirks.max_write_len should reserve sizeof(sc18im704_stat_cmd)
-bytes within SC18IM704_FIFO_SIZE.
-
-[ ... ]
-
-> +	ret =3D sc18im704_stat_to_errno(priv->rx_buf[rx_len]);
-> +	if (ret)
-> +		return ret;
-
-[Severity: Medium]
-Should sc18im704_xfer() sleep for SC18IM704_CMD_TIMEOUT_MS when
-sc18im704_stat_to_errno() returns -EPROTO, as sc18im704_read_stat() does?
-
-sc18im704_xchg() only performs that recovery sleep when ret < rx_want.  If
-a stray or stale byte precedes the reply (for example on a write-only
-transfer where rx_want is 1), sc18im704_wait() completes with
-ret =3D=3D rx_want and skips the sleep.  Returning -EPROTO immediately then
-leaves the bridge's actual reply in flight to desynchronize the next
-transfer.
-
-[ ... ]
-
-> +	ret =3D devm_regulator_get_enable_optional(dev, "vdd");
-> +	if (ret && ret !=3D -ENODEV)
-> +		return dev_err_probe(dev, ret, "failed to enable vdd\n");
-> +	/* a supply just switched on: let the power-on greeting go by unread */
-> +	if (!ret)
-> +		msleep(SC18IM704_STARTUP_MS);
-> +
-> +	reset =3D devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
-> +	if (IS_ERR(reset))
-> +		return dev_err_probe(dev, PTR_ERR(reset), "failed to get reset\n");
-
-[Severity: Medium]
-Does teardown leave the reset pin deasserted when vdd is disabled?
-
-sc18im704_connect() deasserts reset with gpiod_set_value_cansleep(reset,
-0), and no devm action or remove callback reasserts it.  On driver unbind
-or probe failure after that point, devres releases the reset GPIO without
-changing its driven level and then disables vdd, which on boards with an
-active-low reset-gpios and switchable vdd-supply risks back-powering the
-bridge through its input ESD diode.
-
-Acquiring reset in GPIOD_OUT_HIGH before enabling vdd and registering a
-devm action to reassert it would keep power-down sequencing balanced.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223063303.9907=
-87-1-johannes.schneider@leica-geosystems.com?part=3D3
