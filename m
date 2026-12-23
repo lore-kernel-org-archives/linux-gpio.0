@@ -1,56 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798043844;
-	b=cKMFzkfl6m/e2nASOWPYR+AdLFOs67I1kT24eaQjAkHcp67BvyvPUDg50rHRZNd5VHnQ
-	 lfOh8skyq5nKjC62Z5z0a0wCDJz+rO43+Xb62qNuClflRiPkirT/mT/zSt+7aTNhh3Byh
-	 2hiYh3nbPAtdcxvqymO7ABAa0qHuJC2mJoc3SXxScNH5YuNrTZVxbjPJI9fjdFRaSEaUU
-	 sphel39FOsuMadn9f8HXw16fvW3tVemkdirQPmFTJENz9j0XOaNeA8taD9IpQCcGRTzdc
-	 4alVBI+HITMrwrGDh5vGSUY581CnXQlcPCywaKUedfHlDrULIyLMeEifQoG2T7RxX8Q==
+	t=1798044999;
+	b=tB3kk9rbztKIHOSSvvQfPNrxR80MXN1FuH+v0qIcbcI7g/X6nXTMPSBAKUSOZq52TB2z
+	 pPsjJ9RZQrI8GGfdqf/Um6N/rTEq5xNqX5PzhpSlR3Bm5OrvV42D/qrksz7goBGjCGLDZ
+	 AI/ANyYPKTNiRnzRR+dfKRC9m/GAVEeeivMdNBmVyd7xOQSjtZ9vjFVhWK7hFA/eSpzj+
+	 7BmsNVrBiNdAYRzHuhvBKeCqyD8fi1cI09Z+Mq5piQ+ZQBzPlC1ZzYzgGrvK5rIpdOFu7
+	 r/onXeV9bbBkPM52Ivi+ezPzrsMjBK0dcb811VQGEzHSrSXLntldVEa/rmuyszY4+QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798043844;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=2P1gJI3PtOsRdOKPj7lShVRdhjfzGfGl0QCSRn00AaA=;
-	b=NIvpk4F19AgLuPOhL7j3J5Sruty0URdiP9GACeB1PMk7473lggIXwwfJyLPHG4/8BAA4
-	 hakDdWqRYXeROdgdEjy+qWVF0iMo23R+KoOpEF3kWe3d4gC2pX+TuK8uSsqfDMLJgTC5X
-	 8+uowEN/OWgM/XK3WBdBZo0cx/rgxzyMS4+5Y18Ilfuf59dKUuNRi616xxsqsmftiEMpt
-	 mnyx9vvQjVa1T9Xz66qc/thMMrUCgRMfpsNOjhYFzi4/E5bcJg3+wBmr0tIoeKInFv8MH
-	 gLTop8efUXKctOlcg8MQu854FiSzmMphagTrdBxuXmxAYwwIx+d27/ZxOTcJA8vAvbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798044999;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=eFCQv7NPmEblY/7SfOCvpsQhIYCAt9GP13MJYTcmy2w=;
+	b=faH+hy/jvHFC9pJq+AJ6jx1fAELKQMB+eHYHqWMD8i+8x93vXl/IvcV8n8bQ5eqJytM4
+	 BSOUzbtrRRxDZ0zqQES/O+GFvazKXPYuHbM9mQo5r+Kgumd9aH5lsvnyn9veGQYNpqawz
+	 kIu/OFPLesvdkc4dsPSmbRH8Tf1E1wycJ6LIlpGsWYmylQm9/sfb2didiUKNISaJcxLiY
+	 hfEUNQaUzdoVEgIeAkaJIe2+xlI00J5OgCky1UPCy02CWj8FgwZr6kJ5xTI0jLFPkT1w9
+	 hRPIU2VSvUQgad9SRB5dnw8Zl+zE6Ui4HnDOeAguXBazTiF4bGikVmRNauFgFtk/LyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KFYfamOl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kOWln4q4;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C425606A31F
-	for <linux-gpio@vger.kernel.org>; Wed, 23 Dec 2026 16:37:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDDDC606A333;
+	Wed, 23 Dec 2026 16:56:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDDDC606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KFYfamOl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F5C11F008B4;
-	Wed, 23 Dec 2026 16:37:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798043844;
-	bh=2P1gJI3PtOsRdOKPj7lShVRdhjfzGfGl0QCSRn00AaA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KFYfamOluKO4awmKtAYzw4d6hB52zPvXE9j0heHIAkURB5ThXsA+itc/omgTeDwHq
-	 PAvRN1GSFzfAOhi3ewYW5S/lLhemHdElqLSvh2zstnBxkXvGgxVGP0E/NKqQvaUcMR
-	 7T9WS1g60ypXYREMFI8n1r7sui9JXZc54sv2tWC8VOKzKPj6b8Gm5wV1s/RwiOh/r9
-	 V2VUgYw0b42bn42mvutCuIPEUGekFnu8svLk5P/f5COi3WaXcDHJFknptTQDqcz0iH
-	 a7Z2xnouEGOr8S5SKhUvo8X4O1QYB47goUkhLaSoxcejozJv9RyaruwYsFOgQZBXpf
-	 BCX38uaFuiJcw==
-Message-ID: <sashiko-outbox-286416@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1] pinctrl: intel: Quirk for the pins used as GpioInt()
- in Direct IRQ mode
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Heikki Krogerus" <heikki.krogerus@linux.intel.com>
-Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261223162349.3521134-1-heikki.krogerus@linux.intel.com>
-References: <20261223162349.3521134-1-heikki.krogerus@linux.intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kOWln4q4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798044998; x=1829580998;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=eFCQv7NPmEblY/7SfOCvpsQhIYCAt9GP13MJYTcmy2w=;
+  b=kOWln4q4EM/zxj9VQUNupR4zf62WkyFS5TFDhk2LGGRSoo1lS/76Hm20
+   1VJjy6fjzbqNi9mPJ0OwVk9MzFqI3pDBwHS0SG4SMdVg6+42XfYx1jEER
+   t4+ewrgCXWCYkFxZTnmIfNCgBZu21H2X6a8KADbEk7sJIA2FA6qUfT1yU
+   5oz7YpqlCu8A3abr6M+ErRY45i0LUL7VFpUYoR9MzLQGBBCWzLdYtx+49
+   +X8H1d3P06jNgfcHo7UUEkg+CF+XGRZo/R7QHZt1PKbbR3chAjdOEs9xV
+   bTIOUlHVSK2vAG1U6WC62AQ6PxpRum9HD9Mxf8jQIUQ0tffouMn6OmUMt
+   Q==;
+X-CSE-ConnectionGUID: a1Qvval0RjuHHo9ucwmGBA==
+X-CSE-MsgGUID: iRGUck+nStSnCLIpgrVBFA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7026046"
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="7026046"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 08:56:37 -0800
+X-CSE-ConnectionGUID: NxguXEopSrC48z0B9TCrZA==
+X-CSE-MsgGUID: xxYqysGaTwql1ccDxsNhpw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="19441580"
+Received: from zzombora-mobl1 (HELO localhost) ([10.245.244.189])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 08:56:35 -0800
+Date: Wed, 23 Dec 2026 18:56:32 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Javier MV <javiermv@gmail.com>
+Cc: linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
+	Lee Jones <lee@kernel.org>, correctmost <cmlists@sent.com>,
+	stable@vger.kernel.org,
+	Mika Westerberg <mika.westerberg@linux.intel.com>,
+	linux-i2c@vger.kernel.org, linux-gpio@vger.kernel.org,
+	regressions@lists.linux.dev
+Subject: Re: [PATCH v1 1/1] mfd: =?iso-8859-1?Q?int?=
+ =?iso-8859-1?Q?el-lpss=3A_Register_dummy_IRQ_handler_for_I=B2?=
+ =?iso-8859-1?Q?C?= host controllers
+Message-ID: <ayv9QFb3CzeRGSgf@ashevche-desk.local>
+References: <20261219083932.1005277-1-andriy.shevchenko@linux.intel.com>
+ <179804363943.12974.15589846603640101168@gmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -60,191 +86,76 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 16:37:22 +0000
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179804363943.12974.15589846603640101168@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] pinctrl: intel: clearing Direct IRQ on all GpioInt() breaks
-  dual-IRQ devices
-- [Medium] pinctrl: intel: _CRS walk runs before GPIO OpRegion and
-  ignores ACPI _DEP
-- [Medium] pinctrl: intel: intel_pinctrl_gpioint_collect() fails on
-  relative ACPI paths
-- [Medium] pinctrl: intel: unreferenced acpi_device in
-  intel_pinctrl_gpioint_lookup()
-- [Low] pinctrl: intel: missing kernel-doc for direct_irq_cleared in
-  intel_pinctrl
---
+On Wed, Dec 23, 2026 at 01:33:59PM -0300, Javier MV wrote:
+> On Sat, Dec 19, 2026 at 10:39:32AM +0200, Andy Shevchenko wrote:
+> > Work around this by registering a dummy shared IRQ handler for the LPSS
+> > I²C host controllers before adding the MFD child devices, so the line is
+> > never disabled.
+> 
+> This fixes the touchpad on a Lenovo ThinkBook 14 G4 IAP (21DH, BIOS
+> JFCN51WW, Alder Lake-P, FocalTech FTCS0038). I tested it on vanilla
+> 7.3.8 plus this patch, without my local initramfs workaround.
+> 
+> Boot 1, stock Arch initramfs (intel_lpss and idma64 in it,
+> pinctrl_tigerlake and i2c_hid_acpi loaded from disk): the dummy handler
+> was registered at 1.010 s and i2c_hid_acpi bound at about 2.89 s. IRQ 27
+> took about 118,000 interrupts in between and was not disabled. The
+> touchpad works normally.
+> 
+> Boot 2, pinctrl_tigerlake in the initramfs and i2c_hid_acpi
+> blacklisted, so nothing clears the routing of the touchpad's pad: IRQ 27
+> kept firing at about 18,600/s and was never disabled. Loading
+> i2c_hid_acpi at 187 s cleared GPIROUTIOXAPIC on pad 82, the storm
+> stopped and the touchpad worked.
+> 
+> Tested-by: Javier MV <javiermv@gmail.com>
 
-commit 8276d3d0c8d10f873313af6fc21c4fcbebf7b012
-Author: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Thank you for testing!
 
-pinctrl: intel: Quirk for the pins used as GpioInt() in Direct IRQ mode
+> Two side effects I noticed, in case they matter:
 
-This commit walks the ACPI namespace during probe to clear Direct IRQ
-routing (PADCFG0_GPIROUTIOXAPIC) on pins referenced by ACPI GpioInt()
-resources, and records those pins so suspend/resume preserves the cleared
-state.
+Of course, the same state of affairs as before the commit against idma64.
+Note, Heikki and I fully aware that this is *not* a solution. This is just
+a quick hack fix, because too many users are suffered with it.
 
-> diff --git a/drivers/pinctrl/intel/pinctrl-intel.c b/drivers/pinctrl/inte=
-l/pinctrl-intel.c
-> index dcf61fd8a17a2..b591ddbc5354f 100644
-> --- a/drivers/pinctrl/intel/pinctrl-intel.c
-> +++ b/drivers/pinctrl/intel/pinctrl-intel.c
+> - When no driver ever claims the pad (blacklisted or not installed), the
+>   storm never ends. In boot 2 it took about 65% of one core. Before, the
+>   kernel disabled the line instead.
+> - The handler stays registered after the consumer driver has bound, and
+>   claims every interrupt on its line. Here it was registered on IRQs 27,
+>   29 and 43 (00:15.0, 00:15.2 and 00:15.3), so a stuck interrupt on any
+>   of them would no longer be caught. Lines 29 and 43 saw no interrupts,
+>   even though pad 84 is also in Direct IRQ mode, to line 29.
 
-[ ... ]
+> Would it make sense to release the handler once the line has gone quiet,
+> or to limit it to the controllers that actually have a GpioInt() pad in
+> Direct IRQ mode on their line?
 
-> +static int intel_pinctrl_gpioint_collect(struct acpi_resource *ares, voi=
-d *data)
-> +{
-> +	struct intel_pinctrl *pctrl =3D data;
-> +	struct acpi_resource_gpio *agpio;
-> +	acpi_handle handle;
-> +	unsigned int i;
-> +	int pin;
-> +
-> +	if (!acpi_gpio_get_irq_resource(ares, &agpio))
-> +		return 1;
-> +
-> +	if (!agpio->resource_source.string_length)
-> +		return 1;
-> +
-> +	if (ACPI_FAILURE(acpi_get_handle(NULL, agpio->resource_source.string_pt=
-r, &handle)))
-> +		return 1;
+I believe this text is written with help of LLM, so if you have time, energy,
+and tokens to spent, you can try to play with it to propose a PoC of the fix.
 
-[Severity: Medium]
-Can acpi_get_handle() fail here when a GpioInt() descriptor uses a relative
-ResourceSource path?
+The proper one should lie somewhere in the ACPI and/or IOxAPIC drivers, not
+here. The idea is to get a list of the present devices (_STA = 15) that are
+rely on GpioInt() resources and hence disable Direct IRQ mode for the pads
+listed in the GpioInt() resources (this is ACPI level of mitigation).
+Alternative idea is to ask pin control driver each time IOxAPIC is about
+to unmask/enable interrupt to go through all pads and if there is any pad
+that is in GPIO mode and Direct IRQ, disable it. In this case we also need
+to be sure that this won't disable BIOS programmed valid Direct IRQ cases.
 
-With a NULL parent handle, acpi_get_handle() returns AE_BAD_PARAMETER for
-any pathname that does not start with a leading backslash.  Such a GpioInt()
-pin would be silently skipped, leaving it in Direct IRQ mode.  Passing
-adev->handle as the parent (like acpi_get_gpiod() does) would handle both
-relative and absolute paths.
+In any case do it only at boot time once.
 
-> +
-> +	if (handle !=3D ACPI_HANDLE(pctrl->dev))
-> +		return 1;
-> +
-> +	for (i =3D 0; i < agpio->pin_table_length; i++) {
-> +		pin =3D intel_gpio_to_pin(pctrl, agpio->pin_table[i], NULL, NULL);
-> +		if (pin < 0 || pin >=3D pctrl->soc->npins)
-> +			continue;
-> +
-> +		if (intel_pinctrl_clear_direct_irq_mode(pctrl, pin)) {
-> +			__set_bit(pin, pctrl->direct_irq_cleared);
-> +			dev_info(pctrl->dev, FW_BUG "pin %u: GpioInt() in Direct IRQ mode, di=
-sabling\n",
-> +				 pin);
-> +		}
-> +	}
+Any other ideas are also welcome.
 
-[Severity: High]
-Can clearing PADCFG0_GPIROUTIOXAPIC here break ACPI devices whose _CRS
-exposes both an IOxAPIC Interrupt() and a GpioInt() on the same pad?
+-- 
+With Best Regards,
+Andy Shevchenko
 
-I2C, SPI, and platform ACPI consumers (such as i2c_acpi_get_irq() and
-platform_get_irq_optional()) prefer Interrupt()/IRQ() over GpioInt() and
-never request the GpioInt() when both are present.
 
-Disconnecting PADCFG0_GPIROUTIOXAPIC up front breaks interrupt delivery on
-the IOxAPIC line the consumer binds to, and setting direct_irq_cleared
-persists that disconnected state across suspend/resume.  Checking whether
-adev also declares an Interrupt() or IRQ() in _CRS would avoid this.
-
-> +
-> +	/* Don't add to the resource list */
-> +	return 1;
-> +}
-> +
-> +static acpi_status intel_pinctrl_gpioint_lookup(acpi_handle handle, u32 =
-level,
-> +						void *data, void **retval)
-> +{
-> +	struct acpi_device *adev =3D acpi_fetch_acpi_dev(handle);
-> +	LIST_HEAD(res_list);
-> +
-> +	if (!adev || !adev->status.present)
-> +		return AE_OK;
-> +
-> +	if (acpi_dev_get_resources(adev, &res_list, intel_pinctrl_gpioint_colle=
-ct, data) >=3D 0)
-> +		acpi_dev_free_resource_list(&res_list);
-> +
-> +	return AE_OK;
-> +}
-
-[Severity: Medium]
-Can adev be freed while intel_pinctrl_gpioint_lookup() is using it?
-
-acpi_fetch_acpi_dev() returns adev without taking a reference, and
-intel_pinctrl_probe() does not hold acpi_scan_lock.  Because
-acpi_walk_namespace() unlocks ACPI_MTX_NAMESPACE before calling the
-callback, a concurrent acpi_bus_scan() can free adev on an error path:
-
-CPU0                              CPU1
-acpi_add_single_object()
-  acpi_tie_acpi_dev(adev)
-                                  intel_pinctrl_gpioint_lookup()
-                                    adev =3D acpi_fetch_acpi_dev(handle)
-  acpi_device_add(adev) fails
-    acpi_detach_data(...)
-  acpi_dev_put(adev) (frees adev)
-                                    adev->status.present  <-- use-after-free
-
-Using acpi_get_acpi_dev() paired with acpi_dev_put() keeps adev alive across
-the lookup and _CRS evaluation.
-
-[ ... ]
-
-> @@ -1684,6 +1793,10 @@ int intel_pinctrl_probe(struct platform_device *pd=
-ev,
->  	if (IS_ERR(pctrl->pctldev))
->  		return PTR_ERR(pctrl->pctldev);
-> =20
-> +	ret =3D intel_pinctrl_acpi_init(pctrl);
-> +	if (ret)
-> +		return ret;
-> +
->  	ret =3D intel_gpio_probe(pctrl, irq);
->  	if (ret)
->  		return ret;
-
-[Severity: Medium]
-Does calling intel_pinctrl_acpi_init() before intel_gpio_probe() evaluate
-_CRS too early for devices with _DEP dependencies?
-
-This controller's GPIO OperationRegion is only registered later inside
-intel_gpio_probe() -> devm_gpiochip_add_data() -> acpi_gpiochip_add(), which
-also clears _DEP dependencies.  Walking _CRS beforehand without checking
-acpi_dev_ready_for_enumeration(adev) runs _CRS before OpRegions are ready.
-
-Those evaluations fail in ACPICA with AE_NOT_EXIST, logging boot errors and
-skipping their GpioInt() pins.  Devices whose _STA depended on this GPIO
-OpRegion also still have a stale adev->status.present =3D=3D 0 and are skip=
-ped.
-
-[ ... ]
-
-> diff --git a/drivers/pinctrl/intel/pinctrl-intel.h b/drivers/pinctrl/inte=
-l/pinctrl-intel.h
-> index b7ee7fd0c5f26..558af4df9e4e7 100644
-> --- a/drivers/pinctrl/intel/pinctrl-intel.h
-> +++ b/drivers/pinctrl/intel/pinctrl-intel.h
-> @@ -263,6 +263,7 @@ struct intel_pinctrl {
->  	struct intel_community *communities;
->  	size_t ncommunities;
->  	struct intel_pinctrl_context context;
-> +	unsigned long *direct_irq_cleared;
->  	int irq;
->  };
-
-[Severity: Low]
-struct intel_pinctrl has a kernel-doc comment above it, so adding
-direct_irq_cleared without a matching @direct_irq_cleared entry will trigger
-a W=3D1 kernel-doc warning.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223162349.3521=
-134-1-heikki.krogerus@linux.intel.com?part=3D1
