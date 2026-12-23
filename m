@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798065275;
-	b=HNyLiJDZdJl6JA+wblRIrUay6Uz/YPhzY5km8QN+3gAcs4QIvV6EN7KKyvJteiYlK4PR
-	 2TRN6/Zd9Xv0m6REMMGhzr0mJHkK3qOSsKlzETYtIc/FBh0hUVxEQFeJYX5FKEUbdDRfB
-	 E11i0bEaElkx/svgsmnVI8ccEfxCRlv5ezSBYuJtyUEMWaKk674sc1GoD6fdGZw1X9mOl
-	 MsgUQasHC78SBBpylhzNVFiNZqArewwikhBKJc3kYnRjBpg8OjLGBgY/7RFeDaVLIgVAp
-	 MitjoXsnf6WsisCOPHJOnOvKUkVN5VUeEUlcgieh7p7e1/HXizrTplqdlXUf3lBVdHA==
+	t=1798067079;
+	b=W8ZiF0A2rOl/yyhrT586XWfT/1loHcHEmJlbDXJM8NFDKkWKXfX5iaeASIwh3YNvRLZP
+	 T2FSeOIhsT0o4rNXEQpLk2R2nx6b6kG60cojBjpX27/F/gKt8rG7taGjUPqSemf8xk7nO
+	 IKi+t/6Ss5GKoGhRU2UPC7RiQbOhInVj191fWD2LQswwn6KdnU5LztERsCdF2uZibGrn8
+	 Ens6MdRH/rkqGWsapQqTHLo0l95gu0pFW7G/ZDEMxxnKOztgZwPLYhyFY2cWl6a7jN6nW
+	 tT7cqIe8lXNbzZoo3oIuYZ5a1SuzX01X+w+QMU2GulfMjoHa6UhtctsZ+JUntwl+zAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798065275;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=mM7KzLsRiunX+ai2xUYtp42mg2jAVyKwCCfJTvN3z5o=;
-	b=hI/j6W5SFlRsb3YCEHON08YwX88UH3BkoDuSLcsN2Xg7PqRSWfVfjqt2oN+4diR/ITf4
-	 gTr12e2JSiucB+9q6egibstgqzeFeuerlGfDY5ky6WogMNXirJlG9B5R29lL/tDSNsLro
-	 ly4nOQ75YIw+8/l0BZ2KDTQPb1qbGVaBN1OY8sfCiClHNDAPM4jJ4dQ7fCZ4gzQQYvAPe
-	 rwSQTNw3TbCjJmDwG97VUuYzVXsRM63PMuW6+Xj6eLGMHfTyQPCwx6Avlh//27DF2RtJV
-	 h40Z9g9KeAnNe4THqI6NUOestiBmmfHTnYlIR8BuPUddBE7QTwk1BV7VpkgEIgfbnDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798067079;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=hIh/ND6PlAm6MbYrqBPyUrlQHErzl7+vyk8EWendMb8=;
+	b=hC13aLeE7FDcRXflAdi+VLv+439nJnd24+tZfRmQR0bIHIWuykn4/JuvOt+3MyoFM+Zs
+	 7cEwkrRp2JM3c+hiRlOWz911Dq+H04TEjP55DXOgYNuV9Q2i9+Tr1733FvB658QuyJRZY
+	 nR3efSwyy506l/SI7Aj89cQiDvGOuFSahxRmzykTcIopy3uTZjqirwosrAGg0lZ6TmPf8
+	 6fpiA0+/qE9BOWTtoV9Rwb8SYjpcpl/4NOV1PuNikPSRihh98PHNh6fihJJOff+fUckcM
+	 W5T2CyB46mYCLt+ay2uDmW50eAneZdDdumqgw9jAYw6B+T9kC0S1HHmA9j77uWa0A0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lg5eWf/u";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MdFrGZhO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D739606A31A;
-	Wed, 23 Dec 2026 22:34:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46ED0606A31A;
+	Wed, 23 Dec 2026 23:04:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lg5eWf/u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D506D1F000D9;
-	Wed, 23 Dec 2026 22:34:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MdFrGZhO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAB441F000DA;
+	Wed, 23 Dec 2026 23:04:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798065275;
-	bh=mM7KzLsRiunX+ai2xUYtp42mg2jAVyKwCCfJTvN3z5o=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lg5eWf/uAbXW5S+2vxH1G+z/8gDVNXR9SUdQDFmviv7OUoGuyx2QSWR0iA8Jbo2LZ
-	 VcqeYk3iZy+rQ8LwttZq7YJceaF9DWPmwqTI2mnai//Q5Ujh1quD8gMnxUx698a+26
-	 KkOULaeqFRD1SI9SH7ecWD8ZZFGr9OPAseLd8SyN7g5cPb5a5kXIVw4pX4r4OkmWVq
-	 v8G+CbmBMPc9eHQOFSrrNKuF3br7Pp42Bo8r/eRtAv3vIasM3q2f50AfmBxfkoxj+W
-	 BeHm6vhwSpW4ixuMZ+lJGwEnl7EUkXUWzPjm+8gNr6vLSSemQXNTQvI5sC4ZnPE3mM
-	 hIg8NeilEUWFg==
-Message-ID: <sashiko-outbox-286625@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] gpio: mvebu: allow two PWM lines on one GPIO bank
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Igor Velkov" <iav@iav.lv>
-Cc: linux-gpio@vger.kernel.org, linux-pwm@vger.kernel.org
-In-Reply-To: <20261223-mvebu-two-pwm-per-bank-v1-2-27da9b9166b0@iav.lv>
-References: <20261223-mvebu-two-pwm-per-bank-v1-0-27da9b9166b0@iav.lv>
- <20261223-mvebu-two-pwm-per-bank-v1-2-27da9b9166b0@iav.lv>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798067079;
+	bh=hIh/ND6PlAm6MbYrqBPyUrlQHErzl7+vyk8EWendMb8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=MdFrGZhO0dUQMiX9A0zVXXv5EFUHhkgZ+15EJWTVdXHtzXIi1/IcnDnFYPq1KdNnV
+	 VQ/umxKkX63LzkgQuHa5wPPuAGGEEFlTDq/URD/tU2JT+7eH9o9Gny6/NuGcXgeFoL
+	 BzuFCx49iZSpwBqFya0DHyjReg9SkWtUKhdYYfmU9cu2Nk1c6NgX7v8EKRP9LcBZQK
+	 m4TYwPpmZpD4KVhjE6KY3PzbWjvmcWhx0iK82Y6olg607UGQgYLtvyHQiPgB/66CkC
+	 oPT7SjMFpWbj3f4uFEFqG0lkFw77/bv3wJoGPdBashZkmgy+n8VFB/yd6o7iOwdXcS
+	 xrkK29R9dxdlg==
+Date: Wed, 23 Dec 2026 23:04:34 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Johannes Schneider <johannes.schneider@leica-geosystems.com>
+Cc: Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>, linux-i2c@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/3] dt-bindings: i2c: add NXP SC18IM704 UART to I2C bus
+ bridge
+Message-ID: <20261223-facecloth-delusion-eb7d3a69f4a3@spud>
+References: <20261222234237.4193143-1-johannes.schneider@leica-geosystems.com>
+ <20261222234237.4193143-2-johannes.schneider@leica-geosystems.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -60,181 +63,161 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 22:34:34 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="ucKqqBLmm/Y3mRs3"
+Content-Disposition: inline
+In-Reply-To: <20261222234237.4193143-2-johannes.schneider@leica-geosystems.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] gpio: mvebu: unlocked shared counter access in
-  mvebu_pwm_suspend()/resume()
-- [Low] gpio: mvebu: undocumented gpio0/gpio1 DT alias ABI for peer PWM
-  counter
---
+--ucKqqBLmm/Y3mRs3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-commit c10a0da734027a47848f922d7d6b1588b8e498dc
-Author: Igor Velkov <iav@iav.lv>
+On Tue, Dec 22, 2026 at 11:42:35PM +0000, Johannes Schneider wrote:
+> The SC18IM704 is an I2C bus controller that a host drives over a UART
+> with an ASCII command protocol, and has eight GPIOs, described as a GPIO
+> controller. It is a child of the UART it is connected to.
+>=20
+> max-speed is the baud rate the driver switches the bridge to after
+> reset; without it the bridge stays at its reset rate of 9600 baud.
+> clock-frequency is bounded by the bridge's divider range, 7.4 kHz to
+> 375 kHz.
+>=20
+> Signed-off-by: Johannes Schneider <johannes.schneider@leica-geosystems.co=
+m>
+> ---
+>  .../bindings/i2c/nxp,sc18im704.yaml           | 75 +++++++++++++++++++
+>  MAINTAINERS                                   |  6 ++
+>  2 files changed, 81 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/i2c/nxp,sc18im704.y=
+aml
+>=20
+> diff --git a/Documentation/devicetree/bindings/i2c/nxp,sc18im704.yaml b/D=
+ocumentation/devicetree/bindings/i2c/nxp,sc18im704.yaml
+> new file mode 100644
+> index 000000000000..1fe86978e57e
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/i2c/nxp,sc18im704.yaml
+> @@ -0,0 +1,75 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/i2c/nxp,sc18im704.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: NXP SC18IM704 UART to I2C bus bridge
+> +
+> +maintainers:
+> +  - Johannes Schneider <johannes.schneider@leica-geosystems.com>
+> +
+> +description:
+> +  I2C bus controller with eight GPIOs, driven through an ASCII command
+> +  protocol over a UART. The bridge is a child node of the UART it is
+> +  connected to.
+> +
+> +allOf:
+> +  - $ref: /schemas/i2c/i2c-controller.yaml#
+> +  - $ref: /schemas/serial/serial-peripheral-props.yaml#
+> +
+> +properties:
+> +  compatible:
+> +    const: nxp,sc18im704
+> +
+> +  clock-frequency:
+> +    minimum: 7353
+> +    maximum: 400000
+> +    default: 100000
+> +
+> +  max-speed:
+> +    description:
+> +      UART baud rate to switch the bridge to. Without it the bridge stay=
+s at
+> +      its reset rate of 9600 baud.
+> +    enum: [9600, 19200, 38400, 57600, 115200, 230400, 460800]
 
-gpio: mvebu: allow two PWM lines on one GPIO bank
+Missing default I think?
 
-This commit lets the first two GPIO banks on Armada 370, XP and 38x share
-both blink counters by mapping the peer bank's PWM counter registers and
-tracking counter ownership in a shared pool, allowing up to two PWM lines
-on a single bank.
+> +
+> +  reset-gpios:
+> +    maxItems: 1
+> +
+> +  gpio-controller: true
+> +
+> +  '#gpio-cells':
+> +    const: 2
+> +
+> +  gpio-line-names:
+> +    minItems: 1
+> +    maxItems: 8
+> +
+> +required:
+> +  - compatible
 
-> diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
-> index b5eeb362dfe69..48bf260f3debe 100644
-> --- a/drivers/gpio/gpio-mvebu.c
-> +++ b/drivers/gpio/gpio-mvebu.c
+The device is pointless without gpio-controller/gpios-cells, no?
 
-[ ... ]
+Also missing supplies for vdd and vss, which should also be required.
 
-> @@ -804,27 +898,92 @@ static const struct pwm_ops mvebu_pwm_ops =3D {
->  static void __maybe_unused mvebu_pwm_suspend(struct mvebu_gpio_chip *mvc=
-hip)
->  {
->  	struct mvebu_pwm *mvpwm =3D mvchip->mvpwm;
-> -	struct mvebu_pwm_counter *counter =3D &mvpwm->counter;
-> +	struct mvebu_pwm_counter *counter;
-> +	int i;
+pw-bot: changes-requested
+
+Thanks,
+Conor.
+
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/gpio/gpio.h>
+> +
+> +    serial {
+> +        i2c {
+> +            compatible =3D "nxp,sc18im704";
+> +            max-speed =3D <115200>;
+> +            clock-frequency =3D <100000>;
+> +            reset-gpios =3D <&gpio1 5 GPIO_ACTIVE_LOW>;
+> +            gpio-controller;
+> +            #gpio-cells =3D <2>;
+> +            gpio-line-names =3D "OC_FAULT", "AL_PWR_EN", "LED",
+> +                              "HW_VER2", "HW_VER1", "HW_VER0";
+> +            #address-cells =3D <1>;
+> +            #size-cells =3D <0>;
+> +
+> +            eeprom@50 {
+> +                compatible =3D "atmel,24c02";
+> +                reg =3D <0x50>;
+> +            };
+> +        };
+> +    };
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index e73a0dd44097..b4374d8cf786 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -20487,6 +20487,12 @@ S:	Maintained
+>  F:	Documentation/devicetree/bindings/extcon/extcon-ptn5150.yaml
+>  F:	drivers/extcon/extcon-ptn5150.c
 > =20
->  	regmap_read(mvchip->regs, GPIO_BLINK_CNT_SELECT_OFF + mvchip->offset,
->  		    &mvpwm->blink_select);
-> -	regmap_read(counter->regs, mvebu_pwmreg_blink_on_duration(counter),
-> -		    &counter->blink_on_duration);
-> -	regmap_read(counter->regs, mvebu_pwmreg_blink_off_duration(counter),
-> -		    &counter->blink_off_duration);
+> +NXP SC18IM704 UART TO I2C BUS BRIDGE DRIVER
+> +M:	Johannes Schneider <johannes.schneider@leica-geosystems.com>
+> +L:	linux-i2c@vger.kernel.org
+> +S:	Maintained
+> +F:	Documentation/devicetree/bindings/i2c/nxp,sc18im704.yaml
 > +
-> +	for (i =3D 0; i < MVEBU_PWM_NUM_COUNTERS; i++) {
-> +		counter =3D &mvpwm->counter[i];
-> +		if (!counter->regs)
-> +			continue;
-> +
-> +		regmap_read(counter->regs,
-> +			    mvebu_pwmreg_blink_on_duration(counter),
-> +			    &counter->blink_on_duration);
-> +		regmap_read(counter->regs,
-> +			    mvebu_pwmreg_blink_off_duration(counter),
-> +			    &counter->blink_off_duration);
-> +	}
->  }
-> =20
->  static void __maybe_unused mvebu_pwm_resume(struct mvebu_gpio_chip *mvch=
-ip)
->  {
->  	struct mvebu_pwm *mvpwm =3D mvchip->mvpwm;
-> -	struct mvebu_pwm_counter *counter =3D &mvpwm->counter;
-> +	struct mvebu_pwm_counter *counter;
-> +	int i;
-> =20
->  	regmap_write(mvchip->regs, GPIO_BLINK_CNT_SELECT_OFF + mvchip->offset,
->  		     mvpwm->blink_select);
-> -	regmap_write(counter->regs, mvebu_pwmreg_blink_on_duration(counter),
-> -		     counter->blink_on_duration);
-> -	regmap_write(counter->regs, mvebu_pwmreg_blink_off_duration(counter),
-> -		     counter->blink_off_duration);
-> +
-> +	/*
-> +	 * Restore every counter the bank can use, so that its lines don't
-> +	 * depend on the resume of the bank whose node describes the counter.
-> +	 */
-> +	for (i =3D 0; i < MVEBU_PWM_NUM_COUNTERS; i++) {
-> +		counter =3D &mvpwm->counter[i];
-> +		if (!counter->regs)
-> +			continue;
-> +
-> +		regmap_write(counter->regs,
-> +			     mvebu_pwmreg_blink_on_duration(counter),
-> +			     counter->blink_on_duration);
-> +		regmap_write(counter->regs,
-> +			     mvebu_pwmreg_blink_off_duration(counter),
-> +			     counter->blink_off_duration);
-> +	}
-> +}
+>  NXP SGTL5000 DRIVER
+>  M:	Fabio Estevam <festevam@gmail.com>
+>  L:	linux-sound@vger.kernel.org
+> --=20
+> 2.53.0
+>=20
 
-[Severity: Medium]
-Should mvebu_pwm_suspend() and mvebu_pwm_resume() hold mvpwm->pool->lock
-around the blink counter register accesses?
+--ucKqqBLmm/Y3mRs3
+Content-Type: application/pgp-signature; name=signature.asc
 
-gpio0 and gpio1 map the same physical counters through separate regmaps,
-and pwm_device_link_add() only orders a PWM consumer against its own GPIO
-bank.  A mvebu_pwm_apply() call from a consumer on the peer bank between
-the two noirq suspend callbacks can interleave with mvebu_pwm_suspend():
+-----BEGIN PGP SIGNATURE-----
 
-CPU0 (gpio0 noirq suspend)        CPU1 (gpio1 consumer)
-mvebu_pwm_suspend()
-  regmap_read(..., on_duration)
-                                  mvebu_pwm_apply()
-                                    spin_lock_irqsave(&pool->lock)
-                                    regmap_write(..., on_duration)
-                                    regmap_write(..., off_duration)
-                                    spin_unlock_irqrestore(&pool->lock)
-  regmap_read(..., off_duration)  <-- torn on/off snapshot
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayxTggAKCRB4tDGHoIJi
+0pxjAP9afziIXSgs2ryCJ1CL5obFipIkpheKEmJVNZljjVG2CgD8D3wlI2n9hVMk
+kJa9WYW8HAUkHetkDQDqr7KWKPEdUg8=
+=17yF
+-----END PGP SIGNATURE-----
 
-Because each bank saves its own copy in mvpwm->counter[], the two banks
-can also record different values, letting the later-resuming bank
-overwrite the counter with stale durations.  When async PM is enabled on
-the platform devices, gpio0 and gpio1 can also run mvebu_pwm_suspend() or
-mvebu_pwm_resume() concurrently on different CPUs without pool->lock.
-
-Taking mvpwm->pool->lock in both callbacks and keeping a single saved
-copy per counter in the pool would avoid both issues.
-
-> +
-> +/*
-> + * Map the counter that the DT describes in the node of the other bank w=
-ith
-> + * PWM support, so that a second line of this bank can use it.
-> + */
-> +static int mvebu_pwm_map_peer_counter(struct device *dev,
-> +				      struct mvebu_pwm *mvpwm)
-> +{
-> +	bool peer_is_a =3D mvpwm->own =3D=3D MVEBU_PWM_COUNTER_B;
-> +	struct device_node *np __free(device_node) =3D
-> +		of_find_node_by_path(peer_is_a ? "gpio0" : "gpio1");
-> +	struct resource res;
-> +	struct regmap *regs;
-> +	void __iomem *base;
-> +	int index, ret;
-> +
-> +	if (!np || !of_device_is_available(np))
-> +		return 0;
-> +
-> +	index =3D of_property_match_string(np, "reg-names", "pwm");
-> +	if (index < 0)
-> +		return 0;
-> +
-> +	ret =3D of_address_to_resource(np, index, &res);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* The peer bank requests this range, so only map it here */
-> +	base =3D devm_ioremap(dev, res.start, resource_size(&res));
-> +	if (!base)
-> +		return -ENOMEM;
-> +
-> +	regs =3D devm_regmap_init_mmio(dev, base, &mvebu_pwm_peer_regmap_config=
-);
-> +	if (IS_ERR(regs))
-> +		return PTR_ERR(regs);
-> +
-> +	mvpwm->counter[peer_is_a ? MVEBU_PWM_COUNTER_A :
-> +				   MVEBU_PWM_COUNTER_B].regs =3D regs;
-> +
-> +	return 0;
->  }
-
-[Severity: Low]
-Does this reliance on the gpio0 and gpio1 aliases need to be documented
-in Documentation/devicetree/bindings/gpio/gpio-mvebu.yaml?
-
-of_find_node_by_path() without a leading slash resolves /aliases/gpio0
-and /aliases/gpio1, turning those aliases into driver ABI, which is not
-currently documented in the binding.
-
-Also, mvebu_pwm_map_peer_counter() does not verify that the resolved node
-matches mvebu_gpio_of_match (and is not dev->of_node), so a misconfigured
-alias pointing to an unrelated node with a "pwm" reg-name would map the
-wrong MMIO range.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223-mvebu-two-=
-pwm-per-bank-v1-0-27da9b9166b0@iav.lv?part=3D2
+--ucKqqBLmm/Y3mRs3--
