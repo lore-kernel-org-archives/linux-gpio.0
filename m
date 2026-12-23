@@ -1,57 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797983803;
-	b=4fcih/JOGMRjy8WxzNZenxV8Oq/KNcYeFhrEYgjWN3i0pP5QATTVCC6ySLu+DBMjXZQg
-	 WX0sykqwOubYbU4fQnv4cmqPzEJGUWt55UwhOJCPXzmI0dkTFi9fy9+x20fFYXwTUQond
-	 H7LBEZ3KINRmaRi2XKR0OJfma2wFKn/H3ot/wfwdSfeNGTP749apsewzmDFYskC231e9s
-	 Hy61MFjdcUDnxdMjsuQUQAm7zwmNatfBXH2Svof5bXX5yUawQ2n+jKu+DDTBtivwS2JII
-	 nRVsCBmyyPMy/Zp5zEEv0zCxg10tdNRau7FayXdFQqbJm/wQAuBDxyZ9JY6KZ5Y3s/Q==
+	t=1797993000;
+	b=Yqp5tfFG0bxo9yotJfto9ArFX62fCZt4p7NbyTqK56d4PsXuvk5b+X9MuHJwiZrDRKbo
+	 Ei7B3N+QWzQusJ5rBBSlsA2nvSXjIaV+iOOBwgL1XhBxoeEhyIzWciiDvtKJh6er6ufk/
+	 eKSaXE9XtsgFYWoYwbxb+vbBiZk11WmqhDejLyiiAmambbJh2w2iXgY3uuL9QiWjv+yCf
+	 H6JABuMh8rHtObPrSHok+lb1eLZB7257+bxfLakF/K1tuLth6NcTixOdm+1YbP21oXHeO
+	 SleVy3FN0KE5OnvGHiC0kyNvthytEeXaNkx2OBBKvhyx8oKvX/NG1QyKVhYKH2xpP4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797983803;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ZbYnLkgTSN8PZa12mn0R4Xi1MKw1AZae+R4teXK1q+o=;
-	b=swXPDjV1w4rvtEmv73D3ZB1p74ZMLrPTcr17xzTi7RWjXkZVb3iX6lZB+IsVdLexOras
-	 3zIH7ULeK/GqFZ5NxpbBClCY6BA3GNltc8Cf3/NmUpxr5I5Zmz0oIk34ECRMSYNOxPEuB
-	 +HxqNNZrq6azEsIWCQ74xJXq14qdaVumxaLXslAl4D09Kw0Z5yYNBh9/lRC6hnnWtiPiC
-	 Ld9AGkEJRVqCiN/n0cwyBxFQ0FuWeUDIrouh5bOQbwmE/JorXY7F0cGIT04qhy/m1Ga8t
-	 /JiCNtHaxjIX9EPNjiQFspeAa8OBU8WAeDNzkC0XQvclhXCs9LKVwDTiKPSTifra/bQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797993000;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=oRD1jZStim68Sc7TLb1gx6CCbCL/d6Gh3/ObGjsd3To=;
+	b=jPQF8pQ1zgS7JOWxBoMxCzYVacjuWf4XBcycsAZha/4Sls0BxZie3va3rQ/zQd+mIRuQ
+	 CtJwYJejteVNurMqblOhZKv384MbN2BMdqLBu6cLUxPP7AbMLCp0kvVUyDrfpc5JZaG++
+	 sN/7KI3StAgNeg1jFkhxT5f3Zwx4HwquFIqOCbK3v25ET85+KH7cv93uUJLCRskPYPUdZ
+	 OvpU2OIHvtHzN0Ji0Js4Ope3/8tNcbMF3xaEw3iTOIT5sUjLa+6mRBQIWw4nya/kbhahP
+	 iZBcPHoLMh7Coo1fqlrVHjkDIUxOKh2j9CTro9QSbCGWkzO10lNv0idqIg6BQqN9/AA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HYT/5FgJ";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=GmeF64zG;
+	arc=none smtp.remote-ip=162.62.57.49
+Received: from out162-62-57-49.mail.qq.com (out162-62-57-49.mail.qq.com [162.62.57.49])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7E07606A31A;
-	Tue, 22 Dec 2026 23:56:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4295606A31A;
+	Wed, 23 Dec 2026 02:29:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4295606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HYT/5FgJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EE361F000D9;
-	Tue, 22 Dec 2026 23:56:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797983802;
-	bh=ZbYnLkgTSN8PZa12mn0R4Xi1MKw1AZae+R4teXK1q+o=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HYT/5FgJm6HkN2iYgdTmtDi1B2tDssj8fkNkWDQ2nZdKpP9egpNKl+m8f7iRTqI7x
-	 EHrjPFq+T78+rl0Fc+RJf1XRT6JWg3vIvUUqroolLz/ehP1dFcFAy/+tRyW5c0PB1p
-	 mIAxH644uuhdEyiws6ALHpQBONMnbxSefrlHLabuhxy76bph4RvFAZe/EjBjrB8If2
-	 RpyHU2CC9UA3U+tt5Vcp/mwbHrax3giW8+69xxthgVmYe+wdZVmNU9SW7Q6SN4n17+
-	 iDajCIYom/EMpzjkJK97kTU4lGyDNZJ6Oyg5rRkaZqcMH1K8IWPyPXEcm0YFRzetJ9
-	 zcQxqzbdeWHPw==
-Message-ID: <sashiko-outbox-285157@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] i2c: add NXP SC18IM704 UART to I2C bus bridge
- driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Johannes Schneider" <johannes.schneider@leica-geosystems.com>
-Cc: devicetree@vger.kernel.org, linux-gpio@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261222234237.4193143-3-johannes.schneider@leica-geosystems.com>
-References: <20261222234237.4193143-1-johannes.schneider@leica-geosystems.com>
- <20261222234237.4193143-3-johannes.schneider@leica-geosystems.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=GmeF64zG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797992993; bh=oRD1jZStim68Sc7TLb1gx6CCbCL/d6Gh3/ObGjsd3To=;
+	h=From:To:Cc:Subject:Date;
+	b=GmeF64zGWcOFXqv1VbbNDJbWBm/aJFNX1HYRi/Hi3osN/yLr1u+4tKQe/EzbMZhix
+	 dBVzaoSXGngJoBc87twjdqF5JxTRVd3D05sGuwRy0HTX1uo/8PwlnLj/YGlzMgRkzB
+	 WCMJL6g71gr42yyj/0I5fdzJKPlL7qrepQ0MKC7Y=
+Received: from DESKTOP-LIN ([240e:3ba:30cf:4f60:600b:bb6a:ad05:c327])
+	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
+	id 771946BC; Wed, 23 Dec 2026 10:29:49 +0800
+X-QQ-mid: xmsmtpt1797992989tgp4rzggo
+Message-ID: <tencent_3C94F3588A3C2BB563790CEA93BC85631C0A@qq.com>
+X-QQ-XMAILINFO: NHtaiulBEB3Grj2WPNHkgQFz0T1JnwE6k9d0F0+jQpOIv0r/BoudY71EdHzblm
+	 DUBFDdiEuJHZsKRHJ/W6i5KYkX3gsKpUGD4NmJf2Xe1Zv9iSkwb51P9KiWRfLo6Pd0l1tphfbim0
+	 vUrA+4bQtdEUHS1XTlL33OJFmRQzZF4cpfghSa21HyoWYPsSw67knu3H/1piyiaiZlkCKyBmw/jn
+	 kdB4V6ZuGZG0sZH8e6hfTuYeCXoaM6P+b/6ioDsG1kP/ELWDSh8+mJC8aXgGGr5y448U6oJjy/ii
+	 DRbrFos4YSc6aJr6414WemmYsBvezadDMTFJxR6WR4yjxH/IfYrXiEcajuRW5cZtO8w2EZCRmawS
+	 1T1BqywCkdsVKSfECy/X8GThLLtGq5Akd8SSmXT/6sx87WlVSrkpUx5fJJPqnh3EhVZmM19MFPX8
+	 XAqipzFwvLbY9LCYf7e95SMlNAis/4qNWhf+ZQTnatbcarG+Tkbgom6FUs50sdJiViYVe/P2iqa3
+	 2JTqZ54X2xLMHouvPR4/DxRWX+sVJ1rJiH+4GfCEACa7FSP3e3ECgFv6wEglNF8F02zSVBTGCNkp
+	 Lytz2fCZ/rV9UvjSdj9V9gtJQemWI+pEVblf6WxOAwlqGKCsDHQqui/c/Y6gbLPlj4oXGLMcpzPV
+	 sMDDGJZxcIdbqCX9pLQvBVxbJqtYTGDmJBEb8uwjJa7FvYxWWNEmOk1OoeyVKow2gLtj+xBuTS97
+	 +C2VbLNDosMZBP7pt2igIe0vm3M4TdZG9nHk8z4FqPXWWwey7l9zsTxY3UvTw8LCII4qiZMYJeVS
+	 HfC/5Zbq8KrDyOTI6/7cWtaaZ0NJL0ptd99ZQSG44Q8Q9ymC24k1OG/qHCrJLxGjgd68eNsxNLLA
+	 sQ3C3nPx2JvIXWoMcBn945KnCIqszFrUmf1L0fbS2yVD0ZE01Pw+JgVP6uNld7uCTYQlU81RIG2e
+	 Fi4L6Zi8zPzNdwd3B9G7vEKmcz6+isAMiY6a/DvSx19hAdlSRPU+2ve30mQ9FVI0ICkq+UUIKI7V
+	 VT3ZL2aBffCuVhNuSSVGLJ3u4A23p16vwsbqky4b9MXTQam59aEov5leTnh+x53czL0oC70KzyS6
+	 5shMR4F/R48uuepF+ebE6qqsw1JW3JyWVlZ9rIWWsbfmaNGPqZLqojJNRvgXA8fLPkPon1YcB592
+	 UGr4Re6alFrmGrEZG+otnKfCFvhi3FiBKQPiA=
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+From: Zhentao Lin <173039613@qq.com>
+To: neil.armstrong@linaro.org,
+	jesszhan0024@gmail.com,
+	linusw@kernel.org,
+	brgl@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	tzimmermann@suse.de,
+	airlied@gmail.com,
+	simona@ffwll.ch
+Cc: dmitry.baryshkov@oss.qualcomm.com,
+	895761900@qq.com,
+	dave.stevenson@raspberrypi.com,
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	173039613@qq.com
+Subject: [PATCH 0/6] Add support for the Freenove FNK0118C DSI panel
+Date: Wed, 23 Dec 2026 10:29:39 +0800
+X-OQ-MSGID: <20261223022940.266-1-173039613@qq.com>
+X-Mailer: git-send-email 2.56.1.windows.1
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -61,243 +95,75 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 23:56:42 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [High] i2c: sc18im704: heap buffer overflow in sc18im704_receive_buf()
-  after wait
-- [Medium] i2c: sc18im704: unvalidated status byte in
-  sc18im704_read_stat()
-- [Medium] i2c: sc18im704: sc18im704_xfer() can send 259 bytes into
-  256-byte FIFO
-- [Medium] i2c: sc18im704: u32 overflow and div-by-zero on
-  clock-frequency in probe
-- [Medium] i2c: sc18im704: sc18im704_xfer() rejects advertised
-  I2C_CLIENT_PEC flag
-- [Medium] i2c: sc18im704: partial write in sc18im704_xchg() skips
-  bridge timeout
-- [Low] i2c: sc18im704: missing max-speed lower bound truncates BRG in
-  probe
---
+The Freenove FNK0118C is a 7-inch 1024x600 MIPI-DSI touch panel based on
+the EK79007 controller. An on-board MCU drives the panel supplies, reset
+and backlight, and implements the same register map as the Waveshare DSI
+TOUCH GPIO controller.
 
-commit ba0e648a9e3552b7b82edb8df515903d6b454a20
-Author: Johannes Schneider <johannes.schneider@leica-geosystems.com>
+Patches 1-4 add the vendor prefix and support for the MCU in
+gpio-waveshare-dsi. Patches 5-6 add the panel binding and driver; they
+depend on patch 1 for the vendor prefix.
 
-i2c: add NXP SC18IM704 UART to I2C bus bridge driver
+panel-lxd-m9189a also drives an EK79007 panel. This panel has its own
+driver because it uses two data lanes instead of four, has separate vdd
+and avdd supplies, has no standby GPIO, and is not sent the display on
+command.
 
-This commit adds a serdev driver for the NXP SC18IM704 UART-to-I2C bus
-bridge, registering an I2C adapter that frames transfers as UART command
-sequences and reads the bridge status register after each transfer.
+Testing: the same driver code was tested on a Raspberry Pi 5 running the
+Raspberry Pi OS kernel 6.18.65+rpt-rpi-2712, with the modules built out of
+tree: cold boot, reboot, power-off/power-on, display off/on, backlight,
+touch and panel rotation. Two source changes were made after that test:
+the rename to drm_of_get_panel_orientation() and a check for missing
+match data in the GPIO driver. The series has not been run on a mainline
+kernel.
 
-> diff --git a/drivers/i2c/busses/i2c-sc18im704.c b/drivers/i2c/busses/i2c-=
-sc18im704.c
-> new file mode 100644
-> index 0000000000000..53f5f61fa26fa
-> --- /dev/null
-> +++ b/drivers/i2c/busses/i2c-sc18im704.c
-> @@ -0,0 +1,448 @@
+On gpio/for-next (7744d7b5c), arm64 defconfig, both drivers build with
+W=1 without warnings, and dt_binding_check passes for the changed
+bindings.
 
-[ ... ]
+AI assistance disclosure
+(Documentation/process/generated-content.rst)
 
-> +static size_t sc18im704_receive_buf(struct serdev_device *serdev,
-> +				    const u8 *buf, size_t count)
-> +{
-> +	struct sc18im704 *priv =3D serdev_device_get_drvdata(serdev);
-> +	size_t n;
-> +
-> +	spin_lock(&priv->rx_lock);
-> +	n =3D min(count, priv->rx_want - priv->rx_len);
-> +	memcpy(priv->rx_buf + priv->rx_len, buf, n);
-> +	priv->rx_len +=3D n;
-> +	if (n && priv->rx_len =3D=3D priv->rx_want)
-> +		complete(&priv->rx_done);
-> +	spin_unlock(&priv->rx_lock);
-> +
-> +	return count;
-> +}
+An AI coding assistant (Cursor agent) was used interactively to rework our
+downstream driver after review on
+https://github.com/raspberrypi/linux/pull/7870 (now continued in
+https://github.com/raspberrypi/linux/pull/7900) and to prepare this series.
+It drafted the Freenove match data and shutdown handler in
+gpio-waveshare-dsi, rewrote the panel driver around the current DRM panel
+helpers, drafted the DT binding changes and commit messages, and ported the
+patches to this base. The display mode, init table and power sequencing
+come from our earlier driver. As raised in review, the sleep-out delay was
+reduced to 5 ms and display on was removed; display off was removed with
+it. The hardware facts come from our schematic and MCU firmware. I have
+reviewed and tested the changes and take responsibility for them.
 
-[ ... ]
+SuhaylZhao (1):
+  dt-bindings: Add freenove vendor prefix
 
-> +/* Returns the number of bytes received and stops receiving. */
-> +static size_t sc18im704_wait(struct sc18im704 *priv, unsigned long timeo=
-ut)
-> +{
-> +	size_t len;
-> +
-> +	wait_for_completion_timeout(&priv->rx_done, timeout);
-> +
-> +	spin_lock(&priv->rx_lock);
-> +	len =3D priv->rx_len;
-> +	priv->rx_want =3D 0;
-> +	spin_unlock(&priv->rx_lock);
-> +
-> +	return len;
-> +}
+Zhentao Lin (5):
+  dt-bindings: gpio: waveshare,dsi-touch-gpio: Add Freenove panel MCU
+  gpio: waveshare-dsi: Add support for the Freenove panel MCU
+  gpio: waveshare-dsi: Power off the Freenove panel on shutdown
+  dt-bindings: display: panel: Add Freenove EK79007 panel
+  drm/panel: Add Freenove EK79007 panel driver
 
-[Severity: High]
-Can leaving priv->rx_len non-zero here cause a heap buffer overflow in
-sc18im704_receive_buf()?
+ .../panel/freenove,ek79007-7inch-c.yaml       |  70 +++++
+ .../gpio/waveshare,dsi-touch-gpio.yaml        |   9 +-
+ .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
+ MAINTAINERS                                   |   6 +
+ drivers/gpio/Kconfig                          |   4 +-
+ drivers/gpio/gpio-waveshare-dsi.c             | 116 +++++++--
+ drivers/gpu/drm/panel/Kconfig                 |  10 +
+ drivers/gpu/drm/panel/Makefile                |   1 +
+ .../gpu/drm/panel/panel-freenove-ek79007.c    | 242 ++++++++++++++++++
+ 9 files changed, 433 insertions(+), 27 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/display/panel/freenove,ek79007-7inch-c.yaml
+ create mode 100644 drivers/gpu/drm/panel/panel-freenove-ek79007.c
 
-Once sc18im704_wait() clears priv->rx_want to 0 with priv->rx_len > 0, the
-unsigned subtraction priv->rx_want - priv->rx_len underflows so n equals
-count.  Late reply bytes arriving during the 700 ms sleep in
-sc18im704_xchg() then overwrite priv->tx_buf and past struct sc18im704.
 
-Resetting priv->rx_len =3D 0 in sc18im704_wait() and guarding
-priv->rx_len >=3D priv->rx_want in sc18im704_receive_buf() would prevent th=
-is.
+base-commit: 7744d7b5ca3e2db8d51101af766cf5dcffb75028
+-- 
+2.56.1.windows.1
 
-[ ... ]
-
-> +static int sc18im704_xchg(struct sc18im704 *priv, const u8 *tx, size_t t=
-x_len,
-> +			  size_t rx_want, unsigned long timeout)
-> +{
-> +	ssize_t ret;
-> +	int err;
-> +
-> +	sc18im704_arm(priv, rx_want);
-> +
-> +	ret =3D serdev_device_write(priv->serdev, tx, tx_len, timeout);
-> +	if (ret >=3D 0 && ret !=3D tx_len)
-> +		ret =3D -ETIMEDOUT;
-> +	if (ret < 0) {
-> +		sc18im704_arm(priv, 0);
-> +		return ret;
-> +	}
-
-[Severity: Medium]
-Should a partial write here wait out SC18IM704_CMD_TIMEOUT_MS before
-returning?
-
-If serdev_device_write() is interrupted by a signal or times out after
-queueing part of tx, it returns a positive partial count.  Returning
-immediately leaves the bridge mid-frame, so the next command gets
-concatenated onto the truncated frame and desynchronizes later transfers.
-
-[ ... ]
-
-> +static int sc18im704_read_stat(struct sc18im704 *priv)
-> +{
-> +	size_t len =3D sizeof(sc18im704_stat_cmd);
-> +	int ret;
-> +
-> +	ret =3D sc18im704_xchg(priv, sc18im704_stat_cmd, len, 1,
-> +			     sc18im704_timeout(priv, len + 1, 0, 0));
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	return ret =3D=3D 1 ? priv->rx_buf[0] : -ETIMEDOUT;
-> +}
-
-[Severity: Medium]
-Does sc18im704_read_stat() need to validate priv->rx_buf[0] against the
-known SC18IM704 status codes?
-
-Any single framing-error or noise byte returns non-negative, which both
-callers in sc18im704_connect() treat as success.  Without reset-gpios, a
-garbled byte at 9600 baud skips the fallback to max-speed (and the 700 ms
-recovery wait), breaking re-probe or registering a non-functional adapter.
-
-> +
-> +static int sc18im704_xfer(struct i2c_adapter *adap, struct i2c_msg *msgs,
-> +			  int num)
-> +{
-> +	struct sc18im704 *priv =3D i2c_get_adapdata(adap);
-> +	size_t tx_len =3D 0, rx_len =3D 0, i2c_bytes =3D 0, wr_bytes =3D 0, off=
- =3D 0;
-> +	u8 *tx =3D priv->tx_buf;
-> +	int i, ret;
-> +
-> +	for (i =3D 0; i < num; i++) {
-> +		struct i2c_msg *msg =3D &msgs[i];
-> +		bool rd =3D msg->flags & I2C_M_RD;
-> +
-> +		if (msg->flags & ~(I2C_M_RD | I2C_M_DMA_SAFE))
-> +			return -EOPNOTSUPP;
-
-[Severity: Medium]
-Will this flag check reject emulated SMBus PEC transfers with -EOPNOTSUPP?
-
-sc18im704_func() advertises I2C_FUNC_SMBUS_EMUL, which includes
-I2C_FUNC_SMBUS_PEC, and i2c_smbus_xfer_emulated() leaves I2C_CLIENT_PEC set
-in msg->flags when calling __i2c_transfer().  Allowing I2C_CLIENT_PEC in
-the mask keeps advertised SMBus PEC transactions working.
-
-[ ... ]
-
-> +		/* START, address, length, data and the final STOP */
-> +		if (tx_len + 3 + (rd ? 0 : msg->len) + 1 > SC18IM704_FIFO_SIZE ||
-> +		    rx_len + (rd ? msg->len : 0) > SC18IM704_FIFO_SIZE)
-> +			return -EOPNOTSUPP;
-> +
-> +		tx[tx_len++] =3D SC18IM704_CMD_START;
-> +		tx[tx_len++] =3D i2c_8bit_addr_from_msg(msg);
-> +		tx[tx_len++] =3D msg->len;
-> +		if (rd) {
-> +			rx_len +=3D msg->len;
-> +		} else {
-> +			memcpy(tx + tx_len, msg->buf, msg->len);
-> +			tx_len +=3D msg->len;
-> +			wr_bytes +=3D msg->len;
-> +		}
-> +		i2c_bytes +=3D msg->len + 1;
-> +	}
-> +	tx[tx_len++] =3D SC18IM704_CMD_STOP;
-> +	memcpy(tx + tx_len, sc18im704_stat_cmd, sizeof(sc18im704_stat_cmd));
-> +	tx_len +=3D sizeof(sc18im704_stat_cmd);
-
-[Severity: Medium]
-Can appending sc18im704_stat_cmd here overflow the bridge's 256-byte receive
-FIFO?
-
-The check allows the I2C frame alone to reach 256 bytes, so adding the
-3-byte status read sends up to 259 bytes in one write with flow control
-disabled.  At higher baud rates the trailing bytes arrive before the FIFO
-drains and are dropped, failing max-length writes with -ETIMEDOUT.
-
-Reserving sizeof(sc18im704_stat_cmd) in both this check and
-sc18im704_quirks.max_write_len would keep the burst within 256 bytes.
-
-[ ... ]
-
-> +	device_property_read_u32(dev, "max-speed", &baud);
-> +	if (!baud || baud > SC18IM704_BRG_CLK / 16 || SC18IM704_BRG_CLK % baud)
-> +		return dev_err_probe(dev, -EINVAL, "unsupported max-speed %u\n",
-> +				     baud);
-
-[Severity: Low]
-Is a lower bound on baud missing here?
-
-Exact divisors of SC18IM704_BRG_CLK at or below 112 (such as 100) pass this
-check, causing u16 brg =3D SC18IM704_BRG_CLK / baud - 16 in
-sc18im704_set_baud() to truncate to 16 bits and program a mismatched baud
-rate on the bridge.
-
-In addition, for baud <=3D 2, passing u64 2 * us to usecs_to_jiffies() in
-sc18im704_timeout() truncates the timeout to 32 bits.
-
-> +
-> +	device_property_read_u32(dev, "clock-frequency", &i2c_hz);
-> +	clk =3D i2c_hz ? DIV_ROUND_UP(SC18IM704_I2C_CLK, 8 * i2c_hz) : 0;
-> +	if (!clk || clk > SC18IM704_I2C_CLK_MAX)
-> +		return dev_err_probe(dev, -EINVAL,
-> +				     "unsupported clock-frequency %u\n", i2c_hz);
-> +	clk =3D max(clk, SC18IM704_I2C_CLK_MIN);
-
-[Severity: Medium]
-Can 8 * i2c_hz overflow 32-bit unsigned arithmetic and divide by zero in
-DIV_ROUND_UP()?
-
-Because i2c_hz is u32, a clock-frequency property that is a non-zero
-multiple of 0x20000000 passes the ternary check while 8 * i2c_hz wraps to
-0, causing a divide-by-zero oops during probe.
-
-In addition, clk =3D max(clk, SC18IM704_I2C_CLK_MIN) silently clamps
-frequencies above the 400 kHz binding maximum (such as 1 MHz) to 375 kHz
-instead of rejecting i2c_hz > I2C_MAX_FAST_MODE_FREQ before dividing.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222234237.4193=
-143-1-johannes.schneider@leica-geosystems.com?part=3D2
