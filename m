@@ -1,57 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798091925;
-	b=3355CE7gATsyBEUwq5cfWquu713eEkow/I8MSL2aMzWmixxGc8vHQLoXYpOl6DRIMa4c
-	 SXIUjr39fZSroZFkzDVkkdzIvGZD+8nhTJ2GtG8nH6R9X8lQDV4kMnX4vdCGdZVZ+jxtH
-	 ULViK63DxqWzt0GFOZJwrGbN0HeUpuBuiHumcz9QeDCzOfhKkKFk4hPBS1HjhaJGeZltH
-	 EuCE3JePPpVlXoTuxEvU80YX/IwkM54/NCeQaiq/z3TyZqNaCzk/zQSkO3nmh/I0R2Qdy
-	 SqEg44Li87nA3fd7GHxxesWC/U2fGQzCmgSELYegIPtWQBQLna0kQQSLO0/ckWFCoaQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798091925;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=spziBXkEWLkRlAv7tqgtBRZbXQawT2yUbZRwg4xYyv4=;
-	b=vWpCl/4XNsL7TB7jyX3j9TrjxoyPMjy2ilPuhaxlrqCBNgnJM0XHJpM7ugmyIXpvYRR3
-	 CRuUx9758S0MbYB5D7ZqQxdsHQygJzTNfa3exR/k+MZX5XbCbFQh/YvAcxrDviWNsZw3/
-	 oeYrGNCknP/kS/57Zr3d8Wdu4pRN+tD5xHrsAelAWWAFX7dYXzLIDvtpWTByw+xkThcLp
-	 crr4H1UZhQcZpQQdIz/XiA9/LLTJwx7im/FnLTTbFZCL99264NAz+YDtfGAs5yOFWowo8
-	 gK7sdYdZQvhIZswfMsBnufYKQ8NXuf82AQIi0TK5G0J1E6IFX2ptwJDhVe7fk3kHtBw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KVRzsfdh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798104544;
+	b=XbZfH15JMMmM+EgAK7yLzTYFlea2OXL/Aa6G5tiCaE9xJSd18Aa4Ri12uLKdfdBPkmjM
+	 8OfySO/LozOiZvseKTbcxWDPOALw2PGw+g+CCFO9438pZwm3uX+9JIWNOLa9PluE1g923
+	 8encNPzmWPMMJLr9b7Bg0zOLo/6QUmw7yjZFk6qMO0VWlKzCfGVO4UMSfyw4TxFE1d9cd
+	 uBUhExfO2WRUwAsj2+wA4/Uxn5qfBVVPNX+DLgCQBptNlbXvIqQ9g5ZcaaBa/tUD06HSt
+	 mPWIU2T2sdpzEQ/yWhwVUKOacgbxfdCV4eMyaVndt6/wflHnBXt4BgSY4ZzbnVgBCUw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798104544;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=e1lz6ofIWDv54dthcO3WP9r1+sGSIgNjGTxCG0m+hqM=;
+	b=p/Kn51GlO+IQSOYF72tLxv2WhsSLbyMoGSIilEfSxyVHvaIbPivwfoLvZzd6dw4scsQD
+	 D+b97IzKvdGDeOEdqDaijSHGmuwOFrjksvrmSRrMuIEKjU26xNJeL82zPDE+ZsVaskzaj
+	 Dtrk4P3+yEy4K5uhPbl+7NIszhWDA+bWLptY2JwQfVF3l1yp9jYny1ViucpRIj0+h4AFl
+	 8wzJvGZlbr2mNP5iSi0XnoEfLym4mywy9fRBKU//JP0dcwKWkSkEc8YWxg0rvG8BaOG/W
+	 lYCsrOn+7Uf/u6wF0n6nL5+VJ1HGCXM7fV1IeY5mj1VSps6mcu/bL4rCO7YoCu+QW9w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C9Hx2l4Z;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.54
+Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAA22606A336
-	for <linux-gpio@vger.kernel.org>; Thu, 24 Dec 2026 05:58:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AF41606A321
+	for <linux-gpio@vger.kernel.org>; Thu, 24 Dec 2026 09:29:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AF41606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KVRzsfdh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42D421F000E7;
-	Thu, 24 Dec 2026 05:58:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798091925;
-	bh=spziBXkEWLkRlAv7tqgtBRZbXQawT2yUbZRwg4xYyv4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KVRzsfdh1Ncu5bhxF7ld2ixA0ijcuzrbrBbSXEHeC0pJOZiaDWP/TDLyGzCYs1kYe
-	 4tRanBoiOTL7TB/kzw1tvDIwf1CKVoBllCNnL+rKpxGmVClRZL93TQWPgvHHDchVIh
-	 9A0X6cQ12L9MOK8bsPGAoGh5ekfuhtYyGxOaWaTFTqHGWJXfohQyrNpexHbfgc253p
-	 JUS5q2UlOjTFChJtOzmmIf60xGE8aknuVTJHGUIYJDC4z4aOje6Te4dwl4qxE/qBxl
-	 fzQCl7llastzi6Gy2GUPkF4/2u+aHxI6j+/YVGv9m1ZajcLvOARiuaxanAPgV6JkXY
-	 Vp3woIHhXwjQw==
-Message-ID: <sashiko-outbox-286907@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/4] gpio: mvebu: remove the IRQ domain after the
- gpiochip
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Rosen Penev" <rosenp@gmail.com>
-Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261224054311.1173518-3-rosenp@gmail.com>
-References: <20261224054311.1173518-1-rosenp@gmail.com>
- <20261224054311.1173518-3-rosenp@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C9Hx2l4Z
+Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-92488ddba94so2479746d6.2
+        for <linux-gpio@vger.kernel.org>; Thu, 24 Dec 2026 01:29:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798104543; cv=none;
+        d=google.com; s=arc-20260327;
+        b=iusGvCRY0v3QzXiX6BThURxSUDJmkPTNsK1mWYd9LMK9ei6AlbC5xSiBR8FkfXsM2m
+         t5Ub9AMbyBHRGrOyOHaSQyRcQv1LEm9ttsFE7vEBdsfpsNTLdp+phUgdpYtElM9zbWyx
+         0OVsKmyOJCLlKIZVS6rp9ROoh5K19oACLZknUyZHjzcV+EiYmPErTFcS7bHtF2tE6Pvg
+         cM+cBLaTpdSahS2YUaI+4Ge3CXBfKZrznRGFOj+Lm3i3MGvCgfT8pKy08B8STzlxdGJF
+         niiMwd5+MnMe7QwjOt+iPLzR2Y5nwPnLgMmyUFeBGJRNjfOz+MQTzxLc2LcMDDDAhoxJ
+         Qe/w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=e1lz6ofIWDv54dthcO3WP9r1+sGSIgNjGTxCG0m+hqM=;
+        fh=D+lybKbxQq4O9J18jY0qSWSZwNdHbSZ4zJj0mMKyHIg=;
+        b=koJY0lsdTuUR5Anv6fdLyPdyZpauiMyiB0N+oEkAXJATXscz7OrJk2cj/GszJI3W0k
+         lxsLb2xyTYutSpm4Yn94/5DbfRiOsbkJNWHmPx8XCADGgA+5GCrLFQaIl6sNDEDrO5p0
+         s8q81ukykG/Y9MKfVpjCV9pI84ZNdmMSo+ilqcngq29TIhAGjnBN/uJ3rLLH3/Jz1IwH
+         y5CTSPehjQBE1o2HFibjEcPsTQIjItJhajC0dF9+nTNKtDt0LUasrh2XHmC7E7Z/zgwZ
+         RfygvsifzUZ33j+yLi0tHnzNqWWLk72aUfAc/iAhm2AgwBUSHi4JJY7Lqb5GJsL4KRzV
+         P4eA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798104543; x=1798709343; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=e1lz6ofIWDv54dthcO3WP9r1+sGSIgNjGTxCG0m+hqM=;
+        b=C9Hx2l4ZBPHqTDfkSLCUYmZNrU3NQwXVQbX5XeHLtpUIAMVs+J/4kpFqyEqLwq5er7
+         QOry04uOmzCxdoVDlp4C+A8nAo9Jg7bDcW3+DzkLwOksAzgJzMQY56ONcT7b75SwwYy6
+         wFwtEI6V737Ak4QQE6aqCNoBUm7RYpLQviKd6C0+kkANqg4qLfy029egWqLFp6HZetGD
+         V1J5R03rIRuK3LqafqtAJGp/okSIGF0kVpsNil3Wgqu+F9w6fKO5+WB1tepofASqea0n
+         /px0ZmQOdcovgYjLDsKJdV6+lmDrBO9Pop4+LFWFB+HTwbl0ffPy+ski5pUa0Bz9OVkS
+         xtsg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798104543; x=1798709343;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=e1lz6ofIWDv54dthcO3WP9r1+sGSIgNjGTxCG0m+hqM=;
+        b=cerF4WyM37XDwaqIld5XSEckJt8PX+pDNwt0vfrvSa3GBp9nssNHQpvrhJKAB9gQXm
+         V1WYN158Q0HCNQyTjd+6xRgoPFIpplSrZdWEE2YlMOj1iD7U3T3zTVIVz9uOxRHSVk14
+         l2Cm8wEYOJLzkzFW+ZWivihT+n5785jaNSo6hia5pCTKhZn46vvihpwPkTNJSy2k86Qh
+         0Z/ZQEqHR9SD6XcIrKXkFQ1lgE2y3shfo5mCicxqZ/tu4s1iuEmmy/3iZLu+b4mFb1Iu
+         2X7kcuYY43To9bMol6Z9GJo+CrHCFsgSXfH/XuioV0PKFqDivs43VMfVJK2fZPVxM2GT
+         Hemw==
+X-Forwarded-Encrypted: i=1; AL+hErGh0MRkCG2xUxDOYFs5oZ1I6VcHVk7ROtNwZ9pT6TEd8og6vy+0WBOiCorIznsVK+pE45OAswmIxkpO@vger.kernel.org
+X-Gm-Message-State: AB4q+uEIl/9BM0dYt8Lv3riJCichXW6bd1qlobvUVBpNBsxv8uQibQ4f
+	7F8KbbvDL0WHNDDq0rkLn3xO7olLzunEmMUo1u9JTEgrCJrHthK80UgK67EL4rr4jorB6fz8oms
+	f6hSV/JS+5dYU95+qwbRIl5KDHA/Q4GE=
+X-Gm-Gg: AZFdTZce5AWsVy8S3aPSZeaIFJUP1cRe+N7UDA84E0DO3lXm08AC1H8UmLoqUA8+hep
+	DvCljlfuCM70lxRjb84aCenWQCD5uyDbv9nqKVQast4NjRp/bzpmM3CwBM6fP6OxN9lTivD9iML
+	nD3Tr24KBrN06g7q4DW60hbA9xyrGCWJE+lIV6NvEZY+l6zxQGizUGz9EBOW93RDqWgk4M2JbkC
+	RfdWHIPHuR4kmo1X7hk4OC5up8v25MkRvmT4TYeTrC/loU4j5CqxrOpEKD3QW7j9t15pIBUSPG6
+	vFEvG8yfQGeePYi/11NaCohco+UqcT0NuXNgvqQ/bMJq1DVYy0WuRklaEi/Ip7qNZO5tfMsHzyV
+	0bZMGT9DpnzZFEBCyDceBPhmnMg+5jOQjuUd/7Z+W7nSfI0BcnOktryjUpA==
+X-Received: by 2002:a05:6214:1313:b0:924:8a27:beb4 with SMTP id
+ 6a1803df08f44-9249fce3551mr202206246d6.5.1798104543125; Thu, 24 Dec 2026
+ 01:29:03 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -61,104 +103,37 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 05:58:44 +0000
+References: <20261222-sc2-pinctrl-v2-0-1c5966113162@gmail.com>
+ <20261222-sc2-pinctrl-v2-1-1c5966113162@gmail.com> <20261223-bazooka-mantra-61d57d5ce88e@spud>
+In-Reply-To: <20261223-bazooka-mantra-61d57d5ce88e@spud>
+From: Mayank Raut <msingh2127@gmail.com>
+Date: Thu, 24 Dec 2026 14:58:52 +0530
+X-Gm-Features: Aa3M54ou7DlafUeafgGzQsrYouYsL7xyd6-R1U0Yx_5ILqjiVD6qgBfJ48SqKKM
+Message-ID: <CAEsGsFnOomk53qAh4h+Y7oBvnjXay-5hBZt3mmcQbpV6t3uVLg@mail.gmail.com>
+Subject: Re: [PATCH v2 1/2] dt-bindings: pinctrl: amlogic: Add SC2 peripherals
+ pin controller
+To: Conor Dooley <conor@kernel.org>
+Cc: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, 
+	Jerome Brunet <jbrunet@baylibre.com>, 
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Bartosz Golaszewski <brgl@kernel.org>, 
+	linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] gpio: mvebu: unlocked mvebu_gpio_mask_irqs() races with IRQ
-  unmask on unbind
-- [Medium] gpio: mvebu: handle_bad_irq() storm and RCU deadlock on
-  non-EOI unbind
---
+On Wed, Dec 23, 2026 at 11:10:07PM +0000, Conor Dooley wrote:
+> On Tue, Dec 22, 2026 at 09:08:20AM +0000, Mayank Raut via B4 Relay wrote:
+> > +#define GPIO_TEST_N 86
+>
+> Is this an actual pin?
 
-commit 22fb50a6e8647fbe2f7d72dbed7484681b0143fd
-Author: Rosen Penev <rosenp@gmail.com>
+Yes. TEST_N is a real pad on SC2. It is the last pin of the peripherals
+pin controller and a one-pin bank of its own (pin 86), with its own mux
+field (bits 3:0 of PERIPHS_PIN_MUX_F) and its own GPIO, pull and
+drive-strength registers. Patch 2/2 registers it as the TEST_N bank, so
+it can be used as a normal GPIO. The A4, A5 and S7 bindings describe
+the same pad as a one-pin bank too.
 
-gpio: mvebu: remove the IRQ domain after the gpiochip
-
-This commit registers the mvebu_gpio_remove_irq_domain() devm action before
-the gpiochip so the IRQ domain is torn down after gpiochip removal, and
-publishes mvchip->domain with smp_store_release() only after generic chip
-setup completes so mvebu_gpio_to_irq() defers until then.
-
-> diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
-> index ada70d2d15fc7..1adbfabac7cbd 100644
-> --- a/drivers/gpio/gpio-mvebu.c
-> +++ b/drivers/gpio/gpio-mvebu.c
-
-[ ... ]
-
-> @@ -1287,6 +1293,9 @@ static void mvebu_gpio_remove_irq_domain(void *data)
->  	struct irq_domain *domain =3D mvchip->domain;
->  	unsigned int i;
-> =20
-> +	if (!domain)
-> +		return;
-> +
->  	for (i =3D 0; i < ARRAY_SIZE(mvchip->bank_irq); i++) {
->  		if (mvchip->bank_irq[i])
->  			irq_set_chained_handler(mvchip->bank_irq[i], NULL);
-
-[Severity: Medium]
-Can mvebu_gpio_remove_irq_domain() deadlock in synchronize_rcu() on Armada
-370/XP and Orion/MV78200 when a bank handler is in flight during unbind?
-
-On those SoCs, the parent interrupt controller (mpic_irq_chip or Orion PIC)
-provides irq_mask and irq_unmask without irq_eoi, so chained_irq_exit()
-unmasks the parent bank IRQ in hardware.
-
-CPU0                              CPU1
-mvebu_gpio_remove_irq_domain()    mvebu_gpio_irq_handler()
-  irq_set_chained_handler(..., NULL)
-    /* masks IRQ, sets handle_bad_irq */
-  synchronize_rcu()               chained_irq_exit()
-                                    chip->irq_unmask()
-                                  handle_bad_irq()  <-- infinite loop
-  /* blocks forever */
-
-Because mvebu_gpio_mask_irqs() runs only after synchronize_rcu(), an assert=
-ed
-level-triggered GPIO line immediately re-triggers the unmasked bank IRQ.
-Since handle_bad_irq() never masks the parent IRQ, CPU1 loops in hardirq
-context and never reaches an RCU quiescent state.
-
-On Armada XP and MV78200, mvebu_gpio_level_irq_mask() only writes the curre=
-nt
-CPU's per-CPU mask register, so free_irq() on CPU0 during gpiochip_remove()
-does not clear CPU1's mask register.
-
-Even if the line deasserts and avoids storming, nothing re-masks the parent
-bank IRQ after synchronize_rcu(), leaving it unmasked in hardware while
-disabled in software.
-
-[Severity: Medium]
-Can mvebu_gpio_mask_irqs() race with a concurrent IRQ unmask during unbind
-and leave GPIO interrupts enabled in hardware?
-
-In mvebu_gpio_remove_irq_domain(), mvebu_gpio_mask_irqs() writes the mask
-registers without holding gc->lock or clearing ct->mask_cache_priv while the
-mapped virqs still have the mvebu irq_chip callbacks attached until
-irq_domain_remove_generic_chips().
-
-CPU0                              CPU1
-mvebu_gpio_remove_irq_domain()
-  mvebu_gpio_mask_irqs(mvchip)
-                                  enable_irq()
-                                    irq_startup()
-                                      mvebu_gpio_level_irq_unmask()
-                                        <-- re-arms CPU1's mask reg
-  irq_domain_remove_generic_chips()
-
-Because irq_shutdown() increments desc->depth to 1 without detaching the
-irq_chip, an unaware consumer calling enable_irq() in that window enters
-mvebu_gpio_level_irq_unmask() (or mvebu_gpio_edge_irq_unmask()) and rewrites
-ct->mask_cache_priv to hardware.
-
-On MV78200 and Armada XP, the mask register helpers select the per-CPU
-register using smp_processor_id(), so a mask re-armed on another CPU is nev=
-er
-cleared before unbind completes.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224054311.1173=
-518-1-rosenp@gmail.com?part=3D2
+Mayank
