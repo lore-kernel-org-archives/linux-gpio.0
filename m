@@ -1,99 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798091003;
-	b=lTCO6T7vnVszK9OJAMVCvIDwJr2rk0GlbNmLd6nLxR1KN8xqTJn8Haz5HqhipvNgBBWH
-	 CWlGDi+rQD4hXOW2JGU+MDCuJkyAsafscrVCzS5MZDchdTPLjXB26Fe+ch8ZZSFxL4dUF
-	 hUTks7hPhmtea1MEnG1frk64Wa1nTP8aclsrBs4sEzUhxchwM5cHQ7nygv+Ad3Jbs1PEf
-	 BkMxTcZSGBFPfHO3u7NcfPudk7oZC/zjDYFqcthxkMszoIj+ttyQO7Eje+WCvxwQQS3iA
-	 xGgpvrOSPoQGj4VavVfQnh+lwKTxqKCuz7s1H4JLooG/kh6tSGlhwjmBRNsC8/WMkmQ==
+	t=1798091634;
+	b=eEV+laVoHdfN6nsF+kHdsRXU5Y1YbtqZzP7CYeOWVZunefCiJamwMYbTGDtGQb8BMRcd
+	 5wJIJs/tbkKPE5cMysTzwdYMHhUhyOQMKQJUGZF3FzVfZTGtYk9Tmy/mzeuSF3JlIQ4PW
+	 FpFQAvOYJOc9gu8i9MnTXaHgcLkqjFiyJcKOhVCfzzQKILtL6/A0zPPy5/ndS5dKPgktk
+	 OunQWnejP9NzdLQXQlZJEpnhKFT0QZvt8qeh7J/nTnS3aa3S6q81aEtSSTsUvFZyLilaB
+	 f3YEQtS03XEJHE3nkAovvyggsQXBK4OBfIiBTMQXQhh94rOCJ3KzTdyQHSqZrRbMB+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798091003;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8DKuywP8LXE68uIGlFLbnoWSJZRIqPz6odXEty7J750=;
-	b=QXg8JclS9pI29QrpwTodeqM6sSHJG1ENUUbLUMvLeY77pXs6l8hHT2A/W+j6/WX7fXWV
-	 vQb246eWj63pbMK64HgbWfqxYXh18TKpbr+pWkbgrvfuO+K4wzjRpVcvang9ZjnyEdWCH
-	 G+CjutaTYCByY0P9k0t/VbjLYGRFxFpivAqRDQwPtRd6QJhQVr2u6os+SkxuTownESxu+
-	 penBbWcLAjwVc3eYihD2RJUPt5cjFQEApUAoRHq8QXezAimRzgBU8ATjW+mJp9Q93Dbvb
-	 k9+hvGXyOSxWe57ALzyE/3HyqAIdu2RuEfVBvUjY3PJJwO030QnUp0SYw+LhfAerBcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798091634;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=/lSb7PJf/xEAj8D2BNQ/OED6+w4ZbMxx+iYMqXjQ62w=;
+	b=tRyzWsKwjrvvovnrquHW+MkORmH4EDhN9Q0SnT4EOqjLfQlkjGLAkk5u9d0+ppb37Qa+
+	 mzE6pfYUFdG7ySrtMKaXhjMPuAz7SSpw9tF2/zvPf+p+nJB/fH/HhJkaEgDtP6BORWHUS
+	 h7HnmcTVSTAMGx/0ryN27cq0MsyKPiwOVGMrj7Ma++iRx1aIvFFqV2pEatdUKnYKWX1kj
+	 ITwC5BjLfaYTGM1M5fqgXEFuWVMY9L0ibePEC8/nqHoINLHrEIYUUA4xdXKveG4Nxh91x
+	 jA+59UcKljIhcU852NV7eRPq0bBFxz2KEyStuQ3Bp92WAdTBaIp5C1U1D7UMXrsrsYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uSZSF5PH;
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="CTJz/kO8";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 573B3606A31A
-	for <linux-gpio@vger.kernel.org>; Thu, 24 Dec 2026 05:43:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 573B3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A252606A31A
+	for <linux-gpio@vger.kernel.org>; Thu, 24 Dec 2026 05:53:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uSZSF5PH
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8e1cd45e26dso1637205b3a.0
-        for <linux-gpio@vger.kernel.org>; Wed, 23 Dec 2026 21:43:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798091003; x=1798695803; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8DKuywP8LXE68uIGlFLbnoWSJZRIqPz6odXEty7J750=;
-        b=uSZSF5PHElosreG7zbo9ACEJc3ZifapcqgWUEaoCBgscsdStzpTOzdv6vfzMuzgvt7
-         gpTr9xfQVTVKfg8or0z6LATtgdKaHcFn3DXm0+T1fdwL5yVjLv4HC+ldX47xXNjUPeo9
-         SRDL5mqsMBhMfGRt55pwxbJ/BzBQ62/Jztam+P0mH6gJBFj5prQED8AsUAP759NOChgg
-         Lt1sdleSqTO+bCJrWKttU5OjuORd8euo5CYMOMq5byevjsPDRGXNhAhubJW5FXH3kTTa
-         5yIYge/UnYXkyhRtbVu3TifyCkcV2CuXqhRIG8Dw//5k9zmjgy/LeOussXIm+IV+UDac
-         /AJw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798091003; x=1798695803;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8DKuywP8LXE68uIGlFLbnoWSJZRIqPz6odXEty7J750=;
-        b=d7dlIO39nBdd2MI+Vg9/Qv2GU8qpTmrUBARbgFnMPT/9Vp7GVun82YvrwaMJ6D09cH
-         wW7dzmCQl9OfcBazlPjTfrUjHagLeWF+Gskc5mm/UQ5TEP0J2gVkGgj5yIEAAnmUIRkz
-         DV5dN6vFjLCnzLkuBTOt2tNqBOJAmelWxoUVnR9weDQGHgNJdWo/ntOpVf5jim8UNSks
-         qrydgbURF54MNek8Iw9Ib17Sc80EQAf/RTxsyFWJdtAAjQQF0mem7cAefKCnBEQbx8E2
-         /OZl0QmKY2cpMOmiyLGBT4BdkTIQClkB6UoK6AXDKAl8rfPBGP3b3JHa1Zqi4Sg3keS0
-         /r4g==
-X-Gm-Message-State: AB4q+uFAUt86DtEQ6Akvciq+wYD+BwIGg14xiSyuKicFxPp7Sul/389M
-	91lxm3u+FrBC6Cfov7WSTbMZfPAuVHrWbN2MS7orGUrmDKUsQmE6jZus
-X-Gm-Gg: AZFdTZeuN4+KcabGYcp/o/stpRH8jGPp0CavmfGvMefg4mS2TgxVUBxIGKFlX3ylumd
-	H+F59DuwYN82tkjUzP1PqgraFvYtJ0PERZbUnSLkc94PjqrMx2VfVuFj25Pi0ENJHUZMfnqS/lg
-	Ms5UVk26a0mP67bLA660/oPx+ZRvrTqHw6OKbGwRSfh6S385osKXf3x+NboT3U8yBy6LGhrAnTd
-	Izo9D6QZgQBCnusSDH+r5oLJPJJ4HfQPOB/Eqhs4j/Jq4AbfVyAGSsCaxP5U4MjAzYFoDVUUXUX
-	6BGA9d2SFYGHYIolPkbcZw/pjOGFs2qjGxNoaHsKEFh0XCte4kacVfheHrjkMn8nmGkFuBQN2Yc
-	hF/rR6fH0OT8/IIypZHn2xhn+G9kkWyxpESrce/srJO8zYGeDkh9rjLU12e8rr14sLuTbxmMfyh
-	QCu2A+hizLLEG8d9Vic6HjWaLIA6nuiIWB6A99V2z2ySnJST8CejEZ3E0BNZrnuTvEIyFx2K6Pv
-	kulCvgSQpCvT9nzIAOV+1r0apmwQFVFI1iQQGM8LbBGjlT5KgXMxULiivYVl4d7XgN0atcU8W6k
-	j9y6ssU26KE2nI4JKo5Lpl7EPXlBFu6ABktfnuCClo+zzZOfuturYxRlIb9L47TdJ+NdNrAVhHh
-	kerFT5WNy5vHeSK4t3f9dg3xIBatwNhS+HZfK50c6Pfmoh2cnvfMs0904YjaGTI3O1ygI8BWtj3
-	8KGfJo2/L9ObWtcD9Qe8m73EhT+2AvIhKK05b7XRu3kic1cuhPBobxSN4qrrY=
-X-Received: by 2002:a05:6a00:2e92:b0:8f2:2768:25e2 with SMTP id d2e1a72fcca58-8f274c6bcfcmr7030604b3a.17.1798091002628;
-        Wed, 23 Dec 2026 21:43:22 -0800 (PST)
-Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626cba8sm12598436b3a.35.2026.12.23.21.43.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 21:43:22 -0800 (PST)
-From: Rosen Penev <rosenp@gmail.com>
-To: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Jason Cooper <jason@lakedaemon.net>,
-	Thomas Petazzoni <thomas.petazzoni@free-electrons.com>,
-	Uwe Kleine-König <u.kleine-koenig@pengutronix.de>,
-	Andy Shevchenko <andy.shevchenko@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CTJz/kO8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6BA21F000D9;
+	Thu, 24 Dec 2026 05:53:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798091633;
+	bh=/lSb7PJf/xEAj8D2BNQ/OED6+w4ZbMxx+iYMqXjQ62w=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=CTJz/kO8lM1XfP4am1CoYcdJKwfQ1Odx0E0oPxOdPC/UVVbDGlFliaWIu1v8gTnw7
+	 QMVSWXHA0nfiJ2flu1YibT8dP8n013iuRBMvoJXJii1LrpHvdBgiRvmgT2/MvHFhOa
+	 aUYTAIkGLEl0S+WwhP5yjsT/wkBR7Mwz9WWFxxTaqbNrroslNyvu0HTsXEdd7VH34D
+	 0rmCUUFjI8LYqBzN2FSrMQeFfOAq+k+HUwo8mUKgobRXRQkaI/dCI0lnaQjRc2SMEy
+	 sH18y773tKqpipsOGkpWRz7Iouuam8PA4nO4PrsTicdHwfu+91DvzLHpMbM229uUti
+	 Mx5nWRii4UiKg==
+Message-ID: <sashiko-outbox-286903@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 3/4] gpio: mvebu: lock the GPIO lines used as
+ interrupts
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Rosen Penev" <rosenp@gmail.com>
 Cc: linux-gpio@vger.kernel.org
-Subject: [PATCH v3 4/4] gpio: mvebu: dispose of the IRQ mappings before removing the domain
-Date: Wed, 23 Dec 2026 21:43:11 -0800
-Message-ID: <20261224054311.1173518-5-rosenp@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261224054311.1173518-1-rosenp@gmail.com>
+In-Reply-To: <20261224054311.1173518-4-rosenp@gmail.com>
 References: <20261224054311.1173518-1-rosenp@gmail.com>
+ <20261224054311.1173518-4-rosenp@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -103,41 +61,124 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 24 Dec 2026 05:53:53 +0000
 
-The devm action added by commit 644ee70267a9 ("gpio: mvebu: fix irq
-domain leak") removes the generic chips and the IRQ domain on unbind,
-but leaves every interrupt mapped through mvebu_gpio_to_irq() or a DT
-consumer in place. irq_remove_generic_chip() only resets their chip and
-handler, so the descriptors leak and their irq_data still points to the
-freed domain.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] gpio: mvebu: UAF of freed gpio_device in
+  mvebu_gpio_irq_reqres()/relres()
+- [Medium] gpio: mvebu: missing gpiochip_disable_irq()/enable_irq()
+  blocks output mode
+--
 
-Dispose of the mappings before the generic chips and the domain are
-removed, as gpiolib does for its own irqchips. The gpiochip is removed
-before this action runs, and with the lines locked as interrupts,
-gpiochip_remove() has already freed the interrupts consumers still held
-on them.
+commit 9a05647dc7967c17af3c216511a99bdf5d1b4fc5
+Author: Rosen Penev <rosenp@gmail.com>
 
-Fixes: 644ee70267a9 ("gpio: mvebu: fix irq domain leak")
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
----
- drivers/gpio/gpio-mvebu.c | 3 +++
- 1 file changed, 3 insertions(+)
+gpio: mvebu: lock the GPIO lines used as interrupts
 
-diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
-index 056de6f6153d..0db371489e2f 100644
---- a/drivers/gpio/gpio-mvebu.c
-+++ b/drivers/gpio/gpio-mvebu.c
-@@ -1338,6 +1338,9 @@ static void mvebu_gpio_remove_irq_domain(void *data)
- 			irq_set_handler_data(mvchip->bank_irq[i], NULL);
- 	}
- 
-+	for (i = 0; i < mvchip->chip.ngpio; i++)
-+		irq_dispose_mapping(irq_find_mapping(domain, i));
-+
- 	irq_domain_remove_generic_chips(domain);
- 	irq_domain_remove(domain);
- }
--- 
-2.56.1
+This commit adds irq_request_resources and irq_release_resources callbacks
+to the mvebu generic irq_chips so requested interrupts lock and unlock
+their GPIO lines via gpiochip_reqres_irq() and gpiochip_relres_irq().
 
+> diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
+> index 1adbfabac7cbd..056de6f6153df 100644
+> --- a/drivers/gpio/gpio-mvebu.c
+> +++ b/drivers/gpio/gpio-mvebu.c
+> @@ -409,6 +409,22 @@ static int mvebu_gpio_to_irq(struct gpio_chip *chip,=
+ unsigned int pin)
+>  /*
+>   * Functions implementing the irq_chip methods
+>   */
+> +static int mvebu_gpio_irq_reqres(struct irq_data *d)
+> +{
+> +	struct irq_chip_generic *gc =3D irq_data_get_irq_chip_data(d);
+> +	struct mvebu_gpio_chip *mvchip =3D gc->private;
+> +
+> +	return gpiochip_reqres_irq(&mvchip->chip, irqd_to_hwirq(d));
+> +}
+> +
+> +static void mvebu_gpio_irq_relres(struct irq_data *d)
+> +{
+> +	struct irq_chip_generic *gc =3D irq_data_get_irq_chip_data(d);
+> +	struct mvebu_gpio_chip *mvchip =3D gc->private;
+> +
+> +	gpiochip_relres_irq(&mvchip->chip, irqd_to_hwirq(d));
+> +}
+
+[Severity: Medium]
+Can mvebu_gpio_irq_reqres() and mvebu_gpio_irq_relres() use a freed
+gpio_device during driver unbind?
+
+mvebu_gpio_probe() registers mvebu_gpio_remove_irq_domain() via
+devm_add_action_or_reset() before devm_gpiochip_add_data().  On unbind,
+devres runs in reverse order, so gpiochip_remove() drops the gpiochip
+reference on gdev before the IRQ domain is torn down.
+
+CPU0                              CPU1
+mvebu unbind (devres teardown)
+  gpiochip_remove()
+    gpio_device_put(gdev)
+      kfree(gdev)
+  mvebu_gpio_remove_irq_domain()
+    synchronize_rcu()
+                                  request_irq()
+                                    mvebu_gpio_irq_reqres()
+                                      gpiochip_reqres_irq()
+                                        gc->gpiodev->owner
+                                          <-- use-after-free
+    irq_domain_remove_generic_chips()
+    irq_domain_remove()
+
+When no GPIO descriptor holds an extra reference on gdev, gpiodev_release()
+frees gdev, gdev->descs, and gdev->srcu before synchronize_rcu() completes.
+A concurrent request_irq() then dereferences the dangling
+mvchip->chip.gpiodev in gpiochip_reqres_irq(), causing a use-after-free.
+
+A similar race happens if request_irq() is preempted inside
+gpiochip_lock_as_irq() after gpiod_get_direction() drops gdev->srcu and
+before GPIOD_FLAG_USED_AS_IRQ is set, letting gpiochip_remove() skip the
+line and leaving mvebu_gpio_irq_relres() to touch freed gdev on free_irq().
+
+In addition, irq_remove_generic_chip() clears d->chip and d->chip_data
+under desc->lock rather than desc->request_mutex, so it does not serialize
+against an in-flight mvebu_gpio_irq_reqres() or mvebu_gpio_irq_relres().
+
+[ ... ]
+
+> @@ -1459,6 +1475,8 @@ static int mvebu_gpio_probe(struct platform_device =
+*pdev)
+>  	ct->chip.irq_unmask =3D mvebu_gpio_level_irq_unmask;
+>  	ct->chip.irq_set_type =3D mvebu_gpio_irq_set_type;
+>  	ct->chip.irq_set_wake =3D mvebu_gpio_set_wake_irq;
+> +	ct->chip.irq_request_resources =3D mvebu_gpio_irq_reqres;
+> +	ct->chip.irq_release_resources =3D mvebu_gpio_irq_relres;
+>  	ct->chip.flags =3D IRQCHIP_SET_TYPE_MASKED | IRQCHIP_MASK_ON_SUSPEND;
+>  	ct->chip.name =3D mvchip->chip.label;
+> =20
+> @@ -1469,6 +1487,8 @@ static int mvebu_gpio_probe(struct platform_device =
+*pdev)
+>  	ct->chip.irq_unmask =3D mvebu_gpio_edge_irq_unmask;
+>  	ct->chip.irq_set_type =3D mvebu_gpio_irq_set_type;
+>  	ct->chip.irq_set_wake =3D mvebu_gpio_set_wake_irq;
+> +	ct->chip.irq_request_resources =3D mvebu_gpio_irq_reqres;
+> +	ct->chip.irq_release_resources =3D mvebu_gpio_irq_relres;
+>  	ct->chip.flags =3D IRQCHIP_SET_TYPE_MASKED | IRQCHIP_MASK_ON_SUSPEND;
+>  	ct->handler =3D handle_edge_irq;
+>  	ct->chip.name =3D mvchip->chip.label;
+
+[Severity: Medium]
+Does this regress consumers that disable the IRQ before driving the GPIO
+line as an output?
+
+gpiochip_reqres_irq() calls gpiochip_lock_as_irq(), which sets both
+GPIOD_FLAG_USED_AS_IRQ and GPIOD_FLAG_IRQ_IS_ENABLED.  Neither chip_type
+calls gpiochip_disable_irq() or gpiochip_enable_irq(), so
+GPIOD_FLAG_IRQ_IS_ENABLED stays set until free_irq().
+
+A consumer that calls disable_irq() (or requests the IRQ with
+IRQF_NO_AUTOEN) and then calls gpiod_direction_output() will now fail with
+-EIO in gpiod_direction_output_nonotify().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224054311.1173=
+518-1-rosenp@gmail.com?part=3D3
