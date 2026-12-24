@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798138042;
-	b=wThZkZQTzPzrXxfN8Gs2KvWbmDIqRIipCkgsggUBNai8z0KkEJm3Au44d5GNQ97MuJ18
-	 Rn1IRd06xy2w9SqOyRibzU8GrUqhqvd8C6aa8QKFiP8KavdfbNKTb8RbTfcjGu/xrGspv
-	 Q7nij4x9uhilYSsQ+VFxbE8mgzpkMz+Dz6ARU6U8lp8hrdrre711AxDaboWo1PkxTinPs
-	 lIvor7vJR9MiiTPBxCWLdBYuYDEe1Uas7WPA+dqCXeUeYMKsSlRxEvmh+bmDSCnjyhYJ0
-	 pzMAjU23pj+zy/NgPNuvBjxTO8BvEVSD0HqntBuIvG1aCzwkm2tjrS9q+Klc/vckZMg==
+	t=1798138055;
+	b=1UX/HBTe4rxAmx7G52O6lRTGKL3aHts9dZNkFDEidoUZPYi2EXgYkg+kvJ+xyxx4NKx3
+	 xbG8X7+cLeYulfitM35f/yG1/m640FZ/pmMdWD4t0kg2IvuMoHebbKYd1ivp5xRbpYpru
+	 PK24oPFzMPSUc3MMa/JMpYjry9kXrlMqlFFwNYmi1yCew5NXtP58k5GKI9zm1eteHB55H
+	 o0g4aMduCdziJ5zknyMMBdW+hTm34jLrD2UfTDb49jNr+O1T6sOiBJxwsl0IcHt/8TXRe
+	 hw3ua8J7oJNyXILmSsD8JdrJglp465rr1PnRAlmb2batwsA2DHJ/iKHhYi8EHvDAqrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798138042;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798138055;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=5tTeYgHxRxz4IEfBUVuC0O4Cy6JM9S6EsPGZyC+yCko=;
-	b=XGTrT8jdmfpWRZp3sP2ja7JQ11S3nDgILi8LpNMczw0V2ugN6By1AURG+jARKGtPSYO0
-	 Q0IZ00OdOC8gRzueInCL8iF84Erf9R+hKLbA88XoaDZp7VVxHdpe/LZe0PuZvALYF9PuV
-	 G7MOGbYAuYxxm4xeLg0casspniT+alqxKRczb6C9Z98PLfR0kvcXqilmsrhdnralS64nu
-	 81EHelOJzkft5kHEZO6Vb/iiPkWsMyEF2pe8NN86KAKjLODhpa8iaop+eeZptWC9zxSao
-	 QBIZ5IgpBvvZN6bjlpSc7R/1kZg/76xXNBb2lqhepOXS09GCzHZXCW1MGj9IB+QINiw==
+	bh=FBRg/7pGjbjB3OyHsyCDA/sRNL56/ozuv4xBeuglx5c=;
+	b=ykXdHW1b2/8/9jeWxjlsHw3oPwZzbzxa+n7G24bVmnQe7crIqm/x/AiKki1fQigxousG
+	 DwA2ZHe9K3PgvbmttwfurQrowMshk7pKem2+x/58JzjtSfGHzO3UL5dcIFtudB7XC8/Gx
+	 e7rpDmeFQ1YJSG5ihPqYiRjEVDW0lrNGxiPR7n1wnE3MzgxEqeOk2K496S9k3t98Amvyr
+	 4f8Z3f0QMs6xCHBaqeAwe2eHiPFUp4Huhqg9RIfypBr0WfbBvAU4SlkMh9pXGOgocaOWJ
+	 9Pu7F3Oo25AS6OG5yL1Lho7CNUp8rOnxeCt0zKJW/ITNP7po0D3FOVfffsiXKNs9uxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=v8XzMZ1X;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=xrEX3Ahf;
 	arc=none smtp.remote-ip=185.246.84.56
 Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 870C3606A322;
-	Thu, 24 Dec 2026 18:47:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 870C3606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ECBA606A326;
+	Thu, 24 Dec 2026 18:47:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3ECBA606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=v8XzMZ1X
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=xrEX3Ahf
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 4E5231A1BEF;
-	Thu, 24 Dec 2026 18:47:20 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 03E921A1BEF;
+	Thu, 24 Dec 2026 18:47:34 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 21991608A0;
-	Thu, 24 Dec 2026 18:47:20 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id F371311550168;
-	Thu, 24 Dec 2026 19:47:12 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id C2B8C608A0;
+	Thu, 24 Dec 2026 18:47:33 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id BA62B11550169;
+	Thu, 24 Dec 2026 19:47:27 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798138037; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1798138051; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=5tTeYgHxRxz4IEfBUVuC0O4Cy6JM9S6EsPGZyC+yCko=;
-	b=v8XzMZ1X7Y5ZuHhOFER7C5nB105fW9byNCdiE4aOiGGMeX6hVItiPLSbR9Xw3wQ49qimdh
-	P5lcoNQ2gDqxCImCCtbjkCDgc9kCB+PJwUQp1lsN6ACBYTp+93DTsxxUpHmRv517ZKwcOz
-	Nkt6PyXrqZ+NBaeOEwy7WIAzl3LTyyyPjY6TrwuKI6g7xIxPsJRfqHtpaz7VfnZrE3ftlN
-	yr88F0U/qB0TPIAGtCfsMY753zVLQwXg500sn1/yyZ5CqCqAxYRxNZndAPlCp9eugL9uE/
-	VLVLYMkiPIB026VbYBsQ8dOHxLQod+ijVTjOiymGLOLMmtMPrn8auu+2D/sxMw==
+	bh=FBRg/7pGjbjB3OyHsyCDA/sRNL56/ozuv4xBeuglx5c=;
+	b=xrEX3AhfYUVJLQez7Ul6DdGsoiJOKZtyMgLS5NG6oSSbsRM9We5D0q0qwXR/eDVBoA36aA
+	wvX0V6OQdxQgLlGaG8DyuqvPRTULCpmgBW8Ayrrhtx86LY/LziSxeOEuyY5KwEFZXdGHCG
+	cPQfNbUOyB9CSGENBAz84mvkPx93zMi1ueL6siPoUnmSAVGxei5IhIzAHpdFfC1+QEcVWr
+	bMNY1NKhGbjh+MVDifbm7wdAx+iLlSaHw/a0f1qqGVqiFpovVWjRQJurRvd5DAIvIiplof
+	BWIzS5zP6gswp+fWnVfaBtfgK1kthecg4lTcHjK1Zp2giAzlOUw2MCRcsQfGrg==
 From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Date: Thu, 24 Dec 2026 19:45:43 +0100
-Subject: [PATCH v2 13/33] pinctrl: ingenic: Use a raw spinlock for GPIO
- interrupt registers
+Date: Thu, 24 Dec 2026 19:45:46 +0100
+Subject: [PATCH v2 16/33] MIPS: enable interrupts after TRACE_IRQS_ON in
+ syscall_exit_work
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261224-rt-mips-preempt-rt-v2-13-be8ce9341ef3@bootlin.com>
+Message-Id: <20261224-rt-mips-preempt-rt-v2-16-be8ce9341ef3@bootlin.com>
 References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 In-Reply-To: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
@@ -94,43 +94,64 @@ Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
  Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
  Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
  =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
- Florian Fainelli <f.fainelli@gmail.com>
+ Paul Burton <paulburton@kernel.org>
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-From: Florian Fainelli <f.fainelli@gmail.com>
+TRACE_IRQS_ON starts by disabling interrupts, as trace_hardirqs_on()
+must be called that way. syscall_exit_work uses it after
+local_irq_enable, so syscall_trace_leave() runs with interrupts
+disabled if CONFIG_TRACE_IRQFLAGS=y. On PREEMPT_RT, it takes the
+sighand->siglock sleeping lock through ptrace_notify().
 
-With PREEMPT_RT and lockdep on the CI20, setting the GPIO interrupt
-type reports an invalid wait context. __setup_irq() holds the raw
-IRQ descriptor lock when ingenic_gpio_irq_set_type() reads the pin
-state. The MMIO regmap then tries to acquire a sleeping spinlock.
+Swap them, as is done on syscall entry.
 
-The GPIO mask, acknowledge and interrupt dispatch paths also access
-the register map in atomic context. Use a raw spinlock so these
-operations remain safe with forced interrupt threading.
+Logs from QEMU emulating a Boston board:
 
-OpenAI Codex identified the lock nesting from the CI20 boot trace,
-prepared the fix and tested it on the board.
+    BUG: sleeping function called from invalid context at kernel/locking/spinlock_rt.c:48
+    in_atomic(): 0, irqs_disabled(): 1, non_block: 0, pid: 145, name: fcsr64
+    preempt_count: 0, expected: 0
+    RCU nest depth: 0, expected: 0
+    locks held by fcsr64/145: 1, on CPU#1:
+     #0: a800000006d42358 (&sighand->siglock){+.+.}-{3:3}, at: ptrace_notify+0x44/0x90
+    irq event stamp: 455
+    hardirqs last  enabled at (455): [<ffffffff80d350dc>] _raw_spin_unlock_irqrestore+0x74/0x98
+    hardirqs last disabled at (454): [<ffffffff80d34acc>] _raw_spin_lock_irqsave+0x84/0x90
+    softirqs last  enabled at (0): [<ffffffff8014b938>] copy_process+0xa00/0x1fe8
+    softirqs last disabled at (0): [<0000000000000000>] 0x0
+    CPU: 1 UID: 0 PID: 145 Comm: fcsr64 Not tainted 7.4.0-rc3-00148-gf47fbdbad4fc #24 PREEMPT_RT
+    Hardware name: img,boston
+    Call Trace:
+    [<ffffffff8011b284>] show_stack+0x5c/0x150
+    [<ffffffff8010f84c>] dump_stack_lvl+0x90/0xf0
+    [<ffffffff801999e4>] __might_resched+0x1ec/0x238
+    [<ffffffff80d30968>] rt_spin_lock+0x68/0x298
+    [<ffffffff8016a354>] ptrace_notify+0x44/0x90
+    [<ffffffff80118e2c>] syscall_trace_leave+0x7c/0x270
+    [<ffffffff80112f94>] syscall_exit_work+0x5c/0x64
 
-Fixes: e72394e2ea19 ("pinctrl: ingenic: Merge GPIO functionality")
-Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
+Fixes: d8550860d910 ("MIPS: Fix IRQ tracing & lockdep when rescheduling")
+Cc: Paul Burton <paulburton@kernel.org>
 Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
 ---
- drivers/pinctrl/pinctrl-ingenic.c | 1 +
- 1 file changed, 1 insertion(+)
+ arch/mips/kernel/entry.S | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/pinctrl/pinctrl-ingenic.c b/drivers/pinctrl/pinctrl-ingenic.c
-index e2c3ac8c1242..fbb9975db400 100644
---- a/drivers/pinctrl/pinctrl-ingenic.c
-+++ b/drivers/pinctrl/pinctrl-ingenic.c
-@@ -4389,6 +4389,7 @@ static const struct regmap_config ingenic_pinctrl_regmap_config = {
- 	.reg_bits = 32,
- 	.val_bits = 32,
- 	.reg_stride = 4,
-+	.use_raw_spinlock = true,
- };
- 
- static const struct of_device_id ingenic_gpio_of_matches[] __initconst = {
+diff --git a/arch/mips/kernel/entry.S b/arch/mips/kernel/entry.S
+index 891393626dc6..2864b650a156 100644
+--- a/arch/mips/kernel/entry.S
++++ b/arch/mips/kernel/entry.S
+@@ -161,9 +161,9 @@ syscall_exit_work:
+ 	li	t0, _TIF_WORK_SYSCALL_EXIT
+ 	and	t0, a2			# a2 is preloaded with TI_FLAGS
+ 	beqz	t0, work_pending	# trace bit set?
++	TRACE_IRQS_ON			# disables interrupts
+ 	local_irq_enable		# could let syscall_trace_leave()
+ 					# call schedule() instead
+-	TRACE_IRQS_ON
+ 	move	a0, sp
+ 	jal	syscall_trace_leave
+ 	b	resume_userspace
 
 -- 
 2.56.1
