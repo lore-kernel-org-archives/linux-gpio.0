@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798138027;
-	b=L5AafT9MoK7OcGkZnQrCtuW1aPdqa9FM+HI5tILgBdTtr25ZYubzuL7mtGSyoUTTGwT6
-	 ab8ZkzBvYTUj3RAjgGiu3AgtPYcACkX28zqJtnwvtPPJqSrRMjq5gfsW7lr6jvtD3Jtw7
-	 1voOKyp6kkvIr9e94a1UidJj1gt64h419z8glQ02YxepCg6gJfo2BQWZpYdUDpCq41B7C
-	 6igJkJblHym3K5FwUx1IeguwfFZgtDQZyFGgXYVsGwX/nojU4Q+QcAbMPKNDCjbXH4e/5
-	 IFbathdoWiWzVFf6KuR8CNchG/u/OiiieUde19LUdUVrVuLBCHq6/PN7TH2llVzkuxQ==
+	t=1798138036;
+	b=2Q4L3Q4lKabr0xLenmiDvwJxEpe+f6oGCjqfO7FJz0zyNt+ezumleS7KaM/LEr09t2lx
+	 c3s2paZS8wIHzibKqTju20F+gET+A+V2Q1dsbm+CEAMs05BN3mREsSFIE/vR+JrrGSrtp
+	 CqhYnQjBMT54xtjXUN/Nj36ye5up9tejYPaMz2AgGMpCPUU0T+itnM+6F47bqx8HzzvFb
+	 YLGHQaNQvrX9EOQsTMSuzC6T5Fj8px0OoLRICn0eBYBfaZ0bXAghgwVxSnZH5/WVK6OK4
+	 CA7VfAtX9MRExcelxlu6v7X3W4oaRKNjxddDRi66nmSnD9mNCybd3Kjr26m5LFOsWrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798138027;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798138036;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=IKM31YPJL3pD0wIcqUcVoHXVBybnezHnvPSOVMYWsMY=;
-	b=E/GIT19BLFZowzDH6t55PGLKXs+uxQx9faYmyOGnPqLXfBxuc+/lfGRVADJwYPUbMmtm
-	 SDeB7FsKEXnXNAsXxZrYqGCGobbDDuD2E9C4n6svfV2IJeiZCrd67a4LRQL4XztdJHUe8
-	 0Anyv0kTGXkBoyr1KjvrkwHoGCzU6YnzR3pFfyoi779SFgNqy0BeYaWwjnL0M8xO2Viag
-	 lccJuWnYRcNyj0zxFpo11A6CZZgM+E+dqOToY7fr4nCtdyH1Aq5yLERvtpWcw6x1t/mf1
-	 KHRZbDtZJzN2TMLTq2VpVupRIZyTC8XuJ5v7/TRp0sqtYMVTI10XWZNTCSeUV8ctDNg==
+	bh=c7cNa+ies2Ov0DYafkaTNVJew0268bpf1SX2QuqwZq0=;
+	b=tmsOmp8F/I5SJox2yCgVLbav1hJAGVBr4DsSbpNShQ4AFIGNlR3p3+t6grjNmG7bmj6G
+	 xrIzrcc05/leJDG+o2yFjZhAuYfwhB3uI9wishIV6hov4AuyIdzh5ajqMr/E8XMI8dlTY
+	 8EHeVhDW8CcqPUK0udRqmelzh6lZuT02WLbvKelxfj3JtRo0jU5FAr8dDRDGWvZVVv+Pk
+	 yr43HXjF7c0ZyRkvCu5oBoapfFDgUIhzT6ZlDl2Gnafu9ih9nlSC0AGvSoNA6M2r34Tjw
+	 lO6wVJW0QdPPTRHlfzUc7OOHFEIsP7RWjNAZT837mHyCJA6+ckDZ6WkliQiUaox4YJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=AxJ6hQXx;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1zUvOXv4;
 	arc=none smtp.remote-ip=185.246.85.4
 Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09017606A31A;
-	Thu, 24 Dec 2026 18:47:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09017606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F478606A31F;
+	Thu, 24 Dec 2026 18:47:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F478606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=AxJ6hQXx
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1zUvOXv4
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id BFCB94E41A97;
-	Thu, 24 Dec 2026 18:47:05 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 2A0FF4E41A97;
+	Thu, 24 Dec 2026 18:47:15 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 8A0DE608A0;
-	Thu, 24 Dec 2026 18:47:05 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E752F1155016A;
-	Thu, 24 Dec 2026 19:46:59 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id E8F1A608A0;
+	Thu, 24 Dec 2026 18:47:14 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 82F1811550169;
+	Thu, 24 Dec 2026 19:47:08 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798138023; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1798138032; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=IKM31YPJL3pD0wIcqUcVoHXVBybnezHnvPSOVMYWsMY=;
-	b=AxJ6hQXxwSH+eonN1axZpBCrlUqrwC5Q0aWHsdEqSko2PZTpIjxPIx7k/Fx2z6qOiWR7JH
-	YdsUxnS6D4uvwnOOk2Z9F6o/eiQ+tnvsGY8jxLvmZC+NYFo1jcE4aDE7EL3HQkfol9oCl4
-	L5fQ/yjIRk/Y0JZzjDnIPR42FB2zzG6B+tUWLuTalPMPwXZY0mcZqz5VLjM9mXMsPniV+I
-	GWPJxTjYivxowbx9HCyAtmLA7RynzT+1a7c3EWqdcynNSqXZHkgkt7YXl7sBv/Yx2ZoniY
-	ehB5E8Hgi3dvYBUNQ+kivh/dvyv9uQ1GswfP3+3DBl41zOpyVUdORKOODMAQjw==
+	bh=c7cNa+ies2Ov0DYafkaTNVJew0268bpf1SX2QuqwZq0=;
+	b=1zUvOXv4HIAl9tdWnZy8dDSrWVY8/Fd73VCGPUuG5pCwbvLBpb/xLyDx/YHP8hU7wuzHMJ
+	0Jwb/zS14kn46t/tvmVf6sbV6Ww64LRMDOaoswPo6GU31TEIp8Q6/i65ilzJSDoB6EhvuC
+	bH6ODkJkj7YpXdMkWBenWEkPMa+SlpwNbPoB64PQQrapP2JKLjQmVoRL5U4Fmxo59LG6ac
+	Q5hHoq4TIawuqIPmQpwbaUd3ML/ckK90pL4Y1vg+QTlfmxHEShMJ/uSQgypCCAvxorYRLa
+	oPC2BsvPupHYyOpuTMeqlrc/zrOdFafSpuyako9aqoJXCXMXKyAZ1kLl0RbUSw==
 From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Date: Thu, 24 Dec 2026 19:45:40 +0100
-Subject: [PATCH v2 10/33] MIPS: Loongson2EF: lemote-2f: make the EC locks
- raw spinlocks
+Date: Thu, 24 Dec 2026 19:45:42 +0100
+Subject: [PATCH v2 12/33] irqchip/ingenic-tcu: Use a raw spinlock for the
+ shared TCU regmap
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261224-rt-mips-preempt-rt-v2-10-be8ce9341ef3@bootlin.com>
+Message-Id: <20261224-rt-mips-preempt-rt-v2-12-be8ce9341ef3@bootlin.com>
 References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 In-Reply-To: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
@@ -93,90 +93,102 @@ Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
  =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
  Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
  Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
+ =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
+ Florian Fainelli <f.fainelli@gmail.com>
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-index_access_lock and port_access_lock serialise accesses to the
-KB3310B embedded controller, acquired from ec_{read,write}() and
-ec_query_seq(). They get called from wakeup_loongson() which runs
-with irqs off while system is off.
+From: Florian Fainelli <f.fainelli@gmail.com>
 
-On PREEMPT_RT kernels, a sleeping spinlock_t is not the right lock:
-switch to using raw spinlocks.
+The TCU cascade reads the interrupt status and mask in hard IRQ
+context. The mask and acknowledge callbacks also access the same
+register map while holding the generic IRQ chip's raw spinlock.
+The default MMIO regmap spinlock can sleep on PREEMPT_RT.
 
-Note one critical section is not negligible: ec_query_seq() can spin for
-up to 2048 ms on timeout. This is fine: it can only occur during
-system-wide suspend or at restart, on a single-CPU platform.
+The TCU interrupt controller runs before the clock and timer drivers.
+Create the map here with use_raw_spinlock and register it with syscon.
+All TCU users then serialize register accesses through the same lock,
+including the clock event and clocksource callbacks.
 
-Reviewed-by: Jiaxun Yang <jiaxun.yang@flygoat.com>
+Sashiko flagged the TCU locking issue. On a CI20 keeping just the
+INTC cascade unthreaded still left the RT kernel unable to boot.
+With the TCU change it reached userspace and ran cyclictest on both
+CPUs. OpenAI Codex prepared and tested the change.
+
+Link: https://lore.kernel.org/all/sashiko-outbox-281700@kernel.org/
+Fixes: 9536eba03ec7 ("irqchip: Add irq-ingenic-tcu driver")
+Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
 Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
 ---
- arch/mips/loongson2ef/lemote-2f/ec_kb3310b.c | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ drivers/irqchip/irq-ingenic-tcu.c | 41 ++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 40 insertions(+), 1 deletion(-)
 
-diff --git a/arch/mips/loongson2ef/lemote-2f/ec_kb3310b.c b/arch/mips/loongson2ef/lemote-2f/ec_kb3310b.c
-index d138220e96a2..f0a20ea75e5b 100644
---- a/arch/mips/loongson2ef/lemote-2f/ec_kb3310b.c
-+++ b/arch/mips/loongson2ef/lemote-2f/ec_kb3310b.c
-@@ -13,19 +13,19 @@
+diff --git a/drivers/irqchip/irq-ingenic-tcu.c b/drivers/irqchip/irq-ingenic-tcu.c
+index eebfdf107bd9..1076a80d5832 100644
+--- a/drivers/irqchip/irq-ingenic-tcu.c
++++ b/drivers/irqchip/irq-ingenic-tcu.c
+@@ -10,6 +10,7 @@
+ #include <linux/irqchip/chained_irq.h>
+ #include <linux/mfd/ingenic-tcu.h>
+ #include <linux/mfd/syscon.h>
++#include <linux/of_address.h>
+ #include <linux/of_irq.h>
+ #include <linux/regmap.h>
  
- #include "ec_kb3310b.h"
- 
--static DEFINE_SPINLOCK(index_access_lock);
--static DEFINE_SPINLOCK(port_access_lock);
-+static DEFINE_RAW_SPINLOCK(index_access_lock);
-+static DEFINE_RAW_SPINLOCK(port_access_lock);
- 
- unsigned char ec_read(unsigned short addr)
- {
- 	unsigned char value;
- 	unsigned long flags;
- 
--	spin_lock_irqsave(&index_access_lock, flags);
-+	raw_spin_lock_irqsave(&index_access_lock, flags);
- 	outb((addr & 0xff00) >> 8, EC_IO_PORT_HIGH);
- 	outb((addr & 0x00ff), EC_IO_PORT_LOW);
- 	value = inb(EC_IO_PORT_DATA);
--	spin_unlock_irqrestore(&index_access_lock, flags);
-+	raw_spin_unlock_irqrestore(&index_access_lock, flags);
- 
- 	return value;
+@@ -82,6 +83,44 @@ static void ingenic_tcu_gc_mask_disable_reg_and_ack(struct irq_data *d)
+ 	regmap_write(map, ct->regs.disable, mask);
  }
-@@ -35,13 +35,13 @@ void ec_write(unsigned short addr, unsigned char val)
+ 
++/*
++ * The irqchip is the first TCU user. Publish one regmap for the IRQ,
++ * timer and clock drivers before they look it up through syscon.
++ * The cascade and clock event paths must be able to use it in hard IRQs.
++ */
++static struct regmap *__init ingenic_tcu_init_regmap(struct device_node *np)
++{
++	static const struct regmap_config config = {
++		.reg_bits = 32,
++		.val_bits = 32,
++		.reg_stride = 4,
++		.max_register = TCU_REG_OST_CNTHBUF,
++		.use_raw_spinlock = true,
++	};
++	void __iomem *base;
++	struct regmap *map;
++	int ret;
++
++	base = of_iomap(np, 0);
++	if (!base)
++		return ERR_PTR(-ENOMEM);
++
++	map = regmap_init_mmio(NULL, base, &config);
++	if (IS_ERR(map)) {
++		iounmap(base);
++		return map;
++	}
++
++	ret = of_syscon_register_regmap(np, map);
++	if (ret) {
++		regmap_exit(map);
++		iounmap(base);
++		return ERR_PTR(ret);
++	}
++
++	return map;
++}
++
+ static int __init ingenic_tcu_irq_init(struct device_node *np,
+ 				       struct device_node *parent)
  {
- 	unsigned long flags;
+@@ -92,7 +131,7 @@ static int __init ingenic_tcu_irq_init(struct device_node *np,
+ 	unsigned int i;
+ 	int ret, irqs;
  
--	spin_lock_irqsave(&index_access_lock, flags);
-+	raw_spin_lock_irqsave(&index_access_lock, flags);
- 	outb((addr & 0xff00) >> 8, EC_IO_PORT_HIGH);
- 	outb((addr & 0x00ff), EC_IO_PORT_LOW);
- 	outb(val, EC_IO_PORT_DATA);
- 	/*  flush the write action */
- 	inb(EC_IO_PORT_DATA);
--	spin_unlock_irqrestore(&index_access_lock, flags);
-+	raw_spin_unlock_irqrestore(&index_access_lock, flags);
- }
- EXPORT_SYMBOL_GPL(ec_write);
+-	map = device_node_to_regmap(np);
++	map = ingenic_tcu_init_regmap(np);
+ 	if (IS_ERR(map))
+ 		return PTR_ERR(map);
  
-@@ -55,7 +55,7 @@ int ec_query_seq(unsigned char cmd)
- 	unsigned long flags;
- 	int ret = 0;
- 
--	spin_lock_irqsave(&port_access_lock, flags);
-+	raw_spin_lock_irqsave(&port_access_lock, flags);
- 
- 	/* make chip goto reset mode */
- 	udelay(EC_REG_DELAY);
-@@ -70,7 +70,7 @@ int ec_query_seq(unsigned char cmd)
- 		udelay(EC_REG_DELAY);
- 	}
- 
--	spin_unlock_irqrestore(&port_access_lock, flags);
-+	raw_spin_unlock_irqrestore(&port_access_lock, flags);
- 
- 	if (timeout <= 0) {
- 		printk(KERN_ERR "%s: deadable error : timeout...\n", __func__);
 
 -- 
 2.56.1
