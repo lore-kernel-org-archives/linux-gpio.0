@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798150183;
-	b=TqB7TqpRs7hOCS86w1AHisrpPhlTVATALAIKPnncnA97IhClL1z6kpqAkB1LMAUbDW2w
-	 eqERmkCiQLyD3l/x5FZ6tY4iMLO0t5M6jJCGazvZakYyB9/mf4ljzAjhQ/VQSw6x+st3O
-	 LiFX77eQzmcumM/xF/pJzGtSEJoPqG908K2tSWnAjsINm8GEutE2mPFh42l/dvz6lf8NY
-	 KGNeTzysclusIRTkLabqYVyZL27fy2y1+wzlisiTgciF2wHvtTOiEjstTJrPhFBg4AQrJ
-	 SeOGlFYExf8AMv5N1m0dOvPeCPQb/W4CZilLNCFsjdZ7fDA7Yybzu1Uzj208mBQqeeQ==
+	t=1798150204;
+	b=BBQcxpyyaZyfuxxjTAUCJ3kDyhxaOwuSb2lE+hUKvIVJ07EF/eVQtIlC6fQKAZN1qFgs
+	 uWoPVA5xi/H8tBkq3P/z2gyY6DJq/cwMMF90sH/kvaNoSNWGfFfMqXTmMWFM1TAjqL241
+	 q3/qRoFqRzR7ESN6PiJScDl2H4Y1m6uNTB5z7wTuS3tjwssYkzkFAUL2/EqSn0d8D/5mU
+	 EWX2vp5zogZWINUDlstbHpuB5ofOcWv8p2mXIFxlZRhPTRBi7lxcf5ATnj17uA6L/XbE+
+	 CMzWiktEV1j5MDRjsZhLtg2kcu67n3wP0j7X+Sxv/Xu7WyjsFZoP3lCPaPXZ4LLi1Xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798150183;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798150204;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=U+1Tsk6vqc2CPa/Q8FUNJTuQ0B0ZXiMMgDE33vU8Rzc=;
-	b=eYT0z0hQj63rKHTbnMQ/mOzsEJpPraR9mNGkXzIsd7wPFW431vDMlFze8NPK5sVmoOR7
-	 RLWp0KgK/nuet+PxxLWJ978NJsJMcz/bRjmBaz+fzXCmILsWu5yBC6H19xjWJxL1Vuicn
-	 pVCsyFPtcab8HaDFXzKRKfQ1wVQKunxXZAz32Oklau3XmbhGv59Bes2sz50HHc+VINHa4
-	 IJoxNLxuVTZOr7sRxsl+9Gy8F5/LX6jDHT+UmShcKpoOdeHdycvZpZAlJoCz3j0+m47Yi
-	 OVqpEs9rcExXBb6N0aOvEP8dFSWKK3+5B+AY1dM9m07WTbZtADvhgrdfeQ9iuRG/4Og==
+	bh=z32002/zJkQc3gBk0UCqQKiW4d3Ti/5L7kG2d/CjX3E=;
+	b=Qdf7jidNhgVQTmQz+8o27GtARZ/t6HbK0NFFlUAhpgS92WjnSpZjPNe5g9/XYc8L42SF
+	 67PzgsfPMcp7b58FLuhpta98c2HKeykxmeobd7k6h1U9TLsKn3b4L+tm+O2OboIJPQDfE
+	 n/2I9m0qwPxrfRXEIiQzbxKzKx5Xhg7a+BBAwXYdIROafxIfaWYX5xj+DI7PL3DAGjDi2
+	 ySgRkMfbGVnETPPcOMxFl1oSClmu4SzcQ3mZ55ecbPlSwMwZFxjZjZP7ZkQG3km31mw+N
+	 DLZGkkIRE4Ma3C8KONnpyhqg3M0w86LiNaymTjUtlvJONGLLzw0z0ulc/IWJhFpJ7gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GenM9mpu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PBLfxUmd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DC9B606A33D;
-	Thu, 24 Dec 2026 22:09:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48E5A606A31A;
+	Thu, 24 Dec 2026 22:10:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GenM9mpu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3FCE1F000D9;
-	Thu, 24 Dec 2026 22:09:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PBLfxUmd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA61B1F000D9;
+	Thu, 24 Dec 2026 22:10:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798150183;
-	bh=U+1Tsk6vqc2CPa/Q8FUNJTuQ0B0ZXiMMgDE33vU8Rzc=;
+	s=k20260515; t=1798150203;
+	bh=z32002/zJkQc3gBk0UCqQKiW4d3Ti/5L7kG2d/CjX3E=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GenM9mputWtQlbC9LAZPPqnpVmZEygp0Nh7Y2pAULWIvponguHzCuyjk36mdU+WBK
-	 Si+B14WC+zKyVw9WAarSmSpOGzCgpCB1ALc2UspjrJ2akr5yoF0K+2Dwy5IsJKWQZO
-	 BBk4mMzZbkejUXqI6jFPsXxww0NIJOS/ajMrB+NC2Sl9K8fHLPKUicW+LJw+U5odme
-	 H/vBEP0sEemiqQ9qnVo6+BxpP0Ufs9idLYWabzrCWl3ZLfA7zoxZTpd3CmJvdmph5X
-	 MEBprVhOvU6Jx4oLgYtRfR68alAyZqE/NTGyuis4InOaFwqAVs9sgyopyAeMdrEFvY
-	 B3MlEmabCIpGQ==
-Message-ID: <sashiko-outbox-287718@kernel.org>
+	b=PBLfxUmdWuMfRPDR9tkDkdSg/l9whOu46SJrSSH4rcZl1vZMNzC0u6LLaMZoYZPIN
+	 EbrAHncZHUa9o05x7GLyNLXXtrpznlff6xkNPjHk0kIgBEvfPSMnNsgsUKyW8lxPtI
+	 /2/4rpEMWjdTCdZUEASdGo2/OIx6ouS164NmNEzu0nTtYsXoxerunKmfFxVj2qyPWs
+	 WeSOtGtWlgbLO4w0FqpXeCrWMFMbaTAsaXEMPwhmgn6oIJEaD1GQO438TpNeHjyydx
+	 5dQgdXtFtD4cYN7Puiyd+op/jtEAQMVgNGE0DSPhr7lOlSLizqXnfACPps+VLxRAEc
+	 qH7l4yxVzRpjQ==
+Message-ID: <sashiko-outbox-287719@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 4/7] ASoC: rt5677: Provide a bias path for headset
- buttons
+Subject: Re: [PATCH v5 7/7] ASoC: rt5677: Restore GPIO outputs on resume
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Maurizio Casciano" <mauriziocasciano7@gmail.com>, linux-sound@vger.kernel.org
 Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261224213427.405117-5-mauriziocasciano7@gmail.com>
+In-Reply-To: <20261224213427.405117-8-mauriziocasciano7@gmail.com>
 References: <20261224213427.405117-1-mauriziocasciano7@gmail.com>
- <20261224213427.405117-5-mauriziocasciano7@gmail.com>
+ <20261224213427.405117-8-mauriziocasciano7@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
@@ -61,77 +60,140 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 22:09:42 +0000
+Date: Thu, 24 Dec 2026 22:10:03 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ASoC: rt5677: rt5677_vref_event() promotes stale cached VREF
-  with FV1/FV2
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] ASoC: rt5677: rt5677_gpio_free() desyncs GPIOD_ASIS output
+  restore
+- [Medium] ASoC: rt5677: rt5677_gpio_update() lacks
+  cache_restore_pending guard
+- [Low] ASoC: rt5677: TOCTOU race in rt5677_gpio_get_direction() resume
+  guard
 --
 
-commit 3b2fbab683f0ff8e81a75939c546301b7ab6c835
+commit 3d3d84a8193a367f03e318d98549c80d4b6e6e1a
 Author: Maurizio Casciano <mauriziocasciano7@gmail.com>
 
-ASoC: rt5677: Provide a bias path for headset buttons
+ASoC: rt5677: Restore GPIO outputs on resume
 
-This commit adds an optional DAPM path and helper APIs to keep MICBIAS1
-powered for headset button detection when capture is idle, and verifies
-the physical bias and VREF state while serializing against DSP mode
-transitions.
+This commit tracks GPIO1 through GPIO5 output direction and level changes
+under a mutex and restores active outputs in GPIO_CTRL2 after regcache_sync=
+()
+on resume.  It also returns -EBUSY from rt5677_gpio_get_direction() while
+cache_restore_pending is set.
 
 > diff --git a/sound/soc/codecs/rt5677.c b/sound/soc/codecs/rt5677.c
-> index 847d2f4c23a82..275c996e816ff 100644
+> index 8370a355e6201..96e3064f5be5c 100644
 > --- a/sound/soc/codecs/rt5677.c
 > +++ b/sound/soc/codecs/rt5677.c
+> @@ -4870,6 +4870,41 @@ static int rt5677_update_gpio_bits(struct rt5677_p=
+riv *rt5677, unsigned offset,
+>  }
+> =20
+>  #ifdef CONFIG_GPIOLIB
+> +/*
+> + * GPIO_CTRL2 is volatile because the DSP also writes it. Remember only
+> + * outputs configured through gpiolib, leaving all other pins alone.
+> + */
+> +static int rt5677_gpio_update(struct rt5677_priv *rt5677, unsigned int o=
+ffset,
+> +			      int mask, int val)
+> +{
+> +	unsigned int shift =3D offset * 3;
+> +	int ret;
+> +
+> +	if (offset >=3D RT5677_GPIO6)
+> +		return rt5677_update_gpio_bits(rt5677, offset, mask, val);
+> +
+> +	guard(mutex)(&rt5677->gpio_lock);
+> +	ret =3D rt5677_update_gpio_bits(rt5677, offset, mask, val);
+> +	if (ret)
+> +		return ret;
+> +
+> +	rt5677->gpio_ctrl2_val &=3D ~(mask << shift);
+> +	rt5677->gpio_ctrl2_val |=3D val << shift;
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Should rt5677_gpio_update() also check cache_restore_pending, matching
+rt5677_gpio_get_direction()?
+
+ASoC runs rt5677_resume() asynchronously via deferred_resume_work and clears
+cache-only mode before regcache_sync() finishes.  A concurrent
+rt5677_gpio_set() then writes only the output bit into the post-reset
+GPIO_CTRL2 and returns 0 while the pin is still an input.
+
+If regcache_sync() or rt5677_restore_gpio_outputs() then fails,
+rt5677_resume() resets and powers down the codec after rt5677_gpio_update()
+has already returned 0 and updated gpio_ctrl2_val.
+
+> +
+> +static void rt5677_gpio_free(struct gpio_chip *chip, unsigned int offset)
+> +{
+> +	struct rt5677_priv *rt5677 =3D gpiochip_get_data(chip);
+> +
+> +	if (offset >=3D RT5677_GPIO6)
+> +		return;
+> +
+> +	guard(mutex)(&rt5677->gpio_lock);
+> +	rt5677->gpio_ctrl2_val &=3D ~(RT5677_GPIOx_DIR_MASK << (offset * 3));
+> +}
+
+[Severity: Medium]
+Can clearing RT5677_GPIOx_DIR_MASK here cause rt5677_restore_gpio_outputs()
+to skip an active output if the line is re-requested with GPIOD_ASIS?
+
+rt5677_gpio_free() clears the tracked direction bit in gpio_ctrl2_val witho=
+ut
+changing hardware GPIO_CTRL2.  A later GPIOD_ASIS request reads the hardware
+direction via rt5677_gpio_get_direction(), sets GPIOD_FLAG_IS_OUT, and never
+calls rt5677_gpio_direction_out().
+
+Subsequent rt5677_gpio_set() calls only update RT5677_GPIOx_OUT_MASK, so
+rt5677_restore_gpio_outputs() skips the line on the next resume and leaves =
+it
+as an input in hardware.
 
 [ ... ]
 
-> @@ -2730,15 +2732,18 @@ static int rt5677_vref_event(struct snd_soc_dapm_=
-widget *w,
->  	struct snd_soc_component *component =3D snd_soc_dapm_to_component(w->da=
-pm);
->  	struct snd_soc_dapm_context *dapm =3D snd_soc_component_to_dapm(compone=
-nt);
->  	struct rt5677_priv *rt5677 =3D snd_soc_component_get_drvdata(component);
-> +	int ret;
+> @@ -4920,6 +4955,10 @@ static int rt5677_gpio_get_direction(struct gpio_c=
+hip *chip, unsigned int offset
+>  	unsigned int reg =3D bank ? RT5677_GPIO_CTRL3 : RT5677_GPIO_CTRL2;
+>  	int ret;
 > =20
->  	switch (event) {
->  	case SND_SOC_DAPM_POST_PMU:
->  		if (snd_soc_dapm_get_bias_level(dapm) !=3D SND_SOC_BIAS_ON &&
->  			!rt5677->is_vref_slow) {
-> -			mdelay(20);
-> -			regmap_update_bits(rt5677->regmap, RT5677_PWR_ANLG1,
-> -				RT5677_PWR_FV1 | RT5677_PWR_FV2,
-> -				RT5677_PWR_FV1 | RT5677_PWR_FV2);
-> +			usleep_range(20000, 21000);
-> +			ret =3D regmap_write_bits(rt5677->regmap, RT5677_PWR_ANLG1,
-> +						RT5677_PWR_FV1 | RT5677_PWR_FV2,
-> +						RT5677_PWR_FV1 | RT5677_PWR_FV2);
-> +			if (ret)
-> +				return ret;
->  			rt5677->is_vref_slow =3D true;
->  		}
->  		break;
+> +	/* Do not report the reset direction while resume is in progress. */
+> +	if (!bank && READ_ONCE(rt5677->cache_restore_pending))
+> +		return -EBUSY;
+> +
+>  	ret =3D regmap_test_bits(rt5677->regmap, reg, BIT(shift));
+>  	if (ret < 0)
+>  		return ret;
 
-[Severity: Medium]
-Can this regmap_write_bits() turn VREF on directly in slow-charge mode
-after a transient I2C write failure in rt5677_set_bias_level()?
+[Severity: Low]
+Is this check racy against rt5677_suspend() and rt5677_resume()?
 
-RT5677_PWR_ANLG1 is cached, and _regmap_write() updates the cache before
-the bus write.  If the SND_SOC_BIAS_PREPARE write in
-rt5677_set_bias_level() fails on the bus, its return value is ignored
-and RT5677_PWR_VREF1/VREF2 stay set in cache while hardware VREF is off.
+Because rt5677_gpio_get_direction() checks cache_restore_pending and reads
+GPIO_CTRL2 without a lock shared with suspend and resume, a non-freezable
+kernel caller preempted between the two can read the post-reset register
+before rt5677_restore_gpio_outputs() runs:
 
-When rt5677_vref_event() runs 20 ms later, regmap_write_bits() reads
-that stale cached value, ORs in RT5677_PWR_FV1 | RT5677_PWR_FV2, and
-writes the combined word to hardware.  If the bus has recovered,
-hardware enables VREF straight into slow-charge mode without fast charge.
+CPU0                                    CPU1
+rt5677_gpio_get_direction()
+  if (cache_restore_pending) -> false
+                                        rt5677_suspend()
+                                          /* resets GPIO_CTRL2 to 0 */
+                                        rt5677_resume()
+                                          regcache_cache_only(..., false)
+                                          regcache_sync(...)
+  regmap_test_bits(GPIO_CTRL2, ...)  <-- reads 0 (input)
+                                          rt5677_restore_gpio_outputs()
 
-rt5677_check_headset_bias() then reads RT5677_PWR_ANLG1 via
-regmap_physical, sees both ref and fast bits set, and reports the button
-bias ready before VREF has settled.  Verifying RT5677_PWR_ANLG1 on
-regmap_physical before writing FV1/FV2 would avoid this.
+gpiod_get_direction() then clears GPIOD_FLAG_IS_OUT on the descriptor,
+causing subsequent gpiod_set_value*() calls to fail with -EPERM.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224213427.4051=
-17-1-mauriziocasciano7@gmail.com?part=3D4
+17-1-mauriziocasciano7@gmail.com?part=3D7
