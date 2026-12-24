@@ -1,100 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.216.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1798132579;
-	b=WxrMKfGjVoDUypFIEGhwTYlaZ0+x+DFqxYPW7jCBvxHdNzAk09KTFYijmRV0GlWPLmP1
-	 P4H1/1z9QhukWqfFTdK5sUTq+lUbynRt059Wkc0LOBDR3v0D0vSylF0On1re9yNA3Z92X
-	 9yCjI1igxU5DhUzMY06bVdCk8ZU366Mu6YHopuyZfZarUIOcFsx9FEpbArbsPASowNp1b
-	 k0Ye2c+lDNBdllHoPekJ/OB4jD70fNavZ76iqQtqvd/kxsXirohjPSQx8neN1/Qo1ZsqU
-	 Dvgp4ITm/AP4PwtSI96zuQW/91ffpOJT9xYNTE1Kszsq2tgUT34QKlm8PZBCF61mCVw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798132579;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=9OzniWKjFEP8XanONml6tH4vGO/4BJzpGdG4aoIox9E=;
-	b=PnY2upR8/U/dNMafLro7YUN777GttqD8BqArDgr4ebQOZbxhS7VF2rLmDJ3O1hrGxUdB
-	 4n4VAB0DuyxSdmyF8U7nHZ8uVpVjdW8o4bW8bSzSZUwslX+uGNBFU2Hzm7s84UNsYAEDQ
-	 BORZyqbPM7gWqio/71F6MJsbnZLchr1YjSnuYLJoEulXwBuKDyJ1KvDOCHhMSdPMlzxqP
-	 bRFAhs++Fu83pmambiTuorXJYr6CNhIZLUQdBksyeSHm2rbfhhTx/1Fc0fbnzXtHB4R33
-	 iSrKfI+AfSTvpnMm/wBa6TjhKxw1853e4eV9/3MPfTQUJ1s3C5pOAQCLmf0bBHJLQQg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PR8mwZRg;
-	arc=fail smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798133410;
+	b=nL4j0G40QNzQGtRl1B/bA86Yztd2vaY5G2JdPxG5umq66kQOjo/tpoNFH0I2D6wgR51U
+	 AcsRGZOK5kblMeGPMtfy5xhlHUw0GYt7tz5P9iW6gS4q5xEnX7GslwnvoSt5rU+5lUEaG
+	 bpE3ZweS6it14Jmf3YtI+RqD8XGteqIvPNLqv+AdRIrBQyHxdmugfSMC15NMMlIgNphQ3
+	 BH8qH02/578kJqcHMyf2941K+fDgPbBTN9qPH7860VFIiyim0r3W9YiS9z7zfE05Gjnaf
+	 3IL/mroUjSajHPvKEcHXaw8zjXt+St4OKcWa2kM7dbjwvSw4raRSkOpFgbU8DlIDKBA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798133410;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=dTU0cLACwixf2luUw5zN5MBksi9848cq0iAv8yFb8bU=;
+	b=BkXPvawsRnPTzcmLCmsK+KvkkWawKgF9BtrowQo0jNfXOxUKBAqY34HvJkemSr1ES5HC
+	 Pin0B5nWLc6+tWpDN6hEbZ6hmaCggK5K7dDoYdx0YtEPm6n1XLgIMw535Im5OLuXIESPY
+	 kNMr1tq50m9tIropIwZzXFCPHPBlrzUbdyt979SmwqgE97bsn/jXR7KcyfxJZXsrh68Wp
+	 MQHTZtAzsnQJDDlgPBIViwkqXPIV8/snIjNaSqjwLWOSS+wkJGB9fe+X6IyCrTZRs8+jW
+	 XgUmIxsSjtWeqk6V4ttpzQGYneYKN0vQom5GT7jcU1QL5BeWt+S9HydnK0SlgHh+FQw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e+lkk0g8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71069606A338
-	for <linux-gpio@vger.kernel.org>; Thu, 24 Dec 2026 17:16:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71069606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2040F606A320
+	for <linux-gpio@vger.kernel.org>; Thu, 24 Dec 2026 17:30:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PR8mwZRg
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b9c5e97dbfso1811214a91.0
-        for <linux-gpio@vger.kernel.org>; Thu, 24 Dec 2026 09:16:19 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798132579; cv=none;
-        d=google.com; s=arc-20260327;
-        b=PUBb5khdkAS2YvCYy923ejFPb/+jWUktx7BcGfbqdBjVwzO/Um5PrnaHIP3+tXp4j+
-         gBji7E5gBwEl5us7VQVuh3bcF9xv5NPg+NUiy7O1hTuPIhJYMtLYQTQhhLR5LQ4uHTOf
-         /D/ZHtrEWpZVt+B9+MPd1mq0CYIme89HFYNyHl8hfL/Q7HFtppM2rFj51tNy4aVTJxrj
-         pWMFlqDEctCLEk9dGMDJIyUGmwy5OVXNQxnd9FYE4S4f6U8iqvJHpZheBKgVERC/KxgE
-         UW5nqPJOuuIo+08S42RNnzxnIlm7Zs9w9XerQ2pnopFXL00p1QPD3GnMtIPm2DU2/cqy
-         e2ww==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=9OzniWKjFEP8XanONml6tH4vGO/4BJzpGdG4aoIox9E=;
-        fh=ltxjqvIpkOw311dEjsDaZUvRtcR93qwbziKO3/kx3eQ=;
-        b=WVyngXVYUMNm9WwfEXYuhv6BENuultMsQf0FXgGGc+gSSzhlaZi2mXXrYBLbO6spu8
-         6/PCchTdBXP6Q6wzexv3l19ig7DUeD6ZNO+kqEvufbNJyyuceqLtptMKqIK6Ot7MtA/B
-         P7Y8N0oOPqcGsnhN03zCU/aoSCnA2nZRv5e0miXNvEUyzoSAn160a7BqprUWREz+ZU2K
-         rQLiArCHQLeCgSsZDiXfNVkFyL9k79wmThCGttQFvXCDh/DgTafolns+NK4hTo5C9o1d
-         fhTnzbkHXyXFhEdehaq/vd7fAXsbiaM0Hzp1r9opESiSvAwc+DfQd2YjcBUUVjPeKSMK
-         dP+A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798132579; x=1798737379; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9OzniWKjFEP8XanONml6tH4vGO/4BJzpGdG4aoIox9E=;
-        b=PR8mwZRgu5fAkQjCFgBazbzqupKuBru8w2vsTHv5SbMRQNOgAOpSKqj8M/DZuSoCec
-         V5xnTDOsW+HuSVFQzKOAeRi9ADCDB1+vVqWGL/6jdhbc8K63Fcy7KHZrwoiEK4dkhV2f
-         wO1zLQ2m7sqi2k6IhufTCgvxk4JeG+y6iLSFIe8hzrlnxr+GB6LO3lJA13gXYTqD9Hs3
-         L3XF9+xzR8Vwji1UEr4foKik12TLSUh6daOC73SQWkCZL/cD6/dx8kjAajS7V8fRlk0z
-         pG1z7beTFVkMCdxqdxTAVs2p8dZsDBOhaDivvXMqohvd2Hc5ZXvEqGafGLYwSBn5vihZ
-         gkjQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798132579; x=1798737379;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=9OzniWKjFEP8XanONml6tH4vGO/4BJzpGdG4aoIox9E=;
-        b=VGXJshbjZzHJqYQVRaje/0GIe6q2WUW+WDxvjpFNNZESKhM16qZ1BXLO7+FjBE1NBj
-         3j86nyUnZSA6Rg5vS/cxKTI5ljYB7FcmyuVchzPvfHPYyrBNhGMBoZNBXdvq+TecgPLU
-         x+dswdhPru2gpmw2A3qU97ACpeYtmtQTFzPQYPX9IX7Fa33uX8UQ2aJvUxK2mNudV/EV
-         r5RYdHKLdzZcE14oQKUcVlQXT1wbwgBzjKdwtfkO4gieSiMsUua/Exb+BYN2hP/XAR8Q
-         Mg/s1Dwrz/gmoDEsRmI52uKbir3w+DR++YQhZ/5tv6ucVTqEHSHyqTx1nT/TZ86p4aE1
-         4mgA==
-X-Forwarded-Encrypted: i=1; AL+hErG+Wm5MEjMR0eSczKFzm/fi10IMJcrB5teoJfWaKasJX6aLEEbcsKmA5lDMwcRMEsUysESnl2OMqmBn@vger.kernel.org
-X-Gm-Message-State: AB4q+uElps+dMaYxCpEWlYd+FaY9q2eDamDTk9znjYylTyyr/BqklV31
-	vsJ6YoA5pNTFWDcjAuPcia0MGNz84zMDdZYzvfXnpNYG/WZ3yItuoZLLqanzWcrmqDoRZ8DBBrG
-	yfSRWTS87ye4FgOriwp1aYjdZoGkVaO0=
-X-Gm-Gg: AZFdTZfnfCx0B8dhdsf45bYfEFMPSN+pqel9PXX1mzZTa8ZpxaqrVZAa20B6+IQGP6h
-	5/j0S4zvym3ctXnF1VF1jb7+Wsfw5VVM/qDbi1KvDjZr92CUZq/uVNz4H1mMsogSDbMmnEUxGg1
-	z2U4KsJYi0Bj6nQWl7MPsBjGCUW5pEUvzFdZdYNpKH5Rjm9FGVDHYw6zj04lgr76enTQrRrXhhX
-	4VH55LjqdGush05A9KfGpKIyI2NMy/i/FkmDj3qa1MzqiM92oadvN2Vfmnl6WYqT2VlWcxa4HAx
-	Gkucg1OqnwUAgHtVFhoDtgt4Gt1CNnBCEod/Hi0oKx6ys6tFslyMMa8HR91W8Kb0GKZp68siKli
-	ijJAkJzWxJtPHWU9Ja8pg0PcmVWXar2de2PWIzqfiJpblbjoC8lZLwZ2qd8N4L2n6e2+/7N2htN
-	QdOKtgU6akdC1QeZLjGZhDM8SVZr6m1V0V6NI=
-X-Received: by 2002:a17:90b:17c2:b0:3bb:9469:3fa3 with SMTP id
- 98e67ed59e1d1-3bbbb44e530mr9448083a91.11.1798132578682; Thu, 24 Dec 2026
- 09:16:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e+lkk0g8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEEBB1F000D9
+	for <linux-gpio@vger.kernel.org>; Thu, 24 Dec 2026 17:30:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798133409;
+	bh=dTU0cLACwixf2luUw5zN5MBksi9848cq0iAv8yFb8bU=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=e+lkk0g8IrlarQgBRqh5QDB9gtdOVt3rQE2SdjYt8w4DYlTVA2RMWu88qsiwb11hd
+	 WFXWIqBLsQSDsrWKt1VUCYzeteQYCyKpGiTjOGhBG4BAI4K14ZtjN5XaksQ3sZBNuz
+	 U4psqmlH3nLoR87S48B1wp1julZSy8O5s/q1iEFd9PvQDrG9clPmgdTXPY51b1Kv3b
+	 gus8Y/mKh76l/AlecRSyW+a724Zn078N6J1L6ZPpIokjuJOqRF6BhHZSZxkUV3NC1c
+	 3of9VMz+bD4fYjrsUwME9Rw0XOOq6+qg1v1IZo/cIgLCvCg0e+UBCBT8gQnJjfo9Mb
+	 WDTeFdd+v0i4w==
+Received: by mail-ua1-f48.google.com with SMTP id a1e0cc1a2514c-9a35686cde4so653187241.1
+        for <linux-gpio@vger.kernel.org>; Thu, 24 Dec 2026 09:30:09 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHQYP7BjEAdcJY86D6xOzfKvfY2heKLX95yNTPqRAZAwST/UFtmHkJmxKZj4aDzQHqG3OM6B6CyHpN9@vger.kernel.org
+X-Gm-Message-State: AB4q+uGAzwsOZwXHp1yF2T2H9Gn2wi+kwgEr0iyVXQ84aaRiEVGNnT8k
+	5xy5TYBq62szRkeu2ma7eObYnrsea1SjYnoUzOV4y8tPvCXF9JSYzQldHGAis4vfD1Ty5OwQ4zQ
+	j8YJW+O1fbjZrygIGeGM3lGMYoDVurpE=
+X-Received: by 2002:a05:6102:dd3:b0:7d2:cc5a:f0bd with SMTP id
+ ada2fe7eead31-7ddc000aed2mr3267788137.19.1798133408906; Thu, 24 Dec 2026
+ 09:30:08 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -104,38 +59,141 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210182619.377618-1-pmazzini@gmail.com> <CAL_Jsq+ZMV6XK6auQ=PjOm+RCycWPqm-_MSiWB7kEz_7S_gMsQ@mail.gmail.com>
-In-Reply-To: <CAL_Jsq+ZMV6XK6auQ=PjOm+RCycWPqm-_MSiWB7kEz_7S_gMsQ@mail.gmail.com>
-From: Pablo Mazzini <pmazzini@gmail.com>
-Date: Thu, 24 Dec 2026 17:15:50 +0000
-X-Gm-Features: Aa3M54rjM0FH9d6pBKpupYO2_r_4sKchJMFpRlUjemk_oymFSNVMVB3YVA3BRfc
-Message-ID: <CAAxh=js=o_fA7PaOoxkW+w9VwRtv34gRL05N1QorKbJbPh8obw@mail.gmail.com>
-Subject: Re: [PATCH RESEND v5 0/3] pinctrl: sunxi: number the IRQ banks from
- the first one that has IRQs
-To: Rob Herring <robh@kernel.org>
-Cc: Linus Walleij <linusw@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
-	Andre Przywara <andre.przywara@arm.com>, "Alastair D'Silva" <alastair@d-silva.org>, 
-	Norman Herms <dockseed@proton.me>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev
+References: <20261221131357.2904549-1-wens@kernel.org> <20261224-0345Z-a733-pinctrl-auto-reply@gmail.com>
+In-Reply-To: <20261224-0345Z-a733-pinctrl-auto-reply@gmail.com>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Fri, 25 Dec 2026 01:29:57 +0800
+X-Gmail-Original-Message-ID: <CAGb2v64589urv4Uwek-i_j_7ZZWysQRos6d2joO9-Bi0vN+G1Q@mail.gmail.com>
+X-Gm-Features: Aa3M54qMtWES9C7U5XIA_jSLwxHkBszXCXEn2tIfJ6Py31glbLcDJn2ZmAXNy6c
+Message-ID: <CAGb2v64589urv4Uwek-i_j_7ZZWysQRos6d2joO9-Bi0vN+G1Q@mail.gmail.com>
+Subject: Re: [PATCH] pinctrl: sunxi: Fix automatic voltage detection value on A733
+To: Enzo Adriano <enzo.adriano.code@gmail.com>
+Cc: Linus Walleij <linusw@kernel.org>, Jernej Skrabec <jernej@kernel.org>, 
+	Samuel Holland <samuel@sholland.org>, Andre Przywara <andre.przywara@arm.com>, 
+	Norman Herms <dockseed@proton.me>, Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, 
+	"Alastair D'Silva" <alastair@d-silva.org>, linux-gpio@vger.kernel.org, 
+	linux-sunxi@lists.linux.dev, linux-arm-kernel@lists.infradead.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Rob,
+On Fri, Dec 25, 2026 at 12:34=E2=80=AFAM Enzo Adriano
+<enzo.adriano.code@gmail.com> wrote:
+>
+> Hi Chen-Yu,
+>
+> On Mon, Dec 21, 2026 at 09:13:56PM +0800, Chen-Yu Tsai wrote:
+> > - Writing 0b10 (0xaaaaaaaa) enables adaptive mode as intended, restorin=
+g
+> >   1.8 V eMMC at 150 MHz 8-bit HS200 while keeping 3.3 V banks (SD card
+> >   on PF and RGMII Gigabit Ethernet on PH) working simultaneously.
+>
+> Could we check PC on the Cubie A7S before changing all the banks on
+> both PIO controllers? Norman reported that with PC left at 0b10 by
+> the boot chain, mmc_select_hs400es failed with -110 on his A7S [1].
+> Both 0b01 and 0b11 worked for him.
 
-On Thu, Dec 24, 2026 at 1:39 PM Rob Herring <robh@kernel.org> wrote:
-> There's warnings in linux-next related to this or something else that went in:
-> [... quoted warnings ...]
-> Please investigate and fix.
+AFAIK, HS400 is not supported in mainline, but HS200 is probably a good
+enough test case.
 
-This is a merge problem in the pinctrl tree, not the patches. The
-current for-next merge, 0ddc3f619a63, resolved the conflict between this
-series (fixes) and the V861 binding (devel) with the old file, dropping
-both changes.
+> That's a different failure from the -EILSEQ at 50 MHz on the A7A.
+> Norman, could you check whether your A7S still reaches HS400ES with
+> this patch, and whether HS200 works if you limit it to that mode?
+>
+> > which states that the GPIO groups default to adaptive mode and that
+> > "In adaptive mode, each bit is set as 10 in GPIO_POW_MOD_SEL."
+>
+> Which revision are you using? In A733 User Manual V1.00, section
+> 18.14.4.6 gives 3.3 V as the default and says to use 0b01 for adaptive
+> mode except on C/E/K, where it says 0b10. Section 18.14.3.6 gives 2
+> for adaptive mode, but the tables in 18.14.6.1 and 18.14.7.20 list
+> 0b01 as auto and 0b10 as 3.3 V.
 
-Linus, the file from your earlier for-next, 38ba73aad949, is right; with
-it, dtbs_check is clean.
+Mine is v0.92.
 
-Thanks,
-Pablo
+> Could you share GPIO_POW_MOD_SEL (0x02000040) and GPIO_POW_VAL
+> (0x02000048) on the A7A for the failing and working cases, and check
+
+On my Radxa Cubie A7A:
+- VER_REG (0x03000024, read with bit 15 set): 0x19038100 -> bits [2:0] =3D =
+0
+  (Rev A)
+- GPIO_POW_VAL (0x02000048): 0x01045440 (unchanged across all
+  GPIO_POW_MOD_SEL settings):
+    PC/PE/PK (1.8 V)             =3D 00
+    PD/PF/PG/PH/PJ/VCCIO (3.3 V) =3D 01
+- SGPIO_POW_VAL (0x07025348): 0x00000005 (PL/PM 3.3 V =3D 01)
+
+> whether changing just PC (bits 5:4 of GPIO_POW_MOD_SEL) is enough?
+
+Testing all four 2-bit values in GPIO_POW_MOD_SEL on both a 1.8 V bank
+(PC, eMMC 150 MHz HS200) and a 3.3 V bank (PH, RGMII GbE):
+
+  value | PC (1.8 V eMMC) | PH (3.3 V RGMII) | Rev A meaning
+  ------+-----------------+------------------+---------------
+   0b00 | PASS            | FAIL             | forced 1.8 V
+   0b01 | FAIL (-110)     | PASS             | forced 3.3 V
+   0b10 | PASS            | PASS             | auto (default)
+   0b11 | FAIL (-110)     | PASS             | forced 3.3 V
+
+Meanwhile, Norman's Cubie A7S results (PC failing HS400ES at 0b10 and
+passing at 0b01/0b11; PF using 0b01=3Dauto, 0b10=3D3.3 V, 0b11=3D1.8 V) mat=
+ch
+the Rev B table in 18.14.6.1 -- including on PC.
+
+> PF and PH working at 3.3 V would be consistent with either fixed
+> 3.3 V or auto. One other bank to check is PG on the Cubie A7Z, where
+> sun60i-a733-cubie-a7z.dts specifies a 1.8 V supply.
+
+Well that only narrowly covers the current boards. The driver should
+work regardless of what the board wants. Maybe some board wants 1.8V
+for other pin groups.
+
+The crazy part is that it seems there are different revisions for the
+chip, as seen in the vendor BSP:
+
+A733 Rev B (SUNXI_SOC_VER_B, VER_REG 0x03000024 bits [2:0] =3D=3D 1) change=
+d
+the withstand-voltage logic compared to Rev A (bits [2:0] =3D=3D 0):
+- BSP pinctrl-sun60iw2.c switches from SUNXI_PCTL_HW_TYPE_4 (Rev A) to
+  SUNXI_PCTL_HW_TYPE_10 (Rev B, setting auto_power_detect_mode_reverse).
+- U-Boot board_sun60iw2.c inverts GPIO_POW_VAL on Rev B for every bank
+  except C/E/K (0 =3D 3.3 V, 1 =3D 1.8 V), whereas Rev A uses 0 =3D 1.8 V,
+  1 =3D 3.3 V on all banks.
+
+Norman, Paulo, Enzo, Alastair: could you check VER_REG (0x03000024 with
+bit 15 set), GPIO_POW_VAL (0x02000048) and SGPIO_POW_VAL (0x07025348) on
+your A7S / A7A / A7Z / Orange Pi 4 Pro boards? For example:
+
+  ORIG=3D$(devmem 0x03000024)
+  devmem 0x03000024 32 $(printf "0x%08x" $((ORIG | 0x8000)))
+  devmem 0x03000024
+  devmem 0x03000024 32 $ORIG
+  devmem 0x02000040
+  devmem 0x02000048
+  devmem 0x07025340
+  devmem 0x07025348
+
+Once we confirm the Rev A vs Rev B split across boards, we can select
+0xaaaaaaaa on Rev A and 0x55555555 on Rev B (or handle per-bank manual
+mode per revision) based on the SoC version.
+
+Getting the SoC version over to the pinctrl driver is a separate issue
+though.
+
+
+Thanks
+ChenYu
+
+
+Rant: Who thought it was a good idea to change hardware behavior
+mid-production?
+
+> I haven't tested this patch. I don't have eMMC on my A7S to check PC.
+>
+> [1] https://lore.kernel.org/r/wzwsbUKM-fEhYpTIhswvHly5oyuMCPDOExJEWjbSf-O=
+S3Lrwx2H_l9CUfuMITJUK5CyEz4pNojUFRzjDDczUQmX_LmSWwF7DVSceD34XeHY=3D@proton.=
+me
+>
+> Thanks,
+> Enzo
