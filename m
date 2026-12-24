@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798150115;
-	b=NTpkctslge47fvMHUx57n0Sf/owKa3ispE1OCG48M50gFyzOhuzkGnZdyHHzsk/IXTM1
-	 AkHIIcZygCDCxUnueU7mMU4lv3+UZvLQws6PU5gmPnjMuC/Et1j2E9zgS0/3+eJgtplzU
-	 /sgY5/wrsEdRM3JimzyIJ+QjId6hXJNYKhrBZRHRNSWd+iMkGjwEv8OdiExjzH3qnRVx8
-	 h5ihyvTb9e03TL/jA77LpOgSE0gbZPJtNmE7Y7ACAL9XCGpCoZn9FBusuk3lkLsjppSZd
-	 XyZR8Sid9N5ovDN/ghrUdQ3zku7iN/tmZSDPGPe0AMvjpkr/1APJsoPeKhtUTnjN3xA==
+	t=1798150183;
+	b=TqB7TqpRs7hOCS86w1AHisrpPhlTVATALAIKPnncnA97IhClL1z6kpqAkB1LMAUbDW2w
+	 eqERmkCiQLyD3l/x5FZ6tY4iMLO0t5M6jJCGazvZakYyB9/mf4ljzAjhQ/VQSw6x+st3O
+	 LiFX77eQzmcumM/xF/pJzGtSEJoPqG908K2tSWnAjsINm8GEutE2mPFh42l/dvz6lf8NY
+	 KGNeTzysclusIRTkLabqYVyZL27fy2y1+wzlisiTgciF2wHvtTOiEjstTJrPhFBg4AQrJ
+	 SeOGlFYExf8AMv5N1m0dOvPeCPQb/W4CZilLNCFsjdZ7fDA7Yybzu1Uzj208mBQqeeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798150115;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798150183;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ZLtWTCZLdk6ZWetEgp5ji8CtfK56boRMhx1CTRiA2do=;
-	b=SFXaWDBo/lV4Etwy00vdreKztHmaFPMGU+jvY1FpiMJQR6nMBHMqqU2+8vlIuDWnCbHc
-	 qPYwNMMU8lHD7cPeHz3F9cuHzjER+0ix04swtCQG9lI9di0ZOFJuzfwRT9hps2MuN0nAr
-	 zuMMvVbpAcfLwJAy5ILa7lMSHX0NxbqG0SNXcKLXa/2cGAiSBwDcyMvlCaKHunYqTZwKZ
-	 32F/50dYUipVd3rpPnHf/EsIwLWhxrBK57m4vZW+ahVQeCqge7F/8B6gH2aqwSbzzchmg
-	 4BxmlJpuj90RyUZGEhE1Hvy/J9hBA1GTW3OuuUdoT3z5a/MxTWLS/dAb2yyr+lACtgQ==
+	bh=U+1Tsk6vqc2CPa/Q8FUNJTuQ0B0ZXiMMgDE33vU8Rzc=;
+	b=eYT0z0hQj63rKHTbnMQ/mOzsEJpPraR9mNGkXzIsd7wPFW431vDMlFze8NPK5sVmoOR7
+	 RLWp0KgK/nuet+PxxLWJ978NJsJMcz/bRjmBaz+fzXCmILsWu5yBC6H19xjWJxL1Vuicn
+	 pVCsyFPtcab8HaDFXzKRKfQ1wVQKunxXZAz32Oklau3XmbhGv59Bes2sz50HHc+VINHa4
+	 IJoxNLxuVTZOr7sRxsl+9Gy8F5/LX6jDHT+UmShcKpoOdeHdycvZpZAlJoCz3j0+m47Yi
+	 OVqpEs9rcExXBb6N0aOvEP8dFSWKK3+5B+AY1dM9m07WTbZtADvhgrdfeQ9iuRG/4Og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k6+2pHWy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GenM9mpu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 240DB606A683;
-	Thu, 24 Dec 2026 22:08:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DC9B606A33D;
+	Thu, 24 Dec 2026 22:09:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k6+2pHWy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DE8E1F000D9;
-	Thu, 24 Dec 2026 22:08:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GenM9mpu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3FCE1F000D9;
+	Thu, 24 Dec 2026 22:09:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798150114;
-	bh=ZLtWTCZLdk6ZWetEgp5ji8CtfK56boRMhx1CTRiA2do=;
+	s=k20260515; t=1798150183;
+	bh=U+1Tsk6vqc2CPa/Q8FUNJTuQ0B0ZXiMMgDE33vU8Rzc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=k6+2pHWy1sNC7cCiIUJ99aZllQ1sqaI92Rbb/o7IKWJSxUzUkiKo7MCWUaXg5TXsJ
-	 nO3gwa108sOL3QVUj3evFP759rjaUehg2v9K7OX1Fm8ZhPH2DPQ8Mz96EmiPwnwz0k
-	 7C+jtFNqSW/hxEF6dGOEZBG/tFni8N6qzb208h8W4eJdIFeVtcaaO+s8nU7yUSm9yL
-	 UFA/LSgFhF3Q13GcZkj2lDG6BiFLdifykFiCSQKCblTfnaFXmt9E47C9kx89yVVXOU
-	 sCLIyh7qNz4Le5H0IDyiN7b7ZzAd28fPcRd6CWyloJU904gc5Frpe+aRN8HTijPUQt
-	 R2mFiZslMkKKw==
-Message-ID: <sashiko-outbox-287717@kernel.org>
+	b=GenM9mputWtQlbC9LAZPPqnpVmZEygp0Nh7Y2pAULWIvponguHzCuyjk36mdU+WBK
+	 Si+B14WC+zKyVw9WAarSmSpOGzCgpCB1ALc2UspjrJ2akr5yoF0K+2Dwy5IsJKWQZO
+	 BBk4mMzZbkejUXqI6jFPsXxww0NIJOS/ajMrB+NC2Sl9K8fHLPKUicW+LJw+U5odme
+	 H/vBEP0sEemiqQ9qnVo6+BxpP0Ufs9idLYWabzrCWl3ZLfA7zoxZTpd3CmJvdmph5X
+	 MEBprVhOvU6Jx4oLgYtRfR68alAyZqE/NTGyuis4InOaFwqAVs9sgyopyAeMdrEFvY
+	 B3MlEmabCIpGQ==
+Message-ID: <sashiko-outbox-287718@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 1/7] ASoC: ts3a227e: Recover jack state after failed
- register reads
+Subject: Re: [PATCH v5 4/7] ASoC: rt5677: Provide a bias path for headset
+ buttons
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Maurizio Casciano" <mauriziocasciano7@gmail.com>, linux-sound@vger.kernel.org
 Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261224213427.405117-2-mauriziocasciano7@gmail.com>
+In-Reply-To: <20261224213427.405117-5-mauriziocasciano7@gmail.com>
 References: <20261224213427.405117-1-mauriziocasciano7@gmail.com>
- <20261224213427.405117-2-mauriziocasciano7@gmail.com>
+ <20261224213427.405117-5-mauriziocasciano7@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
@@ -61,104 +61,77 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 22:08:34 +0000
+Date: Thu, 24 Dec 2026 22:09:42 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ASoC: ts3a227e: ts3a227e_pause() runs DAPM sync after card
-  suspend
-- [Low] ASoC: ts3a227e: ts3a227e_card_ready() locks private card->mutex
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ASoC: rt5677: rt5677_vref_event() promotes stale cached VREF
+  with FV1/FV2
 --
 
-commit 3aa3329a1f0cc9e71c9614361a675feaa10b43a2
+commit 3b2fbab683f0ff8e81a75939c546301b7ab6c835
 Author: Maurizio Casciano <mauriziocasciano7@gmail.com>
 
-ASoC: ts3a227e: Recover jack state after failed register reads
+ASoC: rt5677: Provide a bias path for headset buttons
 
-This commit adds mutex serialization, delayed-work recovery retries, and
-ALSA device lifecycle callbacks to the ts3a227e jack detection driver so
-that jack state can be recovered after I2C read failures.
+This commit adds an optional DAPM path and helper APIs to keep MICBIAS1
+powered for headset button detection when capture is idle, and verifies
+the physical bias and VREF state while serializing against DSP mode
+transitions.
 
-> diff --git a/sound/soc/codecs/ts3a227e.c b/sound/soc/codecs/ts3a227e.c
-> index dfd16ac19469f..3dd5a274c248d 100644
-> --- a/sound/soc/codecs/ts3a227e.c
-> +++ b/sound/soc/codecs/ts3a227e.c
-
-[ ... ]
-
-> @@ -166,67 +187,411 @@ static void ts3a227e_jack_report(struct ts3a227e *=
-ts3a227e)
+> diff --git a/sound/soc/codecs/rt5677.c b/sound/soc/codecs/rt5677.c
+> index 847d2f4c23a82..275c996e816ff 100644
+> --- a/sound/soc/codecs/rt5677.c
+> +++ b/sound/soc/codecs/rt5677.c
 
 [ ... ]
 
-> +static bool ts3a227e_card_ready(struct ts3a227e *ts)
-> +{
-> +	struct snd_soc_card *card =3D ts->jack->card;
-> +
-> +	/*
-> +	 * Registration runs inside card bind. Wait for its final DAPM sync.
-> +	 * Disconnect can take our lock during teardown, so never block here.
-> +	 */
-> +	if (!ts->bound) {
-> +		if (!mutex_trylock(&card->mutex))
-> +			return false;
-> +		mutex_unlock(&card->mutex);
-> +		ts->bound =3D true;
->  	}
-> +
-> +	return snd_power_get_state(card->snd_card) =3D=3D SNDRV_CTL_POWER_D0;
->  }
-
-[Severity: Low]
-Should a codec driver reach directly into card->mutex like this?
-
-card->mutex is an ASoC core-private lock managed in sound/soc/soc-card.c
-with dedicated lockdep subclasses.  Probing it is only needed because
-ts3a227e_bind_locked() registers a synthetic SNDRV_DEV_JACK device via
-snd_device_new() whose dev_register runs under card->mutex.
-
-Other codec jack drivers (such as rt5682) use the public
-snd_soc_card_is_instantiated() helper instead.
-
-Also, the wait_card path in ts3a227e_process_events() re-arms key_work
-indefinitely every 1280 ms whenever ts3a227e_card_ready() stays false,
-such as while the card remains outside SNDRV_CTL_POWER_D0.
-
-[ ... ]
-
-> +static int ts3a227e_pause(struct ts3a227e *ts)
-> +{
-> +	int ret =3D ts3a227e_stop(ts);
+> @@ -2730,15 +2732,18 @@ static int rt5677_vref_event(struct snd_soc_dapm_=
+widget *w,
+>  	struct snd_soc_component *component =3D snd_soc_dapm_to_component(w->da=
+pm);
+>  	struct snd_soc_dapm_context *dapm =3D snd_soc_component_to_dapm(compone=
+nt);
+>  	struct rt5677_priv *rt5677 =3D snd_soc_component_get_drvdata(component);
+> +	int ret;
 > =20
-> -	return IRQ_HANDLED;
-> +	/* suspend_pre runs after the card has already entered D3hot. */
-> +	if (ts->buttons_held && ts->online && ts->jack) {
-> +		ts->buttons_held =3D 0;
-> +		ts3a227e_jack_report(ts);
-> +	}
-> +	if (ret)
-> +		ts3a227e_recover(ts, ret);
-> +
-> +	return ret;
-> +}
+>  	switch (event) {
+>  	case SND_SOC_DAPM_POST_PMU:
+>  		if (snd_soc_dapm_get_bias_level(dapm) !=3D SND_SOC_BIAS_ON &&
+>  			!rt5677->is_vref_slow) {
+> -			mdelay(20);
+> -			regmap_update_bits(rt5677->regmap, RT5677_PWR_ANLG1,
+> -				RT5677_PWR_FV1 | RT5677_PWR_FV2,
+> -				RT5677_PWR_FV1 | RT5677_PWR_FV2);
+> +			usleep_range(20000, 21000);
+> +			ret =3D regmap_write_bits(rt5677->regmap, RT5677_PWR_ANLG1,
+> +						RT5677_PWR_FV1 | RT5677_PWR_FV2,
+> +						RT5677_PWR_FV1 | RT5677_PWR_FV2);
+> +			if (ret)
+> +				return ret;
+>  			rt5677->is_vref_slow =3D true;
+>  		}
+>  		break;
 
 [Severity: Medium]
-Can ts3a227e_pause() run DAPM sync against already-suspended codecs
-during system suspend?
+Can this regmap_write_bits() turn VREF on directly in slow-charge mode
+after a transient I2C write failure in rt5677_set_bias_level()?
 
-Because snd_soc_card_bind() links the sound card as a consumer of each
-component, dpm_suspend() runs snd_soc_suspend() before ts3a227e_suspend().
-By the time ts3a227e_suspend() calls ts3a227e_pause(), the card is in
-D3hot and its components and DAPM widgets are already suspended.
+RT5677_PWR_ANLG1 is cached, and _regmap_write() updates the cache before
+the bus write.  If the SND_SOC_BIAS_PREPARE write in
+rt5677_set_bias_level() fails on the bus, its return value is ignored
+and RT5677_PWR_VREF1/VREF2 stay set in cache while hardware VREF is off.
 
-If a headset button is held at suspend, ts3a227e_jack_report() calls
-snd_soc_jack_report(), which runs machine jack notifiers and
-snd_soc_dapm_sync() instead of only reporting the key release.
+When rt5677_vref_event() runs 20 ms later, regmap_write_bits() reads
+that stale cached value, ORs in RT5677_PWR_FV1 | RT5677_PWR_FV2, and
+writes the combined word to hardware.  If the bus has recovered,
+hardware enables VREF straight into slow-charge mode without fast charge.
 
-With SND_JACK_MICROPHONE still set, board notifiers such as
-cht_ti_jack_event() force-enable SHDN and MICBIAS and sync DAPM, issuing
-register I/O to already-suspended codecs.
+rt5677_check_headset_bias() then reads RT5677_PWR_ANLG1 via
+regmap_physical, sees both ref and fast bits set, and reports the button
+bias ready before VREF has settled.  Verifying RT5677_PWR_ANLG1 on
+regmap_physical before writing FV1/FV2 would avoid this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224213427.4051=
-17-1-mauriziocasciano7@gmail.com?part=3D1
+17-1-mauriziocasciano7@gmail.com?part=3D4
