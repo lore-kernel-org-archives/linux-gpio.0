@@ -1,57 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798126001;
-	b=eh4JAeU6tSY5ISi8ictbKne55bp9zdA8YQwRjVJs7EN/jpB+5ran3n32fVHP7MX9KBPD
-	 7SB4MyLsToAVpiAZda/vqZUYmS4fSyEjZYdNXBOypu3GsBzYZLxAjDJ06+rfvmNQ+fcq0
-	 87sDMSQ8j7MOtIWhL3FMCXp+utJ7u7GwYLl+BrVReXGfn71dQ9RFM/I8ZI7hxmhIlp1Z5
-	 MOl7OzzPCqXTCtrwtCZtXplTEYLArriqDget9vR6OnhYpXCJ720j7ZOHwo4Cm6Rus6PWw
-	 bXhmxju8pKOpQJ75YqsLenhYAIW9nMZm+yAXCbBXyVeXOwHxX2Q5ipRM8WunUIJ+QQQ==
+	t=1798130072;
+	b=VgWKBdiD8v5Xa3bm4CW5IU6EXmLLCMU4zMYrfnVobLecfKJNJxx0tJ020iFiAAeIxBm0
+	 BsMkwk3MmCUAKGKBN13JX8wxRQzJT7gdvSxjadwtj5LnQ0NyE7m5FO4PiGTYlwqp5Aw05
+	 s09yALH2a8jijhiCJAsFV731y/p9dlAoxX6bY4rYG9S4X0thJ+elq7Oguw5ICQ9KeD2qV
+	 jiaA9yAXXZJ4kzfWk3adGYBJ5FlxUi7ySohO8cxEbnWvm7jfebCqYQf3bg9ygvODlNn7+
+	 wKWZDG5gGNZYGWtShI+gqzrQQqGABNMv2lCKzBm79FUIMNwpQaG6Rd6fEJZcURY9rEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798126001;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=sIDYJRkzf4NIAb1oQV/57nPG1UIytFd4Mct7Rov447g=;
-	b=Bk0ZKLBPH9GcQHt7rZQIDM/U/oUAgvwUU/jMnewL6Q2MTydO2XqoKw2GrROjB+roOecV
-	 AYlfGc0+Sj64OwmbvJ9UJx+vpZNuYttfJyT7v22+E+Cl8a4DSyXb1/o1hOWXo2DsfKcxi
-	 EQJtsr7NgYwmqglsNIYcp/zW9Gw+lIQRU2Ln0gFbNRVNxVydzZ0bcEMES3kizboA8U0MJ
-	 1us8wx6/hND3PB4zijywdI8KXpIwuP2RKGbmyM9dxJCyVHFCOQEfoBN3ImbB/Cq9QRF14
-	 3C8PfCycatM0c0Ka8j4Rmm7cFXR0u8Kp5c0j/5e19UcNwRZQ8KiKKpHGhmEiX8hCX4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798130072;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Type:MIME-Version:Content-Transfer-Encoding;
+	bh=0vhlSZAD4V8q3YDVrrwHjFnQzXsKKGDa+NNgrySTiLU=;
+	b=P1zGusVXISPjorhagR9rqd0/eB0YJyIwJxz2mCG0SZU5aVbBzvYrqQ2Uq9lDpRa8hi6K
+	 jiMY0xG1ZHqJnwN9ijrQw+RnKCNE69pfweCkWcSkspZNmnbooT5yU7A2chSMi3m0Gl6e5
+	 gW+POUrzaYEJ7mB3HzFQJgsrtxLxIVHS2NhjrIAi9LE497yLdUeoXQCuyKfDEHdVNp9oz
+	 LBQ2mPOW8YwFx/jr3Uz8yUoixx16DUbtQt6Yrq08+BpBkafFWQfCvgqByd2r+rdwIqTKN
+	 tGJu+vHVu3uGFJagXz67agFdlrG7UZOwEB1cq5KUJYrTmP2mW8/2MoKXIjbCnDg9f1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WjVesKdm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JIIpifX6;
+	arc=none smtp.remote-ip=209.85.222.170
+Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10711606A31A;
-	Thu, 24 Dec 2026 15:26:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FAE4606A31A
+	for <linux-gpio@vger.kernel.org>; Thu, 24 Dec 2026 16:34:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FAE4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WjVesKdm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AAF51F000D9;
-	Thu, 24 Dec 2026 15:26:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798126000;
-	bh=sIDYJRkzf4NIAb1oQV/57nPG1UIytFd4Mct7Rov447g=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WjVesKdm22M6SDGQL52zgcT03Nzc9CKctuT+FIXqEOsNAYba7TJPTgcbs4e7NY0Ju
-	 x3lfnVaabst4MprUvlaL5akDdsY51uF5H77ZA7NV3ZDISjMeL4xWwEUKj4jZViq8mk
-	 CCwrKA3uu2fLS7iNPfGyoSESNGJK5jF+oPqQ6IUkyUJ5VC88ut36kTSWXbkL60PHwQ
-	 XZqaQsmQGtjT0qlHC7ar3kNMusPVcjSDpmkLQ8+kquWTFBir1eaph+g+5Gq8YffnwN
-	 O9kk1IgHpOoU3ovInFkgGSF0MKHdvf11GUkzU7GqDNLz7wLz3U9i9/lAVuHV5xuL5c
-	 rpoItlxT4+8ZQ==
-Message-ID: <sashiko-outbox-287468@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/6] pinctrl: samsung: add Exynos2400 pin controller
- support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Nitescu Ion Laurentiu" <me@nyl.ro>
-Cc: devicetree@vger.kernel.org, linux-gpio@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <685fe160c2906fc1c209fc27f6ea67edc56c50a8.1798121855.git.me@nyl.ro>
-References: <cover.1798121855.git.me@nyl.ro>
- <685fe160c2906fc1c209fc27f6ea67edc56c50a8.1798121855.git.me@nyl.ro>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JIIpifX6
+Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-953962ef897so292451585a.2
+        for <linux-gpio@vger.kernel.org>; Thu, 24 Dec 2026 08:34:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798130070; x=1798734870; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=0vhlSZAD4V8q3YDVrrwHjFnQzXsKKGDa+NNgrySTiLU=;
+        b=JIIpifX6JUK1wJnkCd7VBPoLKy6fEJ/pwXSVgvYK1jfZZJS8S35YDngrpAl16EasVB
+         dx4KUAbm3H7vhm1RVCXPtk4DwmHleWuuZsX8Re/3OtQCjCyqJwls4608K1jT/Am+CNBC
+         4RcqCLmdmq6cGUAENBL5uuw1JMmgVinto9cjJ4hV45oioxyivedBxDCyyIpgCIx1JXHj
+         j8prQ/HthY/t9es6NFfk9Xr2hGYL1aJ1BX4dL9kLVVVP3Q2TiHR45Z0PtMJGzQl6XDTJ
+         S04NlJtm7JSfWpLCMQJzBtPagTLYMRnxBM8FtVxguI8/TIHAiZugVP+EcalVPXgmgy79
+         YfTg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798130070; x=1798734870;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0vhlSZAD4V8q3YDVrrwHjFnQzXsKKGDa+NNgrySTiLU=;
+        b=zgboRxLpIVAUs+4M4t+UF14+mntiFgX3FXIfvyskgNYgij0JA+a0pOq9DTq2yZOTEY
+         kPtRCSgpClrQqItaq28TCfrB8Deg4JzdHBwOgf4LECc47ruSy1xSfMsEdHaSrsnRQKNG
+         x+yJWwtmKiF8BuOAQ8DzNqA4fWBXr0J6FzW46tqUtaIkfW7WR+mz7myiimQSwAC/A1QK
+         yYXQ/V/oTKqO20Wle+3W+loY+DcvUEwX468EUkumudyf96rPsXjMhB0b3XrsULeDqU4F
+         R4iJcGofjbV1dCFVnwFVZJkgIh39vYRrtZ/t33N7qCoKwANzbosWgrgGLAWcvia+BIon
+         v3+Q==
+X-Forwarded-Encrypted: i=1; AL+hErHohfCM5OVEvtssLqTGODn6ZVReFHdqR/4623LjAjorYKQy3z9UtxGEZXsx33HXaRA1fEEnnjH8AHAs@vger.kernel.org
+X-Gm-Message-State: AB4q+uEKuE89VAS+bmrGvsUBa6z8DEPPsyvlTxm0plMnX+FL7oJRwHfw
+	uQzrnfjZ6iUZ3oLGPlWdOTTN6LpROXtyLwBVCuvwleC9W1LV4bcJYDWr
+X-Gm-Gg: AZFdTZcYBZntZZMR922vNRiPmxAbFhJEAjKH8MsJ2ksKcKOPjQEpFK5at8dVDVuJDt7
+	FzONkBQ4T476on417WSEUXv0m3R1lF5frpWlqBx2NYXWTsv2YLEgtjVpGifch+gVKY+EGG2CXU6
+	Ygx6PicLXC+u7cUqi1GOVA7C/DJhyARIjkY4zxvOEc4w094N55a/y17Sw54VRqXR+kYOOTn1Yvl
+	rWdW9w2PK6zqEnLeyTmHQOby9ZtpNNXjJ56aiEb10hy7mGVRqMTSdhlFzUkZw7s3xH/nan6KxMX
+	j5Ah+ajbFeKpOyUFVqRYgv46GushYeCGRxQdXGrugqowubO0FRIJwelx7wEjkMV1mZa5Z+RjDjI
+	22pZyJiR+xZchU9fXwjectPinTDQjm6R3I+GxLrU3s9z3ZkmIua5A9veicAEvczxKXoNhjyGzu7
+	b4ofKzezhismkxP4T0w48/+mPIlqYdUSyrDAKMngdBOrWtCo4uhZ/FU0rvzYITI+nYYFFJ8GjOH
+	LLd9mClh8Jy2ZBMILFHgvKbznvNaUXNLmdAzY9eWHiMrtAyIMVOf/Jet2C6l+93eHUDYSxZhdIl
+	k+DSO6Hp9e4+mnHIx24bcb4RPKdmyDf6KeFDfdoQ9wiO7O6VJbldS3CbEpvxB79j/DSa2fKxEm4
+	hIvnWZzjJZH0+FZ+Lel+iPlk=
+X-Received: by 2002:a05:620a:1a04:b0:95c:5f1f:88c0 with SMTP id af79cd13be357-95c5f1f89c5mr44608785a.80.1798130070479;
+        Thu, 24 Dec 2026 08:34:30 -0800 (PST)
+Received: from AMD.home.local (dhcp-9-244-10-60.gobrightspeed.net. [9.244.10.60])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f6b37sm1324694885a.25.2026.12.24.08.34.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 08:34:30 -0800 (PST)
+From: Enzo Adriano <enzo.adriano.code@gmail.com>
+To: wens@kernel.org
+Cc: Linus Walleij <linusw@kernel.org>,
+	Jernej Skrabec <jernej@kernel.org>,
+	Samuel Holland <samuel@sholland.org>,
+	Andre Przywara <andre.przywara@arm.com>,
+	Norman Herms <dockseed@proton.me>,
+	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
+	"Alastair D'Silva" <alastair@d-silva.org>,
+	linux-gpio@vger.kernel.org,
+	linux-sunxi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH] pinctrl: sunxi: Fix automatic voltage detection value on A733
+Date: Thu, 24 Dec 2026 11:34:28 -0500
+Message-ID: <20261224-0345Z-a733-pinctrl-auto-reply@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221131357.2904549-1-wens@kernel.org>
+References: <20261221131357.2904549-1-wens@kernel.org>
+Content-Type: text/plain; charset="us-ascii"
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -61,154 +108,43 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 15:26:39 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] pinctrl: samsung: wrong bank type for Exynos2400 gpq0-gpq3
-  banks
-- [Medium] pinctrl: samsung: shift UB and mask overflow in
-  exynos_wkup_irq_set_wake()
-- [Medium] pinctrl: samsung: Exynos2400 may need per-bank FLTCON
-  suspend/resume
-- [Low] pinctrl: samsung: missing __initconst on exynos2400_pin_ctrl
---
+Hi Chen-Yu,
 
-commit 9d94a6b4a1456291abe019bb41252cc7da8d6828
-Author: Nitescu Ion Laurentiu <me@nyl.ro>
+On Mon, Dec 21, 2026 at 09:13:56PM +0800, Chen-Yu Tsai wrote:
+> - Writing 0b10 (0xaaaaaaaa) enables adaptive mode as intended, restoring
+>   1.8 V eMMC at 150 MHz 8-bit HS200 while keeping 3.3 V banks (SD card
+>   on PF and RGMII Gigabit Ethernet on PH) working simultaneously.
 
-pinctrl: samsung: add Exynos2400 pin controller support
+Could we check PC on the Cubie A7S before changing all the banks on
+both PIO controllers? Norman reported that with PC left at 0b10 by
+the boot chain, mmc_select_hs400es failed with -110 on his A7S [1].
+Both 0b01 and 0b11 worked for him.
 
-This commit adds pin bank definitions, controller tables, and OF match
-data for the ten Exynos2400 pin controllers.
+That's a different failure from the -EILSEQ at 50 MHz on the A7A.
+Norman, could you check whether your A7S still reaches HS400ES with
+this patch, and whether HS200 works if you limit it to that mode?
 
-> diff --git a/drivers/pinctrl/samsung/pinctrl-exynos-arm64.c b/drivers/pin=
-ctrl/samsung/pinctrl-exynos-arm64.c
-> index 3983979631c9a..379206e7132fe 100644
-> --- a/drivers/pinctrl/samsung/pinctrl-exynos-arm64.c
-> +++ b/drivers/pinctrl/samsung/pinctrl-exynos-arm64.c
-> @@ -256,6 +256,185 @@ const struct samsung_pinctrl_of_match_data exynos22=
-00_of_data __initconst =3D {
->  	.num_ctrl	=3D ARRAY_SIZE(exynos2200_pin_ctrl),
->  };
-> =20
-> +/* pin banks of exynos2400 pin-controller - ALIVE */
-> +static const struct samsung_pin_bank_data exynos2400_pin_banks0[] __init=
-const =3D {
-> +	EXYNOS850_PIN_BANK_EINTW(8, 0x000, "gpa0", 0x00),
-> +	EXYNOS850_PIN_BANK_EINTW(8, 0x020, "gpa1", 0x04),
-> +	EXYNOS850_PIN_BANK_EINTW(8, 0x040, "gpa2", 0x08),
-> +	EXYNOS850_PIN_BANK_EINTW(8, 0x060, "gpa3", 0x0c),
-> +	EXYNOS850_PIN_BANK_EINTW(2, 0x080, "gpa4", 0x10),
-> +	EXYNOS_PIN_BANK_EINTN(2, 0x0a0, "gpq1"),
-> +	EXYNOS_PIN_BANK_EINTN(1, 0x0c0, "gpq2"),
-> +	EXYNOS_PIN_BANK_EINTN(2, 0x0e0, "gpq3"),
-> +};
+> which states that the GPIO groups default to adaptive mode and that
+> "In adaptive mode, each bit is set as 10 in GPIO_POW_MOD_SEL."
 
-[Severity: High]
-Should gpq1-gpq3 here (and gpq0 in exynos2400_pin_banks1) use
-EXYNOS850_PIN_BANK_EINTN instead of EXYNOS_PIN_BANK_EINTN?
+Which revision are you using? In A733 User Manual V1.00, section
+18.14.4.6 gives 3.3 V as the default and says to use 0b01 for adaptive
+mode except on C/E/K, where it says 0b10. Section 18.14.3.6 gives 2
+for adaptive mode, but the tables in 18.14.6.1 and 18.14.7.20 list
+0b01 as auto and 0b10 as 3.3 V.
 
-EXYNOS_PIN_BANK_EINTN selects bank_type_off (2-bit PUD/DRV and
-CONPDN/PUDPDN registers), whereas the rest of ALIVE and CMGP use
-exynos850_bank_type_alive (4-bit PUD/DRV, no CONPDN/PUDPDN).
+Could you share GPIO_POW_MOD_SEL (0x02000040) and GPIO_POW_VAL
+(0x02000048) on the A7A for the failing and working cases, and check
+whether changing just PC (bits 5:4 of GPIO_POW_MOD_SEL) is enough?
+PF and PH working at 3.3 V would be consistent with either fixed
+3.3 V or auto. One other bank to check is PG on the Cubie A7Z, where
+sun60i-a733-cubie-a7z.dts specifies a 1.8 V supply.
 
-With 2-bit widths, samsung_pinconf_rw() corrupts adjacent pins on
-multi-pin banks, and the non-zero CON_PDN width makes
-samsung_pinctrl_suspend() and samsung_pinctrl_resume() access
-non-existent +0x10/+0x14 offsets and overwrite live registers on resume.
+I haven't tested this patch. I don't have eMMC on my A7S to check PC.
 
-> +/* pin banks of exynos2400 pin-controller - CMGP */
-> +static const struct samsung_pin_bank_data exynos2400_pin_banks1[] __init=
-const =3D {
-> +	EXYNOS850_PIN_BANK_EINTW(2, 0x000, "gpm0", 0x00),
+[1] https://lore.kernel.org/r/wzwsbUKM-fEhYpTIhswvHly5oyuMCPDOExJEWjbSf-OS3Lrwx2H_l9CUfuMITJUK5CyEz4pNojUFRzjDDczUQmX_LmSWwF7DVSceD34XeHY=@proton.me
 
-[ ... ]
-
-> +	EXYNOS850_PIN_BANK_EINTW(2, 0x100, "gpm8", 0x20),
-
-[ ... ]
-
-> +	EXYNOS_PIN_BANK_EINTN(4, 0x240, "gpq0"),
-> +	EXYNOS850_PIN_BANK_EINTW(1, 0x260, "gpm14", 0x48),
-> +	EXYNOS850_PIN_BANK_EINTW(1, 0x280, "gpm20", 0x4c),
-> +	EXYNOS850_PIN_BANK_EINTW(1, 0x2a0, "gpm21", 0x50),
-> +	EXYNOS850_PIN_BANK_EINTW(1, 0x2c0, "gpm22", 0x54),
-> +};
-
-[Severity: Medium]
-Can calling irq_set_irq_wake() on gpm8-gpm22 trigger an out-of-bounds
-shift in exynos_wkup_irq_set_wake()?
-
-Exynos2400 wakeup controllers bind to exynos7_wkup_irq_chip, where
-exynos_wkup_irq_set_wake() computes:
-
-drivers/pinctrl/samsung/pinctrl-exynos.c:exynos_wkup_irq_set_wake() {
-    ...
-	unsigned long bit =3D 1UL << (2 * bank->eint_offset + irqd->hwirq);
-    ...
-	if (!on)
-		eint_wake_mask_values[0] |=3D bit;
-	else
-		eint_wake_mask_values[0] &=3D ~bit;
-    ...
-}
-
-For gpm8-gpm22 (eint_offset 0x20..0x54), the shift count is 64..168,
-causing shift-out-of-bounds undefined behavior and arm64 modulo-64
-aliasing onto unrelated bits in eint_wake_mask_values[0].
-
-Banks with eint_offset 0x10..0x1c (gpa4, gpm4-gpm7, and gph6-gpb5) also
-produce shifts of 32..57 that truncate to 0 in u32
-eint_wake_mask_values[0], and ALIVE, CMGP, and CHUBVTS all collide in
-that single word.
-
-A multi-register wakeup irq_chip (like gs101_wkup_irq_chip) or
-bounds-checked mask handling would avoid this.
-
-[ ... ]
-
-> +static const struct samsung_pin_ctrl exynos2400_pin_ctrl[] =3D {
-> +	{
-> +		.pin_banks	=3D exynos2400_pin_banks0,
-> +		.nr_banks	=3D ARRAY_SIZE(exynos2400_pin_banks0),
-> +		.eint_wkup_init =3D exynos_eint_wkup_init,
-> +		.suspend	=3D exynos_pinctrl_suspend,
-> +		.resume		=3D exynos_pinctrl_resume,
-> +	}, {
-
-[Severity: Low]
-Is exynos2400_pin_ctrl[] missing __initconst?
-
-It references the __initconst exynos2400_pin_banks0..9 arrays and __init
-callbacks (exynos_eint_wkup_init(), exynos_eint_gpio_init()), while
-exynos2400_of_data is already __initconst.  Omitting __initconst creates
-a section mismatch and keeps dangling pointers after free_initmem().
-
-[ ... ]
-
-> +	}, {
-> +		.pin_banks	=3D exynos2400_pin_banks7,
-> +		.nr_banks	=3D ARRAY_SIZE(exynos2400_pin_banks7),
-> +		.eint_gpio_init =3D exynos_eint_gpio_init,
-> +		.suspend	=3D exynos_pinctrl_suspend,
-> +		.resume		=3D exynos_pinctrl_resume,
-> +	}, {
-
-[Severity: Medium]
-Should Exynos2400 use gs101_pinctrl_suspend() and gs101_pinctrl_resume()
-with per-bank eint_fltcon_offset instead of exynos_pinctrl_suspend() and
-exynos_pinctrl_resume()?
-
-exynos_pinctrl_suspend() and exynos_pinctrl_resume() unconditionally
-read and write two 32-bit FLTCON registers per bank at
-2 * bank->eint_offset regardless of bank->nr_pins.
-
-Most Exynos2400 EINTG banks have 4 or fewer pins (all of PERIC1 and
-PERIC2).  If Exynos2400 packs FLTCON densely like GS101, Exynos8855, and
-Exynos5515 (where FLTCON1 only exists when nr_pins > 4), suspend and
-resume will corrupt FLTCON registers and access past the FLTCON block.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1798121855.gi=
-t.me@nyl.ro?part=3D4
+Thanks,
+Enzo
