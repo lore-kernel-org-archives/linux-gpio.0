@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798108980;
-	b=1GntaJ3GIcMh5bFHHodVU95RCIG40Pb/KMPcteAVW0y3wXAsGfz662Z6ORW4VqzEtD+8
-	 L/UecXrOhMkjHxAjZ4khkkpOPsv730i17VKxX3/LhcJVludaPV4QUT0ayV3xSstBs0eJB
-	 2Q/OID34rU8Mzw+tViVurzbYhKj8ut/gK/cXoGPHW0C4dFj1MySLjgUgBMZHXnEH7rG7V
-	 /K9NQcU438Tv5W1w7guXBOSmGHXP5YQpqyShjNSx3EKqGn0IQVhIu/Kemc2nDz9doaQsv
-	 y60+UwW+qcbk0eFIXz/h7aj0Tc8W5qkw0eWPf46FTSXu5qWkFYrhU9dZNB6VspWkSWw==
+	t=1798110171;
+	b=rnU1akG+m6rfNqVkwwc0IE0cAEx0o9QB5M3c7aWAp7k8ZSv3s6Bg/0E0Li1EaERXakjU
+	 2MBni8akRLIKcr9d4DIOD8f6ePx+x8wMBrU1I4wt62PVBk+bp0/OnasjAoPbAqXneNtG1
+	 qj5GeDlexVMjMlz5z78gx3aSi1CqXCt3C4fVqKlruEapBho0wD2AsflPB42RiZBc84/g9
+	 UPbdmx190co/Rg2DN5VK7SFIJL87KsX65WhAPFYI34vxp7Z3cO6VOGCvWceA69Y4iOCJX
+	 fTAYauQNZepqmqd18aysrjrkgrGUAYDBQFJIbAP1hNlzvPj4seagc41mbOZJ/NmyGKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798108980;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798110171;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=usL2uzWF6vntIJNWuOwNTir7zjGpgzKT2T5Blp3UgKw=;
-	b=GzNfT4NWrwQcBb5Sqo5SFGMzu5G8GKTTGX4dJjLHTXqxJA/nc95a9erv4201BfTTA4vJ
-	 mmJAkYF2oD063aJBvxKiPY95q4u96rjQc4brq9YBiVorR4nl+zTfLrmud1UVuS8EArvu1
-	 XMWjJlJ4+iRGXX5KHItuwVKHxgE5szUhr+6BczqE6w0wkMZ8O4MMzFieqOGESb1eA2iNv
-	 SUQ1hK5kOwZpu8gjAgbEKh5uAUFlA4OMTQjpQW9BFKBoJBQL/AK6T5LZTvtKYaqdxiZyN
-	 /qJq2VEhp4dePZuOU/9usU6qlJsRFsmz9OACpoJTIHwpLutWws+n1pcMhYt5WZsKcTw==
+	bh=ZV9yRXuFJfarDPtS2fwYiyqYP47fb2dRaaKkBGndatY=;
+	b=w6NEef9wQG5L42uPnPSvifcC9L8jbZYLY8Z13+E7azfnjfqXq9Asp3+6r1RInT6h/Gr9
+	 pfyUF3ss2Nf2uqivios/g8v/kliPPUwTk8ViuLMcnX9KCl45JjevnLvRa7PKCm7aVQSx5
+	 RsstA4jdInjlcftROs7j6Xv1zV6DLUQ6VRCzgLVB5tlcETRo48CqOTPX8ZipY/BRDpN+Q
+	 WxHwtLiUQsBHHPrZ+mPSIMD7+yON9F8t/Zu0+rKksnip+0U3SPZW0IMVNg8+FnAXA3Mhd
+	 /vQ7dFD14beoHR+yvYsmHLw7+g8tfqqj2UG0JV+pDWpaPVYbgvwZXiVSvOEDs/oD8ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gbqh6VgB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AH6aALL8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4A01606A31A;
-	Thu, 24 Dec 2026 10:43:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58BC1606A31F;
+	Thu, 24 Dec 2026 11:02:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gbqh6VgB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC88B1F000D9;
-	Thu, 24 Dec 2026 10:42:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AH6aALL8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F0971F000DA;
+	Thu, 24 Dec 2026 11:02:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798108980;
-	bh=usL2uzWF6vntIJNWuOwNTir7zjGpgzKT2T5Blp3UgKw=;
+	s=k20260515; t=1798110171;
+	bh=ZV9yRXuFJfarDPtS2fwYiyqYP47fb2dRaaKkBGndatY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Gbqh6VgBQlyu44sZpOXSpvJMwNZkgOoHYOoovUsN57hRe1RP4fOX4hVKBn22tNTvc
-	 4WpQDEwyp3uQbCFeenthQZjAdlSFMlvH0kUh/Ox+zg+wBpXFtN2EUMuZIeUpCNuNS8
-	 A192mmeGRdA9lD8SoK02t54EmdvFkZ5OuRK6tQV6GUGy2qTQUoTxTQlylNOp++BFke
-	 bIW5AHHpZBS1v1+Dm3FyZKu15Wjs2ZplA+3Hda/wFZhNMkEbapMnk/o9sLy1Jpqgo9
-	 2TEE1I1ih7pripw93XQ0lBIpnQ3O3nRaEY+AJ5qAAmC/bxsH+3ExcwmV6rCn+wqSis
-	 cv9DzXClLk7GQ==
-Date: Thu, 24 Dec 2026 11:42:57 +0100
+	b=AH6aALL83c4BfLYtC+f3DxUZ7rPilF+HODYU7ZV2zT03PFEOFPYvBqPrIH32AI0jY
+	 Sipi7K12Nx2whp1WN4DjbujIijiDpzyfVZXaSknx9xzznyjcfJlVcVnZ7LBJbwY4Wh
+	 C7bD+eADXcomefp0Hf/rYuFbG3suExILKj3pjszhOTUMV9agXRllIgnTaQHXcDC6tq
+	 Rg0wO1dLZAkkAFLH9QRBwYqkY+0lZNLBwQI9msDfaKmXlq53RCoPcHM0CulUeLhfxe
+	 HuIIHujwJPp33exOhZMlKmpYqBJZylfLhAFLG/mhyN10TkyYMteS4Nzre3Z5CJ+3Vq
+	 twPaw46zcP/KA==
+Date: Thu, 24 Dec 2026 12:02:48 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Zhentao Lin <173039613@qq.com>
-Cc: tzimmermann@suse.de, simona@ffwll.ch, linux-gpio@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, robh@kernel.org, 895761900@qq.com, brgl@kernel.org, 
-	dave.stevenson@raspberrypi.com, maarten.lankhorst@linux.intel.com, airlied@gmail.com, 
-	neil.armstrong@linaro.org, conor+dt@kernel.org, jesszhan0024@gmail.com, mripard@kernel.org, 
-	krzk+dt@kernel.org, linusw@kernel.org, dri-devel@lists.freedesktop.org, 
-	dmitry.baryshkov@oss.qualcomm.com, devicetree@vger.kernel.org
-Subject: Re: [PATCH 5/6] dt-bindings: display: panel: Add Freenove EK79007
- panel
-Message-ID: <20261224-loud-cordial-pigeon-cd3e62@quoll>
-References: <tencent_3C94F3588A3C2BB563790CEA93BC85631C0A@qq.com>
- <tencent_D7CFDF203170CAB52C5B9ED3DAE93DD4F409@qq.com>
+To: Francesco Dolcini <francesco@dolcini.it>
+Cc: linux-kernel@vger.kernel.org, Fabio Estevam <festevam@gmail.com>, 
+	linux-bsp@toradex.com, imx@lists.linux.dev, Conor Dooley <conor+dt@kernel.org>, 
+	linux-arm-kernel@lists.infradead.org, Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org, 
+	Francesco Dolcini <francesco.dolcini@toradex.com>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Frank Li <Frank.Li@nxp.com>, linux-gpio@vger.kernel.org, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Linus Walleij <linusw@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>
+Subject: Re: [PATCH v1 1/3] dt-bindings: pinctrl: imx8qxp: add ENET and
+ GPIORHB COMP_CTL pad macros
+Message-ID: <20261224-spectral-wakeful-guan-fcaa1f@quoll>
+References: <20261223104142.130916-1-francesco@dolcini.it>
+ <20261223104142.130916-2-francesco@dolcini.it>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -64,23 +65,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <tencent_D7CFDF203170CAB52C5B9ED3DAE93DD4F409@qq.com>
+In-Reply-To: <20261223104142.130916-2-francesco@dolcini.it>
 
 
-On Wed, 23 Dec 2026 10:31:04 +0800, Zhentao Lin wrote:
-> Document the Freenove FNK0118C panel, a 7-inch 1024x600 panel based on
-> the EK79007 controller. The panel is powered from two supplies and reset
-> through a GPIO provided by the on-board MCU.
+On Wed, 23 Dec 2026 11:41:37 +0100, Francesco Dolcini wrote:
+> From: Francesco Dolcini <francesco.dolcini@toradex.com>
 > 
-> Signed-off-by: Zhentao Lin <173039613@qq.com>
+> Add _PAD macros for the ENETB0, ENETB1 and GPIORHB compensation control
+> pads, as pads-imx8qm.h does for its ENET ones, so that a devicetree can
+> configure them by name in fsl,pins.
+> 
+> Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
 > ---
->  .../panel/freenove,ek79007-7inch-c.yaml       | 70 +++++++++++++++++++
->  MAINTAINERS                                   |  5 ++
->  2 files changed, 75 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/display/panel/freenove,ek79007-7inch-c.yaml
+>  include/dt-bindings/pinctrl/pads-imx8qxp.h | 3 +++
+>  1 file changed, 3 insertions(+)
 > 
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
