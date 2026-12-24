@@ -1,108 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.6
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798123228;
-	b=etxsHaCg40H6Qlu8bZUxEdsPjC+8n8yJT+lvy2sp6Uvh8J8NO02WPIzXWj/5zCFxou9s
-	 jiVjdzIKlb2r4VjR7oLlQTerkgjPJL9uRSDlsDio84sSl6Yd/w2/r+U14LR0Xu0+aENBM
-	 NCckRvRIpD0W/r/2FcKfKVfOKB8iZ8NffUPTmneRmgnkzRCI/dSIuKEBX0eU8NAMDI5FA
-	 CbvVkfK31UdN65f9j/z0RqNHmYQCjNMczCKfNfqY3R5YCUQzisXEZf7noLd9/KNf8Bljr
-	 Fk/f0/87CSTFHMpqhU5e8fD3cOxsyeudF4RoVquGX54StDLkbHrW2dlzuvkIHwmmDkw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798123228;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798124616;
+	b=Cb2gHyD6RSWavVm+FEFJrFL/NoCgmh0hSdqw8SXAx8KHnkRS/dBXP5CdmnOQPDQMDN2x
+	 /b/7AOsRitgU83HiqjvNaJfdy/nxX8ATNF5GyqVrAtEcBvmYg4lAQ9qC0SSO2+wXaJFlK
+	 swvFygmw+YZUX2XOGY/tz9QXmImvjZ5kzUv1Gfj3f5Fw/jwLDTszqOKEGouSB2pPb/qjH
+	 tooTqtfZQgs2AbCW8uWlahohyWg3MdOzTcr86crjifHyRIH/Hg2PgINRCuC2ajeSHvbiO
+	 U30LgZJF+PlOt+a8QLZN6SXzpovPYzUR5IkaUXLcFOvEkMUaAfYRVn6vZe9nVQudi+Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798124616;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:Content-Type:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=teX8RlU7RLzcQSIDd3XQr33vY2v9mIJkNAabu3YzJrY=;
-	b=FAHYQvi7QcwR5eh8r/qyras/mKco5l9SVpG7Ri3DBOewPy68wRt0UUGxICzqsc5yvM3N
-	 SYCf/LLJ9KJp8iPqmDmWWl9tEE4ya/mO1hGKAeJpu1a7cjCNiOi9wNFFpOxtgsmcJpfel
-	 cDo1hpS7EBgnPZfOMnmL0fICD0I7yH99JiAYpIc+kn+xZXVZYsY5j3tmPTTq8TCljrBuf
-	 9OkDw0ESfUXsDYB4Hb2f+I61WjMa52MU/yjmAXZJspuoUy4AaPsNs2JFYKHlUJFvUY1z2
-	 6ZCj8hbmUohU6QxDt6Nd+qcnyRGqY6C/DLq2bcHPC/WssUhlFd08o15hV01JBco83jQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=renesas.com;
-	spf=pass smtp.mailfrom=renesas.com;
-	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=XO7g08an;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.6
-Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazon11011006.outbound.protection.outlook.com [40.107.74.6])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=s5E40Z684LcT36Hv1qIctfBRr/wWcSvLvNKue215J5Q=;
+	b=eiw1df5ebrRALadulJ1Ee+PtUdLKLXZj2u5GzljakKNrNTIzovJPdy7WZWNVuZutqsWx
+	 Mmx5Ei7ygezZIL9KEPRQcvJQJbQt4eGN5YHC3tIn3bjXPH4z5mKNmVALHYnn6RG2EZ/Fk
+	 7XTW0J3tH2SiPh7MkuPqXheH5HpLu8WjAQFZUIcWj2BSjX0hDQKU9G2b6bimUtGpWMj2n
+	 hgwI1HkBStY1aRBFyKUxagHYHZNAMoOBMJbTIF4wKkRVTclZCZTP9HU4kfmI4Fpekvae+
+	 B+bkvY7Qfd2KjL6y3sGINut0H8Fpx0BYJPOcBCO8pgKl+qa4PGPa4aF82SR0JKahJNg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LvireJqR;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5D79606A31A;
-	Thu, 24 Dec 2026 14:40:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5D79606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6015C606A31F
+	for <linux-gpio@vger.kernel.org>; Thu, 24 Dec 2026 15:03:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6015C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=XO7g08an
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=f26Vf/X7IFWIgi7aplmgTEdpej9wWjg9wmow50tXXF0zc54N0cOyWkHMDjeeaeuEXj95qnpTFtW1VYkGUu0TmUKEag+f7f73K3CJpxz31t3+RDOBHQUFjwr8qT/3q8egef8YaTXt4tW5c7pNpVOv9s924oV8DNAm/yxT9xNQbIbzHExYuEdDqVYD0M4mbxv2lIkn4AipzMZpRDVwZOm5zQQtT5tYRMoTzngI2CfmlJGdTW9XSmXtXGAUw/Ijir2UsqwimOtQXJca/InE9oL2xHrQ20kU/u1MaAp+vJ5mzue5amAeCSkjT0K2LjHlb8OptWAAhvPnfLl8J2i970EWBA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=teX8RlU7RLzcQSIDd3XQr33vY2v9mIJkNAabu3YzJrY=;
- b=kAX8sMENkBKFaFWds39ceajQh3IDgjuAwroUAiaPHc/eyaC6HfEO9nJi3Dj3fFp18mOgYryPy5hVqQKevVSxp6/oIelQ5rZMk8qEguBqiVZ2uqA9Ko2GbxGfGqHHcUjvGzjnO1jUjr+i3xnBitfAR7x2rTIDVLA4fOzNQmD67teD149Gbn7A3//9w01cf2T5xeZeRvT1bjdn0vYtyZyQCnTWlErlpL0u6nVqFnXVoHbM3q+TPCb0lftRBzEMBuv1KqzdXA19UoVAjpYwTxej7G6SwTn84/Tm2r8qb7cidzdpqWitx8E1+NPEjN4uoCtb+B7Ylt4N8AcNmb/u1XAtGg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 8.62.32.50) smtp.rcpttodomain=bp.renesas.com smtp.mailfrom=renesas.com;
- dmarc=pass (p=none sp=none pct=100) action=none header.from=renesas.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=teX8RlU7RLzcQSIDd3XQr33vY2v9mIJkNAabu3YzJrY=;
- b=XO7g08ant7JCjxcRgsUbnHPNocmtnCuVCvzvWZK9i3fQagqqN7acByh/Jkro82OKJQNWS9xQFg00bb6X0gXm+epDzYOpt3XQi2ImGh+qAdJ6XCV5ZnDfzTFkI9lE+HZo2qQheopj1f45xog3lp3Dl2TjOtBjDyuyi+tmhRPQeI0=
-Received: from OS3P286CA0068.JPNP286.PROD.OUTLOOK.COM (2603:1096:604:201::10)
- by OS7PR01MB894462.jpnprd01.prod.outlook.com (2603:1096:604:825::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.13; Thu, 24 Dec
- 2026 14:40:24 +0000
-Received: from OS1PEPF0000D20E.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:604:201:cafe::44) by OS3P286CA0068.outlook.office365.com
- (2603:1096:604:201::10) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.13 via Frontend Transport; Thu,
- 24 Dec 2026 14:40:24 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 8.62.32.50) smtp.mailfrom=renesas.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=renesas.com;
-Received-SPF: Pass (protection.outlook.com: domain of renesas.com designates
- 8.62.32.50 as permitted sender) receiver=protection.outlook.com;
- client-ip=8.62.32.50; helo=ejcrelay005p.adwin.renesas.com; pr=E
-Received: from ejcrelay005p.adwin.renesas.com (8.62.32.50) by
- OS1PEPF0000D20E.mail.protection.outlook.com (10.167.240.37) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.12
- via Frontend Transport; Thu, 24 Dec 2026 14:40:24 +0000
-Received: from ramesh-linux-pc.adwin.renesas.com (unknown [10.24.8.6])
-	by ejcrelay005p.adwin.renesas.com (Postfix) with ESMTP id 3409E3000240;
-	Thu, 24 Dec 2026 23:40:21 +0900 (JST)
-From: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
-To: sashiko-reviews@lists.linux.dev,
-	geert+renesas@glider.be,
-	linusw@kernel.org
-Cc: claudiu.beznea.uj@bp.renesas.com,
-	biju.das.jz@bp.renesas.com,
-	wsa+renesas@sang-engineering.com,
-	linux-renesas-soc@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LvireJqR
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-386bd881d39so3147214eec.1
+        for <linux-gpio@vger.kernel.org>; Thu, 24 Dec 2026 07:03:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798124615; x=1798729415; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=s5E40Z684LcT36Hv1qIctfBRr/wWcSvLvNKue215J5Q=;
+        b=LvireJqRiXf8gmROjZrQ5rizx55pvshuK7tKa2EwQGyF2SGzbOBxWgHsAaOGNwjx35
+         eCOOGN9fiZ6OuBamLMCKMHtvYH14lEbLT3P37+jUr8b2O3/9H4+L7SdsKrjYtHbsWBBE
+         yndAYfK4TuCAuCOzl1xIkR3Fh2TuZIv1i/qJB7hRSmqCKbUEum+W2Hl7TZ3UqUWZ9n3x
+         APbmkI6LMFQJ3poZiDhcvuavsgxgx7yW3n8SoBc1juHOMQQl9nIuCAdSr69tQ2RLO0/E
+         vyMig8icoYBJ58fKKWC/yLg5VMG52QWPQjhY9yA/iTQV2ajve5L2XtvWrcxFYb5mbn9h
+         bgeg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798124615; x=1798729415;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=s5E40Z684LcT36Hv1qIctfBRr/wWcSvLvNKue215J5Q=;
+        b=VLEjvtN6ytSSeDnMMUbQrKjHS2P7OpKZkvEHyjRkv+7MxkPMIM49Klj0fJbTHAZ7gk
+         WM2Lc2AGcB2G83JpaVl4JdJ6Uqc6mmcD3OKxuC7gpBYFG9hL7JkA9d2U8reiFZQFCGf5
+         PhWwgX8fRZjaKUt5lHLp8OXdvf1yLwhb2GaS7D5ixalbqJ6dp4AVRX0rgXpfsKCw66xb
+         zOk5wrtyG4C1eWMvRjrWuAT/dlEkkNYMG5KIsh3gqpdbrgq61TdYJgigDoLFiAw8TDMe
+         zFzM5vf/EE2BTWCTDCRba/kI2HANKmw5V+Ezimg8iNqurnt9VWO8XOIf3UCGZAy9zPXi
+         IjqQ==
+X-Forwarded-Encrypted: i=1; AL+hErGSPAcyaHXNQBtvnvAG41V+afVmaN09HSPcN5ZXJIrqV8rOieJtrKAl2FXF+orXkZq9+5+i2crTbBsg@vger.kernel.org
+X-Gm-Message-State: AB4q+uEQnsnGcE0WBe+Np2hRwbSr1/glgOnF/USc+wA4fPiNGn2D3A88
+	L6mEpG2+FL7TeigQnjhX30Nh6tD7Oht3pgQ7m0vnEIpfVV4nSpMC9VWw
+X-Gm-Gg: AZFdTZcMPUmYhRMOqH4EotslsVYe04DcgYip5oS/sKCbZq1TtVtSyoq0qChLS0Q2/Mf
+	7laCc2pwd/BkIueAJq7NrviFyrMWbBKrVHuCLHIvpGiV/klLo+J6aJ8tI3Iw2LfjtwNtsRlwOyz
+	Vlssf9pjkOD3DBCEl1CSAG200tOyw5/n9Gr6NUT8s/cPrO8Bcomj0YRbMtkBd34dE6Q9LRNXhdF
+	HKRA1YhNtra6RznyfkN3A5PGKYsiRZnPeEGR9OEO8YJUQK52gi1Y7g8QpSh5Wq0acnmGOP9Jpwo
+	6YXdd4oNVcG+aoRgme5zATGj9ouTmK5PHlB2b7PjM5GpClPnBLOYCkdoHrAenMiA01cOj5Kmx7v
+	usTvMbMcjl8XLhpX1Gap0c/78+/JD8hgvIOmGnbjKGQTMnri3adPdGaxH9fR8RTY0gPQPZlGqfX
+	zKJBSDTbffhj2f8rBv6aJEaWepgj/k5xu8q8RGATpsC4/xEhUrohs2fbxd2ujgn/Db8ZNNQ0gaF
+	ay9qQnXFNwR8zPSpVOZp3MWYq8w7se1bIec13ak1xQGWlvagUKLT+hdOaew5uoS81r/Ax4sCNMl
+	Kz35xhAftHPLQUAfLn7/n1+sv+mOIXl5s1zChmXCQa0mF6tjqG/cVvJXLq2mrT0vStwpTPTecKT
+	vImuXuWE4Hz1bZky4YamnpjC47rRol4aJc2/z3XXHKpOf3pWk4zOrA5xV55hOGExVnsmb+r/JGS
+	w=
+X-Received: by 2002:a05:7300:8196:b0:38a:5525:9f9b with SMTP id 5a478bee46e88-38b278cf02cmr12987116eec.20.1798124615460;
+        Thu, 24 Dec 2026 07:03:35 -0800 (PST)
+Received: from localhost.localdomain ([177.37.182.76])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d267a474csm3430251eec.22.2026.12.24.07.03.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 07:03:34 -0800 (PST)
+From: =?UTF-8?q?Paulo=20Jos=C3=A9=20Rolim=20Braga=20Filho?= <paulojjj@gmail.com>
+To: Chen-Yu Tsai <wens@kernel.org>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Jernej Skrabec <jernej@kernel.org>,
+	Samuel Holland <samuel@sholland.org>,
+	Andre Przywara <andre.przywara@arm.com>,
 	linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] pinctrl: renesas: rzg2l: Do not cache shared power source
-Date: Thu, 24 Dec 2026 14:40:20 +0000
-Message-ID: <20261224144021.96092-1-ramesh.shanmugasundaram.vt@renesas.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <sashiko-outbox-287407@kernel.org>
-References: <20261224135039.86458-1-ramesh.shanmugasundaram.vt@renesas.com> <sashiko-outbox-287407@kernel.org>
+	linux-sunxi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH] pinctrl: sunxi: Fix automatic voltage detection value on A733
+Date: Thu, 24 Dec 2026 12:03:29 -0300
+Message-ID: <20261224150329.30461-1-paulojjj@gmail.com>
+X-Mailer: git-send-email 2.54.1
+In-Reply-To: <20261221131357.2904549-1-wens@kernel.org>
+References: <20261221131357.2904549-1-wens@kernel.org>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -112,97 +105,33 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OS1PEPF0000D20E:EE_|OS7PR01MB894462:EE_
-Content-Type: text/plain
-X-MS-Office365-Filtering-Correlation-Id: a677a104-345f-456d-4cb6-08df61cbd88d
-X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|261223233116899003|376014|36860700016|1800799024|23010399003|11063799006|4143699003|56012099006|261009223027099003|6133799003|22082099003|18002099003|261028144727099003|261102123227099003|261026121527099003|261026140227099003|261022075727099003|261021121427099003|261022105027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	mFaziHTk+rznDwE/SPLcD6ivh28DDoAiDBf5hzQR/6fVch29qitMTZzwDYUaSXnmiNna/6adXC03FAxExy+GmO4PVNZlcPRGFVSowoCcZj2CpSrzeUDj74Im6I/ugn5BohiildGmgp3fMR/MBVFf4sNsvXULTyhSk7xxwR8tg2tclWAf6yUDxij8+hpERKA4rS+4VHgt+E36JsVKsvwM7wXgoyJNR0rtngbKPX8XA0tXtnf3lne+incdlUnSHG9fKqmCBwQAWvO08/gK93U07L6y+hgCc5P78PqcrfPicMKRALcW26uYYPsU3kgOJnboWUcnh9/iBSA1wzjjmIpRvMR2QH7iC0Qr3zxvEgVm+UKEsPDK3URaBC8ey3Kb2QmGl88KTfQ6zJtgX0yTz45dm3PUB6c0TfJyYH3kxY+R/qw+aYjYjkqMsAOVjzmnhIpTRACNo19j/vIfEzYfJmLkNNDvJ1hY4tof+fRyd/aiccZvQqtmEegvq49yLevQQ0dwlNcRLZ3bNEKeLSuaKRm8iHahrUN6jN5ScilxtKlx3tszuP5es/s4nnO17DEH4eT1hE2VHJNJy+gKPPkDCYHRuRWLCns1lQmqmLVHc6fOoXkdgGXrrBSsJ0ZiHfM0XeGVokt3U0YPQiiPvgBoW+s/palUExaL/KHzL4wyyRAgBHdKaok1AQ8Ov15nSoUomOm+m4gJDKAc3CfRxUyKzlUNQA==
-X-Forefront-Antispam-Report:
-	CIP:8.62.32.50;CTRY:JP;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ejcrelay005p.adwin.renesas.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(261223233116899003)(376014)(36860700016)(1800799024)(23010399003)(11063799006)(4143699003)(56012099006)(261009223027099003)(6133799003)(22082099003)(18002099003)(261028144727099003)(261102123227099003)(261026121527099003)(261026140227099003)(261022075727099003)(261021121427099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	zgouMPnACNSEmBqn5DVFpeEZTunIZgox+EhJnDI9mBSw6oA72LXIOTQOhRHSe/qaFlUV84Zr6+BVG6+AIKxnBhmsaaFHALwhcf3uRxJt+OUbEJjpZEOb4SbGwuDBT9b3LURWDnA/YMjqSlUMR+uRh25m9y4QC1SGDFyZ8bqNqM5p0vWFvOsgVg8LylpxF3xuRd0MkEqpYx7Yjmp+iKk+AlOn36WcxypkAKFmSjgvVFJipJVX3h/8ZwoSoYvpYBoZB+LYBLA5lNR7s2lbPbjCFZ3rcD0doY2zWu1P9FfcP3JCDIMxtydpUqq7ZMKCPV9RIQnVyBrEpxh2zLx3blbxVnGETwz6wIjmmGS4iNfpKqVLiwkKfclsXOCtXwDVcx0Q2KJR1fMI0nfGCkPvoIVYigpMjsWgtjhFut/qRWDCmQ7jxQqLgQsy5CXZ5tBPYgvf
-X-OriginatorOrg: renesas.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 14:40:24.8658
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: a677a104-345f-456d-4cb6-08df61cbd88d
-X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=53d82571-da19-47e4-9cb4-625a166a4a2a;Ip=[8.62.32.50];Helo=[ejcrelay005p.adwin.renesas.com]
-X-MS-Exchange-CrossTenant-AuthSource: OS1PEPF0000D20E.JPNP286.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS7PR01MB894462
 
-Hi all,
+On Mon, 21 Dec 2026 21:13:56 +0800, Chen-Yu Tsai wrote:
+> Write 0xaaaaaaaa (0b10 per bank) instead of 0x55555555 for
+> BIAS_VOLTAGE_PIO_POW_AUTO. Hardware-tested on Radxa Cubie A7A (A733).
 
-On Thu, Dec 24, 2026 at 02:00:17PM +0000, sashiko-bot@kernel.org wrote:
-> [Severity: Low]
-> Can an unsigned pinconf argument above INT_MAX make power_source or
-> drive_strength_ua negative and silently bypass validation?
->
-> On 64-bit platforms, parse_fw_cfg() packs any 32-bit DT value into the
-> pinconf config, so an out-of-range value with bit 31 set converts to a
-> negative int here.  The later >= 0 checks then skip validation and
-> hardware programming, returning 0 instead of -EINVAL.
->
-> Using separate boolean presence flags or rejecting values above U16_MAX
-> before storing would avoid this.
+Thank you for this fix. It also cures the SPI-NOR on the 1.8 V bank PC
+of my Radxa Cubie A7A (V1.10).
 
-Agreed. I will reject values above U16_MAX in v2. The lookup helpers take
-a u16, so this also prevents oversized values from being silently
-truncated, which can already happen without this patch.
+I compared two kernels that differ only by this patch, alternating them
+over warm boots. Both are v7.4 + sunxi/for-next (c9700803) + Jerome's
+A733 DMA/SPI v1 and other A733 series, with the same config and DTB.
+Each boot reads the whole 8 MiB flash 6 times.
 
-> [Severity: Medium]
-> Does reading the hardware power source without holding pctrl->lock across
-> the IOLH update open a TOCTOU race between pins sharing a selector?
+- spi-max-frequency lowered to 24 MHz, 10 boots each: without the patch
+  the flash is never detected ("unrecognized JEDEC id bytes: ff f0 1f 80
+  00 00"); with it, it is detected every time and all 60 reads are
+  identical.
+- 40 MHz, as in the SPI series, 2 boots each: without the patch 11 of 12
+  reads are corrupted; with it all 12 are identical. This one is
+  intermittent: I have also had clean boots at 40 MHz without the patch.
 
-[...]
+With the patch, the 3.3 V banks still work: SD card reads have no
+errors, and Gigabit Ethernet runs at 938-939 Mbit/s in both directions.
 
-> CPU0                                CPU1
-> rzg2l_pinctrl_pinconf_set()
->   rzg2l_get_power_source() -> 3.3V
->   val = rzg2l_iolh_ua_to_val(3.3V)
->                                     rzg2l_pinctrl_pinconf_set()
->                                       rzg2l_set_power_source(1.8V)
->   rzg2l_rmw_pin_config(IOLH, val)   <-- writes 3.3V encoding at 1.8V
+Not tested: eMMC (none fitted), writes to the flash, and I did not read
+the register back.
 
-Holding the lock would prevent this interleaving. However, the same final
-state is possible if CPU0 completes its configuration before CPU1 changes
-the shared selector. Serializing the two operations can therefore still
-leave CPU0's pin with a drive strength programmed for the previous
-voltage.
-
-> Even when CPU0 requests both power_source and drive_strength_ua, a
-> concurrent switch between rzg2l_set_power_source() and
-> rzg2l_get_power_source() can make rzg2l_ds_is_supported() fail with
-> -EINVAL or program an encoding for the wrong voltage.
-
-Yes, -EINVAL is possible here. But this needs two active users that ask
-for different voltages on the same selector, which is a DT conflict. With
-the lock, the last one would still win and the other pin would run at the
-wrong voltage, only without an error. If all users of a selector ask for
-the same voltage, this cannot happen.
-
-> Similarly, rzg2l_pinctrl_pinconf_get() reads the power source and IOLH
-> without pctrl->lock and can observe a torn pair.
-
-Yes, this is also possible without this patch.
-
-> Holding pctrl->lock across the power-source access, table lookup, and
-> IOLH update would serialize these operations.
-
-For the reasons above, I would prefer to keep the locking as it is in
-this fix.
-
-I will wait for further comments before sending v2.
-
-Thanks,
-Ramesh
+Tested-by: Paulo José Rolim Braga Filho <paulojjj@gmail.com> # Radxa Cubie A7A, SPI-NOR
