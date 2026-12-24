@@ -1,55 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798133410;
-	b=nL4j0G40QNzQGtRl1B/bA86Yztd2vaY5G2JdPxG5umq66kQOjo/tpoNFH0I2D6wgR51U
-	 AcsRGZOK5kblMeGPMtfy5xhlHUw0GYt7tz5P9iW6gS4q5xEnX7GslwnvoSt5rU+5lUEaG
-	 bpE3ZweS6it14Jmf3YtI+RqD8XGteqIvPNLqv+AdRIrBQyHxdmugfSMC15NMMlIgNphQ3
-	 BH8qH02/578kJqcHMyf2941K+fDgPbBTN9qPH7860VFIiyim0r3W9YiS9z7zfE05Gjnaf
-	 3IL/mroUjSajHPvKEcHXaw8zjXt+St4OKcWa2kM7dbjwvSw4raRSkOpFgbU8DlIDKBA==
+	t=1798137963;
+	b=yAgSDitGant62cK/NR6tsk5Lb9oYbbsgWL6t+Pszo3sZV3yvAhd41CeSx6JIyKGXU5RN
+	 I6nmYYj3OdWWxs8j6yNYybYUdVVdbbZkoSGhDT2YXEpQOIRHk4F8E6+SsJLkUt5OGBpxT
+	 K6nZAQwiWkecHlcxVvvsKPBy+XSWMCsIx3iLzQq80rlrrtTFQvegL8Bkfv81VKi4c5Eg7
+	 t9HcwmqaFeCldgBD+VHa5fZBBu6Gd/vMZaO3CPRa+1+bKoNqPbZVDROYhCXX/PGXU03e8
+	 zXxMFU9XeSuqj5R3oRjJ8R8ixTxUVyZMNODUmyKnwVP+pnYbEgDEkWsH4NQBtfzEu7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798133410;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=dTU0cLACwixf2luUw5zN5MBksi9848cq0iAv8yFb8bU=;
-	b=BkXPvawsRnPTzcmLCmsK+KvkkWawKgF9BtrowQo0jNfXOxUKBAqY34HvJkemSr1ES5HC
-	 Pin0B5nWLc6+tWpDN6hEbZ6hmaCggK5K7dDoYdx0YtEPm6n1XLgIMw535Im5OLuXIESPY
-	 kNMr1tq50m9tIropIwZzXFCPHPBlrzUbdyt979SmwqgE97bsn/jXR7KcyfxJZXsrh68Wp
-	 MQHTZtAzsnQJDDlgPBIViwkqXPIV8/snIjNaSqjwLWOSS+wkJGB9fe+X6IyCrTZRs8+jW
-	 XgUmIxsSjtWeqk6V4ttpzQGYneYKN0vQom5GT7jcU1QL5BeWt+S9HydnK0SlgHh+FQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798137963;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
+	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
+	bh=YyNOS+KkojJLP99sCsLAQdaV19RIrUWIWRWeVEDF2dE=;
+	b=gqYvg3HluJNBHIyvd9Zj5ezJjcTfdq++x1+xHdoKs31MUSJzFkgEaXb0R3vF1UtjUlk4
+	 yiy+DXU+oBLayjX3PndK6OLan1siGB6E9Ea0KCNiI+ViOZRn2fA5TIs39Wn2pFNEHjift
+	 lKWyKgWeAxSTgHrl9M0fegv7e2brqlLHws8H4d57NcMJhtxVRF+yP4twq6Gl4bMlvtbiN
+	 6dxtw8RuUnaNJSpJMQs2fsVkla9suWUXaRAERdoJrmx9CfAFdlP37QWL9nAIcQHRfkw9p
+	 XuKFuaFtKpaDET1yPxZ8103E4Ga8mSXKIY7MvjKn/ZMaf6wnDFej5dVyxh/xZJ3TdUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e+lkk0g8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OMSiW1x4;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2040F606A320
-	for <linux-gpio@vger.kernel.org>; Thu, 24 Dec 2026 17:30:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 363A6606A31A;
+	Thu, 24 Dec 2026 18:46:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 363A6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e+lkk0g8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEEBB1F000D9
-	for <linux-gpio@vger.kernel.org>; Thu, 24 Dec 2026 17:30:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798133409;
-	bh=dTU0cLACwixf2luUw5zN5MBksi9848cq0iAv8yFb8bU=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=e+lkk0g8IrlarQgBRqh5QDB9gtdOVt3rQE2SdjYt8w4DYlTVA2RMWu88qsiwb11hd
-	 WFXWIqBLsQSDsrWKt1VUCYzeteQYCyKpGiTjOGhBG4BAI4K14ZtjN5XaksQ3sZBNuz
-	 U4psqmlH3nLoR87S48B1wp1julZSy8O5s/q1iEFd9PvQDrG9clPmgdTXPY51b1Kv3b
-	 gus8Y/mKh76l/AlecRSyW+a724Zn078N6J1L6ZPpIokjuJOqRF6BhHZSZxkUV3NC1c
-	 3of9VMz+bD4fYjrsUwME9Rw0XOOq6+qg1v1IZo/cIgLCvCg0e+UBCBT8gQnJjfo9Mb
-	 WDTeFdd+v0i4w==
-Received: by mail-ua1-f48.google.com with SMTP id a1e0cc1a2514c-9a35686cde4so653187241.1
-        for <linux-gpio@vger.kernel.org>; Thu, 24 Dec 2026 09:30:09 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHQYP7BjEAdcJY86D6xOzfKvfY2heKLX95yNTPqRAZAwST/UFtmHkJmxKZj4aDzQHqG3OM6B6CyHpN9@vger.kernel.org
-X-Gm-Message-State: AB4q+uGAzwsOZwXHp1yF2T2H9Gn2wi+kwgEr0iyVXQ84aaRiEVGNnT8k
-	5xy5TYBq62szRkeu2ma7eObYnrsea1SjYnoUzOV4y8tPvCXF9JSYzQldHGAis4vfD1Ty5OwQ4zQ
-	j8YJW+O1fbjZrygIGeGM3lGMYoDVurpE=
-X-Received: by 2002:a05:6102:dd3:b0:7d2:cc5a:f0bd with SMTP id
- ada2fe7eead31-7ddc000aed2mr3267788137.19.1798133408906; Thu, 24 Dec 2026
- 09:30:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OMSiW1x4
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 10A261A1BEF;
+	Thu, 24 Dec 2026 18:45:59 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id C10B1608A0;
+	Thu, 24 Dec 2026 18:45:58 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 710AB1155015C;
+	Thu, 24 Dec 2026 19:45:36 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1798137952; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=YyNOS+KkojJLP99sCsLAQdaV19RIrUWIWRWeVEDF2dE=;
+	b=OMSiW1x4em+L9rMbP3UzIvJlN76Ghfmy8Nz9rQuNXhKHfDGZx6qBH7mKOzamNdnpqEETRh
+	lMe3wYavID+mb1Sl0+oMOM4+paG/jnwBfgkyye43R5CDzqDGvvn4vP+7GHeUeZT+uz7qOm
+	XhSVoYQOmPZt5yw4abyQ5NrARukrSrOiw/FnTUrxEmZYVV/FWCFu5xRbBKaRdxD1yGpJZE
+	qkgXfpmP2F/ab0zVOZRvFd4UnDFD8waVJXF+wh0VmYgaPBdzag0L2WYosih1RemD0Fkguc
+	0uY75lBjpjFG6mm6hQmPk+FOadjhdzMVtt28XQwdXOy4MokSEGPtdf5+IIRg3g==
+From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
+Subject: [PATCH v2 00/33] MIPS: add PREEMPT_RT support
+Date: Thu, 24 Dec 2026 19:45:30 +0100
+Message-Id: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,141 +62,250 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261221131357.2904549-1-wens@kernel.org> <20261224-0345Z-a733-pinctrl-auto-reply@gmail.com>
-In-Reply-To: <20261224-0345Z-a733-pinctrl-auto-reply@gmail.com>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Fri, 25 Dec 2026 01:29:57 +0800
-X-Gmail-Original-Message-ID: <CAGb2v64589urv4Uwek-i_j_7ZZWysQRos6d2joO9-Bi0vN+G1Q@mail.gmail.com>
-X-Gm-Features: Aa3M54qMtWES9C7U5XIA_jSLwxHkBszXCXEn2tIfJ6Py31glbLcDJn2ZmAXNy6c
-Message-ID: <CAGb2v64589urv4Uwek-i_j_7ZZWysQRos6d2joO9-Bi0vN+G1Q@mail.gmail.com>
-Subject: Re: [PATCH] pinctrl: sunxi: Fix automatic voltage detection value on A733
-To: Enzo Adriano <enzo.adriano.code@gmail.com>
-Cc: Linus Walleij <linusw@kernel.org>, Jernej Skrabec <jernej@kernel.org>, 
-	Samuel Holland <samuel@sholland.org>, Andre Przywara <andre.przywara@arm.com>, 
-	Norman Herms <dockseed@proton.me>, Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, 
-	"Alastair D'Silva" <alastair@d-silva.org>, linux-gpio@vger.kernel.org, 
-	linux-sunxi@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAEpoLWsC/22NTQ6CMBBGr0JmbU1bsAFX3sOwgHaQMUKbthIN4
+ e62GHcuX76ft0JATxjgXKzgcaFAdk4gDwXosZtvyMgkBsmlElIo5iObyAXmPOLkYmbZieqkmhJ
+ FZSANUzTQaz+9tl8Oz/6OOuan3BgpROvfu3URufcT1P8Ei2Cc1YoPsjZaldhcemvjg+ajthO02
+ 7Z9ANYyyeTIAAAA
+X-Change-ID: 20261216-rt-mips-preempt-rt-2a145693e14d
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+ Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+ Adrian Hunter <adrian.hunter@intel.com>, 
+ James Clark <james.clark@linaro.org>, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ John Crispin <john@phrozen.org>, Jiaxun Yang <jiaxun.yang@flygoat.com>, 
+ Huacai Chen <chenhuacai@kernel.org>, Paolo Bonzini <pbonzini@redhat.com>, 
+ Paul Cercueil <paul@crapouillou.net>, Thomas Gleixner <tglx@kernel.org>, 
+ Radu Rendec <radu@rendec.net>, Linus Walleij <linusw@kernel.org>
+Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org, 
+ linux-gpio@vger.kernel.org, kvm@vger.kernel.org, 
+ Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
+ Gregory CLEMENT <gregory.clement@bootlin.com>, 
+ =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
+ Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
+ Paul Burton <paulburton@kernel.org>, Kevin Cernekee <cernekee@gmail.com>, 
+ Jonas Gorski <jonas.gorski@gmail.com>, stable+noautosel@kernel.org, 
+ Petr Cvek <petrcvekcz@gmail.com>, Sashiko <sashiko-bot@kernel.org>, 
+ Florian Fainelli <f.fainelli@gmail.com>, 
+ "Maciej W. Rozycki" <macro@orcam.me.uk>, 
+ Justin Chen <justin.chen@broadcom.com>, 
+ Sergey Ryazanov <ryazanov.s.a@gmail.com>, 
+ Lars-Peter Clausen <lars@metafoo.de>, Matthew Wilcox <willy@infradead.org>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Kevin Brodsky <kevin.brodsky@arm.com>, James Hogan <jhogan@kernel.org>, 
+ Paul Burton <paulburton@kernel.org>
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Fri, Dec 25, 2026 at 12:34=E2=80=AFAM Enzo Adriano
-<enzo.adriano.code@gmail.com> wrote:
->
-> Hi Chen-Yu,
->
-> On Mon, Dec 21, 2026 at 09:13:56PM +0800, Chen-Yu Tsai wrote:
-> > - Writing 0b10 (0xaaaaaaaa) enables adaptive mode as intended, restorin=
-g
-> >   1.8 V eMMC at 150 MHz 8-bit HS200 while keeping 3.3 V banks (SD card
-> >   on PF and RGMII Gigabit Ethernet on PH) working simultaneously.
->
-> Could we check PC on the Cubie A7S before changing all the banks on
-> both PIO controllers? Norman reported that with PC left at 0b10 by
-> the boot chain, mmc_select_hs400es failed with -110 on his A7S [1].
-> Both 0b01 and 0b11 worked for him.
+Hello all,
 
-AFAIK, HS400 is not supported in mainline, but HS200 is probably a good
-enough test case.
+Working PREEMPT_RT support has been tested on Mobileye EyeQ5 and EyeQ6H.
+They have clocked a few hours~days each, running part time with runtime
+checks (to detect bugs) and part time without (to measure latency).
 
-> That's a different failure from the -EILSEQ at 50 MHz on the A7A.
-> Norman, could you check whether your A7S still reaches HS400ES with
-> this patch, and whether HS200 works if you limit it to that mode?
->
-> > which states that the GPIO groups default to adaptive mode and that
-> > "In adaptive mode, each bit is set as 10 in GPIO_POW_MOD_SEL."
->
-> Which revision are you using? In A733 User Manual V1.00, section
-> 18.14.4.6 gives 3.3 V as the default and says to use 0b01 for adaptive
-> mode except on C/E/K, where it says 0b10. Section 18.14.3.6 gives 2
-> for adaptive mode, but the tables in 18.14.6.1 and 18.14.7.20 list
-> 0b01 as auto and 0b10 as 3.3 V.
+Cyclictest worst latency numbers are good, going from 12ms to 115µs
+worst case on EyeQ5. EyeQ6H goes from 35ms to 190µs. System workload
+was a mix of idle / hackbench / mbw / iperf3 both ways.
 
-Mine is v0.92.
+   # cyclictest -m -S -p90 -i200 -h400 -q -D600
 
-> Could you share GPIO_POW_MOD_SEL (0x02000040) and GPIO_POW_VAL
-> (0x02000048) on the A7A for the failing and working cases, and check
+Please note that a good chunk of this series is not strictly required
+for *my usecase*. The goal was to make a read-through arch/mips/ and
+fix glaring issues. Hopefully others can test and report back; I can
+give pointers to anyone unfamiliar if needed.
 
-On my Radxa Cubie A7A:
-- VER_REG (0x03000024, read with bit 15 set): 0x19038100 -> bits [2:0] =3D =
-0
-  (Rev A)
-- GPIO_POW_VAL (0x02000048): 0x01045440 (unchanged across all
-  GPIO_POW_MOD_SEL settings):
-    PC/PE/PK (1.8 V)             =3D 00
-    PD/PF/PG/PH/PJ/VCCIO (3.3 V) =3D 01
-- SGPIO_POW_VAL (0x07025348): 0x00000005 (PL/PM 3.3 V =3D 01)
+Below is a list of patches. A star means it is code I can run on my
+targets. The rest is all theoretical (because platform-specific code).
 
-> whether changing just PC (bits 5:4 of GPIO_POW_MOD_SEL) is enough?
+   # Raw spinlocks
+   mips: {cm,cpc}: Make cm_core_lock, cpc_core_lock raw spinlocks       *
+   MIPS: module: make dbe_lock a raw spinlock                           *
+   MIPS: sysrq: make show_lock a raw spinlock                           *
+   MIPS: perf: convert pmuint_rwlock to a raw spinlock
+   MIPS: BMIPS: make ipi_lock a raw spinlock
+   MIPS: BCM63XX: make the interrupt controller locks raw spinlocks
+   MIPS: lantiq: irq: fix irq_set_handler API misuse
+   MIPS: lantiq: irq: make ltq_eiu_lock a raw spinlock
+   MIPS: lantiq: irq: fix trigger type handling of external interrupts
+   MIPS: Loongson2EF: lemote-2f: make the EC locks raw spinlocks
+   MIPS: Alchemy: make the BCSR locks raw spinlocks
+   irqchip/ingenic-tcu: Use a raw spinlock for the shared TCU regmap
+   pinctrl: ingenic: Use a raw spinlock for GPIO interrupt registers
 
-Testing all four 2-bit values in GPIO_POW_MOD_SEL on both a 1.8 V bank
-(PC, eMMC 150 MHz HS200) and a 3.3 V bank (PH, RGMII GbE):
+   # Atomic context fixes
+   MIPS: traps: enable interrupts before sending SIGBUS on bus error    *
+   MIPS: send the ptrace FCSR SIGFPE on return to user mode             *
+   MIPS: enable interrupts after TRACE_IRQS_ON in syscall_exit_work     *
+   MIPS: mm: tlb-r4k: do not allocate memory for TLB uniquification
+   MIPS: mm: Read the CPU number with interrupts off in R4K TLB flushes *
+   MIPS: cacheinfo: Use the CPU passed to the cacheinfo callbacks       *
+   MIPS: SGI-IP28: drop the uninitialised spinlock in prom_cleanup()
 
-  value | PC (1.8 V eMMC) | PH (3.3 V RGMII) | Rev A meaning
-  ------+-----------------+------------------+---------------
-   0b00 | PASS            | FAIL             | forced 1.8 V
-   0b01 | FAIL (-110)     | PASS             | forced 3.3 V
-   0b10 | PASS            | PASS             | auto (default)
-   0b11 | FAIL (-110)     | PASS             | forced 3.3 V
+   # IRQ threading fixes
+   MIPS: Octeon: mark the PCI MSI demultiplexing interrupts IRQF_NO_THREAD
+   MIPS: SNI: fix the ISA cascade interrupts with forced threading
+   MIPS: TXx9: fix the i8259 cascade interrupt with forced threading
+   MIPS: SGI-IP32: mark the CRIME error interrupts IRQF_NO_THREAD
+   MIPS: Loongson2EF: mark the bonito dma_timeout interrupt IRQF_NO_THREAD
+   MIPS: ath25: mark the AHB error interrupts IRQF_NO_THREAD
+   irqchip/ingenic: mark the INTC cascade interrupt IRQF_NO_THREAD
 
-Meanwhile, Norman's Cubie A7S results (PC failing HS400ES at 0b10 and
-passing at 0b01/0b11; PF using 0b01=3Dauto, 0b10=3D3.3 V, 0b11=3D1.8 V) mat=
-ch
-the Rev B table in 18.14.6.1 -- including on PC.
+   # KVM
+   MIPS: KVM: free GPA page tables with free_page()
+   MIPS: KVM: make the CP0_Count hrtimer expire in hard interrupt context
+   MIPS: KVM: handle pending work before entering the guest
+   MIPS: KVM: allocate the wired guest TLB array at vCPU creation
 
-> PF and PH working at 3.3 V would be consistent with either fixed
-> 3.3 V or auto. One other bank to check is PG on the Cubie A7Z, where
-> sun60i-a733-cubie-a7z.dts specifies a 1.8 V supply.
+   # Config
+   MIPS: select HAVE_POSIX_CPU_TIMERS_TASK_WORK                         *
+   MIPS: Allow to enable PREEMPT_RT                                     *
 
-Well that only narrowly covers the current boards. The driver should
-work regardless of what the board wants. Maybe some board wants 1.8V
-for other pin groups.
+Note about the first patch: it comes from Vladimir Kondratiev's
+series [0]. It is here to make sure the series is standalone and we can
+discuss patches needed for PREEMPT_RT easily, as this one is key.
 
-The crazy part is that it seems there are different revisions for the
-chip, as seen in the vendor BSP:
+My testing was done with more patches than that:
+ - some fixes on gpio-nomadik [1], the platform's GPIO controller.
+ - MIPS hotplug fixes, to be sent soon.
+ - MACB patches to improve IRQ management, to be sent soon.
 
-A733 Rev B (SUNXI_SOC_VER_B, VER_REG 0x03000024 bits [2:0] =3D=3D 1) change=
-d
-the withstand-voltage logic compared to Rev A (bits [2:0] =3D=3D 0):
-- BSP pinctrl-sun60iw2.c switches from SUNXI_PCTL_HW_TYPE_4 (Rev A) to
-  SUNXI_PCTL_HW_TYPE_10 (Rev B, setting auto_power_detect_mode_reverse).
-- U-Boot board_sun60iw2.c inverts GPIO_POW_VAL on Rev B for every bank
-  except C/E/K (0 =3D 3.3 V, 1 =3D 1.8 V), whereas Rev A uses 0 =3D 1.8 V,
-  1 =3D 3.3 V on all banks.
+[0]: https://lore.kernel.org/lkml/20261123-i6500-cm3-pmu-v4-1-5a9f5351688f@mobileye.com/
+[1]: https://lore.kernel.org/all/20261218-rt-gpio-nomadik-v1-0-20f2845369c3@bootlin.com/
 
-Norman, Paulo, Enzo, Alastair: could you check VER_REG (0x03000024 with
-bit 15 set), GPIO_POW_VAL (0x02000048) and SGPIO_POW_VAL (0x07025348) on
-your A7S / A7A / A7Z / Orange Pi 4 Pro boards? For example:
+Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
+---
+Changes in v2:
+- New patches:
+  - Alchemy: make the BCSR locks raw spinlocks. (Sashiko)
+  - Send the ptrace FCSR SIGFPE on return to user mode. Found while
+    auditing exceptions following Sebastian's comment on breakpoints.
+  - Enable irqs after TRACE_IRQS_ON in syscall_exit_work. Found while
+    testing the FCSR patch.
+  - SGI-IP32, Loongson2EF, ath25, irqchip/ingenic: add IRQF_NO_THREAD to
+    interrupts requested before kthreadd exists. (Sashiko)
+  - KVM: allocate the wired guest TLB array at vCPU creation, rather than
+    krealloc() with irqs disabled. (Sashiko)
+  - Ingenic: protect the pinctrl regmap with a raw spinlock, from Florian.
+  - Ingenic: protect the TCU regmap with a raw spinlock, from Florian.
+    (Sashiko)
+  - lantiq: fix trigger type handling of external interrupts. (Sashiko)
+  - Two fixes from Florian for smp_processor_id() calls in preemptible
+    context, in the R4K TLB flushes and in cacheinfo.
+- traps: in do_be(), enable irqs after die_if_kernel(), not before.
+  (Sashiko)
+- SNI: on A20R, demultiplex the i8259 from a20r_hwint() rather than from
+  a threaded handler. (Sashiko)
+- TXx9: disable irqs around i8259_irq() as well, instead of using
+  generic_handle_irq_safe(). (Sashiko)
+- KVM: GPA page tables: fix Fixes trailers. (Sashiko)
+- KVM: CP0_Count hrtimer: fix list of cancel sites in the commit message.
+  (Sashiko)
+- Refuse PREEMPT_RT on SGI_IP22/28 which would require some refactoring.
+  Also drop the SGI-IP22 EISA cascade patch.
+- Take Reviewed-by trailers from Jiaxun, except on the SNI and TXx9
+  patches which changed too much.
+- Don't respect b4 prep --auto-to-cc: instead move a bunch of To/Cc to
+  the individual patches.
+- Link to v1: https://patch.msgid.link/20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com
 
-  ORIG=3D$(devmem 0x03000024)
-  devmem 0x03000024 32 $(printf "0x%08x" $((ORIG | 0x8000)))
-  devmem 0x03000024
-  devmem 0x03000024 32 $ORIG
-  devmem 0x02000040
-  devmem 0x02000048
-  devmem 0x07025340
-  devmem 0x07025348
+---
+Florian Fainelli (4):
+      irqchip/ingenic-tcu: Use a raw spinlock for the shared TCU regmap
+      pinctrl: ingenic: Use a raw spinlock for GPIO interrupt registers
+      MIPS: mm: Read the CPU number with interrupts off in R4K TLB flushes
+      MIPS: cacheinfo: Use the CPU passed to the cacheinfo callbacks
 
-Once we confirm the Rev A vs Rev B split across boards, we can select
-0xaaaaaaaa on Rev A and 0x55555555 on Rev B (or handle per-bank manual
-mode per revision) based on the SoC version.
+Paul Burton (1):
+      mips: {cm,cpc}: Make cm_core_lock, cpc_core_lock raw spinlocks
 
-Getting the SoC version over to the pinctrl driver is a separate issue
-though.
+Théo Lebrun (28):
+      MIPS: module: make dbe_lock a raw spinlock
+      MIPS: sysrq: make show_lock a raw spinlock
+      MIPS: perf: convert pmuint_rwlock to a raw spinlock
+      MIPS: BMIPS: make ipi_lock a raw spinlock
+      MIPS: BCM63XX: make the interrupt controller locks raw spinlocks
+      MIPS: lantiq: irq: fix irq_set_handler API misuse
+      MIPS: lantiq: irq: make ltq_eiu_lock a raw spinlock
+      MIPS: lantiq: irq: fix trigger type handling of external interrupts
+      MIPS: Loongson2EF: lemote-2f: make the EC locks raw spinlocks
+      MIPS: Alchemy: make the BCSR locks raw spinlocks
+      MIPS: traps: enable interrupts before sending SIGBUS on bus error
+      MIPS: send the ptrace FCSR SIGFPE on return to user mode
+      MIPS: enable interrupts after TRACE_IRQS_ON in syscall_exit_work
+      MIPS: mm: tlb-r4k: do not allocate memory for TLB uniquification
+      MIPS: SGI-IP28: drop the uninitialised spinlock in prom_cleanup()
+      MIPS: Octeon: mark the PCI MSI demultiplexing interrupts IRQF_NO_THREAD
+      MIPS: SNI: fix the ISA cascade interrupts with forced threading
+      MIPS: TXx9: fix the i8259 cascade interrupt with forced threading
+      MIPS: SGI-IP32: mark the CRIME error interrupts IRQF_NO_THREAD
+      MIPS: Loongson2EF: mark the bonito dma_timeout interrupt IRQF_NO_THREAD
+      MIPS: ath25: mark the AHB error interrupts IRQF_NO_THREAD
+      irqchip/ingenic: mark the INTC cascade interrupt IRQF_NO_THREAD
+      MIPS: KVM: free GPA page tables with free_page()
+      MIPS: KVM: make the CP0_Count hrtimer expire in hard interrupt context
+      MIPS: KVM: handle pending work before entering the guest
+      MIPS: KVM: allocate the wired guest TLB array at vCPU creation
+      MIPS: select HAVE_POSIX_CPU_TIMERS_TASK_WORK
+      MIPS: Allow to enable PREEMPT_RT
 
+ arch/mips/Kconfig                            |  2 +
+ arch/mips/alchemy/devboards/bcsr.c           | 16 ++++----
+ arch/mips/ath25/ar2315.c                     |  4 +-
+ arch/mips/ath25/ar5312.c                     |  4 +-
+ arch/mips/bcm63xx/irq.c                      | 32 +++++++--------
+ arch/mips/include/asm/kvm_host.h             |  2 +-
+ arch/mips/include/asm/ptrace.h               |  1 +
+ arch/mips/include/asm/switch_to.h            | 22 ----------
+ arch/mips/include/asm/thread_info.h          |  4 +-
+ arch/mips/kernel/cacheinfo.c                 |  4 +-
+ arch/mips/kernel/entry.S                     |  2 +-
+ arch/mips/kernel/mips-cm.c                   | 20 ++++-----
+ arch/mips/kernel/mips-cpc.c                  | 12 +++---
+ arch/mips/kernel/module.c                    | 14 +++----
+ arch/mips/kernel/perf_event_mipsxx.c         | 14 +++----
+ arch/mips/kernel/process.c                   |  5 +++
+ arch/mips/kernel/ptrace.c                    |  9 ++--
+ arch/mips/kernel/ptrace32.c                  |  3 +-
+ arch/mips/kernel/signal.c                    | 31 +++++++++++++-
+ arch/mips/kernel/smp-bmips.c                 | 10 ++---
+ arch/mips/kernel/sysrq.c                     |  6 +--
+ arch/mips/kernel/traps.c                     |  1 +
+ arch/mips/kvm/Kconfig                        |  1 +
+ arch/mips/kvm/emulate.c                      |  5 ++-
+ arch/mips/kvm/mips.c                         | 61 ++++++++++++++++++++++------
+ arch/mips/kvm/mmu.c                          | 37 +++++++++++++++--
+ arch/mips/kvm/vz.c                           | 46 ++++++++++-----------
+ arch/mips/lantiq/irq.c                       | 13 +++---
+ arch/mips/loongson2ef/common/bonito-irq.c    |  2 +-
+ arch/mips/loongson2ef/lemote-2f/ec_kb3310b.c | 16 ++++----
+ arch/mips/mm/tlb-r4k.c                       | 52 +++++++++++++++---------
+ arch/mips/pci/msi-octeon.c                   | 24 +++++++----
+ arch/mips/sgi-ip22/ip22-mc.c                 |  7 ++--
+ arch/mips/sgi-ip32/ip32-irq.c                |  4 +-
+ arch/mips/sni/a20r.c                         | 23 ++++++++---
+ arch/mips/sni/pcit.c                         |  8 ++--
+ arch/mips/sni/rm200.c                        |  6 +--
+ arch/mips/txx9/generic/pci.c                 |  2 +
+ drivers/irqchip/irq-ingenic-tcu.c            | 41 ++++++++++++++++++-
+ drivers/irqchip/irq-ingenic.c                |  3 +-
+ drivers/pinctrl/pinctrl-ingenic.c            |  1 +
+ 41 files changed, 365 insertions(+), 205 deletions(-)
+---
+base-commit: e9a0ce6c7bd082f9181141620b3b84af9bc2e2d0
+change-id: 20261216-rt-mips-preempt-rt-2a145693e14d
 
-Thanks
-ChenYu
+Best regards,
+--  
+Théo Lebrun <theo.lebrun@bootlin.com>
 
-
-Rant: Who thought it was a good idea to change hardware behavior
-mid-production?
-
-> I haven't tested this patch. I don't have eMMC on my A7S to check PC.
->
-> [1] https://lore.kernel.org/r/wzwsbUKM-fEhYpTIhswvHly5oyuMCPDOExJEWjbSf-O=
-S3Lrwx2H_l9CUfuMITJUK5CyEz4pNojUFRzjDDczUQmX_LmSWwF7DVSceD34XeHY=3D@proton.=
-me
->
-> Thanks,
-> Enzo
