@@ -1,152 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798081604;
-	b=oTITkhulI+JFz+4YD5Btb2i6SMJp6s1YFAysoNz0/8CvtO6InKwZ9/uo2YoOdrMi+5c+
-	 6cXWLSNsPke/5YcBjFxlQlJt4Z/hxCn76WV1i1CjoIUev+jhXvspPF5WCxrrD9H9svTwB
-	 mO5pzcsvSIEmzf9H3R7zl6+zkFCzJNz8Idrz/L51mar7Vu6vkn1DyU7h+ZBxfb2NHVF0k
-	 c5KLrpmxUj6Zt4259MORuSpX/2x2b44QypmW/h2rm9RZP9P2b7MVBXHOp+JDMS/WQgjvX
-	 o6lJcuir778FLsd2Tr6ZAfsrZkMuuvzQwrvCSCcbLp7Td4qLKB7cQOQO2Xb2Z6AYDxQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798081604;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 Date:Message-ID:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=rD2obwAKBG3qg+Dk4ZLfNQF0IlpvG6t5Rwfr5V4A4gI=;
-	b=T7fYtWO7DrxKHKDvGJfAQ2FZLPLeY134BEB2dbAYdmvVsYvKtPG7qjOVQVwp+/QXmzFQ
-	 vPml/0MMeMJk+fwg8OPL8W6sBoeyoqVDtBgLNPYSveJy5R/9PHVNjDs3gcOxJDg6VTX9k
-	 xzf+uKG2mP27jc9RH6DSQ8h6l1DJEgy26V+c9MOgPXLuraL84mll52rtHTnKDf1TLXJST
-	 nFz6kFTKwW5BCs+5f8TvneJMtako7uQuC1zi6t302SnpdlPxg7NgZKi6YYTahSOiUz80p
-	 JnL07Mb6EuuqCSzsyxHo4hSimKNy8YRXOdFwNtrVw4lYjNNDuC4OpUJ9KFZ4I8UwErQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="mK/Y+5IH";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gSDixX8T;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.60
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798090988;
+	b=TALtoTrA35F0n2NiZzs/2xlBva4C/NWk1CJW9lrCNm/YSDm/p1FfciRmnLnOVAh7gjIw
+	 GzWzvhubdCY6aRPRpXkAfVq4tZdhCgz9nseLXiQWkUFpDCR3f+bGXu0V/gGvNdvPtufhJ
+	 KtiaOpXjqXqT3urlNcZmaRyWgCX8v4AXw1s8JlysLZsPhVqD3oEDlMtKMwf/1CJukHenc
+	 TS0QwzoFv4zgXAx7Wca1OJlN/b5bLGGZ+FC4kaW/cq3dk/6s2BL+LmZE9ljIuvsc0K21N
+	 msHQQaU14KrfmQwxUDgi8a9wLw9nFevCOcJ2Z7zHEgCG8KzR+Lvaj3eYUX4NIg9yXWw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798090988;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:X-OriginalArrivalTime:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:Content-Type:
+	 X-MS-Office365-Filtering-Correlation-Id:X-SET-LOWER-SCL-SCANNER:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=3xvXATO58BxjVIAiYDDK2qwrYUioD66X8eC7Z+AWG6E=;
+	b=uFqe1zbhyUXKpxDfrOaj1babuSKEn5kZMW9yPsnLkQCweMaqFCAiWuiu/SM3GvcLBNgc
+	 vHDzVe6jpw26DIF1gjNjiKzMKYumYvgHXjLb7fpqKCm1wV0taMKwCV2rDJBKIEzZM5BfX
+	 uxhP1qn0h6FoU1l77XwsHF77aNBQHGgRJ7x7O1WjE/0xVNzp98LqsgkZmhYp3W1Qve9W/
+	 aI2+C17psxi2rMKb67wFHeb9f/qeUjDImNgCBjNuKw51aDHByxukTDIcDGcnSJ54Cloee
+	 feSCNo/gBk56YQ1hPjbE1D6xM/S9syMsgVhIOKZz0gBoiFOF2y64iWjvY5puubkbTtQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=leica-geosystems.com;
+	spf=fail smtp.mailfrom=leica-geosystems.com;
+	dkim=pass header.d=leica-geosystems.com header.i=@leica-geosystems.com header.a=rsa-sha256 header.s=selector1 header.b=ErQx9FxV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.60
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010060.outbound.protection.outlook.com [52.101.84.60])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 237E8606A31A
-	for <linux-gpio@vger.kernel.org>; Thu, 24 Dec 2026 03:06:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 237E8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D6AE606A31A;
+	Thu, 24 Dec 2026 05:43:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D6AE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=leica-geosystems.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=leica-geosystems.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mK/Y+5IH;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gSDixX8T
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO1a8we2860226
-	for <linux-gpio@vger.kernel.org>; Thu, 24 Dec 2026 03:06:43 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:references:subject:to; s=qcppdkim1; bh=rD2obwAKBG3qg
-	+Dk4ZLfNQF0IlpvG6t5Rwfr5V4A4gI=; b=mK/Y+5IHy6DpVcgqQP2v0XH/1HzGJ
-	gT/Vnlgd0NYdYm+7xBeQ4YCSso87YUXei0T4OygcLqhjfzbHDsiyM3l6uUH/dXUc
-	1KunE8Qy9bUEcs2YriQwQq0K00DNLaey42FRWtljkQmGipHE8fzp+842SLLRVk/A
-	fHWsWniki4RWeBA1XXqZYt0R+oOfxPb7m/i7znEmaYp2uFAjDkcopA5gWCSD4g8v
-	3bw7mo0S6BWXqJvC7RCF/EWnGkvjTGG6cEDa992jNzmGNfGAaG1v/Luf10M16HoH
-	EaMXY2uJHCVBdCdSh12oqhMcmOJ5rjPEbdbI50OEMuaWBX3+1OJIkN9uA==
-Received: from mail-yw1-f197.google.com (mail-yw1-f197.google.com [209.85.128.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrcc0trbf-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-gpio@vger.kernel.org>; Thu, 24 Dec 2026 03:06:43 +0000 (GMT)
-Received: by mail-yw1-f197.google.com with SMTP id 00721157ae682-8b74e885da7so37948417b3.1
-        for <linux-gpio@vger.kernel.org>; Wed, 23 Dec 2026 19:06:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798081602; x=1798686402; darn=vger.kernel.org;
-        h=message-id:date:content-transfer-encoding:content-type:references
-         :in-reply-to:subject:cc:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=rD2obwAKBG3qg+Dk4ZLfNQF0IlpvG6t5Rwfr5V4A4gI=;
-        b=gSDixX8TV/f8pVeD4TaLPxrcfzzFaqO72xXm8J4yOEgRjY50xQVaRpCSNHHmYwB/3e
-         9glRKCEZeRB/GpO+Yav82xKoQoNYKQ5rHj7dswYSPnR6HjYldhKFC4t+JdyZhnLLL/8+
-         BPOMwppi8TG8AGhmluv5et+FBrZACggYjK904V0qapU6sY1BjCxFOQpg9IQ58bCrVjSJ
-         CL/A29Agiu52SFC4jZHa/FpR2pHuI+3eake8bct50kyVGWQJfGv3psyx/ZGJpT/wikTF
-         vV6A6KKsEACDbGIVsvw4E6QKC2JWIbZeri8ZtUqfD8FVMEYybuS6IyfOPwBb3rDofA+E
-         UeeQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798081602; x=1798686402;
-        h=message-id:date:content-transfer-encoding:content-type:references
-         :in-reply-to:subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=rD2obwAKBG3qg+Dk4ZLfNQF0IlpvG6t5Rwfr5V4A4gI=;
-        b=ejFwcokDv3sqsNqeknTT16s6zKUNUnz8/gw60S7rQeLuYYBasYIGmvVtoRfDxmhU4s
-         4LuaU8NoQwLWaxEo7VXdTtdtLSdP3FscEnT7Ub57PSJDQ1c/yVKyznVqpH+8aIjkU05p
-         N9ck9oByRwEhn5kR9uBVafIhFwp/VncD4bVwJUS7HXJWaXDmdoqj2txCSje2FTrU2mmo
-         XN0Stzx7w+xq35+gPH33wddlgd8BhepP+bJmgNG5d6oRhC3m4L2ivIIo8nf2uEz4rJ1F
-         OP3jV/fc1MFCegY9LctyfTyNofXF53ns/RErDeDM2FXszZU/0eEo1LXMc+934P6Vk9Cu
-         ihNg==
-X-Forwarded-Encrypted: i=1; AL+hErHfvEWP4vYQ4sk/uRMCn9HCOfvxkDRxCSvWZDIxFa7X4Jz4AOGEwN6twLtO3tMkGX5xBMcyC3LHIjy8@vger.kernel.org
-X-Gm-Message-State: AB4q+uH8JqwJD5RDhY8ggSetdJHVXUxO2uRrX5IiwAiXdsqRNNuNcP/7
-	PFgxrZ+ELEidIjJkR0Icr6VcFMJ+3/Rgj4vrjYBsFVV4Rvy5+eJ45Ughl0XAUmup3rHBnt97oTx
-	ILvGtW3AZbcS4Bji5hfeBs47+JM0/su64AWTputYe4aJZ1YQ+VnWMHlqrojcRgEN1
-X-Gm-Gg: AZFdTZfiDa6Y24FJlN4CAN322v5Rhh9T/efY7p5e5o8baBkDdFYvJUw6BHDc1bK9pxh
-	mwrFHZFwdUqpBlJTXARzTeZWF3uA9LS5Amluh7n634Sem26oQyUx81G8yzxSDTF2ni9cYYQhYTI
-	lYXe5BSpGPA2yHvR6MtQ0XHgFf4rpjlD7iTHr6IClv5f3m3kRG0rqo8StYfrJEkNnYTGtFzVHbC
-	igbzRtcN6WyyFifS37gZdwj6jmqblnx3UW1XHAtUchx0a6UNts883oATkfXfaH3ueRQt5iiEbBk
-	xdhqX7697ePyF8S5xmjR0Xkmhpl92EusVrpGnRn16Gu3CjxFWiblIhKE40YROsJR1wWi6uMUgfC
-	5Laf+OOq28SjhW1UnG6AoeYe7G0wkdGd1XWMqGixUoly0QU7YTVzIZakzXtnEmFwEWl3/ZrmPDY
-	iPVoEeGZV6k/1Iyataxe3X/7Q/ICx0ZSYsTpAxPORUYJJ+prTaW5gleew=
-X-Received: by 2002:a05:690c:312:b0:8b9:267:bf65 with SMTP id 00721157ae682-8b91934f6c4mr28534417b3.41.1798081602131;
-        Wed, 23 Dec 2026 19:06:42 -0800 (PST)
-X-Received: by 2002:a05:690c:312:b0:8b9:267:bf65 with SMTP id 00721157ae682-8b91934f6c4mr28534107b3.41.1798081601421;
-        Wed, 23 Dec 2026 19:06:41 -0800 (PST)
-Received: from x2e.localdomain (108-208-224-205.lightspeed.gnbonc.sbcglobal.net. [108.208.224.205])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b91da9b7b6sm28215897b3.21.2026.12.23.19.06.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 19:06:40 -0800 (PST)
-From: Tyler Baker <tyler.baker@oss.qualcomm.com>
-To: Marek Szyprowski <m.szyprowski@samsung.com>, linux-sound@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org
-Cc: Vladyslav Tymoshchuk <tvlad744@gmail.com>,
-        Srinivas Kandagatla <srini@kernel.org>, Vinod Koul <vkoul@kernel.org>,
-        Bard Liao <yung-chuan.liao@linux.intel.com>,
-        Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
-        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
-        Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-        Bartosz Golaszewski <brgl@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Linus Walleij <linusw@kernel.org>
-Subject: Re: [PATCH v1 1/4] soundwire: qcom: Honour the irq trigger type from DT
-In-Reply-To: <e3b383f2364363a710ef5e971f3749c4e4f14c05.1797612032.git.m.szyprowski@samsung.com>
-References: <cover.1797612032.git.m.szyprowski@samsung.com> <e3b383f2364363a710ef5e971f3749c4e4f14c05.1797612032.git.m.szyprowski@samsung.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 7bit
-Date: Wed, 23 Dec 2026 22:06:39 -0500
-Message-ID: <179808159917.553390.11922393941508368547@oss.qualcomm.com>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAxMSBTYWx0ZWRfX4NOaBxf2IjSc
- lxA3varIfM9UMjMBM0otigCW3uq/JJJp24SKOyxTq7Sh90ar2b21xc5Z7eNOJFObhi3tS/ItfcC
- FUi9inbMu98sPSOb5+eSAhDyAAbHf8p5E8ttTos6U6uiQVcEbhk6XnS7Z2LcfpkdS7kt3godpQG
- EbxUSQ0fZtl4wYhIp3aRWyA6Al/dJe+WGgePbzauAnJJedj47i7obclJ3oHhg4pdIvK1nIQcP2q
- jTRbDlvCuRilwxdS4lJZ6L4vNnzmFK6qBhJTSavxnhk3Bw/I+pNOq80YyWAT8GdsNAD5x4CAnUy
- j6FFstp94qaxFzihzxKOdrcAwqvGpHhGzDH7LjT0xkxiO/9KuhwlQNZS3KBrAnC69UAeCpDkoeG
- YF6mlY07wS34Q3GmUzw0KyOUz24gNjiCsNELreTdAW65VCoQE1/tM/qXtOSDWXIpefkMOMQ+8hS
- sS8ZGaIMBfY0fAfxjLw==
-X-Proofpoint-ORIG-GUID: B4eSHRXE21rdYfWcM2ZkU1BJlG_uOj59
-X-Proofpoint-GUID: B4eSHRXE21rdYfWcM2ZkU1BJlG_uOj59
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAxMSBTYWx0ZWRfX7Hti85x741Gp
- BOOqizwZFFULVroworJbwSXPmLl1jrNFdYhui0MCp2/gC4J4mKRCq3mCV55+WPR5fK17ohiYIYQ
- CvihInfvZ1mVTPiansY65/cvaiTJNjI=
-X-Authority-Analysis: v=2.4 cv=B9QsQ+tM c=1 sm=1 tr=0 ts=6b2c8c43 cx=c_pps
- a=0mLRTIufkjop4KoA/9S1MA==:117 a=PFxtTy0squD/fJwW5Be2sw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=6jbKIeu7AAAA:8 a=akPGWcyDQ8dKvUNR93kA:9
- a=QEXdDO2ut3YA:10 a=WgItmB6HBUc_1uVUp3mg:22 a=-0VUF4iAjVmhXKmeMUOz:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-24_01,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 suspectscore=0 bulkscore=0 adultscore=0 malwarescore=0
- phishscore=0 lowpriorityscore=0 priorityscore=1501 clxscore=1015
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612240011
+	dkim=pass (1024-bit key, unprotected) header.d=leica-geosystems.com header.i=@leica-geosystems.com header.a=rsa-sha256 header.s=selector1 header.b=ErQx9FxV
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=heZ+mZmrJJhsmRqbuxvpNiyCefnXUeWWVYfoLwdGDz9iIjdSebhzXvbFqK2BDgVGy4ui3N1IqbL4Gx84v6MaF6NJBIuhYP8MZkUWl3OeQN0QZcLY2ZcJJg2mQr8anLq5l6nQ+kryU04TgVdhWgiFSEWByYMXg6hlEasAHYlRljquuTHfEww6Of6d3zm0FKJlpLeBgObNXwXZl0ugDhziZ3G9GpBbtC2re+HHL7mmAiEPZIVq96igoDAjDkoAHYBjiIorSIzO24mxFchqycBNqanCGZ6Ax8d2x2oLgxe3ujMwRFYf0MpCMKDrcJwK7RN5I7ZUm/OFX13767iXuZG4dw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=3xvXATO58BxjVIAiYDDK2qwrYUioD66X8eC7Z+AWG6E=;
+ b=cD3hf+4CA+JLxqigOo3yBW88QLKpOV8c/KL3Y2FUcng3x16223dt8jXfaDsWe1AG7yDheKwL3WRQAQ2jdN869vO5qQ6Bbm9KYXTuEGveUh3whkPwVIJGdqwO7CBcZ0aRen44pJXQ3Ct3G2inT4NzycfQPV+ZJ1kpSeQPQutgWr1WoFo65M15wcAnncqyysjIMjsJCTCFXZtegH8gn391ZgUfzlgPXoOlOtr8gYarfFp3xicTTMNXmk91L4DDqIz+2tLLul4DVmgAzf/IwM8YWG9YOVtLZ3qpkFvAJKgOrn05z7/lr7gmfQQ7JGyQOT6yAZygB9ycDqfaRKcy0LkBZA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 193.8.40.99) smtp.rcpttodomain=vger.kernel.org
+ smtp.mailfrom=leica-geosystems.com; dmarc=pass (p=reject sp=reject pct=100)
+ action=none header.from=leica-geosystems.com; dkim=none (message not signed);
+ arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=leica-geosystems.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=3xvXATO58BxjVIAiYDDK2qwrYUioD66X8eC7Z+AWG6E=;
+ b=ErQx9FxVCDpnCa06Xnjn9gPc+GWo0HsdEi9ozGRmmEmyN2frwXYg2fDoKb4dgh34QmCR+ZwMQPveOn0CzfW8LQ2JERLlAv1sKO9QS965kkU4bGXkCexJQbUXTpD+LhOTjDVNrbcXQRM8EKScOz2rKgTJcMWnTxXmhxIzAH0GpBQ=
+Received: from FR0P281CA0092.DEUP281.PROD.OUTLOOK.COM (2603:10a6:d10:a9::13)
+ by GVXPR06MB9679.eurprd06.prod.outlook.com (2603:10a6:150:1e3::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Thu, 24 Dec
+ 2026 05:43:05 +0000
+Received: from AMS1EPF0000008D.eurprd05.prod.outlook.com
+ (2603:10a6:d10:a9:cafe::8d) by FR0P281CA0092.outlook.office365.com
+ (2603:10a6:d10:a9::13) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.4 via Frontend Transport; Thu, 24
+ Dec 2026 05:43:04 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 193.8.40.99) smtp.mailfrom=leica-geosystems.com; dkim=none (message not
+ signed) header.d=none;dmarc=pass action=none
+ header.from=leica-geosystems.com;
+Received-SPF: Pass (protection.outlook.com: domain of leica-geosystems.com
+ designates 193.8.40.99 as permitted sender) receiver=protection.outlook.com;
+ client-ip=193.8.40.99; helo=hexagon.com; pr=C
+Received: from hexagon.com (193.8.40.99) by
+ AMS1EPF0000008D.mail.protection.outlook.com (10.167.242.84) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.755.12 via Frontend Transport; Thu, 24 Dec 2026 05:43:03 +0000
+Received: from aherlnxbspsrv01.lgs-net.com ([10.61.228.61]) by hexagon.com with Microsoft SMTPSVC(10.0.17763.1697);
+	 Thu, 24 Dec 2026 06:43:03 +0100
+From: Johannes Schneider <johannes.schneider@leica-geosystems.com>
+To: Conor Dooley <conor@kernel.org>
+Cc: Andi Shyti <andi.shyti@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	linux-i2c@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/3] dt-bindings: i2c: add NXP SC18IM704 UART to I2C bus bridge
+Date: Thu, 24 Dec 2026 05:43:03 +0000
+Message-ID: <20261224054303.1351127-1-johannes.schneider@leica-geosystems.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261223-facecloth-delusion-eb7d3a69f4a3@spud>
+References: <20261222234237.4193143-2-johannes.schneider@leica-geosystems.com> <20261223-facecloth-delusion-eb7d3a69f4a3@spud>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -155,18 +115,61 @@ List-Subscribe: <mailto:linux-gpio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-OriginalArrivalTime: 24 Dec 2026 05:43:03.0419 (UTC) FILETIME=[A4A63CB0:01DD9369]
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: AMS1EPF0000008D:EE_|GVXPR06MB9679:EE_
+Content-Type: text/plain
+X-MS-Office365-Filtering-Correlation-Id: ab27e190-706f-4bef-63b6-08df6180c743
+X-SET-LOWER-SCL-SCANNER: YES
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|23010399003|376014|1800799024|261223233116899003|36860700016|4143699003|56012099006|11063799006|18002099003|22082099003|261026121527099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	gb0sMRFyPJLB1ACVIPbPsAPlmOf/MUW2BmQWTBC7s4fJT6YRbyeRLfQE8bbQC9noj0TL4jdUdXF40Go1mOarGp+ikF5eqXbWUBiJnnZBm5ut7Wm2LTFKpaNgzKvqbMFLA/PtcOIerbxzeFAzCFQgQLT23xwVzUcKVYIhogOKVAmTo6Z+3QyUgXen8CSGdq88foCXsKbtreVAA5m3kRsgDGWFfDvx7fiAKUf7i1EqH1Q0+wBQ4EablJaLf3xiLgxIKn9oUBuHMF3iRdBYvLtyilc3X7ECFcncyw+t2OsxiZMWsxNIF9PbHNYcED+ZLUPSrEh6ycdh/9yOEMEf1C6jcvFnBbFcrrOa14LeQthWPXP6er3khBFHtSQ/edVX4TUtODH0AdPn8+CQCVaTG7KEZuKidTlCgmm6Q6TZnSY7tLPzRf+9fDPNuvAQjMHnyqJVvXqTHr2EycKvPFhVX39PsdYf4FOGwZ6Qfpm0+zSJsbS5symFF9Q40pV2CoLv+gVGUXYktPBhdC3R8UiiVFoc87IyYYZCBDRq6UarrJ0TPnarUqgLMpugV8y8YG5NXMhUCxaLrN9R+1aVUWBbBYmfMzQ8QYfEQbqXIzFxU6BtHp60WVCn0qMm0E8r3cQOk2V1VECWgH/7vH/wtHShgV8KQ0pwKsHlOjS20SVkzD/mQTS1QP94th4DPAbh/XK64zNkPibasPpkwyNLMHTg4oRDYQ==
+X-Forefront-Antispam-Report:
+	CIP:193.8.40.99;CTRY:CH;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:hexagon.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(376014)(1800799024)(261223233116899003)(36860700016)(4143699003)(56012099006)(11063799006)(18002099003)(22082099003)(261026121527099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	cksN90ntIcZirhHJElO714YUMw4lwMx99DB6O2QWXuGReqU+7336HQE2onxxqZ5y9L1R3iqA+vJW/C5/RAszHLi8AJ2x64ud4kQWIUuqvv1ALInj7IQT8QmihhppLguav5MFeRYsLZ1J9kWN+VUSERQV0JgUu5ZMoD0yWWLi7ulazkdnt4FHG8/nQ6mEJXewAdKJIoL12FeAjgSza5Xo67Aw6pU8XYo6uLWLDPUl246rYsvu89jLc4soRg04Md+uIFAdsg4DVDBElE4HmNbLMX/7rCCR7lr9RB2xy1/mxfrcsQXhMNm0ed+gdR12GjPzkYKfqkVTEhi+mYAuxYPzyKgyhuF7p0ylnNxwm1IVwjELKsTLtlVN8RWB59gMKEtiTBGdwG2h1d8Eb4Ti0k78Pa0zuZhybxcrS9XDeUJ/f6Jd2m73YC4lh5PTzmff5g48
+X-OriginatorOrg: leica-geosystems.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 05:43:03.5750
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: ab27e190-706f-4bef-63b6-08df6180c743
+X-MS-Exchange-CrossTenant-Id: 1b16ab3e-b8f6-4fe3-9f3e-2db7fe549f6a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=1b16ab3e-b8f6-4fe3-9f3e-2db7fe549f6a;Ip=[193.8.40.99];Helo=[hexagon.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	AMS1EPF0000008D.eurprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR06MB9679
 
-On Tue, Dec 22, 2026 at 06:07:07PM +0100, Marek Szyprowski wrote:
+On Wed, Dec 23, 2026 at 11:04:34PM +0000, Conor Dooley wrote:
+>> +  max-speed:
+>> +    description:
+>> +      UART baud rate to switch the bridge to. Without it the bridge stays at
+>> +      its reset rate of 9600 baud.
+>> +    enum: [9600, 19200, 38400, 57600, 115200, 230400, 460800]
+>
+> Missing default I think?
 
-[...]
+v2 adds one. max-speed is now a cap with a default of 460800, the
+bridge's maximum.
 
-> Do not force a trigger type, so the one from DT is used.
+>> +required:
+>> +  - compatible
+>
+> The device is pointless without gpio-controller/gpios-cells, no?
 
-Vladyslav sent a fix for the same problem last month and Srini has
-reviewed it:
-https://lore.kernel.org/r/20261129151323.1879-1-tvlad744@gmail.com
+The GPIOs are always there in hardware, so v3 makes both properties
+required.
 
-It keeps the rising edge when DT does not give a type, as in
-sdm845-wcd9340.dtsi, so I would go with that one. Your patch fixes the
-rebind on the UNO Q as well:
-https://lava.infra.foundries.io/scheduler/job/744328#L5333
+> Also missing supplies for vdd and vss, which should also be required.
+
+v3 adds vdd-supply as a required property. VSS is the ground pin, so
+there is no supply to describe for it.
+
+Johannes
