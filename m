@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798162566;
-	b=mEUKTtjv3aB+uXkzJl/z2ZrH1B5aTInnnTulMDxn6YseZHc1cL4UO+dZoKgnL3sfOGbd
-	 SAvaQ8LfVa/BniPupdD6Fy8CUfg9V74NRB+fcfJ1NVvLQ60GKrpMcpu8i6fCGtc8qTd8u
-	 Y5udPoHVdlECGJTQNgDIHCwEf6Z0OsWPQuBG7ngFWldCZQY8SR3UB13dXwvfiPUSO8Gwb
-	 h2Qrh3fd1WpnisYXHdR1OS/E1/ZqR98UDGX5/U3SDo4VGQx4xG9YL8io4lOypS0TdlwAQ
-	 0XsC/FppfzBT4EyE0dvRcJhq1VTRu4u1dYl4vjIos0KALwiiq9OMFztUv7VvGWlHidg==
+	t=1798162847;
+	b=44RBBVg5zvVGF1nuUdIBCDMSkUE14/YPbWP6bYenwYazcYpinA5kBqUUdWV0LBomJETl
+	 GZDPs2ORoFXpGTIEEOAMaKUVeunOU006keUkgWsTvCBbI1jAlzAjDs4/ZNhMZQyD6QQdM
+	 ZpmFjBCMNBczv8htVbpnOEYNZQQzPXlZEgjubycveHbaiuP7z9nlKAUsW3D9v/HMs/a3e
+	 g7jmWGVJDIgHGYl37PfMsZ8EDZqJ7Mmna80uHj131LWa+ddFCMFxmpxB55oMUS4/snTxc
+	 X4s1NjrKlxGD4XRGiP3eIQnCk3KPDRhMW2CVdWzJaaxQat7crpzh5wP1KrLJdPcglGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798162566;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798162847;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=lW9QR+uXEwT8qPu13uSKVV/zfyU72aKlmz5P4UVw3u4=;
-	b=aRP35itxdZuMEBActYsWbM8oFmqBI4jLDy0BO/YI3fo6iPuezObvshhCE/8rZ47x0ReK
-	 IEIVr6s5oeNiluRMGIXmXrMBg7Ai6bEYyQZm1m3F53FYXSy3Gv6USL/EDkZpCUx2kLMNq
-	 XnlUJekiNcs7vu2e1jd2ajEtpVmYwtdxcqaygpIMwnhjGFHj9m2GoG/sFIVF92cPfGq32
-	 DtuRrTS6aQ7fTGQSanbUvqqSXFekIt0QE1BgPUmA3/x28DoD76nJOr85k04Gd8DTCVoZG
-	 6xNSiPwh248eSPYB6daIYHEBU7iREXMzhOHZt01xtyovtu02xs02jz1bMhuDsku1BLw==
+	bh=KTIO2lmYgFSv3vXv0jwk1xfv2oMjDgs5UQeO/0I9qWo=;
+	b=D4v03aZNqvwgTWGoss5aOi97rUj8led7TPuzCjJ1K72JdVhkGfQa2iNwJYp3virJY5zL
+	 nAOJKjYXcCbkwxRYxAkM2jKL8lLUVGszQqBFh2lxYGQEHatXnIO2F4zH5c2liZisel6UJ
+	 gz9VvnSAq+NlThNVmfSFfOSW2S/K7DGIzqfVsAB8hJcpMaQZ0zMrBtCBhpglZvt4n9+LX
+	 XfrQP+SdXMlphqFIBUcIJYPbEFjU3GkRTV2xXPTnpUWrk9d27gLcLEORJ7qUy8zTaJq6h
+	 XxS50vXtueiuWD9B0kb8N1x5KoUzdbJ5ct/EXAk1gtmO6ICD7iF6vBX1KU434j9VtSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJVEhfOF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UMkgqQvE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 779C3606A31A;
-	Fri, 25 Dec 2026 01:36:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40620606A31A;
+	Fri, 25 Dec 2026 01:40:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJVEhfOF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2EA81F000D9;
-	Fri, 25 Dec 2026 01:36:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UMkgqQvE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94D851F000D9;
+	Fri, 25 Dec 2026 01:40:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798162566;
-	bh=lW9QR+uXEwT8qPu13uSKVV/zfyU72aKlmz5P4UVw3u4=;
+	s=k20260515; t=1798162846;
+	bh=KTIO2lmYgFSv3vXv0jwk1xfv2oMjDgs5UQeO/0I9qWo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZJVEhfOFJ4ZC7TLuqQgBBiXmX8dMzugtAzbwNv94llPfUUXdLflicu1a4VjBdcwhs
-	 D7zTeI51zh103ryTZmatXKF9Gdj4MJvN4RKjpEsgh2kZD0pMl3MTKwdJ/ouVWMtOkq
-	 30UEbGX9hif1laUHIm83Cm8a2SGWmZj8SGEkYoiTgRsgs26V82sFKwLSCYVLp96F/W
-	 xytm/p27esNePy84und1NNWEANijMhTVVjaqk38in6Xd/sMb/rLq7TNPRK8N7nYGf8
-	 DPiduRqtT69j23fItokyVzJAtF7WiDcXMyLgWKInkbmbVup3pGHhqOgRZImuPEANHe
-	 4jUbEPUAwKVhQ==
-Message-ID: <sashiko-outbox-287819@kernel.org>
+	b=UMkgqQvEEECldFSV/sy6jc9QVXX2jqu2TBJErHZgtSImMdI+29P886QWe2bOiYD9d
+	 1XW+HGTirM2fVoc6ykciV/eX3QCR93N5PQmvz7siw75h3zM1eiP2k8Gwm3hjw2PcEs
+	 JhxFdxplvawj5qrKA3XOU3rjBv4C4nnDfd+bRsbFZrVcw5RJEADFnPCU62SvtodQlx
+	 WchLa0H+H/WOYNrSvFxHhNeAdoMHRV5dfjtVNW6Dq5GEQ5yeNzm9MTl9ZI16SElnw1
+	 LXlbP1MxA+BmqkWW7s9pqKYPeor/DT+CYHDfKMzkGtxbFzZYZg0cXpSUZf8ERMA5B2
+	 FV79xWkFQFsdA==
+Message-ID: <sashiko-outbox-287823@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 03/10] ASoC: ts3a227e: Recover jack state after
- failed register reads
+Subject: Re: [PATCH v7 09/10] ASoC: Intel: cht_rt5677: Resolve board GPIOs
+ without codec reprobe
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Maurizio Casciano" <mauriziocasciano7@gmail.com>, linux-sound@vger.kernel.org
 Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261225011659.702203-4-mauriziocasciano7@gmail.com>
+In-Reply-To: <20261225011659.702203-10-mauriziocasciano7@gmail.com>
 References: <20261225011659.702203-1-mauriziocasciano7@gmail.com>
- <20261225011659.702203-4-mauriziocasciano7@gmail.com>
+ <20261225011659.702203-10-mauriziocasciano7@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
@@ -61,153 +61,95 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 01:36:05 +0000
+Date: Fri, 25 Dec 2026 01:40:46 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] ASoC: ts3a227e: ts3a227e_recover() treats -EAGAIN as bounded
-  I/O retry
-- [Low] ASoC: ts3a227e: ts3a227e_bind_locked() skips button release on
-  detach
-- [Low] ASoC: ts3a227e: missing retry reset on KP_INTERRUPT error after
-  exhaustion
-- [Low] ASoC: ts3a227e: ts3a227e_bind_locked() calls snd_jack_set_key()
-  if registered
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ASoC: Intel: cht_rt5677: swallowed -EPROBE_DEFER in
+  cht_rt5677_codec_init()
 --
 
-commit 87f8bd11645aef39128f19172e9d763b6d7dfcb9
+commit 8ca526f257ea5a0059c5eb360623a4852fc98ebc
 Author: Maurizio Casciano <mauriziocasciano7@gmail.com>
 
-ASoC: ts3a227e: Recover jack state after failed register reads
+ASoC: Intel: cht_rt5677: Resolve board GPIOs without codec reprobe
 
-This commit adds mutex-serialized jack event handling, delayed I/O error
-recovery, and ALSA device lifecycle callbacks to the ts3a227e driver.  It
-also checks initial accessory status before registering the component and
-defers jack reports until the sound card is bound and in D0.
+This commit moves the Yoga Book speaker-enable ACPI GPIO mapping into
+rt5677 and moves board GPIO acquisition in cht_rt5677 from probe() into
+the codec DAI link init callback using a private software node.
 
-> diff --git a/sound/soc/codecs/ts3a227e.c b/sound/soc/codecs/ts3a227e.c
-> index dfd16ac19469f..c8966b523c195 100644
-> --- a/sound/soc/codecs/ts3a227e.c
-> +++ b/sound/soc/codecs/ts3a227e.c
+Link: https://lore.kernel.org/platform-driver-x86/apLZF6b3F39z6bUc@google.c=
+om/
 
-[ ... ]
-
-> @@ -166,67 +181,416 @@ static void ts3a227e_jack_report(struct ts3a227e *=
-ts3a227e)
->  		if (ts3a227e->buttons_held & (1 << i))
->  			report |=3D ts3a227e_buttons[i];
->  	}
-> -	snd_soc_jack_report(ts3a227e->jack, report, TS3A227E_JACK_MASK);
-> +	if (report =3D=3D ts3a227e->reported)
-> +		return 0;
-> +
-> +	if (!snd_soc_jack_report_if_active(ts3a227e->jack, report, TS3A227E_JAC=
-K_MASK))
-> +		return -EAGAIN;
+> diff --git a/sound/soc/intel/boards/cht_rt5677.c b/sound/soc/intel/boards=
+/cht_rt5677.c
+> index 4dbde8d778b0e..e8e577c5ac5f0 100644
+> --- a/sound/soc/intel/boards/cht_rt5677.c
+> +++ b/sound/soc/intel/boards/cht_rt5677.c
 
 [ ... ]
 
-> +/* No subsequent interrupt is guaranteed after a read-to-clear access. */
-> +static void ts3a227e_recover(struct ts3a227e *ts, int err)
->  {
-> -	struct ts3a227e *ts3a227e =3D (struct ts3a227e *)data;
-> -	struct regmap *regmap =3D ts3a227e->regmap;
-> -	unsigned int int_reg, kp_int_reg, acc_reg, i;
-> -	struct device *dev =3D ts3a227e->dev;
-> +	if (err !=3D -EAGAIN)
-> +		dev_err_ratelimited(ts->dev, "jack I/O failed: %d\n", err);
-> +	if (!ts->jack || !ts->online || ts->suspended)
-> +		return;
-> +
-> +	ts3a227e_release_buttons(ts);
-> +	ts->phase =3D TS3A227E_RETRY;
-> +	if (!ts->retry_queued && ts->retries < 3)
-> +		ts3a227e_queue(ts, 20 << ts->retries);
+> @@ -258,6 +260,46 @@ static int cht_rt5677_aif1_hw_params(struct snd_pcm_=
+substream *substream,
+>  	return 0;
+>  }
+> =20
+> +static int cht_rt5677_get_gpios(struct device *dev, struct device *codec=
+_dev,
+> +				struct cht_rt5677_private *ctx)
+> +{
+
+[ ... ]
+
+> +	/* The codec installed its ACPI mappings before adding the chip. */
+> +	ctx->gpio_spk_en1 =3D devm_fwnode_gpiod_get(dev, codec, "speaker-enable=
+",
+> +						  GPIOD_OUT_LOW, "speaker-enable");
+> +	return PTR_ERR_OR_ZERO(ctx->gpio_spk_en1);
 > +}
+> +
+>  static int cht_rt5677_codec_init(struct snd_soc_pcm_runtime *runtime)
+>  {
+>  	struct snd_soc_dai *codec_dai =3D snd_soc_rtd_to_codec(runtime, 0);
+> @@ -299,7 +341,8 @@ static int cht_rt5677_codec_init(struct snd_soc_pcm_r=
+untime *runtime)
+>  		return ret;
+>  	}
+> =20
+> -	return 0;
+> +	/* The runtime and its GPIOs are recreated on every card bind. */
+> +	return cht_rt5677_get_gpios(runtime->dev, component->dev, ctx);
+>  }
 
 [Severity: Medium]
-Can routing -EAGAIN from ts3a227e_jack_report() through ts3a227e_recover()
-drop recovery or consume an I/O retry slot?
+Can returning -EPROBE_DEFER from cht_rt5677_get_gpios() leave the sound
+card permanently unbound?
 
-On the third retry, ts3a227e_process_events() increments ts->retries to 3
-before calling ts3a227e_jack_report().  If the card leaves D0 right before
-snd_soc_jack_report_if_active(), ts3a227e_recover() schedules no work, so an
-aborted suspend leaves KP_ENABLE disabled and the jack state unreported.
+Before this patch, snd_cht_rt5677_probe() acquired the GPIOs before
+registering the card, so -EPROBE_DEFER propagated to the driver core.
 
-When ts->retries < 3, entering TS3A227E_RETRY also charges an I/O retry on
-the next worker run if the card returns to D0 first.  Overloading -EAGAIN
-further suppresses dev_err_ratelimited() for genuine I2C -EAGAIN errors.
-Handling inactive-card reports via TS3A227E_WAIT_CARD would avoid both.
+Now cht_rt5677_codec_init() looks up speaker-enable during
+snd_soc_card_bind().  If the GPIO controller backing ACPI resource 2
+probes after the ASoC components (rt5677_i2c_probe() does not request
+this GPIO), devm_fwnode_gpiod_get() returns -EPROBE_DEFER.
 
-[ ... ]
+snd_soc_card_bind() turns -EPROBE_DEFER into 0 and puts the card on
+unbound_list_head:
 
-> +	ret =3D regmap_read(ts->regmap, TS3A227E_REG_INTERRUPT, &events);
->  	if (ret) {
-> -		dev_err(dev, "failed to clear key interrupt ret=3D%d\n", ret);
-> -		return IRQ_NONE;
-> +		/*
-> +		 * A failed read can clear a new interrupt even after all
-> +		 * retries for the previous one failed. Allow one more
-> +		 * resample at maximum backoff. Repeated level interrupts
-> +		 * share that timer and cannot postpone it.
-> +		 */
-> +		if (!work && ts->retries =3D=3D 3)
-> +			ts->retries =3D 2;
-> +		return ret;
-> +	}
-> +
-> +	changed =3D events & (DETECTION_COMPLETE_EVENT | INS_REM_EVENT);
-> +	*handled =3D changed;
-> +	if (changed)
-> +		ts->retries =3D 0;
-> +
-> +	ret =3D regmap_read(ts->regmap, TS3A227E_REG_KP_INTERRUPT, &keys);
-> +	if (ret)
-> +		return ret;
+sound/soc/soc-card.c:snd_soc_card_bind() {
+    ...
+	if (ret =3D=3D -EPROBE_DEFER) {
+		list_add(&card->unbound_list, &unbound_list_head);
+		ret =3D 0;
+	}
+    ...
+}
 
-[Severity: Low]
-Should the post-exhaustion retry reset also apply when
-TS3A227E_REG_KP_INTERRUPT or a later register access fails?
-
-If retries are exhausted and a new IRQ sees changed =3D=3D false, a failure=
- on
-the read-to-clear TS3A227E_REG_KP_INTERRUPT read (or in ts3a227e_read_state=
-()
-or ts3a227e_update_state()) leaves ts->retries at 3.  ts3a227e_recover() th=
-en
-schedules no resample even though the latch may have been cleared.
-
-[ ... ]
-
-> +	ts->jack =3D jack;
-> +	ts->buttons_held =3D 0;
-> +	ts->reported =3D -1;
-> +	ts->wait_shift =3D 0;
-> +	ts->retries =3D 0;
-> +	ret =3D ts3a227e_stop(ts);
-> +	if (!jack)
-> +		return ret;
-
-[Severity: Low]
-Will detaching or replacing a jack here leave held buttons stuck pressed?
-
-With ts3a227e_set_jack() now accepting jack =3D=3D NULL, detaching or rebin=
-ding
-while ts->online is true clears ts->jack, ts->buttons_held, and ts->reported
-and disables KP_ENABLE without calling ts3a227e_release_buttons() on the
-previous jack.  Any held button stays pressed in ALSA and the input layer.
-
-> +
-> +	ts3a227e_map_keys(jack);
-
-[Severity: Low]
-Could ts3a227e_map_keys() run on an already-registered jack here?
-
-On late attachment (ts->card->registered) or re-attachment after detaching,
-jack->jack->registered is already true.  Each of the four snd_jack_set_key()
-calls then hits WARN_ON(jack->registered) and mutates jack->type and
-jack->key[] without updating input_dev keybit capabilities.
+Because snd_cht_rt5677_probe() then returns 0, the driver core will not
+retry probe, and only snd_soc_component_register() calls
+snd_soc_card_rebind().  When the GPIO controller registers later, the
+card stays unbound and audio never comes up.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225011659.7022=
-03-1-mauriziocasciano7@gmail.com?part=3D3
+03-1-mauriziocasciano7@gmail.com?part=3D9
