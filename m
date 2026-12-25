@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798234979;
-	b=tt2YuG9iTVUulgw8qIGpFzV+DnlXfXdhqMmkKuJf6ptH/9mtajdBox6wwDu1kREOQV7D
-	 obCsZpMeY/nKN5l0DaNs2i05NDDGWsDQovIkoiGIHXmIO27cQt5Mu+WAwxJgd0LiTMBan
-	 RCY1n8e38/aBIbpAQPGI614CzmqtmhodoCUJ+WYM7QA2T9zJRoQuKwk9oqQGyTZ5PRwd7
-	 CebLo2ZDHz8WCZSmCBKFuhVVLGo710ZzMcZcFpKdxlBiaR/l6TkYuYurn++oYdCFDol6v
-	 tszxgUTXSsci+U9w4G+djWrKKAM6pjr6zF91GmzDtkfOQk0Dec0exMRrXjliT/4piWg==
+	t=1798235461;
+	b=snWpozdaKu/kuqVUMR3GOrN/atoVEzx59r/Ha2PbCiL05Xuw22agHaJGI6Eg0LUWrPYt
+	 Xbtxj49bPcgZZfEOG+eXkzoOkwUg54fvdkbTieWwRTzT4RzgfVDAtgPIboK6FTVPpQuqK
+	 fG5Kwl9b+xq1vlAFEPREObnZx4/zhDotbV6Vi576nx4C3JUpYGGPvVK6uf+94Xn2xrkOo
+	 Ho4FSVFIQyO+MND6YpYnFYxUCA3/crddtv1kfCefU0pP3uCS/1rSQBy4ub3WN3PT6DtMK
+	 lynax+k1lkzpxLg9ySUWZAisuXotq2PkosjazDXhej/seedhLFwclf3/HX8r0Cp3BLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798234979;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798235461;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=/UX5d4YkMbhfTgSkqmewnVQl7w3izmfLYGyvMphqnmU=;
-	b=i6Xg1HCcta0L0xcHgYeJe9yIYBcOReuJxWcDDsrIOIZMYjNu6p2T8pPM31bFz8UVwDGR
-	 GPELaT0b3jBpuio/mzBXUkHzf0mqBg9ayJO51vb8NHFcWKfiJT9SV9qbKqdhz98LtiRAo
-	 mUY0Izn4utnMuvZWLE43VTyUpjq7TldqRYQkxYe/TXRt3ObcGprpXuz3SGj8/MjvogJOH
-	 Xc/nOQlMUHHGeLI4UvUGM+toAQwU0Pxrdit5rhpRbN7QvirC+zs5MYG7Q6T/lCOSCoHu/
-	 RsniJRUoDB1Ogcjs+fo2erfJfU9eakTu/Pkvp3jDNbNaHAaFuA89/fBqAbk6oyd+XIA==
+	bh=1FyIR3dHVbsbRuRGQgkxlcqX8fiyjNoYTy7b5AvegFM=;
+	b=V2sW5tvJj6Nm7ytLDKov0hd9YwiFOfsMfH/thOmQuMDbP4Q4O8q5728nkzxjJxM+pid9
+	 5bJsxrY5eTo5ZCB8J0QbjPVRA3bJl9WtcRltvY1fioPgHmxwqse3j7Xr8sUf0nKHXUpvC
+	 Vd787XHzfjvzL9D8bSMZR+YHPfz3srKTTDHnUdVGJPtwnlOPunH1dTf7oP36vY9JH+8Z0
+	 jAg6aMOQ8290RS6B+FXdOOxVU1QJuXjP++lbcPH1jkWsxvb+fak5pZE+EjDa9Ed3ZglN7
+	 0/eqihWZm860sCmObfVh6XcdgZj4q2XW/5cVbTUbK+00SEg8FV5Pcfpmh8aRuVcmVlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="c+ofV/Sl";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a7oGNwez;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 210FE606A31A;
-	Fri, 25 Dec 2026 21:42:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02F93606A31A;
+	Fri, 25 Dec 2026 21:51:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c+ofV/Sl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C78E51F000DA;
-	Fri, 25 Dec 2026 21:42:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a7oGNwez
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6594D1F000D9;
+	Fri, 25 Dec 2026 21:51:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798234978;
-	bh=/UX5d4YkMbhfTgSkqmewnVQl7w3izmfLYGyvMphqnmU=;
+	s=k20260515; t=1798235460;
+	bh=1FyIR3dHVbsbRuRGQgkxlcqX8fiyjNoYTy7b5AvegFM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=c+ofV/SlMIwQ+AdNVAIiyxDUC8jK6/xA2uZIKa0t87SHkQrWC8978AfCbBNoykGiM
-	 Rd1uIc0tXnIG4MTS8LKzwubyFeALjk7LtHVD9XZUrno4MlM2bSLIYStZuPuoR5Dvvh
-	 QzFua4dO/N3GpMDhw+KChsasKS72x5p+Hm39+1pJiIBdav1C4t+DsqhNwCyXZIPgDd
-	 Tj/oeWenasguamLtFTUqYCUe4xFOIZN+7xnQDMLsuyVTL45+oafSM7DkgHI5AeC67q
-	 ujPlBzf9YVqDUyf1ctsqDnH3cwa/+EN8lBW2gMbd5dlDj3xzgoT06GMrGYRPELDTvA
-	 vIKGoZcz5hxPQ==
-Message-ID: <sashiko-outbox-288465@kernel.org>
+	b=a7oGNwez2mF4RY7pGBB1PYJbJSxXmdkCAVNZ69IS/3/cRDTJWwWrlNQpHrwyOJEya
+	 UaxZMUrO443MUb5JDQtr6axkZ6PVtwUCDOC+ey7Qy4/WdBPWlhsK19r3AMrrbJztuo
+	 4892oqoSBexjB8VDMoSNDZbnTP8UdxVcRYBL33h/cW203tIbhVnCEMgSSOFIz4BZam
+	 yJgQ4yU5lzRLyKUK8JoSUZ+o9c6TEdRx/6e2sM1Ng3Pz6/kAdIGKNyRm0SejabrQ+w
+	 1ckl4JNMeOmRk/pQG27mv0SY7p/p2dnekRDxHAx9rcvcjszTZyHN9UEp1yx+XNoJfH
+	 YwJOgS3yn/vWw==
+Message-ID: <sashiko-outbox-288472@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 03/10] ASoC: ts3a227e: Recover jack state after
- failed register reads
+Subject: Re: [PATCH v11 07/10] ASoC: rt5677: Provide a bias path for headset
+ buttons
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Maurizio Casciano" <mauriziocasciano7@gmail.com>, linux-sound@vger.kernel.org
 Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261225212705.67862-4-mauriziocasciano7@gmail.com>
+In-Reply-To: <20261225212705.67862-8-mauriziocasciano7@gmail.com>
 References: <20261225212705.67862-1-mauriziocasciano7@gmail.com>
- <20261225212705.67862-4-mauriziocasciano7@gmail.com>
+ <20261225212705.67862-8-mauriziocasciano7@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
@@ -61,147 +61,233 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 21:42:58 +0000
+Date: Fri, 25 Dec 2026 21:50:59 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [Low] ASoC: ts3a227e: direct access to internal ALSA registered fields
-  and devices
-- [Low] ASoC: ts3a227e: overly complex polling state machine in
-  ts3a227e_wait_card()
+- [Medium] ASoC: rt5677: rt5677_apply_dsp() skips rollback on release
+  error
+- [Medium] ASoC: rt5677: BIAS_OFF release error strands bias and DSP
+  state
+- [Medium] ASoC: rt5677: in-flight dsp_work bypasses 1000 ms MCLK delay
+- [Medium] ASoC: rt5677: rt5677_suspend() early return breaks resume
+  state
+- [Medium] ASoC: rt5677: card dapm_mutex held across SPI upload in
+  rt5677_update_dsp()
+- [Medium] ASoC: rt5677: cached updates skip retry writes in
+  rt5677_set_vad_source()
+- [Low] ASoC: rt5677: rt5677_headset_bias_notifier() kernel-doc
+  contradicts locking
 --
 
-commit 3a322a820123a95be27afcd030316b839cec7b22
+commit fd1b026af344905a2deae5d65221a7bf5e7cb1d7
 Author: Maurizio Casciano <mauriziocasciano7@gmail.com>
 
-ASoC: ts3a227e: Recover jack state after failed register reads
+ASoC: rt5677: Provide a bias path for headset buttons
 
-This commit adds serialized I2C error recovery, delayed retries, and ALSA
-device lifecycle hooks to the ts3a227e jack detection driver so jack and
-button state can be resampled after transient register read failures.
+This commit adds an optional headset button bias DAPM path for rt5677,
+serializes DSP mode transitions with DAPM and bias verification, and
+propagates register write errors during VREF, bias, and DSP transitions.
 
-> diff --git a/sound/soc/codecs/ts3a227e.c b/sound/soc/codecs/ts3a227e.c
-> index dfd16ac19469f..e54320cc4cca5 100644
-> --- a/sound/soc/codecs/ts3a227e.c
-> +++ b/sound/soc/codecs/ts3a227e.c
-
-[ ... ]
-
-> @@ -24,6 +28,24 @@ struct ts3a227e {
->  	struct snd_soc_jack *jack;
->  	bool plugged;
->  	bool mic_present;
-> +	struct mutex lock; /* Serializes IRQ, work, PM and jack registration. */
-> +	enum {
-> +		TS3A227E_IDLE,
-> +		TS3A227E_WAIT_CARD,
-> +		TS3A227E_ARMED,
-> +		TS3A227E_RETRY,
-> +	} phase;
-> +	unsigned int retries;
-> +	bool suspended;
-> +	struct snd_card *card;
-> +	unsigned int wait_shift;
-> +	bool retry_queued;
-> +	bool pending_report;
-> +	bool resampled;
-> +	bool bound;
-> +	int reported;
-> +	bool online;
-> +	struct delayed_work key_work;
->  	unsigned int buttons_held;
->  	int irq;
->  };
+> diff --git a/sound/soc/codecs/rt5677.c b/sound/soc/codecs/rt5677.c
+> index 4f13f401f506e..49e95997e3803 100644
+> --- a/sound/soc/codecs/rt5677.c
+> +++ b/sound/soc/codecs/rt5677.c
 
 [ ... ]
 
-> +static void ts3a227e_wait_card(struct ts3a227e *ts)
-> +{
-> +	ts3a227e_release_buttons(ts);
-> +	ts->pending_report =3D false;
-> +	ts->phase =3D TS3A227E_WAIT_CARD;
-> +	if (delayed_work_pending(&ts->key_work))
-> +		return;
+>  	/* DMIC1 power =3D enabled
+>  	 * DMIC CLK =3D 256 * fs / 12
+>  	 */
+> -	regmap_update_bits(rt5677->regmap, RT5677_DMIC_CTRL1,
+> -		RT5677_DMIC_CLK_MASK, 5 << RT5677_DMIC_CLK_SFT);
+> +	ret =3D regmap_update_bits(rt5677->regmap, RT5677_DMIC_CTRL1,
+> +				 RT5677_DMIC_CLK_MASK, 5 << RT5677_DMIC_CLK_SFT);
+> +	if (ret)
+> +		return ret;
+> =20
+>  	/* I2S pre divide 2 =3D /6 (clk_sys2) */
+> -	regmap_update_bits(rt5677->regmap, RT5677_CLK_TREE_CTRL1,
+> -		RT5677_I2S_PD2_MASK, RT5677_I2S_PD2_6);
+> +	ret =3D regmap_update_bits(rt5677->regmap, RT5677_CLK_TREE_CTRL1,
+> +				 RT5677_I2S_PD2_MASK, RT5677_I2S_PD2_6);
+> +	if (ret)
+> +		return ret;
+
+[Severity: Medium]
+Should these cached register updates in rt5677_set_vad_source() use
+regmap_write_bits() instead of regmap_update_bits()?
+
+_regmap_write() updates the regmap cache before executing the bus write,
+so a transient I2C error on RT5677_DMIC_CTRL1, RT5677_CLK_TREE_CTRL1,
+RT5677_VAD_CTRL4, or RT5677_PWR_ANLG1 leaves the new value cached while
+the hardware register is unchanged.  Because rt5677_release_dsp() does
+not reset those registers, a subsequent DSP startup retry sees a cache
+hit in regmap_update_bits() and skips the physical write, leaving the DSP
+running with wrong LDO voltages or clock dividers.
+
+[ ... ]
+
+> +		if (rt5677->dsp_state =3D=3D RT5677_DSP_STOPPING ||
+> +		    (!rt5677->dsp_vad_en && rt5677->dsp_state =3D=3D RT5677_DSP_RUNNIN=
+G)) {
+> +			int err =3D rt5677_release_dsp(rt5677);
 > +
-> +	ts3a227e_queue(ts, 20 << ts->wait_shift);
-> +	if (ts->wait_shift < 6)
-> +		ts->wait_shift++;
+> +			if (err)
+> +				return err;
+> +		}
+
+[Severity: Medium]
+When rt5677->dsp_vad_en is true and rt5677_release_dsp() fails here, does
+returning err directly skip the startup failure rollback?
+
+If a prior failed release left dsp_state in RT5677_DSP_STOPPING and this
+cleanup also fails during DSP startup, returning err bypasses
+rt5677_dsp_failure().  Both dsp_vad_en and dsp_vad_en_request stay true
+and *failed stays false, so rt5677_dsp_work() never notifies userspace
+that "DSP VAD Switch" failed and no retry is scheduled.
+
+[ ... ]
+
+> +static int rt5677_update_dsp(struct rt5677_priv *rt5677, bool *failed)
+> +{
+> +	struct snd_soc_dapm_context *dapm =3D snd_soc_component_to_dapm(rt5677-=
+>component);
+> +	const struct firmware *fw __free(firmware) =3D NULL;
+> +	bool load;
+> +	int ret =3D 0;
+> +
+> +	/* Firmware lookup can sleep for seconds. Leave jack IRQs unblocked. */
+> +	scoped_guard(mutex, &rt5677->dsp_mode_lock) {
+> +		if (rt5677->cache_restore_pending)
+> +			return -EBUSY;
+> +		load =3D rt5677->dsp_vad_en && rt5677->dsp_state !=3D RT5677_DSP_RUNNI=
+NG;
+> +	}
+> +	if (load)
+> +		ret =3D request_firmware(&fw, "rt5677_elf_vad", rt5677->dev);
+
+[Severity: Medium]
+Can an in-flight rt5677_dsp_work() sleeping in request_firmware() bypass
+the 1000 ms MCLK settling delay after a BIAS_OFF -> BIAS_STANDBY cycle?
+
+CPU0                              CPU1
+rt5677_update_dsp()
+  load =3D true
+  request_firmware(...) (sleeps)
+                                  rt5677_set_bias_level(BIAS_OFF)
+                                    cancel_delayed_work(&dsp_work)
+                                    dsp_vad_en =3D false
+                                  rt5677_set_bias_level(BIAS_STANDBY)
+                                    dsp_vad_en =3D true
+                                    schedule_delayed_work(..., 1000ms)
+  snd_soc_dapm_mutex_lock(dapm)
+  rt5677_apply_dsp()
+    rt5677_prepare_dsp()          <-- runs before 1000ms MCLK delay
+
+Because SND_SOC_BIAS_OFF uses non-waiting cancel_delayed_work() and
+SND_SOC_BIAS_STANDBY sets dsp_vad_en before the 1000 ms timer expires,
+the surviving worker sees dsp_vad_en true and a valid firmware image and
+boots the DSP immediately.  If MCLK is not yet stable, RT5677_PWR_DSP_ST
+polling times out and rt5677_dsp_failure() permanently turns off "DSP VAD
+Switch".
+
+> +	/* Serialize the actual mode change with DAPM widget writes. */
+> +	snd_soc_dapm_mutex_lock(dapm);
+> +	ret =3D rt5677_apply_dsp(rt5677, fw, ret, failed);
+> +	snd_soc_dapm_mutex_unlock(dapm);
+> +	return ret;
 > +}
 
-[Severity: Low]
-Does this driver need a multi-phase polling state machine with exponential
-backoff up to 1280 ms to wait for card bind and D0 resume?
+[Severity: Medium]
+Does holding the card-wide DAPM mutex across rt5677_apply_dsp() stall
+other audio paths during the SPI firmware upload?
 
-This change adds over 500 lines and more than ten coupled state fields in
-struct ts3a227e for a 16-register I2C switch, even though the series already
-adds ASoC core helpers and struct snd_soc_card fields used only here.
-
-Notifying jack or aux components directly from ASoC core at card bind,
-resume, and disconnect boundaries would remove the polling latency and drop
-the TS3A227E_WAIT_CARD, bound, and wait_shift machinery.
-
-[ ... ]
-
-> +static void ts3a227e_map_keys(struct snd_soc_jack *jack)
-> +{
-> +	/* A late attachment must keep the registered input capabilities. */
-> +	if (!jack->jack || jack->jack->registered)
-> +		return;
+rt5677_apply_dsp() drops irq_lock and dsp_mode_lock around
+rt5677_parse_and_load_dsp(), but snd_soc_dapm_mutex_lock(dapm) locks
+card->dapm_mutex for the entire 6 MHz SPI transfer (hundreds of blocking
+240-byte spi_sync() bursts in rt5677_spi_write()).  On every DSP VAD
+startup, this stalls card-wide DAPM operations such as __soc_pcm_prepare()
+(which already holds card->pcm_mutex), snd_soc_jack_report(), DAPM mixer
+controls, and rt5677_set_dsp_vad() for tens to hundreds of milliseconds.
 
 [ ... ]
 
-> +static int ts3a227e_bind_locked(struct ts3a227e *ts, struct snd_soc_jack=
- *jack)
-> +{
-> +	int ret;
-> +
-> +	lockdep_assert_held(&ts->lock);
-> +
-> +	if (jack && ts->card && ts->card !=3D jack->card->snd_card)
-> +		return -EINVAL;
-> +	if (jack && !ts->card) {
-> +		ret =3D snd_device_new(jack->card->snd_card, SNDRV_DEV_JACK, ts,
-> +				     &ts3a227e_jack_ops);
-> +		if (ret)
-> +			return ret;
-> +		ts->card =3D jack->card->snd_card;
->  	}
-
-[ ... ]
-
-> +static int ts3a227e_bind(struct ts3a227e *ts, struct snd_soc_jack *jack)
-> +{
-> +	int ret;
-> +
-> +	scoped_guard(mutex, &ts->lock) {
-> +		ret =3D ts3a227e_bind_locked(ts, jack);
-> +		if (ret || !jack || ts->online || !ts->card->registered)
-> +			return ret;
-> +	}
-> =20
-> -	return IRQ_HANDLED;
-> +	/* Late attachment. The registration callback takes ts->lock. */
-> +	return snd_device_register(jack->card->snd_card, ts);
->  }
+> +/**
+> + * rt5677_headset_bias_notifier - DSP release notifications for headset =
+bias
+> + * @component: RT5677 supplier
+> + *
+> + * Subscribers must queue work only. DAPM may flush the DSP worker while
+> + * holding its mutex. Do not enter DAPM or check bias from the callback.
+> + * Unregister before detaching the supplier.
+> + *
+> + * Return: the component-owned notifier chain.
+> + */
 
 [Severity: Low]
-Should this codec driver reach into internal ALSA core fields and manage a
-synthetic SNDRV_DEV_JACK device directly?
+Is the comment that "DAPM may flush the DSP worker while holding its
+mutex" still accurate?
 
-ts3a227e_map_keys() reads jack->jack->registered (otherwise private to
-sound/core/jack.c), while ts3a227e_bind() checks ts->card->registered and
-manages its own SNDRV_DEV_JACK entry via snd_device_new(),
-snd_device_register(), and snd_device_free() in ts3a227e_component_remove().
+This commit changes rt5677_update_dsp() to take the DAPM mutex and
+replaces flush_delayed_work() with cancel_delayed_work() in
+rt5677_set_bias_level(SND_SOC_BIAS_OFF) specifically because flushing
+dsp_work under the DAPM mutex would ABBA deadlock.
 
-Registering a synthetic SNDRV_DEV_JACK entry also couples teardown to
-card->devices insertion order: if an online jack is replaced with a newly
-created snd_soc_jack on the same card, the new jack is disconnected before
-ts3a227e_disconnect() during reverse iteration in snd_device_disconnect_all=
-().
+[ ... ]
 
-Late-attach key mapping safety and card/jack lifecycle hooks would be better
-provided by ASoC/ALSA jack core APIs.
+> +	case SND_SOC_BIAS_OFF: {
+> +		/* The worker also takes the DAPM mutex. Never wait for it here. */
+> +		cancel_delayed_work(&rt5677->dsp_work);
+> +		guard(mutex)(&rt5677->irq_lock);
+> +		guard(mutex)(&rt5677->dsp_mode_lock);
+> +		rt5677->dsp_vad_en =3D false;
+> +		if (rt5677->cache_restore_pending)
+> +			return 0;
+> +		if (rt5677->dsp_state !=3D RT5677_DSP_IDLE) {
+> +			ret =3D rt5677_release_dsp(rt5677);
+> +			if (ret)
+> +				return ret;
+> +		}
+
+[Severity: Medium]
+What happens to DAPM bias and suspend if rt5677_release_dsp() fails here?
+
+Returning a non-zero error from rt5677_set_bias_level() prevents
+snd_soc_dapm_set_bias_level() from advancing dapm->bias_level to
+SND_SOC_BIAS_OFF, leaving it at SND_SOC_BIAS_STANDBY while dsp_vad_en is
+false and dsp_state is stuck at RT5677_DSP_STOPPING.  Because
+soc_component_dev_rt5677 does not set idle_bias_on, snd_soc_suspend()
+then skips rt5677_suspend() and rt5677_resume(), leaving the codec
+unsynced across sleep; outside suspend, future wakeups never see an
+OFF -> STANDBY transition to re-enable DSP VAD.
+
+[ ... ]
+
+> +	if (!rt5677->cache_restore_pending) {
+> +		if (rt5677->dsp_state !=3D RT5677_DSP_IDLE) {
+> +			int ret =3D rt5677_release_dsp(rt5677);
+> +
+> +			if (ret)
+> +				return ret;
+> +		}
+>  		WRITE_ONCE(rt5677->cache_restore_pending, true);
+>  		regcache_cache_only(rt5677->regmap, true);
+>  		regcache_mark_dirty(rt5677->regmap);
+
+[Severity: Medium]
+Can returning early on rt5677_release_dsp() failure leave resume out of
+sync with the hardware?
+
+snd_soc_component_suspend() ignores the return value of
+component->driver->suspend() and still marks the component suspended, so
+rt5677_resume() will run on wakeup even though cache_restore_pending,
+regcache_cache_only(), regcache_mark_dirty(), and pow_ldo2/reset_pin
+power-down were skipped.  On resume, if dsp_vad_en is true, restoration
+is skipped entirely and dsp_state stays in RT5677_DSP_STOPPING; if
+dsp_vad_en is false, regcache_sync() runs with stale is_dsp_mode set,
+routing normal-mode register writes through the DSP indirect protocol.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225212705.6786=
-2-1-mauriziocasciano7@gmail.com?part=3D3
+2-1-mauriziocasciano7@gmail.com?part=3D7
