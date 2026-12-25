@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798158038;
-	b=CmNdZOMqJH5R1LqcZNIN/AHHeGMY2bk+GmeNT2lsGhcnYOInCiXIjTFfIVfXjbjvwqKv
-	 14dB/Q70NT4z2qh8Z7IroMy/aQxTlmLxt+5i8usoQS0L6jEz+jKkGThLk99p3+PSIHw8i
-	 C8cbgpRxi4U+lmZeCp/GPfYyOBjIAdYFxv1MpA8EJNRm+3tTAx3yIBFA4HOHMo5JATs3F
-	 Y22zp/i0qYRZO7JoB4qZsjtMiLYjA4WYqmFy+9tYAksUlT8i0BLD0yaOi6FtAJerb8Eoz
-	 m2jA6aldZHJKwJN0CcLWzFNjCnl1l8llF5npqABj/B+zijMvx66fSv8XsV7TrwPQbmg==
+	t=1798158166;
+	b=o7y+E1ECUgKLrE+oEghlqft+0wfYxTy1q+IoFy+VV0nK0qNaujJUQgVvzhj9c2SyqFwn
+	 KT/C4/ulPau9G+psMpGu1F8bvadmzY3WtIykOGMGNPi1xGYX92H0lk9CKGs9b8/0+EOOT
+	 9Ie/23Dbad5xgOlFPPegU8yLX1jGyu8LBiG7/m3F9FGPA29/0LznhSxufxMxpDaUuBYNs
+	 ZR8NLdtmBjrR9RjRnmlVDeTY0K8RpQvjfM79g+NkHzCCMYDL/Iv1sq0cKY1PiFQYM4dGE
+	 f1E0kcr9Fo3Fhq09jZ948JX6wtM493x96FItkXDL/QoDGKafOmrGEGHLFcUee0bAtFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798158038;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798158166;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=AE7jl+32NvKNEwGJDG+uaFb1aOdG5AwJsBGeCuUlIDs=;
-	b=dcCdCsjBTZJctJVC5iceQ66jJLoL1U3NqTJdTYoZ4RRAvkTpWT2spo7ukAjPNDQGRLyy
-	 jhawgj19+3hkkhNQlCl0RlM3u9C0k/n9iLs953t1IYG2aLcCIQVrbUhovFsPxBpzJGXQf
-	 fBaXaChNBGyG1nUL3syV39q36M1rmjFRGW9e/jkbiXCY8KKt90PHFxn649r4vW32sukAt
-	 soEXt6gGcAAfosqHLC9NbKBur6kd3IzMrmH/ARK8jPJBcRJdu8dJ1ZXp6gjMemSsypTuQ
-	 /dhLuTWhk1NV541YrUH4R6Xr1L1pj8N7ek5H+Iw9FavIRlQVO+MYy2Ema/duCmC/Y5g==
+	bh=hMaUdlyKtP381a76oADxqIwqfxPjrJAbNx2ceb5pzcg=;
+	b=L5i+FykOSSpdISz6zFruplX8IDzIJ+LaRaN7tsVL2Fbx9HyC5KeJYVOh3uccywmCgSzG
+	 PiKQPDxj9eAXB7h5WqYqiWeyDVKf6e7oYxIq6OJq2h66XAwFuQkqyX4Dkbf4raKyS9Cao
+	 BtriLxDVH5sCGLOTUrDk3YlfORs8zl41RtD0MiJOGZ6YU0ONZ3p4VV7sxWTZbo5N0btaW
+	 x7WRS8Nvjg8jzlz0163nV8qB4ImMMW+7HQ1rrv5fUaZcNVpvxtn5Qpsdhesz2zt4NL4Os
+	 aXYRQyfdHafjzqDjJADcgudix59GshbRyhK5x7o2F+qIDDtdHqvpDiRVKI0XSjnp0LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lcgTMF13;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HsIS6u2v;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7953606A31F;
-	Fri, 25 Dec 2026 00:20:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04BEF606A31A;
+	Fri, 25 Dec 2026 00:22:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lcgTMF13
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 643E01F000DB;
-	Fri, 25 Dec 2026 00:20:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HsIS6u2v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B52D51F000D9;
+	Fri, 25 Dec 2026 00:22:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798158037;
-	bh=AE7jl+32NvKNEwGJDG+uaFb1aOdG5AwJsBGeCuUlIDs=;
+	s=k20260515; t=1798158165;
+	bh=hMaUdlyKtP381a76oADxqIwqfxPjrJAbNx2ceb5pzcg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lcgTMF13H4V26kUZRYTGBcL0Osq0uCK26+5pL2EdCC931t06U/Kd0uokOGtCA/zJ4
-	 kA0DraYx63xEXEwwOqzwV3XgP4aZh6x4Dczzb43nwhZj3yO1pA5np4PJkNmYX/2Kz0
-	 /N7uLHZYZeLxo+rXWhxOpbxZfSLtMGXR/eC0h4xNIJLdPSV0qIpDZF1i33cav3llmM
-	 1KNTunCJicAUhyHb32l2u/CyY04BsUpruz65PytA0FUgM4Q9NQ2nfjd6h2pPIhsX/R
-	 T6PZMYiitsOGkLU7mjB4wjSDxu0MEQ2G+791N4BvZdK1/aNHWZkcBsXHmePsNUIc5d
-	 YQII93qq62Tdg==
-Message-ID: <sashiko-outbox-287780@kernel.org>
+	b=HsIS6u2vYqemrBkf4MMwbZUt65+vud8PXjj+jwd8eGErmug6jyFwJ6FM42ZUFXSMW
+	 UfGziOp3oA7rfhoI92zzGFl9CJPh/h7B3VH4Lc5NT1E5Wy8Xbvhi7u6dRqhq0NGzGJ
+	 jrNaIKau0kahk3wRbTcI0+2N/7Cm8g0deZBxIubU/VkuD7eurKH26YdeEumxrm6ii3
+	 blJ5+3IW71p3dASa94T3iPWi1FD8H5LncabA3t8uAVBsr6h1Ilo6kB5S9CCOAglxuu
+	 u59uQ/+cxxK+2wm2E9TaNhNEJjJgWbcPpgBHISUuZdL9unNDeto492oQIe9n54UfQ8
+	 F/6vwi3ssHazg==
+Message-ID: <sashiko-outbox-287781@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 09/10] ASoC: Intel: cht_rt5677: Resolve board GPIOs
- without codec reprobe
+Subject: Re: [PATCH v6 03/10] ASoC: ts3a227e: Recover jack state after
+ failed register reads
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Maurizio Casciano" <mauriziocasciano7@gmail.com>, linux-sound@vger.kernel.org
 Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261224235131.607267-10-mauriziocasciano7@gmail.com>
+In-Reply-To: <20261224235131.607267-4-mauriziocasciano7@gmail.com>
 References: <20261224235131.607267-1-mauriziocasciano7@gmail.com>
- <20261224235131.607267-10-mauriziocasciano7@gmail.com>
+ <20261224235131.607267-4-mauriziocasciano7@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
@@ -61,89 +61,166 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 00:20:36 +0000
+Date: Fri, 25 Dec 2026 00:22:45 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ASoC: Intel: cht_rt5677: codec GPIOs outlive rt5677 unbind
-  and fail on rebind
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] ASoC: ts3a227e: ts3a227e_key_work() charges retries before
+  card ready check
+- [Medium] ASoC: ts3a227e: stale latch_failed blocks IRQ retry budget
+  replenishment
+- [Medium] ASoC: ts3a227e: race between ts3a227e_card_ready() and
+  snd_soc_suspend()
 --
 
-commit 713edd53155d24fa5726e6f72f3558e0d052ce24
+commit b2d4c46dd9672c9ccca05ccb84995c5685a258e2
 Author: Maurizio Casciano <mauriziocasciano7@gmail.com>
 
-ASoC: Intel: cht_rt5677: Resolve board GPIOs without codec reprobe
+ASoC: ts3a227e: Recover jack state after failed register reads
 
-This commit moves the Yoga Book external speaker GPIO mapping into the
-rt5677 codec driver and resolves the remaining two RT5677 board GPIOs in
-cht_rt5677 via a temporary private software node during probe.
+This commit adds mutex serialization, ALSA device lifecycle callbacks, and
+delayed work recovery to the ts3a227e driver so that transient I2C read
+failures do not leave jack or button state stale.
 
-Link: https://lore.kernel.org/platform-driver-x86/apLZF6b3F39z6bUc@google.c=
-om/
-
-> diff --git a/sound/soc/intel/boards/cht_rt5677.c b/sound/soc/intel/boards=
-/cht_rt5677.c
-> index 4dbde8d778b0e..7bd015d916e83 100644
-> --- a/sound/soc/intel/boards/cht_rt5677.c
-> +++ b/sound/soc/intel/boards/cht_rt5677.c
+> diff --git a/sound/soc/codecs/ts3a227e.c b/sound/soc/codecs/ts3a227e.c
+> index dfd16ac19469f..1cb26feec58c4 100644
+> --- a/sound/soc/codecs/ts3a227e.c
+> +++ b/sound/soc/codecs/ts3a227e.c
 
 [ ... ]
 
-> +static int cht_rt5677_get_gpios(struct device *dev, struct device *codec=
-_dev,
-> +				struct cht_rt5677_private *ctx)
-
-[ ... ]
-
-> +	ctx->gpio_spk_en2 =3D devm_fwnode_gpiod_get(dev, node, "speaker-enable2=
-",
-> +						  GPIOD_OUT_LOW, "speaker-enable2");
-> +	if (!IS_ERR(ctx->gpio_spk_en2))
-> +		ctx->gpio_hp_en =3D devm_fwnode_gpiod_get(dev, node, "headphone-enable=
-",
-> +							GPIOD_OUT_LOW, "headphone-enable");
-
-[ ... ]
-
-> @@ -671,39 +678,16 @@ static int snd_cht_rt5677_probe(struct platform_dev=
-ice *pdev)
-
-[ ... ]
-
-> +	/* Keep the codec's ACPI mappings installed throughout lookup. */
-> +	scoped_guard(device, codec_dev) {
-> +		if (!device_is_bound(codec_dev))
-> +			ret =3D -EPROBE_DEFER;
-> +		else
-> +			ret =3D cht_rt5677_get_gpios(dev, codec_dev, ctx);
+> +static bool ts3a227e_card_ready(struct ts3a227e *ts)
+> +{
+> +	struct snd_soc_card *card =3D ts->jack->card;
+> +
+> +	if (!ts->bound) {
+> +		if (!snd_soc_card_is_bound(card))
+> +			return false;
+> +		ts->bound =3D true;
 >  	}
-
-[ ... ]
-
->  	put_device(codec_dev);
+> +
+> +	return snd_power_get_state(card->snd_card) =3D=3D SNDRV_CTL_POWER_D0;
+>  }
 
 [Severity: Medium]
-Can ctx->gpio_spk_en2 and ctx->gpio_hp_en outlive an rt5677 unbind and
-fail permanently after rebind?
+Can ts3a227e_card_ready() race with snd_soc_suspend() and leave codec
+widgets powered on during suspend?
 
-cht_rt5677_get_gpios() binds cleanup of these RT5677-provided descriptors
-to the cht-rt5677 platform device dev, and snd_cht_rt5677_probe() drops
-codec_dev without a managed device link.  ASoC only adds a
-DL_FLAG_STATELESS link, so unbinding rt5677 does not release dev's devres.
+Because snd_soc_component_device_link_add() suspends the card before its
+components, snd_soc_suspend() runs before ts3a227e_suspend() disables the
+IRQ.  ts3a227e_card_ready() only reads card->power_state without locking,
+and ts3a227e_process_events() sleeps in I2C I/O before reporting:
 
-When rt5677 unbinds, gpiochip_remove() numbs the old gpio_device while
-cht-rt5677 still holds both descriptors, pinning snd-soc-rt5677's module
-refcount.  When rt5677 rebinds, snd_soc_card_rebind() re-instantiates the
-card without re-running snd_cht_rt5677_probe().
+CPU0                              CPU1
+                                  ts3a227e_interrupt()
+                                    ts3a227e_process_events()
+                                      ts3a227e_card_ready() =3D=3D true
+                                      ts3a227e_read_state()  [sleeps]
+snd_soc_suspend()
+  snd_power_change_state(...D3hot)
+  snd_soc_dapm_sync()
+  ... (suspends codecs)
+                                      ts3a227e_update_state()
+                                        ts3a227e_jack_report()
+                                          snd_soc_jack_report()
+                                            ...
+                                              snd_soc_dapm_sync()
+                                                <-- wakes suspended codec
 
-The stale descriptors then point at the dead gpio_device, so
-cht_rt5677_spk_event() and cht_rt5677_hp_event() fail with -ENODEV until
-cht-rt5677 is manually rebound.
+Board notifiers such as cht_ti_jack_event() and rk_jack_event() call
+snd_soc_dapm_force_enable_pin(), which bypasses dapm_suspend_check() in
+D3hot and writes to an already-suspended codec.
 
-Acquiring and releasing these descriptors in cht_rt5677_codec_init() and
-cht_rt5677_codec_exit(), or adding a DL_FLAG_AUTOREMOVE_CONSUMER device
-link to codec_dev, would keep their lifetimes aligned.
+ts3a227e_recover() also checks ts3a227e_card_ready() without card PM
+synchronization before calling ts3a227e_jack_report() instead of
+snd_soc_jack_release_buttons().
+
+[ ... ]
+
+> +static int ts3a227e_process_events(struct ts3a227e *ts, bool work, bool =
+*handled)
+> +{
+> +	unsigned int events, keys, acc, i;
+> +	bool changed;
+>  	int ret;
+> =20
+> +	/* Do not poll read-to-clear latches while waiting for the card. */
+> +	if (work && !ts3a227e_card_ready(ts))
+> +		goto wait_card;
+> +
+> +	ret =3D regmap_read(ts->regmap, TS3A227E_REG_INTERRUPT, &events);
+>  	if (ret) {
+> -		dev_err(dev, "failed to clear key interrupt ret=3D%d\n", ret);
+> -		return IRQ_NONE;
+> +		/*
+> +		 * A failed read can clear an event. Do not replenish retries
+> +		 * on each retrigger of the same asserted level interrupt.
+> +		 */
+> +		if (!work && !ts->latch_failed && ts->retries =3D=3D 3)
+> +			ts->retries =3D 0;
+> +		ts->latch_failed =3D true;
+> +		return ret;
+>  	}
+
+[Severity: Medium]
+Can a stale ts->latch_failed block retry budget replenishment on a later
+hardware interrupt?
+
+ts->latch_failed is set on any failed TS3A227E_REG_INTERRUPT read,
+including worker retries, and is only cleared when that read succeeds.  If
+recovery exhausts all three retries on that read, ts->retries stays 3 and
+ts->latch_failed stays true after INTB has deasserted.
+
+When a later jack event fires ts3a227e_interrupt() and its first
+TS3A227E_REG_INTERRUPT read fails transiently, !ts->latch_failed is false,
+so ts->retries is not reset and ts3a227e_recover() schedules zero retries.
+If that failed read cleared the hardware latch, the new event is lost.
+
+[ ... ]
+
+> +static void ts3a227e_key_work(struct work_struct *work)
+> +{
+> +	struct ts3a227e *ts =3D container_of(work, struct ts3a227e, key_work.wo=
+rk);
+> +	bool handled;
+> +	int ret;
+> +
+> +	guard(mutex)(&ts->lock);
+> +	/* A newer IRQ can replace a timer while this worker waits for the lock=
+. */
+> +	if (delayed_work_pending(&ts->key_work))
+> +		return;
+> +	ts->retry_queued =3D false;
+> +	if (!ts->online || !ts->jack || ts->suspended ||
+> +	    ts->phase =3D=3D TS3A227E_IDLE || ts->phase =3D=3D TS3A227E_ARMED)
+> +		return;
+> +
+> +	if (ts->phase =3D=3D TS3A227E_RETRY) {
+> +		if (ts->retries >=3D 3)
+> +			return;
+> +		ts->retries++;
+> +	}
+> +
+> +	ret =3D ts3a227e_process_events(ts, true, &handled);
+> +	if (ret)
+> +		ts3a227e_recover(ts, ret);
+> +}
+
+[Severity: Medium]
+Does ts3a227e_key_work() charge ts->retries even when no register I/O is
+attempted?
+
+If a TS3A227E_RETRY work item runs while the card is not yet bound or has
+left SNDRV_CTL_POWER_D0, ts3a227e_key_work() increments ts->retries before
+ts3a227e_process_events() checks ts3a227e_card_ready() and jumps to
+wait_card without performing any I/O.
+
+When ts->retries is already 2, this consumes the last retry slot.  If the
+first real recovery read once the card returns to D0 fails transiently,
+ts3a227e_recover() sees ts->retries =3D=3D 3 and schedules no further retri=
+es,
+leaving jack state stale.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224235131.6072=
-67-1-mauriziocasciano7@gmail.com?part=3D9
+67-1-mauriziocasciano7@gmail.com?part=3D3
