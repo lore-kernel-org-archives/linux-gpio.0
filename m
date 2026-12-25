@@ -1,57 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798171824;
-	b=pEnfBaxTIUcGkbsspMxbxad6TAWK/Ix/7uvgMfsnd4Q7uXApK4xfTdfd0n7L4RoK9dsH
-	 HaarIke7kbDWJT+vy5BQ1uvng1p2Sn7DrGwohF+k1tiM6s3s0B6UCSM6hsMOl5Fy6qB39
-	 DzWHlsh+OqEdUS/xsIVKEIy57US9S+oml0Q6rQ3D6jBoLxUM6Ydh/M9tFoPTkW+IMswAv
-	 tgB/Z1KebiarcXpcGLVCHZo2kMpAlmc/6IJdcpC13yGgdvNfsfZCfwzVOZDd7X+hqTtIx
-	 B1XXlOXUeW+/2q4p4G0lo/Pq4IU/QIVMmnF0oUCwJa8+6vHP/itEP6Het7BSgx062RA==
+	t=1798178227;
+	b=O7HGaLVEptT4o3i8nfILQGMj5YRksBK8dYndpYew0XwMZSBnh5GCAitixWUVcbmFhNF2
+	 xe2ArjTrSZiE3g6bVAMH8nIXKXiy3EclTfiT0LZoCL36S6XuR5Y44CMonWyKilx+rVhs7
+	 9n5t3JGL3qpweJnkELcou6fvAptCWibkYoM3u4D9oiodNoIKJId/Py7IuQNTblaiI9HZg
+	 NHors5TZ5lwGteTozstpTNvh+gN94SAB/RuDq+36CK83W/fEMSd9CjUw/qYekQDVIvpcS
+	 EhLppOPmYlJRYSJZHdFgi37XEuZUPO7tPU3NQ5NvhiwEqyqAkcUAKYl+eXFQq4QZfaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798171824;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=dPsZ046sJtkLW/49SNH1ftXCPr9xR0jhJN/rFATHnek=;
-	b=cZL4CuGdSJGCWoDspg2exM/XFXZBaUt1ClRFO8A+3OkgQWpHbcE9vb23YsEg8n9cvkkp
-	 86HeH5HFPqhdf/Zb/J3RKc4bWEORWkEv3f7F1Ljc9ORqBC7UedglrdL72FlUf9aV3zyFg
-	 3+6lIX+qDLhyZ576PG+nW3Ja86pvC/iYtwRuV1rV+WSOGz7zkPJ9VWRjkiZo82LcGpg3j
-	 SHl3FyVHtj4dbQvcH7K1vO4aTJ+KmM5qZya4DmurcJa9oRR/t0o0DoNt3nEi3OBpJ4Q/o
-	 1r/ADF4DmkhsXJw5GCooR3b9c43j/r0oOKQyMd/Nxk4VX5YfHCes7MQu5LBdbYJmn7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798178227;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=2YuV4T/S3ymqyisSXL7/GUMd9DPx0O2/8OTjV7s6UKc=;
+	b=4S5wNpI+sVvmxZt5MGHBPtZCSDYKrG5gdP5C/XK9rWRCWrIiCf/xboyEr34ucfkASfYj
+	 NWzPDkT6njF0Kv0Jr2YPYrmSzC8n+Mau9lNUVI33pKGLLrY+/Z3gYmq3KcsKqqzs/IxSR
+	 c9qVBwLJvXeqqAApFhTcUlVjW2pPj3v76YYo5VG7CoAOep5K2UzJmTtYKBG4VSZo/D+TS
+	 TzvM/oBb6XPRcvWPbhkrZ1cr4HzN2zOwcD4PLnzPBWYyx4Q106bvP0B+4ElSlY4gQIYAd
+	 fLleIldnU9cVCdmQtzD6hRPQBaoErwWYaluigcgGGQpcGl1ue95Yiz8vSQH5C3SaUpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fhraQuS+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=floating-gate.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.215.181
+Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E122A606A31A;
-	Fri, 25 Dec 2026 04:10:23 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fhraQuS+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6934A1F000D9;
-	Fri, 25 Dec 2026 04:10:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798171823;
-	bh=dPsZ046sJtkLW/49SNH1ftXCPr9xR0jhJN/rFATHnek=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fhraQuS+RVpXT06EsVaMpJ0sMni1jEoJvh1sZcXFo7CHH6xKj9fbrNsMIYoFwSifF
-	 PFUvS50DC2SgV5z9y2EjXZAs/4NRg/3xtppfdHi2gyJLbElYchnCty6RyKXnL4AwTH
-	 Ocyth1XAESqX+42jgn8HviClD/pAtjmRMoGFQ20TVAlDSBDlhYluxGSYBzwoRDNLPl
-	 ntpxlEs3gRK8VjUEAcj4MfCMSxF8tqPtaluDtxmrgk5WjQpr+nC7K5jUQ8F+N3GXnC
-	 a/OMfSd4+eIS2UGwaU/0IwHh5ibW9pVxz9RfnULtuT07luAgtB2ZLC96fz9b8okaAY
-	 J4zJuh1j2eIvQ==
-Message-ID: <sashiko-outbox-287879@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 03/10] ASoC: ts3a227e: Recover jack state after
- failed register reads
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Maurizio Casciano" <mauriziocasciano7@gmail.com>, linux-sound@vger.kernel.org
-Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261225024641.786815-4-mauriziocasciano7@gmail.com>
-References: <20261225024641.786815-1-mauriziocasciano7@gmail.com>
- <20261225024641.786815-4-mauriziocasciano7@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 819B0606A31F
+	for <linux-gpio@vger.kernel.org>; Fri, 25 Dec 2026 05:57:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 819B0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=floating-gate.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-ce1b324c772so1983610a12.2
+        for <linux-gpio@vger.kernel.org>; Thu, 24 Dec 2026 21:57:07 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798178227; x=1798783027;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=2YuV4T/S3ymqyisSXL7/GUMd9DPx0O2/8OTjV7s6UKc=;
+        b=EMpNWTILoCLGBvU0FQEwrWmFiB7ATZVL0mweX89IwUytpRgwvV9NA0H6RZMlRBH8H/
+         kea1RcAZ4gfsZwGpM4BB5R1Tg3BL7JFZBubHH+SP8jd2qOtCkv25kAdVKqx6Vz9wQfkU
+         zmAGN0ClX6YGa0MoeIy0wp/yd/x4q3qkezYmAV0Zq7ip+MWKvu/z3F+NCuX3K2HcqtQB
+         cs2hOAgpoGXXNEARkQuGcRToH6SLdPl7JsA6ClZW2WC13UMAbc55aGyEl5ResOUOIwyr
+         l6NWlaiNhSej9ageF/rufmzurzz1b3aAiJD8bkhwn+84OHVtPR/XUMZwkQWpysLNg0QH
+         t47g==
+X-Forwarded-Encrypted: i=1; AL+hErGGf/jjCu6GAmUHXMqKfIT9EgVct5xhGKTvxrYATxqY2LBRib1Hltm1bmQdUYApo95XvKRarhAxamHV@vger.kernel.org
+X-Gm-Message-State: AB4q+uHNW6iRrnpMo4/WKvLAYXlGFf5PVruy5jKEA3WvU37nO4V7aTtJ
+	AIhH/TEWr+0Q4mr4EJW4+M4G8YdJWUzwZqhn3mdHffeRjAIu+rZUJScKKEFwOJWk
+X-Gm-Gg: AZFdTZfq3sstwMcqD5Yg2nmYb9pfx1tt8sPHM/T9xU5F9EjwsZKKE6poijbv+nuynuw
+	pyUmzxqRdeaoffm2rmEMbP7FEjfr6Iy5mfuEfivHphg1oNZTTuh13kPG8MKTC0HeNEGf5N5t7JQ
+	HDBC75SKejJnw5KM7NPWiJzN3f0HennWCpr0TBVMJuNZNn0kLbS/n9grrAnD+ssA/Kt1vuzmL6V
+	gVJ7I0K0QOJ8SevC35Ozb9hpZzhkb/go9TAtPo5TZnMyxMJKODfiA/ZYZDJIHbpZyjdHCgvqh2h
+	OCO8/XIFfiIK8m884Wb79iLmRmP7TYr5UhTeTMe4rAz4VcgblGt2gMvT1bkHwb1R67uIOMu+745
+	AXW+KW5gGDSNzkcJ1Ux8IMFW92mxZGniKy45X+ulVMYbyk+KSTAlSl8YQTSZ1PTkR6PyW+SXD0G
+	K23jCFrLYB6oYucDLrT0c8CILMp4s0Uq7SOZgBCkfX/VS/9sopgwcEoTW9wmxeqB++4yT0tjgsO
+	bBl1sKbg/k7noKWTH7Gnm9q+I7m06dpheaNwiBHpbXQXsdrsJYtPKlBq2bTrTILIBjTcw63h87J
+	9qzsNJSTrltF/T62ZfUBYYUHJ8CysotQevoWFV4/x+8XB1hHbCftRWmQ34Fq5Hp4feAYC9SHdvX
+	Gkye16UiDtG58sfE=
+X-Received: by 2002:a17:90b:5543:b0:3bb:8a5a:f7dd with SMTP id 98e67ed59e1d1-3bbbbbcb68fmr8875883a91.64.1798178226650;
+        Thu, 24 Dec 2026 21:57:06 -0800 (PST)
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com. [74.125.82.54])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb8c08bab0sm13698339a91.3.2026.12.24.21.57.05
+        for <linux-gpio@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 24 Dec 2026 21:57:05 -0800 (PST)
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so4709364c88.1
+        for <linux-gpio@vger.kernel.org>; Thu, 24 Dec 2026 21:57:05 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGSg+l+RcqrN1IRy/w5CX3MmwKDhI3kqlj7L+zOYvUGOZxUoAuXgEVv0Zx4rlUUagnN6WnHgL31ul37@vger.kernel.org
+X-Received: by 2002:a05:7023:e4a:20b0:1b6:1ed4:a15 with SMTP id
+ a92af1059eb24-1c9b731b864mr10088257c88.15.1798178224800; Thu, 24 Dec 2026
+ 21:57:04 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -61,104 +81,70 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 04:10:23 +0000
+From: =?UTF-8?B?5LuK5LqV5a+b5aSn?= <kimai@floating-gate.com>
+Date: Fri, 25 Dec 2026 14:56:53 +0900
+X-Gmail-Original-Message-ID: <CAANDXbVamja++QricUuL7fNHOD-D94rSNts_WhssHwABtrNMow@mail.gmail.com>
+X-Gm-Features: Aa3M54ovFNezdjqZcK4jfK-BDWplrc1s6KOSrLtgrZtjr5fnqEVUDjt1GhPrICU
+Message-ID: <CAANDXbVamja++QricUuL7fNHOD-D94rSNts_WhssHwABtrNMow@mail.gmail.com>
+Subject: [REGRESSION] Linux 7.3.11 boot failure on Radxa Cubie A5E due to
+ missing pinctrl fix
+To: stable@vger.kernel.org
+Cc: gregkh@linuxfoundation.org, regressions@lists.linux.dev, 
+	linux-sunxi@lists.linux.dev, linux-gpio@vger.kernel.org, pmazzini@gmail.com, 
+	linusw@kernel.org, sashal@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ASoC: ts3a227e: ts3a227e_process_events() leaves retries
-  charged on D0 loss
---
+Hi,
 
-commit 76251deb1ed3be8dfe2462dc5dd109b4425c7e96
-Author: Maurizio Casciano <mauriziocasciano7@gmail.com>
+I have confirmed a regression in Linux 7.3.11 on the Radxa Cubie A5E
+(Allwinner A527).
 
-ASoC: ts3a227e: Recover jack state after failed register reads
+Test results using the same board and USB root filesystem:
 
-This commit adds serialized retry and card-readiness recovery for
-ts3a227e jack and button events after register I/O failures, and ties
-jack reporting lifetime to ALSA device callbacks and system PM.
+  * Vanilla Linux 7.3.10: boots successfully, SSH accessible.
 
-> diff --git a/sound/soc/codecs/ts3a227e.c b/sound/soc/codecs/ts3a227e.c
-> index dfd16ac19469f..44e82ae7c656b 100644
-> --- a/sound/soc/codecs/ts3a227e.c
-> +++ b/sound/soc/codecs/ts3a227e.c
+  * Vanilla Linux 7.3.11: fails to boot successfully.
 
-[ ... ]
+  * Linux 7.3.11 with e7876aaca263 reverted: boots successfully, SSH accessible.
 
-> @@ -166,67 +244,369 @@ static void ts3a227e_jack_report(struct ts3a227e *=
-ts3a227e)
+All three builds used the official kernel.org source tarballs and
+equivalent kernel configurations. No additional kernel source patches
+or out-of-tree modules were used, except for the revert in the third
+test.
 
-[ ... ]
+With vanilla 7.3.11, the LED heartbeat was observed on the first
+attempt but not on the second. The USB root partition remained
+byte-for-byte identical to the original image after both attempts,
+with no persistent boot logs. As UART is unavailable on my board, I
+could not determine the exact failure stage.
 
-> +static int ts3a227e_process_events(struct ts3a227e *ts, bool work, bool =
-*handled)
->  {
-> -	bool plugged, mic_present;
-> +	unsigned int events, keys, acc, i;
-> +	bool changed;
-> +	int ret;
-> +
-> +	/* Do not poll read-to-clear latches while waiting for the card. */
-> +	if (work && !ts3a227e_card_ready(ts))
-> +		goto wait_card;
-> +
-> +	/* Waiting for the card must not consume an I/O retry. */
-> +	if (work && ts->phase =3D=3D TS3A227E_RETRY) {
-> +		if (ts->retries >=3D 3)
-> +			return 0;
-> +		ts->retries++;
-> +	}
-> =20
-> -	plugged =3D !!(acc_reg & JACK_INSERTED);
-> -	mic_present =3D plugged && !!(acc_reg & EITHER_MIC_MASK);
-> +	ret =3D regmap_read(ts->regmap, TS3A227E_REG_INTERRUPT, &events);
-> +	if (ret)
-> +		return ret;
-> +
-> +	changed =3D events & (DETECTION_COMPLETE_EVENT | INS_REM_EVENT);
-> +	*handled =3D changed;
-> +	if (changed)
-> +		ts->retries =3D 0;
-> +
-> +	ret =3D regmap_read(ts->regmap, TS3A227E_REG_KP_INTERRUPT, &keys);
-> +	if (ret)
-> +		return ret;
-> =20
-> -	ts3a227e->plugged =3D plugged;
-> +	*handled =3D true;
-> +	if (!ts->online || !ts->jack)
-> +		return 0;
-> =20
-> -	if (mic_present !=3D ts3a227e->mic_present) {
-> -		ts3a227e->mic_present =3D mic_present;
-> -		ts3a227e->buttons_held =3D 0;
-> -		if (mic_present) {
-> -			/* Enable key press detection. */
-> -			regmap_update_bits(ts3a227e->regmap,
-> -					   TS3A227E_REG_SETTING_2,
-> -					   KP_ENABLE, KP_ENABLE);
-> -		}
-> +	if (!ts3a227e_card_ready(ts))
-> +		goto wait_card;
+The culprit is:
 
-[Severity: Medium]
-Should this post-read !ts3a227e_card_ready() path reset ts->retries to 0
-before jumping to wait_card?
+e7876aaca263bc59982821b2c60f5239976888e5
+("arm64: dts: allwinner: a523: drop the PA GPIO interrupt")
 
-When ts3a227e_key_work() runs its final retry, it increments ts->retries to
-3 before reading the interrupt latches.  If both reads succeed with
-changed =3D=3D false and the card leaves SNDRV_CTL_POWER_D0 while they slee=
-p,
-jumping to wait_card leaves ts->retries exhausted at 3.
+This commit depends on the following upstream driver fix, which
+appears to be missing from 7.3.y:
 
-If the card returns to D0 without ts3a227e_resume() (for example after an
-aborted suspend) and the resample hits an I2C error, ts3a227e_recover()
-schedules no retry because ts->retries < 3 is false.  Jack state then stays
-stale until the next hardware interrupt or suspend/resume cycle.
+c91d61f68440579b3cf7d802e939217c336ac938
+("pinctrl: sunxi: dt: number the IRQ banks from the first one that has IRQs")
 
-Resetting ts->retries =3D 0 here would match the sibling D0-loss path in
-ts3a227e_jack_report().
+Removing the PA interrupt entry without the corresponding pinctrl
+driver changes leaves the IRQ bank numbering inconsistent.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225024641.7868=
-15-1-mauriziocasciano7@gmail.com?part=3D3
+This backport dependency was also raised during the original patch review:
+https://patchwork.armbian.eu/project/patchwork/patch/20261210152926.355111-4-pmazzini@gmail.com/
+
+Detailed test results, kernel configurations, build audits, and boot
+logs are available here:
+https://github.com/canta-9142/cubie-a5e_7-3-11_regression-test/blob/main/RESULTS.md
+
+Reproducible NixOS test configurations are available in the same repository.
+
+Could e7876aaca263 be reverted in 7.3.y until the corresponding
+pinctrl fix can be backported?
+
+#regzbot introduced: e7876aaca263bc59982821b2c60f5239976888e5
+
+Thanks,
+Kanta Imai
