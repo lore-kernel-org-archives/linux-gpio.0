@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798157955;
-	b=PTXPUeSCcJdH2TO7LKaeC4My5tECu5WILswNFc48JntWTrWTvkRix6H0L7A7HyCuupYS
-	 shwm2LXrpkTUthcvVs0ajl687VHFFGN5gwykXad338qfuIGODGNRgcI+FZBXE7ODcP2tH
-	 cIPzNOZc1WvsjER8ia2Qg7VvKKJwQKDghe2Yr/BIoSycuhlXRNBPpKOMMC5lVQ5o5zl3x
-	 7i36pPhcqr/ZJ1PigNK4nwAzHA0o3uQ1DQqNneNhPywH3yO224keYk5CV6gGG0GZoEe8Q
-	 DaYGyVFjiM7guPyf9L065eYPwXhkp+noABLBYTLMH42pl2ZLsll6meh87nHFTZlblAw==
+	t=1798158038;
+	b=CmNdZOMqJH5R1LqcZNIN/AHHeGMY2bk+GmeNT2lsGhcnYOInCiXIjTFfIVfXjbjvwqKv
+	 14dB/Q70NT4z2qh8Z7IroMy/aQxTlmLxt+5i8usoQS0L6jEz+jKkGThLk99p3+PSIHw8i
+	 C8cbgpRxi4U+lmZeCp/GPfYyOBjIAdYFxv1MpA8EJNRm+3tTAx3yIBFA4HOHMo5JATs3F
+	 Y22zp/i0qYRZO7JoB4qZsjtMiLYjA4WYqmFy+9tYAksUlT8i0BLD0yaOi6FtAJerb8Eoz
+	 m2jA6aldZHJKwJN0CcLWzFNjCnl1l8llF5npqABj/B+zijMvx66fSv8XsV7TrwPQbmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798157955;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798158038;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=QhlBQzYH/EVOuvEqn9RApjm6r/Lcn4FFt5wN3bgAQVc=;
-	b=Rp4tJmDrofC26IAm88GHxDuEzHtd0E4aA+LAAr9t/f+Y4vxqD+j2FH069NNqNufvZBY5
-	 mJCtw9hPKul5hT7kLhHRqfVyFLEZW42FBnlBDf4tWsSqQ8Y2mQFoKaKCLJdMKHe4baS7o
-	 3A/yxanT9xZnSp2TnwhS07LRSs0li4ycOTIjldKBUoO1RbA56Su4oGdCTqBQjV4KXmuRn
-	 1P2KjRO4hk2oVZd9i17ZdabB49M5sb3TEnYh4RAToMsqxhLEx6rjQXoHC0ImbMHbfo7XD
-	 +Z0+Q3JhS6al1Jv6MEVantce10Sx+s47br5v0VE0iRqP3iimarow84vqstWPjE7ZK8w==
+	bh=AE7jl+32NvKNEwGJDG+uaFb1aOdG5AwJsBGeCuUlIDs=;
+	b=dcCdCsjBTZJctJVC5iceQ66jJLoL1U3NqTJdTYoZ4RRAvkTpWT2spo7ukAjPNDQGRLyy
+	 jhawgj19+3hkkhNQlCl0RlM3u9C0k/n9iLs953t1IYG2aLcCIQVrbUhovFsPxBpzJGXQf
+	 fBaXaChNBGyG1nUL3syV39q36M1rmjFRGW9e/jkbiXCY8KKt90PHFxn649r4vW32sukAt
+	 soEXt6gGcAAfosqHLC9NbKBur6kd3IzMrmH/ARK8jPJBcRJdu8dJ1ZXp6gjMemSsypTuQ
+	 /dhLuTWhk1NV541YrUH4R6Xr1L1pj8N7ek5H+Iw9FavIRlQVO+MYy2Ema/duCmC/Y5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mzk0eJ0Z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lcgTMF13;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E05B1606A31A;
-	Fri, 25 Dec 2026 00:19:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7953606A31F;
+	Fri, 25 Dec 2026 00:20:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mzk0eJ0Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C3F61F000DA;
-	Fri, 25 Dec 2026 00:19:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lcgTMF13
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 643E01F000DB;
+	Fri, 25 Dec 2026 00:20:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798157954;
-	bh=QhlBQzYH/EVOuvEqn9RApjm6r/Lcn4FFt5wN3bgAQVc=;
+	s=k20260515; t=1798158037;
+	bh=AE7jl+32NvKNEwGJDG+uaFb1aOdG5AwJsBGeCuUlIDs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mzk0eJ0Z0JFp6J5rsKa+XobpnIHiQw+zMeaNuhkHbO2y/qZsXpgYni0Qhanz8cl/c
-	 Df0ByzAd/PGrqRwOLlGHfKLy/2hAf6af6tZ4x89QRRCjMqhFxS7jufAtZfY2qkbSER
-	 TdA2SKHGSL4Ri0oEghpvxL8RuNcmah2u6aMDgbXAL40my4wacLDdTWvMVSu6mSUXVK
-	 /EMtYX/0rLfiYcynp4Ji+q/UB0EHdLhFK3Tz8kRyrWCKrYiLNY4PrMXWVP37sMlS7Y
-	 5aKYSy2fmStpNgOwBJPu3XnQdplMD6EXDsT8o9VKnFMUpa+gkj7VPsr9cHIKKnnxQt
-	 uTqX71DvfTjjA==
-Message-ID: <sashiko-outbox-287777@kernel.org>
+	b=lcgTMF13H4V26kUZRYTGBcL0Osq0uCK26+5pL2EdCC931t06U/Kd0uokOGtCA/zJ4
+	 kA0DraYx63xEXEwwOqzwV3XgP4aZh6x4Dczzb43nwhZj3yO1pA5np4PJkNmYX/2Kz0
+	 /N7uLHZYZeLxo+rXWhxOpbxZfSLtMGXR/eC0h4xNIJLdPSV0qIpDZF1i33cav3llmM
+	 1KNTunCJicAUhyHb32l2u/CyY04BsUpruz65PytA0FUgM4Q9NQ2nfjd6h2pPIhsX/R
+	 T6PZMYiitsOGkLU7mjB4wjSDxu0MEQ2G+791N4BvZdK1/aNHWZkcBsXHmePsNUIc5d
+	 YQII93qq62Tdg==
+Message-ID: <sashiko-outbox-287780@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 07/10] ASoC: rt5677: Provide a bias path for headset
- buttons
+Subject: Re: [PATCH v6 09/10] ASoC: Intel: cht_rt5677: Resolve board GPIOs
+ without codec reprobe
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Maurizio Casciano" <mauriziocasciano7@gmail.com>, linux-sound@vger.kernel.org
 Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261224235131.607267-8-mauriziocasciano7@gmail.com>
+In-Reply-To: <20261224235131.607267-10-mauriziocasciano7@gmail.com>
 References: <20261224235131.607267-1-mauriziocasciano7@gmail.com>
- <20261224235131.607267-8-mauriziocasciano7@gmail.com>
+ <20261224235131.607267-10-mauriziocasciano7@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
@@ -61,126 +61,89 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 00:19:13 +0000
+Date: Fri, 25 Dec 2026 00:20:36 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ASoC: rt5677: unchecked PWR_CORE write wedges
-  rt5677_check_headset_bias()
-- [Medium] ASoC: rt5677: TOCTOU race between suspend/resume and
-  dsp_mode_lock paths
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ASoC: Intel: cht_rt5677: codec GPIOs outlive rt5677 unbind
+  and fail on rebind
 --
 
-commit fb9224b0b07667236701b51b3920fdf4022a7d53
+commit 713edd53155d24fa5726e6f72f3558e0d052ce24
 Author: Maurizio Casciano <mauriziocasciano7@gmail.com>
 
-ASoC: rt5677: Provide a bias path for headset buttons
+ASoC: Intel: cht_rt5677: Resolve board GPIOs without codec reprobe
 
-This commit adds an optional DAPM path and helper APIs so a machine driver
-can keep MICBIAS1 powered for headset button detection without an active
-audio stream, and serializes VREF settling and bias checks with DSP mode
-transitions.
+This commit moves the Yoga Book external speaker GPIO mapping into the
+rt5677 codec driver and resolves the remaining two RT5677 board GPIOs in
+cht_rt5677 via a temporary private software node during probe.
 
-> diff --git a/sound/soc/codecs/rt5677.c b/sound/soc/codecs/rt5677.c
-> index 4f13f401f506e..4cd71cd31ecee 100644
-> --- a/sound/soc/codecs/rt5677.c
-> +++ b/sound/soc/codecs/rt5677.c
+Link: https://lore.kernel.org/platform-driver-x86/apLZF6b3F39z6bUc@google.c=
+om/
 
-[ ... ]
-
-> @@ -2731,31 +2733,214 @@ static int rt5677_if2_adc_tdm_event(struct snd_s=
-oc_dapm_widget *w,
+> diff --git a/sound/soc/intel/boards/cht_rt5677.c b/sound/soc/intel/boards=
+/cht_rt5677.c
+> index 4dbde8d778b0e..7bd015d916e83 100644
+> --- a/sound/soc/intel/boards/cht_rt5677.c
+> +++ b/sound/soc/intel/boards/cht_rt5677.c
 
 [ ... ]
 
-> +static int rt5677_finish_vref(struct rt5677_priv *rt5677)
-> +{
-> +	unsigned int mask =3D RT5677_PWR_FV1 | RT5677_PWR_FV2;
-> +	int ret;
-> +
-> +	if (rt5677->is_vref_slow)
-> +		return 0;
-> +
-> +	guard(mutex)(&rt5677->dsp_mode_lock);
-> +	if (READ_ONCE(rt5677->cache_restore_pending))
-> +		return -EBUSY;
-> +
-> +	usleep_range(20000, 21000);
-> +	ret =3D regmap_write_bits(rt5677->regmap, RT5677_PWR_ANLG1, mask, mask);
-> +	if (!ret)
-> +		rt5677->is_vref_slow =3D true;
-> +
-> +	return ret;
-> +}
+> +static int cht_rt5677_get_gpios(struct device *dev, struct device *codec=
+_dev,
+> +				struct cht_rt5677_private *ctx)
+
+[ ... ]
+
+> +	ctx->gpio_spk_en2 =3D devm_fwnode_gpiod_get(dev, node, "speaker-enable2=
+",
+> +						  GPIOD_OUT_LOW, "speaker-enable2");
+> +	if (!IS_ERR(ctx->gpio_spk_en2))
+> +		ctx->gpio_hp_en =3D devm_fwnode_gpiod_get(dev, node, "headphone-enable=
+",
+> +							GPIOD_OUT_LOW, "headphone-enable");
+
+[ ... ]
+
+> @@ -671,39 +678,16 @@ static int snd_cht_rt5677_probe(struct platform_dev=
+ice *pdev)
+
+[ ... ]
+
+> +	/* Keep the codec's ACPI mappings installed throughout lookup. */
+> +	scoped_guard(device, codec_dev) {
+> +		if (!device_is_bound(codec_dev))
+> +			ret =3D -EPROBE_DEFER;
+> +		else
+> +			ret =3D cht_rt5677_get_gpios(dev, codec_dev, ctx);
+>  	}
+
+[ ... ]
+
+>  	put_device(codec_dev);
 
 [Severity: Medium]
-Can rt5677_suspend() power off and reset the codec after
-cache_restore_pending is checked here?
+Can ctx->gpio_spk_en2 and ctx->gpio_hp_en outlive an rt5677 unbind and
+fail permanently after rebind?
 
-snd_soc_suspend() releases card->dapm_mutex before calling rt5677_suspend(),
-and rt5677_suspend() enables cache-only mode and powers off the codec witho=
-ut
-taking dsp_mode_lock:
+cht_rt5677_get_gpios() binds cleanup of these RT5677-provided descriptors
+to the cht-rt5677 platform device dev, and snd_cht_rt5677_probe() drops
+codec_dev without a managed device link.  ASoC only adds a
+DL_FLAG_STATELESS link, so unbinding rt5677 does not release dev's devres.
 
-CPU0                                  CPU1
-----                                  ----
-rt5677_finish_vref()
-  mutex_lock(&dsp_mode_lock)
-  cache_restore_pending =3D=3D false
-  usleep_range(20000, 21000)
-                                      snd_soc_suspend()
-                                        rt5677_suspend()
-                                          cache_restore_pending =3D true
-                                          regcache_cache_only(..., true)
-                                          pow_ldo2 =3D 0; reset_pin =3D 1
-  regmap_write_bits(...) =3D=3D 0
-  is_vref_slow =3D true                 <-- codec is powered off in reset
+When rt5677 unbinds, gpiochip_remove() numbs the old gpio_device while
+cht-rt5677 still holds both descriptors, pinning snd-soc-rt5677's module
+refcount.  When rt5677 rebinds, snd_soc_card_rebind() re-instantiates the
+card without re-running snd_cht_rt5677_probe().
 
-In cache-only mode, regmap_write_bits() succeeds into the software cache
-without touching hardware, leaving is_vref_slow set and letting DAPM advance
-to SND_SOC_BIAS_ON while the codec is powered off.
+The stale descriptors then point at the dead gpio_device, so
+cht_rt5677_spk_event() and cht_rt5677_hp_event() fail with -ENODEV until
+cht-rt5677 is manually rebound.
 
-The same unlocked window exists in rt5677_check_headset_bias() (where
-regmap_physical issues uncached I2C reads against the powered-off codec),
-rt5677_set_bias_level(), and rt5677_resume().  Serializing rt5677_suspend()
-and rt5677_resume() with dsp_mode_lock would close the race.
-
-[ ... ]
-
-> @@ -4663,13 +4855,10 @@ static int rt5677_set_bias_level(struct snd_soc_c=
-omponent *component,
->  			regmap_update_bits(rt5677->regmap,
->  				RT5677_PR_BASE + RT5677_BIAS_CUR4,
->  				0x0f00, 0x0f00);
-> -			regmap_update_bits(rt5677->regmap, RT5677_PWR_ANLG1,
-> -				RT5677_PWR_FV1 | RT5677_PWR_FV2 |
-> -				RT5677_PWR_VREF1 | RT5677_PWR_MB |
-> -				RT5677_PWR_BG | RT5677_PWR_VREF2,
-> -				RT5677_PWR_VREF1 | RT5677_PWR_MB |
-> -				RT5677_PWR_BG | RT5677_PWR_VREF2);
->  			rt5677->is_vref_slow =3D false;
-> +			ret =3D rt5677_start_vref(rt5677);
-> +			if (ret)
-> +				return ret;
->  			regmap_update_bits(rt5677->regmap, RT5677_PWR_ANLG2,
->  				RT5677_PWR_CORE, RT5677_PWR_CORE);
->  			regmap_update_bits(rt5677->regmap, RT5677_DIG_MISC,
-
-[Severity: Medium]
-Does ignoring the return value of the RT5677_PWR_CORE write leave
-rt5677_check_headset_bias() stuck returning -EAGAIN?
-
-RT5677_PWR_ANLG2 is volatile, so a transient I2C error here fails silently
-and DAPM still advances bias_level to SND_SOC_BIAS_ON with RT5677_PWR_CORE
-cleared in hardware.
-
-Once bias_level reaches SND_SOC_BIAS_ON, rt5677_check_headset_bias() skips
-snd_soc_dapm_sync_unlocked(), and when it finds RT5677_PWR_CORE clear it
-returns -EAGAIN even when repair is true.  Headset button detection then
-stays wedged until all active codec paths drop back to STANDBY or OFF.
-Propagating the error here, or repairing RT5677_PWR_CORE in
-rt5677_check_headset_bias(), would avoid this.
+Acquiring and releasing these descriptors in cht_rt5677_codec_init() and
+cht_rt5677_codec_exit(), or adding a DL_FLAG_AUTOREMOVE_CONSUMER device
+link to codec_dev, would keep their lifetimes aligned.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224235131.6072=
-67-1-mauriziocasciano7@gmail.com?part=3D7
+67-1-mauriziocasciano7@gmail.com?part=3D9
