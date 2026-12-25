@@ -1,66 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.252
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.202
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798163245;
-	b=4g5yRNiOyE42DshMMvTibwsu6vc2sNn0908nqKpJgW5Z8r+8lIKqH8lua/CLgIQZ1WyA
-	 UvkNdNKzuA0NWrP4XHd9IDXQWLO2S6I5IdvpnTjnehs2rDcleh4pxXED4ZJrUEC6NS9mB
-	 HNXFSm7gaclwPGNVdeX7U4vMQI7tp8XtXezKfT3oPjgVTMO4U8CE/1tgVJFiZU9thCuQ4
-	 fTV1rzZutiLWuLcSEQtsKEUMrxSm5cTX05MQEcw/Pc+OKDEWkiD/4tvUIm7MenoQEK9sC
-	 FcDGV6LcGEP5NJDEBpnO3WJjGqbythgfWcL7cgAwPmBLHOdl+Xhr5x4s8Vwn3lA3Qdw==
+	t=1798163252;
+	b=ZXMl/uFcmliCOy/l+MiyJ7Rko+YohiHZnmXZL71LeViiAuPBL9NDUZ1uX8X4ZbztkUus
+	 e3FO986fzDApoT4cyBJMbbfNlwzz8AqT5Rswls3G3ZFtbBfUXJ02S9AVrtpL23/2kIBoL
+	 oh2iVkYDc9X+rt2NP7LdORmdJh1dNfrf2uBDLJNh5w6DajiN1qUnJzegdOpRLsSdgo2cu
+	 2OqzsOsT4B/IwBtgpUtgMotp6TAJ9GHv3J/IfLx843mQjgToXHXz42TTLTrpm1VcJm8Ii
+	 speTu63Ob9GY0iJdx0ZWCri/Z1tnhz9ny/2B+mOolI5THbRT2JnLmGkCs+tmgxuc9Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798163245;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798163252;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=PM5iZNDibK768R0C/HvEDcDyi2yC3HC7Mikf7+bxOjI=;
-	b=DL8jCzMmag0ZX24j3dxRvJIRljupHUp9OL0NNN5x6jyNoEdA4Y4epNatF1WYrYJMJVYO
-	 DPu7oty0ZvwIblNt1rbdS+OyQXCOPOHnRyogJVDOT30XefjzX6baNuwuwzd+GNyYv+NEC
-	 /lGwr9gw4z0bFU+l/WkivBUzxQw5SfV0eQ6XZdtQ2ouLG4Goys0uvafv5xnop0jGJZHH+
-	 gwvpufderKzmrfGhS5zk01b1JKhmpPgComcSDUN1k1C+n+BmOIYijJxZU7PWTBNef2eV9
-	 sVHFPkxM2haglHSdyxMPLzqMOjB1o+hwdD8gNCpCH4s6hFpbOiN0AVfHr2pwKSSLk8w==
+	bh=Mi5ut6RWu7pLVYCYdzXGECIRaf5xVFgO/AApeNRJOqQ=;
+	b=LsA4hQValzg4JTOXSJwffEj2V2Gob+WD9O821A8p/qVNllnq+DW3zou6OiVHwEf59i3L
+	 uXsUPIhebxLR/AXiZukO02CVRMKVPDre54wYr8U+V4dMR3gweynovpWEH8+UHRIFbCwo2
+	 SBFx8V8M++E6ZXocEtUq61AFZ08+i1UdleSqpEVhvTDhWsYBkJ1gyFixU5Jd1aC0CwxfA
+	 joomzYTHHDlhK8ZocepAdQxNqfE2mNjEpJiRp5jioA/DU1nRwEYoradxCMo9vpi1YzDs+
+	 5EoLa4g/kDWCon7l27XOBCmyo//jASXDw5OA/cmhpAdCJcnxmloNEv00QfxX92n0QiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=rvQoUA4B;
-	arc=none smtp.remote-ip=162.62.57.252
-Received: from out162-62-57-252.mail.qq.com (out162-62-57-252.mail.qq.com [162.62.57.252])
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=GXtmG5nW;
+	arc=none smtp.remote-ip=203.205.221.202
+Received: from out203-205-221-202.mail.qq.com (out203-205-221-202.mail.qq.com [203.205.221.202])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03CEC606A31A;
-	Fri, 25 Dec 2026 01:47:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03CEC606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA256606A31A;
+	Fri, 25 Dec 2026 01:47:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA256606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=rvQoUA4B
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=GXtmG5nW
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798163211; bh=PM5iZNDibK768R0C/HvEDcDyi2yC3HC7Mikf7+bxOjI=;
+	t=1798163223; bh=Mi5ut6RWu7pLVYCYdzXGECIRaf5xVFgO/AApeNRJOqQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rvQoUA4BoKz5TzKi5kK+5Y+C38dHzwN5x0jTIUGzomuDPLAQrsVwFUfNJ4t2lV+hv
-	 2VdRF5+tQKnYR6ekd8fptnbdc7k6Jnc3LJZOPs+gxONwclDlAnoA/Kzt6u2eSpNE05
-	 Xg+gkTcd25iJI6X2DXJ53NwL0JEa7BFisCmkwYY8=
+	b=GXtmG5nWStve5AavvUIC9M1WAAHcHs+3/t5Idp5spqm16Ze3WHtV6JqCMJHeoK/DR
+	 CF5o6qjwg+3/QnWPmb1Nlbdl6W/rFAj2uZ+cvJtH1Qc1JfLG/7WCmXsy0Vmu82B3dd
+	 1Hfnj5GsWDTM7/gvi2g3LKpXL/K023iGOmi4j58M=
 Received: from DESKTOP-LIN ([240e:3ba:30cf:c1b0:f82e:11f1:afff:47eb])
 	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
 	id BAFADC21; Fri, 25 Dec 2026 09:46:47 +0800
-X-QQ-mid: xmsmtpt1798163207t3f1d3zu5
-Message-ID: <tencent_CB302ACA992C1D9E27DB133CB6F417DE6E09@qq.com>
-X-QQ-XMAILINFO: N2tAbpslmkSCBmiQq1+bGqD/2l2FLSPyATYvdukRkzuCVgMS+zi8MMUHFD0w+1
-	 pw9Gn14icXQKkfBAg2X2PqJH8qagHDpIXU9/PX3/IYBEsYw3Ur/NBsEiVFpp19GPVJscyabtQJvj
-	 uQBjxjJjcQ/egV+whKEq0rpXgBAa23PJmpgZOO3Rv4Y7GivVpfhNSSsSCdLmJdtkKhpcRTWOaO9h
-	 9nHfS2nJanaJZOmzvIgyqaWSBgjgENG7Ci67MmRc60Swvyuj6ZOVlHYQSocFxczwUhTme9Lu9mCz
-	 VARE5ur4uJXwi3/XEG2//xJyq7IfJE3trMl3a4+9dpAPIJcJFuYsTVNzfEtgaPGHMkGLVWPLDs5A
-	 oeK6k/+ya3HiGBlx1w1q3Xdw+kEcm0UyE5CYet+4HrDfJcJXLrcprCltnw5uR+95ezXMUfFuiYgv
-	 k7/QxiLKyZzaDsQlINs+fMXtu8xdSwt4uP99jASpKCe9oVJMj3mXxxUjHzQE2PHmAbwF2UMF2AWE
-	 DttDoBJaXVTn6sLYohnaLFDHUgjhbH7NfI3UHzuiwI4rrEkWa3b1CQHkkkGgywYLvO2518y+wKoy
-	 EIpev2YHxkqF1vVjp6QXYHUtM9W94V28zMIhjeB8WsxuDaqo9de5k3cieYTy6PagQ0ugRHicIL8u
-	 zsO9zNlpxaxuTzSp2OOmowmqwpxh1iCmUBqnkhGaYmHnszrmAQpl7r3F56pGIvoZrOLHUHAPkD02
-	 9jhVeDWDaX+bJaqe5i9rk5LcGoy2/GIhq+huxaFZII47PCM/IL9ZidCpld0Ii79mOytD+gIJJpjD
-	 7gd+nw8qShgPale8n65dJX1+gThKQdSpODkQmAGA+E4mqYO71VQfD0YRsOqBEdj5M0mcuwhtuKaL
-	 4lryeF7V1zaKSVAOhrazbGEW8op8QHLIaYtJc/W3PhZ3oD2BwAr1e/gXDMQkl/WYo7R20OBTnSd4
-	 mZL1ntqqN0m+igEbXe3Er778GM5oiIjWAp/40VfoibT9dM/s0dX01/eho8Y1JC1bnIAiwz8KJVDJ
-	 57d6xfQhXFY2hhq1VEU8O80oTBFWvmd6kj/TyIR2eE/UuIiC1rJ7sr9tzcV6tJNqk9x29/TMhmOa
-	 FIPWES4a0kWlRoCJxGE69RSk1w0rIYLYPkw6qNRF/dl0mzuOFRcvemtdKTajk+zly72ImT2s/dbC
-	 Jk3+TrIR9wKtiS8nxnRnabGgkb+gCOT56rg5/wj4tVxHer0KWOmr7VYJ7v
+X-QQ-mid: xmsmtpt1798163219t258uhx9e
+Message-ID: <tencent_925DC0435B5FEAAD0E23B57CD4B2F9D9AD05@qq.com>
+X-QQ-XMAILINFO: NXA7szr/eDh1DbWvTCLMQeHmQbKzOqB0RUTd9M+nZ2pBKNMxFSY9VRTZ/J9AR0
+	 +TwLR0n+AHD88gh+JYWcHzW6LtLvVXJqdeSA4fxIiO4Etwdi1FWHAiddCP9kgt4dmeuyyeVQ6Fuu
+	 VQnUu4QOxQXd4oLxcI7AXg8Oa85JlV6/EiuBlQiP5yLTaHkbTMX7e0gO6/N3/BsDoqghsFODprBn
+	 fvmaT9jaN2azO0rM/3HF3f5BcynSR5AWv5zKEfOPlI+z82mp+MuICZddExDRRXhR3OLmudLZ57Ea
+	 OuufT/EkBMyQpsnEf1EpihHVH2IwbEvrc/QiWG3kEUUjPblKV+UKbs3UmhyB+uz6/vKg9rdDjTwW
+	 n3dETr5ZtsfN5aSSH4sWKXtcsXkdf/zOOy3rG2MVF/ctmji7e6fj51noCH7k38btjQ/OTPqlqoTx
+	 t0LYwdLS/oZBJ0UzE3GIEQmVPeJxzqsjx40/4adQt6z5M793kbSGVZXz8s5DBWa0O53UQp/s5ykE
+	 bRhxYw6liM6+0LVNPsVpqsl24Pnv3LfWpocqMuGG/NLXlFNFpgbmnyMnfTJjkN2O6AItNyke9V+q
+	 I9tL3DeGVaAdDn+3en2FHFS7qfNr53OZGiEmTa9j1sch/fS2w4PZKrXKKR9y1wiCfAP9bi/0hD0a
+	 viIOdhFgC/BvqeItM4HMG2gb1UqdLb5ef0qfqyxwfqvXDae08a2UdV1AQEi+LqcuYKFtLcyngoBQ
+	 Q+FkxgN0o+b+0Ij34nWnAAUitwxKpFAnZhIPMPyI7yEJ1ZUX5rwk35lDVLeZQcUYlu0CQDiSRo4a
+	 XE+Dj9en1+NbtnjAmedddeTJPvjgW4p2JM2+tvKjaKDhCrMqrKn/a3Em4RtNYpxqHJ6Tc7Cdyw0+
+	 szk0Bu6sCzsGG1sCHEPhvjWcr+M0/CUzdth29n+Zaa5oUZ7HcPO4hMSXEASG5JCcxhzPXBBv+XWm
+	 Abddx5D/8r0x36hV2vTC936XVsLvjgh2z9jc/gU/DJrDA5rsLs0WyOBKeRF8Qipj7zw904UVIKMA
+	 KQTY6xdzJV1WE74wx1MXmcXW9FlYFl3VakxIYJ0J0EyVv0zjMs12gQA5vVnPpy1wsHRBaNEKL7OD
+	 GfHe1cD0M7ENxAGTKlcqZwSgMTQ0nlgrx1WOqtcaQ+kN4QERBzbs5H0wTO7rT+Qz+IWKDc9dyYAV
+	 0L5l0PkRSxh2Rw39vhCZJP92Xc4wvwBiXSjwuA2zSjDjp9BcqdlTEQq0ei
 X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
 From: Zhentao Lin <173039613@qq.com>
 To: neil.armstrong@linaro.org,
@@ -83,9 +83,9 @@ Cc: dmitry.baryshkov@oss.qualcomm.com,
 	linux-gpio@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	173039613@qq.com
-Subject: [PATCH v2 1/6] dt-bindings: Add freenove vendor prefix
-Date: Fri, 25 Dec 2026 09:46:23 +0800
-X-OQ-MSGID: <20261225014629.197-1-173039613@qq.com>
+Subject: [PATCH v2 5/6] dt-bindings: display: panel: Add Freenove EK79007 panel
+Date: Fri, 25 Dec 2026 09:46:27 +0800
+X-OQ-MSGID: <20261225014629.197-5-173039613@qq.com>
 X-Mailer: git-send-email 2.56.1.windows.1
 In-Reply-To: <tencent_DE2C9B9ED1DA7F3C68F4DDDFD630CCCAD909@qq.com>
 References: <tencent_DE2C9B9ED1DA7F3C68F4DDDFD630CCCAD909@qq.com>
@@ -100,31 +100,112 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: SuhaylZhao <895761900@qq.com>
+Document the Freenove FNK0118C panel, a 7-inch 1024x600 panel based on
+the EK79007 controller. The panel is powered from two supplies and reset
+through a GPIO provided by the on-board MCU.
 
-Add the vendor prefix for Freenove (https://www.freenove.com). The
-prefix matches the company name and domain. The FNK0118C DSI panel
-bindings use this prefix.
-
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Co-developed-by: SuhaylZhao <895761900@qq.com>
 Signed-off-by: SuhaylZhao <895761900@qq.com>
 Signed-off-by: Zhentao Lin <173039613@qq.com>
 ---
- Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
- 1 file changed, 2 insertions(+)
+ .../panel/freenove,ek79007-7inch-c.yaml       | 70 +++++++++++++++++++
+ MAINTAINERS                                   |  5 ++
+ 2 files changed, 75 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/display/panel/freenove,ek79007-7inch-c.yaml
 
-diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-index a7d2f773d..2f0c86129 100644
---- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
-+++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-@@ -636,6 +636,8 @@ patternProperties:
-     description: Freecom Gmbh
-   "^freemobile,.*":
-     description: Free Mobile
-+  "^freenove,.*":
-+    description: Freenove
-   "^frida,.*":
-     description: Shenzhen Frida LCD Co., Ltd.
-   "^friendlyarm,.*":
+diff --git a/Documentation/devicetree/bindings/display/panel/freenove,ek79007-7inch-c.yaml b/Documentation/devicetree/bindings/display/panel/freenove,ek79007-7inch-c.yaml
+new file mode 100644
+index 000000000..a584c3e7a
+--- /dev/null
++++ b/Documentation/devicetree/bindings/display/panel/freenove,ek79007-7inch-c.yaml
+@@ -0,0 +1,70 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/display/panel/freenove,ek79007-7inch-c.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Freenove FNK0118C 7-inch 1024x600 DSI panel (EK79007)
++
++maintainers:
++  - Zhentao Lin <173039613@qq.com>
++
++description:
++  The Freenove FNK0118C is a 7-inch 1024x600 panel based on the EK79007
++  controller, connected through a 2-lane MIPI DSI link in video mode.
++
++allOf:
++  - $ref: panel-common.yaml#
++
++properties:
++  compatible:
++    const: freenove,ek79007-7inch-c
++
++  reg:
++    maxItems: 1
++
++  vdd-supply:
++    description: 3.3V logic supply of the panel
++
++  avdd-supply:
++    description: Analog supply generating AVDD, VGH, VGL and VCOM
++
++  reset-gpios: true
++  backlight: true
++  rotation: true
++  port: true
++
++required:
++  - compatible
++  - reg
++  - vdd-supply
++  - avdd-supply
++  - reset-gpios
++  - port
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++
++    dsi {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        panel@0 {
++            compatible = "freenove,ek79007-7inch-c";
++            reg = <0>;
++            vdd-supply = <&panel_vdd>;
++            avdd-supply = <&panel_avdd>;
++            reset-gpios = <&panel_mcu 1 GPIO_ACTIVE_LOW>;
++            backlight = <&panel_mcu>;
++
++            port {
++                panel_in: endpoint {
++                    remote-endpoint = <&dsi_out>;
++                };
++            };
++        };
++    };
++...
+diff --git a/MAINTAINERS b/MAINTAINERS
+index ebe2983ea..ac0dcfbde 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -8336,6 +8336,11 @@ F:	include/linux/aperture.h
+ F:	include/linux/sysfb.h
+ F:	include/video/nomodeset.h
+ 
++DRM DRIVER FOR FREENOVE EK79007 PANELS
++M:	Zhentao Lin <173039613@qq.com>
++S:	Maintained
++F:	Documentation/devicetree/bindings/display/panel/freenove,ek79007-7inch-c.yaml
++
+ DRM DRIVER FOR GENERIC EDP PANELS
+ R:	Douglas Anderson <dianders@chromium.org>
+ F:	Documentation/devicetree/bindings/display/panel/panel-edp.yaml
 -- 
 2.56.1.windows.1
 
