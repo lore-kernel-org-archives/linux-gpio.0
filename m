@@ -1,94 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.239
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798163519;
-	b=NnhWhlj3gQkadgD00IuMzdK7vX+OJSLWZ27P5GuKkCBCWydL5oWr2n+vum/WywUsHpgV
-	 O5gnKLh5cYHwJum1WByfqOnjkKeE3Sk351RDzjH5xD4TQsQZCxcOH2YQ8Xmx/jI/OHSKR
-	 +j4TA+8LLYmEbaq0f8gvb6aodPhg9GzZVEamNqMIMAEI0IhLnyE2UFIJEPRRn2cn2ypNW
-	 PIXP9SHgoOVRC2jPYnsUcca2Ro0GUL7FEzYrgTpNG//kPfvbqXsuqKab3ZraHpgjMdV98
-	 hweC40UZIt1JmL5nwT6ZUbJaDkrWfA8NWjvB73aqJ0Lz91c4cAbmUZIfB092qY0GAnA==
+	t=1798163667;
+	b=QcacnpasGnfvBukO3p4J5iXEoxWFXFj6BDRhyFyd5dxiECtbTerxACQutjspmQvXgF+K
+	 JSTwZdqh56g9HQEM8rq4rZF1j5sp2UJnutF8Csc+jsIlQWvnPA89p9os0oXyhqjzCMScB
+	 2HATFXsY09PbKWEzTdauiMjVR3xssqBw/LsJtEmWeBpz5Mk14Io0MDKOeBUd7FPbgztw5
+	 JnWDhBxUbAGWA5S+a5aTsN4WiuWINFlkKI1IxbuNTwMlbhRF6ViNqshC7ikYgXHs4S7JM
+	 S2d4lRDUxIDvvV8t4Tac+2fKNNhRGJzIZbFzd81PvRMH8a2c3eNtQzcN+a2rfMyuNug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798163519;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=aV3WmNnCRO32fJ1zBIlxbv5umRaEKOO7UGry13cVkic=;
-	b=JHou4AZxkGx0RCHBKoSus+C9a2GU0F4tByHe+S+K67QO3xduzTVVzn1jXXT90Pcig+XQ
-	 DrfUgm44TNkQPingTYtodLsJiyTW5sWtPoH81sVqDRwo9gswhn6OwShdZdPTfI457wOwh
-	 d0krK9NXpNkG1pCB7YuNwnzIWVXnrIZ+5bbYj02IHVE+O6YLfkE4ucE7XHx+OwpJ/qXal
-	 HmYfQUWhLjYCwx4zy4pmZC+6YjJLFO5giPuCKP8lJc3bWglFPTnpAV5G5M0l84BUw+BQ0
-	 x4+wsCaxfvbK5St9eDbtxfuPgQhPNiWMuZW48nF2f+V0rqm6lr9/qn5L+TqMzAh1Zrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798163667;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=knGUh1JwWYbcpXQou1T7JxzLKcZC6Xkgyo3ec8tWef8=;
+	b=CXHzL3HieQFwlqRwegkoNa6FB6LJ3G0Y6qG+WlmJ11gQVI3p2Ad9M2n7FcGrhqP35ivy
+	 rHPyOVCCxZeskgULJe0b5uyYSMhBUikIVGiF/3Am/nviS3GrnUlqxb6JuEa8OybkFXx/5
+	 7Xb4HitAUyZ/DRLmJSWpsMy+stPUuhv9Qx51sm/uyGO2D03MwgGHa37v8UNLYatxYCOLL
+	 8lns6TXSn/ZFESjcxPwIyzMPMFwa3UUMh2bb/X0gdxfLq//bKM+DLNCMbzfpgHnbvfBLW
+	 GiHrNnRiwm/UVm9JSFwxh1v+IZTi9Ofl4qlbihzN5B+yW/QEsckK9vWiPzQ6E7Uh3Ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="dbqws1Q/";
-	arc=none smtp.remote-ip=203.205.221.239
-Received: from out203-205-221-239.mail.qq.com (out203-205-221-239.mail.qq.com [203.205.221.239])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=afKMPjT9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47EFA606A31A;
-	Fri, 25 Dec 2026 01:51:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47EFA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A34E606A31A;
+	Fri, 25 Dec 2026 01:54:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=dbqws1Q/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798163515; bh=aV3WmNnCRO32fJ1zBIlxbv5umRaEKOO7UGry13cVkic=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dbqws1Q/rYcUiYwW5rxXyfkpdlTr/ttGkUleUhL3BO7cRTod3QPPLDeJ+SwKwVU1p
-	 VIKKt1uT5zxcXUKsKhuVz0Vl4XSk69MhYIRF0mZdgW02Y8SrYOBhNteiS8HbDabWuE
-	 nybaZjm+TxVxfJhM1QzdXX54O98GTthS8bgYJlTo=
-Received: from DESKTOP-LIN ([240e:3ba:30cf:c1b0:f82e:11f1:afff:47eb])
-	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
-	id CEEAFC35; Fri, 25 Dec 2026 09:51:46 +0800
-X-QQ-mid: xmsmtpt1798163509ty50yfx29
-Message-ID: <tencent_7ECB8F67BFF66E8F16FD99B76B8CC7720507@qq.com>
-X-QQ-XMAILINFO: MvivV3k42cV+S8rO6VK5oVgaaeGXP/L1h93ow62UjJXGt/sGlG1LjgXmhaBulU
-	 ONWAvJf0ZtCsUaMUTJyNGqhCsijdZ7+3PAZkMeg9587nj7D83C8uOXQEEpW7sdh2CFSQ+oNif/y7
-	 1YgS4yph8EucsiCknzU/CrS/HxI1jtgQGnah/QokLjM4QSIYpPkpmV+0Tf47pojqqj6QmAmBFnzy
-	 tWCyzqWuPd7dExOMphUf9bnAvFttJr5qqqYZcZcxMnhc6bIMTBuiGbPxQ9y48XzKBbyad/Inhspl
-	 WJVyGjLS2Mtug4dUSlTVZYUCh9Gz9KE5CXiYoRbhoE+H1WaEtEd4AzZicXvdjLbsXojPhsgVntPU
-	 nB9U8P/2UgwpKv72tiWTYd0O3kET/piwqJxhYRFeCdDqKrZe40RdM2dpb7U+dWfAa71qvrE03SmO
-	 nbNwBa/OQUc0IUJE8HyeJZgWTGGvG/PTWx/6GjJsMhZ39wUhat+nmWCRRHE0UWOPt1e/1bgAnEbJ
-	 nfyt+Egb/ykfM3FiMH7AOJFVG2rMZGQdQGo2DbA9+6SRkh0YYHk45pjzdy2qC5wrUBW41xsiQfF4
-	 ZrGzvIJ4wmdc1XTuciVu8YfaMI9URH55jFkAPSZAOF+0oeBOsnzLx9P55pjyW57/Bb77DbLIfM9c
-	 9qjBj3Eo2oIgiLvjaAqjxMPOyrZSPp24B4ydUhPZOODCiXVhPQlcvnF01VpLiD2RdiRfHBqrT97B
-	 zPtOsJbigUGUHuLPUKKuUpUhPm6IcHIYSqYGC3409a4bsyKIHR5Czx4FSMMonwiyzOzS52tZEc5P
-	 6qKAcPcmhVx2rUV7CpxhHbrdQIcZVZol8QD19+aAZNY7kK4NefBXCoetcNkVnkR8jb4N54aA7zVJ
-	 sxkkyWBjqP0sP8zA3sfPUowj0G4Kgadps1m/P8QxXOXd1WOKt8zrF0S0l+qgLjWHy+/yrl55Zo7/
-	 VaS/bkJwQujyvAUD2RM2PXQhiETq0YQD8YcX9OrqzbrWx8Oe/MlFM1ZeLDGAcbBLilB+RlD4ipdG
-	 Ttv+40iRow3N28Q9kQ8yy5XsmGmzzFMqRXO41aV/N9SgHv7el9qEUzh4bNpmEPutn9FKmadYUyAz
-	 1blH0UKpwEiYiUplm1mOELkaEXkG9uXevC2fEmOfb83ltfEvgUKwHXyWT8l6Kud/1I4R3h
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
-From: Zhentao Lin <173039613@qq.com>
-To: krzk@kernel.org
-Cc: neil.armstrong@linaro.org,
-	jesszhan0024@gmail.com,
-	linusw@kernel.org,
-	brgl@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	tzimmermann@suse.de,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	dmitry.baryshkov@oss.qualcomm.com,
-	895761900@qq.com,
-	dave.stevenson@raspberrypi.com,
-	dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	173039613@qq.com
-Subject: Re: [PATCH 2/6] dt-bindings: gpio: waveshare,dsi-touch-gpio: Add Freenove panel MCU
-Date: Fri, 25 Dec 2026 09:51:13 +0800
-X-OQ-MSGID: <20261225015113.689-2-173039613@qq.com>
-X-Mailer: git-send-email 2.56.1.windows.1
-In-Reply-To: <20261224-finicky-silent-ibex-bc2cfc@quoll>
-References: <tencent_3C94F3588A3C2BB563790CEA93BC85631C0A@qq.com> <tencent_7A8CC8724B4BBD67F5765D0F6E7DA0B75307@qq.com> <20261224-finicky-silent-ibex-bc2cfc@quoll>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=afKMPjT9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C2821F000D9;
+	Fri, 25 Dec 2026 01:54:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798163666;
+	bh=knGUh1JwWYbcpXQou1T7JxzLKcZC6Xkgyo3ec8tWef8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=afKMPjT9xI88jjFR2FjmfLI9ZjD3NEXDwuU36XBgXtK7lPcnlMs/02Rk46gzWRD9J
+	 1/1eiYPrT7CjGpfrrcobSbphKwOdXlAkHSqKSmfaAtRLqKfDI43cZ8qg2/xBxKQ1Mi
+	 IrN6U8A4aunhxbVhpcLc7I3B3gpI23HQusxuStyfOSbDweBi1wGLooWIJuwdT0/oGZ
+	 zVvayBfO8ck7EXQBa5WAlBrktXTBsF91nxNGe54kWqlh1ddr5Sd2d05to4Q/OZQCry
+	 n2k/zDOw3k+wf7XXRy0GX1xdJYTQn9vUjtDKGLTwgDSBu4vUMbdQ7mT0EPMU4Sxz7k
+	 6aQJ3I0FWFkIg==
+Message-ID: <sashiko-outbox-287835@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/6] dt-bindings: gpio: waveshare,dsi-touch-gpio: Add
+ Freenove panel MCU
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Zhentao Lin" <173039613@qq.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, linux-gpio@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <tencent_49BD7960DC94E7590A3D93B7637850EBBF0A@qq.com>
+References: <tencent_DE2C9B9ED1DA7F3C68F4DDDFD630CCCAD909@qq.com>
+ <tencent_49BD7960DC94E7590A3D93B7637850EBBF0A@qq.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -98,12 +61,59 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Date: Fri, 25 Dec 2026 01:54:26 +0000
 
-On Thu, Dec 24, 2026 at 11:37:31AM +0100, Krzysztof Kozlowski wrote:
-> so freenove,fnk0118c is your compatible, no?
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: gpio: bare panel model compatible used for Freenove
+  MCU
+--
 
-Yes. v2 uses "freenove,fnk0118c":
-https://lore.kernel.org/all/tencent_DE2C9B9ED1DA7F3C68F4DDDFD630CCCAD909@qq.com/
+commit 268c3c50d4f9090f2a9b16827b4fc3459783f31b
+Author: Zhentao Lin <173039613@qq.com>
 
+dt-bindings: gpio: waveshare,dsi-touch-gpio: Add Freenove panel MCU
+
+This commit updates the Waveshare DSI touch GPIO controller binding to also
+document the compatible string for the Freenove FNK0118C panel MCU.
+
+> diff --git a/Documentation/devicetree/bindings/gpio/waveshare,dsi-touch-g=
+pio.yaml b/Documentation/devicetree/bindings/gpio/waveshare,dsi-touch-gpio.=
+yaml
+> index 091e1fffcd476..7423094c5352c 100644
+> --- a/Documentation/devicetree/bindings/gpio/waveshare,dsi-touch-gpio.yaml
+> +++ b/Documentation/devicetree/bindings/gpio/waveshare,dsi-touch-gpio.yaml
+> @@ -4,18 +4,21 @@
+[ ... ]
+>  description:
+>    Waveshare DSI TOUCH panel kits contain separate GPIO controller for to=
+ggling
+> -  power supplies and panel / touchscreen resets.
+> +  power supplies and panel / touchscreen resets. The Freenove FNK0118C p=
+anel
+> +  uses an MCU implementing the same register map.
+> =20
+>  properties:
+>    compatible:
+> -    const: waveshare,dsi-touch-gpio
+> +    enum:
+> +      - freenove,fnk0118c
+> +      - waveshare,dsi-touch-gpio
+
+[Severity: Low]
+Should the compatible string for the Freenove MCU include a component suffix
+(such as freenove,fnk0118c-gpio or freenove,fnk0118c-mcu) rather than the
+bare panel model freenove,fnk0118c?
+
+FNK0118C is the model for the whole DSI panel kit, which has separate
+devices (panel, touchscreen, and I2C MCU).  Following writing-bindings.rst,
+sub-components of a larger device should include the component role in their
+compatible, as waveshare,dsi-touch-gpio does here.
+
+Since Devicetree compatibles are ABI, claiming the bare freenove,fnk0118c
+for the companion MCU misidentifies the sub-component and prevents it from
+being used for the panel itself without a schema collision.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_DE2C9B9ED1D=
+A7F3C68F4DDDFD630CCCAD909@qq.com?part=3D2
