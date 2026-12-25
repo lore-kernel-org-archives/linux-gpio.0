@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798171561;
-	b=rnK5ZrIRdhQBxkpzdBbL3VD+hCUiikxPg55yLG8XRA/J2jkbxc2VVc18bC3tCUdm5P41
-	 2n6+3tfOTF2JlsU5LEHWfqGlAtoOilunI7zfvBVCowBEFZeZi7d9UQ6K8/AJ+S6t2ZMjt
-	 9TrQP2FjKLIhVGQhzEvLAgmjA4ntGolWUAHdce0IX/QS4kUl/rDulxs3G/yA/gBJVz97/
-	 4klca8ORbktRM+CV+cQsN76MTG5aWOoEhxFre7uhL5QIxQ6ubEgR5p1DivSUD4Daw3L5v
-	 Fe3fJ1KTrPUyb8GPb/GEd0W02Iu7US8aaHBn1akuiermMw4e15S16Cj35TcS0ueFcAA==
+	t=1798171824;
+	b=pEnfBaxTIUcGkbsspMxbxad6TAWK/Ix/7uvgMfsnd4Q7uXApK4xfTdfd0n7L4RoK9dsH
+	 HaarIke7kbDWJT+vy5BQ1uvng1p2Sn7DrGwohF+k1tiM6s3s0B6UCSM6hsMOl5Fy6qB39
+	 DzWHlsh+OqEdUS/xsIVKEIy57US9S+oml0Q6rQ3D6jBoLxUM6Ydh/M9tFoPTkW+IMswAv
+	 tgB/Z1KebiarcXpcGLVCHZo2kMpAlmc/6IJdcpC13yGgdvNfsfZCfwzVOZDd7X+hqTtIx
+	 B1XXlOXUeW+/2q4p4G0lo/Pq4IU/QIVMmnF0oUCwJa8+6vHP/itEP6Het7BSgx062RA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798171561;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798171824;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=fDcsEgOsQmVVY8sb7KM7FZLE0Bca6ZcyUUtuB9LucM8=;
-	b=qbv+MkmOWUoBPcYtUkT1+TI1q76OP6NNPXS2difq0W3hR+04Tiz2Th2RTsj8bUDAhp/u
-	 sUWkOP3/Bk7NUNNrdJTl19pvwkK9iBddg3od3dAofuRyWisAzCHItOJngkElqs3NdmTwA
-	 XeSx7YeouqFpvf2EvicnvQOXBL1775EsP2OLFsXcGVY80YDfvEtF+t9raxFr6blCSu0L8
-	 NScy+TL2mqXTky5SLy75Sxy9WLq1k0vMQbJlfTz/2+njKN8lkMbO+YPnS7f1ArqxJ00JN
-	 Kr/sxoGaYOtUDseJ8bnkSvwcq7XG9AMGneTW+GurgbT1nIDZ5KZah7/WPkcETaaci8Q==
+	bh=dPsZ046sJtkLW/49SNH1ftXCPr9xR0jhJN/rFATHnek=;
+	b=cZL4CuGdSJGCWoDspg2exM/XFXZBaUt1ClRFO8A+3OkgQWpHbcE9vb23YsEg8n9cvkkp
+	 86HeH5HFPqhdf/Zb/J3RKc4bWEORWkEv3f7F1Ljc9ORqBC7UedglrdL72FlUf9aV3zyFg
+	 3+6lIX+qDLhyZ576PG+nW3Ja86pvC/iYtwRuV1rV+WSOGz7zkPJ9VWRjkiZo82LcGpg3j
+	 SHl3FyVHtj4dbQvcH7K1vO4aTJ+KmM5qZya4DmurcJa9oRR/t0o0DoNt3nEi3OBpJ4Q/o
+	 1r/ADF4DmkhsXJw5GCooR3b9c43j/r0oOKQyMd/Nxk4VX5YfHCes7MQu5LBdbYJmn7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MXxIAofl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fhraQuS+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1E13606A31A;
-	Fri, 25 Dec 2026 04:06:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E122A606A31A;
+	Fri, 25 Dec 2026 04:10:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MXxIAofl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78D991F000D9;
-	Fri, 25 Dec 2026 04:06:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fhraQuS+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6934A1F000D9;
+	Fri, 25 Dec 2026 04:10:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798171560;
-	bh=fDcsEgOsQmVVY8sb7KM7FZLE0Bca6ZcyUUtuB9LucM8=;
+	s=k20260515; t=1798171823;
+	bh=dPsZ046sJtkLW/49SNH1ftXCPr9xR0jhJN/rFATHnek=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MXxIAoflZVlc6vj7dYtKALjK6Y3MSFsV/cx5a5Q1v4eoeA75gUWhx1FewBrISArUs
-	 WKm0jU1OFssWqU9s6dgd7wKCgF7Stz1dNCAQPwWlGlU7QLtsYp4yH23sghT+V6wAoC
-	 V3/snJjGJXL/KWiX8UUeRGFJlh7UFfGFZxRmhC69y0Ey1AdHw+BFy+7oz83gM8yReX
-	 /9DXDoI41FnCcwFpPIJbtf1SbFll4NYlaIchp8R+0hWr3obiOwSD1BoO/2p4oPAO7I
-	 rJyOCTRB+cVCcdhBx78Fakl0AZAB0rC1mk6XQknm24IRvFXzZrzdSoEVy6IB8o7uwH
-	 Jd1YkJ4BILIyw==
-Message-ID: <sashiko-outbox-287877@kernel.org>
+	b=fhraQuS+RVpXT06EsVaMpJ0sMni1jEoJvh1sZcXFo7CHH6xKj9fbrNsMIYoFwSifF
+	 PFUvS50DC2SgV5z9y2EjXZAs/4NRg/3xtppfdHi2gyJLbElYchnCty6RyKXnL4AwTH
+	 Ocyth1XAESqX+42jgn8HviClD/pAtjmRMoGFQ20TVAlDSBDlhYluxGSYBzwoRDNLPl
+	 ntpxlEs3gRK8VjUEAcj4MfCMSxF8tqPtaluDtxmrgk5WjQpr+nC7K5jUQ8F+N3GXnC
+	 a/OMfSd4+eIS2UGwaU/0IwHh5ibW9pVxz9RfnULtuT07luAgtB2ZLC96fz9b8okaAY
+	 J4zJuh1j2eIvQ==
+Message-ID: <sashiko-outbox-287879@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 01/10] ASoC: core: Allow workers to check for
- completed card bind
+Subject: Re: [PATCH v8 03/10] ASoC: ts3a227e: Recover jack state after
+ failed register reads
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Maurizio Casciano" <mauriziocasciano7@gmail.com>, linux-sound@vger.kernel.org
 Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261225024641.786815-2-mauriziocasciano7@gmail.com>
+In-Reply-To: <20261225024641.786815-4-mauriziocasciano7@gmail.com>
 References: <20261225024641.786815-1-mauriziocasciano7@gmail.com>
- <20261225024641.786815-2-mauriziocasciano7@gmail.com>
+ <20261225024641.786815-4-mauriziocasciano7@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
@@ -61,71 +61,104 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 04:06:00 +0000
+Date: Fri, 25 Dec 2026 04:10:23 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] ASoC: snd_soc_card_is_bound() duplicates
-  snd_soc_card_is_instantiated()
+- [Medium] ASoC: ts3a227e: ts3a227e_process_events() leaves retries
+  charged on D0 loss
 --
 
-commit 20763af1b95b4e32ee2b1ac33bf079a3d901efaf
+commit 76251deb1ed3be8dfe2462dc5dd109b4425c7e96
 Author: Maurizio Casciano <mauriziocasciano7@gmail.com>
 
-ASoC: core: Allow workers to check for completed card bind
+ASoC: ts3a227e: Recover jack state after failed register reads
 
-This commit adds a bind_complete flag to struct snd_soc_card and exports
-snd_soc_card_is_bound() so asynchronous workers can observe when
-snd_soc_card_bind() has finished its final DAPM sync.
+This commit adds serialized retry and card-readiness recovery for
+ts3a227e jack and button events after register I/O failures, and ties
+jack reporting lifetime to ALSA device callbacks and system PM.
 
-> diff --git a/sound/soc/soc-card.c b/sound/soc/soc-card.c
-> index 5cb6d11ce60ca..ec79e51b6641d 100644
-> --- a/sound/soc/soc-card.c
-> +++ b/sound/soc/soc-card.c
+> diff --git a/sound/soc/codecs/ts3a227e.c b/sound/soc/codecs/ts3a227e.c
+> index dfd16ac19469f..44e82ae7c656b 100644
+> --- a/sound/soc/codecs/ts3a227e.c
+> +++ b/sound/soc/codecs/ts3a227e.c
 
 [ ... ]
 
-> @@ -1225,6 +1229,25 @@ int snd_soc_card_is_instantiated(struct snd_soc_ca=
-rd *card)
->  }
->  EXPORT_SYMBOL_GPL(snd_soc_card_is_instantiated);
->
-> +/**
-> + * snd_soc_card_is_bound - Try to observe a completed card bind
-> + * @card: Card whose registration triggered asynchronous work
-> + *
-> + * Registration callbacks run before the final DAPM sync. Workers
-> + * scheduled there cannot wait for the registration lock if disconnect
-> + * needs a lock held by the worker. The caller must protect the card
-> + * lifetime and serialize with disconnect independently.
-> + *
-> + * Return: true once bind has completed, false otherwise. This does
-> + * not pin the registration.
-> + */
-> +bool snd_soc_card_is_bound(struct snd_soc_card *card)
-> +{
-> +	/* Pair with the release after the final DAPM sync in snd_soc_card_bind=
-(). */
-> +	return smp_load_acquire(&card->bind_complete);
-> +}
-> +EXPORT_SYMBOL_GPL(snd_soc_card_is_bound);
+> @@ -166,67 +244,369 @@ static void ts3a227e_jack_report(struct ts3a227e *=
+ts3a227e)
 
-[Severity: Low]
-Can snd_soc_card_is_instantiated() be reused here instead of adding a second
-card-readiness flag and exported helper?
+[ ... ]
 
-card->bind_complete only differs from card->instantiated across the bind-ti=
-me
-DAPM sync and pinctrl loop in snd_soc_card_bind().  card->instantiated is s=
-et
-before snd_soc_dapm_sync() only for snd_soc_dapm_sync_unlocked(), while
-dapm_power_widgets() already runs earlier in snd_soc_dapm_new_widgets().
+> +static int ts3a227e_process_events(struct ts3a227e *ts, bool work, bool =
+*handled)
+>  {
+> -	bool plugged, mic_present;
+> +	unsigned int events, keys, acc, i;
+> +	bool changed;
+> +	int ret;
+> +
+> +	/* Do not poll read-to-clear latches while waiting for the card. */
+> +	if (work && !ts3a227e_card_ready(ts))
+> +		goto wait_card;
+> +
+> +	/* Waiting for the card must not consume an I/O retry. */
+> +	if (work && ts->phase =3D=3D TS3A227E_RETRY) {
+> +		if (ts->retries >=3D 3)
+> +			return 0;
+> +		ts->retries++;
+> +	}
+> =20
+> -	plugged =3D !!(acc_reg & JACK_INSERTED);
+> -	mic_present =3D plugged && !!(acc_reg & EITHER_MIC_MASK);
+> +	ret =3D regmap_read(ts->regmap, TS3A227E_REG_INTERRUPT, &events);
+> +	if (ret)
+> +		return ret;
+> +
+> +	changed =3D events & (DETECTION_COMPLETE_EVENT | INS_REM_EVENT);
+> +	*handled =3D changed;
+> +	if (changed)
+> +		ts->retries =3D 0;
+> +
+> +	ret =3D regmap_read(ts->regmap, TS3A227E_REG_KP_INTERRUPT, &keys);
+> +	if (ret)
+> +		return ret;
+> =20
+> -	ts3a227e->plugged =3D plugged;
+> +	*handled =3D true;
+> +	if (!ts->online || !ts->jack)
+> +		return 0;
+> =20
+> -	if (mic_present !=3D ts3a227e->mic_present) {
+> -		ts3a227e->mic_present =3D mic_present;
+> -		ts3a227e->buttons_held =3D 0;
+> -		if (mic_present) {
+> -			/* Enable key press detection. */
+> -			regmap_update_bits(ts3a227e->regmap,
+> -					   TS3A227E_REG_SETTING_2,
+> -					   KP_ENABLE, KP_ENABLE);
+> -		}
+> +	if (!ts3a227e_card_ready(ts))
+> +		goto wait_card;
 
-Making card->instantiated a standalone bool published with release/acquire
-semantics after an internal bind-time DAPM sync would avoid duplicating the
-state and API, and would also cover the existing codec jack drivers that
-already check snd_soc_card_is_instantiated().
+[Severity: Medium]
+Should this post-read !ts3a227e_card_ready() path reset ts->retries to 0
+before jumping to wait_card?
+
+When ts3a227e_key_work() runs its final retry, it increments ts->retries to
+3 before reading the interrupt latches.  If both reads succeed with
+changed =3D=3D false and the card leaves SNDRV_CTL_POWER_D0 while they slee=
+p,
+jumping to wait_card leaves ts->retries exhausted at 3.
+
+If the card returns to D0 without ts3a227e_resume() (for example after an
+aborted suspend) and the resample hits an I2C error, ts3a227e_recover()
+schedules no retry because ts->retries < 3 is false.  Jack state then stays
+stale until the next hardware interrupt or suspend/resume cycle.
+
+Resetting ts->retries =3D 0 here would match the sibling D0-loss path in
+ts3a227e_jack_report().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225024641.7868=
-15-1-mauriziocasciano7@gmail.com?part=3D1
+15-1-mauriziocasciano7@gmail.com?part=3D3
