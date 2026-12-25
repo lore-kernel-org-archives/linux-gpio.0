@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798209156;
-	b=ZOujcy5+ousGpnM7fahwAEkOPc6TJ2E7xKh2Xo5coXElcxl5PQTfX2F+wzlfdABzG6rM
-	 WEHY1/rUcOfaqp9uzMt4nc5DEsfZ4NsR3NFOhShYyLsPYvWzuOonwJR25zeJY3TDDCSDA
-	 P7QVhiOd4UEg5k9tvjj5SKkOz0nkNZtemSmq2anb3LYNdcNIuzd+I+gLUXf7zeqvF60Qh
-	 PKFt4VsA5q24fCCycyv8fjl7OwEhT0lm+keU/ytKqeYHINDi80cupi085QTk+BAcTqNBY
-	 ZrrjDyGSaqst/bvJcYOgmjliZnd8wQKWzrGTnW+9IBZxzYM4Uv5SvxAamm0mMd8O2Zg==
+	t=1798209167;
+	b=XZPkhYnOsAMz8oUPiajaUe7ChqlVy00g6GeX+9vr/M03U13O+XrGyvYVEWoK4fYvdiIO
+	 xpHaWkErXICZ3uEyMd9be9jcfLU0JCCz6D3aoCDbOyhNCOr+1S7jGhYjm/58siUAoHTD2
+	 X+p2hdVIZFZ2ZE2/WeHzISEXKH/gme7ZGeQOmcD9N8zQ/7hnfGbfxV+l8JHVujUsV+WtV
+	 1n0LZOnDzmlmCh97DqzRrXnpq5gWXEHNXGY/zEqlQHNwxJEBYEJCrhlOJDfrG9c7yZwdH
+	 hAD5PHb2rokIdfF1BNn9sk3QrSgV1DkpL1LI3hszcma9q5tymx4YHrZSaXS5fE9BpUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798209156;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798209167;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=o3DyopmIoZqa1wxP3v91JKyDvoXKiSjXGIWakb3PJtc=;
-	b=V/cH54E12NAyEqFW4Y6awxBU1SrHjpgkc2OsxMYM9w/ZnFUFkAbwck8fidcHkHmUKJzk
-	 bBzDEl7NT0E2we3fevFoIrCwxvfAhIdBkUaukiHDQKxh0Sfp2Sw6Ru6UizCrYoxrGsGTl
-	 m1hwi1lGYaVEbHJkZao+QELD7TBEhjUT2uscVwK02DnLshy/ZukrD/WNFNgWqe6bUpo3S
-	 Mi7MrXBwmT5odNAgVEMguJVFFMOLYHgrkHaE5OEERt3TzHDUU+HW/ehUH6wiqTf4oidVi
-	 kj1GBtRSOia90GEMKcSMtnJ30EIMPOYd+Igz6HTiVLfv+735SmXe34dTbOHir3ljkzA==
+	bh=LNW1lCPSjVeNipZvYpG0U0Yk4q+AJ3NFHV7KjzTyAvw=;
+	b=5FwkYu5Vn8Z2jnXDDs4e49JOa2WqFt1BV2kXP7yqWARlYXzGrIDn3NEhb6WG96Vm8Vki
+	 IHl6efe5HmlTiFUErp2ewfunKW1Ls7xU1D181cTs900m72GIePUfh4XJtDkPvGrzWTYud
+	 QLAbGS0Uc0kuqqhFusRONSByg82elQhmkteSPhzX0O+qp8NNm6Q1qx8C0arCqjr5GwcF5
+	 5FachnInnAmpOVbpkXnXbRuSQkIqQ4ibFKU4hRBel6SudPQyEekFPswhVRJHRHwHx/jQZ
+	 zZL15H+0hKLIq3++fwGPdZyKaPFIs234+fxRWnlr09qpR72v8EabXJ3eC7S4ueAM52g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QD+bprM6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjEvutms;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 726CF606A31F;
-	Fri, 25 Dec 2026 14:32:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20B5B606A31A;
+	Fri, 25 Dec 2026 14:32:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QD+bprM6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF3521F000D9;
-	Fri, 25 Dec 2026 14:32:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjEvutms
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 898BB1F000D9;
+	Fri, 25 Dec 2026 14:32:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798209156;
-	bh=o3DyopmIoZqa1wxP3v91JKyDvoXKiSjXGIWakb3PJtc=;
+	s=k20260515; t=1798209166;
+	bh=LNW1lCPSjVeNipZvYpG0U0Yk4q+AJ3NFHV7KjzTyAvw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QD+bprM6GtiilizkpHYqQJ046CsGd+plMHjfZSR1S9nqq3/qfvSaIYlDIoLWQSpxn
-	 GwG3Ln6rCGC3yBwm7Uf2V9miNZ65qmcFPDeXsdOOexO6+CFnE6tt2AaITJoXtp3Azv
-	 QoUcV8zCdlI6BtDPRd3dZUGzUReOaKjqnJuvfqY/cSrPZslKSQkwfgqU49NnbV7TL5
-	 f39JwGsTHbzg0baeY8B8GyGMjUqZgHda5DGdqcZIKRKosR2zZwk0BdB7zL00AH0R4r
-	 HHSH0tojrRE+lee/XLqZh+XpJq4REiUriCOdmYZ/h0hIIpuzAGCHdPNejIjHzB9HVL
-	 NpERXY5kJxx/w==
-Message-ID: <sashiko-outbox-288315@kernel.org>
+	b=IjEvutms/759sGJ7J4O7AssxSSp6eWHSZOaFyfss6L2pkmvD5NgXxBy9CLcw7Dj+F
+	 33pqsVxrusX9oxaYtC84w6Iqs4Fk2xPl7O4P4OKS7sCmZ4pF7RN3NbfpT5ADUW2Yja
+	 KuPIIS6gnw0sdew8OIM40/lJQ7MKVJSgZlfAh+ESat3MxeJtE52oniCB3o480WRs9q
+	 BWdVt8vB9Jlr+FXM5TebnCp0fOiCcUxSvignyOR5YEwKvj0stR1i5ve5RjQccdxM3Q
+	 KEq7vpiOlCRVH6KgIpir1sy2ufw+iqyHW3w3DjGGUASAj8deotLwbJZ9SzJcPgrHqs
+	 H55637MByWTVQ==
+Message-ID: <sashiko-outbox-288316@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 07/10] ASoC: rt5677: Provide a bias path for headset
- buttons
+Subject: Re: [PATCH v9 09/10] ASoC: Intel: cht_rt5677: Resolve board GPIOs
+ without codec reprobe
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Maurizio Casciano" <mauriziocasciano7@gmail.com>, linux-sound@vger.kernel.org
 Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261225140546.445667-8-mauriziocasciano7@gmail.com>
+In-Reply-To: <20261225140546.445667-10-mauriziocasciano7@gmail.com>
 References: <20261225140546.445667-1-mauriziocasciano7@gmail.com>
- <20261225140546.445667-8-mauriziocasciano7@gmail.com>
+ <20261225140546.445667-10-mauriziocasciano7@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
@@ -61,208 +61,153 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 14:32:35 +0000
+Date: Fri, 25 Dec 2026 14:32:46 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [High] ASoC: rt5677: dsp_work trylock reschedule defeats BIAS_OFF
-  flush on suspend
-- [High] ASoC: rt5677: rt5677_suspend() resets codec without clearing
-  is_dsp_mode
-- [High] ASoC: rt5677: self-deadlock between rt5677_dsp_work() and async
-  BIAS_OFF
-- [Medium] ASoC: rt5677: BIAS_OFF -EIO unbalances runtime PM and skips
-  suspend
-- [Medium] ASoC: rt5677: rt5677_dsp_work() cancel path clobbers
-  dsp_vad_en
-- [Medium] ASoC: rt5677: failed RT5677_PWR_DSP1 write poisons regcache
-  on resume
+- [Medium] ASoC: rt5677: rt5677_remove() leaves dsp_vad_en state stale
+  on rebind
+- [Medium] ASoC: rt5677: rt5677_probe() fails to restore volatile
+  GPIO/IRQ regs
+- [Medium] ASoC: rt5677: rt5677_probe() leaves suspend-disabled IRQ
+  disabled
+- [Medium] ASoC: rt5677: missing lock and IRQ sync in rt5677_remove()
+  and rt5677_probe()
+- [Medium] ASoC: rt5677: codec powered off without regcache cache-only
+  mode
 --
 
-commit 68b9b15e88ea42f9cd39666201b5fb6428ccf653
+commit 65f0077f91fb855a3a12d1117bac1d7e81340740
 Author: Maurizio Casciano <mauriziocasciano7@gmail.com>
 
-ASoC: rt5677: Provide a bias path for headset buttons
+ASoC: Intel: cht_rt5677: Resolve board GPIOs without codec reprobe
 
-This commit adds an optional DAPM headset button bias path on MICBIAS1,
-serializes reference settling and physical register checks with DSP mode
-transitions, and exports helpers for machine drivers to register, check,
-and wait on headset bias.
+This commit moves the Yoga Book speaker-enable ACPI GPIO mapping into the
+rt5677 codec driver and resolves the remaining board GPIOs from a private
+software node at link initialization.  It also adds codec power and
+regcache restoration in rt5677_probe() when the ASoC component rebinds
+after teardown.
+
+Link: https://lore.kernel.org/platform-driver-x86/apLZF6b3F39z6bUc@google.c=
+om/
 
 > diff --git a/sound/soc/codecs/rt5677.c b/sound/soc/codecs/rt5677.c
-> index 4f13f401f506e..9ea6cae44c641 100644
+> index 9ea6cae44c641..ea68ee9beedc3 100644
 > --- a/sound/soc/codecs/rt5677.c
 > +++ b/sound/soc/codecs/rt5677.c
 
 [ ... ]
 
-> @@ -912,19 +914,37 @@ static void rt5677_dsp_work(struct work_struct *wor=
-k)
->  		 * output if a hotword is detected.
->  		 */
+> @@ -5125,6 +5126,25 @@ static int rt5677_probe(struct snd_soc_component *=
+component)
 > =20
-> -		rt5677_set_vad_source(rt5677);
-> -		rt5677_set_dsp_mode(rt5677, true);
-> +		/* Do not take the interface from an active button supply. */
-> +		/* Bias OFF can flush this work with the DAPM mutex held. */
-> +		if (!mutex_trylock(&rt5677->component->card->dapm_mutex)) {
-> +			schedule_delayed_work(&rt5677->dsp_work, msecs_to_jiffies(20));
-> +			return;
-> +		}
-
-[Severity: High]
-Can rescheduling dsp_work here defeat flush_delayed_work(&rt5677->dsp_work)
-in SND_SOC_BIAS_OFF during system suspend?
-
-snd_soc_suspend() holds card->dapm_mutex across snd_soc_dapm_sync() while
-transitioning the codec to SND_SOC_BIAS_OFF.  If dsp_work is queued to
-enable VAD (for example during the 1000 ms delay scheduled in
-SND_SOC_BIAS_STANDBY), flush_delayed_work() runs rt5677_dsp_work(),
-mutex_trylock() fails, and the worker re-arms itself 20 ms later and
-returns with is_dsp_mode still false.  BIAS_OFF then skips clearing
-dsp_vad_en, rt5677_suspend() skips cache-only mode and hardware reset, and
-20 ms later dsp_work wakes up during suspend to power on the DSP without
-MCLK and call request_firmware().
-
-Reaching directly into card->dapm_mutex with raw mutex_trylock() also
-acquires lockdep subclass 0 (SND_SOC_DAPM_CLASS_ROOT) rather than
-SND_SOC_DAPM_CLASS_RUNTIME used by snd_soc_card_dapm_mutex_lock().
-
-> +		ret =3D snd_soc_dapm_sync_unlocked(dapm);
-> +		if (ret < 0 || snd_soc_dapm_get_pin_status(dapm, RT5677_HEADSET_BUTTON=
-S)) {
-> +			snd_soc_dapm_mutex_unlock(dapm);
-> +			goto cancel;
-> +		}
+>  	rt5677->component =3D component;
+> =20
+> +	/* Component teardown can leave the I2C device bound but in reset. */
+> +	if (rt5677->component_reset) {
+> +		int ret;
 > +
-> +		mutex_lock(&rt5677->dsp_mode_lock);
-> +		snd_soc_dapm_mutex_unlock(dapm);
-> +		ret =3D rt5677_set_vad_source(rt5677);
-> +		if (!ret)
-> +			rt5677->is_dsp_mode =3D true;
-> +		mutex_unlock(&rt5677->dsp_mode_lock);
-> +		if (ret)
-> +			goto cancel;
+> +		gpiod_set_value_cansleep(rt5677->pow_ldo2, 1);
+> +		gpiod_set_value_cansleep(rt5677->reset_pin, 0);
+> +		usleep_range(10000, 11000);
+> +		regcache_cache_only(rt5677->regmap, false);
+> +		regcache_mark_dirty(rt5677->regmap);
+> +		ret =3D regcache_sync(rt5677->regmap);
 
 [Severity: Medium]
-Can a failed RT5677_PWR_DSP1 write in rt5677_set_vad_source() poison the
-regcache and break the next resume?
+Does regcache_sync() fail to restore the volatile GPIO and IRQ registers
+wiped by rt5677_remove()?
 
-RT5677_PWR_DSP1 is cached in the rbtree regcache, and _regmap_write()
-writes the new value into the cache before map->reg_write() without rolling
-it back on I2C failure.  Because is_dsp_mode remains false on error, cancel
-skips rt5677_stop_dsp() and leaves RT5677_PWR_DSP set in the cache.  On the
-next suspend/resume cycle, regcache_sync() replays RT5677_PWR_DSP1 and
-switches the chip into DSP I2C mode mid-sync while is_dsp_mode is false,
-corrupting the remaining synced registers and subsequent I2C traffic.
+rt5677_volatile_register() marks RT5677_GPIO_CTRL1, RT5677_IRQ_CTRL1, and
+RT5677_GPIO_CTRL2 volatile, so regcache_sync() skips them.  After component
+unbind and rebind, one-time I2C probe and IRQ setup in those registers --
+GPIO1 IRQ pin muxing, active jack-detect IRQ enables (rt5677->irq_en), and
+GPIO5 output direction for RT5677_DMIC_CLK2 -- is lost in hardware.
+
+> +		if (ret) {
+> +			gpiod_set_value_cansleep(rt5677->reset_pin, 1);
+> +			gpiod_set_value_cansleep(rt5677->pow_ldo2, 0);
+> +			return ret;
+> +		}
+
+[Severity: Medium]
+Can powering off the codec without enabling cache-only mode leave live I2C
+transfers hitting a powered-off, reset-asserted chip?
+
+If regcache_sync() fails here, this error path asserts reset_pin and
+disables pow_ldo2 without restoring regcache_cache_only(rt5677->regmap,
+true), regcache_mark_dirty(), and cache_restore_pending =3D true as
+rt5677_resume() does.  rt5677_remove() has the same gap when it powers the
+codec down while the I2C device stays bound, so gpio_chip callbacks or
+rt5677_irq() issue live I2C transfers against an unpowered codec and fail
+with I2C errors.
+
+> +		rt5677->component_reset =3D false;
+> +		WRITE_ONCE(rt5677->cache_restore_pending, false);
+> +	}
+
+[Severity: Medium]
+Is rt5677->irq left disabled after rebind if teardown ran while
+suspend_irq_disabled was set?
+
+rt5677_suspend() disables rt5677->irq and sets suspend_irq_disabled =3D tru=
+e,
+which stays set if the card unbinds before deferred resume runs or after
+rt5677_resume() fails at regcache_sync().  Bringing the codec back online
+here clears component_reset and cache_restore_pending without checking
+suspend_irq_disabled or calling enable_irq(rt5677->irq), leaving
+jack-detect and hotword interrupts disabled until another suspend/resume
+cycle.
 
 [ ... ]
 
-> +cancel:
-> +		rt5677->dsp_vad_en =3D false;
-> +		rt5677->dsp_vad_en_request =3D false;
-
-[Severity: Medium]
-Can these unlocked writes clobber a concurrent DSP VAD enable request?
-
-CPU0 (rt5677_dsp_work)           CPU1 (rt5677_dsp_vad_put)
-snd_soc_dapm_mutex_unlock(dapm)
-                                 snd_soc_dapm_mutex_lock(dapm)
-                                 rt5677_set_dsp_vad(..., true)
-                                   dsp_vad_en_request =3D true
-                                   dsp_vad_en =3D true
-                                   schedule_delayed_work(&dsp_work, 0)
-                                 snd_soc_dapm_mutex_unlock(dapm)
-cancel:
-  dsp_vad_en =3D false             <-- clobbers accepted request
-  dsp_vad_en_request =3D false
-
-rt5677_dsp_vad_put() returns 0 (or rt5677_spi_prepare() succeeds), but the
-newly queued dsp_work reads dsp_vad_en as false and silently drops the
-enable request.
-
-[ ... ]
-
-> @@ -4689,12 +4917,15 @@ static int rt5677_set_bias_level(struct snd_soc_c=
-omponent *component,
->  		break;
-> =20
->  	case SND_SOC_BIAS_OFF:
-> -		flush_delayed_work(&rt5677->dsp_work);
-> +		if (current_work() !=3D &rt5677->dsp_work.work)
-> +			flush_delayed_work(&rt5677->dsp_work);
-
-[Severity: High]
-Does the current_work() check fail to prevent a self-deadlock when
-rt5677_dsp_work() calls snd_soc_dapm_sync_unlocked(dapm)?
-
-system_percpu_wq (dsp_work)       async_wq (dapm_post_sequence_async)
-rt5677_dsp_work()
-  mutex_trylock(&card->dapm_mutex)
-  snd_soc_dapm_sync_unlocked()
-    dapm_power_widgets()
-      async_schedule_domain(...)
-                                  dapm_post_sequence_async()
-                                    rt5677_set_bias_level(BIAS_OFF)
-                                      current_work() !=3D &dsp_work.work
-                                      flush_delayed_work(&dsp_work)
-      async_synchronize_full_domain() <-- deadlock
-
-dapm_power_widgets() runs component SND_SOC_BIAS_OFF callbacks on async_wq
-under a separate async entry work item while waiting in
-async_synchronize_full_domain().  Because current_work() does not match
-&rt5677->dsp_work.work on async_wq, flush_delayed_work() still executes and
-blocks forever on rt5677_dsp_work() while card->dapm_mutex is held, hanging
-subsequent DAPM operations and suspend.
-
->  		if (rt5677->is_dsp_mode) {
->  			/* Turn off the DSP before suspend */
->  			rt5677->dsp_vad_en =3D false;
->  			schedule_delayed_work(&rt5677->dsp_work, 0);
->  			flush_delayed_work(&rt5677->dsp_work);
-> +			if (rt5677->is_dsp_mode)
-> +				return -EIO;
->  		}
-
-[Severity: Medium]
-Does returning -EIO from SND_SOC_BIAS_OFF unbalance runtime PM and cause
-suspend to skip rt5677_suspend()?
-
-When snd_soc_dapm_set_bias_level() gets an error, dapm->bias_level stays at
-SND_SOC_BIAS_STANDBY, yet dapm_post_sequence_async() still calls
-pm_runtime_put() unconditionally.  The next power-up skips
-pm_runtime_get_sync() because bias is already STANDBY, and a later BIAS_OFF
-calls pm_runtime_put() a second time.  Because rt5677 does not set
-idle_bias_on, snd_soc_suspend() also skips rt5677_suspend() when bias is
-left in SND_SOC_BIAS_STANDBY, leaving the codec IRQ enabled and the
-reset/power GPIOs unasserted across suspend.
-
-[ ... ]
-
-> @@ -4944,6 +5175,8 @@ static int rt5677_suspend(struct snd_soc_component =
+> @@ -5158,6 +5178,8 @@ static void rt5677_remove(struct snd_soc_component =
 *component)
->  		}
->  	}
+>  	cancel_delayed_work_sync(&rt5677->dsp_work);
 > =20
-> +	/* Drain bias transactions after disabling the IRQ, before reset. */
-> +	guard(mutex)(&rt5677->dsp_mode_lock);
->  	if (!rt5677->dsp_vad_en) {
->  		WRITE_ONCE(rt5677->cache_restore_pending, true);
->  		regcache_cache_only(rt5677->regmap, true);
+>  	regmap_write(rt5677->regmap, RT5677_RESET, 0x10ec);
+> +	rt5677->component_reset =3D true;
+> +	rt5677->is_dsp_mode =3D false;
 
-[Severity: High]
-Can rt5677_suspend() hardware-reset the codec back to normal I2C mode while
-rt5677->is_dsp_mode remains true?
+[Severity: Medium]
+Should rt5677_remove() also clear dsp_vad_en and dsp_vad_en_request when it
+resets the codec?
 
-If rt5677_stop_dsp() fails its retries (or rt5677_set_dsp_vad(component,
-false) clears dsp_vad_en shortly before suspend while the idle codec is
-already in SND_SOC_BIAS_OFF), this branch asserts pow_ldo2 low and
-reset_pin high without clearing is_dsp_mode.  On resume, regcache_sync()
-then sends every register write through rt5677_dsp_mode_i2c_write() to a
-normal-mode codec, hitting physical address 0x00 (RT5677_RESET) and
-0x01/0x03/0x04 on each synced register, corrupting cache restoration and
-leaving rt5677_check_headset_bias() stuck returning 1 indefinitely.
+When the codec is idle in SND_SOC_BIAS_OFF with DSP VAD active, card
+teardown skips rt5677_set_bias_level(SND_SOC_BIAS_OFF), so rt5677_remove()
+wipes the DSP firmware while leaving dsp_vad_en and dsp_vad_en_request
+true.  After rebind, rt5677_suspend() sees dsp_vad_en set and skips
+powering down the codec across suspend, while rt5677_dsp_vad_get() falsely
+reports VAD enabled.
+
+>  	gpiod_set_value_cansleep(rt5677->pow_ldo2, 0);
+>  	gpiod_set_value_cansleep(rt5677->reset_pin, 1);
+>  }
+
+[Severity: Medium]
+Are rt5677_remove() and the component_reset path in rt5677_probe() missing
+synchronization with rt5677_irq(), resume_irq_check, and rt5677_resume()?
+
+rt5677->gpio_chip, rt5677->irq, and resume_irq_check stay attached to
+i2c->dev across component unbind/rebind, and
+snd_soc_card_cleanup_resources() does not flush card->deferred_resume_work.
+Unlike rt5677_suspend() and rt5677_dsp_work(), neither rt5677_remove() nor
+rt5677_probe() cancels resume_irq_check, disables rt5677->irq, or holds
+irq_lock and dsp_mode_lock:
+
+CPU0                               CPU1
+rt5677_remove()
+  regmap_write(..., RT5677_RESET)
+  rt5677->is_dsp_mode =3D false      rt5677_irq()
+                                     mutex_lock(&rt5677->irq_lock)
+  pow_ldo2 =3D 0; reset_pin =3D 1        rt5677_check_hotword()
+                                       read is_dsp_mode / I2C <-- race
+
+This causes a data race on is_dsp_mode and concurrent I2C regmap transfers
+against a codec that is powered off, held in reset, or in its 10 ms
+reset-release window.  rt5677_resume() can also race with rt5677_remove()
+and reschedule dsp_work or resume_irq_check during teardown.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225140546.4456=
-67-1-mauriziocasciano7@gmail.com?part=3D7
+67-1-mauriziocasciano7@gmail.com?part=3D9
