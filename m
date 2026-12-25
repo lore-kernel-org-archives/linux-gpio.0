@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798158166;
-	b=o7y+E1ECUgKLrE+oEghlqft+0wfYxTy1q+IoFy+VV0nK0qNaujJUQgVvzhj9c2SyqFwn
-	 KT/C4/ulPau9G+psMpGu1F8bvadmzY3WtIykOGMGNPi1xGYX92H0lk9CKGs9b8/0+EOOT
-	 9Ie/23Dbad5xgOlFPPegU8yLX1jGyu8LBiG7/m3F9FGPA29/0LznhSxufxMxpDaUuBYNs
-	 ZR8NLdtmBjrR9RjRnmlVDeTY0K8RpQvjfM79g+NkHzCCMYDL/Iv1sq0cKY1PiFQYM4dGE
-	 f1E0kcr9Fo3Fhq09jZ948JX6wtM493x96FItkXDL/QoDGKafOmrGEGHLFcUee0bAtFg==
+	t=1798158784;
+	b=2EH8aXp0S397v9O9tYqCWrJNi+7SEeFfdK2DA35QNWt3FFoNFmKn/prgc337bHsy8k/P
+	 CA+2WxGuA5chn4LThsaIpbxXwqPhb1jfa+Pcj3QiNPsnkrCv0Wl61OdlaWJeS4wW81qAU
+	 LanmzoM5VgqnSTV2OfMPUnSjSX8t+7FRPuEBt9xIp6r6q5qt0Wd96WG3Sg1hJVMvn6fdz
+	 goTepuA6XJKinVdNm/YM+6rZ45a8Lnsi/m/fMI8QX0FRFYhVWDcUY8eHNcJRnep07gX6q
+	 g6g4cY10Xa2PBlMsz705cHhTm5fetX1grc0+rwP8Yh2cVJFKlhOMhbPlb/if0WqpyuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798158166;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798158784;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=hMaUdlyKtP381a76oADxqIwqfxPjrJAbNx2ceb5pzcg=;
-	b=L5i+FykOSSpdISz6zFruplX8IDzIJ+LaRaN7tsVL2Fbx9HyC5KeJYVOh3uccywmCgSzG
-	 PiKQPDxj9eAXB7h5WqYqiWeyDVKf6e7oYxIq6OJq2h66XAwFuQkqyX4Dkbf4raKyS9Cao
-	 BtriLxDVH5sCGLOTUrDk3YlfORs8zl41RtD0MiJOGZ6YU0ONZ3p4VV7sxWTZbo5N0btaW
-	 x7WRS8Nvjg8jzlz0163nV8qB4ImMMW+7HQ1rrv5fUaZcNVpvxtn5Qpsdhesz2zt4NL4Os
-	 aXYRQyfdHafjzqDjJADcgudix59GshbRyhK5x7o2F+qIDDtdHqvpDiRVKI0XSjnp0LQ==
+	bh=7FnUia/0RHTWr3U1RgqwW3FBZnRNyYtchHBsVUHbA10=;
+	b=fK/MacB5cXYqKvwj9QSxaeKm7UivJn4mw2jnEbC1kM8HTSQP64RIW6BTJyBtS+++fGxL
+	 GqS8HlLerz7edjtG3NJs/xdpfOQdFx2l34ZoWWGAdh64weHwVJs5AZkNwVwLUs5CJa1NL
+	 eMM3wMffJHYewIo42iZe7wagHzycH/4zdrad3pAJuXA1GQaWXZBQIcLdS+WmbXNs2B519
+	 G9hg/uKKmg54Qk43WKSylAjIsPCwpbWvUH4R0M1E0z/GcM6hHRVfCivuQ+2rXpXDwUMUM
+	 Esev8oF7X7SeurhF5+vLxVOFuuBPwnYbrnbHWL6Od094FD3KC9x3usg8eIC0ueWXteQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HsIS6u2v;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZYSIexFx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04BEF606A31A;
-	Fri, 25 Dec 2026 00:22:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0798E606A31A;
+	Fri, 25 Dec 2026 00:33:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HsIS6u2v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B52D51F000D9;
-	Fri, 25 Dec 2026 00:22:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZYSIexFx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B5201F000D9;
+	Fri, 25 Dec 2026 00:33:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798158165;
-	bh=hMaUdlyKtP381a76oADxqIwqfxPjrJAbNx2ceb5pzcg=;
+	s=k20260515; t=1798158783;
+	bh=7FnUia/0RHTWr3U1RgqwW3FBZnRNyYtchHBsVUHbA10=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HsIS6u2vYqemrBkf4MMwbZUt65+vud8PXjj+jwd8eGErmug6jyFwJ6FM42ZUFXSMW
-	 UfGziOp3oA7rfhoI92zzGFl9CJPh/h7B3VH4Lc5NT1E5Wy8Xbvhi7u6dRqhq0NGzGJ
-	 jrNaIKau0kahk3wRbTcI0+2N/7Cm8g0deZBxIubU/VkuD7eurKH26YdeEumxrm6ii3
-	 blJ5+3IW71p3dASa94T3iPWi1FD8H5LncabA3t8uAVBsr6h1Ilo6kB5S9CCOAglxuu
-	 u59uQ/+cxxK+2wm2E9TaNhNEJjJgWbcPpgBHISUuZdL9unNDeto492oQIe9n54UfQ8
-	 F/6vwi3ssHazg==
-Message-ID: <sashiko-outbox-287781@kernel.org>
+	b=ZYSIexFxMAwAJ+Nmsij9ui7/ByczEXAyItAAuAz1wJ3Bnvnv5fQR6LxleZJmVeUGu
+	 vai69pD0ifpBJx3hoZHBsj/MOCFSBXjkVRL3Nmcs2EghYXWx9fE9eUQli/m3DDVaol
+	 VkdfWI6t6Liym/hbUIfRy41awzUZ9zvRCgTWLBt0LaQ0oUP9lD0g49kNW1ezIfkhl8
+	 yIVPHu/khjftH5taI6U9XhpzntKzir7a2Q17LZ4q4hb32IdGx/LBiC6MeZFTEElph7
+	 YvBcinMzZRqtCaR4gM58cN6exganVKzZBj/HtZHG3iZIqy5MI3QjwmhJQtRPPRpMZO
+	 SQNDpcfw+mqVw==
+Message-ID: <sashiko-outbox-287786@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 03/10] ASoC: ts3a227e: Recover jack state after
- failed register reads
+Subject: Re: [PATCH v6 10/10] ASoC: rt5677: Restore GPIO outputs on resume
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Maurizio Casciano" <mauriziocasciano7@gmail.com>, linux-sound@vger.kernel.org
 Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261224235131.607267-4-mauriziocasciano7@gmail.com>
+In-Reply-To: <20261224235131.607267-11-mauriziocasciano7@gmail.com>
 References: <20261224235131.607267-1-mauriziocasciano7@gmail.com>
- <20261224235131.607267-4-mauriziocasciano7@gmail.com>
+ <20261224235131.607267-11-mauriziocasciano7@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
@@ -61,166 +60,158 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 00:22:45 +0000
+Date: Fri, 25 Dec 2026 00:33:03 +0000
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] ASoC: ts3a227e: ts3a227e_key_work() charges retries before
-  card ready check
-- [Medium] ASoC: ts3a227e: stale latch_failed blocks IRQ retry budget
-  replenishment
-- [Medium] ASoC: ts3a227e: race between ts3a227e_card_ready() and
-  snd_soc_suspend()
+- [Medium] ASoC: rt5677: rt5677_gpio_get() races with codec resume and
+  reads reset state
+- [Medium] ASoC: rt5677: -EBUSY in rt5677_gpio_request() breaks
+  nonexclusive gpiolib
+- [Low] ASoC: rt5677: rt5677_gpio_get_direction() -EBUSY desyncs
+  GPIOD_ASIS flags
 --
 
-commit b2d4c46dd9672c9ccca05ccb84995c5685a258e2
+commit aee3a50bba214319777ed49722d636914a901e75
 Author: Maurizio Casciano <mauriziocasciano7@gmail.com>
 
-ASoC: ts3a227e: Recover jack state after failed register reads
+ASoC: rt5677: Restore GPIO outputs on resume
 
-This commit adds mutex serialization, ALSA device lifecycle callbacks, and
-delayed work recovery to the ts3a227e driver so that transient I2C read
-failures do not leave jack or button state stale.
+This commit tracks GPIO1 through GPIO5 output directions and levels
+configured via gpiolib under a mutex and restores them from
+rt5677_resume() after regcache_sync().  It also blocks GPIO requests,
+updates, and direction reads while cache restoration is pending.
 
-> diff --git a/sound/soc/codecs/ts3a227e.c b/sound/soc/codecs/ts3a227e.c
-> index dfd16ac19469f..1cb26feec58c4 100644
-> --- a/sound/soc/codecs/ts3a227e.c
-> +++ b/sound/soc/codecs/ts3a227e.c
-
-[ ... ]
-
-> +static bool ts3a227e_card_ready(struct ts3a227e *ts)
-> +{
-> +	struct snd_soc_card *card =3D ts->jack->card;
-> +
-> +	if (!ts->bound) {
-> +		if (!snd_soc_card_is_bound(card))
-> +			return false;
-> +		ts->bound =3D true;
->  	}
-> +
-> +	return snd_power_get_state(card->snd_card) =3D=3D SNDRV_CTL_POWER_D0;
->  }
-
-[Severity: Medium]
-Can ts3a227e_card_ready() race with snd_soc_suspend() and leave codec
-widgets powered on during suspend?
-
-Because snd_soc_component_device_link_add() suspends the card before its
-components, snd_soc_suspend() runs before ts3a227e_suspend() disables the
-IRQ.  ts3a227e_card_ready() only reads card->power_state without locking,
-and ts3a227e_process_events() sleeps in I2C I/O before reporting:
-
-CPU0                              CPU1
-                                  ts3a227e_interrupt()
-                                    ts3a227e_process_events()
-                                      ts3a227e_card_ready() =3D=3D true
-                                      ts3a227e_read_state()  [sleeps]
-snd_soc_suspend()
-  snd_power_change_state(...D3hot)
-  snd_soc_dapm_sync()
-  ... (suspends codecs)
-                                      ts3a227e_update_state()
-                                        ts3a227e_jack_report()
-                                          snd_soc_jack_report()
-                                            ...
-                                              snd_soc_dapm_sync()
-                                                <-- wakes suspended codec
-
-Board notifiers such as cht_ti_jack_event() and rk_jack_event() call
-snd_soc_dapm_force_enable_pin(), which bypasses dapm_suspend_check() in
-D3hot and writes to an already-suspended codec.
-
-ts3a227e_recover() also checks ts3a227e_card_ready() without card PM
-synchronization before calling ts3a227e_jack_report() instead of
-snd_soc_jack_release_buttons().
+> diff --git a/sound/soc/codecs/rt5677.c b/sound/soc/codecs/rt5677.c
+> index 98f7b533a11de..76245f2f0dd7b 100644
+> --- a/sound/soc/codecs/rt5677.c
+> +++ b/sound/soc/codecs/rt5677.c
+> @@ -4918,6 +4918,69 @@ static int rt5677_update_gpio_bits(struct rt5677_p=
+riv *rt5677, unsigned offset,
 
 [ ... ]
 
-> +static int ts3a227e_process_events(struct ts3a227e *ts, bool work, bool =
-*handled)
+> +static int rt5677_gpio_request(struct gpio_chip *chip, unsigned int offs=
+et)
 > +{
-> +	unsigned int events, keys, acc, i;
-> +	bool changed;
->  	int ret;
-> =20
-> +	/* Do not poll read-to-clear latches while waiting for the card. */
-> +	if (work && !ts3a227e_card_ready(ts))
-> +		goto wait_card;
-> +
-> +	ret =3D regmap_read(ts->regmap, TS3A227E_REG_INTERRUPT, &events);
->  	if (ret) {
-> -		dev_err(dev, "failed to clear key interrupt ret=3D%d\n", ret);
-> -		return IRQ_NONE;
-> +		/*
-> +		 * A failed read can clear an event. Do not replenish retries
-> +		 * on each retrigger of the same asserted level interrupt.
-> +		 */
-> +		if (!work && !ts->latch_failed && ts->retries =3D=3D 3)
-> +			ts->retries =3D 0;
-> +		ts->latch_failed =3D true;
-> +		return ret;
->  	}
-
-[Severity: Medium]
-Can a stale ts->latch_failed block retry budget replenishment on a later
-hardware interrupt?
-
-ts->latch_failed is set on any failed TS3A227E_REG_INTERRUPT read,
-including worker retries, and is only cleared when that read succeeds.  If
-recovery exhausts all three retries on that read, ts->retries stays 3 and
-ts->latch_failed stays true after INTB has deasserted.
-
-When a later jack event fires ts3a227e_interrupt() and its first
-TS3A227E_REG_INTERRUPT read fails transiently, !ts->latch_failed is false,
-so ts->retries is not reset and ts3a227e_recover() schedules zero retries.
-If that failed read cleared the hardware latch, the new event is lost.
-
-[ ... ]
-
-> +static void ts3a227e_key_work(struct work_struct *work)
-> +{
-> +	struct ts3a227e *ts =3D container_of(work, struct ts3a227e, key_work.wo=
-rk);
-> +	bool handled;
+> +	struct rt5677_priv *rt5677 =3D gpiochip_get_data(chip);
+> +	unsigned int mask, val;
 > +	int ret;
 > +
-> +	guard(mutex)(&ts->lock);
-> +	/* A newer IRQ can replace a timer while this worker waits for the lock=
-. */
-> +	if (delayed_work_pending(&ts->key_work))
-> +		return;
-> +	ts->retry_queued =3D false;
-> +	if (!ts->online || !ts->jack || ts->suspended ||
-> +	    ts->phase =3D=3D TS3A227E_IDLE || ts->phase =3D=3D TS3A227E_ARMED)
-> +		return;
+> +	if (offset >=3D RT5677_GPIO6)
+> +		return 0;
 > +
-> +	if (ts->phase =3D=3D TS3A227E_RETRY) {
-> +		if (ts->retries >=3D 3)
-> +			return;
-> +		ts->retries++;
-> +	}
-> +
-> +	ret =3D ts3a227e_process_events(ts, true, &handled);
-> +	if (ret)
-> +		ts3a227e_recover(ts, ret);
-> +}
+> +	guard(mutex)(&rt5677->gpio_lock);
+> +	if (READ_ONCE(rt5677->cache_restore_pending))
+> +		return -EBUSY;
 
 [Severity: Medium]
-Does ts3a227e_key_work() charge ts->retries even when no register I/O is
-attempted?
+Does returning -EBUSY from rt5677_gpio_request() break consumers that pass
+GPIOD_FLAGS_BIT_NONEXCLUSIVE, such as regulator-fixed?
 
-If a TS3A227E_RETRY work item runs while the card is not yet bound or has
-left SNDRV_CTL_POWER_D0, ts3a227e_key_work() increments ts->retries before
-ts3a227e_process_events() checks ts3a227e_card_ready() and jumps to
-wait_card without performing any I/O.
+gpiolib treats -EBUSY from gpiod_request() as an already-requested shared
+line:
 
-When ts->retries is already 2, this consumes the last retry slot.  If the
-first real recovery read once the card returns to D0 fails transiently,
-ts3a227e_recover() sees ts->retries =3D=3D 3 and schedules no further retri=
-es,
-leaving jack state stale.
+drivers/gpio/gpiolib.c:gpiod_find_and_request() {
+	...
+	if (ret) {
+		if (!(ret =3D=3D -EBUSY && flags & GPIOD_FLAGS_BIT_NONEXCLUSIVE))
+			return ERR_PTR(ret);
+		...
+		return desc;
+	}
+}
+
+When rt5677_gpio_request() returns -EBUSY, gpiod_request() drops the module
+reference and skips gpio_device_get(), yet gpiod_find_and_request() still
+returns desc without GPIOD_FLAG_REQUESTED, without configuring the line, and
+without recording it in gpio_ctrl2_val.  When the consumer later calls
+gpiod_put() -> gpiod_free(), both module_put() and gpio_device_put()
+underflow their reference counts.
+
+Returning -EAGAIN instead of -EBUSY avoids colliding with gpiolib's
+nonexclusive check.
+
+[ ... ]
+
+> @@ -4968,6 +5031,11 @@ static int rt5677_gpio_get_direction(struct gpio_c=
+hip *chip, unsigned int offset
+>  	unsigned int reg =3D bank ? RT5677_GPIO_CTRL3 : RT5677_GPIO_CTRL2;
+>  	int ret;
+> =20
+> +	guard(mutex)(&rt5677->gpio_lock);
+> +	/* Do not report the reset direction while resume is in progress. */
+> +	if (!bank && READ_ONCE(rt5677->cache_restore_pending))
+> +		return -EBUSY;
+> +
+>  	ret =3D regmap_test_bits(rt5677->regmap, reg, BIT(shift));
+
+[Severity: Low]
+Can returning -EBUSY here leave GPIOD_FLAG_IS_OUT out of sync with
+hardware and gpio_ctrl2_val for a GPIOD_ASIS consumer?
+
+gpiod_request_commit() calls gc->request() and gpiod_get_direction()
+separately and ignores errors from gpiod_get_direction().  A non-probe
+caller such as acpi_gpio_adr_space_handler() can race with suspend:
+
+CPU0 (GPIOD_ASIS consumer)        CPU1 (suspend)
+gpiod_request_commit()
+  rt5677_gpio_request()
+    samples GPIO_CTRL2
+                                  rt5677_suspend()
+                                    rt5677_gpio_block()
+                                      cache_restore_pending =3D true
+  gpiod_get_direction()
+    rt5677_gpio_get_direction()
+      returns -EBUSY  <-- GPIOD_FLAG_IS_OUT left stale
+
+Because gpiod_free_commit() preserves GPIOD_FLAG_IS_OUT across free and
+re-request (or hardware direction may have been changed externally),
+skipping the flag update leaves desc->flags permanently mismatched after
+resume.  Later gpiod_set_value_cansleep() calls either fail with -EPERM or
+write the output level bit of a pin still configured as an input.
+
+Since rt5677_gpio_request() already recorded the direction in
+gpio_ctrl2_val under gpio_lock, reporting the direction from gpio_ctrl2_val
+while cache_restore_pending is set avoids the desync.
+
+[ ... ]
+
+> @@ -5164,6 +5263,8 @@ static int rt5677_resume(struct snd_soc_component *=
+component)
+> =20
+>  		regcache_cache_only(rt5677->regmap, false);
+>  		ret =3D regcache_sync(rt5677->regmap);
+> +		if (!ret)
+> +			ret =3D rt5677_restore_gpio_outputs(rt5677);
+>  		if (ret) {
+>  			WRITE_ONCE(rt5677->cache_restore_pending, true);
+>  			regcache_cache_only(rt5677->regmap, true);
+
+[Severity: Medium]
+Can rt5677_gpio_get() race with this resume path and read transient
+post-reset pin levels?
+
+snd_soc_card_resume_deferred() runs rt5677_resume() asynchronously after
+userspace and other drivers have resumed.  Unlike the other GPIO callbacks,
+rt5677_gpio_get() does not acquire gpio_lock or check cache_restore_pending
+before reading volatile RT5677_GPIO_ST:
+
+kworker (deferred resume)         CPU1 (GPIO consumer)
+snd_soc_card_resume_deferred()
+  rt5677_resume()
+    regcache_cache_only(..., false)
+    regcache_sync()
+                                  rt5677_gpio_get()
+                                    regmap_read(..., RT5677_GPIO_ST)
+                                      <-- reads reset pin state
+    rt5677_restore_gpio_outputs()
+
+As soon as regcache_cache_only(..., false) runs, a concurrent
+rt5677_gpio_get() hits hardware before rt5677_restore_gpio_outputs()
+re-enables GPIO1 through GPIO5 outputs (or before regcache_cache_only(...,
+true) on restore failure), returning reset pin values instead of -EBUSY.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224235131.6072=
-67-1-mauriziocasciano7@gmail.com?part=3D3
+67-1-mauriziocasciano7@gmail.com?part=3D10
