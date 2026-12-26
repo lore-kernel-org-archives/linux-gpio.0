@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798304695;
-	b=kUtg2deVRs/WWo/VYou8hHutCiXq5NmPq3Z11bUvqmvDbo2NAV/Zn9tFuQomhz5xCeYo
-	 vNxPA4ZsbgH3sTryi4EwBeKcKZhY/zstvQghJ+q6vSFs3BSkgshbHxiN3jYZyrDLKSuHZ
-	 g4xDQ3doEc08lRysx2pvwA+gKiQHXztMt4ER3kLhM3A067SbdWKzLg4OCekpsWnueMe6I
-	 s8ckTVno6N07L5kdOyQWAIjm0STNEnzmWyIJlyRPmkdx24oSi0MPUBlW/53tydw4smJat
-	 lidRIGh72y8ob9mV3KKZLd+7pihEjzjhMqrK/jd41Dk89eWNmDyI8oITZmuHKCt9qSg==
+	t=1798304905;
+	b=WD2WwdYQHtgoJg8sk0z4oHeHzkHo++IeQombEiEWyiosaJvyJiKy1ITB4gKKIoMjKEfw
+	 RuFKtrCmI5QemlnclgDZztqHHM5dsE9rkARffcuHtR+VSyBD5XwOEQnpxltyXiKsNgIy/
+	 jeZPq0atlURGTVlUy9N3HiEC6KvQq3MOKx/p1a9ptzH0me8MtaG6g/9PZ/6PJwzUruKiI
+	 178TOGPKAZ/3CnJaTbXg8zQrVjoVIcIhhBu0p19HCmSS2eBemJtMU8N63XhiGUC0Meitk
+	 03S88urJLiQp+CJtpK47Q7scARKfU1H47P8cMgahB8a9iLxDarB9RsRESZ03n9LS1JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798304695;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798304905;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=txcsPLl0ZdHldW7Sw+DqJqC8H4o6+DhGKeefI/S40zE=;
-	b=1P83k9AFoKsgkkngRW+/DudsytGfBy15Ab4P1f7G1CwylTLQrXwCukCoAndoNo/OGm2/
-	 m37x3KMEDL86/VXdaMedQkmvOnt+HP9lYuGbq+tQPh9vWWSIfo5wnv6eLmPu61d/9uVtA
-	 CfwJ3jA0TmsKSMRjrEW2nv5GyuUicVVS1ZKLgsqFCjVNCUoC9D5faGbEj4qSVovKkmfeY
-	 9Lsccoxi50jNlYpBhwoDgqVjSSTaAe9lLypw2vaNI2W8VgAfEKqyGXqkCGSA7pPOfrzLI
-	 JqTHOcMbfCsB5/G8ECVA2Ve4U0EHGUWIeLycSklXvlId9Ai6QJ548e/xFFY6xWxt4tQ==
+	bh=YHT/dajCKTu9uZ7BUDOMUFDT79qFkXg+EXbo9WGvH50=;
+	b=h9o73aYqMSnAIpt/S+HMOmSMC19icE4GyQApaubWJL7v2ZIBo8CtyuHhhs6Ts+z/gWP9
+	 cOOde5j+wpxu92DP0BM63LGuFD4SXSQDhP0bfNbbZpGtZqKR7F6XyV/VW0/cyg1dYx6Hb
+	 8LTdV5AGQY1UgSmaOmZhWFYfmOO8mBTMiBIlgPo7n3zqInPiVYw7tlEoVbFFN0wquftDz
+	 4vjUD8brcrN35rmBoIg0f6h/psYVi+SVdDGevOLXCHeOOKsnKdjsa8uvHRA/2yqzci31x
+	 u4BH7FWJh+bzrzwaG65vI45+adXeJGnrCBj7G+ucHr6my/M0LmoiplbbMvq6aCTt31Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hBtwvMbb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hs7UlqyG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 035B9606A31A;
-	Sat, 26 Dec 2026 17:04:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61E9B606A31F;
+	Sat, 26 Dec 2026 17:08:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hBtwvMbb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D42E1F000D9;
-	Sat, 26 Dec 2026 17:04:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hs7UlqyG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8EF51F000D9;
+	Sat, 26 Dec 2026 17:08:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798304694;
-	bh=txcsPLl0ZdHldW7Sw+DqJqC8H4o6+DhGKeefI/S40zE=;
+	s=k20260515; t=1798304905;
+	bh=YHT/dajCKTu9uZ7BUDOMUFDT79qFkXg+EXbo9WGvH50=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hBtwvMbbYexc41d0B+60I9kBXR5zUiGB+a2k5k28gJquAQCgFeiFyX/9oBBctj66l
-	 LjJLXGX9qG/XiblX6zd9F6gYEnvJhifEZYuImS59RvuXn6N/0CfaWypuD/hhvfipji
-	 uPGQSYmsfg76rwqQTfI2W9NC7Ynk2bH/Kjfyqpu9N/tIpvD0q3C2CSOK2FBpkjx81n
-	 YrSNoCaInANtQvrUk0vyifh/XTacRHy9HGwDbUy6oy93P/mcrcpS4giaqYR5mloakP
-	 wgbkbkvuz97fd9I2YnPDFlxQMl3xm/9EK+kVaQIt69jwFeC/jn1mfZkUv8AzBnkF4z
-	 Dj4lOk3D+KrBQ==
-Message-ID: <sashiko-outbox-289107@kernel.org>
+	b=Hs7UlqyGUNHMFodWJbyclSz1pJXHhjmcis5jwxgIwvHqmTkcaoYA/VogerXC8NMZk
+	 3HgnzRE6hq3UCmjTpJvBmJHfwNJOiTgCaQ0itzQQtGZ83LAirvjtvvZ4KBKf9/yA/Q
+	 oAl8aB8BRSNc+pPNK+yse8dzPwW6GZ4cScRkxB9KPGzDx/r7cfPpwS+HgaXa9sjoKx
+	 POS6ZmDeOEagPkA+GGk68kpiFYWY6xDg5A4G70L3WvdW/zuOc2Nf+TgfB0YOzpJMXo
+	 tGxP+BO44x2Fa7v7ExxZhn4LMFt8EhgtSWyIbkMceP7PIjyfv5p5vqwt4CwNniEDh+
+	 RMYpV+slPVKCQ==
+Message-ID: <sashiko-outbox-289112@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/5] dt-bindings: pinctrl: samsung: Add zuma and zumapro
- pinctrl compatibles
+Subject: Re: [PATCH 3/5] pinctrl: samsung: Allow banks with fixed wakeup
+ interrupt numbers
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Trijal Saha" <trijalsaha2012@gmail.com>
 Cc: devicetree@vger.kernel.org, linux-gpio@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261226165841.95848-2-trijalsaha2012@gmail.com>
+In-Reply-To: <20261226165841.95848-4-trijalsaha2012@gmail.com>
 References: <20261226165841.95848-1-trijalsaha2012@gmail.com>
- <20261226165841.95848-2-trijalsaha2012@gmail.com>
+ <20261226165841.95848-4-trijalsaha2012@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
@@ -61,65 +61,67 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 17:04:54 +0000
+Date: Sat, 26 Dec 2026 17:08:24 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] dt-bindings: pinctrl: samsung: inverted fallback order for zuma
-  and zumapro
+- [Low] pinctrl: samsung: unnecessary eint_fixed_num flag retains global
+  eint_num
 --
 
-commit 4d700fe730aee4c86ceab5a41e3c836d5a962dc1
+commit a4e91ad39e786d08b567cb693499cc217b7047a5
 Author: Trijal Saha <trijalsaha2012@gmail.com>
 
-dt-bindings: pinctrl: samsung: Add zuma and zumapro pinctrl compatibles
+pinctrl: samsung: Allow banks with fixed wakeup interrupt numbers
 
-This commit adds the google,zumapro-pinctrl and google,zuma-pinctrl
-compatibles to the Samsung pinctrl DT binding schema, with
-google,zumapro-pinctrl as a fallback for google,zuma-pinctrl and with
-clocks required for google,zumapro-pinctrl.
+This commit adds an eint_fixed_num flag to struct exynos_irq_chip so
+wakeup interrupt numbers can be taken from bank data instead of the
+global eint_num counter, and copies eint_num from samsung_pin_bank_data
+into samsung_pin_bank.
 
-> diff --git a/Documentation/devicetree/bindings/pinctrl/samsung,pinctrl.ya=
-ml b/Documentation/devicetree/bindings/pinctrl/samsung,pinctrl.yaml
-> index 7e49ca7b560a9..b2c2587d5971b 100644
-> --- a/Documentation/devicetree/bindings/pinctrl/samsung,pinctrl.yaml
-> +++ b/Documentation/devicetree/bindings/pinctrl/samsung,pinctrl.yaml
-> @@ -34,35 +34,40 @@ properties:
->      pattern: "^pinctrl(@.*)?"
+> diff --git a/drivers/pinctrl/samsung/pinctrl-exynos.c b/drivers/pinctrl/s=
+amsung/pinctrl-exynos.c
+> index 6b8ee7c3905d0..5e75564861f49 100644
+> --- a/drivers/pinctrl/samsung/pinctrl-exynos.c
+> +++ b/drivers/pinctrl/samsung/pinctrl-exynos.c
+> @@ -41,6 +41,7 @@ struct exynos_irq_chip {
+>  	u32 eint_pend;
+>  	u32 eint_num_wakeup_reg;
+>  	u32 eint_wake_mask_reg;
+> +	bool eint_fixed_num;
+>  	void (*set_eint_wakeup_mask)(struct samsung_pinctrl_drv_data *drvdata,
+>  				     struct exynos_irq_chip *irq_chip);
+>  };
+> @@ -728,8 +729,10 @@ __init int exynos_eint_wkup_init(struct samsung_pinc=
+trl_drv_data *d)
+>  			return -ENXIO;
+>  		}
 > =20
->    compatible:
-
-[ ... ]
-
-> +          - google,gs101-pinctrl
-> +          - google,zumapro-pinctrl
-> +          - samsung,s3c64xx-pinctrl
-
-[ ... ]
-
-> +          - tesla,fsd-pinctrl
-> +      - items:
-> +          - const: google,zuma-pinctrl
-> +          - const: google,zumapro-pinctrl
+> -		bank->eint_num =3D eint_num;
+> -		eint_num =3D eint_num + bank->nr_pins;
+> +		if (!irq_chip->eint_fixed_num) {
+> +			bank->eint_num =3D eint_num;
+> +			eint_num =3D eint_num + bank->nr_pins;
+> +		}
+> =20
+>  		if (!fwnode_property_present(bank->fwnode, "interrupts")) {
+>  			bank->eint_type =3D EINT_TYPE_WKUP_MUX;
 
 [Severity: Low]
-Should the fallback direction between google,zuma-pinctrl and
-google,zumapro-pinctrl be reversed?
+Does struct exynos_irq_chip need the eint_fixed_num flag instead of
+converting gs101 to fixed bank->eint_num values?
 
-zuma (Google Tensor G3) is the older SoC and zumapro (Google Tensor G4)
-is its successor, and neither compatible exists upstream yet.  Per
-Documentation/devicetree/bindings/writing-bindings.rst, fallback
-compatibles should refer to prior implementations rather than newer ones.
+gs101_wkup_irq_set_wake() is the only reader of bank->eint_num, and
+gs101 is the only existing user (12 wakeup banks across gs101_pin_alive
+and gs101_pin_far_alive).
 
-Having the older SoC fall back to the newer one locks in an inverted DT
-ABI: if zumapro-specific features or quirks are later added to the driver,
-they cannot safely match google,zumapro-pinctrl without explicitly
-excluding google,zuma-pinctrl.
+Keeping the global eint_num counter maintains two numbering paths and
+leaves gs101 sensitive to probe order, where probing far_alive before
+alive selects the wrong PMU wakeup mask bits.
 
-Making google,zuma-pinctrl the standalone compatible (and matching it in
-the allOf clocks rule) with google,zumapro-pinctrl falling back to
-google,zuma-pinctrl would avoid this.
+Populating eint_num on those 12 gs101 banks would remove both
+eint_fixed_num and the global eint_num counter.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226165841.9584=
-8-1-trijalsaha2012@gmail.com?part=3D1
+8-1-trijalsaha2012@gmail.com?part=3D3
