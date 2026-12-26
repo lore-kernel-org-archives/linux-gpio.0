@@ -1,108 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798298461;
-	b=lRD3frFsN1m5aeL+bhwH799wYWvnTh9NDtdDlwAmWmL02zTIZ/0110SD1TYxlP+p26BQ
-	 WtIZHYtLGMyvNPy2Obdg5GX0trfdfkCky2Cnxvg/0caSiz9V5CJ38T7Uk6hbt6unPs4Xh
-	 YrsKwBL7mqt7RQL7J7PbSN2bNTLHOWo7vCr1HBCpf04jVo5je9ilBRz3fHs8rUQi7wzPv
-	 hu2bXCTmIwKeNL4qMq8vjZkyVumjIxDs6Wx0wpK22HKyeOmtzXPHedt2meiXFoROsQp12
-	 EsmvkXL6AmXfP0ORkM/4eAPcEmyi525XyeoiMCXNaf6ejXiOt3aTDN+TXq704OZEgvQ==
+	t=1798299317;
+	b=Vq6z4638FMveszMMm1YjcNB2dAYYbe97fOq7eAmeYrEkNrCEc4suYyx8LRoHVFc9bmPz
+	 RkiIl1/VbY7Y895a2Xp9RnthpeKjE97vUwn/S7T1V1eKyjkwatGnMA/8xwlkK/1eVSNgy
+	 seljjrXH9wmTkZ26/3/aZrdIR0dkzP1mFsgaYPWg7wDssEpGLZHS5vOnWNuWjZmEEJDCt
+	 lCtkRZIHZ7+BvKD5fgTXmq8ytksryT+OirEMzEdkoQm38W5o+sE0Hbsfl+MzMMaLMKGtZ
+	 Lzan2jTj8q9xxR9BcWpIH+QYVb81Niq8rLvyyAXSj6+oIrU88J39lOBlbobd3VUrGpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798298461;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=bdjDWmJiFZD9S4B6o3855e1Wj6Aep1khtQzTT4g0nHI=;
-	b=roaZikgtEmHWeF/ibw52ZIE84mms0VgSHMk3YeFJ1vV8OPlyCStfBz2OtaGLpdAkZuyF
-	 fP2t7DP7jzFI/DpWDqqOu0rBauKcSjQDT3PGZX8/zzhDQQVGYydW3c7yjWexUJUuNTR2A
-	 1j7DEH6BIL133BJitWC4xveXLC3RQWNQ13BWr9R8HRGYuNZFZcOsqoQwn7VMGq7jyMxy3
-	 bPjMNGJ3lFEOBZFOiiR2fwVyAASVVKw9aac9Y9qNW+Qvsm2mu0OZd94qqknFo7jSQa7Pq
-	 RXvkqf51qrYha8q8jiepv3yRmOMURCyJyVsnGEvzPHedtn3OJ9RWzklS7btwrNfAPAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798299317;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Ph5bLqJbkSVA/nP5XiNrduua7H6xTEdU3AKaoMxWldc=;
+	b=tazJkokTNR2YDWAVg2KqVt+GCOlU/yY2oCt45qB3JGdOSrb83ajtEkhWGn+Rll453Cgp
+	 a87LHIgMe7AaU22X5dMIYDUMLRBRSEYacUMrF4fhA8kVxLDRC03wdevtTAzOPVXTBvIGM
+	 z4j1d6IB7qnjC38qMYyBnhpkFJ9XVprWsn41F/wCBib2ChccPU6vvkMk/TooPg+gHHIng
+	 +4ENquHK2nBQ8suJql0+DQGVvC7hMzDXooUjDcwiu8OaC0Zxl7tnFwqSTFdBQwvdkv/sp
+	 sE/BV19knpoNjEggDUEET4d+Bs+XnWONeUewQN8F7EqgsWxTUGr0WkPoRW8fNUD80NQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VCSLQM+J;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a0pFlEBu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBB32606A320
-	for <linux-gpio@vger.kernel.org>; Sat, 26 Dec 2026 15:21:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBB32606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 425EE606A31A;
+	Sat, 26 Dec 2026 15:35:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VCSLQM+J
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bdb779be7fso27852475e9.1
-        for <linux-gpio@vger.kernel.org>; Sat, 26 Dec 2026 07:21:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798298459; x=1798903259; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bdjDWmJiFZD9S4B6o3855e1Wj6Aep1khtQzTT4g0nHI=;
-        b=VCSLQM+JhPGqd+HUcgJSSY4TuIBOuHcoJDxAWTjgbYYYYx4osX1WBJc/LyFeQmWkAB
-         SWLPNpqrXPLcqKNr8MM8hyFZl9JSlIuWzACQ2mRUmqf9PLGWn8ypMCg8PBSw0619En+U
-         aeNroEhV/P5+3PMfvFo3/noJXrrCAXGvy14SQnhQVI1rPCI0iaf4OBq/QB+G6CdkAc13
-         0ZaFslvCVg8roFwHvibtk6SsAxpI73gvIPgY5JIxYWITSzD2PCzkR81xeSXyEYXX0x3f
-         pqAD84S+/XHKcplm/49Q6g7KUZi8ib0Hez3rbQcHOzAAlGhzjl0R0CFdt5HFJpC8lKfp
-         ET7w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798298459; x=1798903259;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bdjDWmJiFZD9S4B6o3855e1Wj6Aep1khtQzTT4g0nHI=;
-        b=VdKm8erHUsaa5anYcTqEaB7RpRGf3pMPTSRSj0iebPdvY1PGgYjpDczHublG086OB+
-         6cs/Cui89Tu7YxpcNVNPaB/3IejTYPDKUj0gdX4ZTM3CcWUcljPPDzgCh/8aZsnjhwBD
-         fUoARqrBEyCaHAuFqi0GqR8mSTX7pmz/C8FXEafmk1BmNqyS9GVYTuI2wTYQHXCs39cB
-         X4vCv+HxlvfI+FWoFdupnfyg0E5wJCeLZ6ShcZgoS9Cy/dHuA/1rVnkiyU0XVxZQzDXi
-         dvfmk4EfD9f26f6zqrzvBskjHbZN+4/kPO9n67yqaTeeNcqMd7lz+kxXwj02LVL7jtj2
-         vd0w==
-X-Forwarded-Encrypted: i=1; AL+hErGmdXKhO7UcuVbSg3d2yDRzLoFRPb8qfbCqbuW3tuQWpigMzdqTCNAyOM7KPQJPkdfZf8MLrA7vumcm@vger.kernel.org
-X-Gm-Message-State: AB4q+uGnMSN+kPCSx0HbnWB/IQaEUlNkPHoj+fMRtdufJtAVPteQtTgV
-	Tg3lNSdZxU6imdHvJmRoNSpEOWW9t+lz1skfr8bdt0Colub+fjCDSCOH
-X-Gm-Gg: AZFdTZclnDDyQv4av4+FUyMrIjSEtxjM/gY1qepRb8ddYJY+oJqbVYBUZRuXEgj99XI
-	mieE7/YFv8JIGLDJ8xSRPOG0qfBgAvESuSMtstAcO/w5e1VVwkLu0hVdc0xxj+FzoGxqs+EHxlX
-	UU5JOCDsgJKEQa/sX9wB9jp+V7qTWXnpJONzSDeBoEbjeuQc76xQu2lB+ArO4a9k3aeR1fU/PtQ
-	HyeKjDiNVIGtZBSGgt+Si9gk2yjRcezUvvK1Nx6NjQ/UIbuqerzjP4mH2gAueyeJrXOjb+7dSC0
-	PkIRoqFSXb5fqosyuwqPy3URshloqLLsAn7LK9KEyMv6AkXlKIEn/M09w1kUO5b4sY2ch18GOFT
-	o1pH4O/0eX7EBO1/ywRGE+mbBZwcdetvdQX/LQziuIM8dkOTBz4RCLbbEp4mklHuBI6XfLZ2ic/
-	eEK3c/R1PLIP2g1lrgl1MuLyWkew/RngGPWN1QOZVeSQuMS94gGkE2uSNCyxIgeu+HTkoPMlGxw
-	atu+YI8smQ9oa6DUVZiDIj4FZYyMB5aw9h5JZQWEdef6HLnVTMKw08AwhRegIDu20H1ZfXGlMdq
-	uO446AzM6GFNIh7Rh6roKCVkS55ovWCsLIYa5Y6PBDGG/4AaribedmqDUw8ktUK32AX5XVbl+I3
-	ae8P3DXTLTxHjlxw5v84FN/LBC+6kxZ7r/Q==
-X-Received: by 2002:a05:600c:620b:b0:4bb:7347:d5df with SMTP id 5b1f17b1804b1-4bdcf8bfb23mr258079075e9.13.1798298459333;
-        Sat, 26 Dec 2026 07:20:59 -0800 (PST)
-Received: from 1Z10 ([2a02:b123:8012:ea9:d9e0:b35c:f5e0:8f1e])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f95dcsm583017355e9.7.2026.12.26.07.20.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 07:20:58 -0800 (PST)
-From: Maurizio Casciano <mauriziocasciano7@gmail.com>
-To: broonie@kernel.org,
-	linux-sound@vger.kernel.org
-Cc: Markus.Elfring@web.de,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	cezary.rojewski@intel.com,
-	peter.ujfalusi@linux.intel.com,
-	yung-chuan.liao@linux.intel.com,
-	kai.vehmanen@linux.intel.com,
-	pierre-louis.bossart@linux.dev,
-	jekhor@gmail.com,
-	oder_chiou@realtek.com,
-	dmitry.torokhov@gmail.com,
-	linusw@kernel.org,
-	brgl@kernel.org,
-	linux-gpio@vger.kernel.org
-Subject: [PATCH v16 11/11] ASoC: Intel: cht_rt5677: Undo failed amplifier enables
-Date: Sat, 26 Dec 2026 16:20:27 +0100
-Message-ID: <20261226152027.1039334-12-mauriziocasciano7@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261226152027.1039334-1-mauriziocasciano7@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a0pFlEBu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB6D11F000DA;
+	Sat, 26 Dec 2026 15:35:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798299316;
+	bh=Ph5bLqJbkSVA/nP5XiNrduua7H6xTEdU3AKaoMxWldc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=a0pFlEBuuOx/96/VOlYoDCTF42UCG2EjnOIgEV6079TcAVaf1zqqLV2Srw5WVS7bZ
+	 7RCU6i22WcA4vSe/bqhFRZrLxK9T8UBA5hOqdvIlEbTUMUefjDD8yJHQ5PA2fEuQIQ
+	 9HRVCZJDltPGtbOlfdnWm/+JFj37Squls99bFVuD0ha5WRC7PLc19743F+4SmwbazO
+	 sr3wKPyNcJU3Sa9JjXRdXAqffdh2nAc9dHlL+BX/5qvajUpGvwXylwfwEhQluazq14
+	 KX+7ZFZVmC9QGXxvrfJzf2NHxb/83WVgirKT3JyVQyaIxKLqUwJH5XVn1alKAbx90D
+	 LyKatVyQQs9jA==
+Message-ID: <sashiko-outbox-289069@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v16 02/11] ASoC: jack: Serialize active jack reports
+ with suspend
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Maurizio Casciano" <mauriziocasciano7@gmail.com>, linux-sound@vger.kernel.org
+Cc: linux-gpio@vger.kernel.org
+In-Reply-To: <20261226152027.1039334-3-mauriziocasciano7@gmail.com>
 References: <20261226152027.1039334-1-mauriziocasciano7@gmail.com>
+ <20261226152027.1039334-3-mauriziocasciano7@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -112,64 +61,70 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sat, 26 Dec 2026 15:35:16 +0000
 
-The codec may apply a GPIO write even when the bus reports an
-error. The headphone path then leaves the amplifier enabled.
-The speaker path turns off the boost but can leave the second
-enable asserted.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ASoC: unlocked D2 transition in
+  snd_soc_card_resume_deferred()
+--
 
-Drive the affected enable low after an ambiguous error. Preserve
-the original error and warn if cleanup fails. Always attempt to
-disable the boost even if the second GPIO cannot be cleared.
+commit c61a9f99f93ba0cbe59b113f3cf68775575b77cf
+Author: Maurizio Casciano <mauriziocasciano7@gmail.com>
 
-Fault injection in the DAPM callbacks reproduced both cases and
-checked recovery on the next power cycle. OpenAI Codex assisted
-with the change, testing and description.
+ASoC: jack: Serialize active jack reports with suspend
 
-Fixes: 5a0c90cb911c ("ASoC: Intel: Add Cherry Trail RT5677 machine driver")
-Signed-off-by: Maurizio Casciano <mauriziocasciano7@gmail.com>
----
- sound/soc/intel/boards/cht_rt5677.c | 21 +++++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
+This commit adds a per-card jack_pm_mutex to serialize opt-in jack
+reports via snd_soc_jack_report_if_active() with card D0 power-state
+transitions, and adds snd_soc_jack_release_buttons() to clear held
+button state during suspend without running notifiers or DAPM.
 
-diff --git a/sound/soc/intel/boards/cht_rt5677.c b/sound/soc/intel/boards/cht_rt5677.c
-index 824bbcb06a6d5c218d76284e0666f60793bf03e0..4317b23e1916972b2dc0d5d6b59f5ef8919a95c3 100644
---- a/sound/soc/intel/boards/cht_rt5677.c
-+++ b/sound/soc/intel/boards/cht_rt5677.c
-@@ -128,9 +128,17 @@ static int cht_rt5677_hp_event(struct snd_soc_dapm_widget *w,
- {
- 	struct snd_soc_card *card = snd_soc_dapm_to_card(w->dapm);
- 	struct cht_rt5677_private *ctx = snd_soc_card_get_drvdata(card);
--
--	return gpiod_direction_output(ctx->gpio_hp_en,
--					 SND_SOC_DAPM_EVENT_ON(event));
-+	bool enable = SND_SOC_DAPM_EVENT_ON(event);
-+	int ret, err;
-+
-+	ret = gpiod_direction_output(ctx->gpio_hp_en, enable);
-+	if (ret && enable) {
-+		/* The failed write may have reached the codec. */
-+		err = gpiod_direction_output(ctx->gpio_hp_en, 0);
-+		if (err)
-+			dev_warn(card->dev, "disabling headphone GPIO failed: %d\n", err);
-+	}
-+	return ret;
- }
- 
- static int cht_rt5677_spk_event(struct snd_soc_dapm_widget *w,
-@@ -163,8 +171,13 @@ static int cht_rt5677_spk_event(struct snd_soc_dapm_widget *w,
- 		goto disable_boost;
- 
- 	ret = gpiod_direction_output(ctx->gpio_spk_en2, 1);
--	if (ret)
-+	if (ret) {
-+		rollback_ret = gpiod_direction_output(ctx->gpio_spk_en2, 0);
-+		if (rollback_ret)
-+			dev_warn(card->dev, "disabling speaker GPIO failed: %d\n",
-+				 rollback_ret);
- 		goto disable_boost;
-+	}
- 
- 	msleep(50);
- 
+> diff --git a/sound/soc/soc-card.c b/sound/soc/soc-card.c
+> index ec79e51b6641d..4fb7f264ae68d 100644
+> --- a/sound/soc/soc-card.c
+> +++ b/sound/soc/soc-card.c
+> @@ -122,7 +122,8 @@ static void snd_soc_card_resume_deferred(struct work_=
+struct *work)
+>  	snd_soc_dapm_sync(snd_soc_card_to_dapm(card));
+> =20
+>  	/* userspace can access us now we are back as we were before */
+> -	snd_power_change_state(card->snd_card, SNDRV_CTL_POWER_D0);
+> +	scoped_guard(mutex, &card->jack_pm_mutex)
+> +		snd_power_change_state(card->snd_card, SNDRV_CTL_POWER_D0);
+>  }
+
+[Severity: Medium]
+Should the earlier SNDRV_CTL_POWER_D2 transition in
+snd_soc_card_resume_deferred() also take card->jack_pm_mutex?
+
+This patch guards the transitions in snd_soc_suspend(), snd_soc_poweroff(),
+and the final SNDRV_CTL_POWER_D0 transition here, but leaves the D2
+transition at the start of snd_soc_card_resume_deferred() unlocked.
+
+A card can enter snd_soc_resume() directly from SNDRV_CTL_POWER_D0.  For
+instance, mt8192_mt6359_pm_ops sets .restore =3D snd_soc_resume with
+.freeze =3D NULL, so hibernation restore enters deferred resume while the
+card is still in D0:
+
+CPU0 (kworker)                    CPU1 (IRQ thread)
+                                  snd_soc_jack_report_if_active()
+                                    lock(&card->jack_pm_mutex)
+                                    state =3D=3D SNDRV_CTL_POWER_D0
+snd_soc_card_resume_deferred()
+  snd_power_change_state(..., D2) <-- leaves D0 without jack_pm_mutex
+  snd_soc_card_resume_pre()         snd_soc_jack_report()
+  snd_soc_component_resume()          blocking_notifier_call_chain()
+  snd_soc_dapm_suspend_resume()       snd_soc_dapm_sync()
+                                    unlock(&card->jack_pm_mutex)
+
+Because the D2 transition does not wait for jack_pm_mutex, an in-flight
+snd_soc_jack_report_if_active() can overlap with card and component resume
+callbacks and snd_soc_dapm_suspend_resume(), breaking the D0-boundary
+serialization and misordering jack and mic-bias state relative to resume.
+
+Wrapping the SNDRV_CTL_POWER_D2 transition with
+scoped_guard(mutex, &card->jack_pm_mutex) would close this gap.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226152027.1039=
+334-1-mauriziocasciano7@gmail.com?part=3D2
