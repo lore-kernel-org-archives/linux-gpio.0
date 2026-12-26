@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798323004;
-	b=x+CRFiiatkcrWvYzlRe5M2dSHh6sz711AvsHAhWinQtrtnpud4bU6/+R8pRrnAp33ttZ
-	 CCwxeIyz/iV7yo83RpZoUdoC+Cqp6cZOhwe5XaHuVzCF82mR/CI0Z8Balhsb7L2IZiUT9
-	 ZcKB6JOPXGuXo84kTKIepEe4Gz97YemAIL8mZJ07MZWzdb1rmsASRlyzKRiLZj9saPrLE
-	 tJB2r1n8XwBQfoZO8FhPhFyICVOOVI6kSF9UBA8SzzO+WF36yguJEtYr1ZiWYxrm+mWGK
-	 ndARFkv9+bUl2Bl922p8FcSvJkdK8R+sxJKCYDP3qPvjYeYWfTv2T5DUqg37o02Wq+g==
+	t=1798323234;
+	b=4XvHhksUeAggSfM2Sg66Gx68mkCLPlc13Yf97mu95PK8xR2QxE29nOhtu48cO3QbizOc
+	 BPCmpk6utxYQXeYkYUqOn/YSmA+UOXGvrWPAr7TPcszXm125MIrNZCdx6/GFn+5f/QETA
+	 OmA/zq1r0dRG2Q9eYlEUO3XiMBE5vqQYgC+yzg7MA3V+0FCmQK+QF1kPZDGtFDi+q7RDt
+	 2hFb7YHiFhMANRBiMzU2q48+mO0okoBFtF2O3KLpLXfc2BFpD2Or82HS+aTLH2TaHAUDz
+	 BeAQvrguyXsoQhY2TYE+08mu76m3W/wWHaBUUcQr5MQNIJK8Iiy4lhJETp86/Ey36KA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798323004;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798323234;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Y2T3Bp19joY5N7kOdjDzKOFuCXLBsYhT2EMbiVcWueE=;
-	b=X65yXEbA/baRzE3X+dj2+NfGYIb2Quu9ovwNP8wC897Y9sBTHIXMr37J6GG+GLfhLyqb
-	 fXbtbSWKNO1/KFWTx5xCcsYyuuQWp6VWgwnpHgkRWrEY5t+wTh4zKvegW7En9ZsjnAevc
-	 VoeTZl4lr6qQn4UI2PRG6t/Zsvk6qNn6L/QPRU0PUfK0jCjr/bsNn8PX4JFjlvFRVHSDP
-	 Ex+p99D65hL/JYcFOasMcJ6wr9RGrqxo67tgIgjl9FnEVUW67sNtpalAvwiV8Q8pF3vCz
-	 PcEA5VUtim5MkJgngvp9OoU7RU32z2lXrS4wc75+pPfBVonOOCVsAJmeMupry6Kboag==
+	bh=nI3vSJF58OamZ8QZDBqaH917Th/R4tVowdKLDD7IHdw=;
+	b=wH/TQ6VXoKaPzOlk1N/ohTXJn3A/EeKlpgubB/+HFxLdQrZMabzaOB9lkB4NC/CBZBag
+	 Lm3Hgco5tNW+roQn7Ob+YgGRkj4etrMoagr4NT+k5YsnRtx9S5mKA9dUm8l0Dm6n4d5lX
+	 KvHwU1b1pJG/JNICIj22wJ1UggFN5J7WTjKmfykaCGCC0HOBE+MgZojqdbCGj8mKu0hTH
+	 wb75kZHCCh+jH/nbhvs31+39ST/f3GOz//SWUNQXKjxYmvqr8DJLai+Uut62QL2Yt7K1a
+	 qk28Q2CF9rPmyqJm5Zq10/YUWmC+WDIZ/VcOnHZmC2gM+BPaFlYIrU8YfkZ+dqONapA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOM6FpJj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I0xMHZhQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 036A0606A31A;
-	Sat, 26 Dec 2026 22:10:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3A38606A31A;
+	Sat, 26 Dec 2026 22:13:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOM6FpJj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B863D1F000D9;
-	Sat, 26 Dec 2026 22:10:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I0xMHZhQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38BD71F000D9;
+	Sat, 26 Dec 2026 22:13:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798323003;
-	bh=Y2T3Bp19joY5N7kOdjDzKOFuCXLBsYhT2EMbiVcWueE=;
+	s=k20260515; t=1798323234;
+	bh=nI3vSJF58OamZ8QZDBqaH917Th/R4tVowdKLDD7IHdw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cOM6FpJj4LXMYj/d9E3HePCV4x5F57jWxENCYfVNC48+ma+T7vM0SAojsR6rkbOa2
-	 OhT42WtnomACAOqF4zqnE2myIRJek0U1Ejgcp2DoD9s/GIAlelwu+xBduuy9D2tpSn
-	 C3j5k2xzhKLrS/06flsxXHFrjYknz2UMRoSJmbSSCBCwks+8W5GDNvdn6hCB9xWvnG
-	 rcwe1g5//dz4Zn4FD+1jTz6lXDruCgiQXNvk+O+iv4JOCMSC19scZMTTAwcg3jHJtP
-	 gfTWTfHlmqa85wVmXs+hcxjPDAXejQNSuSwnpo7dAWj7EQWL3yMVIn+GtAuY7tWlXd
-	 CdeTXymJGkkbA==
-Message-ID: <sashiko-outbox-289270@kernel.org>
+	b=I0xMHZhQC6W/PCkzO6lk+Gbqtt7xykbp21C5Fnhe6O1vFkBVwH4cuMh16U0uMOLdg
+	 74FVXJGjybYhZUunlleG+YCKz4r1A1wcIfPLv6vPs9LVKNw+ojsnZ7ov4rHMuub5ZJ
+	 jE2wmJI3oLHzYY1337K8vlVIgmtHMXaFHxIjLl//VogKN+/mvvBoXvgsiR1favNvim
+	 SxaOSwgpjh8mN8bhWoBOGRkd5TbsPdMplhvPgLq0dG3e4j0ps8WWMg4OxefK1/52ZN
+	 Xrhw7AVOHKbHqbLiOyVzfqjOdaCYFhtEfNYVPvdDFXQfAxKJIpFJ/u4eRvOUuTE7bM
+	 DoKQbgGeLT7wA==
+Message-ID: <sashiko-outbox-289275@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v20 04/12] ASoC: ts3a227e: Recover jack state after
- failed register reads
+Subject: Re: [PATCH v20 03/12] ASoC: jack: Track detector lifetime across
+ bind and resume
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Maurizio Casciano" <mauriziocasciano7@gmail.com>, linux-sound@vger.kernel.org
 Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261226215405.1641970-5-mauriziocasciano7@gmail.com>
+In-Reply-To: <20261226215405.1641970-4-mauriziocasciano7@gmail.com>
 References: <20261226215405.1641970-1-mauriziocasciano7@gmail.com>
- <20261226215405.1641970-5-mauriziocasciano7@gmail.com>
+ <20261226215405.1641970-4-mauriziocasciano7@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
@@ -61,130 +61,153 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 22:10:03 +0000
+Date: Sat, 26 Dec 2026 22:13:52 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] ASoC: ts3a227e: ts3a227e_reconcile() skips update when
-  pending_report is set
-- [Low] ASoC: ts3a227e: over-complex multi-flag recovery state machine
+- [Medium] ASoC: jack: SNDRV_DEV_BUILD detectors skip disconnect on
+  failed card bind
+- [Medium] ASoC: jack: snd_soc_jack_add_detector() queues work before
+  setting keys
+- [Medium] ASoC: jack: unlocked card->devices access on late detector
+  add and remove
 --
 
-commit 20ce613895b5c3fc5d7a0a2381bb8b399bf58e8c
+commit a426cd18db1bc1d5e88c5ab9157b8d99dd47695f
 Author: Maurizio Casciano <mauriziocasciano7@gmail.com>
 
-ASoC: ts3a227e: Recover jack state after failed register reads
+ASoC: jack: Track detector lifetime across bind and resume
 
-This commit adds mutex serialization, ASoC jack detector callbacks, and a
-retry state machine to recover headset jack state and button detection after
-failed I2C register reads or suspend/resume transitions.
+This commit introduces snd_soc_jack_detector registration and removal
+helpers backed by a new SNDRV_DEV_JACK_DETECT ALSA device type.  It
+schedules detector ready callbacks asynchronously after card bind and
+resume to D0, and disconnects detectors before jacks on teardown.
 
-> diff --git a/sound/soc/codecs/ts3a227e.c b/sound/soc/codecs/ts3a227e.c
-> index dfd16ac19469f..943270ebb871c 100644
-> --- a/sound/soc/codecs/ts3a227e.c
-> +++ b/sound/soc/codecs/ts3a227e.c
-
-[ ... ]
-
-> @@ -24,6 +28,28 @@ struct ts3a227e {
->  	struct snd_soc_jack *jack;
->  	bool plugged;
->  	bool mic_present;
-> +	struct mutex lock; /* Serializes IRQ, work, PM and jack registration. */
-> +	enum {
-> +		TS3A227E_IDLE,
-> +		TS3A227E_WAIT_CARD,
-> +		TS3A227E_ARMED,
-> +		TS3A227E_RETRY,
-> +	} phase;
-> +	unsigned int retries;
-> +	bool suspended;
-> +	struct snd_soc_jack_detector detector;
-> +	/* A dequeued worker may still be waiting for the lock. */
-> +	enum {
-> +		TS3A227E_RETRY_NONE,
-> +		TS3A227E_RETRY_RESERVED,
-> +		TS3A227E_RETRY_QUEUED,
-> +	} retry;
-> +	/* plugged and mic_present hold the sample awaiting key disable. */
-> +	bool pending_report;
-> +	bool resampled;
-> +	int reported;
-> +	bool online;
-> +	struct delayed_work key_work;
->  	unsigned int buttons_held;
->  	int irq;
->  };
-
-[Severity: Low]
-This isn't a bug by itself, but this recovery state machine looks overly
-complex for a 16-register I2C switch driver.
-
-Retry accounting is spread across phase, retries, the three-state retry enu=
-m,
-and resampled, and ts3a227e_queue() couples them with a comment about
-settling that is not in this commit.  ts3a227e_update_state() also mutates
-plugged and mic_present ahead of reported, tracking it with pending_report.
-
-These cross-flag interactions make state transitions fragile to reason about
-and contribute to edge-case bugs like the reconciliation skip below.  Could
-recovery be simplified without splitting plugged/mic_present from reported
-and without coupling retry reservation across multiple enums and flags?
+> diff --git a/sound/soc/soc-jack.c b/sound/soc/soc-jack.c
+> index 78910c6343009..b0db695dd2e7e 100644
+> --- a/sound/soc/soc-jack.c
+> +++ b/sound/soc/soc-jack.c
 
 [ ... ]
 
-> +/* Reconcile a final failed latch read with a non-destructive sample. */
-> +static bool ts3a227e_reconcile(struct ts3a227e *ts, unsigned int acc)
+> @@ -16,6 +17,130 @@
+
+[ ... ]
+
+> +static int detector_free(struct snd_device *dev)
 > +{
-> +	bool plugged =3D acc & JACK_INSERTED;
-> +	bool mic =3D plugged && (acc & EITHER_MIC_MASK);
-> +	int report =3D plugged ? SND_JACK_HEADPHONE : 0;
+> +	struct snd_soc_jack_detector *detector =3D dev->device_data;
 > +
-> +	if (plugged !=3D ts->plugged || mic !=3D ts->mic_present) {
-> +		ts3a227e_reset_retries(ts);
-> +		return true;
-> +	}
+> +	/* A failed late add never transferred ownership to the card. */
+> +	if (!detector->card)
+> +		return 0;
 > +
-> +	if (mic)
-> +		report |=3D SND_JACK_MICROPHONE;
-> +	if (ts->reported !=3D report && !ts->pending_report) {
-> +		if (mic)
-> +			ts3a227e_reserve_retry(ts, false);
-> +		return true;
-> +	}
-> +
-> +	if (mic)
-> +		ts3a227e_check_replacement(ts);
-> +	return false;
+> +	/* Registration may have failed before disconnect was possible. */
+> +	detector->card =3D NULL;
+> +	return dev->state =3D=3D SNDRV_DEV_BUILD ? detector->stop(detector) : 0;
 > +}
 
 [Severity: Medium]
-Can the !ts->pending_report guard here skip ts3a227e_update_state() on the
-final reconciliation pass and leave key detection in the wrong state?
+Can an SNDRV_DEV_BUILD detector end up stopping after jack disconnect and
+card teardown when snd_soc_card_bind() fails?
 
-If ts3a227e_disable_keys() fails in ts3a227e_update_state(), ts->plugged and
-ts->mic_present are updated ahead of ts->reported and ts->pending_report is
-set.  If the three retries then fail in ts3a227e_read_latches() without
-setting changed, ts3a227e_process_events() jumps to sample: on the final
-attempt, reads TS3A227E_REG_ACCESSORY_STATUS, and calls ts3a227e_reconcile(=
-).
+Because SNDRV_DEV_JACK_DETECT sorts after SNDRV_DEV_JACK, a failure before
+detector_register() runs (for example, partway through
+snd_device_register_all() after an earlier jack registered) leaves the
+detector in SNDRV_DEV_BUILD.
 
-Because ts->plugged and ts->mic_present already match acc, the first check =
-is
-false, and !ts->pending_report rejects the ts->reported !=3D report mismatc=
-h.
-ts3a227e_process_events() then returns latch_err without calling
-ts3a227e_update_state().
+When snd_soc_card_cleanup_resources() calls snd_card_disconnect_sync(),
+__snd_device_disconnect() only disconnects SNDRV_DEV_REGISTERED devices.
+Already-registered jacks disconnect and DAPM shutdown, link exit, and
+component removal all run before detector_free() calls detector->stop().
 
-ts3a227e_recover() then flushes ts->pending_report via ts3a227e_jack_report=
-()
-without retrying ts3a227e_disable_keys() (leaving KP_ENABLE set on unplug),
-without arming keys when a mic is present, and without calling
-ts3a227e_done(), leaving ts->phase stuck in TS3A227E_RETRY.
+If a detector's stop callback touches jack, DAPM, link, or card resources,
+that delayed teardown can trigger a use-after-free.
 
-Dropping && !ts->pending_report lets ts3a227e_update_state() run while still
-falling back to ts3a227e_recover() if ts3a227e_disable_keys() fails again.
+[ ... ]
+
+> +	if (!detector->card) {
+> +		ret =3D snd_device_new(card, SNDRV_DEV_JACK_DETECT, detector, &detecto=
+r_ops);
+> +		if (ret)
+> +			return ret;
+> +		detector->card =3D jack->card;
+> +		INIT_WORK(&detector->work, detector_work);
+> +		if (card->registered) {
+> +			ret =3D snd_device_register(card, detector);
+> +			if (ret) {
+> +				/* Do not call stop under the caller's detector lock. */
+> +				detector->card =3D NULL;
+> +				snd_device_free(card, detector);
+> +				return ret;
+> +			}
+> +		}
+> +	}
+> +
+> +	/* A late attachment must keep the registered input capabilities. */
+> +	if (jack->jack && !snd_jack_is_registered(jack->jack))
+> +		for (i =3D 0; i < count; i++)
+> +			snd_jack_set_key(jack->jack, SND_JACK_BTN_0 >> i, keys[i]);
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Does snd_device_register() race with the snd_jack_set_key() loop below it?
+
+When a new detector attaches to an already-bound card with an unregistered
+jack->jack, detector_register() queues detector->work before the button
+keys are populated:
+
+CPU0                              kworker
+snd_soc_jack_add_detector()
+  snd_device_register()
+    detector_register()
+      queue_work(..., &work)
+                                  detector_work()
+                                    detector->ready()
+  snd_jack_set_key()                  snd_soc_jack_report_if_active()
+    jack->type |=3D type                  snd_jack_report()
+                                          reads jack->type, jack->key[i]
+                                            <-- data race
+    jack->key[key] =3D keytype
+
+Because snd_jack_set_key() updates jack->type before jack->key[key]
+without locking, the concurrent report can drop button events or report
+KEY_RESERVED (0).  Populating the key map before snd_device_register()
+would let queue_work() publish the completed keys before ready() runs.
+
+[ ... ]
+
+> +void snd_soc_jack_remove_detector(struct snd_soc_jack_detector *detector)
+> +{
+> +	if (detector->card)
+> +		snd_device_free(detector->card->snd_card, detector);
+> +}
+
+[Severity: Medium]
+What serializes card->devices and card->registered on the post-bind add
+and remove paths?
+
+ALSA's card->devices list has no internal locking, and once card->registered
+is true, ASoC has already released its private client_mutex.  Concurrent
+late snd_soc_jack_add_detector() or remove calls can corrupt card->devices
+or trigger a use-after-free in look_for_dev().
+
+A late add can also race with card teardown because snd_card_disconnect()
+clears card->registered only after snd_device_disconnect_all() finishes:
+
+CPU0                              CPU1
+snd_soc_card_unbind()             snd_soc_jack_add_detector()
+  snd_card_disconnect()             snd_device_new()
+    snd_device_disconnect_all()     if (card->registered)
+    ...                               snd_device_register()
+    card->registered =3D false            <-- registered after disconnect
+
+Separately, snd_soc_jack_remove_detector() checks and dereferences
+detector->card without locking or READ_ONCE(), so a concurrent
+detector_free() or card teardown clearing detector->card or card->snd_card
+can cause a NULL pointer dereference or use-after-free.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226215405.1641=
-970-1-mauriziocasciano7@gmail.com?part=3D4
+970-1-mauriziocasciano7@gmail.com?part=3D3
