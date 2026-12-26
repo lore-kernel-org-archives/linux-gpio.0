@@ -1,56 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798245674;
-	b=IKV3mlrYdTQOkzpYMZQglbRKg2i6+ys3pjhKT8HWIuwFWVEXZ2Q8NhT8F34OUSRtMxY6
-	 tmXj7i+emJGzKKOEwWZDTUwYAivHxgNGVcTRDlzsrW55rRRBKAw1GjXbG0Njkkf8Cr+9l
-	 fSs/tGPjmyTxNz0H3AZguWvRaXef2QT11P3lz1rAQt4g7Jf18UJy6RSqy+rzeeJWk2y12
-	 CRh3msnuJ9gz4mmR0PWioVwhxSk9L1d4YwiapWRC0QSVs8v014dXkrn9bTDYTflCkgIc0
-	 HTfvFN6XmY7sTzgxif+pIs00YBRMI92FccC3eWS/ztm7/BKvR315bRHU6Kg9KyVUqNA==
+	t=1798250026;
+	b=qUxGvXpHcj0l/akYQ4dv1m82KRcxBn+EuGSUVXoFXm1haScGfVOuoNjv7ZBH7gAmd/IY
+	 G4PMw733F2bsjgJqdReDx4pxHwE0WyGavvs7/I8ynprD9z00Fuqx61nu/fXkYG6gU4Gwb
+	 v4o+TuPwDlQLNLwvvI4fhpRxxuvu6Otvy7s4k1rnGy9uH+xUZdcAZJcD8tbYjrvtLbZ7g
+	 jVITSlg4bJdZ2PvrId30iHw74WjoX9wQedePH7EiejkaAPiyf+8xPZFJk5I+QwclO2lYg
+	 TR7km+immSldgZ+y1E3izTcPBWTBzDChFV5tFDfsCoOWEkZl/L0rlHI2I3v0VtO7+4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798245674;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=y4EixQzyAjTM00FotRJrwDPok2DArzaaMhLmeKtiYkc=;
-	b=GEl+NzRgyXYt4ca0AgnLM0JxtXjt4HXR33EMGOrOMxJ8kq6Rv9CaWsE5Ep6awcTF92QU
-	 2edAaKcKNK2OJefSq7Y/J9Y4jMNLLZ6tzjfrW1LcpzEqeVm6VA3B7n1Va3bccfjqUe2ca
-	 6roF/7u/uTNdw7USlv327ZE/WEC5VExxvK1NaPqu7kTh4FrNASCSByi/4WHX7m5/opIme
-	 nDZg3Z+VPNuCnXMX5qy0jDeAHlfAp0yTLGjrXUvHMTlxIGcU+GIfn+c2QA5mFXAtxf61L
-	 fdpw6aki1nxFbltVlzc99zGFeXPaH1+TojTnJ5EQkUq8fO7tdcxO9GQEAiyhhVlHplg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798250026;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=hIbEOnG5tPi9XzRlki/A52NbQBUJjaZYuctDGfo2OJk=;
+	b=hdT6Jg7tHB1qs9PHSD9a5RxTQLUAx9Zsyql6TdTBFlShRAqRmqsbepdO9eHL7aGEZ3NQ
+	 d7ii7eevt42PIFTD8vWMayujR1bY5IMtxBQUTQwKEJkIw7D4nl/ZeA7aAe3hbKcBEck4N
+	 WFVY3XBkOlQ3PYLwTGQpANdGeI8Mzs3ekvm7IXBE3vD0OxPEkall0WXVNzpqpb2hd9gD4
+	 gL+d0U3838HKtykiGmOrJ+mDLjWtfPQKzoOHcdQ8zjlGshN2EOQ1fKa/jPY2Z+E2MmXyr
+	 J/imadcWNUNYO+yFGGwcJYuiKYg1Nmtsh/NP0dCIyvTEGf0JXTEW1gsRAJHhnlLs4Mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EAIiKlV2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dv0rhvY4;
+	arc=none smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73C6E606A322;
-	Sat, 26 Dec 2026 00:41:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBE72606A31A
+	for <linux-gpio@vger.kernel.org>; Sat, 26 Dec 2026 01:53:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBE72606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EAIiKlV2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D29D1F000DB;
-	Sat, 26 Dec 2026 00:41:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798245674;
-	bh=y4EixQzyAjTM00FotRJrwDPok2DArzaaMhLmeKtiYkc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EAIiKlV2VE0uB3T2KZMl0/PITrFgTmkGTkcgQAV5JbBU1aC2u5qTA0OyZr8VDGuiu
-	 lU1YJUxcUmnJM33rzIH5AuJunzK9eSdrxxzyuRyulEwW8OhKOv5bnoLUbofXyNW80O
-	 g/oAEVw3AKIUFJWGUi8QNME4n4B7ZtYu/ISDQnTPJDwWLjrCNEoiJOU6kDtiKh2yOP
-	 N7uz8UtezmUxZ9d4zNpZrS2JXOK3mlVPeCCFyTSOHU5IcHdLEL6168Q6cDDHuKVFfh
-	 BU+GSedAEkIFRj7Wf8v+XKyW6saZfXl7RquAb/0MlRFCwR6zdMZ/j9F7p/CWqnmdzr
-	 ANn2Wh7Eu2BWw==
-Message-ID: <sashiko-outbox-288563@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v13 10/10] ASoC: rt5677: Restore GPIO outputs on resume
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Maurizio Casciano" <mauriziocasciano7@gmail.com>, linux-sound@vger.kernel.org
-Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261226001341.211005-11-mauriziocasciano7@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dv0rhvY4
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b546061d58so3161126c88.1
+        for <linux-gpio@vger.kernel.org>; Fri, 25 Dec 2026 17:53:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798250025; x=1798854825; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=hIbEOnG5tPi9XzRlki/A52NbQBUJjaZYuctDGfo2OJk=;
+        b=dv0rhvY4yVEl+elS0EU6VleZbvbDlZ8emmHelbt+Uw2kgSEhvWGpiwSFBwNoozbM6c
+         P5fbh7YCVnumdhX85MzBQeGtnH06cfD0uQsH6E1Y910xmLHudtPWDZ71cpis5vZRn0yv
+         YiKoLdepgkptvGLE1UhacEnZXHbPd6Sl+cxAuXy9rgcYaAS7BPIZnfowmaFzmrEwTUmj
+         x7ovW3k5sQpR+hxacBpSDS+SVrFnej2MlNA5GIxituLXxPRbO0+ErJ/S3wINTTZC3O7x
+         QZ7dSAFkgjejaQzK5zSldFX3FvwBXxJkAIeJfBuIpMpu5mop+uEbzQx7WUcpjj+LNMZK
+         5Yww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798250025; x=1798854825;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hIbEOnG5tPi9XzRlki/A52NbQBUJjaZYuctDGfo2OJk=;
+        b=R+vu9ivzkTKLL6dnTUYPA6+SBiRDLhgo/4B3UT9d5BJGqgvmHRdh5sF6m9Kf8InpM2
+         fwvXUQZUqaAGWWFJJOwTp11O8urn2I5eVMZC/0gj0c27dn3Pnv+l6EJkEb+TXp3vPMZH
+         3cUAQt8R4UIjDojpn6A1RTbIVCB0SlUiRL6B7t8bf8yaASizkQLF+UbTrtK6LxAGMiVl
+         7Fmeb0BDK2okR0B1FnWrv7IamkmhmMlbIuo/I2qO1SWveEQtPdIXhWqTo3nyuh5HULPI
+         ipXSqeDSQr9Se2QSY/eEqgY31SLaqnuNHwOudjHy45b16Myq4dEKkNo0bIVbMRrs1EHd
+         lU3A==
+X-Forwarded-Encrypted: i=1; AL+hErFttmkwADLGVUiD8hEwEzNEQwJxdtsOA0G234PVOr2aZmJDE/5akPTcuEvKfbBuI49fRCwmvwnXq7Ho@vger.kernel.org
+X-Gm-Message-State: AB4q+uF0C7i6KaTWAahILTx6ymLtG7RlloK5w5Go1aYxPrVJ2Lfn1oqP
+	CZToIA3n+DW4ikOcGFLnegtjl5bGvzvyK3YCAXjdBHT07rbMCygfI5yQ
+X-Gm-Gg: AZFdTZfce8FUF2DDMXZNXWJ/uiXJt5inFq1i0qUkBMp8UNchiLZrTDZI5zzH3JvfpHA
+	9HcKFk3wBQiA/kO8lFs8LMFwlpzpP3ytaikkZVlWjh3rgVcJF1YqhKmtRSOvtgBdPmYhabnArT7
+	7DkpoTvkPLzAQ11RJY7KlO0AxMy/OU41heb9dIDE02ispC3GjNDw0fGLFtcaGKAXWSlTZvfTJZ9
+	XbCsL4GKf4+F1nrnirx8CRfN3bEHBG8J7+CEKnKXOIB0eeNE+cOum/hwh8sRoZ0ba49HY1WKTYK
+	xIumQ2AInVrpoWeWnDQbBACJ4PytyqYfB/LU6Yq84aXtJAQcdtfmZiGNxZmlTUQHHtNWfaOT1m0
+	xf7IUzeeTzG7JOlzTTcQu6lI7RgBmkzIeaxFJAcvzj8gOvFelKOYyiJo/4hSJAIXn8m5B5nQQn2
+	ukB6vdIoulb85U+Am1qMx50oEWZq4HgwIaQbBBizRyx8XuIMg3yof9s8ORgn21tO0gtLIlXxmAJ
+	iNcG4beeDoRkdjMwip+jSAVqIap9vHm/9e4Dulni09gV8Kzl8dqleTo68ZWgHnBd+UB7ADxgoV/
+	BGhhUpiCwtgX/wrUeDHzUs1uo8w+QmJTbdyskrpqUfdC2e7VkqR3DWla3h/XoQZkqmN5TZ8ODsZ
+	GXRiW47BMf9TtzfY=
+X-Received: by 2002:a05:701b:4586:20b0:1b2:6cba:7f48 with SMTP id a92af1059eb24-1c9b94df411mr12226421c88.31.1798250024883;
+        Fri, 25 Dec 2026 17:53:44 -0800 (PST)
+Received: from google.com ([2a00:79e0:2ebe:8:1c59:69ec:849c:eba])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm60731170c88.12.2026.12.25.17.53.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 17:53:44 -0800 (PST)
+Date: Fri, 25 Dec 2026 17:53:41 -0800
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Maurizio Casciano <mauriziocasciano7@gmail.com>
+Cc: broonie@kernel.org, linux-sound@vger.kernel.org, lgirdwood@gmail.com, 
+	perex@perex.cz, tiwai@suse.com, cezary.rojewski@intel.com, 
+	peter.ujfalusi@linux.intel.com, yung-chuan.liao@linux.intel.com, kai.vehmanen@linux.intel.com, 
+	pierre-louis.bossart@linux.dev, jekhor@gmail.com, oder_chiou@realtek.com, linusw@kernel.org, 
+	brgl@kernel.org, linux-gpio@vger.kernel.org
+Subject: Re: [PATCH v13 00/10] ASoC: Yoga Book headset buttons and GPIO
+ handling
+Message-ID: <ay8dtkVx5WH9_qut@google.com>
 References: <20261226001341.211005-1-mauriziocasciano7@gmail.com>
- <20261226001341.211005-11-mauriziocasciano7@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -60,73 +101,65 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 00:41:13 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261226001341.211005-1-mauriziocasciano7@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ASoC: rt5677: rt5677_gpio_update() misses DIR_OUT when learned
-  via hardware
---
+On Sat, Dec 26, 2026 at 01:13:31AM +0100, Maurizio Casciano wrote:
+> The Lenovo Yoga Book YB1-X91F/L uses RT5677 microphone bias for
+> TS3A227E headset buttons. Restore button detection after a headset
+> swap during suspend and restore the amplifier outputs after codec
+> reset. The companion platform series instantiates the detector.
+> https://lore.kernel.org/r/20261224232935.572695-1-mauriziocasciano7@gmail.com/
+> 
+> This series supersedes v12.
+> https://lore.kernel.org/r/20261225223707.128843-1-mauriziocasciano7@gmail.com/
+> 
+> Changes since v12
+> 
+> Patches 3 and 7 changed.
+> 
+> - Disconnect detectors before their jacks, including replacement
+>   jacks created after the detector. Check the current bind state
+>   on each readiness test.
+> 
+> - Halt the DSP CPU before removing power. Recheck the loading
+>   state across both SPI lock handoffs and start the CPU only
+>   after a successful firmware transfer.
+> - Complete deferred bias shutdown before replaying the cache.
+> - Notify headset users on cache restoration. The headset path
+>   reserves bias and cannot start DSP hotword capture.
+> 
+> Built the affected objects at each step on sound/for-next with
+> W=1 and Sparse on x86. Cross-built the core and codec objects on
+> ARM and arm64. QEMU covered jack registration and power changes.
+> Separate tests with mocked transfers covered jack
+> recovery, failed bias writes, DSP cleanup and amplifier failures.
+> 
+> Tested the revised switch and codec on a YB1-X91L running Linux 7.4 with
+> SOF. Two silent s2idle cycles with the jack empty completed
+> successfully. All three amplifier enables stayed low at the
+> post-resume checks. With a JBL headset connected, microphone
+> detection survived s2idle. Each play/pause press before and
+> after suspend produced one press and release. Insertion and
+> normal removal produced no extra key events. These tests used
+> no audio playback or capture.
+> 
+> During earlier partial withdrawal tests the TS3A227E sometimes
+> reported key 4 before removal. Replaying all three traces with
+> both the base and v13 IRQ handlers produced volume-down followed
+> by release. This series preserves that mapping.
+> 
+> SPI hotword operation and legacy SST were not tested on hardware.
+> 
+> Sashiko reported issues in v12. OpenAI Codex assisted with analysis,
+> implementation, tests and patch descriptions.
 
-commit 8aa35d6f07f9af7c942d57170d48563e13dc241a
-Author: Maurizio Casciano <mauriziocasciano7@gmail.com>
+Maybe you could have Codex do independent analysis of the series instead
+of endless bounces through Sashiko? You can look into setting up
+https://github.com/masoncl/review-prompts to get better review results.
 
-ASoC: rt5677: Restore GPIO outputs on resume
+Thanks.
 
-This commit tracks gpiolib-owned GPIO1 through GPIO5 output state under a
-mutex and restores those outputs in RT5677_GPIO_CTRL2 after regcache_sync()
-on resume. It also updates cht_rt5677 to use gpiod_direction_output() when
-toggling the Yoga Book amplifier GPIOs.
-
-> diff --git a/sound/soc/codecs/rt5677.c b/sound/soc/codecs/rt5677.c
-> index c06201e094601..824166b21ae74 100644
-> --- a/sound/soc/codecs/rt5677.c
-> +++ b/sound/soc/codecs/rt5677.c
-> @@ -5093,6 +5093,87 @@ static int rt5677_update_gpio_bits(struct rt5677_p=
-riv *rt5677, unsigned offset,
->  }
-> =20
->  #ifdef CONFIG_GPIOLIB
-> +/*
-> + * GPIO_CTRL2 is volatile because the DSP also writes it. Remember only
-> + * outputs configured through gpiolib, leaving all other pins alone.
-> + */
-> +static int rt5677_gpio_update(struct rt5677_priv *rt5677, unsigned int o=
-ffset,
-> +			      int mask, int val)
-> +{
-> +	unsigned int shift =3D offset * 3;
-> +	int ret;
-> +
-> +	if (offset >=3D RT5677_GPIO6)
-> +		return rt5677_update_gpio_bits(rt5677, offset, mask, val);
-> +
-> +	guard(mutex)(&rt5677->gpio_lock);
-> +	/* A value-only consumer must also recover a lost direction. */
-> +	if (mask =3D=3D RT5677_GPIOx_OUT_MASK &&
-> +	    (rt5677->gpio_ctrl2_val & (RT5677_GPIOx_DIR_OUT << shift))) {
-> +		mask |=3D RT5677_GPIOx_DIR_MASK;
-> +		val |=3D RT5677_GPIOx_DIR_OUT;
-> +	}
-
-[Severity: Low]
-Can gating this on rt5677->gpio_ctrl2_val miss RT5677_GPIOx_DIR_OUT when
-gpiolib learned the output direction from hardware?
-
-If an I2C error during gpiod_direction_output() leaves DIR_OUT latched in
-the codec while gpio_ctrl2_val still has DIR_IN, rt5677_gpio_get_direction()
-reads DIR_OUT from hardware and lets gpiolib set GPIOD_FLAG_IS_OUT without
-updating gpio_ctrl2_val.
-
-Subsequent gpiod_set_value_cansleep() calls then omit RT5677_GPIOx_DIR_OUT,
-clear gpio_uncertain, and leave DIR_OUT unset in gpio_ctrl2_val.  After the
-next suspend/resume resets RT5677_GPIO_CTRL2, rt5677_restore_gpio_outputs()
-skips the line and value-only writes leave it stuck as an input.
-
-Since gpiolib already rejects gc->set() with -EPERM unless GPIOD_FLAG_IS_OUT
-is set, rt5677_gpio_update() can unconditionally add RT5677_GPIOx_DIR_MASK
-and RT5677_GPIOx_DIR_OUT when mask =3D=3D RT5677_GPIOx_OUT_MASK.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226001341.2110=
-05-1-mauriziocasciano7@gmail.com?part=3D10
+-- 
+Dmitry
