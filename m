@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798322063;
-	b=OLs0Go922Ei3uqHUz8nEiDsUc03LnQ0ve2oPkoyT53wUVBQm8dbG/o6wf3XNxPeAm9gi
-	 8tf3n4ET7BL8WQ1eOsFtobMMfdhWGBMFzqmR4EKnuFJUZi/ec7EAtR+hoPlHMq55o0+e1
-	 8JtvUzh3V11TLeDbQ3oOeR+NZSATTAmE+wDFZR67tV7u6UPgX2HsZoT8QRLDMhTQ5CV1D
-	 Gm2VMEDrh6AjP86TOqkCJ+yW9PSXjHxUu50UHDAXXltBxmeS4//Y0E2bx1Lz+sNRkT7TO
-	 bT+xr+l25VBDUL1Yl7VWVJXhmgb4D7QnQ3EvTz10a9vEBcm8Fpgm4Se+jUe5KvKUU+Q==
+	t=1798322067;
+	b=Fx4MbOxP5A2Gitguw87K8HciYxHRvy3mnW7FENYxcVygQKNX8d5tMH7fpvclHuL0FCfW
+	 3gz1rb7HjbR43fClCNJTBlJqqw5AquR9dCW0tjZPMYaIGj3VPx7qLuEKKqiTetuDoUaHi
+	 rtnwjH+Jw4UL+O2QLprcd6W0wUwWxTdalJDd1IDdYTTlbAzJeQ8AUZpYR9cLDvQYqZXDK
+	 OqKXW966KRyX8dxutpmwhz0b53mkBBTfiNdv1PxyFIs4y8mmZH6mW54FlHnRP1pOrTWkc
+	 KTiYmIMa6/bRiG3L1zWTeGXAYQuDkkZKA7+WfWSyMN5SFNDGGhr1V6o/rrVDhqIfIYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798322063;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798322067;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=4p0FkA4iqpRFhAmVlNYEeBxidhwtjS3UaJFUe0Hr6O8=;
-	b=uQWIaUl26KHfQn/GGL2BYEkld272lXL8TouXtppq7ov2VFR7SJ9Y2dndbRY3pddDRj36
-	 bhuLAkIdvvqbWJHiUpD9sAyGIve/O21PpihMu5xqQ8JteZVh/6wyVoT4EFH7gwlTl5HKt
-	 KqGLOIApzeb/LUQdd54hsXilOO4KNgOcfo9a1xt0AgfurKJQk73s28Z9czAnedLn1idHP
-	 1Rd8xM4BP02qYlGFaJ7k8NOCyqOdn38o9FkDqAhosS/VFOGww6DRutpZYatCWnPHN2iFq
-	 4oqKq7oGnMLSzNfIerk9FR+YRicEolgYbZtnWf3gnEDhQJjzA6lbP9dcrZwd7UFCczg==
+	bh=ejjmMfUG78WcNToIhu9/PkhpXSLRmk1n4RzVvUwwecA=;
+	b=YKUIOTe5lghUg3WbSnPU6ovJ9v+8j2GRRcPFmebmZGf1aCSqTJPGojDHB21+UDrtCykS
+	 jXS12ssgmFnsa31Ti+lC1unZDsj1So2HGsGPZSzZDD4NAho5Qsb/67VNN+OpamggbKG/s
+	 e6vzjkrzb3asozDhpjWp8x5O+q4SqHjLdcqGVLFVxgEmsnaNBgU3/MXCmtVcCHD3S6LPq
+	 WZMWSUGfuEsGxKnv9t7ECn7XlX/Kt0AnB36RahQ/GQrshLZy+K4Ap/bFRpuCiHclf1qa+
+	 MPysM/kwhGCHzyEG46KjzUIwiR+MpQAl+qx5EZ3Y6r9FovFZa4MWCfDGldzag8J+B5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="j/oHJujt";
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZFcH64FT;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 784FF606A31A
-	for <linux-gpio@vger.kernel.org>; Sat, 26 Dec 2026 21:54:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 784FF606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C9D0606A31F
+	for <linux-gpio@vger.kernel.org>; Sat, 26 Dec 2026 21:54:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C9D0606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j/oHJujt
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4efcbe2087dso2736575f8f.3
-        for <linux-gpio@vger.kernel.org>; Sat, 26 Dec 2026 13:54:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZFcH64FT
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bdd16d737bso35909415e9.3
+        for <linux-gpio@vger.kernel.org>; Sat, 26 Dec 2026 13:54:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798322062; x=1798926862; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798322065; x=1798926865; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4p0FkA4iqpRFhAmVlNYEeBxidhwtjS3UaJFUe0Hr6O8=;
-        b=j/oHJujt67/EvXg3n0GO8CmlSM7bGL2tALDi+ZZgshS/c6IbrBef6oxp/1/9yJ/gor
-         JFZwVUvcAw8MRPqM/jWoNuXo8HKM3jiQA6zXodbzmN/uUTsnU2h/WZfddmxF4gHh1rzz
-         7zf19vVcJcm1yDbyffZmwVjhabWIbqPt5dAwzvLJv3JdflmPxRcGU6jqd8ZsLCPwUkBY
-         JMRJeZTdIlgvTTS22jP2lyVwlueBnz7o0R1+xatx3jXnejL9l4mHfJp1YbZOii0Fgmi1
-         QfxkvJL2bmYKJXsg7/9Xd/YIA/uDi39jW5ISt1LWHmad5yk9HFoGTitQI7JO+eWfaXAB
-         6oHA==
+        bh=ejjmMfUG78WcNToIhu9/PkhpXSLRmk1n4RzVvUwwecA=;
+        b=ZFcH64FTumAGQLPWrn+eJESDfpKEAYLt/gMMfMtOV/hPv2C20pi4H37s/ji1HITatF
+         +HmoB0H8lEiqdAy9AAtScqg2yC4XYUgXtPe3qKJF0ErvPRANG7td94Z7vcywxX3meX9+
+         Xfp5CiKdfQv4amEAwGkIA7y5VsIEWZZna2dz+KxOesobHX+ul8VssGOLMjgO95MR0tY4
+         qJ9vs1Zim4PIuQuVTkHZgXv3l3TWkEUS17b6HPBEM8xLjGvSFhfG10uOv+GR3KVeBR2I
+         LReDFJTi8bXvUxq/ZOO88IAHab6O4ziYYGIXlhGaslpHR0j8ZKq1aVRoeK40NzpDbmLR
+         DaWA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798322062; x=1798926862;
+        d=1e100.net; s=20260707; t=1798322065; x=1798926865;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4p0FkA4iqpRFhAmVlNYEeBxidhwtjS3UaJFUe0Hr6O8=;
-        b=GOiD8Yu8TX5W7c/8XrBhRF0Tc+EPepSwls4Hdl5j/8XFU1BGkGFZgL6o5pd+wO9u3Z
-         /2HU+O7IJ6Sfjn1basWZtg298VCALgvasmdwQSUCQGngeP07qSnWVyiO3z+EteV9jEdJ
-         elXZIxtdRt0YFZhzLFoc8uGGbjrUE8Ezht9vdoNuFDeIgcASRH7PkObcR3UYHROBfZBW
-         lNgr86jvHHfbq2BKOAaoQ126lIaqpB+U5BjCHtRX2AJqmVdTY8JBGSBI0mJxu9AkI0nx
-         VKJmpdiTqRnQKIjwq4Oo6/khT5hUlPgmI4Aidz5H+FmZOk29s4fF9ucGIQoKvDJNaQRc
-         YtoQ==
-X-Forwarded-Encrypted: i=1; AL+hErG0qrA/jouAp38KgfXPXK9TZmBigCv2JZOsOFtHUokyubVVYqURSLVNB8Szw3b0jPYZV11rFVrNLgFi@vger.kernel.org
-X-Gm-Message-State: AB4q+uGTO76mOWN4ZvMEZFzD5VdxCNQWIEFdyON85VWhe+36K96MECDy
-	cyoxISG9K//kntSSo5EezNoYCtwAMEbYTHeN7/GHSpb8aBp3mg5ChbOl
-X-Gm-Gg: AZFdTZfKucGqZJ6qi+2tmaTE4yy8+Qb5c1lywYaMAstPWXVvWhCbQjhYsi4QJcKMiOt
-	LSbZ7wYSaBGV03cLCpHkictX7DTVfNairJkjY22bJT7XSuQ8sJkrohxcL6HTklrwyHeUdvMbVOS
-	70ayhsEbnnaqx+tfTwvj6mYXE+y0ARvXIF85LvZ+qV1qF4RP0UghE0WlEF2d4CO1j/Yn/LPZT2g
-	rmMZv/CdZJKUj0z35GICQY1LRq9k3+0kRAZAl2ZIYBoxth4pIsiSriaY+fbYn8bZVIcpuUAh8X3
-	fSkq3bbNMD4B2hiryW7FYNzr0FL0Kr0rpcZmtnoQBnzCmBaUM0x5o6dkh9laGoun05TyxzwuYy8
-	yZCpbiouyAWEMn6bTfoog0y3UjEyO9MHktOFejWxZDccYJzAhDjRpLGdAOcn1Jv13Defp+tmEnV
-	xN1KoFeKSwoFKvG1zPQP0e+DpJts28h6hFox27aWbwjjVXglA88w/nYOlcbDRcmM55Y6NPmw7CO
-	w2mwz4oJOYLOvvI5hzJsmty7oyJV6DOA2WQ1Ddgw7hhAnKhvDLwklwQMzaXUKeL9WI1pVmPmGBJ
-	NFWq0Jkiq96uC2MRb0WB79TSPrBu7qKTD8GULVG33lWK4xCGdPf4/0rU6g16dXG6OI89vRwWcgl
-	cqIb0mdisZdQump7mawxX1Efh/So1YUQ7dXk=
-X-Received: by 2002:a05:6000:2586:b0:4f1:5b9e:925d with SMTP id ffacd0b85a97d-4f15b9e998dmr8028842f8f.29.1798322061637;
-        Sat, 26 Dec 2026 13:54:21 -0800 (PST)
+        bh=ejjmMfUG78WcNToIhu9/PkhpXSLRmk1n4RzVvUwwecA=;
+        b=2yy/SDHU0Cg/he71CBosCetJhZuLvpw3ZrwVioPPNf91yJiBbbWrjVaSEEIeJGhTzZ
+         lrUo0M3zr9IfYcX8G+55/56VMMAJ83GkqqhC0f1W8X440g5H0Hp7ZyDn0ITsSum7cV1E
+         zNM/tiyH8XNDDidTZP641GZOK2OAOYDFfP3mn7voaZGwjwXo5jSkLfwKYccOFWTkExqU
+         YThFUYpf/4ryl4jnZQv3FXVyIE3xPQbPCV+LCgVgVi5tZyg+6t2Gj8U5XQSp4oAGK/sK
+         g99pfs36I8KHKRLUmCF+ggwa67KpUnIl0KoVTQ7flSXAfZ+sENMQo86KvLxsJAZgcjxo
+         XGrQ==
+X-Forwarded-Encrypted: i=1; AL+hErFwffKz8Cpnheilqnc9egkUujd9z2FlfES7KrfC4IAFnpJT1jO8NkpHmsA0P4FcboHmA7EeGREKmJu8@vger.kernel.org
+X-Gm-Message-State: AB4q+uEvzGzaBy07U5ylh4rbjNMV5sAmqiCfsbk4HAb0cX3mfoZec00w
+	s76xbkwxrP7TGBcbEqvVygXxccJZU+5nifoqG5qP/67x94CWuIFRCviP
+X-Gm-Gg: AZFdTZeDYHMeKzrn8omP7fXZxK7lbaRD8Rc2vY0mgogrUrXh4gqbhZBj1zDQKIV1mpL
+	ota3XW7qaDEaOwTm89lzFaC+JFG4rRL05zfXvYUTzFH1FttWw9VtyH5n+9uNChlINb8ZI+5g1Rz
+	S5eVOTyhA/DKGre+EjGVJPVKGBEPoQGTGdjFoW/eTXDP1H7u5wq+/X4blpPAXJLWPSOnGdZrHzX
+	axIbr32HvAnUpFKTmGKZcYipsvqNNLOw2L3dISTjT78LE3jBYWaP6Yl7suCd1W8ALXmal6ekvaf
+	v142fm5+fgrAhUgmjM9idzLssqc61AhxFdYOv5o+/icbE1ie/BDfKwfgCpxiWknn9NMJKUd1eq6
+	GsfwhsfaTCxp6dDTaAafOpauMOHRnHmr7jzWB3JikN/YwuXpYFqPYFV6cPraZ0ImQOsBIOKcs8r
+	UKjKASZjy2dtsA5wDfCJqNzncOPaC1cWJMsIviErJT/edjcNEvnVLPC3vI36UjdOO/WGlgds9xG
+	laNnFi5n8NqmkNuT4ljBti6ZGmHFwJiBnLkCzdg9KIxqDAznAzTp1QxNwK7LbAVsMApNCxnEaUg
+	Ll/9k9cH656lhb4YVKGO9mV9BZjlr1FFhDdsMYrFFUWw/zMODShZBc9rLlwzAr0hdGpSuDQF8pe
+	cBWOj6zHPzyIh3BkiDqwXMNlusSQ3HZeMLx4=
+X-Received: by 2002:a05:600c:4e4b:b0:4bd:bf11:c3cf with SMTP id 5b1f17b1804b1-4bdcf8a0e7dmr246883225e9.16.1798322064639;
+        Sat, 26 Dec 2026 13:54:24 -0800 (PST)
 Received: from 1Z10 ([2a02:b123:8013:be8d:c8bc:b9ea:5d20:cf2f])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef44748f1dsm46787370f8f.21.2026.12.26.13.54.18
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef44748f1dsm46787370f8f.21.2026.12.26.13.54.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 13:54:21 -0800 (PST)
+        Sat, 26 Dec 2026 13:54:24 -0800 (PST)
 From: Maurizio Casciano <mauriziocasciano7@gmail.com>
 To: broonie@kernel.org,
 	linux-sound@vger.kernel.org
@@ -97,9 +97,9 @@ Cc: Markus.Elfring@web.de,
 	linusw@kernel.org,
 	brgl@kernel.org,
 	linux-gpio@vger.kernel.org
-Subject: [PATCH v20 03/12] ASoC: jack: Track detector lifetime across bind and resume
-Date: Sat, 26 Dec 2026 22:53:55 +0100
-Message-ID: <20261226215405.1641970-4-mauriziocasciano7@gmail.com>
+Subject: [PATCH v20 04/12] ASoC: ts3a227e: Recover jack state after failed register reads
+Date: Sat, 26 Dec 2026 22:53:56 +0100
+Message-ID: <20261226215405.1641970-5-mauriziocasciano7@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261226215405.1641970-1-mauriziocasciano7@gmail.com>
 References: <20261226215405.1641970-1-mauriziocasciano7@gmail.com>
@@ -114,297 +114,809 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Jack detectors need a notification when the card can accept reports.
-Run their callbacks outside the jack PM mutex after bind and on return
-to D0. Disconnect detectors before the jacks they report to, including
-replacement jacks, and drain pending work before stopping the detector.
+Both interrupt latches are read-to-clear. If an I2C transaction fails
+after acknowledging an event, another IRQ may never arrive. Sample
+the accessory when the card is ready and retry failed transactions
+with bounded backoff. On the final attempt, check live accessory
+status even if the key latch failed after a successful interrupt
+read. Discard uncertain keys and reconcile stale reports without
+restarting the retry budget for an unchanged jack.
 
-Validate the entire key map before changing input capabilities. Share
-the button count with ALSA and leave registered input devices alone.
-Unwind a failed late registration without recursing into the caller's
-detector lock.
+Keep the retry count saturated at the final backoff. Distinguish a
+reserved sample from a queued timer so a new IRQ cannot postpone it.
 
-Sashiko suggested separating detector management from the switch fix.
-OpenAI Codex assisted with the code, tests and commit message.
+Release held buttons on errors and suspend. Drain stale key events
+before enabling detection. Report the microphone before arming keys
+so the machine driver can supply bias. Preserve a pending report if
+key disable fails, but discard it on a new event or PM restart.
 
+Serialize IRQ, recovery and jack changes. Use detector callbacks to
+wait for card bind and D0 instead of polling. Retry key disable
+synchronously on suspend and resume recovery if suspend is aborted.
+
+Sashiko identified the missed final key-latch error. OpenAI Codex
+assisted with implementation, regression tests and this message.
+
+Fixes: 2880fc877971 ("ASoC: add TI ts3a227e headset chip driver")
+Fixes: 8e3e36e87c9e ("ASoC: ts3a227e: Check and report jack status at probe")
 Signed-off-by: Maurizio Casciano <mauriziocasciano7@gmail.com>
 ---
- include/sound/core.h     |   1 +
- include/sound/jack.h     |   8 ++-
- include/sound/soc-jack.h |  16 +++++
- include/sound/soc.h      |   1 +
- sound/soc/soc-card.c     |  13 ++++
- sound/soc/soc-jack.c     | 125 +++++++++++++++++++++++++++++++++++++++
- 6 files changed, 163 insertions(+), 1 deletion(-)
+ sound/soc/codecs/ts3a227e.c | 640 +++++++++++++++++++++++++++++++-----
+ 1 file changed, 562 insertions(+), 78 deletions(-)
 
-diff --git a/include/sound/core.h b/include/sound/core.h
-index d6584967fd491bc7047ade577e29fe35aa2bf975..04e43d6d31da62585d0a6d50b2ca44d9720170d4 100644
---- a/include/sound/core.h
-+++ b/include/sound/core.h
-@@ -47,6 +47,7 @@ enum snd_device_type {
- 	SNDRV_DEV_SEQUENCER,
- 	SNDRV_DEV_HWDEP,
- 	SNDRV_DEV_JACK,
-+	SNDRV_DEV_JACK_DETECT,	/* Disconnect detectors before their jacks */
- 	SNDRV_DEV_CONTROL,	/* NOTE: this must be the last one */
+diff --git a/sound/soc/codecs/ts3a227e.c b/sound/soc/codecs/ts3a227e.c
+index dfd16ac19469fc1347ad82ab8495b5bd382672a0..943270ebb871c4375aac8c664a35089adb3ed3da 100644
+--- a/sound/soc/codecs/ts3a227e.c
++++ b/sound/soc/codecs/ts3a227e.c
+@@ -5,12 +5,16 @@
+  * Copyright (C) 2014 Google, Inc.
+  */
+ 
++#include <linux/devm-helpers.h>
++#include <linux/delay.h>
+ #include <linux/i2c.h>
+ #include <linux/init.h>
+ #include <linux/input.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
+ #include <linux/regmap.h>
+ #include <linux/acpi.h>
++#include <linux/workqueue.h>
+ 
+ #include <sound/core.h>
+ #include <sound/jack.h>
+@@ -24,6 +28,28 @@ struct ts3a227e {
+ 	struct snd_soc_jack *jack;
+ 	bool plugged;
+ 	bool mic_present;
++	struct mutex lock; /* Serializes IRQ, work, PM and jack registration. */
++	enum {
++		TS3A227E_IDLE,
++		TS3A227E_WAIT_CARD,
++		TS3A227E_ARMED,
++		TS3A227E_RETRY,
++	} phase;
++	unsigned int retries;
++	bool suspended;
++	struct snd_soc_jack_detector detector;
++	/* A dequeued worker may still be waiting for the lock. */
++	enum {
++		TS3A227E_RETRY_NONE,
++		TS3A227E_RETRY_RESERVED,
++		TS3A227E_RETRY_QUEUED,
++	} retry;
++	/* plugged and mic_present hold the sample awaiting key disable. */
++	bool pending_report;
++	bool resampled;
++	int reported;
++	bool online;
++	struct delayed_work key_work;
+ 	unsigned int buttons_held;
+ 	int irq;
+ };
+@@ -36,13 +62,12 @@ static const int ts3a227e_buttons[] = {
+ 	SND_JACK_BTN_3,
  };
  
-diff --git a/include/sound/jack.h b/include/sound/jack.h
-index cf19c333e2eb5c0f4f307b7c1f38fd972fa0f30b..69cf2a74593cc3fb8da592a5cbfa2be2d2af8ec9 100644
---- a/include/sound/jack.h
-+++ b/include/sound/jack.h
-@@ -57,6 +57,7 @@ enum snd_jack_types {
++#define TS3A227E_MAX_RETRIES 3
+ #define TS3A227E_NUM_BUTTONS 4
+-#define TS3A227E_JACK_MASK (SND_JACK_HEADPHONE | \
+-			    SND_JACK_MICROPHONE | \
+-			    SND_JACK_BTN_0 | \
+-			    SND_JACK_BTN_1 | \
+-			    SND_JACK_BTN_2 | \
+-			    SND_JACK_BTN_3)
++#define TS3A227E_BUTTON_MASK (SND_JACK_BTN_0 | SND_JACK_BTN_1 | \
++			      SND_JACK_BTN_2 | SND_JACK_BTN_3)
++#define TS3A227E_JACK_MASK (SND_JACK_HEADPHONE | SND_JACK_MICROPHONE | \
++			    TS3A227E_BUTTON_MASK)
  
- /* Keep in sync with definitions above */
- #define SND_JACK_SWITCH_TYPES 7
-+#define SND_JACK_BUTTONS 6
- 
- struct snd_jack {
- 	struct list_head kctl_list;
-@@ -68,13 +69,18 @@ struct snd_jack {
- 	struct mutex input_dev_lock;
- 	int type;
- 	char name[100];
--	unsigned int key[6];   /* Keep in sync with definitions above */
-+	unsigned int key[SND_JACK_BUTTONS];
- #endif /* CONFIG_SND_JACK_INPUT_DEV */
- 	int hw_status_cache;
- 	void *private_data;
- 	void (*private_free)(struct snd_jack *);
- };
- 
-+static inline bool snd_jack_is_registered(const struct snd_jack *jack)
-+{
-+	return jack->registered;
-+}
-+
- #ifdef CONFIG_SND_JACK
- 
- int snd_jack_new(struct snd_card *card, const char *id, int type,
-diff --git a/include/sound/soc-jack.h b/include/sound/soc-jack.h
-index afcf464278615d3319ba91f34de805dc8d8b48b5..ec41231b6550aa0447f8e122f7392fab75f98979 100644
---- a/include/sound/soc-jack.h
-+++ b/include/sound/soc-jack.h
-@@ -87,6 +87,22 @@ struct snd_soc_jack {
- 	struct list_head jack_zones;
- };
- 
-+/* Embedded in the detector driver. ASoC owns the registration state. */
-+struct snd_soc_jack_detector {
-+	void (*ready)(struct snd_soc_jack_detector *detector);
-+	int (*stop)(struct snd_soc_jack_detector *detector);
-+
-+	/* private */
-+	struct snd_soc_card *card;
-+	struct list_head list;
-+	struct work_struct work;
-+};
-+
-+int snd_soc_jack_add_detector(struct snd_soc_jack *jack,
-+			      struct snd_soc_jack_detector *detector,
-+			      const unsigned int *keys, size_t count);
-+void snd_soc_jack_remove_detector(struct snd_soc_jack_detector *detector);
-+
- /* Jack reporting */
- void snd_soc_jack_report(struct snd_soc_jack *jack, int status, int mask);
- bool snd_soc_jack_report_if_active(struct snd_soc_jack *jack, int status, int mask);
-diff --git a/include/sound/soc.h b/include/sound/soc.h
-index a45f34a41cdf948df9cd7e5985aa4145763941c1..9ab76d87062bdcdd2536d1ae0c60573a2f64deab 100644
---- a/include/sound/soc.h
-+++ b/include/sound/soc.h
-@@ -968,6 +968,7 @@ struct snd_soc_card {
- 
- 	/* Serialize opt-in jack reports with the D0 boundary. */
- 	struct mutex jack_pm_mutex;
-+	struct list_head jack_detectors;
- 
- 	int (*probe)(struct snd_soc_card *card);
- 	int (*late_probe)(struct snd_soc_card *card);
-diff --git a/sound/soc/soc-card.c b/sound/soc/soc-card.c
-index 1f4b7a6d114b5e2b151b0b0f9c2805fa8c32628d..4122a23b7f1fbfacc8c31453d594c905f1225a12 100644
---- a/sound/soc/soc-card.c
-+++ b/sound/soc/soc-card.c
-@@ -19,6 +19,16 @@
- 
- static LIST_HEAD(unbound_list_head);
- 
-+/* Never take a detector lock under jack_pm_mutex. */
-+static void snd_soc_card_wake_detectors(struct snd_soc_card *card)
-+{
-+	struct snd_soc_jack_detector *detector;
-+
-+	guard(mutex)(&card->jack_pm_mutex);
-+	list_for_each_entry(detector, &card->jack_detectors, list)
-+		queue_work(system_freezable_wq, &detector->work);
-+}
-+
- #define soc_card_ret(dai, ret) _soc_card_ret(dai, __func__, ret)
- static inline int _soc_card_ret(struct snd_soc_card *card,
- 				const char *func, int ret)
-@@ -125,6 +135,7 @@ static void snd_soc_card_resume_deferred(struct work_struct *work)
- 	/* userspace can access us now we are back as we were before */
- 	scoped_guard(mutex, &card->jack_pm_mutex)
- 		snd_power_change_state(card->snd_card, SNDRV_CTL_POWER_D0);
-+	snd_soc_card_wake_detectors(card);
+ /* TS3A227E registers */
+ #define TS3A227E_REG_DEVICE_ID		0x00
+@@ -150,14 +175,80 @@ static bool ts3a227e_volatile_reg(struct device *dev, unsigned int reg)
+ 	}
  }
  
- static void snd_soc_card_resume_init(struct snd_soc_card *card)
-@@ -1112,6 +1123,7 @@ static int snd_soc_card_bind(struct snd_soc_card *card)
- 
- 	/* Publish bind-time setup to workers in snd_soc_card_is_bound(). */
- 	smp_store_release(&card->bind_complete, true);
-+	snd_soc_card_wake_detectors(card);
- 
- probe_end:
- 	if (ret < 0) {
-@@ -1330,6 +1342,7 @@ int snd_soc_register_card(struct snd_soc_card *card)
- 	mutex_init(&card->dapm_mutex);
- 	mutex_init(&card->pcm_mutex);
- 	mutex_init(&card->jack_pm_mutex);
-+	INIT_LIST_HEAD(&card->jack_detectors);
- 
- 	guard(mutex)(&client_mutex);
- 
-diff --git a/sound/soc/soc-jack.c b/sound/soc/soc-jack.c
-index 78910c634300919c2a8ac187b04182245802bb8d..b0db695dd2e7ed6fbd7312892e45b2d0e76b4267 100644
---- a/sound/soc/soc-jack.c
-+++ b/sound/soc/soc-jack.c
-@@ -9,6 +9,7 @@
- #include <sound/jack.h>
- #include <sound/soc.h>
- #include <linux/gpio/consumer.h>
-+#include <linux/input-event-codes.h>
- #include <linux/interrupt.h>
- #include <linux/workqueue.h>
- #include <linux/delay.h>
-@@ -16,6 +17,130 @@
- #include <linux/suspend.h>
- #include <trace/events/asoc.h>
- 
-+static void detector_work(struct work_struct *work)
-+{
-+	struct snd_soc_jack_detector *detector;
-+
-+	detector = container_of(work, struct snd_soc_jack_detector, work);
-+	detector->ready(detector);
-+}
-+
-+static int detector_register(struct snd_device *dev)
-+{
-+	struct snd_soc_jack_detector *detector = dev->device_data;
-+	struct snd_soc_card *card = detector->card;
-+
-+	guard(mutex)(&card->jack_pm_mutex);
-+	list_add_tail(&detector->list, &card->jack_detectors);
-+	if (snd_soc_card_is_bound(card))
-+		queue_work(system_freezable_wq, &detector->work);
-+	return 0;
-+}
-+
-+static int detector_disconnect(struct snd_device *dev)
-+{
-+	struct snd_soc_jack_detector *detector = dev->device_data;
-+
-+	scoped_guard(mutex, &detector->card->jack_pm_mutex)
-+		list_del_init(&detector->list);
-+
-+	cancel_work_sync(&detector->work);
-+	return detector->stop(detector);
-+}
-+
-+static int detector_free(struct snd_device *dev)
-+{
-+	struct snd_soc_jack_detector *detector = dev->device_data;
-+
-+	/* A failed late add never transferred ownership to the card. */
-+	if (!detector->card)
-+		return 0;
-+
-+	/* Registration may have failed before disconnect was possible. */
-+	detector->card = NULL;
-+	return dev->state == SNDRV_DEV_BUILD ? detector->stop(detector) : 0;
-+}
-+
-+static const struct snd_device_ops detector_ops = {
-+	.dev_register = detector_register,
-+	.dev_disconnect = detector_disconnect,
-+	.dev_free = detector_free,
-+};
-+
-+/**
-+ * snd_soc_jack_add_detector - Track a jack detector across bind and resume
-+ * @jack: Jack to configure
-+ * @detector: Zero-initialized storage with ready and stop callbacks
-+ * @keys: Nonzero input key codes in descending ALSA button bit order
-+ * @count: Number of key codes
-+ *
-+ * Serialize attachment and removal with card setup and teardown. A detector
-+ * can be reused for another jack on the same card. Its ready callback runs
-+ * asynchronously and must recheck card power before reporting. Stop runs
-+ * synchronously before jack disconnect or on failed card setup.
-+ *
-+ * Context: Sleepable context. Serialize with detector removal and card
-+ * teardown. Registration can take the card's jack_pm_mutex, so take any
-+ * detector lock outside it. Do not register from a jack notifier.
-+ *
-+ * Return: Zero on success or a negative error code.
-+ */
-+int snd_soc_jack_add_detector(struct snd_soc_jack *jack,
-+			      struct snd_soc_jack_detector *detector,
-+			      const unsigned int *keys, size_t count)
-+{
-+	struct snd_card *card = jack->card->snd_card;
-+	size_t i;
+-static void ts3a227e_jack_report(struct ts3a227e *ts3a227e)
++/* Only retry non-destructive reads after acknowledging a jack interrupt. */
++static int ts3a227e_read_state(struct ts3a227e *ts, unsigned int reg,
++			       unsigned int *val)
+ {
+-	unsigned int i;
+-	int report = 0;
 +	int ret;
 +
-+	if (count > SND_JACK_BUTTONS || (count && !keys) || !detector->ready || !detector->stop)
-+		return -EINVAL;
-+	if (detector->card && detector->card != jack->card)
-+		return -EINVAL;
++	ret = regmap_read(ts->regmap, reg, val);
++	if (ret)
++		ret = regmap_read(ts->regmap, reg, val);
 +
-+	/* Validate the whole map before registering or changing any keys. */
-+	for (i = 0; i < count; i++)
-+		if (!keys[i] || keys[i] > KEY_MAX)
-+			return -EINVAL;
++	return ret;
++}
 +
-+	if (!detector->card) {
-+		ret = snd_device_new(card, SNDRV_DEV_JACK_DETECT, detector, &detector_ops);
-+		if (ret)
-+			return ret;
-+		detector->card = jack->card;
-+		INIT_WORK(&detector->work, detector_work);
-+		if (card->registered) {
-+			ret = snd_device_register(card, detector);
-+			if (ret) {
-+				/* Do not call stop under the caller's detector lock. */
-+				detector->card = NULL;
-+				snd_device_free(card, detector);
-+				return ret;
-+			}
-+		}
++/* Serialize jack reports, PM and all switch transactions with ts->lock. */
++static void ts3a227e_queue(struct ts3a227e *ts, unsigned int delay_ms)
++{
++	if (ts->phase == TS3A227E_RETRY)
++		ts->retry = TS3A227E_RETRY_QUEUED;
++	else if (ts->retries == TS3A227E_MAX_RETRIES && ts->retry != TS3A227E_RETRY_NONE)
++		/* Settling can replace a timer without spending its last sample. */
++		ts->retry = TS3A227E_RETRY_RESERVED;
++	else
++		ts->retry = TS3A227E_RETRY_NONE;
++
++	mod_delayed_work(system_freezable_wq, &ts->key_work,
++			 msecs_to_jiffies(delay_ms) + 1);
++}
++
++static int ts3a227e_disable_keys(struct ts3a227e *ts)
++{
++	ts->phase = TS3A227E_IDLE;
++	return regmap_update_bits(ts->regmap, TS3A227E_REG_SETTING_2, KP_ENABLE, 0);
++}
+ 
+-	if (!ts3a227e->jack)
++static bool ts3a227e_card_ready(struct ts3a227e *ts)
++{
++	struct snd_soc_card *card = ts->jack->card;
++
++	return snd_soc_card_is_bound(card) &&
++	       snd_power_get_state(card->snd_card) == SNDRV_CTL_POWER_D0;
++}
++
++static void ts3a227e_release_buttons(struct ts3a227e *ts)
++{
++	/* A release sampled just as the card left D0 may not have reached ALSA. */
++	ts->buttons_held = 0;
++	if (ts->reported == -1 || !(ts->reported & TS3A227E_BUTTON_MASK))
+ 		return;
+ 
++	ts->reported &= ~TS3A227E_BUTTON_MASK;
++	snd_soc_jack_release_buttons(ts->jack, TS3A227E_BUTTON_MASK);
++}
++
++static void ts3a227e_wait_card(struct ts3a227e *ts)
++{
++	ts3a227e_release_buttons(ts);
++	ts->pending_report = false;
++	ts->phase = TS3A227E_WAIT_CARD;
++	/* Card bind and D0 completion schedule the next sample. */
++}
++
++static void ts3a227e_reset_retries(struct ts3a227e *ts)
++{
++	if (ts->retry == TS3A227E_RETRY_RESERVED)
++		ts->retry = TS3A227E_RETRY_NONE;
++	ts->retries = 0;
++	ts->resampled = false;
++}
++
++static bool ts3a227e_jack_report(struct ts3a227e *ts3a227e)
++{
++	unsigned int i;
++	int report = 0;
++
+ 	if (ts3a227e->plugged)
+ 		report = SND_JACK_HEADPHONE;
+ 	if (ts3a227e->mic_present)
+@@ -166,67 +257,448 @@ static void ts3a227e_jack_report(struct ts3a227e *ts3a227e)
+ 		if (ts3a227e->buttons_held & (1 << i))
+ 			report |= ts3a227e_buttons[i];
+ 	}
+-	snd_soc_jack_report(ts3a227e->jack, report, TS3A227E_JACK_MASK);
++	if (report == ts3a227e->reported)
++		return true;
++
++	if (!snd_soc_jack_report_if_active(ts3a227e->jack, report, TS3A227E_JACK_MASK)) {
++		/* The read succeeded but the card left D0 before the report. */
++		ts3a227e_reset_retries(ts3a227e);
++		ts3a227e_wait_card(ts3a227e);
++		return false;
 +	}
 +
-+	/* A late attachment must keep the registered input capabilities. */
-+	if (jack->jack && !snd_jack_is_registered(jack->jack))
-+		for (i = 0; i < count; i++)
-+			snd_jack_set_key(jack->jack, SND_JACK_BTN_0 >> i, keys[i]);
++	ts3a227e->reported = report;
++	return true;
++}
++
++/*
++ * Allow one last sample after a destructive read or a settling failure.
++ * An IRQ is a new external event and can reserve its own sample. Neither
++ * path restarts the backoff or postpones an already queued retry.
++ */
++static void ts3a227e_reserve_retry(struct ts3a227e *ts, bool irq)
++{
++	if (ts->retries < TS3A227E_MAX_RETRIES || ts->retry != TS3A227E_RETRY_NONE)
++		return;
++	if (!irq && ts->resampled)
++		return;
++
++	ts->retry = TS3A227E_RETRY_RESERVED;
++	if (!irq)
++		ts->resampled = true;
++}
++
++static void ts3a227e_done(struct ts3a227e *ts)
++{
++	cancel_delayed_work(&ts->key_work);
++	ts->retry = TS3A227E_RETRY_NONE;
++	ts3a227e_reset_retries(ts);
++}
++
++/* No subsequent interrupt is guaranteed after a read-to-clear access. */
++static void ts3a227e_recover(struct ts3a227e *ts, int err)
++{
++	dev_err_ratelimited(ts->dev, "jack I/O failed: %d\n", err);
++	if (!ts->jack || !ts->online || ts->suspended)
++		return;
++
++	ts3a227e_release_buttons(ts);
++	ts->phase = TS3A227E_RETRY;
++	if (ts->retry == TS3A227E_RETRY_QUEUED)
++		return;
++	if (ts->retries < TS3A227E_MAX_RETRIES) {
++		ts3a227e_queue(ts, 20 << ts->retries);
++		return;
++	}
++	if (ts->retry == TS3A227E_RETRY_RESERVED) {
++		ts3a227e_queue(ts, 20 << (TS3A227E_MAX_RETRIES - 1));
++		return;
++	}
++
++	/* Preserve bias while retrying, even on the first sample after wake. */
++	if (ts->pending_report) {
++		ts->pending_report = false;
++		ts3a227e_jack_report(ts);
++	}
+ }
+ 
+-static void ts3a227e_new_jack_state(struct ts3a227e *ts3a227e, unsigned acc_reg)
++static int ts3a227e_enable_keys(struct ts3a227e *ts)
+ {
+-	bool plugged, mic_present;
++	unsigned int events;
++	int ret;
++
++	/* Jack notification and bias checks may sleep across a swap. */
++	ret = regmap_read(ts->regmap, TS3A227E_REG_INTERRUPT, &events);
++	if (ret) {
++		ts3a227e_reserve_retry(ts, false);
++		return ret;
++	}
++	if (events & (INS_REM_EVENT | DETECTION_COMPLETE_EVENT))
++		goto resample;
++
++	/* Discard a press whose release could be lost while keys were off. */
++	ret = regmap_read(ts->regmap, TS3A227E_REG_KP_INTERRUPT, &events);
++	if (ret) {
++		ts3a227e_reserve_retry(ts, false);
++		return ret;
++	}
+ 
+-	plugged = !!(acc_reg & JACK_INSERTED);
+-	mic_present = plugged && !!(acc_reg & EITHER_MIC_MASK);
++	ret = regmap_update_bits(ts->regmap, TS3A227E_REG_SETTING_2,
++				 KP_ENABLE, KP_ENABLE);
++	if (ret)
++		return ret;
+ 
+-	ts3a227e->plugged = plugged;
++	/* A replacement may have arrived after we sampled the accessory. */
++	ret = regmap_read(ts->regmap, TS3A227E_REG_INTERRUPT, &events);
++	if (ret || (events & (INS_REM_EVENT | DETECTION_COMPLETE_EVENT))) {
++		int disable = ts3a227e_disable_keys(ts);
+ 
+-	if (mic_present != ts3a227e->mic_present) {
+-		ts3a227e->mic_present = mic_present;
+-		ts3a227e->buttons_held = 0;
+-		if (mic_present) {
+-			/* Enable key press detection. */
+-			regmap_update_bits(ts3a227e->regmap,
+-					   TS3A227E_REG_SETTING_2,
+-					   KP_ENABLE, KP_ENABLE);
++		if (ret) {
++			ts3a227e_reserve_retry(ts, false);
++			return ret;
+ 		}
++		ts3a227e_reset_retries(ts);
++		if (disable)
++			return disable;
++		goto resample;
++	}
++
++	ts->phase = TS3A227E_ARMED;
++	ts3a227e_done(ts);
++	return 0;
++
++resample:
++	ts3a227e_reset_retries(ts);
++	ts->phase = TS3A227E_WAIT_CARD;
++	ts3a227e_queue(ts, 0);
 +	return 0;
 +}
-+EXPORT_SYMBOL_GPL(snd_soc_jack_add_detector);
 +
-+/**
-+ * snd_soc_jack_remove_detector - Disconnect and release a jack detector
-+ * @detector: Detector passed to snd_soc_jack_add_detector()
-+ *
-+ * Call during component removal without holding locks needed by callbacks.
-+ */
-+void snd_soc_jack_remove_detector(struct snd_soc_jack_detector *detector)
++/* A positive result means the latched keys belong to this accessory. */
++static int ts3a227e_update_state(struct ts3a227e *ts, unsigned int acc)
 +{
-+	if (detector->card)
-+		snd_device_free(detector->card->snd_card, detector);
-+}
-+EXPORT_SYMBOL_GPL(snd_soc_jack_remove_detector);
++	bool plugged = acc & JACK_INSERTED;
++	bool mic = plugged && (acc & EITHER_MIC_MASK);
++	int ret;
 +
++	if (mic && ts->mic_present && ts->phase == TS3A227E_ARMED)
++		return 1;
++
++	ret = ts3a227e_disable_keys(ts);
++
++	/* Run bias notifiers even if the subsequent key enable fails. */
++	ts->plugged = plugged;
++	ts->mic_present = mic;
++	ts->buttons_held = 0;
++	ts->pending_report = !!ret;
++	if (ret)
++		return ret;
++	if (!ts3a227e_jack_report(ts))
++		return 0;
++	if (!mic) {
++		ts3a227e_done(ts);
++		return 0;
++	}
++
++	return ts3a227e_enable_keys(ts);
++}
++
++/* Both latches are read-to-clear. Never replay a partial key sample. */
++static int ts3a227e_read_latches(struct ts3a227e *ts, bool *changed, unsigned int *keys)
++{
++	unsigned int events;
++	int ret;
++
++	ret = regmap_read(ts->regmap, TS3A227E_REG_INTERRUPT, &events);
++	if (ret)
++		return ret;
++
++	*changed = events & (DETECTION_COMPLETE_EVENT | INS_REM_EVENT);
++	if (*changed) {
++		ts->pending_report = false;
++		ts3a227e_reset_retries(ts);
+ 	}
++
++	return regmap_read(ts->regmap, TS3A227E_REG_KP_INTERRUPT, keys);
++}
++
++/* A same-type replacement clears key detection without changing the report. */
++static void ts3a227e_check_replacement(struct ts3a227e *ts)
++{
++	unsigned int setting;
++
++	if (ts->resampled || ts->phase != TS3A227E_RETRY)
++		return;
++
++	if (!ts3a227e_read_state(ts, TS3A227E_REG_SETTING_2, &setting) &&
++	    !(setting & KP_ENABLE))
++		ts3a227e_reserve_retry(ts, false);
++}
++
++/* Reconcile a final failed latch read with a non-destructive sample. */
++static bool ts3a227e_reconcile(struct ts3a227e *ts, unsigned int acc)
++{
++	bool plugged = acc & JACK_INSERTED;
++	bool mic = plugged && (acc & EITHER_MIC_MASK);
++	int report = plugged ? SND_JACK_HEADPHONE : 0;
++
++	if (plugged != ts->plugged || mic != ts->mic_present) {
++		ts3a227e_reset_retries(ts);
++		return true;
++	}
++
++	if (mic)
++		report |= SND_JACK_MICROPHONE;
++	if (ts->reported != report && !ts->pending_report) {
++		if (mic)
++			ts3a227e_reserve_retry(ts, false);
++		return true;
++	}
++
++	if (mic)
++		ts3a227e_check_replacement(ts);
++	return false;
++}
++
++static int ts3a227e_process_events(struct ts3a227e *ts, bool work, bool *handled)
++{
++	unsigned int keys, acc, i;
++	bool changed = false;
++	int latch_err;
++	int ret;
++
++	/* Do not poll read-to-clear latches while waiting for the card. */
++	if (work && !ts3a227e_card_ready(ts))
++		goto wait_card;
++
++	/*
++	 * Leave the counter untouched in D3. The first D0 sample starts
++	 * a new recovery window even if suspend was aborted before PM
++	 * could restart this switch.
++	 */
++	if (work && ts->phase == TS3A227E_WAIT_CARD)
++		ts3a227e_reset_retries(ts);
++
++	if (work && ts->phase == TS3A227E_RETRY && ts->retries < TS3A227E_MAX_RETRIES)
++		ts->retries++;
++
++	latch_err = ts3a227e_read_latches(ts, &changed, &keys);
++	if (latch_err) {
++		*handled = changed;
++		if (!work || ts->retries != TS3A227E_MAX_RETRIES ||
++		    ts->retry == TS3A227E_RETRY_RESERVED)
++			return latch_err;
++
++		/* Either read may have failed after acknowledging an event. */
++		changed = true;
++		keys = 0;
++		goto sample;
++	}
++
++	*handled = true;
++	if (!ts->online || !ts->jack)
++		return 0;
++
++	if (!ts3a227e_card_ready(ts)) {
++		/* Both latches were read. Give the D0 resample a fresh budget. */
++		ts3a227e_reset_retries(ts);
++		goto wait_card;
++	}
++
++sample:
++	if (work || changed || ts->phase == TS3A227E_RETRY ||
++	    ts->phase == TS3A227E_WAIT_CARD) {
++		ret = ts3a227e_read_state(ts, TS3A227E_REG_ACCESSORY_STATUS, &acc);
++		if (!ret && latch_err && !ts3a227e_reconcile(ts, acc))
++			return latch_err;
++		if (ret)
++			return ret;
++
++		ret = ts3a227e_update_state(ts, acc);
++		if (ret <= 0)
++			return ret;
++	}
++
++	if (ts->phase != TS3A227E_ARMED || !keys)
++		return 0;
++
++	for (i = 0; i < TS3A227E_NUM_BUTTONS; i++) {
++		if (keys & PRESS_MASK(i))
++			ts->buttons_held |= BIT(i);
++		if (keys & RELEASE_MASK(i))
++			ts->buttons_held &= ~BIT(i);
++	}
++	ts3a227e_jack_report(ts);
++	return 0;
++
++wait_card:
++	ts3a227e_wait_card(ts);
++	return 0;
+ }
+ 
+ static irqreturn_t ts3a227e_interrupt(int irq, void *data)
+ {
+-	struct ts3a227e *ts3a227e = (struct ts3a227e *)data;
+-	struct regmap *regmap = ts3a227e->regmap;
+-	unsigned int int_reg, kp_int_reg, acc_reg, i;
+-	struct device *dev = ts3a227e->dev;
++	struct ts3a227e *ts = data;
++	bool handled = false;
+ 	int ret;
+ 
+-	/* Check for plug/unplug. */
+-	ret = regmap_read(regmap, TS3A227E_REG_INTERRUPT, &int_reg);
+-	if (ret) {
+-		dev_err(dev, "failed to clear interrupt ret=%d\n", ret);
++	guard(mutex)(&ts->lock);
++	if (ts->suspended)
+ 		return IRQ_NONE;
++
++	ret = ts3a227e_process_events(ts, false, &handled);
++	if (ret) {
++		/*
++		 * Either latch may have cleared before this IRQ failed.
++		 * After exhaustion allow one resample at maximum backoff.
++		 * Retriggers share the pending timer.
++		 */
++		ts3a227e_reserve_retry(ts, true);
++		ts3a227e_recover(ts, ret);
+ 	}
+ 
+-	if (int_reg & (DETECTION_COMPLETE_EVENT | INS_REM_EVENT)) {
+-		regmap_read(regmap, TS3A227E_REG_ACCESSORY_STATUS, &acc_reg);
+-		ts3a227e_new_jack_state(ts3a227e, acc_reg);
++	return handled ? IRQ_HANDLED : IRQ_NONE;
++}
++
++static void ts3a227e_key_work(struct work_struct *work)
++{
++	struct ts3a227e *ts = container_of(work, struct ts3a227e, key_work.work);
++	bool handled;
++	int ret;
++
++	guard(mutex)(&ts->lock);
++	/* A newer IRQ can replace a timer while this worker waits for the lock. */
++	if (delayed_work_pending(&ts->key_work))
++		return;
++	if (ts->retry == TS3A227E_RETRY_QUEUED)
++		ts->retry = TS3A227E_RETRY_NONE;
++	if (!ts->online || !ts->jack || ts->suspended ||
++	    ts->phase == TS3A227E_IDLE || ts->phase == TS3A227E_ARMED)
++		return;
++
++	ret = ts3a227e_process_events(ts, true, &handled);
++	if (ret)
++		ts3a227e_recover(ts, ret);
++}
++
++static void ts3a227e_restart(struct ts3a227e *ts)
++{
++	bool handled;
++	int ret;
++
++	if (!ts->online || !ts->jack || ts->suspended)
++		return;
++
++	ts->pending_report = false;
++	ts->reported = -1;
++	ts3a227e_reset_retries(ts);
++	ret = ts3a227e_process_events(ts, true, &handled);
++	if (ret)
++		ts3a227e_recover(ts, ret);
++}
++
++/* Suspend and disconnect cannot rely on another IRQ or on freezable work. */
++static int ts3a227e_stop(struct ts3a227e *ts)
++{
++	int i, ret;
++
++	ts->retry = TS3A227E_RETRY_NONE;
++	cancel_delayed_work(&ts->key_work);
++	if (ts->suspended)
++		return 0;
++
++	for (i = 0; i < 3; i++) {
++		ret = ts3a227e_disable_keys(ts);
++		if (!ret)
++			return 0;
++		usleep_range(1000, 2000);
+ 	}
+ 
+-	/* Report any key events. */
+-	ret = regmap_read(regmap, TS3A227E_REG_KP_INTERRUPT, &kp_int_reg);
++	dev_err_ratelimited(ts->dev, "cannot disable keys: %d\n", ret);
++	return ret;
++}
++
++static int ts3a227e_pause(struct ts3a227e *ts)
++{
++	int ret = ts3a227e_stop(ts);
++
++	if (ts->online && ts->jack)
++		ts3a227e_release_buttons(ts);
+ 	if (ret) {
+-		dev_err(dev, "failed to clear key interrupt ret=%d\n", ret);
+-		return IRQ_NONE;
++		/* No resume callback follows a failed suspend. */
++		ts3a227e_reset_retries(ts);
++		ts3a227e_recover(ts, ret);
+ 	}
+ 
+-	for (i = 0; i < TS3A227E_NUM_BUTTONS; i++) {
+-		if (kp_int_reg & PRESS_MASK(i))
+-			ts3a227e->buttons_held |= (1 << i);
+-		if (kp_int_reg & RELEASE_MASK(i))
+-			ts3a227e->buttons_held &= ~(1 << i);
++	return ret;
++}
++
++static void ts3a227e_ready(struct snd_soc_jack_detector *detector)
++{
++	struct ts3a227e *ts = container_of(detector, struct ts3a227e, detector);
++
++	guard(mutex)(&ts->lock);
++	if (ts->online && ts->phase != TS3A227E_WAIT_CARD)
++		return;
++	ts->online = true;
++	if (ts->jack && !ts->suspended) {
++		ts->phase = TS3A227E_WAIT_CARD;
++		ts3a227e_queue(ts, 0);
++	}
++}
++
++/* ALSA disconnect precedes DAPM shutdown, link exit and widget removal. */
++static int ts3a227e_disconnect(struct snd_soc_jack_detector *detector)
++{
++	struct ts3a227e *ts = container_of(detector, struct ts3a227e, detector);
++
++	guard(mutex)(&ts->lock);
++	ts->online = false;
++	ts->jack = NULL;
++	ts->buttons_held = 0;
++	return ts3a227e_stop(ts);
++}
++
++static int ts3a227e_bind_locked(struct ts3a227e *ts, struct snd_soc_jack *jack)
++{
++	int ret;
++
++	lockdep_assert_held(&ts->lock);
++
++	if (jack) {
++		static const unsigned int keys[] = {
++			KEY_PLAYPAUSE, KEY_VOICECOMMAND, KEY_VOLUMEUP, KEY_VOLUMEDOWN,
++		};
++
++		ret = snd_soc_jack_add_detector(jack, &ts->detector, keys, ARRAY_SIZE(keys));
++		if (ret)
++			return ret;
+ 	}
+ 
+-	ts3a227e_jack_report(ts3a227e);
++	if (ts->online && ts->jack)
++		ts3a227e_release_buttons(ts);
+ 
+-	return IRQ_HANDLED;
++	ts->jack = jack;
++	ts->pending_report = false;
++	ts->buttons_held = 0;
++	ts->reported = -1;
++	ts3a227e_reset_retries(ts);
++	ret = ts3a227e_stop(ts);
++	if (!jack)
++		return ret;
++
++	/* A transient transfer failure must not prevent card registration. */
++	if (ret)
++		ts3a227e_recover(ts, ret);
++	else
++		ts3a227e_restart(ts);
++	return 0;
++}
++
++static int ts3a227e_bind(struct ts3a227e *ts, struct snd_soc_jack *jack)
++{
++	guard(mutex)(&ts->lock);
++	return ts3a227e_bind_locked(ts, jack);
+ }
+ 
  /**
-  * snd_soc_jack_report - Report the current status for a jack
-  *
+@@ -242,26 +714,13 @@ static irqreturn_t ts3a227e_interrupt(int irq, void *data)
+ int ts3a227e_enable_jack_detect(struct snd_soc_component *component,
+ 				struct snd_soc_jack *jack)
+ {
+-	struct ts3a227e *ts3a227e = snd_soc_component_get_drvdata(component);
+-
+-	snd_jack_set_key(jack->jack, SND_JACK_BTN_0, KEY_PLAYPAUSE);
+-	snd_jack_set_key(jack->jack, SND_JACK_BTN_1, KEY_VOICECOMMAND);
+-	snd_jack_set_key(jack->jack, SND_JACK_BTN_2, KEY_VOLUMEUP);
+-	snd_jack_set_key(jack->jack, SND_JACK_BTN_3, KEY_VOLUMEDOWN);
+-
+-	ts3a227e->jack = jack;
+-	ts3a227e_jack_report(ts3a227e);
+-
+-	return 0;
++	return ts3a227e_bind(snd_soc_component_get_drvdata(component), jack);
+ }
+ EXPORT_SYMBOL_GPL(ts3a227e_enable_jack_detect);
+ 
+ static int ts3a227e_set_jack(struct snd_soc_component *component,
+ 			     struct snd_soc_jack *jack, void *data)
+ {
+-	if (jack == NULL)
+-		return -EINVAL;
+-
+ 	return ts3a227e_enable_jack_detect(component, jack);
+ }
+ 
+@@ -270,7 +729,15 @@ static int ts3a227e_get_jack_type(struct snd_soc_component *component)
+ 	return SND_JACK_HEADSET;
+ }
+ 
++static void ts3a227e_component_remove(struct snd_soc_component *component)
++{
++	struct ts3a227e *ts = snd_soc_component_get_drvdata(component);
++
++	snd_soc_jack_remove_detector(&ts->detector);
++}
++
+ static const struct snd_soc_component_driver ts3a227e_soc_driver = {
++	.remove = ts3a227e_component_remove,
+ 	.name = "ti,ts3a227e",
+ 	.set_jack = ts3a227e_set_jack,
+ 	.get_jack_type = ts3a227e_get_jack_type,
+@@ -352,7 +819,6 @@ static int ts3a227e_i2c_probe(struct i2c_client *i2c)
+ 	struct ts3a227e *ts3a227e;
+ 	struct device *dev = &i2c->dev;
+ 	int ret;
+-	unsigned int acc_reg;
+ 
+ 	ts3a227e = devm_kzalloc_obj(&i2c->dev, *ts3a227e);
+ 	if (ts3a227e == NULL)
+@@ -361,6 +827,9 @@ static int ts3a227e_i2c_probe(struct i2c_client *i2c)
+ 	i2c_set_clientdata(i2c, ts3a227e);
+ 	ts3a227e->dev = dev;
+ 	ts3a227e->irq = i2c->irq;
++	mutex_init(&ts3a227e->lock);
++	ts3a227e->detector.ready = ts3a227e_ready;
++	ts3a227e->detector.stop = ts3a227e_disconnect;
+ 
+ 	ts3a227e->regmap = devm_regmap_init_i2c(i2c, &ts3a227e_regmap_config);
+ 	if (IS_ERR(ts3a227e->regmap))
+@@ -372,6 +841,16 @@ static int ts3a227e_i2c_probe(struct i2c_client *i2c)
+ 		return ret;
+ 	}
+ 
++	/* Wait for the sound card to select its bias policy. */
++	ret = regmap_update_bits(ts3a227e->regmap, TS3A227E_REG_SETTING_2, KP_ENABLE, 0);
++	if (ret)
++		return ret;
++
++	/* The detector samples the accessory on bind even without an IRQ. */
++	ret = devm_delayed_work_autocancel(dev, &ts3a227e->key_work, ts3a227e_key_work);
++	if (ret)
++		return ret;
++
+ 	ret = devm_request_threaded_irq(dev, i2c->irq, NULL, ts3a227e_interrupt,
+ 					IRQF_TRIGGER_LOW | IRQF_ONESHOT,
+ 					"TS3A227E", ts3a227e);
+@@ -386,35 +865,40 @@ static int ts3a227e_i2c_probe(struct i2c_client *i2c)
+ 		return ret;
+ 
+ 	/* Enable interrupts except for ADC complete. */
+-	regmap_update_bits(ts3a227e->regmap, TS3A227E_REG_INTERRUPT_DISABLE,
+-			   INTB_DISABLE | ADC_COMPLETE_INT_DISABLE,
+-			   ADC_COMPLETE_INT_DISABLE);
+-
+-	/* Read jack status because chip might not trigger interrupt at boot. */
+-	regmap_read(ts3a227e->regmap, TS3A227E_REG_ACCESSORY_STATUS, &acc_reg);
+-	ts3a227e_new_jack_state(ts3a227e, acc_reg);
+-	ts3a227e_jack_report(ts3a227e);
+-
+-	return 0;
++	return regmap_update_bits(ts3a227e->regmap, TS3A227E_REG_INTERRUPT_DISABLE,
++				  INTB_DISABLE | ADC_COMPLETE_INT_DISABLE,
++				  ADC_COMPLETE_INT_DISABLE);
+ }
+ 
+ static int ts3a227e_suspend(struct device *dev)
+ {
+-	struct ts3a227e *ts3a227e = dev_get_drvdata(dev);
++	struct ts3a227e *ts = dev_get_drvdata(dev);
++	int ret;
+ 
+-	dev_dbg(ts3a227e->dev, "suspend disable irq\n");
+-	disable_irq(ts3a227e->irq);
++	disable_irq(ts->irq);
++	scoped_guard(mutex, &ts->lock) {
++		ret = ts3a227e_pause(ts);
++		if (!ret)
++			ts->suspended = true;
++	}
++	if (ret) {
++		enable_irq(ts->irq);
++		return ret;
++	}
+ 
++	cancel_delayed_work_sync(&ts->key_work);
+ 	return 0;
+ }
+ 
+ static int ts3a227e_resume(struct device *dev)
+ {
+-	struct ts3a227e *ts3a227e = dev_get_drvdata(dev);
+-
+-	dev_dbg(ts3a227e->dev, "resume enable irq\n");
+-	enable_irq(ts3a227e->irq);
++	struct ts3a227e *ts = dev_get_drvdata(dev);
+ 
++	scoped_guard(mutex, &ts->lock) {
++		ts->suspended = false;
++		ts3a227e_restart(ts);
++	}
++	enable_irq(ts->irq);
+ 	return 0;
+ }
+ 
