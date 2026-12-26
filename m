@@ -1,57 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798296030;
-	b=JSFGG7GundaYheJUSf43R74XBKpyAh+AVYbtqMbfyyC5pE81yGSiOT06cH4MHi8vi0iD
-	 1+nKr9V6vsdSayYxUFEoMa+KqYzh+Xlt1CYKSlEJ+l3IiTkbvJ+xpkIT+Uw18Tw73C1p6
-	 7dg+Thwm/cXDTJombX3lvwoHwVxgu7gicFwrMyqxV3yGPAXPMMrIdMRzkOU7QgdCZyS4U
-	 pwo3uHc0peWyvJNRpkQNesDEdfDLgiZxBoHJOwVeI/+rJi0Z9a67lTASTnH4uptYEDkHc
-	 pDojp3EDag3mj3/jx9mzA+qLRamaU4HKaC9BYtlCkGL+mt3zx+ITHpfN64OtcCyukoQ==
+	t=1798298435;
+	b=Ib22Yl84A3BJnqNGvrF0fHL6PRj71/CuA+8sAxQc+rDY4uGPDfhvr1xZMU6zNj5gZJrz
+	 F9cJF/nGLFZIi0/EM6mEsQ2NYOnuY89E+t6ZJzKPLdLjbw8B3f3mcfI0iC8vZLOXt5nSo
+	 nftkKKeHlow7Ulv8dNKw/V8i/N3rwQ5uzHxFpgdeMrYAlCPsQuCmSfTCZHvEn9XSaCEIB
+	 VvG5Tg8YliSMlbjvvcJVDgr9/eJk1BzrKweygpmneNBeF6x5LgRPNkjAuxrJq4zE0y5xB
+	 kslDVSCUvkWTJVuPOranJV5NrgmGeLauMJdO6ByjWDriaDssPYA6uIBgE43Kk3gXmxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798296030;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=+q0aH/BYNV30wetRPku1HNvxzHiIJSlSuQ6B/m9NS1U=;
-	b=VoX2NuSM9qu1lKHdon+vuuvq8IE1FiL4rAsQPuoa/DnGACXv/+a9gMySz6GDLP4hGFNJ
-	 JTcTJmCo0SBiwMKYAXece2yGFFr7xSuHWLS6cC74M5MAFUrohu5fRXZifbts/On4Obm7K
-	 wy/ZPIMaBhzO9X2il9hImu0vWkLp7lpU3cG/D0nwEg0IUEyN9rA6Q88kLHoUyZDuqgHdJ
-	 y8P+teD3ue8yJMbv54EqDvq/x6WsY4Zjzs2eKyQDJ1nsT8GePJgohhEertUdlB9z0bXIg
-	 GNntbWPrTDPKDU/TartRhRsrkBVftCcJCqNhGD0sQxk8m9ivgKn1qF9w6OdChtVbt5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798298435;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=t+lEPllUnvEqXkp0w5a+aGPosP793LAvIhx5plAQDl8=;
+	b=MHDyKrAHU67KCCkp+3dJAqbU0g5gQxL3CpNvEf4+rj5zjIv8mM8hlFxyn6OEqd4JdhfA
+	 QLk0mZC/VjXY+yC5HQbeGFKilAA/Acvc5BVww9ugsVkEW28JHFfjWocpiMWbMfsLLccgz
+	 YtE12zwNJnIlm41UZtVuT3YVEgtAdPuYMGTy3gSliB5VTBCOO42c2YVrPBUmxg85vWdK0
+	 h3glDm0/PSLrlmRQWDOf5yDPU3lwJIji3eWy9qCTZNONLwfM6q8ssWE/nZU0j/NBdy5Xm
+	 oDR0W91+ILTT5rTLEi/rFA6jvYM+bpWigAlcYFcHMxRU60qmR9OH2zjoKax8g4CE7Lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UTMWJczK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="r2Po/uMl";
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9641A606A31A;
-	Sat, 26 Dec 2026 14:40:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E0E4606A31A
+	for <linux-gpio@vger.kernel.org>; Sat, 26 Dec 2026 15:20:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E0E4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UTMWJczK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E8E71F000D9;
-	Sat, 26 Dec 2026 14:40:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798296030;
-	bh=+q0aH/BYNV30wetRPku1HNvxzHiIJSlSuQ6B/m9NS1U=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UTMWJczKtgZcStbjsa+QbxbMMHaZKDrYrysK90fcSELzMXvWuung/xoqQg9Vq18S/
-	 GJkHyBpKJwlMDZn1MteilPE4Rm3jJvoooOg8EmXz0Cgd+ydXepfwR5smHkQrfKX63h
-	 7C6dHwSQlyD9wt9JWEhu4BQxC5LUCKQOyxygQ4/ZD0T3gQEPULfbvrsyd6eilr321W
-	 pGwBzWrqgTUjvXjWzWo1e/25NrhuJgFrKugKnLl9o1Tomzo2tg5BdxX1wZbuSTV2c1
-	 9OMvPHViN5e34UO71SvD4GGqD0Dkpjh1UJNE1ZnxUqF77eksrPpgAA/Egs40K1li2k
-	 BPlHTQMRLZ14w==
-Message-ID: <sashiko-outbox-289043@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v15 09/11] ASoC: Intel: cht_rt5677: Resolve board GPIOs
- without codec reprobe
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Maurizio Casciano" <mauriziocasciano7@gmail.com>, linux-sound@vger.kernel.org
-Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261226141704.961205-10-mauriziocasciano7@gmail.com>
-References: <20261226141704.961205-1-mauriziocasciano7@gmail.com>
- <20261226141704.961205-10-mauriziocasciano7@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r2Po/uMl
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bdd16d737bso34695495e9.3
+        for <linux-gpio@vger.kernel.org>; Sat, 26 Dec 2026 07:20:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798298433; x=1798903233; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=t+lEPllUnvEqXkp0w5a+aGPosP793LAvIhx5plAQDl8=;
+        b=r2Po/uMlprpZuQ9BHcVQv6VlkFrpgkIWAMKnarArKdXnMAW5haRD0aWwuExoy2A05q
+         SyMYfmuejpSBaZ1xIaicTd/u2SK61nmxU8Ue/LsT3WCzt4bUeV3oV3mPeZQVy+HmYs+S
+         PAw5p1fwUNBscmEKVf01mBxkjJTplUj5JoKdqIHPpNLLKgtLk1G2AHyuHAINWJnEIh3B
+         3ZC/QO0tLjoXSkiJPVhxclVxFe5+hMV2Vh6cMfBvfpRQoB/0VAz8wfkup+PjoaLfnYzJ
+         7BneS0ld943c1BtrH9VjHC1I4G9jmVGnvlAtzZaVMCawtdivsHWbv4kfOJ8vmbfCyzm2
+         X/fQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798298433; x=1798903233;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=t+lEPllUnvEqXkp0w5a+aGPosP793LAvIhx5plAQDl8=;
+        b=0atXPJLMpcN+5lboM5dNCoqxuY5pIewTXKMMXYPyAvaHwaumK2lzX38jmIRHyqzziN
+         Z42PU9uB7HIcozUotVHxCq1n0Q4PexHPMbI76ay+mrhFwPtgRxcjjvW4MF08+VylOsSw
+         ppzbiRYWnfChbI7GOruNcOswToL8sJg2ydrFJ1Ae3su0BZCE+AvcDwepUzoIIkJY4Ffp
+         CbkjACDypbV2K2FySPv3KRdHk46WcLKcjyfpT0eeLBgHfLUKhvbFZExVpyeClwtdNsF6
+         FQ8aQUiy8NxeEfsJhNBkgBo5t0gFebAe4wXsUF2AEGNNf723TE7gCbWiUIbU8j2GnuCm
+         7gGQ==
+X-Forwarded-Encrypted: i=1; AL+hErG8xRF3rkapOxdw/MEX1Xms5TUjRmAk/xRQZcMrYJ3/Cqit8Vik5LQyuJQdmmzV1ljLm6OjnMLSifml@vger.kernel.org
+X-Gm-Message-State: AB4q+uFB8J3KB9PISwQrmtyp3WH02Ogahg3wn8ehGru9eHkC0X1kCqcJ
+	E05LmIKpT0GyV6JhjNNfMwOnA4gXDPccldRsRTTvT8qutY9ZncExbkRm
+X-Gm-Gg: AZFdTZe5aBzeL2IEERDcZGgSrnuPQDmWpg4lofVwUIdc483QJQGusTmh0oxYlxwOwc0
+	4DjLVIXLjivRbEGn8Yj1Qml3lC1qViJQ36KTVYcn13ncF/pizGI5JGMfC2vnLa21QZu2k3Y6dYJ
+	EufozLLCOW14IGwlNGPMy8KVK8WhpcHpc6ChC1YVXG+bzfBRHJJiLs/oeDe7DVqpoOMt2QCgBQ2
+	/mr88CSGqATqENpwGOUOnJa78KuSEGzC6hD2d3x7yaaJ3KumYMp0ESeUARh7PbqDwMWbbuXbQp7
+	hL0VzrBAqjkczWN+ffaNmPZv5zgPMNQTGsqmfnWaR+X8f+oDdpe4XfqmH4X0NssAHMim/xLo30d
+	s29LdK0WeueEUztPSefVR3/A9sSGqUVdaPHd679rstS7Ja4SDlGc36vUlXj8pVn34fWJuRhUAqK
+	jgjPvxfqzP9Lkw2uZDwDaXPTnporKCEcYxKDimAVs5tU41W7MltXmzxOJ1In/oQHGBCsT3FrZQ/
+	WnfR+/NLQgDpoZXdIS6ivi1FNGuSyemXuqt2LaW5gJlcViF/ferIvx+DBjL38LV+hP8ijAlS/6B
+	mow+7pVcC101redl0B7qntSagQAEFQa7JIP+c2cNVnS30DQ7lsJUbmMLeOtVvhRJ82U2ZOODauB
+	ZI1AxOZDvAWjsyzsg+Q8TKBDwHLQcIMR6fA==
+X-Received: by 2002:a05:600c:e546:b0:4bd:8494:a60a with SMTP id 5b1f17b1804b1-4bdcf8b1a80mr169174635e9.23.1798298433453;
+        Sat, 26 Dec 2026 07:20:33 -0800 (PST)
+Received: from 1Z10 ([2a02:b123:8012:ea9:d9e0:b35c:f5e0:8f1e])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f95dcsm583017355e9.7.2026.12.26.07.20.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 07:20:33 -0800 (PST)
+From: Maurizio Casciano <mauriziocasciano7@gmail.com>
+To: broonie@kernel.org,
+	linux-sound@vger.kernel.org
+Cc: Markus.Elfring@web.de,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	cezary.rojewski@intel.com,
+	peter.ujfalusi@linux.intel.com,
+	yung-chuan.liao@linux.intel.com,
+	kai.vehmanen@linux.intel.com,
+	pierre-louis.bossart@linux.dev,
+	jekhor@gmail.com,
+	oder_chiou@realtek.com,
+	dmitry.torokhov@gmail.com,
+	linusw@kernel.org,
+	brgl@kernel.org,
+	linux-gpio@vger.kernel.org
+Subject: [PATCH v16 00/11] ASoC: Yoga Book headset buttons and GPIO handling
+Date: Sat, 26 Dec 2026 16:20:16 +0100
+Message-ID: <20261226152027.1039334-1-mauriziocasciano7@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -61,145 +109,66 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 14:40:29 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ASoC: rt5677: skipped codec power-up on non-Yoga-Book
-  component rebind
-- [Medium] ASoC: cht_rt5677: cht_rt5677_quiesce() races with
-  snd_soc_card_unbind()
---
+The Lenovo Yoga Book YB1-X91F/L uses RT5677 microphone bias for
+TS3A227E headset buttons. Restore button detection after a headset
+swap during suspend and restore the amplifier GPIOs after codec
+reset. The companion platform series instantiates the detector.
+https://lore.kernel.org/r/20261224232935.572695-1-mauriziocasciano7@gmail.com/
 
-commit 1a486e3e3bd5c80fe7811008339b7835df87d823
-Author: Maurizio Casciano <mauriziocasciano7@gmail.com>
+This series supersedes v15.
+https://lore.kernel.org/r/20261226141704.961205-1-mauriziocasciano7@gmail.com/
 
-ASoC: Intel: cht_rt5677: Resolve board GPIOs without codec reprobe
+Changes since v15
 
-This commit moves the Yoga Book ACPI GPIO mapping into the RT5677 codec
-driver, resolves the codec-backed speaker and headphone GPIOs through a
-private software node at link init, and adds PM and rebind
-synchronization in RT5677 and ASoC core.
+- 09 serializes SOF quiesce with card unbind while allowing
+  deferred resume to complete. On non-Yoga boards, mark the cache
+  dirty at component power-off and restore it on rebind even
+  when CONFIG_PM is disabled.
+- 10 drains GPIO operations before powering down the component.
+  Invalidate cached directions across reset and mark successfully
+  restored outputs valid again for the next suspend cycle.
 
-Link: https://lore.kernel.org/platform-driver-x86/apLZF6b3F39z6bUc@google.c=
-om/
+Patches 01-08 and 11 are unchanged.
 
-> diff --git a/sound/soc/codecs/rt5677.c b/sound/soc/codecs/rt5677.c
-> index 4afdb6d594934..355b04080e6da 100644
-> --- a/sound/soc/codecs/rt5677.c
-> +++ b/sound/soc/codecs/rt5677.c
+Validation
 
-[ ... ]
+Built the affected objects at each step on sound/for-next with
+W=1 and Sparse on x86. Cross-built core and codec objects on ARM
+and arm64. QEMU exercised card bind, rebind and power transitions.
+Also built without PM with GPIO support enabled and disabled.
+Mock tests covered concurrent unbind and quiesce, failed cache
+sync on rebind, pending GPIO writes and repeated suspend cycles.
 
-> @@ -5302,14 +5336,9 @@ static void rt5677_remove(struct snd_soc_component=
- *component)
->  			dev_err(rt5677->dev, "DSP shutdown failed: %d\n", ret);
->  	}
-> =20
-> -	ret =3D regmap_write(rt5677->regmap, RT5677_RESET, 0x10ec);
-> -	gpiod_set_value_cansleep(rt5677->pow_ldo2, 0);
-> -	gpiod_set_value_cansleep(rt5677->reset_pin, 1);
-> -	if ((!ret && !rt5677->cache_restore_pending) ||
-> -	    rt5677->pow_ldo2 || rt5677->reset_pin) {
-> -		rt5677->is_dsp_mode =3D false;
-> -		rt5677->dsp_state =3D RT5677_DSP_IDLE;
-> -	}
-> +	/* The Yoga Book GPIO provider outlives a sound card rebind. */
-> +	if (!rt5677->yoga_book)
-> +		rt5677_power_off(rt5677);
->  }
+Tested a Linux 7.4 integration with the card hooks adapted for 7.4
+on a Yoga Book YB1-X91L with SOF. Suspend and resume passed with
+the jack empty and with a JBL headset connected. The microphone
+was detected before and after suspend. Each play/pause press
+produced one press and release. Tests were silent with the codec
+outputs disabled. SPI hotword operation, legacy SST and physical
+volume buttons were not tested on hardware. Non-Yoga rebind
+was tested with mocks only.
 
-[ ... ]
+Known limitation
 
-> @@ -5358,10 +5388,15 @@ static int rt5677_resume(struct snd_soc_component=
- *component)
->  	struct rt5677_priv *rt5677 =3D snd_soc_component_get_drvdata(component);
->  	int ret;
-> =20
-> +	guard(mutex)(&rt5677->pm_lock);
->  	/* Child IRQ mask updates also access the codec during resume. */
->  	guard(mutex)(&rt5677->irq_lock);
->  	guard(mutex)(&rt5677->dsp_mode_lock);
-> -	if (!rt5677->dsp_vad_en || rt5677->cache_restore_pending) {
-> +	/* A deferred resume may already have completed the recovery. */
-> +	if (!rt5677->cache_restore_pending && !rt5677->suspend_irq_disabled)
-> +		return 0;
-> +
-> +	if (rt5677->cache_restore_pending) {
->  		rt5677->pll_src =3D 0;
->  		rt5677->pll_in =3D 0;
->  		rt5677->pll_out =3D 0;
+Unplugging the one-button JBL during the v15 test produced a
+volume-down press about 42 ms before disconnect. The key was
+released at disconnect and microphone bias switched off. Earlier
+register traces and a separate v10 test showed the TS3A227E
+reporting key 4 before removal, sometimes seconds earlier.
+Replaying those register sequences with the base and v15 IRQ
+handlers gave the same result. This series preserves the key
+mapping because the observed press can look like a real button
+press while the jack is still reported as connected. The v16
+removal test did not reproduce the event.
 
-[Severity: Medium]
-Does narrowing the power-up guard in rt5677_resume() leave non-Yoga-Book
-codecs powered off and held in reset across a sound card rebind?
+Sashiko reported issues in v15. OpenAI Codex assisted with the
+code, tests and patch descriptions. I used review-prompts for
+two independent functional reviews of the changes, following
+Dmitry Torokhov's suggestion.
 
-On non-Yoga-Book boards, rt5677_remove() calls rt5677_power_off(), which
-lowers pow_ldo2 and asserts reset_pin without setting
-cache_restore_pending or putting regmap into cache-only dirty state.  On
-the next card bind without an I2C reprobe, rt5677_probe() calls
-rt5677_resume() and then snd_soc_component_mark_resumed().  Because
-cache_restore_pending is false, rt5677_resume() now skips re-enabling
-pow_ldo2, deasserting reset_pin, and syncing regcache.
+Base commit eaaf7f79bea5c7341e435014631eea2bdba91ee1
 
-As a result, rt5677_probe() writes registers to a powered-off chip held
-in reset, and audio remains broken until a full suspend/resume cycle or
-I2C reprobe.  Setting cache_restore_pending (and marking regmap
-cache-only and dirty) in rt5677_power_off() when pow_ldo2 or reset_pin
-is present would let rt5677_resume() bring the codec back up on rebind.
-
-[ ... ]
-
-> diff --git a/sound/soc/soc-card.c b/sound/soc/soc-card.c
-> index 816eb145994be..1c7d6dc950d6c 100644
-> --- a/sound/soc/soc-card.c
-> +++ b/sound/soc/soc-card.c
-> @@ -936,8 +936,14 @@ static void snd_soc_remove_device_links(struct snd_s=
-oc_card *card)
->  void snd_soc_card_unbind(struct snd_soc_card *card, bool reuse)
->  {
->  	if (snd_soc_card_is_instantiated(card)) {
-> -		WRITE_ONCE(card->bind_complete, false);
-> -		card->instantiated =3D false;
-> +		/* Exclude new resume requests before draining the previous bind. */
-> +		scoped_guard(mutex, &card->jack_pm_mutex) {
-> +			WRITE_ONCE(card->bind_complete, false);
-> +			card->instantiated =3D false;
-> +		}
-> +#ifdef CONFIG_PM_SLEEP
-> +		flush_work(&card->deferred_resume_work);
-> +#endif
-> =20
->  		snd_soc_remove_device_links(card);
-
-[Severity: Medium]
-Can cht_rt5677_quiesce() still race with snd_soc_card_unbind() and
-dereference a freed or NULL card->snd_card?
-
-While this patch serializes snd_soc_resume() with snd_soc_card_unbind()
-using card->jack_pm_mutex, cht_rt5677_quiesce() (added in commit "ASoC:
-Intel: cht_rt5677: Sequence headset keys with codec bias") checks
-snd_soc_card_is_instantiated(card) without holding any lock that
-excludes component unregistration:
-
-CPU0                                  CPU1
-cht_rt5677_suspend()
-  cht_rt5677_quiesce()
-    snd_soc_card_is_instantiated(card)
-                                      snd_soc_component_unregister_unlocked=
-()
-                                        snd_soc_card_unbind(card, true)
-                                          card->instantiated =3D false
-                                          snd_soc_card_cleanup_resources()
-                                            snd_card_free(card->snd_card)
-                                            card->snd_card =3D NULL
-    snd_power_wait(card->snd_card)  <-- NULL deref / use-after-free
-
-Because snd_soc_component_unregister_unlocked() unbinds the card under
-client_mutex without taking device_lock(card->dev), a concurrent
-component unbind during SOF system suspend or poweroff can free and
-clear card->snd_card before or during snd_power_wait().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226141704.9612=
-05-1-mauriziocasciano7@gmail.com?part=3D9
+With Best Regards,
+Maurizio Casciano
