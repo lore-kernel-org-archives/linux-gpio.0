@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798306630;
-	b=Yu4A/i8BSMNbTVTzJV3gms8EZQ9u0KLOPLMYyR9ZJQj9t1f4FxaYWwv4+5TmkVj1Ii7C
-	 dw959Zmbq/lujmuH1M//MCdNWIhj4yE4CCpSwiLPmUSbXwkAFuakxK4RIjlNlL6fG4TfN
-	 llSCRA2B/Dfsc/NMu3rk2eyTdEEFLMHjD1GGaPSogODpP0FFAAexIrqGVXKN/LZEgtwFC
-	 FqK1kd9auGYB+/Iwrt817hynLSvtyIXEtmVMaobTPUHgusWFrD2Yc1EDlACBo1OpVcbQS
-	 U1iC/3vpkYGjQ2HSjMZMyzyzBkPmoWBoXy5zRDGrM7KjLWopv1TKrSxaRRy/qW72qkg==
+	t=1798306725;
+	b=aYIJ3fNkhsuIFUDroctwDwseuK6uhakJCJIFqgzh9wq3Sa9EHT34MjrSQTo3gLqwaOlu
+	 fuc+Tk5TTaXjRmIkvLte2oEcsP35q3nswA3BLX6o3XGbsOHdJhwPEEYfqUlNwRtOAUsR/
+	 aPtMyk5lMqwy+kEJxxasFthmTz4EmyUmOFDm7s7+/3DS60h26nP+ykufhou5kmMpaLUXn
+	 kn0QQqUAZyeV+REVnxfkwP88iRpnoS2OmCrT8KP1mxM/kezp0n3Ywkkv9nFdZXdobR+v7
+	 au1xUamiZbqkp+lXe1g8rO8QEEM37PthYFq25DTarZ1Ym6yG4hffSsGHFLeacUzKuLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798306630;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798306725;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=qzdeqpZXAlzkoGvm4U9T1/Q8hogAtmcFzWYf0hN3Wvo=;
-	b=3SvAhtPj2sOQbaRkc/WGuzFaiEHDtFzucSvjaVK2FJl4ISXMTxHiI2IpOqo32fwj+Eyp
-	 XFRpk0WMqvp2bWfpFP+M47/GQBanVkHjOIoRoY4b+xbclu2Rryi/MD2P1hhP4sjICKbV4
-	 TZ5mpbBDeeirXw8cEdg/XGVVdGyCJK+Cj+g4V7g86Iln7hcGaSbBFZLRIwyl+7lN/p6Y+
-	 IC6QVY1QEuT3vnADyDVdA2fjzZjLnQcXUsPNpSpAp0oXSjkT5LL+xkS+FtvSvzpRN/x7U
-	 //eWKqcAjvxO0J4NTTC6M4VpiVUm8FNplnJxdYPd1G0ND7PKnUmtP2fpYvAofx5HQTg==
+	bh=KGyD82b9+89BfHHJoc/esFoYfU7EwPPwM6vFBFPwRqg=;
+	b=Z0IQqfvQuIg2GUszxT3yQW2vUvGYJF/pulNXajX0NMcBSgoRmeHil3O2bwq+oUb6+/8W
+	 Nb76U4iqkZALRbJXybpW5RA0DkLzIsSco9PkIq79kKkEbew1UwktgWZ6Fq8bJC+71a6Ki
+	 hKlEdXCOGZD1tqu7Grjt4Sxzlo3r0GWewsbgr+klk4GGt7JkuuViZRIEcUa6PQtNY+OCE
+	 GsqA5NZErCgMZ/Z0r0VpyxQE460M7JQ+6AhZZJD6VhQVTza2glBDsusbiEV5M4NKwnzqZ
+	 56gPEfeH1e3hPG/CH7BIx5GFyjvHQHKTuKllv4EU2BVzXO29aHL48ktMHvzEIwEH8pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bkPtoe1R;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNTxLroJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82DE8606A31A;
-	Sat, 26 Dec 2026 17:37:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 874C5606A31A;
+	Sat, 26 Dec 2026 17:38:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bkPtoe1R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EDB51F000D9;
-	Sat, 26 Dec 2026 17:37:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNTxLroJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F17871F000DA;
+	Sat, 26 Dec 2026 17:38:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798306630;
-	bh=qzdeqpZXAlzkoGvm4U9T1/Q8hogAtmcFzWYf0hN3Wvo=;
+	s=k20260515; t=1798306725;
+	bh=KGyD82b9+89BfHHJoc/esFoYfU7EwPPwM6vFBFPwRqg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bkPtoe1RKBLnvPMpTpL+aN6YsMJA0QHpn10oEl7r/AasmxU8nWICZwFfgREOxMvaG
-	 tqoBl633u/O+qL8pOGNUlrXlhJTQDLyfR0G4UuokQLe5ZIuFwNHHkEt0qAFexpl7lM
-	 c38rlJQRV0o7qqhZFFZIlIPscOwTVJQMmrE7ffVb+SIAkl6oDFzFo85jNOJK4TAIm0
-	 0U0aVf1gALxOJTJm+0tk9w4Xo5EbYpJhkcDpginjlREWRP0OFKx2bFFStoktHgV2Ip
-	 /H0B5MfwFpbUoMrNKzWpf6qAHuv22B655nG0cMBfhaROxmxaPkpSXpY6ZcrqRCdKev
-	 jRuUaAbC6Hv9Q==
-Message-ID: <sashiko-outbox-289131@kernel.org>
+	b=lNTxLroJSe7NeTWbiy3JQZPHOirGWg71AC/4phazdGpR0xeVAR7Uq988wAzSANNeR
+	 UGANyJl/GpDnomg7ZwrXS6VwiXZGpq3E0foVBJLeoCe4zsJrp7hUDoYWNqRUp4Tl+Z
+	 W9SI7G3fdyK48xAMIsDEv89QmCYKM7I3dFoLn1qr1YVMI3g0VEcH6TeN50rCbh+63h
+	 eVZB+aQ0N5PlSpZY83DzYDS3rq7KTXt4lPfGkxveQoGFPPU2uoNnXOEIU0O+8Qq681
+	 oUX4m5isg47rlI/MSBytbA+aDaUAVpGHzHSOf0XFtiG0qxJPRkrhjmvEjeS1/lp4cD
+	 R/Ai9nRRkPIyA==
+Message-ID: <sashiko-outbox-289133@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v17 03/11] ASoC: ts3a227e: Recover jack state after
- failed register reads
+Subject: Re: [PATCH v17 07/11] ASoC: rt5677: Provide a bias path for headset
+ buttons
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Maurizio Casciano" <mauriziocasciano7@gmail.com>, linux-sound@vger.kernel.org
 Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261226171717.1271512-4-mauriziocasciano7@gmail.com>
+In-Reply-To: <20261226171717.1271512-8-mauriziocasciano7@gmail.com>
 References: <20261226171717.1271512-1-mauriziocasciano7@gmail.com>
- <20261226171717.1271512-4-mauriziocasciano7@gmail.com>
+ <20261226171717.1271512-8-mauriziocasciano7@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
@@ -61,119 +61,131 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 17:37:09 +0000
+Date: Sat, 26 Dec 2026 17:38:44 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] ASoC: ts3a227e: retry-3 fallback compares against unreported
-  jack state
-- [Low] ASoC: snd_soc_jack_add_detector() kernel-doc omits locking and
-  context rules
+- [Medium] ASoC: rt5677: rt5677_set_dsp_vad() cancels MCLK settling
+  delay
+- [Medium] ASoC: rt5677: redundant enable aborts in-flight DSP firmware
+  load
 --
 
-commit d5a1efc87fa26a5d96b158d249dea5aea5834079
+commit 22de2ee8456f9d430ef7cccf153204cf40bdd4d1
 Author: Maurizio Casciano <mauriziocasciano7@gmail.com>
 
-ASoC: ts3a227e: Recover jack state after failed register reads
+ASoC: rt5677: Provide a bias path for headset buttons
 
-This patch adds ASoC jack detector lifecycle tracking and rewrites
-ts3a227e jack handling to serialize detection with card power state
-and retry after failed I2C register reads.
+This commit adds an optional DAPM bias path and verification helpers for
+headset button detection on RT5677, while reworking DSP VAD firmware
+loading, locking, and bias transitions to keep hotword mode and headset
+bias mutually exclusive.
 
-> diff --git a/sound/soc/codecs/ts3a227e.c b/sound/soc/codecs/ts3a227e.c
-> index dfd16ac19469f..0d41e7b8e790b 100644
-> --- a/sound/soc/codecs/ts3a227e.c
-> +++ b/sound/soc/codecs/ts3a227e.c
-
-[ ... ]
-
-> @@ -166,67 +241,405 @@ static void ts3a227e_jack_report(struct ts3a227e *=
-ts3a227e)
+> diff --git a/sound/soc/codecs/rt5677.c b/sound/soc/codecs/rt5677.c
+> index 4f13f401f506e..048001c5e2ffe 100644
+> --- a/sound/soc/codecs/rt5677.c
+> +++ b/sound/soc/codecs/rt5677.c
 
 [ ... ]
 
-> +sample:
-> +	if (work || changed || ts->phase =3D=3D TS3A227E_RETRY ||
-> +	    ts->phase =3D=3D TS3A227E_WAIT_CARD) {
-> +		ret =3D ts3a227e_read_state(ts, TS3A227E_REG_ACCESSORY_STATUS, &acc);
-> +		if (!ret && latch_err) {
-> +			bool plugged =3D acc & JACK_INSERTED;
-> +			bool mic =3D plugged && (acc & EITHER_MIC_MASK);
+> @@ -786,27 +815,51 @@ static unsigned int rt5677_set_vad_source(struct rt=
+5677_priv *rt5677)
+
+[ ... ]
+
+> +/* Let bias changes cancel a download between bounded SPI transfers. */
+> +static int rt5677_load_segment(struct rt5677_priv *rt5677, u32 addr, con=
+st u8 *data,
+> +			       size_t len)
+> +{
+> +	while (len) {
+> +		/* Allow a leading word before four 240-byte SPI bursts. */
+> +		size_t count =3D min_t(size_t, len, 960 + (addr & 4));
+> +		int ret;
 > +
-> +			if (plugged =3D=3D ts->plugged && mic =3D=3D ts->mic_present) {
-> +				unsigned int setting;
+> +		guard(mutex)(&rt5677->dsp_mode_lock);
+> +		if (rt5677->dsp_state !=3D RT5677_DSP_LOADING || !rt5677->is_dsp_mode =
+||
+> +		    !rt5677->dsp_vad_en || delayed_work_pending(&rt5677->dsp_work))
+> +			return -ECANCELED;
 > +
-> +				/* A same-type replacement clears key detection. */
-> +				if (mic && !ts->resampled && ts->phase =3D=3D TS3A227E_RETRY &&
-> +				    !ts3a227e_read_state(ts, TS3A227E_REG_SETTING_2, &setting) &&
-> +				    !(setting & KP_ENABLE))
-> +					ts3a227e_reserve_retry(ts);
-> +				return latch_err;
-> +			}
-> +			ts3a227e_reset_retries(ts);
-> +		}
+> +		ret =3D rt5677_spi_write(addr, data, count);
 
 [Severity: Medium]
-Can this retry-3 fallback drop a pending jack state update when ts->plugged
-and ts->mic_present already match the hardware, even though ts->reported
-does not?
+Can a redundant enable request abort an in-flight DSP firmware load here?
 
-On resume, ts3a227e_restart() clears ts->pending_report and resets
-ts->reported to -1 while keeping the pre-suspend ts->plugged and
-ts->mic_present values.
+During normal hotword startup, userspace enables DSP VAD Switch via
+rt5677_dsp_vad_put() and then prepares the SPI capture stream via
+rt5677_spi_prepare().  Both call rt5677_set_dsp_vad(component, true),
+which unconditionally calls mod_delayed_work() and marks dsp_work pending
+while the first worker is still running:
 
-If TS3A227E_REG_INTERRUPT fails through retry 3 while the fallback read of
-TS3A227E_REG_ACCESSORY_STATUS succeeds, this check treats the jack as
-unchanged and returns latch_err without calling ts3a227e_update_state().
+CPU0 (kworker)                    CPU1
+rt5677_dsp_work()
+  rt5677_apply_dsp()
+    rt5677_prepare_dsp()
+    dsp_state =3D RT5677_DSP_LOADING
+    rt5677_load_segment()
+      (unlocks between chunks)
+                                  rt5677_spi_prepare()
+                                    rt5677_set_dsp_vad(..., true)
+                                      mod_delayed_work(..., 0)
+      delayed_work_pending()      <-- returns -ECANCELED
 
-ts3a227e_recover() then sees retries at 3 with pending_report false, so the
-ALSA jack state and micbias update are lost until the next plug/unplug or
-suspend/resume.  Comparing the live state against ts->reported (treating -1
-as changed) would avoid skipping an unreported update.
+rt5677_apply_dsp() then exits with dsp_state still RT5677_DSP_LOADING.
+The requeued worker re-requests the firmware, powers the DSP down in
+rt5677_release_dsp(), and re-uploads the entire ELF binary over SPI from
+scratch, roughly doubling hotword startup latency and bus traffic.
+
+Skipping mod_delayed_work() in rt5677_set_dsp_vad() when on is already
+set and a load is in progress or running would avoid this regression.
 
 [ ... ]
 
-> diff --git a/sound/soc/soc-jack.c b/sound/soc/soc-jack.c
-> index 78910c6343009..3e9468c7b5562 100644
-> --- a/sound/soc/soc-jack.c
-> +++ b/sound/soc/soc-jack.c
-> @@ -16,6 +17,118 @@
+> @@ -842,123 +895,251 @@ static int rt5677_parse_and_load_dsp(struct rt567=
+7_priv *rt5677, const u8 *buf,
 
 [ ... ]
 
-> +/**
-> + * snd_soc_jack_add_detector - Track a jack detector across bind and res=
-ume
-> + * @jack: Jack to configure
-> + * @detector: Zero-initialized storage with ready and stop callbacks
-> + * @keys: Nonzero input key codes in descending ALSA button bit order
-> + * @count: Number of key codes
-> + *
-> + * Serialize attachment and removal with card setup and teardown. A dete=
-ctor
-> + * can be reused for another jack on the same card. Its ready callback r=
-uns
-> + * asynchronously and must recheck card power before reporting. Stop runs
-> + * synchronously before jack disconnect or on failed card setup.
-> + *
-> + * Return: Zero on success or a negative error code.
-> + */
-> +int snd_soc_jack_add_detector(struct snd_soc_jack *jack,
-> +			      struct snd_soc_jack_detector *detector,
-> +			      const unsigned int *keys, size_t count)
+> +static int rt5677_set_dsp_vad(struct snd_soc_component *component, bool =
+on)
 
-[Severity: Low]
-Should this kernel-doc document the sleepable context, locking, and
-serialization rules for snd_soc_jack_add_detector()?
+[ ... ]
 
-It allocates with GFP_KERNEL in snd_device_new(), updates card->devices and
-detector->card unlocked, and takes card->jack_pm_mutex in
-detector_register() when card->registered is true.
+> +	/* Complete outstanding DAPM changes before requesting VAD. */
+> +	guard(rt5677_dapm_mutex)(dapm);
+> +	if (on) {
+> +		ret =3D snd_soc_dapm_sync_unlocked(dapm);
+> +		if (ret < 0)
+> +			return ret;
+> +	}
+> +	scoped_guard(mutex, &rt5677->dsp_mode_lock) {
+> +		rt5677->dsp_vad_en_request =3D on;
+> +		rt5677->dsp_vad_en =3D on;
+> +		mod_delayed_work(system_percpu_wq, &rt5677->dsp_work, 0);
+> +	}
+> +	return 0;
+> +}
 
-Callers therefore need to run in sleepable context, order any detector lock
-outside card->jack_pm_mutex (and not call it from a jack notifier), and
-serialize against card teardown and snd_soc_jack_remove_detector().
+[Severity: Medium]
+Will calling mod_delayed_work(..., 0) here cancel the 1000 ms MCLK
+settling delay?
+
+Both rt5677_set_bias_level(SND_SOC_BIAS_STANDBY) on an OFF-to-STANDBY
+transition and rt5677_resume() schedule dsp_work with a 1000 ms delay so
+MCLK can settle before booting the DSP.  Unlike the previous
+schedule_delayed_work(..., 0), mod_delayed_work() cancels an existing
+pending timer and queues the work immediately.
+
+This happens synchronously right here when snd_soc_dapm_sync_unlocked()
+transitions from OFF to STANDBY with dsp_vad_en_request already set, or
+when rt5677_spi_prepare() runs within 1000 ms of resume.
+
+Booting the DSP before MCLK settles can cause rt5677_prepare_dsp() to
+time out polling RT5677_PWR_DSP_ST (-ETIMEDOUT), which invokes
+rt5677_dsp_failure() to clear dsp_vad_en and dsp_vad_en_request and
+disable hotword VAD.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226171717.1271=
-512-1-mauriziocasciano7@gmail.com?part=3D3
+512-1-mauriziocasciano7@gmail.com?part=3D7
