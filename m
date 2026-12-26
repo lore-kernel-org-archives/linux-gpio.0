@@ -1,57 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798305263;
-	b=ZpVzfVZymTM7vURMSMFbJvgtXFPFTE9FxkqVLR/zHtdH0NECJn5sq8l5FHySf+Q5HMYk
-	 cf3f8NvpSGmYQB23Om3RHP3UdkhhWAu+r71zmCM4GbP8lvg5JerWOtOiXSLNBrc9GdC4I
-	 +3DWBtjEyfyp3Qem2FQWzEKxaIdz3KIC7kS2jdB4sD1WxQiPNUdXoM80Yt4xKI0K+9yIP
-	 Z+p+MVtrnqlCsXL0ISNEKrWXFrkgN/QoK7gWKd55Kgm+ciio078uhOW2MsY8V1GhkZ7ba
-	 R9xGSdGPiYak/mHmjZzJUpxy8Wc7EsiYLmAHKMBfisajVMIZstKmiFQQ0tv/hyio9pg==
+	t=1798305445;
+	b=LKEXmF6kLvoN0Fm4grYNrLSKB9YOkYQJg52C0alUSiRlSCL9tdJ7wh67dzhmNW8dluF1
+	 iY9QxCl4Slzpl7tqAoswS+U1c82rgaL7OPGZCbqPgMB4cT3e14yeGpqrEm/b9L9PmjCV0
+	 FTqNfaCHl0MT4wrW2b8LxulgYE6z7tqU2SPpN3REkz/d4QbCA6RU+7pNije415dqaLKdu
+	 pNjfAbH3U+dFzzpii7omI1nrtgw3vKUL/rMsPM23cLDPvo7yY92qqm5ah5jLth9I7b0RT
+	 GFdFc7KvcjnkvqY0iCkLazxrYRxj2+s6nABaR4eecyjgVdEqzufNkzVt4tynUat1ArQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798305263;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=kD7RdwIY/cpA3MzeKN/3gF+QKd9OMuOcR15WEaBY/vo=;
-	b=e2gFyw88g6MpqPRH13HItY6c7jHTt8nUPNLxG0I/tqI4T6OlcCkkfSDdL9BJvpbB2AS3
-	 eQM89xW1z6xsLBuhB84VzUAglh3wmPx7HbJnIm8W5QaOAglRBBhUX2gpHtQrC9jUDUNJc
-	 g93fllhi07e7EPv8CvlU7aluFUTYmIxn6w5Ro9F8ceksTT10oe5wj2ffscb4WcMulTRZf
-	 Gvoz7r874E8ZCj7zNikbcjwaNubNTfaSNxQL7NEKmHYNt0XYtp0S5YShFnxjPNNT24T+X
-	 NIH3DFWrD/CENOoPX1mD2Yz2Ni2NFW5z+6KwnlxfmBK5diqU4bTzEI/EXjSYsHbcz3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798305445;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=mRu8YnPkNebqC1LLC01f6W2JRjIG269tEeF/HjC0boY=;
+	b=bG4bnVlPQ9bv62qdddlD42RBvWcneN7KI1oJLhJZ55/a5V3Wk/u4b3MAeAVANqlbXPaT
+	 ebi/EQmdI5dCfqoT5gA4RLiJeir5AH0c+ge79vyXTfA/txai3AzV1+o/Sn2GhdghEEAnZ
+	 AeYobHAtfyNit7b2q+789vYH2v5bFdPvxr5qbj7DroJG8M196oWr6oEUaXPm5Pr6GCgJV
+	 HIahFHZgF/BT5K3GyX0/5Q+1mjdryybXcDk1hZ/q1aW6SA9hm3xvryxAu50cNEodgL8ou
+	 z6+kXiSiQZPn31HHdaHpk5jr6nLD0GznarNeyTf+HnoUi4koHFVgASB8hoUr81QmstQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bQjAUYL0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dHFl2Iex;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47A7E606A32C;
-	Sat, 26 Dec 2026 17:14:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E45BA606A31F
+	for <linux-gpio@vger.kernel.org>; Sat, 26 Dec 2026 17:17:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E45BA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bQjAUYL0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A76221F000D9;
-	Sat, 26 Dec 2026 17:14:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798305262;
-	bh=kD7RdwIY/cpA3MzeKN/3gF+QKd9OMuOcR15WEaBY/vo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bQjAUYL06RV/DGFaa0MVtcNSMNX2iX3Bw533mtAvToLTiWg7KJWvVMnfb98/XuQaw
-	 g1M5ZpVaC58q+39I9/v4gIJ17PNTPQFS2gdR1JE1lbXyfVnbEnX8nDNA2qRGVblmKY
-	 G/7OlovfwijeA4S3pN12IQPrYby4jZNe4MMmSZaLOCslOpAeJxSBLk6lfl59jJF+EI
-	 sfYId5W36U2cxSKAbg5XFWrPp/RaSdA3KMmwk/04iwDu1629PumcFwRiwPi8ZBXDEp
-	 ptG4xcBcO+KflCA+PvMI3zQHD+3qbTfA7B+Mg5N3sjjKVhDEG9MHd/zNsCKfPYrf6t
-	 QJTqIkAahEv4A==
-Message-ID: <sashiko-outbox-289115@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 5/5] pinctrl: samsung: Add zumapro SoC pinctrl
- configuration
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Trijal Saha" <trijalsaha2012@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-gpio@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261226165841.95848-6-trijalsaha2012@gmail.com>
-References: <20261226165841.95848-1-trijalsaha2012@gmail.com>
- <20261226165841.95848-6-trijalsaha2012@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dHFl2Iex
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so38551295e9.0
+        for <linux-gpio@vger.kernel.org>; Sat, 26 Dec 2026 09:17:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798305443; x=1798910243; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mRu8YnPkNebqC1LLC01f6W2JRjIG269tEeF/HjC0boY=;
+        b=dHFl2IexAErrgEaF6+kYBaeHSGNCwj7P7YNzHbcGzg/oK6LYHRp05+ZZge/SLOjeZb
+         USvKb/mUuAVL9eVa90FVcyjYzJCnlm7fEuQ/Kw4m5GpYBfOTjGmaHTCQBX6Lufh4+zMM
+         w0Ng1stLD7gFuP4wAVuZQthk+klxpvpEsw5rtUbtFlORxiS2/DVSHuyyVJNn+f9deEP7
+         cRvRuXNwHc2X5+VAgoIelYu8cPSVhihxf7qLCPIAp1FqNZ30aIhnhEpPKcADEtRB1hxy
+         9ZcrA8cBvh+WtOJ2kQfo2arKGgkuY6H44kCyXO01nkMrm124Fz+WaRsoaWvco7m/mxgl
+         Y1hw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798305443; x=1798910243;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mRu8YnPkNebqC1LLC01f6W2JRjIG269tEeF/HjC0boY=;
+        b=GUY7zqAD2r+WpWaWqFKxpDPCVr2O45MRHfAA5bmaOwxu4YYeHzk9G/yjIUYAmdLyKK
+         HJX25AK25Z1BGLkzpPAKB1oUUmQjWuNg8WXtwxno5I+8gye48M2H7JvCKmAwnDDrdjYO
+         2iCGXcRHK9yvlb9lk6FuSyk8bDX75iBEzga1PtQWgYNhbpyPFaz09bejWV0yMN6YJYtD
+         pp9zIgKyW/ayBKLM4y+WAv5DdEj+776uMXmW8lbwTujonezA+KJOymGo6UrgphQ2EbwP
+         K2qqIWcewNoLN+P34VuE3BZoD6EvD5wN1ZXr/R4tBd8FDxugwd9z386SLYaKxh4NRD80
+         +/zw==
+X-Forwarded-Encrypted: i=1; AL+hErGr8joJKRf7/TnpGuhUKwKiZsZd+hC1/r6GJtdFUjXMiizbOhb4qV528fem+SFzRd934jhkIRtyaBs1@vger.kernel.org
+X-Gm-Message-State: AB4q+uHKveztvWOcF5cjmL2WdOf+QXNydlOmh2BaGQXr5ikZ0VEACbW0
+	Q4KEuz5qzaF3ZAlB5Y0LEX8U7Kov0nFSCQPKZSOH1Yair5iRdF3STwxU
+X-Gm-Gg: AZFdTZeDTtL4c5U7IeVl4LFBT3gUXqHBK1KnukdLfZ2RFij7WKwglRZPFa8wYflTScE
+	IserwHBUt9uXISmzwrFT/bCg9STESG43f7vVk9SXiRm71dqPV94ez7w7Ukpwqx7RyA9OhwZK/t5
+	DOPcMH7/Hbb1r9SbTwe1R8mkZ4wIttt1O9nQgqLksgfkHrtQid40DPZ6sTKtgm6VFsG+IinM+hV
+	R9Zj2E3ZWyaaKUybnaTb40pIZD6GYyYa6MhRw/7wyZKDF8FD36GqYSGe/5ULUdG8iS0joMpWhlo
+	1zuAzbPqgFr+gvFJJqIQs03pky+ZsuF8Jr3ZShOmJyDCCtgLatPC2N+6/IOMk06DnCNjB900d/c
+	5ayrTp6gY74NxIA1bx3TJWz5u2GpdY/GydC9iJuytQXCMsz4ELHF+JGaZO1o3S2uuhs092QKZRN
+	3YJyKcsn7TTZTZjh0e5Vvmf0+SmXyhbapD6G/WPWiBgmZJrCr29tc8Cv+0pe3taiKy33jNDKpis
+	+UI34OGUV0bHZepd3UHFufwsmBBbAJQSleRZV0w9d5zl2Xq6WoCTZP4YwIdYsV3ZdXEp2hX0Zsw
+	imz9ftAGbOp9NS7/0DOTvX0avHkEhyZsh5/bWJ21xuSXEL1V0YFl+rVScm4R7RWEf+qSvntmZU/
+	URiO5rGqZb0w0mApsDGo8INb3n2HZBfit8Q==
+X-Received: by 2002:a05:600c:a00e:b0:4bc:1aec:987e with SMTP id 5b1f17b1804b1-4bdcf8b5779mr256536275e9.20.1798305443041;
+        Sat, 26 Dec 2026 09:17:23 -0800 (PST)
+Received: from 1Z10 ([2a02:b123:8012:ea9:d9e0:b35c:f5e0:8f1e])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcc57fe06sm403242095e9.1.2026.12.26.09.17.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 09:17:22 -0800 (PST)
+From: Maurizio Casciano <mauriziocasciano7@gmail.com>
+To: broonie@kernel.org,
+	linux-sound@vger.kernel.org
+Cc: Markus.Elfring@web.de,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	cezary.rojewski@intel.com,
+	peter.ujfalusi@linux.intel.com,
+	yung-chuan.liao@linux.intel.com,
+	kai.vehmanen@linux.intel.com,
+	pierre-louis.bossart@linux.dev,
+	jekhor@gmail.com,
+	oder_chiou@realtek.com,
+	dmitry.torokhov@gmail.com,
+	linusw@kernel.org,
+	brgl@kernel.org,
+	linux-gpio@vger.kernel.org
+Subject: [PATCH v17 00/11] ASoC: Yoga Book headset buttons and GPIO handling
+Date: Sat, 26 Dec 2026 18:17:06 +0100
+Message-ID: <20261226171717.1271512-1-mauriziocasciano7@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -61,117 +109,78 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 17:14:22 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] pinctrl: samsung: active dev_pm_ops alongside syscore_pm breaks
-  sleep/resume
---
+The Lenovo Yoga Book YB1-X91F/L uses RT5677 microphone bias for
+TS3A227E headset buttons. Restore button detection after a headset
+swap during suspend and restore the amplifier GPIOs after codec
+reset. The companion platform series instantiates the detector.
+https://lore.kernel.org/r/20261224232935.572695-1-mauriziocasciano7@gmail.com/
 
-commit d8e9fcc25c0c6df24c45406df43414eba97bc33b
-Author: Trijal Saha <trijalsaha2012@gmail.com>
+This series supersedes v16.
+https://lore.kernel.org/r/20261226152027.1039334-1-mauriziocasciano7@gmail.com/
 
-pinctrl: samsung: Add zumapro SoC pinctrl configuration
+Changes since v16
 
-This commit adds pinctrl bank tables and wakeup IRQ chip configuration for
-the Google Tensor G4 (zumapro) SoC, along with optional syscore callbacks
-to save and restore bank registers around the noirq sleep phase.
+- 02 serializes the D2 transition with active jack reports.
+- 03 samples the accessory at bind instead of requiring a successful
+  probe-time read. If the last interrupt read fails after clearing
+  a change, check live status. If the headset type is unchanged but
+  key detection is off, use the reserved retry.
+- 07 preserves live DAPM widget bits during deferred bias shutdown.
+  Drop the DSP mutex between groups of four SPI bursts and check for
+  cancellation. Account for a leading 32-bit word on unaligned bursts.
+- 09 serializes bind, PM entry and unbind in the core. Allow SOF
+  quiesce to fail before D3 and keep the SST notifier path. Quiesce
+  the parent IRQ before non-Yoga power-off only if we acquired it.
+- 10 drains both GPIO banks before reset. Preserve the direction
+  sampled at request until gpiolib can initialize the descriptor.
+  Keep explicit amplifier direction writes so rollback can restore
+  direction and level after an uncertain transition.
 
-> diff --git a/drivers/pinctrl/samsung/pinctrl-samsung.c b/drivers/pinctrl/=
-samsung/pinctrl-samsung.c
-> index 05d7abd75af27..6124fa184530a 100644
-> --- a/drivers/pinctrl/samsung/pinctrl-samsung.c
-> +++ b/drivers/pinctrl/samsung/pinctrl-samsung.c
+Patches 01, 04, 05, 06, 08 and 11 are unchanged.
 
-[ ... ]
+Validation
 
-> @@ -1256,6 +1261,12 @@ static int samsung_pinctrl_probe(struct platform_d=
-evice *pdev)
-> =20
->  	platform_set_drvdata(pdev, drvdata);
-> =20
-> +	if (of_data->syscore_pm) {
-> +		drvdata->syscore.ops =3D &samsung_pinctrl_syscore_ops;
-> +		drvdata->syscore.data =3D drvdata;
-> +		register_syscore(&drvdata->syscore);
-> +	}
-> +
->  	return 0;
-> =20
->  err_unregister:
-> @@ -1276,6 +1287,8 @@ static int __maybe_unused samsung_pinctrl_suspend(s=
-truct device *dev)
->  	struct samsung_pin_bank *bank;
->  	int i;
-> =20
-> +	drvdata->syscore_resumed =3D false;
-> +
->  	for (i =3D 0; i < drvdata->nr_banks; i++) {
->  		bank =3D &drvdata->pin_banks[i];
->  		const void __iomem *reg =3D bank->pctl_base + bank->pctl_offset;
-> @@ -1331,6 +1344,9 @@ static int __maybe_unused samsung_pinctrl_resume(st=
-ruct device *dev)
->  	struct samsung_pin_bank *bank;
->  	int i;
-> =20
-> +	if (drvdata->syscore_resumed)
-> +		return 0;
-> +
->  	for (i =3D 0; i < drvdata->nr_banks; i++) {
->  		bank =3D &drvdata->pin_banks[i];
->  		if (drvdata->resume)
-> @@ -1374,6 +1390,30 @@ static int __maybe_unused samsung_pinctrl_resume(s=
-truct device *dev)
->  	return 0;
->  }
-> =20
-> +/*
-> + * For firmware that resets the banks in system sleep. This runs after t=
-he noirq
-> + * callbacks of the consumers in suspend, and before them in resume.
-> + */
-> +static int samsung_pinctrl_syscore_suspend(void *data)
-> +{
-> +	struct samsung_pinctrl_drv_data *drvdata =3D data;
-> +
-> +	return samsung_pinctrl_suspend(drvdata->dev);
-> +}
-> +
-> +static void samsung_pinctrl_syscore_resume(void *data)
-> +{
-> +	struct samsung_pinctrl_drv_data *drvdata =3D data;
-> +
-> +	samsung_pinctrl_resume(drvdata->dev);
-> +	drvdata->syscore_resumed =3D true;
-> +}
+Built the affected objects at each step on sound/for-next with W=1
+and Sparse. Cross-built core and codec objects on ARM and arm64.
+Also checked builds without jack input and without PM, with GPIO
+enabled and disabled. QEMU passed 120 checks across 11 guests.
+GCC and Clang tests covered failed latch reads, PM and unbind
+ordering, IRQ ownership, interrupted SPI transfers and GPIO replay.
 
-[Severity: High]
-Should the dev_pm_ops suspend_late and resume_early callbacks be skipped
-when syscore_pm is enabled?
+On a Yoga Book YB1-X91L running a Linux 7.4 integration with the
+card hooks adapted for 7.4, s2idle passed with the jack empty and
+with a JBL headset attached. The microphone was detected before
+and after resume. Each play/pause press produced one press and
+one release. On removal, microphone bias switched off and no
+extra key was reported. Playback stayed muted with outputs off.
 
-Because samsung_pinctrl_pm_ops still wires samsung_pinctrl_suspend() and
-samsung_pinctrl_resume(), zumapro runs samsung_pinctrl_suspend() both in
-dpm_suspend_late() (before consumer suspend_noirq()) and again in
-syscore_suspend().
+The only change after that build was the SPI chunk alignment in
+07. I rebuilt the series and repeated the software tests, including
+both supported word alignments and lengths from 1 to 32768 bytes.
+The headset path does not use this DSP firmware loader.
 
-On s2idle, syscore callbacks do not run and drvdata->syscore_resumed stays
-false.  dpm_resume_early() then runs samsung_pinctrl_resume() after
-consumer resume_noirq() and overwrites consumer pin and EINT state with the
-stale dpm_suspend_late() snapshot.
+Limitations
 
-The early dpm_suspend_late() pass also calls gs101_pinctrl_suspend() before
-consumer suspend_noirq() arms wakeup interrupts, prematurely switching
-wakeup EINT filters to analog and writing a stale wakeup mask.
+- Partial withdrawal can make the TS3A227E report volume-down
+  before disconnect. This also occurred during removal in v15.
+  The event can look like a real press while the plug is still
+  reported as connected. The mapping is unchanged.
+- Repeated I/O failures can exhaust the recovery budget. Jack
+  status or keys may then need another event or resume to recover.
+  Failed cache sync can delay bias readiness. A GPIO that fails
+  all restore attempts may need a later consumer write.
+- No physical tests of volume keys, SPI hotword operation, legacy
+  SST or non-Yoga rebind. The silent checks do not verify audible
+  output.
 
-On suspend-to-RAM, samsung_pinctrl_suspend() runs twice while
-syscore_resumed skips the second resume.  That calls
-exynos_retention_enable() twice per wakeup controller for one disable,
-leaking exynos_shared_retention_refcnt and duplicating register saves.
+Sashiko flagged PM, bias, IRQ and GPIO issues in v16. I used
+OpenAI Codex to trace those paths, revise the code, build fault
+injection tests and prepare the messages. I also used independent
+reviews with review-prompts to check the changes against v16.
 
-Skipping the dev_pm_ops suspend_late and resume_early paths when syscore_pm
-is set would avoid both issues.
+Base commit eaaf7f79bea5c7341e435014631eea2bdba91ee1
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226165841.9584=
-8-1-trijalsaha2012@gmail.com?part=3D5
+With Best Regards,
+Maurizio Casciano
