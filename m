@@ -1,108 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798313610;
-	b=qdDixp6cWfYwyfGYnB6FAguj1M/1u9EJgAFoU6v90CeNvSTbklMX6MSKUluLxsx2ffdG
-	 XzD33yjfQ5PIRMOSQBHSq7neBe1sG0Vr3yJvm6nAeOLNm8ASwaU1GMztAb+y7jJEC+mvq
-	 GPiyU9fOdQiAkBY2LTTV7VatXocgP7prfm8XqoG6QQzocKwFHGFQDqqmhiBnFR/6etN8E
-	 RXjnxuBfhI68ARaDffznF8CBa4NxFufq1ezKmkcQpxPWJ7Jw6vFKb+zPDqi12of7Ll6JP
-	 5uZsW+Esq3USw8ScAC0qwf+hUNgMBbjH2O4NbYyKmvhCH7dh8I/QwnDUWo1JZnqcLcw==
+	t=1798314648;
+	b=Y67ZkaCQv8F6LFf+vaO/fTpVlRaZqYrGFddDTQfe3KyoavSsZ6Q5LQiJ1hDccfJBf7is
+	 juoyvgiKOxkCZRpmU7wDbs8sl3pi3bwWSoGKaV2FEIrn6BZDrnxT7fW+Ien4y71dUvLzC
+	 KVgPD9uc3Gh0SEBuvMJ71JcWh1C6emQ5U/23gIxDu2BBhBE44L9lF/mRZC9C7uAJdJvQn
+	 HcwqE/7ziOxsNXTTme4FWANXbhk4lKJn7zf6WiNl/l3kx0fVwAK5FEvzi8Qci4zg+ZVpT
+	 x/BWPVu0/Z9Vqpc7smrSfJxKF79+/Iq7oERhEc13mrobkjnPvNPD4fqeSj5ljT7WCug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798313610;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=aVelGG6rIdmBgu8gb6vOQ1dOv1Q99V/A+UPHUlnhn40=;
-	b=yUuLei0uTZazGWxQouDe9gOIlbeiHeigKJCc5YXSfV1T4kwNGFGPqaXvFSvU3CSOicAd
-	 dD8IzVP1sf9PTD34/+ueSQ6H5rqlMAe+ztVVBXPBFrMqHI+fGZDTzsg2AgUO9YSbqQcDp
-	 3x1mBHTK1g7k6BXfn2N2gFFujDWoGsvkxFxVdfVi18O6PYudOfSvuPKshN7ixH3Jas0W3
-	 b4ucNm29ckjy1HpVj9WMJIaEgGJwJCz93VG4wcuk0lhJM3bgimLVJ95S7zs96tsJJRXc2
-	 LMFI0N7YIens8dw/YsLjw7otOgoSghcj7xi5r4cm4lq3/e0ZfbBhR3vEO77MJsqKbOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798314648;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=OHBSZ4RnAtJ/Phg1V0hRD1/VVAO/hJn+pJaXq9HfZ78=;
+	b=sNVFbyx32m0AGaFP1YR6BpnlDYHDAdzT9yHroo2OxFWqm15UFwPIMZyWV/nkn50e+cFI
+	 fki2bHFtmcdLbLVBzH7DiWFDmU37zZ41Gm1L01mnUQvQv1IyMZvaLveFpSvIQ2Z1lxCV7
+	 4Ne9VyGhdEfkpKRSJlA1voo0kJR6J6G6r96mNObF8/XR9cfTmo6eY71SQ/JAjdqwnPmp+
+	 irJoeM8f3zy5FVJWb1PbNxOIrwf2FGX0HOPTk3JVaBCDFWf26rYY1sP8z7tgYG7Jqt9Lh
+	 WAwMvzgL+7jJuEtpxZYQn/+p6Bsrnb/eoq979UqjakzFgx7KEcS45MEcxLFr5lkMRBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sUeRss5N;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVvD3wcZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9E9B606A31A
-	for <linux-gpio@vger.kernel.org>; Sat, 26 Dec 2026 19:33:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9E9B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8802606A31A;
+	Sat, 26 Dec 2026 19:50:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sUeRss5N
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bdb10988eeso33122385e9.1
-        for <linux-gpio@vger.kernel.org>; Sat, 26 Dec 2026 11:33:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798313608; x=1798918408; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aVelGG6rIdmBgu8gb6vOQ1dOv1Q99V/A+UPHUlnhn40=;
-        b=sUeRss5NWUqeyEAotVuhUUFMtTX2YYURrqzhH6KUXXPxiun3fgE1DeRtpKBI6HLMK0
-         6nGTuzPbXUCgIwdKBHIxAsp1xLdnVkFXBp1x4D+I9wOh4PW0jRr9xHUcwRkb2LC9d8gz
-         DFmDM0bAIC89p/69mPgHu+O4gzLto97Z1U2fsK0IXimdvgTBLIn7vl4/QC32Mi05g/KX
-         /BjgTEO4oRyO5DrEQmKUr84tL9/6VMgZYg7n18eVyajkgklZ7JeHgcoYtSZlSQsXmhXk
-         JqEz5f7l4Gx+8I5ALqW3l4XfSu5srW6ni/ZdVZE61NySJaO+MdEFx2YxHp4bGQgKg60Y
-         fR7w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798313608; x=1798918408;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aVelGG6rIdmBgu8gb6vOQ1dOv1Q99V/A+UPHUlnhn40=;
-        b=Fq9PC1PLcpA7r014N5F+cJWVoI3VOYMcA4vK9gQ96+7hR6G6yBO85h83kFEWuB15am
-         K2g+nNAigXK0bOI+ZYTNRxVFUjXfwvTyjtD8oCLYf9yz+jqHFLmB2811n6ka4HuZ13dc
-         6duMp+RdRPNNzDoGV/+rLuGsYX2dfyRKWPKQBPYQAfkztrfI4yQSkYtsLZTary4NYGqd
-         i3/AC97WAsGIzYGkXs57PCSnq5waxUckMWqsoVulTwib5+9DrNFPVsDSj43dukgnHTx4
-         x3c4yYb4cZs1Y9cYC6QC4+ZGJN9O+Daw2Fx9klZ84HGxpegtYUYDs0aaaQRtli4sdPwg
-         UYIw==
-X-Forwarded-Encrypted: i=1; AL+hErGdZosXjI9IwWNfBfpctuP+5TOJzV5HF3TTsjmqu7SyfMvympNUuZUt5VEKjkPvFNw6qZTLN/RLdsDQ@vger.kernel.org
-X-Gm-Message-State: AB4q+uEcD2l24D+WJYwaf7WEgYb6A5hca6+QkI8v3S1tAP8ed5i1vGQ8
-	gOP0PlrBjPsfKcvXyF4Pl4uyKFonKUjYjlJR/446C+RL0LYT5eqiCkar
-X-Gm-Gg: AZFdTZfDRI8vQhD0zM/UTA42vwb+L7hqp/yuCLX/Xv21oGAkd2HYlG6VCHLzqk6xw1t
-	B2T3m/MnI+gSCzXQBEcB6gIhLyqXOIpVLG1NzIOQSZCz6X/QQhMjARIjsReWWXoO99eTk3RQAMr
-	NFk/l9UAIK6MAJz0jWJ5PvDCcZqFMw7PrpKjbpZknGwOZd55SyRvXEQxXlH63W46k+tf0WPd7Mk
-	bBBhjoFwi2keIhPeaJWMg33MczJnzyF0rM+b+n9Iv5d1k8TEvoZgOEVmpWAK35PsX8g+dHN47o+
-	NrmXW/C0Lsn9psWv3VqT96yhMWWW85b8mdDI7gseYvNdA9y463Ek20AokbHWQOBPDPtm20Wedqx
-	+tbb+8XkXC/3CmRqECBmCmoM+bWIv84zaOmD+5A+dxq3xdPmsjK/t+a34649DbYgOSd0tnl7lop
-	anKDUjojx9gqSPLrLDE/FAbTwJxD9cuD+GCBTxzVNAR6GR+k6rFXhMCPOfo+3pjhgrQbMJ3uNF/
-	H4DU2VGfx0+vl0fEnWe+V/yMoOuOcx4334K9PFiZ3ljBVcZ822g3mwfVeubVQ/UalYqNMt9hoHJ
-	5YSzjkSYFxrKpX22/J78FrqKvzV0I3dnDbe7o7hdp4SEm+5DUplVoorptEYBi5g44etngkjJlOU
-	0cqED80F1IVWqFXBF6TQ+IJPKGzxgX3msZLs=
-X-Received: by 2002:a05:600c:524e:b0:4bd:c9a2:a631 with SMTP id 5b1f17b1804b1-4bdcf8d77e8mr262831585e9.24.1798313608038;
-        Sat, 26 Dec 2026 11:33:28 -0800 (PST)
-Received: from 1Z10 ([2a02:b123:8013:be8d:c8bc:b9ea:5d20:cf2f])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1420635cfsm23235207f8f.29.2026.12.26.11.33.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 11:33:27 -0800 (PST)
-From: Maurizio Casciano <mauriziocasciano7@gmail.com>
-To: broonie@kernel.org,
-	linux-sound@vger.kernel.org
-Cc: Markus.Elfring@web.de,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	cezary.rojewski@intel.com,
-	peter.ujfalusi@linux.intel.com,
-	yung-chuan.liao@linux.intel.com,
-	kai.vehmanen@linux.intel.com,
-	pierre-louis.bossart@linux.dev,
-	jekhor@gmail.com,
-	oder_chiou@realtek.com,
-	dmitry.torokhov@gmail.com,
-	linusw@kernel.org,
-	brgl@kernel.org,
-	linux-gpio@vger.kernel.org
-Subject: [PATCH v18 11/11] ASoC: Intel: cht_rt5677: Undo failed amplifier enables
-Date: Sat, 26 Dec 2026 20:31:24 +0100
-Message-ID: <20261226193124.1454905-12-mauriziocasciano7@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261226193124.1454905-1-mauriziocasciano7@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVvD3wcZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4EB51F000D9;
+	Sat, 26 Dec 2026 19:50:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798314647;
+	bh=OHBSZ4RnAtJ/Phg1V0hRD1/VVAO/hJn+pJaXq9HfZ78=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=eVvD3wcZTzkcl8VT2N9rKhNqVD7mBha/uZuJn/Mi2D76QpdILKCddix1PgzO95cB9
+	 wk9mb5n2DeA96/SPZuoAkLUW81R0XuIKYoa/xV5j6BECvxUFeH5b9SbliqlLV5jaeM
+	 I4U2lGx0Nyqmw7T/UvkdDbfdfaTIYOrEWwoSFKjr0Cb6W3chOp+y772JO/4J3MYedq
+	 BAm6i4PuvGs0NH9i1sTxiH6Zg0JFuBQ3gxhPczWpbGfB4JD9eZBnOrU+0p7HiYzSvS
+	 SKCn9mBEMZwmUD2bR4n4TspEdqGVlQuiPnbu+wmm25zMDG1VLwiTBhRBkV151TkQgM
+	 XZrIOXtRH/k2Q==
+Message-ID: <sashiko-outbox-289220@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v18 03/11] ASoC: ts3a227e: Recover jack state after
+ failed register reads
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Maurizio Casciano" <mauriziocasciano7@gmail.com>, linux-sound@vger.kernel.org
+Cc: linux-gpio@vger.kernel.org
+In-Reply-To: <20261226193124.1454905-4-mauriziocasciano7@gmail.com>
 References: <20261226193124.1454905-1-mauriziocasciano7@gmail.com>
+ <20261226193124.1454905-4-mauriziocasciano7@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -112,64 +61,183 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sat, 26 Dec 2026 19:50:47 +0000
 
-The codec may apply a GPIO write even when the bus reports an
-error. The headphone path then leaves the amplifier enabled.
-The speaker path turns off the boost but can leave the second
-enable asserted.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] ASoC: ts3a227e: final retry aborted on KP_INTERRUPT read
+  failure
+- [Low] ASoC: soc-jack: detector API reaches into snd_jack internals and
+  mixes scope
+- [Low] ASoC: ts3a227e: over-complex multi-flag recovery state machine
+--
 
-Drive the affected enable low after an ambiguous error. Preserve
-the original error and warn if cleanup fails. Always attempt to
-disable the boost even if the second GPIO cannot be cleared.
+commit 8dc6570187f615a9a9b3131ececfcf061026f67b
+Author: Maurizio Casciano <mauriziocasciano7@gmail.com>
 
-Fault injection in the DAPM callbacks reproduced both cases and
-checked recovery on the next power cycle. OpenAI Codex assisted
-with the change, testing and description.
+ASoC: ts3a227e: Recover jack state after failed register reads
 
-Fixes: 5a0c90cb911c ("ASoC: Intel: Add Cherry Trail RT5677 machine driver")
-Signed-off-by: Maurizio Casciano <mauriziocasciano7@gmail.com>
----
- sound/soc/intel/boards/cht_rt5677.c | 21 +++++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
+This commit adds an ASoC jack detector lifecycle API and reworks the ts3a22=
+7e
+driver to serialize jack reporting with card bind, suspend, and delayed I2C
+error recovery.
 
-diff --git a/sound/soc/intel/boards/cht_rt5677.c b/sound/soc/intel/boards/cht_rt5677.c
-index 47ba0217fcddfb9ff38f87940c89a445a91e1db3..6d9735989e1bab0ce4129530a887578ec7631c82 100644
---- a/sound/soc/intel/boards/cht_rt5677.c
-+++ b/sound/soc/intel/boards/cht_rt5677.c
-@@ -128,9 +128,17 @@ static int cht_rt5677_hp_event(struct snd_soc_dapm_widget *w,
- {
- 	struct snd_soc_card *card = snd_soc_dapm_to_card(w->dapm);
- 	struct cht_rt5677_private *ctx = snd_soc_card_get_drvdata(card);
--
--	return gpiod_set_value_cansleep(ctx->gpio_hp_en,
--					 SND_SOC_DAPM_EVENT_ON(event));
-+	bool enable = SND_SOC_DAPM_EVENT_ON(event);
-+	int ret, err;
-+
-+	ret = gpiod_set_value_cansleep(ctx->gpio_hp_en, enable);
-+	if (ret && enable) {
-+		/* The failed write may have reached the codec. */
-+		err = gpiod_set_value_cansleep(ctx->gpio_hp_en, 0);
-+		if (err)
-+			dev_warn(card->dev, "disabling headphone GPIO failed: %d\n", err);
-+	}
-+	return ret;
- }
- 
- static int cht_rt5677_spk_event(struct snd_soc_dapm_widget *w,
-@@ -163,8 +171,13 @@ static int cht_rt5677_spk_event(struct snd_soc_dapm_widget *w,
- 		goto disable_boost;
- 
- 	ret = gpiod_set_value_cansleep(ctx->gpio_spk_en2, 1);
--	if (ret)
-+	if (ret) {
-+		rollback_ret = gpiod_set_value_cansleep(ctx->gpio_spk_en2, 0);
-+		if (rollback_ret)
-+			dev_warn(card->dev, "disabling speaker GPIO failed: %d\n",
-+				 rollback_ret);
- 		goto disable_boost;
-+	}
- 
- 	msleep(50);
- 
+> diff --git a/sound/soc/codecs/ts3a227e.c b/sound/soc/codecs/ts3a227e.c
+> index dfd16ac19469f..a5bf68f3efd30 100644
+> --- a/sound/soc/codecs/ts3a227e.c
+> +++ b/sound/soc/codecs/ts3a227e.c
+
+[ ... ]
+
+> @@ -24,6 +28,22 @@ struct ts3a227e {
+>  	struct snd_soc_jack *jack;
+>  	bool plugged;
+>  	bool mic_present;
+> +	struct mutex lock; /* Serializes IRQ, work, PM and jack registration. */
+> +	enum {
+> +		TS3A227E_IDLE,
+> +		TS3A227E_WAIT_CARD,
+> +		TS3A227E_ARMED,
+> +		TS3A227E_RETRY,
+> +	} phase;
+> +	unsigned int retries;
+> +	bool suspended;
+> +	struct snd_soc_jack_detector detector;
+> +	bool retry_queued;
+> +	bool pending_report;
+> +	bool resampled;
+> +	int reported;
+> +	bool online;
+> +	struct delayed_work key_work;
+>  	unsigned int buttons_held;
+>  	int irq;
+>  };
+
+[Severity: Low]
+Can this recovery state machine be simplified?
+
+For a 16-register switch, the driver now tracks a four-phase enum alongside
+nine new mutable fields (retries, suspended, retry_queued, pending_report,
+resampled, reported, online, detector, and key_work), and mutates retries
+backwards in both ts3a227e_reserve_retry() and ts3a227e_interrupt().
+
+That coupling spreads deeply nested branching across
+ts3a227e_process_events() and makes retry edge cases fragile to maintain.
+Resynchronizing ACCESSORY_STATUS and KP_ENABLE with a straightforward retry
+counter would cover the same recovery path with fewer interacting flags.
+
+[ ... ]
+
+> +	ret =3D regmap_read(ts->regmap, TS3A227E_REG_INTERRUPT, &events);
+>  	if (ret) {
+> -		dev_err(dev, "failed to clear interrupt ret=3D%d\n", ret);
+> +		/*
+> +		 * A failed read can still acknowledge a change. On the last
+> +		 * attempt check the live state without consuming another
+> +		 * interrupt or extending retries for an unchanged jack.
+> +		 */
+> +		if (!work || ts->retries !=3D 3)
+> +			return ret;
+> +		latch_err =3D ret;
+> +		changed =3D true;
+> +		keys =3D 0;
+> +		goto sample;
+> +	}
+> +
+> +	changed =3D events & (DETECTION_COMPLETE_EVENT | INS_REM_EVENT);
+> +	*handled =3D changed;
+> +	if (changed) {
+> +		ts->pending_report =3D false;
+> +		ts3a227e_reset_retries(ts);
+> +	}
+> +
+> +	ret =3D regmap_read(ts->regmap, TS3A227E_REG_KP_INTERRUPT, &keys);
+> +	if (ret)
+> +		return ret;
+
+[Severity: Medium]
+Does returning directly here abandon jack recovery on the final retry?
+
+On the third delayed attempt (work =3D=3D true and ts->retries =3D=3D 3), a=
+ failed
+TS3A227E_REG_INTERRUPT read jumps to sample: to read ACCESSORY_STATUS.  If
+TS3A227E_REG_INTERRUPT succeeds with no latched change, ts->retries stays
+at 3, and a subsequent TS3A227E_REG_KP_INTERRUPT read failure returns
+before sample: even though keys is unused in TS3A227E_RETRY.
+
+ts3a227e_recover() then skips queuing further work because ts->retries < 3
+is false, leaving ALSA jack state stale and headset button detection off
+until a future physical plug or unplug event.  Jumping to sample: on
+work && ts->retries =3D=3D 3 here too would avoid dropping the final recove=
+ry.
+
+[ ... ]
+
+> diff --git a/sound/soc/soc-jack.c b/sound/soc/soc-jack.c
+> index 78910c6343009..c329e03b5c02a 100644
+> --- a/sound/soc/soc-jack.c
+> +++ b/sound/soc/soc-jack.c
+
+[ ... ]
+
+> +int snd_soc_jack_add_detector(struct snd_soc_jack *jack,
+> +			      struct snd_soc_jack_detector *detector,
+> +			      const unsigned int *keys, size_t count)
+> +{
+> +	struct snd_card *card =3D jack->card->snd_card;
+> +	size_t i;
+> +	int ret;
+> +
+> +	if (count > 6 || (count && !keys) || !detector->ready || !detector->sto=
+p)
+> +		return -EINVAL;
+> +	if (detector->card && detector->card !=3D jack->card)
+> +		return -EINVAL;
+> +
+> +	/* Validate the whole map before registering or changing any keys. */
+> +	for (i =3D 0; i < count; i++)
+> +		if (!keys[i] || keys[i] > KEY_MAX)
+> +			return -EINVAL;
+> +
+> +	if (!detector->card) {
+> +		ret =3D snd_device_new(card, SNDRV_DEV_JACK_DETECT, detector, &detecto=
+r_ops);
+> +		if (ret)
+> +			return ret;
+> +		detector->card =3D jack->card;
+> +		INIT_WORK(&detector->work, detector_work);
+> +		if (card->registered) {
+> +			ret =3D snd_device_register(card, detector);
+> +			if (ret)
+> +				return ret;
+> +		}
+> +	}
+> +
+> +	/* A late attachment must keep the registered input capabilities. */
+> +	if (jack->jack && !jack->jack->registered)
+> +		for (i =3D 0; i < count; i++)
+> +			snd_jack_set_key(jack->jack, SND_JACK_BTN_0 >> i, keys[i]);
+> +	return 0;
+> +}
+
+[Severity: Low]
+Should snd_soc_jack_add_detector() avoid inspecting jack->jack->registered
+directly?
+
+struct snd_jack.registered is otherwise private to sound/core/jack.c, so
+reading it from ASoC breaks encapsulation.  A few smaller issues in the
+same helper and patch scope:
+
+- The button limit 6 is hardcoded instead of sharing a constant with
+  struct snd_jack.key[6].
+- If snd_device_register() ever returns an error, snd_device_new() and
+  detector->card are left partially initialized instead of rolled back.
+- Adding the global SNDRV_DEV_JACK_DETECT device type and exported ASoC
+  detector API inside a single-driver ts3a227e fix with 2014/2015 Fixes:
+  tags complicates maintenance and stable backports; splitting the core
+  infrastructure into its own patch would keep the driver fix self-containe=
+d.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226193124.1454=
+905-1-mauriziocasciano7@gmail.com?part=3D3
