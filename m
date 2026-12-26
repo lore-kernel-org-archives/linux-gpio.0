@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798295990;
-	b=eA3SAuUw37V+X2ZHhwoq8j0HI3eDzv/yus4in+uguc5k0+sSR6ix6QGe2Zn40j+IxOK3
-	 bp480H/N7cTBo//MJlaoIW1Rkf8OE5qSpX+QcIrek+aVM0tseh1Upl/gnNJZYDDi4fczC
-	 tfZ/BrWJGNl/Nqoolrg8BRTpZPinvhUP88kFzmDlgUYGnMzhdXkC/LEcTYAjYE8EfHvIb
-	 VKiBGntVSwO3B6VorTYDapo3F+ix/HAHuODXFTm5nKQOskkMqhEYqMTpkAENiK9UDer16
-	 NWYq2SzWmEYax1dmHHtgEiGA4gcMBi5J4rYHMj4iPvsOiXW9Y/LNT1YYgK0qWvUmBYg==
+	t=1798296030;
+	b=JSFGG7GundaYheJUSf43R74XBKpyAh+AVYbtqMbfyyC5pE81yGSiOT06cH4MHi8vi0iD
+	 1+nKr9V6vsdSayYxUFEoMa+KqYzh+Xlt1CYKSlEJ+l3IiTkbvJ+xpkIT+Uw18Tw73C1p6
+	 7dg+Thwm/cXDTJombX3lvwoHwVxgu7gicFwrMyqxV3yGPAXPMMrIdMRzkOU7QgdCZyS4U
+	 pwo3uHc0peWyvJNRpkQNesDEdfDLgiZxBoHJOwVeI/+rJi0Z9a67lTASTnH4uptYEDkHc
+	 pDojp3EDag3mj3/jx9mzA+qLRamaU4HKaC9BYtlCkGL+mt3zx+ITHpfN64OtcCyukoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798295990;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798296030;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=CXae3tp/2QYZif5bymNv98KAPu7LIk99N/NKB9qB4y0=;
-	b=0Uc6ZDjZ6HxoSPTajq2ceLM7umj4TuRl41Ra1w0pX2ccS8FINbFhm6MfkQcnOBVq8o9s
-	 hEeX6DMCYSN/nC7aKXW2ZFsJB4TPbGnu2PhG8VqmxD+UMyJwM1Pa9nLNr/05IrXMoD7Y8
-	 DgJ3nqTZVQ7Gfzv2kBVvKel4EdEe/AvzkMUlTiHRgcsq8UggZfo2Vt/TLnYtwzSTUyacp
-	 fGA8EhmiKF7nHje6WPNl+xd0NhlY/S1oHlrmSDLR0JqdLTsUqaIPKe/EQszMbSdvOgJbx
-	 zOd93xhwKAQPEtLJhSXFaAsxI3q81NMfCytqjjLmbwQHRLHPQgRzgM6Xy2Vkdc/1j9Q==
+	bh=+q0aH/BYNV30wetRPku1HNvxzHiIJSlSuQ6B/m9NS1U=;
+	b=VoX2NuSM9qu1lKHdon+vuuvq8IE1FiL4rAsQPuoa/DnGACXv/+a9gMySz6GDLP4hGFNJ
+	 JTcTJmCo0SBiwMKYAXece2yGFFr7xSuHWLS6cC74M5MAFUrohu5fRXZifbts/On4Obm7K
+	 wy/ZPIMaBhzO9X2il9hImu0vWkLp7lpU3cG/D0nwEg0IUEyN9rA6Q88kLHoUyZDuqgHdJ
+	 y8P+teD3ue8yJMbv54EqDvq/x6WsY4Zjzs2eKyQDJ1nsT8GePJgohhEertUdlB9z0bXIg
+	 GNntbWPrTDPKDU/TartRhRsrkBVftCcJCqNhGD0sQxk8m9ivgKn1qF9w6OdChtVbt5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QsEQEqac;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UTMWJczK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08AF6606A31A;
-	Sat, 26 Dec 2026 14:39:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9641A606A31A;
+	Sat, 26 Dec 2026 14:40:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QsEQEqac
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D18A1F000DA;
-	Sat, 26 Dec 2026 14:39:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UTMWJczK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E8E71F000D9;
+	Sat, 26 Dec 2026 14:40:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798295989;
-	bh=CXae3tp/2QYZif5bymNv98KAPu7LIk99N/NKB9qB4y0=;
+	s=k20260515; t=1798296030;
+	bh=+q0aH/BYNV30wetRPku1HNvxzHiIJSlSuQ6B/m9NS1U=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QsEQEqacxMIqCAdp20SLrESDJWgqHnGoeTLGLgLFRMJjfR0LZNBhC1WetU8l89+DW
-	 pucaVteHmzr65nkoR4tDyY7Qe6ui/zql+TmlMt51W3s+oyVJs4GHtCqb42CRvbMzoP
-	 OAWlCjKE+EfHBpIxkJZ1LLm+DRhFN8a3t3VYUAJCezM5Y0lATCI2mWPZDxBgQD5WDA
-	 XYvJfkFsh1PQpcTDcfhxxKsMyz9daGlHiCxUnQamsaIdunaMinAghkDC8USZrw8+bP
-	 VbqbY8plap5WO32AlQMQhKLynmF8cmvn+/XPoM6lvkdPGnWsH+i/w/CtydQ+vSqsTS
-	 pDwjRilDGbnqw==
-Message-ID: <sashiko-outbox-289042@kernel.org>
+	b=UTMWJczKtgZcStbjsa+QbxbMMHaZKDrYrysK90fcSELzMXvWuung/xoqQg9Vq18S/
+	 GJkHyBpKJwlMDZn1MteilPE4Rm3jJvoooOg8EmXz0Cgd+ydXepfwR5smHkQrfKX63h
+	 7C6dHwSQlyD9wt9JWEhu4BQxC5LUCKQOyxygQ4/ZD0T3gQEPULfbvrsyd6eilr321W
+	 pGwBzWrqgTUjvXjWzWo1e/25NrhuJgFrKugKnLl9o1Tomzo2tg5BdxX1wZbuSTV2c1
+	 9OMvPHViN5e34UO71SvD4GGqD0Dkpjh1UJNE1ZnxUqF77eksrPpgAA/Egs40K1li2k
+	 BPlHTQMRLZ14w==
+Message-ID: <sashiko-outbox-289043@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v15 10/11] ASoC: rt5677: Restore GPIO outputs on resume
+Subject: Re: [PATCH v15 09/11] ASoC: Intel: cht_rt5677: Resolve board GPIOs
+ without codec reprobe
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Maurizio Casciano" <mauriziocasciano7@gmail.com>, linux-sound@vger.kernel.org
 Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261226141704.961205-11-mauriziocasciano7@gmail.com>
+In-Reply-To: <20261226141704.961205-10-mauriziocasciano7@gmail.com>
 References: <20261226141704.961205-1-mauriziocasciano7@gmail.com>
- <20261226141704.961205-11-mauriziocasciano7@gmail.com>
+ <20261226141704.961205-10-mauriziocasciano7@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
@@ -60,107 +61,145 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 14:39:49 +0000
+Date: Sat, 26 Dec 2026 14:40:29 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] ASoC: rt5677: gpio_dir_valid not re-set after resume restore
-- [Medium] ASoC: rt5677: rt5677_power_off() races with gpiolib and
-  leaves stale cache
+- [Medium] ASoC: rt5677: skipped codec power-up on non-Yoga-Book
+  component rebind
+- [Medium] ASoC: cht_rt5677: cht_rt5677_quiesce() races with
+  snd_soc_card_unbind()
 --
 
-commit 1bd1c2dd0e0256c78604c500b0f014c060a2dc6f
+commit 1a486e3e3bd5c80fe7811008339b7835df87d823
 Author: Maurizio Casciano <mauriziocasciano7@gmail.com>
 
-ASoC: rt5677: Restore GPIO outputs on resume
+ASoC: Intel: cht_rt5677: Resolve board GPIOs without codec reprobe
 
-This commit tracks RT5677 GPIO1 through GPIO5 output state under a mutex
-and restores those outputs after regcache_sync() on resume, while blocking
-gpiolib accesses during codec reset and cache recovery.
+This commit moves the Yoga Book ACPI GPIO mapping into the RT5677 codec
+driver, resolves the codec-backed speaker and headphone GPIOs through a
+private software node at link init, and adds PM and rebind
+synchronization in RT5677 and ASoC core.
+
+Link: https://lore.kernel.org/platform-driver-x86/apLZF6b3F39z6bUc@google.c=
+om/
 
 > diff --git a/sound/soc/codecs/rt5677.c b/sound/soc/codecs/rt5677.c
-> index 355b04080e6da..48532b3babf68 100644
+> index 4afdb6d594934..355b04080e6da 100644
 > --- a/sound/soc/codecs/rt5677.c
 > +++ b/sound/soc/codecs/rt5677.c
 
 [ ... ]
 
-> @@ -5342,6 +5452,49 @@ static void rt5677_remove(struct snd_soc_component=
+> @@ -5302,14 +5336,9 @@ static void rt5677_remove(struct snd_soc_component=
  *component)
->  }
+>  			dev_err(rt5677->dev, "DSP shutdown failed: %d\n", ret);
+>  	}
 > =20
->  #ifdef CONFIG_PM
-> +static void rt5677_gpio_block(struct rt5677_priv *rt5677)
-> +{
-> +#ifdef CONFIG_GPIOLIB
-> +	/* Drain in-flight direction reads and updates before resetting the cod=
-ec. */
-> +	guard(mutex)(&rt5677->gpio_lock);
-> +#endif
-> +	WRITE_ONCE(rt5677->cache_restore_pending, true);
-> +}
+> -	ret =3D regmap_write(rt5677->regmap, RT5677_RESET, 0x10ec);
+> -	gpiod_set_value_cansleep(rt5677->pow_ldo2, 0);
+> -	gpiod_set_value_cansleep(rt5677->reset_pin, 1);
+> -	if ((!ret && !rt5677->cache_restore_pending) ||
+> -	    rt5677->pow_ldo2 || rt5677->reset_pin) {
+> -		rt5677->is_dsp_mode =3D false;
+> -		rt5677->dsp_state =3D RT5677_DSP_IDLE;
+> -	}
+> +	/* The Yoga Book GPIO provider outlives a sound card rebind. */
+> +	if (!rt5677->yoga_book)
+> +		rt5677_power_off(rt5677);
+>  }
+
+[ ... ]
+
+> @@ -5358,10 +5388,15 @@ static int rt5677_resume(struct snd_soc_component=
+ *component)
+>  	struct rt5677_priv *rt5677 =3D snd_soc_component_get_drvdata(component);
+>  	int ret;
+> =20
+> +	guard(mutex)(&rt5677->pm_lock);
+>  	/* Child IRQ mask updates also access the codec during resume. */
+>  	guard(mutex)(&rt5677->irq_lock);
+>  	guard(mutex)(&rt5677->dsp_mode_lock);
+> -	if (!rt5677->dsp_vad_en || rt5677->cache_restore_pending) {
+> +	/* A deferred resume may already have completed the recovery. */
+> +	if (!rt5677->cache_restore_pending && !rt5677->suspend_irq_disabled)
+> +		return 0;
+> +
+> +	if (rt5677->cache_restore_pending) {
+>  		rt5677->pll_src =3D 0;
+>  		rt5677->pll_in =3D 0;
+>  		rt5677->pll_out =3D 0;
 
 [Severity: Medium]
-Should rt5677_power_off() also block gpiolib and clear gpio_dir_valid
-before resetting the codec?
+Does narrowing the power-up guard in rt5677_resume() leave non-Yoga-Book
+codecs powered off and held in reset across a sound card rebind?
 
-On non-Yoga-Book boards, rt5677_remove() calls rt5677_power_off() while
-the devm-registered gpio_chip is still live.  Because rt5677_power_off()
-writes RT5677_RESET and powers down the codec without taking gpio_lock or
-setting cache_restore_pending, in-flight gpiolib callbacks can race with
-the reset and power-down.
+On non-Yoga-Book boards, rt5677_remove() calls rt5677_power_off(), which
+lowers pow_ldo2 and asserts reset_pin without setting
+cache_restore_pending or putting regmap into cache-only dirty state.  On
+the next card bind without an I2C reprobe, rt5677_probe() calls
+rt5677_resume() and then snd_soc_component_mark_resumed().  Because
+cache_restore_pending is false, rt5677_resume() now skips re-enabling
+pow_ldo2, deasserting reset_pin, and syncing regcache.
 
-Leaving gpio_dir_valid set also causes subsequent
-rt5677_gpio_get_direction() calls to return the stale cached direction
-even though RT5677_GPIO_CTRL2 has been reset to inputs.
+As a result, rt5677_probe() writes registers to a powered-off chip held
+in reset, and audio remains broken until a full suspend/resume cycle or
+I2C reprobe.  Setting cache_restore_pending (and marking regmap
+cache-only and dirty) in rt5677_power_off() when pow_ldo2 or reset_pin
+is present would let rt5677_resume() bring the codec back up on rebind.
 
-> +
-> +static int rt5677_restore_gpio_outputs(struct rt5677_priv *rt5677)
-> +{
-> +	int ret =3D 0;
-> +
-> +#ifdef CONFIG_GPIOLIB
-> +	unsigned int mask =3D 0;
-> +	unsigned int i;
-> +
-> +	guard(mutex)(&rt5677->gpio_lock);
-> +	/* Reset invalidates direction samples, including skipped outputs. */
-> +	rt5677->gpio_dir_valid =3D 0;
-> +	for (i =3D 0; i < RT5677_GPIO6; i++) {
-> +		if (rt5677->gpio_uncertain & BIT(i))
-> +			continue;
-> +		if (rt5677->gpio_ctrl2_val & (RT5677_GPIOx_DIR_OUT << (3 * i)))
-> +			mask |=3D (RT5677_GPIOx_DIR_MASK | RT5677_GPIOx_OUT_MASK) << (3 * i);
-> +	}
-> +
-> +	if (mask) {
-> +		int attempt;
-> +
-> +		for (attempt =3D 0; attempt < 3; attempt++) {
-> +			ret =3D regmap_update_bits(rt5677->regmap, RT5677_GPIO_CTRL2,
-> +						 mask, rt5677->gpio_ctrl2_val);
-> +			if (!ret)
-> +				break;
-> +			usleep_range(1000, 2000);
+[ ... ]
+
+> diff --git a/sound/soc/soc-card.c b/sound/soc/soc-card.c
+> index 816eb145994be..1c7d6dc950d6c 100644
+> --- a/sound/soc/soc-card.c
+> +++ b/sound/soc/soc-card.c
+> @@ -936,8 +936,14 @@ static void snd_soc_remove_device_links(struct snd_s=
+oc_card *card)
+>  void snd_soc_card_unbind(struct snd_soc_card *card, bool reuse)
+>  {
+>  	if (snd_soc_card_is_instantiated(card)) {
+> -		WRITE_ONCE(card->bind_complete, false);
+> -		card->instantiated =3D false;
+> +		/* Exclude new resume requests before draining the previous bind. */
+> +		scoped_guard(mutex, &card->jack_pm_mutex) {
+> +			WRITE_ONCE(card->bind_complete, false);
+> +			card->instantiated =3D false;
 > +		}
-> +	}
+> +#ifdef CONFIG_PM_SLEEP
+> +		flush_work(&card->deferred_resume_work);
 > +#endif
-> +	WRITE_ONCE(rt5677->cache_restore_pending, false);
-> +	return ret;
-> +}
+> =20
+>  		snd_soc_remove_device_links(card);
 
 [Severity: Medium]
-Should rt5677_restore_gpio_outputs() re-set the restored bits in
-gpio_dir_valid after regmap_update_bits() succeeds?
+Can cht_rt5677_quiesce() still race with snd_soc_card_unbind() and
+dereference a freed or NULL card->snd_card?
 
-Clearing gpio_dir_valid to 0 without re-setting it for restored outputs
-means that on a second suspend with no intervening GPIO write,
-rt5677_gpio_get_direction() bypasses the gpio_dir_valid fast path and
-returns -EIO while cache_restore_pending is true.
+While this patch serializes snd_soc_resume() with snd_soc_card_unbind()
+using card->jack_pm_mutex, cht_rt5677_quiesce() (added in commit "ASoC:
+Intel: cht_rt5677: Sequence headset keys with codec bias") checks
+snd_soc_card_is_instantiated(card) without holding any lock that
+excludes component unregistration:
 
-This also contradicts the commit message's statement that GPIO1 through
-GPIO5 report the saved direction while restore is pending.
+CPU0                                  CPU1
+cht_rt5677_suspend()
+  cht_rt5677_quiesce()
+    snd_soc_card_is_instantiated(card)
+                                      snd_soc_component_unregister_unlocked=
+()
+                                        snd_soc_card_unbind(card, true)
+                                          card->instantiated =3D false
+                                          snd_soc_card_cleanup_resources()
+                                            snd_card_free(card->snd_card)
+                                            card->snd_card =3D NULL
+    snd_power_wait(card->snd_card)  <-- NULL deref / use-after-free
+
+Because snd_soc_component_unregister_unlocked() unbinds the card under
+client_mutex without taking device_lock(card->dev), a concurrent
+component unbind during SOF system suspend or poweroff can free and
+clear card->snd_card before or during snd_power_wait().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226141704.9612=
-05-1-mauriziocasciano7@gmail.com?part=3D10
+05-1-mauriziocasciano7@gmail.com?part=3D9
