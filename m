@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798304337;
-	b=dAMHRbGLkXssX7iu9SQrEAV6pDT3UBkUdKL63LaXvubY7XjhkEakhb9LHICpX0YOE6sw
-	 HBbB98RwzE2BaTEXarnLbGYct4WUC0cIRhhXX0MxE7nr8U1UjzmeWgjLQXBiFsSlB54yR
-	 ygaOXNIekFebvLUAFwyfoCfa9kPVnJyItlhul8OWDSM0OW5tUOkPh/dTVSiIk2U60wGj6
-	 5eB9ufd6keAMuW0aH7kBdF1tjj1KbCd5AAH9DjkvuoXedmi4mGJq+2vYDvTR1SQ6/JrUQ
-	 15ojtANBxFLJKjuu71IKRv7VQjMeDzwA/38R+mJOz1+9cYBx61ln7XCSShNi4HpXD8w==
+	t=1798304339;
+	b=mmnCfo6EyGM3ve5uukYQKE+twNjjStzyggcd5t/xuFX0KMiuKldn9wbHn4Lx+RxZipI7
+	 5xPpql3MPrpUgC1QFYQ/cgx3Vi0sBjbo8lW0xZg+N5Tr7xrdG32uigLKSSX4eYdHn/d1k
+	 SDES40yuXNiqytOdKxG4OaQZ9CNVhaKULSfH50jKZamjUaUnqQWflyZhpGTNVsgrFvuSr
+	 VFgirOPn2etntYVwA2DSaNzqpOUF/7iFt+678EKTwQxxt++p1IKkCYqkn9skaQme0W6fR
+	 PI9jFihP2sH9/soDfuKz9WeY/o+d5ir8JVTCKm7T4h9ONd0v2uOexsWa/8pUGEJJOxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798304337;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798304339;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=v6tktwa3QXSSX9i6/Hi7iAEDt4nAbdnJa+EYvYmhEU4=;
-	b=EhOxdzNgCpTrDDdoniyOh0fag4V84LFoOEO+q4vE0w2ZzTOu6Vkpp42GqJCpckOy1h/N
-	 9YE/eoyPb2tti6baAPdktS+85sKWCzmJybXdvoDlaOEynsAaWwxCaUpxV8bL+USlAgNJt
-	 J7ti9SyDCIWA8YDg8+OEmV8pekmtdf3rFF2luepURNO83cWJEQOh96HbhdlrXd/jswsSG
-	 OWV8gf2p+IZST1j6WAHIWgWNcD747RqHMn25qzrALrVRlpXB5iz/plNzWYyvSqqqBuyAR
-	 73+pexf7uJRNFdI/Rrby8GU923CaIz8Io30C9m5ptCzyGKKNrCDPxqnU2DYwoV2+AZw==
+	bh=T6K0o9/uzVUHrIH1jeHUHMbcRSlk1O8ONohF3nH1Vj0=;
+	b=WUEo5W3OP2+7IqboUXwO9Fxt9fH76i09WNL0SEzdahHV1lz/M45eBqshNvpQovppqQQW
+	 WiCCOonLz4n+8cixDAFwetmqJdCR89z5Ia5pfeZ9Kq+GUm1idmoe4qr1YtLw75r5tS3xK
+	 0TX64h9IKIfOxww1i08p4W//jgqWGtIiQsW2Ik7n+UkR4XWFZfno1VfwJR7cFP9iuJtrZ
+	 IZyRDwT+EraDOGHE1u1r5ND3miKcLglfUQ51joFvUh551djyxpV7DOW8S8zlwYa+7ZB46
+	 P0BZuT70U7N/Kd7a16XFr3go4V1r1e7TV6NPVVmr/GVc31wPYxy74xTsJRZUtVsDx+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GwZ95ySy;
-	arc=none smtp.remote-ip=209.85.160.180
-Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DXoLeNgV;
+	arc=none smtp.remote-ip=209.85.219.43
+Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10A3B606A682
-	for <linux-gpio@vger.kernel.org>; Sat, 26 Dec 2026 16:58:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10A3B606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C0F8606A333
+	for <linux-gpio@vger.kernel.org>; Sat, 26 Dec 2026 16:58:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C0F8606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GwZ95ySy
-Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-56076c6532dso46768661cf.0
-        for <linux-gpio@vger.kernel.org>; Sat, 26 Dec 2026 08:58:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DXoLeNgV
+Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-9266a65edb5so10413146d6.2
+        for <linux-gpio@vger.kernel.org>; Sat, 26 Dec 2026 08:58:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798304336; x=1798909136; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798304338; x=1798909138; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=v6tktwa3QXSSX9i6/Hi7iAEDt4nAbdnJa+EYvYmhEU4=;
-        b=GwZ95ySyKGqY8TI58GmWBCAwXyyzttvbdhsVQmBX9IrWkO946tk8SE8RL/0IUVP3dF
-         /v1vPw6I7otUk2roMngOQrYR8bYRcVZ4d8bHEFzEzN5JlBcb4/P3E5+V9mMS90Bo5wTr
-         p8s8s2IZ2WMlVVh5jimDHaiZhGKlbZG+pyJmIqvMzqIoCYby9zfo6N1V12wXqpVrY1Tc
-         p92AUy7moVdvV/a3DqnqXdo4wwArVPbL/YcCIRa/giubRQ6U82SnmQnrIYUnlCUOb0BP
-         pOwQhriUs/hKYJXdoxAw/GFgQuZSRrXDB+OzppJXgF+QIPwSx/nwXX4vXH2h+zgA8Coq
-         dFqw==
+        bh=T6K0o9/uzVUHrIH1jeHUHMbcRSlk1O8ONohF3nH1Vj0=;
+        b=DXoLeNgVhE4zrMdWzlr5DERvhIjpNgfXbDW5G3AHm5Vas8ZAwczMBbcK+xw5slCS+n
+         ckeyfOLwb4VcIqIqigVrOvbLOnfRHjGCYIuZMbb+WI+aV9111kddZMJts4sAFPLpIUEj
+         S/ONYf2+oTUc45TKfk9+U/OjKLkiN62c3EXrCkXWfzOrv0VJNcvSR6L3gWvcxHamkTt2
+         6HRaCjeKKwZB3Eypqnhlieji7KS2GDKffRgmZa4UpJrEZ7ZMcUUdfN4HdQGCYo897qpA
+         oL2iiQRj+z/CYPjvNWPYQsiJ21AFHxchQF/s28zajNavKMlF7j0IPUqilKmOq6YaJz+3
+         yJRQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798304336; x=1798909136;
+        d=1e100.net; s=20260707; t=1798304338; x=1798909138;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=v6tktwa3QXSSX9i6/Hi7iAEDt4nAbdnJa+EYvYmhEU4=;
-        b=Rb2GGnIU+bdjGv0H/kpp1TpfD3malKWdiA+8Qu9CNxEwynXnjgFogMUA/Os+Hje9Kt
-         tcVc+Ed3XYbyF6HFbehNt43c/9y11LjDR1ncSNl9xcpsUCixJ3BKiqbPJwmJ+MouqoYO
-         bxFnf0xAqbJpzmO6pOHEdmdAxW2Nrex5BG245wiI2QAsJIYyNvLfeUpyM2i4ZLshWbz0
-         Vz2hDYNhu5ooOmpWGW5Q797crKFg9FD3awFH3Rn5Xt4mIQe7ddHxrU9iXv8iPkU4aR97
-         STCVLH0+1nqmpMok1ggBHI/yQY7Ij4neYeosAApOpRVJfic3e2d6nHM2mI1fUN+HWFb0
-         CVAg==
-X-Forwarded-Encrypted: i=1; AL+hErHTC1STYZgmeEENBcmjweMiSczEa/fZHP2AMHzRo/R83AS6fmbAs/4wLHWZgIih6HpZGwSJUCwJdbEG@vger.kernel.org
-X-Gm-Message-State: AB4q+uGefUlr0gCOmYmtrCaF2sn34jc585mYDm4drKoi9wgpOR3NMUP8
-	6hqDSXhY+YceWUhEBpZBljBHm3dQst3E2eSu8gXvMTIHpz+TwzzDkcOm
-X-Gm-Gg: AZFdTZcEEx7tkeq5pIN63l89ckkNVsz3eWRHYvH1/ipTFUSw32qMmYYnj3E96osNvua
-	9GG6vVB8HSdlloI6jTa4EcK3W/3fEF6b4DAR/ie/GNHFkMy7Mkev8r1aGgMUcqpYacniDqAIlT+
-	61xpVhsdpU7blulDVNfjcBzRaPvwUpDUdCv9kPLPk3nqBy/of6l58XPS3RKAshclUmBb+eHKTWd
-	tT5NqdSkb4111QozSY9CpDlB5nhXhxVIHUK/dv95N3vZJWPHv48f3jwlfShpxuWNNruQpremyye
-	cVVQgouPx38d/ijPmS5LFDhHCUVJD0BSaMztdJ1RzYaQmw38B5XDlWjxM1nGbl1SVavsLbYcm7g
-	WcRQvBkUfqbBF3bM0iMYDwqUeR2fSh3oXY6rrTTIEltq803PypJtLEBGPxI2zVvXfMysjYlRyUY
-	Hl+MgPCnDksL9zRwNx9jME/7BhyW63UoV1RDKOX9nkY/ZYcLs6+jd9L4w0XKf6MQssyYQbfd73/
-	Lt3drSvd6Qgy/BcQYXbAqO2tJKl5Jd/eSRCTa2KjADY/VAxK3a9t4ZH7pHWSHgqT3Jfc0CB8wxy
-	GzejoHXrXsQYewRxlycUAqY7T190332zmjMHse4pZah94SS2ZRuB/bk4OfPOCUxlVz/P2FPb5v6
-	Nc/2lGxhOhnqsvb/JE3uFd7UniIxuO2/O2FY1juLy9CC5EPddc9OdIblkWNOQOiMVQzzWN6XVmA
-	s1isU0xGXSc1bu043zKLCaXP6LsA3hirbC9hc46yLA5fmrA3cA2Zy/tQ==
-X-Received: by 2002:a05:622a:8d0e:b0:560:7de8:3364 with SMTP id d75a77b69052e-5608f54489emr206333411cf.75.1798304335908;
-        Sat, 26 Dec 2026 08:58:55 -0800 (PST)
+        bh=T6K0o9/uzVUHrIH1jeHUHMbcRSlk1O8ONohF3nH1Vj0=;
+        b=fnHvh5ulinGXh6YVohSQio8YnhstZ0TecMUxOmE30/ux8u1HEqKXPJ83iIrfuyrTH/
+         /LI+TePZfJe02c1cwDqvYnqpKSTAp6I/RWrawzNpzTpTCFTpj5FNhE2XuVi7BRbsQE6R
+         RKk4g9U6HH/FuY0YR8d7S4j63rUzK/pEVh8tAET0/P8/4hIp8F4oYyPIL38HMtjUatV2
+         vCvT9m1L9e6fglhp0/9yQr+WIAJ2WWBajYwAHGnoLu2mbQRf+DeB83q85wpqXuY/6nGg
+         KraS01xE+Wa3KauNFp+W/wiQYhDhpBLEMsAAeVAQRM6ORkQV4U+cPld3egs/3SlsSFDr
+         H0rg==
+X-Forwarded-Encrypted: i=1; AL+hErHKUxy5Hoh9JUnM4IXVHGM9Zfj4lb+PhH6GfvwCGu0P/EdrIXWcE21rYskCwKm9XbaE7+L7/Lqs/ClG@vger.kernel.org
+X-Gm-Message-State: AB4q+uHOZJzaSf7iemf1RGTINQ1aXb3W7D6wRSdscxZb5B5OHD48hTsK
+	JP4bn4W47TVGTMygNDcpk2flZRcjcJAYH/0JwTX48+sXoWjO+lveiqyS
+X-Gm-Gg: AZFdTZewh1sp6ISbXnaH3BXeHvurHOAgucApku6DknY+x5kU9SxmZY+0TyqoFEW9jR4
+	AKc+oVOs3W3jq2VQd+IitNNkah6cUG8BC6JxqgyWU/8XTJo/sgpO1N0095NI17Cj6mTz3ZCt+51
+	LM+v+c06JBQfappJxyibsrXVhCOKlpdt28ZlVDRq2hftEC4rpFSD9vBibgJg0o1UhNFeGv/W1xS
+	2PSdYaxTC9dOBd/osOjAw2KTYiCXDzEkjli2epiBBP6BPMZhAJJU+Kl8PJBAUtKMVxkjGGkne8F
+	p7Bepx5vESJyiOpEyv5QfDUb9POzLQ0EEx2cAQZ/Y1yns17olirqJUZGTIbmiQxokreJpH1+mau
+	wRpJBkZ5p52dtOAJ6Ua5+K2+UnSHNHcWq0ZXNrDt88qAzk/1atJSfxB+78X5MLoTGpLz6PjhDLj
+	p8vLGDzE2m64PzZZW82Yd6IlWEHwoe2OyjPwbi/Rs2583+P+/RYEsdAFiZ5xR84p+663MguxTlG
+	Ctc9MLQG0ocdPQ1WQrKK/8hOG1C34f7zdV9QfzZu35iJq/V5KVUU5WRYmLoUIJb5ZLzPledd447
+	sUUCtaVlCMh2NYi9Ewf3Ck4LdmfGX+RQClJ2Uwp7T+PRsUnb4z7sl0OlGOzGoqRG0+B6tot+8jL
+	wTk8e4qVZLXpYprUB/DhHgHG0tSqSD3Wp/wN461C9bKNRnnqsxiYtffMHEjyCh7F5cZRmslxw5G
+	UFNIZWBinvLFUO+TrOeJ+yLdJPC8U1SA/chuJtvZhExoFVGAGjgmfh+A==
+X-Received: by 2002:a05:6214:29c6:b0:926:4dda:417e with SMTP id 6a1803df08f44-9264dda5030mr238211286d6.30.1798304337695;
+        Sat, 26 Dec 2026 08:58:57 -0800 (PST)
 Received: from cachyos-mpg-x870e.home (bras-base-toroon0418w-grc-06-70-50-140-205.dsl.bell.ca. [70.50.140.205])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9264c9049a1sm113383736d6.31.2026.12.26.08.58.54
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9264c9049a1sm113383736d6.31.2026.12.26.08.58.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 08:58:55 -0800 (PST)
+        Sat, 26 Dec 2026 08:58:57 -0800 (PST)
 From: Trijal Saha <trijalsaha2012@gmail.com>
 To: Krzysztof Kozlowski <krzk@kernel.org>,
 	Sylwester Nawrocki <s.nawrocki@samsung.com>,
@@ -98,10 +98,11 @@ Cc: Rob Herring <robh@kernel.org>,
 	linux-samsung-soc@vger.kernel.org,
 	linux-gpio@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
+	Steffen Deusch <steffen@deusch.me>,
 	Arjun Talekar <arjun22talekar@gmail.com>
-Subject: [PATCH 3/5] pinctrl: samsung: Allow banks with fixed wakeup interrupt numbers
-Date: Sat, 26 Dec 2026 11:58:39 -0500
-Message-ID: <20261226165841.95848-4-trijalsaha2012@gmail.com>
+Subject: [PATCH 4/5] pinctrl: samsung: Bound the gs101 wakeup mask index
+Date: Sat, 26 Dec 2026 11:58:40 -0500
+Message-ID: <20261226165841.95848-5-trijalsaha2012@gmail.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261226165841.95848-1-trijalsaha2012@gmail.com>
 References: <20261226165841.95848-1-trijalsaha2012@gmail.com>
@@ -116,87 +117,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The number of a wakeup interrupt selects its bit in the wakeup mask
-registers of the PMU. The driver gets the numbers by counting the pins of
-all banks with wakeup interrupts, in the order in which the pin controllers
-probe. This is right for gs101, whose two controllers with wakeup
-interrupts are numbered in this order.
+gs101_wkup_irq_set_wake() indexes eint_wake_mask_values[] with bit / 32,
+but never checks the result against the three entries of the array. The
+gpn banks of zumapro are numbered from EINT 192, so enable_irq_wake() on
+one of them would read and write past the end of the array. No driver does
+this today.
 
-On zumapro (Google Tensor G4) the numbers have gaps and do not follow the
-order of the controllers. Counted numbers select the wrong mask bits there,
-so pins like the wakeup request of the modem cannot wake up the system. Add
-a flag to struct exynos_irq_chip that makes the driver take the numbers
-from the bank data, and use the so far unused eint_num field for them.
+Check the index before using it. Return success for an EINT without a mask
+bit, because the missing bit does not stop it from waking the system.
 
+Tested-by: Steffen Deusch <steffen@deusch.me>
 Tested-by: Arjun Talekar <arjun22talekar@gmail.com> # Google Pixel 8, Tensor G3 (zuma)
 Co-developed-by: Luka Gejak <luka.gejak@linux.dev>
 Signed-off-by: Luka Gejak <luka.gejak@linux.dev>
 Signed-off-by: Trijal Saha <trijalsaha2012@gmail.com>
 ---
- drivers/pinctrl/samsung/pinctrl-exynos.c  | 7 +++++--
- drivers/pinctrl/samsung/pinctrl-samsung.c | 1 +
- drivers/pinctrl/samsung/pinctrl-samsung.h | 4 ++--
- 3 files changed, 8 insertions(+), 4 deletions(-)
+ drivers/pinctrl/samsung/pinctrl-exynos.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/drivers/pinctrl/samsung/pinctrl-exynos.c b/drivers/pinctrl/samsung/pinctrl-exynos.c
-index 6b8ee7c3905d..5e75564861f4 100644
+index 5e75564861f4..b403b5b598a3 100644
 --- a/drivers/pinctrl/samsung/pinctrl-exynos.c
 +++ b/drivers/pinctrl/samsung/pinctrl-exynos.c
-@@ -41,6 +41,7 @@ struct exynos_irq_chip {
- 	u32 eint_pend;
- 	u32 eint_num_wakeup_reg;
- 	u32 eint_wake_mask_reg;
-+	bool eint_fixed_num;
- 	void (*set_eint_wakeup_mask)(struct samsung_pinctrl_drv_data *drvdata,
- 				     struct exynos_irq_chip *irq_chip);
- };
-@@ -728,8 +729,10 @@ __init int exynos_eint_wkup_init(struct samsung_pinctrl_drv_data *d)
- 			return -ENXIO;
- 		}
+@@ -423,6 +423,14 @@ static int gs101_wkup_irq_set_wake(struct irq_data *irqd, unsigned int on)
+ 	wakeup_reg = bit / BITS_PER_U32;
+ 	shift = bit - (wakeup_reg * BITS_PER_U32);
  
--		bank->eint_num = eint_num;
--		eint_num = eint_num + bank->nr_pins;
-+		if (!irq_chip->eint_fixed_num) {
-+			bank->eint_num = eint_num;
-+			eint_num = eint_num + bank->nr_pins;
-+		}
- 
- 		if (!fwnode_property_present(bank->fwnode, "interrupts")) {
- 			bank->eint_type = EINT_TYPE_WKUP_MUX;
-diff --git a/drivers/pinctrl/samsung/pinctrl-samsung.c b/drivers/pinctrl/samsung/pinctrl-samsung.c
-index 0094b7350b98..05d7abd75af2 100644
---- a/drivers/pinctrl/samsung/pinctrl-samsung.c
-+++ b/drivers/pinctrl/samsung/pinctrl-samsung.c
-@@ -1165,6 +1165,7 @@ samsung_pinctrl_get_soc_data(struct samsung_pinctrl_drv_data *d,
- 		bank->eint_type = bdata->eint_type;
- 		bank->eint_mask = bdata->eint_mask;
- 		bank->eint_offset = bdata->eint_offset;
-+		bank->eint_num = bdata->eint_num;
- 		bank->eint_con_offset = bdata->eint_con_offset;
- 		bank->eint_mask_offset = bdata->eint_mask_offset;
- 		bank->eint_pend_offset = bdata->eint_pend_offset;
-diff --git a/drivers/pinctrl/samsung/pinctrl-samsung.h b/drivers/pinctrl/samsung/pinctrl-samsung.h
-index 5390c6d1d7a5..0a8c51c3ff8f 100644
---- a/drivers/pinctrl/samsung/pinctrl-samsung.h
-+++ b/drivers/pinctrl/samsung/pinctrl-samsung.h
-@@ -141,7 +141,7 @@ struct samsung_pin_bank_type {
-  * @eint_type: type of the external interrupt supported by the bank.
-  * @eint_mask: bit mask of pins which support EINT function.
-  * @eint_offset: SoC-specific EINT register or interrupt offset of bank.
-- * @eint_num: total number of eint pins.
-+ * @eint_num: number of the first wakeup interrupt of the bank.
-  * @eint_con_offset: ExynosAuto SoC-specific EINT control register offset of bank.
-  * @eint_mask_offset: ExynosAuto SoC-specific EINT mask register offset of bank.
-  * @eint_pend_offset: ExynosAuto SoC-specific EINT pend register offset of bank.
-@@ -176,7 +176,7 @@ struct samsung_pin_bank_data {
-  * @eint_type: type of the external interrupt supported by the bank.
-  * @eint_mask: bit mask of pins which support EINT function.
-  * @eint_offset: SoC-specific EINT register or interrupt offset of bank.
-- * @eint_num: total number of eint pins.
-+ * @eint_num: number of the first wakeup interrupt of the bank.
-  * @eint_con_offset: ExynosAuto SoC-specific EINT register or interrupt offset of bank.
-  * @eint_mask_offset: ExynosAuto SoC-specific EINT mask register offset of bank.
-  * @eint_pend_offset: ExynosAuto SoC-specific EINT pend register offset of bank.
++	/* EINTs past the mask registers cannot be gated, but still wake */
++	if (wakeup_reg >= ARRAY_SIZE(eint_wake_mask_values)) {
++		dev_warn_once(d->dev,
++			      "%s: EINT %u has no wakeup mask bit\n",
++			      bank->name, bit);
++		return 0;
++	}
++
+ 	if (!on)
+ 		eint_wake_mask_values[wakeup_reg] |= BIT_U32(shift);
+ 	else
 -- 
 2.98.0
 
