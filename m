@@ -1,63 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798308561;
-	b=1lmoOCClDQNZFquaEv2Or5tvgmeELZNQhiofDjKADVTXs08XnhPLu7a56WQr1UbAOJW6
-	 UF8UHLs+2NwTAcQ1iLX0+XGfm0cYrY9+3IeVcJ1iUaG0yULOV4G5IV5h0TDqLYJ7/bZgQ
-	 /T5/Zh1+diGmikb5lBzUdaBS0m9N+3O4d3jywa1YRb4qn07HnyZdch0zN/wM+U293wjE3
-	 LbQ+iJc++PKn3jqfS/0RdZ0UgIHA7963bMjMFvbdmYAD3afd9z3re6aklWxwMNBCLOAPT
-	 OTK53AgniMD6hg+NrgudDAQTFA61/mi3mmWlXaLvL60eWOroxo4IxNMT91F70T6LfwA==
+	t=1798308621;
+	b=m0q8IwZ1pzkqdFmkMO1LIec4VmrbrFCi0kK+09pRyo0plsf+1uNKlQoqX4NL+BEvZqcN
+	 sVaUyO/axJFQiPZowsdOuJr8OrjwEhAOYGJyN+D+GzUdY+jwZlWEmUnVv7m6YUagsPH3g
+	 50uYkJKcrCxC90hgPP20M+Vz+GzDanUuxB8SNZFdsDseyyRPBzNfDQ4TMXysNh3eYrkAZ
+	 Y2abysMdL7mV+Duw0Fe6L7dkaj7xdcOQa+mN9TCuVQXi9c5gaZlItqktard+I9GAFwU9r
+	 7IeGFNriRSoiVT5tP7gG6WgeOnntMGv7pCqR7XUoVD4Y0I2BxEM8KZoqcRB8aJS/W7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798308561;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798308621;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
 	 References:Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=tpTi6NcIiGiKjvDOXmI0zoXq3t4ePlOm2q/wR5zTtmU=;
-	b=XIBkqdVwbpV0OMgTMMvpWP6Frc/v+31YZQHDZKfOUyjrYbiktuYfXlUIzbVVX9cjxm43
-	 dXGlg30fVfAUHL3NHoEMzU18+7TOM0yes/cpkbetHtNjYxTZE3boflRJJKcDh1JwjlTW3
-	 8EcBwTgcYXRreBUEhi8iUK/T1MUadUB1kvCbotU4gLNpFb8awDw5AEFvni18BPK6RhP1Z
-	 yPavasxr0D4pb0c71VjfDrJkTYd8OQXhy8Neegznhmx9V4uNGpFPm5ilBC2wiU/mzjMqa
-	 DniSeMFoJPlxm8Ap/DPzhH3OdDfhv8dRrmsMC+8A/et0DhKVwk98Hw2hDkNMs7EuvFQ==
+	bh=jdMrnHsreztcKvcH/LLSUmaXAx4vYkHdTlbBGYV9w2A=;
+	b=KtauENm+zM62Tb6AY5Z3sbgb/XCRHJ/qoyzTyfyNE+m6F700VA7Y3885dhS1sHkkFs5b
+	 Soe7XFT4/vkXr42I963ZybyCxOK4DkZ+Ame3+pGCuKEaULPGJ9Lswb838CcIewfq7HvyK
+	 14TLy2QT4ftrwSaWDL3G3EpWps8dydL8jy+NKuzqXtpCdhScH9ZrIoNlozI+gyEmTNSgg
+	 h9YAsg7MKTyisQGk/DZ8ThqY8moWNXq3t1wd7K2I5X12QqS5Ul51dx79g8qw8IInNXoHQ
+	 p8mYR1JS+J7SYegjmokoW1KBQAgMhfL0HoqFSjV9qFpH4q10hlb1x32XB0VBE2UbEjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hYwploux;
-	arc=none smtp.remote-ip=95.215.58.108
-Received: from out-108.mta1.migadu.com (out-108.mta1.migadu.com [95.215.58.108])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MaEePSrL;
+	arc=none smtp.remote-ip=95.215.58.113
+Received: from out-113.mta1.migadu.com (out-113.mta1.migadu.com [95.215.58.113])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C639B606A31F
-	for <linux-gpio@vger.kernel.org>; Sat, 26 Dec 2026 18:09:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C639B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C44E606A31F
+	for <linux-gpio@vger.kernel.org>; Sat, 26 Dec 2026 18:10:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C44E606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hYwploux
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MaEePSrL
 X-Envelope-To: linux-gpio@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=ZQstxr0rpx10JB7rU5E5pg0TXLzMan5eeoHUXziQOvs=;
+DKIM-Signature: a=rsa-sha256; bh=UkxACvoLHrqnSenns5HxBma6gKGrq9IcQLfZnrz5UUg=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798308558; v=1; x=1798913358;
- b=hYwplouxA1TbOvck0mQGWiJx7L5m3g8Y9qakf4M3vAyLiB4mYODc7YpleUKaamaxXvhLe2uT
- vdNHbOLgN+X9OxHnO4H7FISDEQx8cAtQ6WyizUdx1KpNGWHtzgwbIMenyvxLQzM1OZuUhATW+jB
- 0CBkUtUsLNGHwrUn663wG36g=
+ t=1798308618; v=1; x=1798913418;
+ b=MaEePSrLirTbeIfKylBimufat5ijxbUwMhokLSkd0miBIQtWoW56WeDqE8Lu2EZJWhxTpf4N
+ KZ6jxBdQogpCQ761Y93CVqlqqWvTEGtSI2Gx9mW+lxlFDOnAcZWOPaf1uZ0Zr6a3unUnaRxFhdx
+ 0lFnGdnH0yc5fsqg5p6YI6CU=
 X-Envelope-To: linux-gpio@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 7065284d9d42b359;
-	Sat, 26 Dec 2026 18:09:18 +0000
-X-Mizu-Trace-ID: 7065284d9d42b359
+Received: by smtp.migadu.com with ESMTPS id 9a6ff0a51718e8e2;
+	Sat, 26 Dec 2026 18:10:17 +0000
+X-Mizu-Trace-ID: 9a6ff0a51718e8e2
 X-Migadu-Flow: FLOW_OUT
-Date: Sat, 26 Dec 2026 19:09:17 +0100
+Date: Sat, 26 Dec 2026 19:10:12 +0100
 From: Luka Gejak <luka.gejak@linux.dev>
 To: sashiko-reviews@lists.linux.dev, sashiko-bot@kernel.org,
  Trijal Saha <trijalsaha2012@gmail.com>
 CC: devicetree@vger.kernel.org, linux-gpio@vger.kernel.org, robh@kernel.org,
  conor+dt@kernel.org
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_3/5=5D_pinctrl=3A_samsung=3A_Allow_?=
- =?US-ASCII?Q?banks_with_fixed_wakeup_interrupt_numbers?=
-In-Reply-To: <sashiko-outbox-289112@kernel.org>
-References: <20261226165841.95848-1-trijalsaha2012@gmail.com> <20261226165841.95848-4-trijalsaha2012@gmail.com> <sashiko-outbox-289112@kernel.org>
-Message-ID: <9D291808-5BFF-40F7-8C9D-09A878B72E24@linux.dev>
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_5/5=5D_pinctrl=3A_samsung=3A_A?=
+ =?US-ASCII?Q?dd_zumapro_SoC_pinctrl_configuration?=
+In-Reply-To: <sashiko-outbox-289115@kernel.org>
+References: <20261226165841.95848-1-trijalsaha2012@gmail.com> <20261226165841.95848-6-trijalsaha2012@gmail.com> <sashiko-outbox-289115@kernel.org>
+Message-ID: <913799B8-953D-4C38-8476-6C1016CECB98@linux.dev>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -71,66 +71,122 @@ Content-Type: text/plain;
  charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-On December 26, 2026 6:08:24 PM GMT+01:00, sashiko-bot@kernel.org wrote:
+On December 26, 2026 6:14:22 PM GMT+01:00, sashiko-bot@kernel.org wrote:
 >Thank you for your contribution! Sashiko AI review found 1 potential
 >issue to consider:
->- [Low] pinctrl: samsung: unnecessary eint_fixed_num flag retains global
->  eint_num
+>- [High] pinctrl: samsung: active dev_pm_ops alongside syscore_pm breaks
+>  sleep/resume
 >--
 >
->commit a4e91ad39e786d08b567cb693499cc217b7047a5
+>commit d8e9fcc25c0c6df24c45406df43414eba97bc33b
 >Author: Trijal Saha <trijalsaha2012@gmail.com>
 >
->pinctrl: samsung: Allow banks with fixed wakeup interrupt numbers
+>pinctrl: samsung: Add zumapro SoC pinctrl configuration
 >
->This commit adds an eint_fixed_num flag to struct exynos_irq_chip so
->wakeup interrupt numbers can be taken from bank data instead of the
->global eint_num counter, and copies eint_num from samsung_pin_bank_data
->into samsung_pin_bank.
+>This commit adds pinctrl bank tables and wakeup IRQ chip configuration for
+>the Google Tensor G4 (zumapro) SoC, along with optional syscore callbacks
+>to save and restore bank registers around the noirq sleep phase.
 >
->> diff --git a/drivers/pinctrl/samsung/pinctrl-exynos.c
->b/drivers/pinctrl/samsung/pinctrl-exynos.c
->> index 6b8ee7c3905d0..5e75564861f49 100644
->> --- a/drivers/pinctrl/samsung/pinctrl-exynos.c
->> +++ b/drivers/pinctrl/samsung/pinctrl-exynos.c
->> @@ -41,6 +41,7 @@ struct exynos_irq_chip {
->>  	u32 eint_pend;
->>  	u32 eint_num_wakeup_reg;
->>  	u32 eint_wake_mask_reg;
->> +	bool eint_fixed_num;
->>  	void (*set_eint_wakeup_mask)(struct samsung_pinctrl_drv_data *drvdata,
->>  				     struct exynos_irq_chip *irq_chip);
->>  };
->> @@ -728,8 +729,10 @@ __init int exynos_eint_wkup_init(struct
->samsung_pinctrl_drv_data *d)
->>  			return -ENXIO;
->>  		}
+>> diff --git a/drivers/pinctrl/samsung/pinctrl-samsung.c
+>b/drivers/pinctrl/samsung/pinctrl-samsung.c
+>> index 05d7abd75af27..6124fa184530a 100644
+>> --- a/drivers/pinctrl/samsung/pinctrl-samsung.c
+>> +++ b/drivers/pinctrl/samsung/pinctrl-samsung.c
+>
+>[ ... ]
+>
+>> @@ -1256,6 +1261,12 @@ static int samsung_pinctrl_probe(struct
+>platform_device *pdev)
 >>  
->> -		bank->eint_num = eint_num;
->> -		eint_num = eint_num + bank->nr_pins;
->> +		if (!irq_chip->eint_fixed_num) {
->> +			bank->eint_num = eint_num;
->> +			eint_num = eint_num + bank->nr_pins;
->> +		}
+>>  	platform_set_drvdata(pdev, drvdata);
 >>  
->>  		if (!fwnode_property_present(bank->fwnode, "interrupts")) {
->>  			bank->eint_type = EINT_TYPE_WKUP_MUX;
+>> +	if (of_data->syscore_pm) {
+>> +		drvdata->syscore.ops = &samsung_pinctrl_syscore_ops;
+>> +		drvdata->syscore.data = drvdata;
+>> +		register_syscore(&drvdata->syscore);
+>> +	}
+>> +
+>>  	return 0;
+>>  
+>>  err_unregister:
+>> @@ -1276,6 +1287,8 @@ static int __maybe_unused
+>samsung_pinctrl_suspend(struct device *dev)
+>>  	struct samsung_pin_bank *bank;
+>>  	int i;
+>>  
+>> +	drvdata->syscore_resumed = false;
+>> +
+>>  	for (i = 0; i < drvdata->nr_banks; i++) {
+>>  		bank = &drvdata->pin_banks[i];
+>>  		const void __iomem *reg = bank->pctl_base + bank->pctl_offset;
+>> @@ -1331,6 +1344,9 @@ static int __maybe_unused
+>samsung_pinctrl_resume(struct device *dev)
+>>  	struct samsung_pin_bank *bank;
+>>  	int i;
+>>  
+>> +	if (drvdata->syscore_resumed)
+>> +		return 0;
+>> +
+>>  	for (i = 0; i < drvdata->nr_banks; i++) {
+>>  		bank = &drvdata->pin_banks[i];
+>>  		if (drvdata->resume)
+>> @@ -1374,6 +1390,30 @@ static int __maybe_unused
+>samsung_pinctrl_resume(struct device *dev)
+>>  	return 0;
+>>  }
+>>  
+>> +/*
+>> + * For firmware that resets the banks in system sleep. This runs after
+>the noirq
+>> + * callbacks of the consumers in suspend, and before them in resume.
+>> + */
+>> +static int samsung_pinctrl_syscore_suspend(void *data)
+>> +{
+>> +	struct samsung_pinctrl_drv_data *drvdata = data;
+>> +
+>> +	return samsung_pinctrl_suspend(drvdata->dev);
+>> +}
+>> +
+>> +static void samsung_pinctrl_syscore_resume(void *data)
+>> +{
+>> +	struct samsung_pinctrl_drv_data *drvdata = data;
+>> +
+>> +	samsung_pinctrl_resume(drvdata->dev);
+>> +	drvdata->syscore_resumed = true;
+>> +}
 >
->[Severity: Low]
->Does struct exynos_irq_chip need the eint_fixed_num flag instead of
->converting gs101 to fixed bank->eint_num values?
+>[Severity: High]
+>Should the dev_pm_ops suspend_late and resume_early callbacks be skipped
+>when syscore_pm is enabled?
 >
->gs101_wkup_irq_set_wake() is the only reader of bank->eint_num, and
->gs101 is the only existing user (12 wakeup banks across gs101_pin_alive
->and gs101_pin_far_alive).
+>Because samsung_pinctrl_pm_ops still wires samsung_pinctrl_suspend() and
+>samsung_pinctrl_resume(), zumapro runs samsung_pinctrl_suspend() both in
+>dpm_suspend_late() (before consumer suspend_noirq()) and again in
+>syscore_suspend().
 >
->Keeping the global eint_num counter maintains two numbering paths and
->leaves gs101 sensitive to probe order, where probing far_alive before
->alive selects the wrong PMU wakeup mask bits.
+>On s2idle, syscore callbacks do not run and drvdata->syscore_resumed stays
+>false.  dpm_resume_early() then runs samsung_pinctrl_resume() after
+>consumer resume_noirq() and overwrites consumer pin and EINT state with
+>the
+>stale dpm_suspend_late() snapshot.
 >
->Populating eint_num on those 12 gs101 banks would remove both
->eint_fixed_num and the global eint_num counter.
+>The early dpm_suspend_late() pass also calls gs101_pinctrl_suspend()
+>before
+>consumer suspend_noirq() arms wakeup interrupts, prematurely switching
+>wakeup EINT filters to analog and writing a stale wakeup mask.
+>
+>On suspend-to-RAM, samsung_pinctrl_suspend() runs twice while
+>syscore_resumed skips the second resume.  That calls
+>exynos_retention_enable() twice per wakeup controller for one disable,
+>leaking exynos_shared_retention_refcnt and duplicating register saves.
+>
+>Skipping the dev_pm_ops suspend_late and resume_early paths when
+>syscore_pm
+>is set would avoid both issues.
 >
 >-- 
 
-I see. We will do this in v2.
+Will do in v2, alongside any additional comments from maintainers.
+
+Best regards,
+Luka Gejak
