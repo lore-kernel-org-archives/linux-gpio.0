@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798343766;
-	b=nLxXgz9fPTAUrldvRcBXBIqDkFKd2kDzu3RUOzSBMKIanYaKDpOtC36VyD5NtQJRY2v/
-	 9SWqReGHBSse2E01sm0PTZ87NgxM5NfpTVg8qdYPRkoXN2gUm4O/+8op0d3tKB4ttqxjc
-	 hWd8nJ16eXf1U1n2lS3pcpJZLQY2pQ96ez4dvgxMpz9A7BzCXFkGbnAOyWyt4233w4XcP
-	 09hw2zCaPCNr+KE37NNdcT99AS5wGaRKSHSl7VooZK+xrQJyLjhCXl08AXrsI5DxPAE2k
-	 bQ3+COFTUdSNAntgtR5TJI35Mwas7Kfuu010lGjCyo4mqREIpuhSSgnb4mQwUVsfmLg==
+	t=1798343768;
+	b=JTx5n+xMCeBuKZKveeuX0tkQ/XnqLlgnNhZ0hgZyVBecyE1+JQZjkdq5Fl3Ew9YTSlxY
+	 t2e6clPCqdZweS48hsd9H3CBxFMmj0mC3y5pJqfyTjZBoILX7h/1DdL5+0AnsUF/V1+nL
+	 sFpe9gEmDi9DcaJ0OA7ofAZKy+jPW3HB2q4Uof6S6OshSGICPRCSVdh7C95fjxVDTBVPO
+	 ezgdsUyP2dgyVhVDL78noUqr7qjfqYo4NktPHZXEz+1zhoyvnYuAKCS9R2mv53qXxTh5W
+	 9OqvY1pa6KSHSsmq2QaRfOZetw6TfH7ASkjdJXBABFeag7IApLPZEnJBoK/JK2eB7ZA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798343766;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798343768;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4c3AjXzWDP5p6bOWLiQhVK64Twwh90G13n5LnytGKZE=;
-	b=EoDFVY/gVi4T4j7zeTRBdfUW6AEGbIMpJh7UhyY61tUbObzPdfFKs76gkdgweQ3DRL3K
-	 msoiZzXzu0MqBH5oe/p/cbuaXa9Dk1E3AqMVWlT56sWpPRsyCAIaJVVp5rJi6mpsGbYJJ
-	 BrYFddhZFtkEb5abIdB2ev3f6/aB6JmRRobC4eSZFgk1XsZD9fbMdGlYeJmuzPWl9Hlzs
-	 Ic2JoV90pWWKbTY/MQVx0JcJ6BwoeXhHrPdYSakDYW0ekT2UpTlMeJROC7EyKuk0F+KIe
-	 WjC+q2ZE5f5JbZUf5d/fom5dT5COCosLn9MSTs4kAeO1oLcO6a936AkwAFU7D7ii20Q==
+	bh=TTZG1t01x7bjaLJHxUmbNEHn2wQDB0qA7HQ99Z2R5a4=;
+	b=nWrYOKLSWdxJl13GVOj1XYkIQ6O+g2+NBNkSbpzd1F3Q9EtEuJRBp2hbANUMb/4hQITs
+	 dTVtCHqjfXy7dElnGSRT91cCER0xsqctsQoRigYoHORDUFD/KnJnjoM0B8Cmm61daP0FQ
+	 nt0rTu+DoLQvQHETdXv0Kh+YRQfcrQxx6VoC5FESis4/YO120w3UqSKxMOe4dzFngiDZe
+	 3kh5wnPov2a4VijR7KJGVH3/etUUw2Valw0okRP6DZzPQnFt2iW4XVGA7BTN/pM/TXYb3
+	 k+9e4rXqcnn2Sxd1hBI5A+npoJw21cvg8tOMQ2s20l3Y8RCk3uShiVCNPQD9TGqgB8Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I6DNimkx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iLMHuaAx;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B032606A31F;
-	Sun, 27 Dec 2026 03:56:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 562F060A382A;
+	Sun, 27 Dec 2026 03:56:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I6DNimkx
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iLMHuaAx
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798343760;
-	b=UOvBCmIEcXNIcWph2kLGym36DuXX9/YZz40RvqiAf9AJLacfNp5S2A26pRYjsXfoX4HI
-	 EG2DJ5nT5ydF/rkVuyE2K7dyrSKIQLpTp8gqJaKU3TqgUNVJGm4NYPg/+hSEJuD1thOFV
-	 TqMfoDAMD+hBQDK4DU6ccWCQNUBW1I3QsdTT/HDlC2fY43QBPT/uR4WKDIdM1ntw4f0N/
-	 sYBXdAM+UxRSOL6CMo284gAo7YUtcmcAmw2vNXZhlWEHFEKKW9eYmDCYOsdhD/mH+XVKb
-	 SnpUFE13f4tYtB/LAXkNm3UQ2XgMr2+EJbrMT55SJHLUR+LXpfzYXmIGMDe74cjl5fw==
+	t=1798343767;
+	b=sORIiKt9XF0f+N4PB2Biip0HncZ6JaD1Q7Dan+6uF6TS0NWMWTiXPOg9UB+8beVweV4h
+	 AQisEw2e/EaTfqEB4noWR8TGcwDRurS5dlsu/fAQAzxtMgJwZfnkBRHFMSGiAz+7eZDyf
+	 QGCeEyPutcxS90L6mDcF6iDQ4eFuK69AZk36GvzDyDFGvLKM/2p1OCw6s1bbIv/i2Wm8r
+	 VCfN+tVDayW0kLIvMaof8DXBssnGjqVj0xMa+iDgm81BCD80VrukJv5Fkst9Fr8rqbmpb
+	 +K39DGjole7utxMs8lp3znilL97YKFUUZNM/DhcZ2CG4oFIUG23kR1ZrGmPU7A7O3lg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798343760;
+	c=relaxed/relaxed; t=1798343767;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4c3AjXzWDP5p6bOWLiQhVK64Twwh90G13n5LnytGKZE=;
-	b=TWynAaYXDiMWutWrG0cI+jKyP+c6Wndz9ImYEFsdiJZRTNij1SWUWtdZza5bh/iixS47
-	 Wjs2/UEWThKsmMWN2+IznweGxBbt4OPrB23BmIAES0sdY3jryhmvBTXhvRoixkadOqPr6
-	 fnX78Vl879o8cAlj94M6L7so05xgT8HEVzjjkFsbZobIuBlQHQp6nh56TL3nySYc5WFi+
-	 29syDu+XqeXuGMiapT5edataNF2AVdfVLy0npV988MUawn5a4EMf9RHPM+adkZ4cW1NE6
-	 XDKlzfK99b8BPcLzKJ84PtalsHiJJAMa8orcD23+Po7rkvienOujUF85fj62E/aPr8A==
+	bh=TTZG1t01x7bjaLJHxUmbNEHn2wQDB0qA7HQ99Z2R5a4=;
+	b=VTrTeh0+5KPc1zF+H7e0FNcTQ/+/EoWERLYnAY2uZNxp245dSOYzZ6yotNVaGLj9aVos
+	 XeN6wvfn2Zov7hrup1CFwRbfKY2ESO0FkOMtjE75fCOFc4ZNQ2hM37vBe3AnibwbNdrHA
+	 Cy4xWuBOw8wahGa3vNM4uyPN5oFeQo/r+wCtoT2ypaikG4KQJ1f1mvVf6pBoLnvaxhlq2
+	 M8SZmzadWk/iudxmiHAFtvkBo6glv9aBUhGp7tuZtpSHHsup0PeTSJA3h8yGb4Qf4To7R
+	 p1ChZi3E66CLu29cib58zdD9tjPUCPLmj+l8p9thDVXzWH4/pQlEdZfo2rxYD/izT6A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 64E081F000DC;
-	Sun, 27 Dec 2026 03:55:59 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 52B6F1F00AF5;
+	Sun, 27 Dec 2026 03:56:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798343760;
-	bh=4c3AjXzWDP5p6bOWLiQhVK64Twwh90G13n5LnytGKZE=;
+	s=k20260515; t=1798343767;
+	bh=TTZG1t01x7bjaLJHxUmbNEHn2wQDB0qA7HQ99Z2R5a4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=I6DNimkxXn98E+Hinix555DR48vQdPqDOkXQG1xjWNuC+0eDgEzmO5G+mPMvruF40
-	 KV4+ZkhVDAabYEJNBCMJlv/qmlpX+OMGsNARzimdaM8stJ3WCqKG6XaofMvVnqWquL
-	 WmoiGxpf97v97/FcwoavxPLu2y5h7tzMU/o9LRCN4Upt5h1bPQQMnTRilhp7/IwiG0
-	 lIku72eY1GGPLrQaP6b1fg/U8Fw4vd4fqDR1vJ+FnIr1vTKsVNrXl2ReiO8Jad9KST
-	 mBUiGkj+BtGwUEy7JGsrw1Q0oXdChVez2f7REnTgEsjngRJEn+jb1d8WIOumMURp3Z
-	 AkD/0HxHSjNcg==
+	b=iLMHuaAxV1x8DBdP/CTWRn4Ixmsgkoydkd6TvSIO5kStu5YaYCj/okxz8GmmAudpI
+	 69p0B76PcJh5YBXfV9n5l+MI8VtrdiDBN6Njx9DiovhbMFiAokTOcwgMWLyHp9bO9y
+	 iZpZhcZYC61dqYZP39M45o2o0q1D/Ovx2lCfZtqKkNmISUyy6zwQGSoFBk/vEKv1+m
+	 wxxG1G6F3+WJXQg7WV3Cqx0vBMOEASKhJfEGy/doO3G/KSF5ypPqHnO7GOKCW120SM
+	 G1mQGeQBqozhwTYiGFCSVbBilMcWb542Fg32KWHKea0t8Sx6KwQmVlNTrQcrFynQxA
+	 COZu36MeQmwhg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E6DFD57EFF;
-	Sun, 27 Dec 2026 03:55:58 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 1934D57F21;
+	Sun, 27 Dec 2026 03:56:01 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sun, 27 Dec 2026 05:55:05 +0200
-Subject: [PATCH RFC 01/48] dt-bindings: spmi: Allow several user IDs per
- device
+Date: Sun, 27 Dec 2026 05:55:13 +0200
+Subject: [PATCH RFC 09/48] nvmem: core: Add a way to get the device and the
+ offset of a cell
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-b4-spmi-pmic-flat-v1-1-b3488aad9392@oss.qualcomm.com>
+Message-Id: <20261227-b4-spmi-pmic-flat-v1-9-b3488aad9392@oss.qualcomm.com>
 References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
 In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
 To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
@@ -122,16 +122,16 @@ Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
  linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
  linux-sound@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1514;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2933;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=4QP2aCnrFa4mJgWddC5iNJ5iMEaVBS2aS0EftJHCMjw=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrMIwdc0GW4iCNrlxZpnRnxV7fmHdrJGDp/0aJO
- I12LT7f2vaJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazCMHQAKCRCLPIo+Aiko
- 1ZnpCACTG2Zyens92GJ/6wwTJVK8WGxxLH9h8cWmygKP6BBfUKP7o/67CQvJZzzg9l92fcLYph6
- Mvnss3ulQrnPHtCiV5h/y6y/866Pl2giZ/pkM4t4r9H6d/rLme5RPscojEoY6l2QheWpAM1toBn
- ihmyiunk3abnqu1vdWFeV6ashTdFeZNNNNeeohho92EGUhz6S6IS6qmv4JqLreqjW0z0IuHbjDb
- 1mMz5RvOa6e6QPUqR51P97232lmZy/ncEbLXqZtTJGeEfxBqKfvbEgYRCHhNHYpImz3IguB8dcu
- UD2AqKS42pnNu0sCkFE/G1LTyY7tHooILqHMOChkVOxdS9Sl
+ bh=Q3Ab94sm7JudQnU12n3cTOGV5GdxEx3bsPt83zM/PrU=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrMIwkUI3wpF2jH2Zqnuxw1owWzRSqtgF8U47z9
+ XaYyUL29XOJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazCMJAAKCRCLPIo+Aiko
+ 1RqZB/9WcHS/I3A3WPmzvRckSr7JkU7b47a4DtEHGFGxIqdGBODAA2msyGNJt6vWTyfpAfa6Ex9
+ evAp2fp9NV7C+82innYb6O+l2adaRCpsZTQLH0XQsYiFpUi2flzrq8W61F9fzRqhJqZ6GCra1vF
+ ImhwEalwPSYXUWKAcH+VHkHu319qVnlbNGlMrsEPxNrDYn1KLszLnAWLoO4PGlw7UWE1r7Wx5mI
+ W1yIfy7JZdv8GmdZUy1pOb8mV+v9JW222i9rIfGuHKLePtNepQ1u7rpeu0XgItP5iUypEj++wcp
+ ou3+MO55OHAS4CMlLlBIxnZQBOIROhFUIY0ShuelO9lY7sMT
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -142,48 +142,80 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-A single SPMI device can respond to several user IDs. It is common for
-Qualcomm PMICs, which split their peripherals between two of them. The
-schema permits just one reg entry, forcing such a PMIC to be described
-as two unrelated devices.
+A cell can only be written as a whole. This doesn't work for the cells
+which are shared with the hardware or the firmware: updating a single byte
+requires rewriting all other bytes, overwriting the changes made by the
+other side in the meantime. For example, the Qualcomm LPG driver uses a
+block of the PMIC memory, which also contains the counters updated by the
+PMIC.
 
-Allow listing all user IDs used by the device.
+The functions reading and writing a part of the NVMEM device already exist,
+but the consumer of a cell has no way to use them, since it knows neither
+the device nor the location of the cell.
+
+Add a function returning both of them.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- Documentation/devicetree/bindings/spmi/spmi.yaml | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+ drivers/nvmem/core.c           | 19 +++++++++++++++++++
+ include/linux/nvmem-consumer.h |  7 +++++++
+ 2 files changed, 26 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/spmi/spmi.yaml b/Documentation/devicetree/bindings/spmi/spmi.yaml
-index c1b06fa5c631..d65e74f79eb9 100644
---- a/Documentation/devicetree/bindings/spmi/spmi.yaml
-+++ b/Documentation/devicetree/bindings/spmi/spmi.yaml
-@@ -37,15 +37,17 @@ patternProperties:
+diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
+index 0da4c509ad40..acd7dcf0e5c3 100644
+--- a/drivers/nvmem/core.c
++++ b/drivers/nvmem/core.c
+@@ -2283,6 +2283,25 @@ size_t nvmem_dev_size(struct nvmem_device *nvmem)
+ }
+ EXPORT_SYMBOL_GPL(nvmem_dev_size);
  
-     properties:
-       reg:
-+        minItems: 1
-+        maxItems: 16
-+        description: one entry per user ID the device responds to
-         items:
--          - minItems: 1
--            items:
--              - minimum: 0
--                maximum: 0xf
--              - enum: [ 0 ]
--                description:
--                  0 means user ID address. 1 is reserved for group ID
--                  address.
-+          items:
-+            - minimum: 0
-+              maximum: 0xf
-+            - enum: [ 0 ]
-+              description:
-+                0 means user ID address. 1 is reserved for group ID
-+                address.
++/**
++ * nvmem_cell_device() - Get the nvmem device and the location of a given cell.
++ *
++ * @cell: nvmem cell.
++ * @offset: returned offset of the cell in the nvmem device.
++ *
++ * The device can be used with nvmem_device_read() and nvmem_device_write() to
++ * access a part of the cell. It is valid until the cell is put.
++ *
++ * Return: nvmem device containing the cell.
++ */
++struct nvmem_device *nvmem_cell_device(struct nvmem_cell *cell, unsigned int *offset)
++{
++	*offset = cell->entry->offset;
++
++	return cell->entry->nvmem;
++}
++EXPORT_SYMBOL_GPL(nvmem_cell_device);
++
+ static int __init nvmem_init(void)
+ {
+ 	int ret;
+diff --git a/include/linux/nvmem-consumer.h b/include/linux/nvmem-consumer.h
+index 5315bd862f5f..c4d3d737823d 100644
+--- a/include/linux/nvmem-consumer.h
++++ b/include/linux/nvmem-consumer.h
+@@ -57,6 +57,7 @@ void nvmem_cell_put(struct nvmem_cell *cell);
+ void devm_nvmem_cell_put(struct device *dev, struct nvmem_cell *cell);
+ void *nvmem_cell_read(struct nvmem_cell *cell, size_t *len);
+ int nvmem_cell_write(struct nvmem_cell *cell, void *buf, size_t len);
++struct nvmem_device *nvmem_cell_device(struct nvmem_cell *cell, unsigned int *offset);
+ int nvmem_cell_read_u8(struct device *dev, const char *cell_id, u8 *val);
+ int nvmem_cell_read_u16(struct device *dev, const char *cell_id, u16 *val);
+ int nvmem_cell_read_u32(struct device *dev, const char *cell_id, u32 *val);
+@@ -129,6 +130,12 @@ static inline int nvmem_cell_write(struct nvmem_cell *cell,
+ 	return -EOPNOTSUPP;
+ }
  
-     required:
-       - reg
++static inline struct nvmem_device *nvmem_cell_device(struct nvmem_cell *cell,
++						     unsigned int *offset)
++{
++	return ERR_PTR(-EOPNOTSUPP);
++}
++
+ static inline int nvmem_cell_read_u8(struct device *dev,
+ 				     const char *cell_id, u8 *val)
+ {
 
 -- 
 2.47.3
