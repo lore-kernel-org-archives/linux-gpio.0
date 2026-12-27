@@ -1,78 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.119.170.32
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798367822;
-	b=qGG+s31/Wr6nfIwRV4C/IgeHFgj5NGfdaIrp0gtAgfBYRHH9dnvnY896/6dYiOjuLIi3
-	 xer2Ygr/W246Webm6t3SCK9DuEEPCnrKKC0h2t6F+8mS8OzsLXrfIIvyH+5QkYOW9PzVz
-	 GIynuUCVTdfrPm3akNgQqB8VR8Cu8cWETUStC5/QkDAUN0b66B9oTTXPM5LDN/N+j+zzX
-	 3n6azNYlBq4kOqZ1B01bj3YmEDiaTPS2yZf1yhTM9bBavc8cb7OzhERpBILRg/yQXuC3f
-	 Vj3p7v0FxGF7zrCB4ljTZUuJ2lLPEzNBbUt0SPRMXRruNZvQPMdlojkCQ5vOkGzRUMw==
+	t=1798380058;
+	b=xEXB5cmwRIljoDu7TEtG3m7hzMdy3yBOU9pJhBgrrMu+S6rzun9rKUd04IZsSnOjcUsP
+	 VItpLBPdNeew6L81yMvYZ2oZuXMCaZo+GSW72LEj5Hp16t8CfAJSgIJnCko+soyrOLZ37
+	 M9bb926mR+TFyyq8lvtspZaGJcgUVXld247RnJ/7UgsEFpyoNQ+wxzt7y01TetTQ0WLJY
+	 JzjcVBz0VtUQJOOjxoLPgPuOG58cfc5GNOyBd452XvZn8XLwLdEJBMikpaAEoX4wCA4nE
+	 KIIPG8nmRIQ101IiRdjCCb+UV3Xm9E+opDIuOrutQncmTNn73G6KYdQi2QHSRoelidQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798367822;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:CC:Subject:In-Reply-To:
-	 References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=llL4iDvc1lsJ9LzoymoxyPcIcdfew5uFFBHxoegj9W0=;
-	b=ZNDRdKnWjhY/t3sAo/725x1Hw2vV2xIuI/HnrP+bqAkkkAfslPO3tWwv4XfquSGoxUZE
-	 jtAqp/3xWqnza/O6Bk9vmKWDI9VfMQRN5alRxtZdpDG3Y0kgtnsvqyr/KsR0b3FTDJx+N
-	 88eISs3oG++F12alJtuO2bDdPMIvom9ax81kfmWEIjshR2AwqSQKiA31Qn1TA+EXabeax
-	 N2cWI3QNsa9BR1yKRTDr36OJspOav1SXAEs8Kd3jOtCZpF+5OFesSrGUCIYsHFjuz1ckL
-	 uRYQbFIStTgSzcMF+ZNO8xnkwD73ZT+Xk/d4lNPbWAEySjlQcSkDNwdAYVxK5gWQZoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798380058;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=8wOIZXIP8Voh9AYre79dWSUs57ZDjcVoGhjksbHQZWw=;
+	b=ajg7w2eKkOuz46ezbuuo9RBqhMcpC+Mx6UGiead7awFunZBKwQHlF5wjlZdZF70AhIIR
+	 i+8oUDTaW73MYOAIAb/yHNLYKmgyLu5/rW1OrnkDA6zbZmudX332XK3hQibQmLRdDx2rH
+	 72RXAgQieh331ERqUn2LFUXmwq2XKTsYmBPZnlRD1WOMqvSb/aR/6Vzji07v34Wb0SXrd
+	 EkdrPIb85J8RnMoa0En3/b35IVF83BU0CDdzEEI9aznzMS0FV20XXsV/Zon5CFgnhMV52
+	 6p9VFXPlIAiiQPSiRAf5tadO8+AHYml/e/tSaH3/lhkO17iQhYWUyIhhzV1Pnw1VvPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=crapouillou.net;
-	spf=pass smtp.mailfrom=crapouillou.net;
-	dkim=pass header.d=crapouillou.net header.i=@crapouillou.net header.a=rsa-sha256 header.s=mail header.b=nKji2R5I;
-	arc=none smtp.remote-ip=185.119.170.32
-Received: from aposti.net (aposti.net [185.119.170.32])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TOlRgOhu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ED91606A31A;
-	Sun, 27 Dec 2026 10:37:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7ED91606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=crapouillou.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=crapouillou.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97395606A337;
+	Sun, 27 Dec 2026 14:00:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=crapouillou.net header.i=@crapouillou.net header.a=rsa-sha256 header.s=mail header.b=nKji2R5I
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=crapouillou.net;
-	s=mail; t=1798367812;
-	bh=R+RaJ42CVoFTjspwCclphb7Y6u29WUHhV8MhwciW7Cg=;
-	h=Date:From:To:CC:Subject:In-Reply-To:References:From;
-	b=nKji2R5IQ6dVI+WJsXU1LHCh+oQZhhG6ZalNXTb9JsxY0ikr/5kNw09WaoD/WxXyZ
-	 9x7yjd16/3yEdxAHPWP70LauGkzGN/hKOnQwUbKrGWNlvkGcFaPm04vjZy6aJCUrxc
-	 wNTGbRx09yMAjwuOWMJhQsq8RAAvCY+r3XcscukY=
-Date: Sun, 27 Dec 2026 11:36:50 +0100
-From: Paul Cercueil <paul@crapouillou.net>
-To: =?ISO-8859-1?Q?Th=E9o_Lebrun?= <theo.lebrun@bootlin.com>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
- Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>,
- James Clark <james.clark@linaro.org>,
- Florian Fainelli <florian.fainelli@broadcom.com>,
- Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
- John Crispin <john@phrozen.org>, Jiaxun Yang <jiaxun.yang@flygoat.com>,
- Huacai Chen <chenhuacai@kernel.org>, Paolo Bonzini <pbonzini@redhat.com>,
- Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
- Linus Walleij <linusw@kernel.org>
-CC: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org,
- linux-gpio@vger.kernel.org, kvm@vger.kernel.org,
- Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
- Gregory CLEMENT <gregory.clement@bootlin.com>,
- =?ISO-8859-1?Q?Beno=EEt_Monin?= <benoit.monin@bootlin.com>,
- Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- Florian Fainelli <f.fainelli@gmail.com>
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v2_12/33=5D_irqchip/ingenic-tcu=3A_U?=
- =?US-ASCII?Q?se_a_raw_spinlock_for_the_shared_TCU_regmap?=
-In-Reply-To: <20261224-rt-mips-preempt-rt-v2-12-be8ce9341ef3@bootlin.com>
-References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com> <20261224-rt-mips-preempt-rt-v2-12-be8ce9341ef3@bootlin.com>
-Message-ID: <755A2985-31CD-4170-A054-1C2B56FC2741@crapouillou.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TOlRgOhu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E7461F00AE8;
+	Sun, 27 Dec 2026 14:00:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798380058;
+	bh=8wOIZXIP8Voh9AYre79dWSUs57ZDjcVoGhjksbHQZWw=;
+	h=From:To:Cc:Subject:Date;
+	b=TOlRgOhu5EkHV2vLdkF0mNtOtdm/CRLJqBI26+VrASOLJLbDMUcfLJcNZt2x26cX8
+	 MHk9KVdYsU7E35agrY/qeWDEPacPk7eTVU8SaBILn72gQN0XUEc0Qik1bIxFwuBNDh
+	 LycyDlhVLtvOh/oHySbLof6rk0mKWqN4lOEDOMrwEKyucwK8l9QtqPPGZGO4qOUCEg
+	 qE+fbfFafTF+03/DrDRtYGR51NsT0ZDAAkbsReT3oroaa97PMUjd9BqkfGNU7xlQ7R
+	 3XZat5zH5wzTiTu7HTsBTKzmkTwFfzr+i+cR70SWq2ACiPHwZRV8igl77ziNd2mofY
+	 qEVzJ621JYaUA==
+From: Sasha Levin <sashal@kernel.org>
+To: Linus Walleij <linusw@kernel.org>
+Cc: linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Patrice Chotard <patrice.chotard@foss.st.com>,
+	Nicolai Stange <nicstange@gmail.com>
+Subject: [PATCH] pinctrl: core: don't hold the mutex while removing the debugfs files
+Date: Sun, 27 Dec 2026 09:00:56 -0500
+Message-ID: <20261227140056.3384851-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -82,117 +58,68 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Th=C3=A9o,
+Unregistering a pin controller while one of its debugfs files is being
+read can hang both tasks forever. Everything that needs the mutex of the
+controller or the lock of its device then hangs behind them. Unbinding
+the driver, unloading it and removing the device can all trigger it:
 
-What bothers me with this approach is that it loses the atomicity of regis=
-ter accesses across the TCU drivers, which was previously guaranteed with t=
-he use of a common regmap=2E
+  INFO: task sh:402 blocked for more than 15 seconds.
+   wait_for_completion+0x1fa/0x440
+   debugfs_remove+0x51/0x70
+   pinctrl_unregister+0x66/0x4d0
+   device_release_driver_internal+0x396/0x6e0
+   unbind_store+0x152/0x180
+  INFO: task dbgread:413 blocked for more than 15 seconds.
+   __mutex_lock+0x5ea/0x1400
+   pinctrl_pins_show+0xe7/0x5e0
+   seq_read_iter+0x45d/0xb10
+   full_proxy_read+0x103/0x1a0
+  INFO: task dbgread:413 is blocked on a mutex likely owned by task sh:402.
 
-Cheers,
--Paul
+pinctrl_unregister() removes the debugfs directory with pctldev->mutex
+held, and debugfs_remove() waits for the reads that have started.
+pinctrl_pins_show() and five other show functions take the same mutex,
+so a reader that waits for it never finishes. The removal moved under
+the mutex when the mutex became per controller, and it can deadlock
+since debugfs_remove() waits for running handlers.
 
+Remove the directory without the mutex, which protects nothing there:
+device_root is set once, when the controller is enabled, and what the
+show functions use is freed only after the directory is gone.
 
-Le 24 d=C3=A9cembre 2026 19:45:42 GMT+01:00, "Th=C3=A9o Lebrun" <theo=2Ele=
-brun@bootlin=2Ecom> a =C3=A9crit :
->From: Florian Fainelli <f=2Efainelli@gmail=2Ecom>
->
->The TCU cascade reads the interrupt status and mask in hard IRQ
->context=2E The mask and acknowledge callbacks also access the same
->register map while holding the generic IRQ chip's raw spinlock=2E
->The default MMIO regmap spinlock can sleep on PREEMPT_RT=2E
->
->The TCU interrupt controller runs before the clock and timer drivers=2E
->Create the map here with use_raw_spinlock and register it with syscon=2E
->All TCU users then serialize register accesses through the same lock,
->including the clock event and clocksource callbacks=2E
->
->Sashiko flagged the TCU locking issue=2E On a CI20 keeping just the
->INTC cascade unthreaded still left the RT kernel unable to boot=2E
->With the TCU change it reached userspace and ran cyclictest on both
->CPUs=2E OpenAI Codex prepared and tested the change=2E
->
->Link: https://lore=2Ekernel=2Eorg/all/sashiko-outbox-281700@kernel=2Eorg/
->Fixes: 9536eba03ec7 ("irqchip: Add irq-ingenic-tcu driver")
->Signed-off-by: Florian Fainelli <f=2Efainelli@gmail=2Ecom>
->Signed-off-by: Th=C3=A9o Lebrun <theo=2Elebrun@bootlin=2Ecom>
->---
-> drivers/irqchip/irq-ingenic-tcu=2Ec | 41 +++++++++++++++++++++++++++++++=
-+++++++-
-> 1 file changed, 40 insertions(+), 1 deletion(-)
->
->diff --git a/drivers/irqchip/irq-ingenic-tcu=2Ec b/drivers/irqchip/irq-in=
-genic-tcu=2Ec
->index eebfdf107bd9=2E=2E1076a80d5832 100644
->--- a/drivers/irqchip/irq-ingenic-tcu=2Ec
->+++ b/drivers/irqchip/irq-ingenic-tcu=2Ec
->@@ -10,6 +10,7 @@
-> #include <linux/irqchip/chained_irq=2Eh>
-> #include <linux/mfd/ingenic-tcu=2Eh>
-> #include <linux/mfd/syscon=2Eh>
->+#include <linux/of_address=2Eh>
-> #include <linux/of_irq=2Eh>
-> #include <linux/regmap=2Eh>
->=20
->@@ -82,6 +83,44 @@ static void ingenic_tcu_gc_mask_disable_reg_and_ack(st=
-ruct irq_data *d)
-> 	regmap_write(map, ct->regs=2Edisable, mask);
-> }
->=20
->+/*
->+ * The irqchip is the first TCU user=2E Publish one regmap for the IRQ,
->+ * timer and clock drivers before they look it up through syscon=2E
->+ * The cascade and clock event paths must be able to use it in hard IRQs=
-=2E
->+ */
->+static struct regmap *__init ingenic_tcu_init_regmap(struct device_node =
-*np)
->+{
->+	static const struct regmap_config config =3D {
->+		=2Ereg_bits =3D 32,
->+		=2Eval_bits =3D 32,
->+		=2Ereg_stride =3D 4,
->+		=2Emax_register =3D TCU_REG_OST_CNTHBUF,
->+		=2Euse_raw_spinlock =3D true,
->+	};
->+	void __iomem *base;
->+	struct regmap *map;
->+	int ret;
->+
->+	base =3D of_iomap(np, 0);
->+	if (!base)
->+		return ERR_PTR(-ENOMEM);
->+
->+	map =3D regmap_init_mmio(NULL, base, &config);
->+	if (IS_ERR(map)) {
->+		iounmap(base);
->+		return map;
->+	}
->+
->+	ret =3D of_syscon_register_regmap(np, map);
->+	if (ret) {
->+		regmap_exit(map);
->+		iounmap(base);
->+		return ERR_PTR(ret);
->+	}
->+
->+	return map;
->+}
->+
-> static int __init ingenic_tcu_irq_init(struct device_node *np,
-> 				       struct device_node *parent)
-> {
->@@ -92,7 +131,7 @@ static int __init ingenic_tcu_irq_init(struct device_n=
-ode *np,
-> 	unsigned int i;
-> 	int ret, irqs;
->=20
->-	map =3D device_node_to_regmap(np);
->+	map =3D ingenic_tcu_init_regmap(np);
-> 	if (IS_ERR(map))
-> 		return PTR_ERR(map);
->=20
->
+Found while analysing a report from slockdep, a static lock-order checker.
+
+Fixes: 42fed7ba44e4 ("pinctrl: move subsystem mutex to pinctrl_dev struct")
+Fixes: 49d200deaa68 ("debugfs: prevent access to removed files' private data")
+Cc: stable@vger.kernel.org
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+
+ drivers/pinctrl/core.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/pinctrl/core.c b/drivers/pinctrl/core.c
+index 4968747a9650d..326c952fa706e 100644
+--- a/drivers/pinctrl/core.c
++++ b/drivers/pinctrl/core.c
+@@ -2339,9 +2339,11 @@ void pinctrl_unregister(struct pinctrl_dev *pctldev)
+ 	if (!pctldev)
+ 		return;
+ 
+-	mutex_lock(&pctldev->mutex);
++	/*
++	 * Not under pctldev->mutex: this waits for the readers of the debugfs
++	 * files that are running, and they take that mutex.
++	 */
+ 	pinctrl_remove_device_debugfs(pctldev);
+-	mutex_unlock(&pctldev->mutex);
+ 
+ 	if (!IS_ERR_OR_NULL(pctldev->p))
+ 		pinctrl_put(pctldev->p);
+
+base-commit: e2e6bdaa6ae6e78b30c8bbce186cffeb6a6e4d3f
+-- 
+2.53.0
+
