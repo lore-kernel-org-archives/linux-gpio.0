@@ -1,54 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798380058;
-	b=xEXB5cmwRIljoDu7TEtG3m7hzMdy3yBOU9pJhBgrrMu+S6rzun9rKUd04IZsSnOjcUsP
-	 VItpLBPdNeew6L81yMvYZ2oZuXMCaZo+GSW72LEj5Hp16t8CfAJSgIJnCko+soyrOLZ37
-	 M9bb926mR+TFyyq8lvtspZaGJcgUVXld247RnJ/7UgsEFpyoNQ+wxzt7y01TetTQ0WLJY
-	 JzjcVBz0VtUQJOOjxoLPgPuOG58cfc5GNOyBd452XvZn8XLwLdEJBMikpaAEoX4wCA4nE
-	 KIIPG8nmRIQ101IiRdjCCb+UV3Xm9E+opDIuOrutQncmTNn73G6KYdQi2QHSRoelidQ==
+	t=1798380472;
+	b=R2V5njRgR3Gkq1o9GWTRI0l6fDUj8a6t/JR/LdcwLuznQPQ/GrYSIzR85LjJezcQ9WTC
+	 BVdRksDmOttr62UfURzUF00a7fR5C7mTqzdA9oCvB35gSBhu9pvzLdRMgkd+S6P0NiCKp
+	 VJQwkv6sJy/bWhTC+xFxMBqfI8FglGro+8q3LgbTCx7xXy1Lvb9KjXi+BVzE2L3LgerMw
+	 U7A1YzkKJ/Bk46zwnGLPPl900dU40flI6aPPw2IcolDjJ6hchN4ved67EPpb7jwv5w2Pp
+	 6RGJRYuVoRflp7tQ1XZlPzBUwybc/Drac9xbRw+X8v1YBAvylPQL9nOne4SjAFPKy2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798380058;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=8wOIZXIP8Voh9AYre79dWSUs57ZDjcVoGhjksbHQZWw=;
-	b=ajg7w2eKkOuz46ezbuuo9RBqhMcpC+Mx6UGiead7awFunZBKwQHlF5wjlZdZF70AhIIR
-	 i+8oUDTaW73MYOAIAb/yHNLYKmgyLu5/rW1OrnkDA6zbZmudX332XK3hQibQmLRdDx2rH
-	 72RXAgQieh331ERqUn2LFUXmwq2XKTsYmBPZnlRD1WOMqvSb/aR/6Vzji07v34Wb0SXrd
-	 EkdrPIb85J8RnMoa0En3/b35IVF83BU0CDdzEEI9aznzMS0FV20XXsV/Zon5CFgnhMV52
-	 6p9VFXPlIAiiQPSiRAf5tadO8+AHYml/e/tSaH3/lhkO17iQhYWUyIhhzV1Pnw1VvPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798380472;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=N9DkVL4NJgDKyO2aMDWCZiaRl+KMYrl9au2CzWb7dDg=;
+	b=2ZN8N2qNqY4HMj4N4IuOcJ9pI9MAq6zaYnMyBL7UDA7k9irydMHMqJKAelMourbvQ2hI
+	 jZGJYg+pgWwNa67RAAxGIB7ybSfWIUaxYtQY0zOIrqtBbC16MFdgo1kOHcZSe5q7t7Asu
+	 u8NzX2v1Ze//Tkp7o7kqwpBPp8tjMKxEXdE8LT4ruQA724lRoF7DzLfyGBJ5wjhDO4HCM
+	 j23RwHT8B0cP1JH0NkbtJhI/pDN/fHnpUmPGKbD37K8f272FnXxgEk1CfQwNbUAxAzbAd
+	 HQzJu1kbyspq/zul7zi8WMMjRG4INj7GoAcGp0dqkv5XKtya5vIOXLZvPSPbx2N8rjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TOlRgOhu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c294gTGt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97395606A337;
-	Sun, 27 Dec 2026 14:00:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CA0E606A31A;
+	Sun, 27 Dec 2026 14:07:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TOlRgOhu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E7461F00AE8;
-	Sun, 27 Dec 2026 14:00:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c294gTGt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81D741F000D9;
+	Sun, 27 Dec 2026 14:07:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798380058;
-	bh=8wOIZXIP8Voh9AYre79dWSUs57ZDjcVoGhjksbHQZWw=;
-	h=From:To:Cc:Subject:Date;
-	b=TOlRgOhu5EkHV2vLdkF0mNtOtdm/CRLJqBI26+VrASOLJLbDMUcfLJcNZt2x26cX8
-	 MHk9KVdYsU7E35agrY/qeWDEPacPk7eTVU8SaBILn72gQN0XUEc0Qik1bIxFwuBNDh
-	 LycyDlhVLtvOh/oHySbLof6rk0mKWqN4lOEDOMrwEKyucwK8l9QtqPPGZGO4qOUCEg
-	 qE+fbfFafTF+03/DrDRtYGR51NsT0ZDAAkbsReT3oroaa97PMUjd9BqkfGNU7xlQ7R
-	 3XZat5zH5wzTiTu7HTsBTKzmkTwFfzr+i+cR70SWq2ACiPHwZRV8igl77ziNd2mofY
-	 qEVzJ621JYaUA==
-From: Sasha Levin <sashal@kernel.org>
-To: Linus Walleij <linusw@kernel.org>
-Cc: linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Patrice Chotard <patrice.chotard@foss.st.com>,
-	Nicolai Stange <nicstange@gmail.com>
-Subject: [PATCH] pinctrl: core: don't hold the mutex while removing the debugfs files
-Date: Sun, 27 Dec 2026 09:00:56 -0500
-Message-ID: <20261227140056.3384851-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	s=k20260515; t=1798380471;
+	bh=N9DkVL4NJgDKyO2aMDWCZiaRl+KMYrl9au2CzWb7dDg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=c294gTGtk8EdNrfn2VKp++lIwtWfyO1/S2iJ/1AdnSvHbWcjtY5pMw2XVCviYJ5Bn
+	 d4fmD3I1M0QcfuyKJ2FSd+05zZXeEhWvw1hpvrq4K5hZXeII+N0SVi0czbxYY8ZFtJ
+	 LZAEpnZgMY4Eqvfz1TyXGjxSA62FGIbYAOs/GGV5SEuOF6s98IN5RGncLD2oTKhOhg
+	 dO9GYcjqtVTruQTNz24mpHCKuXFnroHsev40neTUVGCezN++d/nHIG2H983m+e83g2
+	 46OmqBKKwOu8xUhE7CcnONzxXZ3SVoAExWZl/dnPpZybnSro1+MYoWJNTMIV5atr2s
+	 Cw5iHvzjbLIbQ==
+Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
+	id 0C1DB40C5070; Sun, 27 Dec 2026 14:07:49 +0000 (GMT)
+Date: Sun, 27 Dec 2026 14:07:48 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Maurizio Casciano <mauriziocasciano7@gmail.com>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	linux-sound@vger.kernel.org, Markus.Elfring@web.de,
+	lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com,
+	cezary.rojewski@intel.com, peter.ujfalusi@linux.intel.com,
+	yung-chuan.liao@linux.intel.com, kai.vehmanen@linux.intel.com,
+	pierre-louis.bossart@linux.dev, jekhor@gmail.com,
+	oder_chiou@realtek.com, linusw@kernel.org, brgl@kernel.org,
+	linux-gpio@vger.kernel.org
+Subject: Re: [PATCH v20 00/12] ASoC: Yoga Book headset buttons and GPIO
+ handling
+Message-ID: <ea515d5e-5ebd-495f-ba6d-e9917f34038d@sirena.org.uk>
+References: <20261226215405.1641970-1-mauriziocasciano7@gmail.com>
+ <bddd0da20b95758856e52aef12801b76@gmail.com>
+ <CAO7O_xjriFkkaBQGG4abLSZwGAN97nparJU1Ws+qxv2To6KMOA@mail.gmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -58,68 +68,59 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="MzKf51J4wTPQRIWM"
+Content-Disposition: inline
+In-Reply-To: <CAO7O_xjriFkkaBQGG4abLSZwGAN97nparJU1Ws+qxv2To6KMOA@mail.gmail.com>
+X-Cookie: Phasers locked on target, Captain.
 
-Unregistering a pin controller while one of its debugfs files is being
-read can hang both tasks forever. Everything that needs the mutex of the
-controller or the lock of its device then hangs behind them. Unbinding
-the driver, unloading it and removing the device can all trigger it:
 
-  INFO: task sh:402 blocked for more than 15 seconds.
-   wait_for_completion+0x1fa/0x440
-   debugfs_remove+0x51/0x70
-   pinctrl_unregister+0x66/0x4d0
-   device_release_driver_internal+0x396/0x6e0
-   unbind_store+0x152/0x180
-  INFO: task dbgread:413 blocked for more than 15 seconds.
-   __mutex_lock+0x5ea/0x1400
-   pinctrl_pins_show+0xe7/0x5e0
-   seq_read_iter+0x45d/0xb10
-   full_proxy_read+0x103/0x1a0
-  INFO: task dbgread:413 is blocked on a mutex likely owned by task sh:402.
+--MzKf51J4wTPQRIWM
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-pinctrl_unregister() removes the debugfs directory with pctldev->mutex
-held, and debugfs_remove() waits for the reads that have started.
-pinctrl_pins_show() and five other show functions take the same mutex,
-so a reader that waits for it never finishes. The removal moved under
-the mutex when the mutex became per controller, and it can deadlock
-since debugfs_remove() waits for running handlers.
+On Sun, Dec 27, 2026 at 12:05:57AM +0100, Maurizio Casciano wrote:
+> Hi Dmitry, all,
+>=20
+> I apologize for the excessive number of revisions.
+>=20
+> I was trying to get the automated reviews as clean as possible
+> before receiving maintainer feedback. In hindsight, this approach
+> was counterproductive and introduced unnecessary complexity.
+>=20
+> I'll stop posting further revisions and wait for Mark and the
+> ASoC maintainers to weigh in on the overall design and how to proceed.
 
-Remove the directory without the mutex, which protects nothing there:
-device_root is set once, when the controller is enabled, and what the
-show functions use is freed only after the directory is gone.
+I've not actually looked at this yet however you should take Dmitry's
+advice here:
 
-Found while analysing a report from slockdep, a static lock-order checker.
+> Il giorno sab 26 dic 2026 alle ore 23:08 Dmitry Torokhov <
 
-Fixes: 42fed7ba44e4 ("pinctrl: move subsystem mutex to pinctrl_dev struct")
-Fixes: 49d200deaa68 ("debugfs: prevent access to removed files' private data")
-Cc: stable@vger.kernel.org
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
+> > Do not send a v21 right now. Step back, drop the speculative
+> > fault-recovery machinery and untested DSP/SST rewrites, split the
+> > independent fixes like rt5677 error propagation and GPIO resume restore
+> > into small separate patches, and wait for Mark and the ASoC maintainers
+> > to weigh in on the basic design first.
 
- drivers/pinctrl/core.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+and split out independent bits of the series and submit those
+separately, this will keep the series focused and make everything more
+managable.
 
-diff --git a/drivers/pinctrl/core.c b/drivers/pinctrl/core.c
-index 4968747a9650d..326c952fa706e 100644
---- a/drivers/pinctrl/core.c
-+++ b/drivers/pinctrl/core.c
-@@ -2339,9 +2339,11 @@ void pinctrl_unregister(struct pinctrl_dev *pctldev)
- 	if (!pctldev)
- 		return;
- 
--	mutex_lock(&pctldev->mutex);
-+	/*
-+	 * Not under pctldev->mutex: this waits for the readers of the debugfs
-+	 * files that are running, and they take that mutex.
-+	 */
- 	pinctrl_remove_device_debugfs(pctldev);
--	mutex_unlock(&pctldev->mutex);
- 
- 	if (!IS_ERR_OR_NULL(pctldev->p))
- 		pinctrl_put(pctldev->p);
+Please don't top post, reply in line with needed context.  This allows
+readers to readily follow the flow of conversation and understand what
+you are talking about and also helps ensure that everything in the
+discussion is being addressed.
 
-base-commit: e2e6bdaa6ae6e78b30c8bbce186cffeb6a6e4d3f
--- 
-2.53.0
+--MzKf51J4wTPQRIWM
+Content-Type: application/pgp-signature; name="signature.asc"
 
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCazEbrgAKCRAv73Ows9A4
+iRC4AQDXmntTi++JWxZ4G7V/KCjB7uw2i/l5LzO4cLhjI45StQEA3dbCB4w0jRLE
+if1Xo5I9I+u/MdP369IAx1KnDqCxeww=
+=C5UY
+-----END PGP SIGNATURE-----
+
+--MzKf51J4wTPQRIWM--
