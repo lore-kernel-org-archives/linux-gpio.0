@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798343761;
-	b=XeBvxYqLVAhd/+LBokDxeEE2G0yDCJAuSoDMdqwijeG2Dicl+FSTSzYM+b8hs/Rzz/vs
-	 LKLP/8JdUs/3Tbl4XmC5QYkgvhg7slQLitXmxqANuBJbKM0x6eB7VTV3j+lVs14zIQOW/
-	 ESi33W6pbTGH2JkWepC2Dnf8r5S/fdKl841Z0BODKiSbO7F7DW67EvS55E40Fv0KEQpZw
-	 /42d6JxTSVFplU26a3kAEzFirer5PE7ziaNYbrHWLAbZ1aXXn4gqwWcmH7F+AsSjnVGyb
-	 6XyaOardvKYKVhAYLM0NubeWiuYSyo22V321fUsv84NCdi68fUPuVqSYN/IhNyinqmg==
+	t=1798343767;
+	b=mDUGf6TyXsNl4R9zQQPJvMudzdaU3LpyvMl6VzLGthrrj6m0IQ20pxkqcjlQFpUlWf9y
+	 /msT2dfbJhCivWxQ3UnV3BHE0cBjelKU1FmXeBCO6yUtRRtASl2Flw8PnfpYXoz5nOqgI
+	 HFs90P+Oma5UXeGpOIB0yQOAwHkmcaDJ8n5ALlXBK+rfZen2Z89Ds5RUPkkXbp0JC/shO
+	 +BYQzgTmcS9vNrkTXcQqxGYqgauyaw3eaenukPkKPztY5OVuEGoMDvg1waC8WbKj1Am0H
+	 Nk9NjEGHTObfSNX7RJsYGGa50RhJDi1rUZ9IYY7kVXNgxjf+GcPWFhNfUHdGosWZcbg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798343761;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798343767;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=vKFvMCI+FH/FMW54RQifBiQTiHSDJXF8EG08Ww9TYGM=;
-	b=fk4IQiLYpBOdPg+H3YvXd6vrUJDaLs7XghOd3C8+pW919LCx6rOYGcFDmMD1P28cug+v
-	 Xc1z5+dZSC8UhB49vjBhRFMmqh/uVcDmkloUFqEbERPYWBE1LFldT9WkAIplC5jS+ikhn
-	 7C3uJcR0Ib2wZT6PtXT7vnfCuFbO8tzw0Ks7N6lasm7iHghjFrPu1jFwxX9pMV8OVnecK
-	 3yIjLb/gA91hmdCTXKVfn2fePJ6yG4P8/JJGHG2ObBhYIUpzS6SWCAdkdR2zACfFamqOj
-	 Gy6OTrh9kwgq9SyucRER+QjIHJ62y9BOja1G7NN31IQHtEaZA6dAECQaFuwStxDtCoA==
+	bh=9LPofTiCk2U2T9SzZIbQYDOAsVJkCRv2cxZPrdXsERQ=;
+	b=0U+tcOLNDhcyurx7n1tWgB79NVBZGhBCQWKIlJLfoRs++57FEoTG1fAdkZg2JqQJ2xxz
+	 0YKJyxkWBSKxPZadLay3MGS5kiDmpjin4B2HDkV8bWDClzFawB61AoMympWJAjrD8xXso
+	 2zxQs9hYBP/9VwFuEMbg6jc+ZGNJ6Cmkqk/lKqoNONWDmDs5L2XPfPWTak/ggc26lF706
+	 KFR69PuHftGpaD9ndAVHMsK8xl1x/j0b0FLbQ+yV2COS/g3OKcUvCOoHM42hhR3mjf9/1
+	 U3TnzHmFGSd5X3KW4PCZi/cqtVZdFykFb07WbtJuY4qQL8ZTBvBQ39AQam++9rSu80Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X43rJVTm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S3fmW7V2;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CBB1606A320;
-	Sun, 27 Dec 2026 03:56:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09AEB60A2637;
+	Sun, 27 Dec 2026 03:56:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X43rJVTm
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S3fmW7V2
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798343760;
-	b=D0briJVpyPJGn3x2+7XHvVaDsodOjKhxSfnu2QntfClWfYXhxvXS/jcZucg7/+5AGEbb
-	 n/RVmPeKb4C0dsLdE2CoLtjL42ySk+QoSzOr1KcdBxXQRernjndRBKBuSIvVmllZ2OnKQ
-	 lsAyC+E7pCN9OSG+CA2cWlrLqgetOGkqvg8lrY2XmxL/oWk5n7lcq60ddEjPwKEMKRA6t
-	 URt1WKFo6upJcVc3cAsJpSO+AhKG5Lu/6aNOHAv5FqKBVJhYkQVQdQfx4GxKlfGz6cfvd
-	 hSXRpho1pwRkcINt3wyhEIaRqXss7nW38kY5OAMO1MqZwdl+DHrPi6GEdbD7r4EPN/w==
+	t=1798343766;
+	b=mZC/M+WOa1PZC1V5Q1Kvd/qWrrZTh9+/cwtbD63iWBIA+tWEY+hCEKsRu0WHgV58lDQ3
+	 q21aS81lFhHrYZ16yKPB1zBVKFqhSCssVTm8Od9iNj8fSDETZcEhLtG9l7SQz9yF+ckAH
+	 V3r/JfEZIDb5PvaJxPHZcggVHkdQsZhvL2eTwX+YpgSX1f1FkjIWt0c6YNI1vq3NKiaga
+	 32unspGhioNXa/kAP/CHOLtm4Ryw6DS1D54cEjR51C31Vesc1hkl9n7lytd2ErTbawvGF
+	 FlKKAcnohQYkKTahPFbq/YAr1IpZtteKBkk+ORkL8846eOpuq0gm7G/jEIE/T2KFP5A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798343760;
+	c=relaxed/relaxed; t=1798343766;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=vKFvMCI+FH/FMW54RQifBiQTiHSDJXF8EG08Ww9TYGM=;
-	b=AqCZiP+mAfVHW/hiw6mwz7MSgB8itDzw7Cy9Pa9wba0DnpANHknuBqMis1c+Q8FZ/swW
-	 xLbp5ZtTxeLMHXTxXboHdoebfQ7GeccOVOgBbfLMKYFbzqcWnAZdJK/aNV1yyTIFRlVEs
-	 RI1tXFgVsPvGyRcb0GcvPaFKmtXStcGZWLTMLC79FRH0BOZjYqYPQpUKZaVoX/a6ImK28
-	 N1o0BbzTGBxZTOaMr3906BH0lWQuzqKGxuYtcDg0r2nYI0KyuBs0AJQsLbNl55jveB8Lu
-	 Oj00UHfTedR+iMLj82gRdHcyOPLYF+/8FtcoCAMaMJZZnmzsKC8AnpnmzJbjJ7nT6/A==
+	bh=9LPofTiCk2U2T9SzZIbQYDOAsVJkCRv2cxZPrdXsERQ=;
+	b=dk3OFkMi+DYarfOmAAcdMjWVdn9xHaNGJzNWm01YGMA00j70fIM9KWK4K7+sHxTTJdjc
+	 ewdwPEVp7JnENF3lQwsk44/6X+rzmvxNEMRP/tufqsOuKdDBCT46SX1Xk3AfKq8ZZbwV0
+	 p7brVOa54h0ISjkVS+N9XzHsAwuZMJw11A/XvuBE2zBxc0oEWkSqdChYR95UJliju9P1u
+	 OBCq7jH6a4OwDq/cdWJhieZzyoRIbj3QLG8hydFc1Ogz/3givdIaKA75pLYCbTpV2i/bP
+	 X88MB/I8+d1jUk0Bko0EMFeZbDurhWIpi2dB5eHm26PyP3HmRNG7ysYvGFtbvUYbBfg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A71C51F000DE;
-	Sun, 27 Dec 2026 03:55:59 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8036B1F00AE8;
+	Sun, 27 Dec 2026 03:56:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798343760;
-	bh=vKFvMCI+FH/FMW54RQifBiQTiHSDJXF8EG08Ww9TYGM=;
+	s=k20260515; t=1798343766;
+	bh=9LPofTiCk2U2T9SzZIbQYDOAsVJkCRv2cxZPrdXsERQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=X43rJVTmx3xr+u7PGpb9oJ5JJGNJkDmJLbsX/Zgs77RJWX3CzeIXtuCXASVEn28fD
-	 PWZKM8Xr3FwMVOujmVKaIODP37oqMvwXRWtklT6fIDnM8TrSLRGS7gK+obamPbi73G
-	 Q06Yy8f2tMUieBXVvs62PEH1lz7yVpe68OQTmAFGg12VgsD1Uy4/DgyfuE1acfILRj
-	 dNnneolhpDW9r/bITYzO7q9P4vheVWIlIszGmBOJT5wSn4RCt/hq5smmDeKcnY9i1M
-	 b2antXDdOKvT1gzzARpW/evc1BVNOoPrzpu58Wws/qDaG/LEu6Gd7U64A6yjEdPvsw
-	 aGXb7EjHaKUoA==
+	b=S3fmW7V2CRSa7Akh0DwfRcWsmXRdu+6d5fc9+EIkW4edpITmlJwuQYEMppm48Gl/D
+	 JuxFOs7h7hyNYTBoxxdKUnOXj3A1zm2o3OIdCQH0pqwDfufQ9kSyfIsMN67JjpMYGG
+	 Bm5rfAa+f/+YGkho28AIGhAS8mvuUwcbCM1HoZ3uUW/FcHiefQWXRdq3wp8lXJrOeE
+	 zTC7sjsMUCjbbhoMR+9r0CMImcSlKGauVb7xctatUDJT/S3VA4samIEzQfI6Og7dCu
+	 Nv18sR/+F6Vaaj4fqcJYRcfbd8JPNrqedAE0KqikFsgVGKR3Xd0gXRYlQohQDXuctS
+	 bYTbT9lKDwOPw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3321957F06;
-	Sun, 27 Dec 2026 03:55:59 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 8B97D57F1A;
+	Sun, 27 Dec 2026 03:56:00 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sun, 27 Dec 2026 05:55:06 +0200
-Subject: [PATCH RFC 02/48] dt-bindings: leds: leds-qcom-lpg: Allow using
- NVMEM cells for SDAM
+Date: Sun, 27 Dec 2026 05:55:11 +0200
+Subject: [PATCH RFC 07/48] mfd: core: Allow cells to share the OF node of
+ the parent
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-b4-spmi-pmic-flat-v1-2-b3488aad9392@oss.qualcomm.com>
+Message-Id: <20261227-b4-spmi-pmic-flat-v1-7-b3488aad9392@oss.qualcomm.com>
 References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
 In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
 To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
@@ -122,16 +122,16 @@ Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
  linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
  linux-sound@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2832;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2268;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=I/u15OLiBATCQosvxaOss6w2kmgCUPtte82dxqdy+Zw=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrMIwe0UhrFD00BV0uB/JS7La8I/c8hwdVPZxab
- a8HfGFZAymJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazCMHgAKCRCLPIo+Aiko
- 1WQoCACVYprXMdFbrd/6oyrsEB8nmiKvRxnfmh+Ne5OBLJ2fwsyF/SbOsiXGzQ9wRG7BBa/ieGg
- TQ9T+sIU2qSTqCCJ2Ff4C2IyhqM8XK/IRtpDixNhgTMn7Y3sbRgBsnjag19LepDk6Qbzntzlor6
- QQBTsTQ7CX/1IXCb8LnuweKqu8uKXswqXLI3AHnc/GdyKal68/a7Fw1unPIw38Oi2O7LrFP4Bpx
- oze4GQK1FWC/ME5EdW43rGgIL157QK30B6rtbjRz/gJlC3tt1oEORnXCE5auIObY237XJdtFC1E
- XAxyW7vlC3mFE/9ZqbRFg3JZZxLkaHPI5v3y01VCnLpkUiQp
+ bh=0NGFfO74JoetS0bcvI8A4fPh6lTov99O2iOlTwoi+m0=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrMIwjPNfCRlQhYcBFnBT4K7YXV5daWUAS6fmeu
+ FRurWqPhrCJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazCMIwAKCRCLPIo+Aiko
+ 1asVB/9K7Q0P3sVdnju/j8XxZjeCmtrSXT15/7G1Izmo4gqPKe8sIZWBzIXDEC6qIUSwE6JAoAH
+ 59sH0AKLpERcG1twHjt/88kOWgDLfTXXKyzoCz6Td3719nwzvzKPabhuOGTOlVnQz26IkjvsY4K
+ 5KptD1G44EczP8rNXh+O4z+ts11/fLYzKDUF2EuhcyYGqD2jI5mDLpFzxugV91DDNm+rgN6hpwt
+ sh+YEI/w0gA+g0XwTSqLicZgArRpK9zJhPj6TsCz/N6nwPhf/juuDFAagHtH8ATZjWKOtQuUtK3
+ /iCmNY/IB6NA9K1mDxiPunb8F+Qf1LopwT6oHHlnXNnsTgKu
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -142,106 +142,67 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-The LPG uses the nvmem property to refer to the SDAM modules with the
-channel data and the LUT, which requires each module to be an NVMEM device.
-This is not the case for the PMICs described by a single node: they have
-one NVMEM device for all SDAM modules and the nvmem property has no way to
-select one of them.
+If the functions of an MFD device have no OF nodes of their own, the cells
+are created without a node. However, a function still needs one if it is a
+provider, like a thermal sensor or a PWM controller, as its consumers
+refer to the node of the parent. The function drivers have to replace the
+node of the device while probing it.
 
-Allow describing the modules with the NVMEM cells instead.
+Add a flag to share the OF node of the parent with the cell and a macro to
+define such cells.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- .../devicetree/bindings/leds/leds-qcom-lpg.yaml    | 51 ++++++++++++++++++++++
- 1 file changed, 51 insertions(+)
+ drivers/mfd/mfd-core.c   |  3 +++
+ include/linux/mfd/core.h | 14 ++++++++++++++
+ 2 files changed, 17 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/leds/leds-qcom-lpg.yaml b/Documentation/devicetree/bindings/leds/leds-qcom-lpg.yaml
-index 3da0fe532e74..893081907ce5 100644
---- a/Documentation/devicetree/bindings/leds/leds-qcom-lpg.yaml
-+++ b/Documentation/devicetree/bindings/leds/leds-qcom-lpg.yaml
-@@ -94,6 +94,20 @@ properties:
-       - const: lpg_chan_sdam
-       - const: lut_sdam
+diff --git a/drivers/mfd/mfd-core.c b/drivers/mfd/mfd-core.c
+index 16ad4fd26357..7f5dae618568 100644
+--- a/drivers/mfd/mfd-core.c
++++ b/drivers/mfd/mfd-core.c
+@@ -191,6 +191,9 @@ static int mfd_add_device(struct device *parent, int id,
+ 	if (ret < 0)
+ 		goto fail_res;
  
-+  nvmem-cells:
-+    description:
-+      The same SDAM modules as in the nvmem property, described by the cells
-+      covering the whole memory of the module (128 bytes). It has to be used if
-+      the PMIC provides a single NVMEM device for all of its SDAM modules.
-+    minItems: 1
-+    maxItems: 2
++	if (cell->use_parent_of_node)
++		platform_device_set_of_node_from_dev(pdev, parent);
 +
-+  nvmem-cell-names:
-+    minItems: 1
-+    items:
-+      - const: lpg_chan_sdam
-+      - const: lut_sdam
-+
-   qcom,pbs:
-     $ref: /schemas/types.yaml#/definitions/phandle
-     description: >
-@@ -165,6 +179,8 @@ allOf:
-       properties:
-         nvmem: false
-         nvmem-names: false
-+        nvmem-cells: false
-+        nvmem-cell-names: false
+ 	if (IS_ENABLED(CONFIG_OF) && parent->of_node && cell->of_compatible) {
+ 		for_each_child_of_node_scoped(parent->of_node, np) {
+ 			if (of_device_is_compatible(np, cell->of_compatible)) {
+diff --git a/include/linux/mfd/core.h b/include/linux/mfd/core.h
+index faeea7abd688..12bb550413f8 100644
+--- a/include/linux/mfd/core.h
++++ b/include/linux/mfd/core.h
+@@ -43,6 +43,14 @@
+ #define MFD_CELL_RES(_name, _res) \
+ 	MFD_CELL_ALL(_name, _res, NULL, 0, 0, NULL, 0, false, NULL)
  
-   - if:
-       properties:
-@@ -177,6 +193,10 @@ allOf:
-           maxItems: 1
-         nvmem-names:
-           maxItems: 1
-+        nvmem-cells:
-+          maxItems: 1
-+        nvmem-cell-names:
-+          maxItems: 1
++#define MFD_CELL_PARENT_OF(_name, _res)					\
++	{								\
++		.name = (_name),					\
++		.resources = (_res),					\
++		.num_resources = MFD_RES_SIZE((_res)),			\
++		.use_parent_of_node = true,				\
++	}
++
+ #define MFD_CELL_NAME(_name) \
+ 	MFD_CELL_ALL(_name, NULL, NULL, 0, 0, NULL, 0, false, NULL)
  
-   - if:
-       properties:
-@@ -190,6 +210,18 @@ allOf:
-           minItems: 2
-         nvmem-names:
-           minItems: 2
-+        nvmem-cells:
-+          minItems: 2
-+        nvmem-cell-names:
-+          minItems: 2
-+
-+  - if:
-+      required:
-+        - nvmem
-+    then:
-+      properties:
-+        nvmem-cells: false
-+        nvmem-cell-names: false
+@@ -97,6 +105,12 @@ struct mfd_cell {
+ 	/* Set to 'true' to use 'of_reg' (above) - allows for of_reg=0 */
+ 	bool use_of_reg;
  
- examples:
-   - |
-@@ -306,3 +338,22 @@ examples:
-         label = "blue";
-       };
-     };
-+  - |
-+    #include <dt-bindings/leds/common.h>
++	/*
++	 * Set to 'true' to share the OF node of the parent, if the cell is
++	 * described by it rather than by a node of its own
++	 */
++	bool use_parent_of_node;
 +
-+    led-controller {
-+      compatible = "qcom,pm8350c-pwm";
-+
-+      #address-cells = <1>;
-+      #size-cells = <0>;
-+      #pwm-cells = <2>;
-+
-+      nvmem-cells = <&lpg_chan_sdam>, <&lut_sdam>;
-+      nvmem-cell-names = "lpg_chan_sdam", "lut_sdam";
-+
-+      led@1 {
-+        reg = <1>;
-+        color = <LED_COLOR_ID_GREEN>;
-+        function = LED_FUNCTION_INDICATOR;
-+      };
-+    };
+ 	/*
+ 	 * These resources can be specified relative to the parent device.
+ 	 * For accessing hardware you should use resources from the platform dev
 
 -- 
 2.47.3
