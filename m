@@ -1,148 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.119.170.32
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798351219;
-	b=yIIOogQo1jYmFRUMuAkwTP741Jm1oBT+/xoeRLNqOUmC7IGAMPMsQgVCqg2nuHouc+Kr
-	 tmcmxopioVYkhKa1XpIHGqZt3nHNsEfgP6Pxdaf2s3lXLbA8V1lRNv9kCZXTLdI1x94BO
-	 XtbwB+MYU5ZBV3H3RPPKRnXYD+uwbwi+B4crm64uUlUR+reE4N0bDAFDYA8eE63mBoztr
-	 hQNePlBN+3vgAINibihuKw3HaZbM++UJ4QSV+dMoWn1C4cNM6QLHjDxnGFNX08sWWGkwE
-	 Nq3tpIrOvV2/uywQURHVlIihTWd6+Vny5gWMF5zdX/4YAE4I74LY4CEq6hmJwkxoM1g==
+	t=1798367822;
+	b=qGG+s31/Wr6nfIwRV4C/IgeHFgj5NGfdaIrp0gtAgfBYRHH9dnvnY896/6dYiOjuLIi3
+	 xer2Ygr/W246Webm6t3SCK9DuEEPCnrKKC0h2t6F+8mS8OzsLXrfIIvyH+5QkYOW9PzVz
+	 GIynuUCVTdfrPm3akNgQqB8VR8Cu8cWETUStC5/QkDAUN0b66B9oTTXPM5LDN/N+j+zzX
+	 3n6azNYlBq4kOqZ1B01bj3YmEDiaTPS2yZf1yhTM9bBavc8cb7OzhERpBILRg/yQXuC3f
+	 Vj3p7v0FxGF7zrCB4ljTZUuJ2lLPEzNBbUt0SPRMXRruNZvQPMdlojkCQ5vOkGzRUMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798351219;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Content-Disposition;
-	bh=3+7o+vgA53fVdNkqKgUGwwNq07WioeWfBW3tMZdltHA=;
-	b=Yn8rsNfFLv4GrGGUhLYxWqCw3kAIYrCGZLcy8/IY8tbli2Grpnt0R5iHGHr6Noassf+S
-	 xoEcuJa2O4bqMBbap9wN0t1NBm2PCbOtGQL8CcagIDUVG35+hWHymTe6OWQ4aurcfMopm
-	 g7NCtdnKcsbEoYEQ9iz0qa72tdqnLgNnpWF3s/pN4NN6cl8XPMV7orAwSK3ItdiCugFu2
-	 /E16ma9ddhJfXkrMzONRre3dLcAbK5o4cj+kKEbG7jEQBMa8iabZUbDrx5rPBRREiAry5
-	 ++lwc/Bc694N/Edk96AhqQbcn89WVTzxTBdmZ/A2VLI7lDPt1JYgcr8v2NJ9MTTg6tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798367822;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:CC:Subject:In-Reply-To:
+	 References:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=llL4iDvc1lsJ9LzoymoxyPcIcdfew5uFFBHxoegj9W0=;
+	b=ZNDRdKnWjhY/t3sAo/725x1Hw2vV2xIuI/HnrP+bqAkkkAfslPO3tWwv4XfquSGoxUZE
+	 jtAqp/3xWqnza/O6Bk9vmKWDI9VfMQRN5alRxtZdpDG3Y0kgtnsvqyr/KsR0b3FTDJx+N
+	 88eISs3oG++F12alJtuO2bDdPMIvom9ax81kfmWEIjshR2AwqSQKiA31Qn1TA+EXabeax
+	 N2cWI3QNsa9BR1yKRTDr36OJspOav1SXAEs8Kd3jOtCZpF+5OFesSrGUCIYsHFjuz1ckL
+	 uRYQbFIStTgSzcMF+ZNO8xnkwD73ZT+Xk/d4lNPbWAEySjlQcSkDNwdAYVxK5gWQZoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HqsSRINX;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=crapouillou.net;
+	spf=pass smtp.mailfrom=crapouillou.net;
+	dkim=pass header.d=crapouillou.net header.i=@crapouillou.net header.a=rsa-sha256 header.s=mail header.b=nKji2R5I;
+	arc=none smtp.remote-ip=185.119.170.32
+Received: from aposti.net (aposti.net [185.119.170.32])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E2178606A323
-	for <linux-gpio@vger.kernel.org>; Sun, 27 Dec 2026 06:00:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2178606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ED91606A31A;
+	Sun, 27 Dec 2026 10:37:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7ED91606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=crapouillou.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=crapouillou.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HqsSRINX
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b546061d58so4455193c88.1
-        for <linux-gpio@vger.kernel.org>; Sat, 26 Dec 2026 22:00:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798351218; x=1798956018; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3+7o+vgA53fVdNkqKgUGwwNq07WioeWfBW3tMZdltHA=;
-        b=HqsSRINXxXc/iRPCA+mvZK49nTuStnaF4vD0Jeh51ApP9D6rbyDO7HdVNNIFhjL4wj
-         RW4ijztTIHt1Izu+kQNu9+D1DH4ljkKPR14OzuPwZBKYgQcgir4oGBwQAfyVs5k6bPkf
-         4PPg9MqAomNT5ZQufQomtoN9AIvd9+FBLKMSfEOOe+Tyu8xqqi35ZcmcsfSpD29/16Zi
-         vAT0Y2n+JB/INzCET0GrIksbm+KSuzcL1+/y7qm3cn9+1SMYGAFlLpKNw1H14easenEO
-         AYMpiC2kzGASBL1mS6/57vf6T9M7dCk98kquudRcbwP0L35klRb7s+KCio0TYEMemDM/
-         aeAQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798351218; x=1798956018;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=3+7o+vgA53fVdNkqKgUGwwNq07WioeWfBW3tMZdltHA=;
-        b=HydmhPXcLyRww90GBQCNRr+xZ7mpTGPI32TRCiP6vFJ5uU2tFNMAMmeIfNcVwcVLy8
-         JvmKPLlvQkitTzg321juT1cP+gWjYoDJdBeGtAh1o8IXf83SjoUeWZkeSH66I1YZc3r9
-         ihtFcecnPDZSHBSN8qO+kdCeGjX5h78Ist7CGWQv7tTTbTqIXhXVwZ8nadb3GTfdT0Xi
-         lffntibosU9QdSl+91zC9te5q0uiXH+Z4twYNPqqfbbTjaPXx/ALa5RIf9+1K0vhuvg4
-         egknpHEceNB0WzKxh3qpBnzFzx14VoNc6V1z81EkUQ7+xAVlkfwUzsfK/fQyYOhkWiyT
-         uhbg==
-X-Forwarded-Encrypted: i=1; AL+hErEjKlXM/jXYL+nbRMYvjrlR2mOnGY5mdEX9YFwIw0XNfHYo2C2GLwUP6CNjTRB9FhuJS3iINx9pvKv2@vger.kernel.org
-X-Gm-Message-State: AB4q+uHj3hLqQxxUvmhN2ZwKcQ66Rb67ZF01rSaC+qOtaGd+7ycDVqI8
-	XVvNs+0puZsnObnlIsjl6QeR9l4IJ3dxDag+bAVRMTe4ruvXfovidSl4
-X-Gm-Gg: AZFdTZePqlE73QUsZ3bsqeaU/r0JT2xhLjqbcKxQYJ2IocSHkTpRca6R1dSt6NWeaFc
-	3r3CBR8rKTAv8IJ57qENgjKp2iqVdijNi6Xkds9SypNBa7VZUFvB7C1+q1SjGF9vUVUgGnYWxOa
-	6Y8l3DNL2ECV6NqOOx/ZJaE+bVOpAxpxcMrdvwsohu0sYcSceMmDfKE0ASN3+A+Sm40y7Ri/Ltv
-	QNh+183ZNrkaPKVHjNJ9xKGkqqT/unRElB1/1l69c6tyYvIiXan4/SSU7qTt/wcToM0LyO1lnCr
-	NO5OiolhHR/04WMfrLOG0sWvbCYlTIngNBV0foSUtszPHxSbZXkgZS3bO8ShNgbHPoBk22pxJVW
-	iZ2UtdOvtE1Eg7+IOYc3LP2mNErynz4XjF1NpH4SrNmUSOjjjcHgoG2s0z3RMHMcTFQvXsHPIHT
-	x6JWSAyEaLva67b/B+uh5jrtF0/HsiAG2LPxviq3yHEXU56b2cZSiUYticl5RalCAWSc7KaZghr
-	qOL7fcKuqukF545ISteYw9AbDSbBHs2iPuFMAjLKGGgalOGHmopoB1prcvTzyeo/OqK8KLMY899
-	ZAQ4UaqaTcp4FZJGVAqJWnq+Kq0Z8qFV4F4B+6ixcpC/yFq4oa06jm/+uO2zhMI2TtF4mSGDoah
-	FJZkuXSb+bJz05jc=
-X-Received: by 2002:a05:701a:cb86:10b0:16d:1e24:5cc3 with SMTP id a92af1059eb24-1c9b893e7demr15812470c88.19.1798351217908;
-        Sat, 26 Dec 2026 22:00:17 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:761a:7f50:ebf3:f0fd])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15e18dd03sm74160311c88.5.2026.12.26.22.00.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 22:00:16 -0800 (PST)
-Date: Sat, 26 Dec 2026 22:00:16 -0800
-Message-ID: <f8c0b248c4b5740043911e91e8430d64@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: dmitry.baryshkov@oss.qualcomm.com
-Cc: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Saravana Kannan <saravanak@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Amit Kucheria <amitk@kernel.org>,
-	Thara Gopinath <thara.gopinath@gmail.com>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>,
-	Lukasz Luba <lukasz.luba@arm.com>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno Sá <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Sebastian Reichel <sre@kernel.org>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Nam Tran <trannamatk@gmail.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-leds@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	mfd@lists.linux.dev,
-	driver-core@lists.linux.dev,
-	linux-pm@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	linux-iio@vger.kernel.org,
-	linux-rtc@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	linux-watchdog@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-sound@vger.kernel.org
-Subject: Re: [PATCH RFC 22/48] Input: pm8941-pwrkey - support devices created by the PMIC driver
-In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-22-b3488aad9392@oss.qualcomm.com>
-References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com> <20261227-b4-spmi-pmic-flat-v1-22-b3488aad9392@oss.qualcomm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=crapouillou.net header.i=@crapouillou.net header.a=rsa-sha256 header.s=mail header.b=nKji2R5I
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=crapouillou.net;
+	s=mail; t=1798367812;
+	bh=R+RaJ42CVoFTjspwCclphb7Y6u29WUHhV8MhwciW7Cg=;
+	h=Date:From:To:CC:Subject:In-Reply-To:References:From;
+	b=nKji2R5IQ6dVI+WJsXU1LHCh+oQZhhG6ZalNXTb9JsxY0ikr/5kNw09WaoD/WxXyZ
+	 9x7yjd16/3yEdxAHPWP70LauGkzGN/hKOnQwUbKrGWNlvkGcFaPm04vjZy6aJCUrxc
+	 wNTGbRx09yMAjwuOWMJhQsq8RAAvCY+r3XcscukY=
+Date: Sun, 27 Dec 2026 11:36:50 +0100
+From: Paul Cercueil <paul@crapouillou.net>
+To: =?ISO-8859-1?Q?Th=E9o_Lebrun?= <theo.lebrun@bootlin.com>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
+ Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>,
+ James Clark <james.clark@linaro.org>,
+ Florian Fainelli <florian.fainelli@broadcom.com>,
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+ John Crispin <john@phrozen.org>, Jiaxun Yang <jiaxun.yang@flygoat.com>,
+ Huacai Chen <chenhuacai@kernel.org>, Paolo Bonzini <pbonzini@redhat.com>,
+ Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+ Linus Walleij <linusw@kernel.org>
+CC: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org,
+ linux-gpio@vger.kernel.org, kvm@vger.kernel.org,
+ Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
+ Gregory CLEMENT <gregory.clement@bootlin.com>,
+ =?ISO-8859-1?Q?Beno=EEt_Monin?= <benoit.monin@bootlin.com>,
+ Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ Florian Fainelli <f.fainelli@gmail.com>
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v2_12/33=5D_irqchip/ingenic-tcu=3A_U?=
+ =?US-ASCII?Q?se_a_raw_spinlock_for_the_shared_TCU_regmap?=
+In-Reply-To: <20261224-rt-mips-preempt-rt-v2-12-be8ce9341ef3@bootlin.com>
+References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com> <20261224-rt-mips-preempt-rt-v2-12-be8ce9341ef3@bootlin.com>
+Message-ID: <755A2985-31CD-4170-A054-1C2B56FC2741@crapouillou.net>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -152,85 +82,117 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Dmitry,
+Hi Th=C3=A9o,
 
-On Sun, Dec 27, 2026 at 05:55:26AM +0200, Dmitry Baryshkov via B4 Relay wrote:
-> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+What bothers me with this approach is that it loses the atomicity of regis=
+ter accesses across the TCU drivers, which was previously guaranteed with t=
+he use of a common regmap=2E
+
+Cheers,
+-Paul
+
+
+Le 24 d=C3=A9cembre 2026 19:45:42 GMT+01:00, "Th=C3=A9o Lebrun" <theo=2Ele=
+brun@bootlin=2Ecom> a =C3=A9crit :
+>From: Florian Fainelli <f=2Efainelli@gmail=2Ecom>
 >
-> The driver depends on the device node of the function for the register
-> base and the match data. This prevents it from being used if the
-> function is instantiated by the PMIC driver, as such a function has no
-> reg or compatible properties.
+>The TCU cascade reads the interrupt status and mask in hard IRQ
+>context=2E The mask and acknowledge callbacks also access the same
+>register map while holding the generic IRQ chip's raw spinlock=2E
+>The default MMIO regmap spinlock can sleep on PREEMPT_RT=2E
 >
-> Use the helpers which support both cases and add a platform device ID
-> table, so that the driver can be matched and loaded for such devices.
+>The TCU interrupt controller runs before the clock and timer drivers=2E
+>Create the map here with use_raw_spinlock and register it with syscon=2E
+>All TCU users then serialize register accesses through the same lock,
+>including the clock event and clocksource callbacks=2E
 >
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-...
-> @@ -290,18 +292,28 @@ static int pm8941_pwrkey_probe(struct platform_device *pdev)
->  		}
->  	}
->  
-> -	addr = of_get_address(regmap_node, 0, NULL, NULL);
-> -	if (!addr) {
-> -		dev_err(&pdev->dev, "reg property missing\n");
-> -		return -EINVAL;
-> -	}
-> -	pwrkey->baseaddr = be32_to_cpup(addr);
-> +	if (platform_get_resource(pdev, IORESOURCE_REG, 0)) {
-> +		error = qcom_pmic_get_base(pdev, 0, &pwrkey->baseaddr);
-> +		if (error)
-> +			return error;
->  
-> -	if (pwrkey->data->has_pon_pbs) {
->  		/* PON_PBS base address is optional */
-> -		addr = of_get_address(regmap_node, 1, NULL, NULL);
-> -		if (addr)
-> -			pwrkey->pon_pbs_baseaddr = be32_to_cpup(addr);
-> +		if (pwrkey->data->has_pon_pbs)
-> +			qcom_pmic_get_base(pdev, 1, &pwrkey->pon_pbs_baseaddr);
-> +	} else {
-> +		addr = of_get_address(regmap_node, 0, NULL, NULL);
-> +		if (!addr) {
-> +			dev_err(&pdev->dev, "reg property missing\n");
-> +			return -EINVAL;
-> +		}
-> +		pwrkey->baseaddr = be32_to_cpup(addr);
-> +
-> +		if (pwrkey->data->has_pon_pbs) {
-> +			/* PON_PBS base address is optional */
-> +			addr = of_get_address(regmap_node, 1, NULL, NULL);
-> +			if (addr)
-> +				pwrkey->pon_pbs_baseaddr = be32_to_cpup(addr);
-> +		}
->  	}
-
-Why go through qcom_pmic_get_base() if you are already calling
-platform_get_resource() here? Saving the resource pointer and using
-res->start directly avoids the duplicate lookup and lets us drop the
-dependency on soc/qcom/qcom-spmi-pmic.h. Something like this:
-
-	res = platform_get_resource(pdev, IORESOURCE_REG, 0);
-	if (res) {
-		pwrkey->baseaddr = res->start;
-
-		if (pwrkey->data->has_pon_pbs) {
-			/* PON_PBS base address is optional */
-			res = platform_get_resource(pdev, IORESOURCE_REG, 1);
-			if (res)
-				pwrkey->pon_pbs_baseaddr = res->start;
-		}
-	} else {
-		...
-	}
-
-Otherwise this looks good to me.
-
-Thanks.
-
--- 
-Dmitry
+>Sashiko flagged the TCU locking issue=2E On a CI20 keeping just the
+>INTC cascade unthreaded still left the RT kernel unable to boot=2E
+>With the TCU change it reached userspace and ran cyclictest on both
+>CPUs=2E OpenAI Codex prepared and tested the change=2E
+>
+>Link: https://lore=2Ekernel=2Eorg/all/sashiko-outbox-281700@kernel=2Eorg/
+>Fixes: 9536eba03ec7 ("irqchip: Add irq-ingenic-tcu driver")
+>Signed-off-by: Florian Fainelli <f=2Efainelli@gmail=2Ecom>
+>Signed-off-by: Th=C3=A9o Lebrun <theo=2Elebrun@bootlin=2Ecom>
+>---
+> drivers/irqchip/irq-ingenic-tcu=2Ec | 41 +++++++++++++++++++++++++++++++=
++++++++-
+> 1 file changed, 40 insertions(+), 1 deletion(-)
+>
+>diff --git a/drivers/irqchip/irq-ingenic-tcu=2Ec b/drivers/irqchip/irq-in=
+genic-tcu=2Ec
+>index eebfdf107bd9=2E=2E1076a80d5832 100644
+>--- a/drivers/irqchip/irq-ingenic-tcu=2Ec
+>+++ b/drivers/irqchip/irq-ingenic-tcu=2Ec
+>@@ -10,6 +10,7 @@
+> #include <linux/irqchip/chained_irq=2Eh>
+> #include <linux/mfd/ingenic-tcu=2Eh>
+> #include <linux/mfd/syscon=2Eh>
+>+#include <linux/of_address=2Eh>
+> #include <linux/of_irq=2Eh>
+> #include <linux/regmap=2Eh>
+>=20
+>@@ -82,6 +83,44 @@ static void ingenic_tcu_gc_mask_disable_reg_and_ack(st=
+ruct irq_data *d)
+> 	regmap_write(map, ct->regs=2Edisable, mask);
+> }
+>=20
+>+/*
+>+ * The irqchip is the first TCU user=2E Publish one regmap for the IRQ,
+>+ * timer and clock drivers before they look it up through syscon=2E
+>+ * The cascade and clock event paths must be able to use it in hard IRQs=
+=2E
+>+ */
+>+static struct regmap *__init ingenic_tcu_init_regmap(struct device_node =
+*np)
+>+{
+>+	static const struct regmap_config config =3D {
+>+		=2Ereg_bits =3D 32,
+>+		=2Eval_bits =3D 32,
+>+		=2Ereg_stride =3D 4,
+>+		=2Emax_register =3D TCU_REG_OST_CNTHBUF,
+>+		=2Euse_raw_spinlock =3D true,
+>+	};
+>+	void __iomem *base;
+>+	struct regmap *map;
+>+	int ret;
+>+
+>+	base =3D of_iomap(np, 0);
+>+	if (!base)
+>+		return ERR_PTR(-ENOMEM);
+>+
+>+	map =3D regmap_init_mmio(NULL, base, &config);
+>+	if (IS_ERR(map)) {
+>+		iounmap(base);
+>+		return map;
+>+	}
+>+
+>+	ret =3D of_syscon_register_regmap(np, map);
+>+	if (ret) {
+>+		regmap_exit(map);
+>+		iounmap(base);
+>+		return ERR_PTR(ret);
+>+	}
+>+
+>+	return map;
+>+}
+>+
+> static int __init ingenic_tcu_irq_init(struct device_node *np,
+> 				       struct device_node *parent)
+> {
+>@@ -92,7 +131,7 @@ static int __init ingenic_tcu_irq_init(struct device_n=
+ode *np,
+> 	unsigned int i;
+> 	int ret, irqs;
+>=20
+>-	map =3D device_node_to_regmap(np);
+>+	map =3D ingenic_tcu_init_regmap(np);
+> 	if (IS_ERR(map))
+> 		return PTR_ERR(map);
+>=20
+>
