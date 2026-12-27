@@ -1,57 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798412997;
-	b=DZOaxTf0N1XKgIm/DRIIAFjfrRN6WExIm2JGiD9U2Co4psRmXq+lzVeLS3itCMKJ8Y0L
-	 G/lGRewiiDND38NcGzTzTWh1XcZ0sVQaMPr64PhNHA1NtyNQ8LbQlY6U+2RH0Ccdtlv46
-	 aEqswVoTNRwMcoyl3jT+kP+G3qGWSv9SwRrXSXwjscOFSJLVCFW40aKI1Yr9jFyvS6TGI
-	 u+WAKJE/wcQDC6c0l/E9j2KI/CggJRGr+ujwdTYtqIiBr6XNjpFRr7p0QQz8B/2/1VLEk
-	 hn5c6euzPS4O0OEPiW5uAWFL44307z0s4xvMqNKtZWQbAsX2c7BnYDlUQUBcGG0LDGA==
+	t=1798414135;
+	b=cprv9Cti8UOyzXVaCWf+vuNuODpWHSF+W66OkKVijXdG9d0tkXhZ9ySaBduuybC3WKOV
+	 q9xzwAqyLtY8p3+GKSRpxzGsM3ctz8CrWkw/X/cB5XZmcW2L7tFze5Mv2Noty6mRjuPNI
+	 LXO1BIK09F3PiD1z/OrmopI5Hk7xApxvgNcBYPX+LY8NF16wKj0kKxozUtFV1BCL3Vqjz
+	 g2zmzp1k61Lgz3FDjHCgq0aE3/J2p6NTg8J3YFebBoAjCLylIybOVGYhTMXAH7ZUMQync
+	 BPKHL6NfpQn5pOQYUpPTG/Lk3I/YGQzLXosO1BomVHCt2DPMqFanLqnKsGTUaFeJOdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798412997;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=cWDRn4QVdcnTj/8Gl5FZ/7huolYSdKfh1PbwuMw3+Xw=;
-	b=DvEr3w8iOmsnKKQ4aUdMh2PMZYjX5CZcEKH5UQSLlMVWmIPforu/OJ+UVLO/oxLOK+6s
-	 MEq+scr2amuuEEMlsQBVzCqEkCAYRG4cLinc5l2ceamfDcnMtwodplcvcIjKX3uUrS8d6
-	 sz5p7y32hG0O0e8GwGzpp7cxhMMq+DpOjyRYaLIvdMe40L7DBWLKs8GRvHXEAlkwiCZJN
-	 HytAJngeu3hsU8GkRwMllC+luKdKstBXzYAqYm49OlLP01eFDmb3dDUelHc2ah4by9Y6h
-	 IpUvIudaVro4RIMfL5F8tDfiEECn/SkQSD5lPSOwG25fDZm1ym4t/o+th0lFnKAWE8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798414135;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=mqj/zLqo+jgkpERoybbPHr1EeBZfS/BeEZnGfz4zVLE=;
+	b=Y0Cro4BT0OLs6oaCYh90GTJ00ljWxNzhIr/CLafV2iPB9xLcETay3cdTh4NnMBZeVRQ/
+	 tA/l3Ph2LOolFY8kvyrNWvm0VzcG3sTNSVlikpKeVXPjGkt280iDoSRzBzqfMwnwpfnUm
+	 AZkHCbDRoN9bSrPz+Q2JenhqWm6rpiJTFyjZ3PHycYwXwyya5kwdjze/nnsDO1bnN0P/i
+	 fsrzpgYyz4o4mZ0vlro75u558LKBZ52cVGgn+tlFr/R1v9+O0hluDtibQ+ZYpouTMp4i3
+	 bAxhuVxrENOY974lnEf5weIbYntmvRiqGrT2iMfHSsTUne5e1o6HpNvMSemzXwxC7hQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Z/t1MHYM";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=iv0fnDO6;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 333F6606A31F
-	for <linux-gpio@vger.kernel.org>; Sun, 27 Dec 2026 23:09:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F881606A32A
+	for <linux-gpio@vger.kernel.org>; Sun, 27 Dec 2026 23:28:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F881606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z/t1MHYM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F12701F000D9;
-	Sun, 27 Dec 2026 23:09:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798412997;
-	bh=cWDRn4QVdcnTj/8Gl5FZ/7huolYSdKfh1PbwuMw3+Xw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Z/t1MHYMYj4hDYmBTrcoSvJDEI0mUEjl4+eyFhtj6wVPVMpWExg9NjFEA+oeOKKd3
-	 YYwyxk88OxIhdMexgW20b56+9XL/xxw+itMIESK+5p1MHir5t3lsaCdv87gH0obXtB
-	 Vjt6bIrT7vBc2y1fPLUAgcw/yFGJUPcpXr+YCp+eaEoS/heDmDRDHenrOuKnvb/mHb
-	 J3Ts+jzuJm/QHpif+hGePNNhhdWDmhQrEYCrEVKBFGQ2qeMzwe4kIvm9PQe2mPSqSW
-	 kRPanUHnnIMr0RVE1uRYSzE4J8VswIaxQj0ugZS11A/5M1MQvu7u+PiAOiWCcRu66X
-	 Ph4qOikR88Vlg==
-Message-ID: <sashiko-outbox-289857@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 3/4] gpio: mvebu: mark the GPIO lines used as
- interrupts
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Rosen Penev" <rosenp@gmail.com>
-Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261227225329.55358-4-rosenp@gmail.com>
-References: <20261227225329.55358-1-rosenp@gmail.com>
- <20261227225329.55358-4-rosenp@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=iv0fnDO6
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so40131345e9.2
+        for <linux-gpio@vger.kernel.org>; Sun, 27 Dec 2026 15:28:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1798414132; x=1799018932; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mqj/zLqo+jgkpERoybbPHr1EeBZfS/BeEZnGfz4zVLE=;
+        b=iv0fnDO6nWqlzxf2nJT72xJ8AENP99dVNVb7kDZO4CzcF8SgUXEKO9IgfH0U98BeJE
+         Lq2Gy4eQ0GTHF2T+Ih2sPRUlKniES6i4QzeXeca3P3v5hgSpXc/6pk1nEF+iDzfo2WPX
+         hl0jBalN75q6WeVWG+G7ViDOj69v6tEQVYgR7csMnNYQFWG9MwqNrmmPSCxsYsvxrVVm
+         NyVSHHGbJG/KxccMdiQ/EXIsBEQhcvMvRR3XEXRYxgT7eZerYbi1++h/yAja992llljV
+         /o0+qm6NLwJbYsyLaKLEO8Vw+X2Z6OScfezx4RbA/6yJgRRZB6lqZvGhfbYPkEf3oROP
+         BXEg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798414132; x=1799018932;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mqj/zLqo+jgkpERoybbPHr1EeBZfS/BeEZnGfz4zVLE=;
+        b=mwjh6Eoa+cu9cjDkXPLQbiKFQWvpIeVfpQ8clGtORkL/3HxY6ui8EjOSz7AXxrbbm5
+         VqirjKHwg3tnNlYDTDOE52fEQ1IQgxx11vgHi0Tw7/VGHiNq1f3I2GaEV3OQaR2T8O9C
+         DPld0o2XhJLmXVkPDb97owviGC1RkdZCz6RmVfgcnigAqDOJXdBj0eQCj0D9hHzcqstf
+         6Wrp58rdqTt8wGoB2Xuo0ysUXJU7LVVYFEzBHaYevLqcd/Re0Jj6/r70ZUH3Y4ipqRqx
+         jEEr5Y3zRzuB/A384fog2IqfUc5mYaEoCWocfASONVWcYjh6FMtDPUNAN24iCj272KQC
+         rRCw==
+X-Forwarded-Encrypted: i=1; AL+hErE0X6xMcqQsmiWxTi2nXjlHT8sifTQTJ5+0/WKhfF1LkIPMkHqn0/nlQkNrmctL+KbxkAFGVeOrw/tv@vger.kernel.org
+X-Gm-Message-State: AB4q+uFwL0TknbaWgimXMhLh9dnSxHhGbxOre0WP0WyZh7pS+iPVk9Q8
+	0fA8WylvhawcgHnInmPZcjrdU7MFm93V5DhKx/tNYiZrUptEr3UUw37CUkZuUUolDcc=
+X-Gm-Gg: AZFdTZevYl4+YfeBUgB4Bq6hCs8eXKkT412ZE4R+vCNBBfQx2JJWyWD/BaKLSt74P1/
+	SvCZLdfXmEK1RGfVrE5lI51ADi91LeR0HBnSGgomZaPtP56eLA950nIWsflMezbSSrA/ylAyjxO
+	fymBA93vWXHOYjHtqlckspbWyAysZs4lhlVRupXfGyBlsp1FJue/qzSIGFggG8d2ZX6f+XWXmqZ
+	6jf/FtdjL2+Rn9vsvMn5T71b8rZFqt+LAa8SnHa/srw8/qBVPv/9Yz3gi1NmMH/4ovuZ+F/B0TC
+	4wyqI4TxIUMcDX9nIjCICmKYDlmm/n9DewvWEjGl+QRf/SMB2usZy6Na3TeLFUNU+ijWd0EfyRl
+	XjqWqi3EmgMcMXF3HMN9Bmknv1Gt1nnl3fYW3z3RN2pbeP88rN0o679NOi49XsLlNvvS7j/dGy2
+	Qz5GAnl11T16OYGIAUXaaakc4YZhW/y64Lmfu/JbWalWEVMzpjkL+ZMJk+WidLmYf/B3K3Km1D9
+	1d9nPaEE7L2FSG86OBcWEZdAATt9cRRB6Odti95Ujg5rd86yxMETVPA1tBGxV/kiEKgFevUHaFA
+	evSPUuHVE+AwAtE62mmKPGWm/3leZJxQfgkNele+4VabgR1B15Qwzb1/
+X-Received: by 2002:a05:600c:3110:b0:4bd:c0fe:61e4 with SMTP id 5b1f17b1804b1-4bdcf8c940cmr321719065e9.17.1798414132459;
+        Sun, 27 Dec 2026 15:28:52 -0800 (PST)
+Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f95dcsm679831845e9.7.2026.12.27.15.28.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 15:28:51 -0800 (PST)
+Date: Mon, 28 Dec 2026 00:28:48 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: gregkh@linuxfoundation.org, rafael@kernel.org, johan@kernel.org, 
+	corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
+	broonie@kernel.org, geert+renesas@glider.be, linusw@kernel.org, brgl@kernel.org, 
+	vishal.l.verma@intel.com, dave.jiang@intel.com, alison.schofield@intel.com, 
+	iweiny@kernel.org, mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com, 
+	xuanzhuo@linux.alibaba.com, jgross@suse.com, sstabellini@kernel.org, 
+	oleksandr_tyshchenko@epam.com, baohua@kernel.org, xiaqinxin@huawei.com, 
+	m.szyprowski@samsung.com, robin.murphy@arm.com, driver-core@lists.linux.dev, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-spi@vger.kernel.org, 
+	linux-gpio@vger.kernel.org, nvdimm@lists.linux.dev, kvm@vger.kernel.org, 
+	virtualization@lists.linux.dev, netdev@vger.kernel.org, xen-devel@lists.xenproject.org, 
+	iommu@lists.linux.dev
+Subject: Re: [PATCH 00/10] driver core: Follow-up fixes for driver_override
+Message-ID: <azGentFhSLAJfC2u@monoceros>
+References: <20261220231616.2142382-1-dakr@kernel.org>
+ <DNVV9X7WZIU1.4SYI66MRLLBG@kernel.org>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -61,123 +107,59 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 23:09:56 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="j26xmhfaemxtynzb"
+Content-Disposition: inline
+In-Reply-To: <DNVV9X7WZIU1.4SYI66MRLLBG@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] gpio: mvebu: UAF and NULL deref racing irq_reqres/relres with
-  teardown
-- [Medium] gpio: mvebu: TOCTOU race lets request_irq() bypass unbind
-  teardown
---
 
-commit a8d5cd7469739ca4a11cdc34ff9414cd0d19838a
-Author: Rosen Penev <rosenp@gmail.com>
+--j26xmhfaemxtynzb
+Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH 00/10] driver core: Follow-up fixes for driver_override
+MIME-Version: 1.0
 
-gpio: mvebu: mark the GPIO lines used as interrupts
+Hello Danilo,
 
-This commit adds irq_request_resources() and irq_release_resources()
-callbacks to the mvebu GPIO generic irq_chips so requested interrupts mark
-their lines as used for IRQs, and holds a gpio_device reference until the
-IRQ domain is removed.
+On Sun, Dec 27, 2026 at 11:26:24PM +0100, Danilo Krummrich wrote:
+> On Mon Dec 21, 2026 at 12:15 AM CET, Danilo Krummrich wrote:
+> >   driver core: fix allow_driver_override in the workaround comment
+> >   docs: driver-model: document driver_override restrictions
+> >   nvdimm: ramdax: Allow untainted use of driver_override
+> >   gpio: aggregator: Allow untainted use of driver_override
+> >   bus: simple-pm-bus: Allow untainted use of driver_override
+> >   vdpa: Allow untainted use of driver_override
+> >   xen/pciback: Allow untainted use of driver_override
+> >   dma-mapping: benchmark: Allow untainted use of driver_override
+> >   driver core: Add device_driver_override_excludes()
+> >   spi: Fix driver matching for devices created via new_device
+>=20
+> I'd like to include this in a -fixes PR to Linus before -rc1, please let =
+me know
+> if there are any concerns.
 
-> diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
-> index f84889d24f5fd..d5a8b15bf0a5e 100644
-> --- a/drivers/gpio/gpio-mvebu.c
-> +++ b/drivers/gpio/gpio-mvebu.c
+I didn't review the individual drivers in detail, but on a quick glance
+they all seem reasonable. I wonder how you found those.
 
-[ ... ]
+Acked-by: Uwe Kleine-K=F6nig <u.kleine-koenig@baylibre.com>
 
-> @@ -412,6 +414,34 @@ static int mvebu_gpio_to_irq(struct gpio_chip *chip,=
- unsigned int pin)
->  /*
->   * Functions implementing the irq_chip methods
->   */
-> +static int mvebu_gpio_irq_reqres(struct irq_data *d)
-> +{
-> +	struct irq_chip_generic *gc =3D irq_data_get_irq_chip_data(d);
-> +	struct mvebu_gpio_chip *mvchip =3D gc->private;
-> +	int ret;
-> +
-> +	ret =3D gpiochip_reqres_irq(&mvchip->chip, irqd_to_hwirq(d));
-> +	if (ret)
-> +		return ret;
+Thanks for cleaning up behind me
+Uwe
 
-[Severity: Medium]
-Can a concurrent request_irq() slip past gpiochip_free_remaining_irqs()
-during unbind and leave an active irqaction on the removed IRQ domain?
+--j26xmhfaemxtynzb
+Content-Type: application/pgp-signature; name="signature.asc"
 
-Because mvchip->chip.can_sleep is false and get_direction is set,
-gpiochip_reqres_irq() -> gpiochip_lock_as_irq() calls
-gpiod_get_direction(), which acquires and releases gdev->srcu before
-GPIOD_FLAG_USED_AS_IRQ is set:
+-----BEGIN PGP SIGNATURE-----
 
-CPU0                              CPU1
-request_irq()
-  mvebu_gpio_irq_reqres()
-    gpiochip_lock_as_irq()
-      gpiod_get_direction()
-        /* drops gdev->srcu */
-                                  gpiochip_remove()
-                                    rcu_assign_pointer(gdev->chip, NULL)
-                                    synchronize_srcu(&gdev->srcu)
-                                    gpiochip_free_remaining_irqs()
-                                      /* skips line: flag not set */
-      set_bit(GPIOD_FLAG_USED_AS_IRQ, ...)
-    return 0
-  /* installs desc->action */
-                                  mvebu_gpio_remove_irq_domain()
-                                    irq_domain_remove(domain)
-                                      <-- irqaction left on freed domain
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsxnywACgkQj4D7WH0S
+/k4f1ggAoC9dnuiuePZB2XhwQBFNFsKm/FaQX7PZkLSunESW9i2PY9o4wKRg0CPS
+nv374b3YqjFUiUyfm2G6BGi+C7z7cYwBg+/LrEIE1LS4xPUx3zeXA1Xq81X54zr+
+nvcL4VWl4RickU9PF1RtCbPfKnNSElJBVw/PM2wYZ6rwQyoDhG0Lv27LtFbWDV3e
+kBe/80426VymlyLkYPY7VpCY1blBeDfUxAgPMk5eN9f6L/WCRBjR+wRVvsJraYeG
+ls2sS9Oic2BVgylzcuoTMYp5bItLKARYAN8+2ZTF9HnNTUyNTF7rYiqrB6bcSG6x
+8gq3PmT8eacfRWSbFDWRbMh9MK2g8w==
+=GZ3Q
+-----END PGP SIGNATURE-----
 
-request_irq() then succeeds after gpiochip_remove(), running
-mvebu_gpio_irq_set_type() after the chip is gone and leaving an active
-irqaction on a freed IRQ domain, which causes a use-after-free when the
-consumer later calls free_irq().
-
-[ ... ]
-
-> @@ -1349,6 +1379,8 @@ static void mvebu_gpio_remove_irq_domain(void *data)
-> =20
->  	irq_domain_remove_generic_chips(domain);
->  	irq_domain_remove(domain);
-> +
-> +	gpio_device_put(mvchip->gdev);
->  }
-
-[Severity: Medium]
-Can mvebu_gpio_remove_irq_domain() free the generic irq_chip, gdev, and
-mvchip while mvebu_gpio_irq_reqres() or mvebu_gpio_irq_relres() is still
-running?
-
-__setup_irq() calls irq_request_resources() and __free_irq() calls
-irq_release_resources() in sleeping context under desc->request_mutex,
-without holding desc->lock or an RCU read lock.  The synchronize_rcu()
-calls in mvebu_gpio_remove_irq_domain() do not wait for them, and
-irq_domain_remove_generic_chips() only takes desc->lock while clearing
-d->chip_data and freeing the generic chip:
-
-CPU0                              CPU1
-__setup_irq()
-  /* holds desc->request_mutex */
-  mvebu_gpio_irq_reqres(d)
-    gc =3D irq_data_get_irq_chip_data(d)
-    mvchip =3D gc->private
-                                  mvebu_gpio_remove_irq_domain()
-                                    irq_domain_remove_generic_chips()
-                                      /* clears d->chip_data, frees gc */
-                                    irq_domain_remove(domain)
-                                    gpio_device_put(mvchip->gdev)
-                                  devm kfree(mvchip)
-    gpiochip_reqres_irq(&mvchip->chip, ...)
-      <-- use-after-free on mvchip and gdev
-
-If CPU1 clears d->chip_data before CPU0 reads it, gc->private hits a NULL
-pointer dereference.  A similar race affects mvebu_gpio_irq_relres(): once
-gpiochip_unlock_as_irq() clears GPIOD_FLAG_USED_AS_IRQ,
-gpiochip_free_remaining_irqs() skips the line and teardown can free mvchip
-and gdev before gpiochip_relres_irq() reads gc->gpiodev->owner.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227225329.5535=
-8-1-rosenp@gmail.com?part=3D3
+--j26xmhfaemxtynzb--
