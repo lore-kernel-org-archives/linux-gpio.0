@@ -1,104 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798457321;
-	b=uXWdhsmlfFMsxFeQWGXkVvymcSVOJwQbe3pp3lju6PNFJZFnlUnjwn6xZTMKCAA1KC8j
-	 zr2WCQydeyM8FvvgC2vYott8mEIrMZPW4US2/opqoDyRcNiDdlSnLLcvONyl3CAJZ7KSe
-	 8/Ztua0vakcpW7Kj0HX8PzTUo4oEFbSPS4kJVwEow0Rj5aQ40h5WG8IYN1UQCBX/Iwugc
-	 DYdjGmuRaK4BPe7y4VtQiS/hHqXvet2//aK3wsW7BXY2X/SGnQQMRkKp5ZNjBul2lZlTJ
-	 BMQD97Ugn/84wYkQ9OcmBWIfktTwlfmGFGKZMPB4+IOFVtD+nhFJskebjO5II7KNQVw==
+	t=1798457624;
+	b=jY9Oo3YeiQWq+mB+5ZuZ0RoFS9m/3rqK7CbR66APiVuLJIy/YHi2t8aOto6naPi03OR9
+	 pH1ZUsCjjS80Keg3cv9ogxzoIA5jV94xgPqSMicX60yMymFvE+qRR/Vq+l4hZxw6mGIUU
+	 WgtsdbNwoWlqPvmW2wSf/ZPrdmgdg6zMzLTg8/4h6UbjIKcN0iWa9AsDhAqdRLEvxgQ0Z
+	 VytUygZD3rnHhM058pox5yCbpWrNn7gA7bgAQfvv6iL11HpYcmvJJcBfpbipM/BeMQSCf
+	 AsxlXDJYoAJWxwDwSCLQN9dtmhG2mWEL1trB9rc/7E7Bd5du/Spw6EWMcEnU9nJhVmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798457321;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=NHJdWR3og8FOHF5bxVCC8lgt9MsdDbAyEVCP/Nincq8=;
-	b=xcF3SZYAz4edq/zSkcg+PSFkSFEpog8s0Jwk04TjPhjVdoHhtidqIzVp8cmwZRarbDrr
-	 x7VhsQf8gUtSt8DMsbR6lrH7Cwrre8lODtAymBMKbRLWsddUoMfAmDZ5FbcBQMa1QfFGf
-	 0ssUpKoyKUxy1XQaY1rRuQN3yoiknIoqoYVtA3SueRlkVGXdeXUN/jJ7hS4YN3GP3BVpW
-	 tsRMn6Oh2jkoPuFFVtQFqopSsTftqIMDrRqkNBLRL6vZEeW08O6ffDxebpIpTBT9NAwIv
-	 SOZEtncYXwbEAbGYmtEprlIcizzMxZB9J+4Wq6BIWzBbHVKkDEodALJKsIT6EPw2PKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798457624;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ZrAI0VWxOMsYF+s3H1L5YvQpO0kHvzzuQlICb0T1muw=;
+	b=Ff929Kir/LVy/MnrvFyCvSEBdZTn+xfMLPJu6294j0bwwsM7W/W3oHATZF8MhX7F5iiZ
+	 G1y/9OGh4H1ZuNbHPHPuCSQLg2pyCcYkq831cxQZU+2ecfeNtr90BU1JcKTJzjUpiPsfn
+	 K6xcmgVNlz0U1x2GbP6yM+DzjDA4D/MIDgZPKKRdAXCei0+tI568NyPRQL5Eiam9/G4Yh
+	 A3UXyo0TXda2UnSrZjqOAYyyB3wRIKTi84G8Q6J+/p6ZL9eTxUCLdNW9Uxh7dWFjJtDFY
+	 E7zGbNnCvvXh0h1GCVT+DPXF/FD0Rd4RL0wk60xjHI7R0ZlFR1EEs5s7DqFvi6tXt7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l5ZXXFfX;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YmKqUd//";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19C74606A682
-	for <linux-gpio@vger.kernel.org>; Mon, 28 Dec 2026 11:28:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19C74606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7839606A690;
+	Mon, 28 Dec 2026 11:33:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l5ZXXFfX
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4eff3b8cf92so2934000f8f.0
-        for <linux-gpio@vger.kernel.org>; Mon, 28 Dec 2026 03:28:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798457319; x=1799062119; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NHJdWR3og8FOHF5bxVCC8lgt9MsdDbAyEVCP/Nincq8=;
-        b=l5ZXXFfX2eBnhTgOS5jEa9U1LJ9iOGC+7kDDQ6xvUIxkhM4+uB5x4oqD5pMtyFmO4J
-         pL/HXPm/JTR0FK9EltnRJN4sSDIxj2Al37kPXtDuNHJRhpNw0IgrUiLk2nDJSscHuXZ1
-         +s6ZNdX5JKH53Y4dd2SUdr5pTIdCDfpbZVTQdXzLNB/wCec5qYRoUd3STZWS7xTMKQyk
-         Pr8kA+R7eMJ46l8mc8USNhcqtnQGMjAA/bJT4IpYALSs4d8lvIZdkQ7i7DRD6u1l3Mk/
-         O5imfd6xhKrvLBPgi9T8xiLz6eBAvAP0B8v3R2M1bO/kYpS+XwQJW9YzVCJTKyK+BI2C
-         Tikw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798457319; x=1799062119;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NHJdWR3og8FOHF5bxVCC8lgt9MsdDbAyEVCP/Nincq8=;
-        b=YwzsdiNikp9oMYqotBwA8zijltTWCvnMAsqJ9OGL1vCKiLUhP9mMfyvxlQCNyHtXom
-         aYN3pRq7y8Qw1aWoQiMIK93VN+43lRe6txNwcC0d5DyUW6MnkTXQOIKvjYEKtYmYNt4u
-         FlalWdjYNXsb8Sv3roOrmLUonk3qEPtZExNlQoOnvEQsph7LRb8AAJUhAmsmYbeQ2SG2
-         ArB+DkyTvjhiRHnYwOyJPXt6f4plNFnkoaQb8INjhXtR/bWei4avA6+tRuypwOzYdgo7
-         WdvKqBpraCNXWm+4Z1yVFLMwhpymVror1jn6wvN2sVikuV5oSXJflA1UO4VAOumpIZ7N
-         Dghg==
-X-Forwarded-Encrypted: i=1; AL+hErF/Se7/B50E1/u0GEK8B9miEYfnr40oM/OrT56d+r9dyTccZcwjnQeAKuSqMrnhuu3bLSWr7W235mY9@vger.kernel.org
-X-Gm-Message-State: AB4q+uEH8cvBIzgNasuYS9N/EmBOq1pNim70OcuQjyMX7Ar9FcLPHN5K
-	kwXc2NQ821j8hJ9n7I8LnfQ0Sy12L0GLbKE2X8kOo804FxVcBJmMWYEH
-X-Gm-Gg: AZFdTZcwA49pY83buVQc1mMhvaRn3xE9A+Opr+ciHfYPr2BYoYGPA8E8CtkCvUAyxT0
-	k/AHHKptwfCt0jcF8RNW4MKwLQIH4KvjDMBzqh4hXfPt6nT+OgsMdemTskn9u9XgZzfj1gViVFh
-	d9FwBm/yMTCxuntRMqbE2EXvshpyK/S+CqA70ofJ94jdIcKhtXm6nx9iMFQ5nY7ewuxU/TYbqyX
-	lBeNUow6IOW70weky3GiaJZk8DIRSbwYCNFU1zW1q5GELV+Rc1+9H7Kw2trcyX9V8gC9AxHmC41
-	PNjvuqhNG/+P3DVA5LogBT6/Bax0GgtRMLBxsPEKQ1LwxtptRz7hibyfXGvHxVcz29u2d8qdaoJ
-	Gz4WwWQAR+s8fzGV6VTvywglmsE7gwLlZbmsf1SEi9zzb/9DiSYm5pVWaL/zIR7Bc3XY5dDYXca
-	v2B1XRmCAtmdFBVrWjrdeeGLecMRXfDAjxxFhXvzmejGTHrFBnmggxtROkzRX3Edi18W2f8923D
-	IqrEnMsb3RLRAhS0os6w6I8YlZJkwVKwj9L0PlKoXob0hqW3N+LFLXEF31KTjW5dhYeZUrt+ZqF
-	JdQAbGwjgG+yXVtAkj20f0WoYmKDG0unX1zoYGigNwRDMc7XKyU+y8CzrFV3pHEXFVm/wE5IzLq
-	d8iLOc9Ti2xQlSn70XzuU1XnAigrKmqwo/U2EJlEKULpTK8d7chXfAuOTNTuDpZr7Ac69Aprv94
-	E=
-X-Received: by 2002:a05:6000:41de:b0:48e:66d0:664c with SMTP id ffacd0b85a97d-4effbcc015cmr34157002f8f.15.1798457319364;
-        Mon, 28 Dec 2026 03:28:39 -0800 (PST)
-Received: from DESKTOP-C7CH80I.localdomain ([154.121.26.239])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f135d086desm37685333f8f.32.2026.12.28.03.28.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 03:28:39 -0800 (PST)
-From: Mohammed Benachir <hacenbm144@gmail.com>
-To: youngmin.nam@samsung.com,
-	krzk@kernel.org,
-	s.nawrocki@samsung.com,
-	alim.akhtar@samsung.com,
-	linus.walleij@linaro.org,
-	peter.griffin@linaro.org,
-	semen.protsenko@linaro.org,
-	ivo.ivanov.ivanov1@gmail.com
-Cc: linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/5] pinctrl: samsung: fix incorrect pin-bank entries on Exynos2200/7885/8890/8895
-Date: Mon, 28 Dec 2026 11:24:58 +0000
-Message-ID: <20261228112458.589-1-hacenbm144@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20251202093613.852109-3-youngmin.nam@samsung.com>
-References: <20251202093613.852109-3-youngmin.nam@samsung.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YmKqUd//
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30E3B1F000D9;
+	Mon, 28 Dec 2026 11:33:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798457624;
+	bh=ZrAI0VWxOMsYF+s3H1L5YvQpO0kHvzzuQlICb0T1muw=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=YmKqUd//uwkao9ZEeqN0F3rGfACqOKJ8ZBqv9bpRuF91bAOSn9uKVi1P84AceJAHi
+	 XkNKiwnr3fhN9X3jRGZridLP/HrOc6qQv5EO2aPpptPluD6vpwYlHLPOvYhhrhNV/V
+	 s8GoCZl1ErWADQ/qzC27UVgjj0i6hfCpwzJVVsHyysmqx9t2diCDinZYj8G4i4xonr
+	 6dZqf1ZE5i7j4TtPrdLzWGxHdnrsHmHY/7ukob3/DFRPoEwdNPKE0nLY9CGpwSJSkD
+	 FPNU6xnKhDlYCwGiqkf3Brz+cbBFAPXIMBH3N3FTc8LaxwStq3Ut5LLQlhpd/4N/NM
+	 WozsHekiLXq4w==
+Date: Mon, 28 Dec 2026 11:33:20 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Dmitry Baryshkov via B4 Relay
+ <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
+Cc: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, Abel
+ Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee
+ Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
+ Kroah-Hartman <griffin@kroah.com>, Bjorn Andersson <andersson@kernel.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+ Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski
+ <m.szyprowski@samsung.com>, Konrad Dybcio <konradybcio@kernel.org>,
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
+ Thara Gopinath <thara.gopinath@gmail.com>, Daniel Lezcano
+ <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
+ <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij
+ <linusw@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, Sebastian Reichel
+ <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Wim Van
+ Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Nam
+ Tran <trannamatk@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark
+ Brown <broonie@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, Jaroslav Kysela
+ <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
+ linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
+ linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
+ linux-sound@vger.kernel.org
+Subject: Re: [PATCH RFC 05/48] driver core: platform: Add
+ platform_get_match_data()
+Message-ID: <20261228113320.30109780@jic23-hlaptop>
+In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-5-b3488aad9392@oss.qualcomm.com>
+References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
+	<20261227-b4-spmi-pmic-flat-v1-5-b3488aad9392@oss.qualcomm.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -108,58 +90,90 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi Youngmin,
+On Sun, 27 Dec 2026 05:55:09 +0200
+Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org> wrote:
 
-On Tue, 2 Dec 2025 at 18:36, Youngmin Nam wrote:
-> Exynos2200
-> - gpq0/1/2 were using EXYNOS_PIN_BANK_EINTN(), which implies a
->   'bank_type_off' layout (.fld_width = {4,1,2,2,2,2}).
-> - Per the SoC TRM these banks must use the 'alive' layout
->   (.fld_width = {4,1,4,4}).
+> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> 
+> A platform device can be matched either by the firmware node or by the
+> platform device ID table. device_get_match_data() handles only the former
+> case, so the drivers which support both have to look at the ID table entry
+> on their own.
+> 
+> Add a helper which checks both, similar to i2c_get_match_data() and
+> spi_get_device_match_data().
+> 
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Good.  I've asked a few folk to do this as part of various driver submissions
+over the years, but it never quite happened and I never got to it myself.
 
-I tested the Exynos2200 part of this patch on a Galaxy S22 Ultra
-(SM-S908B, b0s): patches 1/5 and 2/5 on a 6.17 kernel with my
-own drivers and two SELinux fixes. The Exynos8890 hunks do not apply there
-because 6.17 does not have that SoC, I left them out.
+There are some sashiko comments on possible use after free, but I think
+they apply to paths that don't matter for the ways this will typically
+be used.  Maybe it could be hardened though so take a look and
+make your own choice.
 
-The patch is right, gpq0/1/2 have 4-bit pull and drive fields. Registers
-of the alive controller (0x15850000):
+For me this is good enough!
 
-         PUD      DRV
-  gpq0   0x3330   0x00
-  gpq1   0x0011   0x44
-  gpq2   0x0011   0x00
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
-gpq0 was set by my Bluetooth driver (pull-up on pins 1 to 3). gpq1 and
-gpq2 have two pins each and I know of nothing in my kernel that sets them,
-so these should be the values left by the bootloader.
 
-"pins" in debugfs, the lines that differ:
+> ---
+>  drivers/base/platform.c         | 26 ++++++++++++++++++++++++++
+>  include/linux/platform_device.h |  2 ++
+>  2 files changed, 28 insertions(+)
+> 
+> diff --git a/drivers/base/platform.c b/drivers/base/platform.c
+> index 7e3d874c9208..766c77d661f0 100644
+> --- a/drivers/base/platform.c
+> +++ b/drivers/base/platform.c
+> @@ -1232,6 +1232,32 @@ platform_match_id(const struct platform_device_id *id, struct platform_device *p
+>  	return NULL;
+>  }
+>  
+> +/**
+> + * platform_get_match_data - get match data of a platform device
+> + * @pdev: platform device
+> + *
+> + * Get the data from the firmware match table of the driver and, if there is
+> + * none, from its platform device ID table.
+> + *
+> + * Return: match data or NULL if there is none.
+> + */
+> +const void *platform_get_match_data(const struct platform_device *pdev)
+> +{
+> +	const struct platform_device_id *id;
+> +	const void *data;
+> +
+> +	data = device_get_match_data(&pdev->dev);
+> +	if (data)
+> +		return data;
+> +
+> +	id = platform_get_device_id(pdev);
+> +	if (!id)
+> +		return NULL;
+> +
+> +	return (const void *)id->driver_data;
+> +}
+> +EXPORT_SYMBOL_GPL(platform_get_match_data);
+> +
+>  #ifdef CONFIG_PM_SLEEP
+>  
+>  static int platform_legacy_suspend(struct device *dev, pm_message_t mesg)
+> diff --git a/include/linux/platform_device.h b/include/linux/platform_device.h
+> index 3bd0f1f0d870..60ffe95fe794 100644
+> --- a/include/linux/platform_device.h
+> +++ b/include/linux/platform_device.h
+> @@ -43,6 +43,8 @@ struct platform_device {
+>  
+>  #define platform_get_device_id(pdev)	((pdev)->id_entry)
+>  
+> +const void *platform_get_match_data(const struct platform_device *pdev);
+> +
+>  #define dev_is_platform(dev) ((dev)->bus == &platform_bus_type)
+>  #define to_platform_device(x) container_of((x), struct platform_device, dev)
+>  
+> 
 
-            before            after
-  gpq0-1    PUD 0  DRV 0      PUD 3  DRV 0
-  gpq0-3    PUD 0  DRV 0      PUD 3  DRV 0
-  gpq1-0    PUD 1  DRV 0      PUD 1  DRV 4
-  gpq1-1    PUD 0  DRV 1      PUD 1  DRV 4
-  gpq2-1    PUD 0  DRV 0      PUD 1  DRV 0
-
-With the patch I also let the driver write the same pull values again
-through pin_config_set() for all 8 pins, and the registers did not change.
-gpq0 is the UART of the Bluetooth chip (uart1_bus in
-exynos2200-pinctrl.dtsi, all four pins with pull-up). From the code, the
-old table would write 0xff there instead of 0x3333.
-
-The phone boots Android with this kernel. Music and a phone call over
-Bluetooth work. They also worked before, because my Bluetooth driver sets
-these pins itself.
-
-Not tested: patch 3/5 (FLTCON) and system suspend.
-
-Tested-by: Mohammed Benachir <hacenbm144@gmail.com> # Exynos2200
-
-I used an AI assistant (Claude) for the test modules and this mail.
-
-Regards,
-Mohammed
