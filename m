@@ -1,56 +1,86 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798455650;
-	b=Xcns1IesIlf7dqGfzU2MHmP+T4FznIfjIkcTXsKpsdvs8DDJETZmQpvId6oHQhBdwa3X
-	 cx+KuvNYsC1dmTbpn35mF5nvrA3fbnbcASlGnjwsNHg7yetzyOgtI8DkD39kXBPEbHTQ/
-	 yOC/ZdcWrqC0xNGDHAskckZp/E+zzw5NhMHZky+y0TnKgjd3L0zVcoLAJIDT1guy8Nb1o
-	 xs07cTLKz24znl0WgVosBVmb+5a8/j4HFBKeqbYn0aydcaINuM9z4/jQ6DQmCxSxRKZYJ
-	 /qWibq+dvWsinvbHzgR1OqOtHdRsbQAKLrSj1UTNSedpuOQdMdoHsHGjFHDkwdxY/cg==
+	t=1798457236;
+	b=mrrCFFVLxD1f8/a6Lb9n4gvHKcLshDZC1eti8NZJJ7QyEYladQQjMOaLTMlRFd74PDgK
+	 Ie2VJJ7iCM6ZvwCtgimDzVietoyP6BIFKI2SXrmcDKYyfCiaU0jAFITLg2oojZvo8VqtC
+	 +eSs4tfDd1L1eqNC1gCRcdvOjYRLWFYRLjWoRxmXCyLAfw3tLieuGzrngWXRpz6O6HJui
+	 QDObso23WqApiWmQo/W9jsKo62nokdyxfI1t0Fo6ujXhdYCrq0dmJpCQTTTwk359+mVkI
+	 j5BxlSBrOG+pISdpF0fZl6f7V2Jiy9ueDfqwUpVjWYw6d22aIOfOI57wkRW08Gfqf9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798455650;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=2ZZfs+bv69GIVUWDpOQbMrEMkjBbTxjFGnJdgpZsfjI=;
-	b=n85buunQ1AIS5E2uB0hs7HhlxuVzm2nGPshdBxmQKGZ/TAEj2JnMUlxT2n5KWDJRdMW7
-	 l6foMnWI6fmXy08Ag9AnUJKpEp9kyao0oxRuubCZ8yY/gRo8LIirQt9rqe+TPTx7MS882
-	 GRj7eBLOThXU/2nqkCIl/ZZUY7HN4xTv7dSMkU3HccqPFhLVIx3eZkbb7m/gzxZypgnLX
-	 YClV1/s2BXYf5SO464z/FveFHhAgkZb/2HvqZ1jR7vFG6sCiuqEbGragVcQvDQ5lQW0rz
-	 DrnNbEplbpjbVsQmVT3mb+vvVxJwgYI0BU9hdxJDVJbgwB/Rwiicy2MwS4FGGE/rF+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798457236;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=jnRDiN2AU4pKd2B6d84W7lTDbhUH/JFuIMrPVfIzYsw=;
+	b=c1ZltksYhdklW03I4ix+oPZ3aTGfXfOhHbZPfBz+ak/r1SQemJh0Wi60iV50/MN1PXEz
+	 Fydh5OVOB+H5zzGCPWZSM0iOAyQ5Eb+pMCmRIBjeo+oaI1eTNXZTXyJW9d85Onrukcyzj
+	 tMoja4KZrdrC97wGNxxIm3WEaGP71IRmcItsi3zEiOpxNVA/RRzkamvIyIo4CHCwHSEsx
+	 0LkeuTGy5MLeEBlsLjTUH8QTZ4ItUSqa8OmamjTsZgjHR+tlt0ZPhGYyPB5386nsTSmVk
+	 Ks+/WVH9P/m4BJRJRXFsqatGIn40Af0WdSRePTpgyF+x/YFbm77ihGDsyT1fK5/fX0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MMzzxFsC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EeeLocWD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAF34606A684
-	for <linux-gpio@vger.kernel.org>; Mon, 28 Dec 2026 11:00:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88B9E606A31F;
+	Mon, 28 Dec 2026 11:27:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MMzzxFsC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E1491F000E8;
-	Mon, 28 Dec 2026 11:00:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EeeLocWD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 635CC1F000D9;
+	Mon, 28 Dec 2026 11:26:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798455650;
-	bh=2ZZfs+bv69GIVUWDpOQbMrEMkjBbTxjFGnJdgpZsfjI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MMzzxFsC+y7uaSyL56MhsVxbuNgZFZWqxHPJbIV7vpKI+D8YCf4Walv1xT5n/QXAh
-	 4oBExp9Qqzh+Q49ishojBHQeSNvPVjEyrTzacsmnxWRncayMmdS38AWTvW18jk8v+t
-	 M0reOW9SVagK1BriaPesZu8ksEoELlQ0iMuhUddfQB/XaqqjNHJxUwUt40KaVRnFpU
-	 DZOsBP0fIr6uyRVxX+n/zNeJfi+e4S+opmPrMaqKNPdL7/PgqxAY5A28NXftllGMho
-	 hbdrk0vR/eGvNKzTF/Yigr8S3T20mctVqilJm5zvMdhNV+NyXW7j6Ziycq+cTqLDjM
-	 O7BoAZ92K8e9w==
-Message-ID: <sashiko-outbox-290253@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RESEND] selftests/gpio: skip when gpio-mockup is not
- available
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Eva Kurchatova" <eva.kurchatova@virtuozzo.com>
-Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261228105409.3799780-1-eva.kurchatova@virtuozzo.com>
-References: <20261228105409.3799780-1-eva.kurchatova@virtuozzo.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798457236;
+	bh=jnRDiN2AU4pKd2B6d84W7lTDbhUH/JFuIMrPVfIzYsw=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=EeeLocWDoaM/zRvksrmu5+TLd5F6oHRbXH/G9pdxNVFis1aAb9pc058yKwJ+8fhxd
+	 hJzc2bsOb5KrprRUjZbi4/RHzqIwvpEEutKFfJgzJN3WJ3+u01WK/lXfK4ouIQ1gDM
+	 WK1hPq1y/HCw7S8x2m+AXzSFn4vN02ySlkKgMkkdcn6KTWbopoccfwfoGHKxadE86t
+	 ZoD6W+N2nyzCD8ZFYNdhVD+j/y5rDNNXtTaM8XH9R5gPwIOwnutyxVHsoqHjMNvI2F
+	 AuSGtYmcW5E5sD296KQKYixoEnSR/jZcsdK8pwAcxhRlQCgyXCNKJQGd7e4ptDq2qd
+	 +gGxddWf7cBLg==
+Date: Mon, 28 Dec 2026 11:26:52 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Dmitry Baryshkov via B4 Relay
+ <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
+Cc: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, Abel
+ Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee
+ Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
+ Kroah-Hartman <griffin@kroah.com>, Bjorn Andersson <andersson@kernel.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+ Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski
+ <m.szyprowski@samsung.com>, Konrad Dybcio <konradybcio@kernel.org>,
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
+ Thara Gopinath <thara.gopinath@gmail.com>, Daniel Lezcano
+ <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
+ <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij
+ <linusw@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, Sebastian Reichel
+ <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Wim Van
+ Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Nam
+ Tran <trannamatk@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark
+ Brown <broonie@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, Jaroslav Kysela
+ <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
+ linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
+ linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
+ linux-sound@vger.kernel.org
+Subject: Re: [PATCH RFC 04/48] driver core: platform: Prefer IRQ resources
+ if the OF node is reused
+Message-ID: <20261228112652.21317503@jic23-hlaptop>
+In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-4-b3488aad9392@oss.qualcomm.com>
+References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
+	<20261227-b4-spmi-pmic-flat-v1-4-b3488aad9392@oss.qualcomm.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -60,82 +90,55 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 11:00:49 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] selftests/gpio: prerequisite() fails to skip built-in
-  CONFIG_GPIO_MOCKUP=3Dy
-- [Low] selftests/gpio: prerequisite() checks hyphenated
-  /sys/module/gpio-mockup
-- [Low] selftests/gpio: commit message quotes impossible ls error and
-  wrong sysfs path
---
+On Sun, 27 Dec 2026 05:55:08 +0200
+Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org> wrote:
 
-commit 428ab435217561f07b6d5809d1b3d363d2666793
-Author: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> 
+> A platform device can share the OF node with its parent. If the node
+> describes interrupts, platform_get_irq() returns the interrupt of the
+> parent, even if the device has an interrupt resource of its own. For
+> example, functions of an MFD chip get the interrupt line of the chip
+> rather than the interrupt provided by its IRQ controller.
+> 
+> The drivers have to work around that by assigning the node only after
+> getting the interrupt. This is fragile: max77620_thermal does that, but
+> the node stays assigned after unbinding the driver, so binding it again
+> returns the interrupt of the parent.
+> 
+> Use the interrupt resource, if there is one, for the devices which reuse
+> the OF node of another device. The devices which rely on the interrupts
+> of their parent have no such resource and are not affected.
+> 
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-selftests/gpio: skip when gpio-mockup is not available
+Should work, but overall it feels to me like we need some docs to explain
+the priority in this function between potential places to get an interrupt
+number from.  The code is getting a tiny bit too complex for that
+to be obvious any more!
 
-This patch adds a check in prerequisite() to skip gpio-mockup.sh when
-the gpio-mockup driver is not found via modinfo or /sys/module/.
 
->   # ls: cannot access '/sys/kernel/debug/gpio-mockup': No such file
->   # GPIO gpio-mockup test FAIL
->
-> Skip unless the driver is a module modinfo can find, or is loaded or
-> built in as /sys/module/gpio-mockup reports.
+> ---
+>  drivers/base/platform.c | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/base/platform.c b/drivers/base/platform.c
+> index 9317bb2ece2a..7e3d874c9208 100644
+> --- a/drivers/base/platform.c
+> +++ b/drivers/base/platform.c
+> @@ -193,7 +193,9 @@ int platform_get_irq_affinity(struct platform_device *dev, unsigned int num,
+>  	struct fwnode_handle *fwnode = dev_fwnode(&dev->dev);
+>  	struct resource *r;
+>  
+> -	if (is_of_node(fwnode)) {
+> +	if (is_of_node(fwnode) &&
+> +	    !(dev_of_node_reused(&dev->dev) &&
+> +	      platform_get_resource(dev, IORESOURCE_IRQ, num))) {
+>  		ret = of_irq_get(to_of_node(fwnode), num);
+>  		if (ret > 0 || ret == -EPROBE_DEFER)
+>  			goto out;
+> 
 
-[Severity: Low]
-Is this commit message accurate about the failure mode and sysfs path?
-
-Neither gpio-mockup.sh nor gpio-mockup-sysfs.sh runs ls; insmod_test()
-uses find on debugfs, and when the module is absent the script fails
-earlier in remove_module() before touching debugfs.
-
-The second paragraph also names /sys/module/gpio-mockup instead of the
-kernel's underscored /sys/module/gpio_mockup, and states that a built-in
-driver is supported even though gpio-mockup.sh requires a loadable
-module.
-
-> diff --git a/tools/testing/selftests/gpio/gpio-mockup.sh b/tools/testing/=
-selftests/gpio/gpio-mockup.sh
-> index fc2dd4c24d069..b13ccecd4a716 100755
-> --- a/tools/testing/selftests/gpio/gpio-mockup.sh
-> +++ b/tools/testing/selftests/gpio/gpio-mockup.sh
-> @@ -51,6 +51,9 @@ prerequisite()
->  	DEBUGFS=3D$(grep -w debugfs /proc/mounts | cut -f2 -d' ')
->  	[ -d "$DEBUGFS" ] || skip "debugfs is not mounted"
-> =20
-> +	modinfo $module >/dev/null 2>&1 || [ -d /sys/module/$module ] ||
-> +		skip "$module module is not available"
-> +
->  	GPIO_DEBUGFS=3D$DEBUGFS/$module
->  }
-
-[Severity: Low]
-Can [ -d /sys/module/$module ] ever succeed when module is "gpio-mockup"?
-
-Kbuild and modpost normalize hyphens to underscores, so the kernel
-creates /sys/module/gpio_mockup rather than /sys/module/gpio-mockup.
-The fallback check always fails, causing spurious skips when modinfo
-cannot resolve a module loaded via insmod.
-
-[Severity: Medium]
-Should prerequisite() skip when CONFIG_GPIO_MOCKUP=3Dy is built in?
-
-gpio_mockup_ranges is a read-only (0400) module parameter evaluated only
-at init, so gpio-mockup.sh has to unload and reload the module in
-remove_module() and insmod_test().
-
-On a CONFIG_GPIO_MOCKUP=3Dy kernel, modinfo exits 0 via modules.builtin
-(and /sys/module/gpio_mockup also exists), so prerequisite() passes and
-the script fails in remove_module() instead of skipping.
-
-Checking that modinfo does not report a builtin module, as
-check_netconsole_module() does in lib_netcons.sh, would skip cleanly on
-built-in kernels.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228105409.3799=
-780-1-eva.kurchatova@virtuozzo.com?part=3D1
