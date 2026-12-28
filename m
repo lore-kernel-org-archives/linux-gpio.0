@@ -1,96 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798455424;
-	b=mzfd4+uXYGmHntelV5YGrc32FA0Ua9zy9TbmgkWlBofsK2MIxlTup/71/nR5edPZo5ph
-	 CsC0jKGmjDUWl+fyI7xykQcMx3ivntCLbXSQEJQ/8EhZUtMSYesnrV0PPe35t0LUISjnL
-	 3NaDUKSTjVQ8j6ve/7Bn9kfR5vL12IDJ3ktIFvdv9iFyNRIvAtxziYgcBLBXRRxmC+joa
-	 BQ6VUyBS+svD4mYYVOiPSK7xLx/dq4/QJQWiCMnpXzINNW6A+GMQnFBVjXwoZxF8DMbW2
-	 F418AaGn4J+1+EXuivn9+XtkE2awHwsNbqkreE8DzD3uoO5eePf6ynsCr6KhZROcuoQ==
+	t=1798455650;
+	b=Xcns1IesIlf7dqGfzU2MHmP+T4FznIfjIkcTXsKpsdvs8DDJETZmQpvId6oHQhBdwa3X
+	 cx+KuvNYsC1dmTbpn35mF5nvrA3fbnbcASlGnjwsNHg7yetzyOgtI8DkD39kXBPEbHTQ/
+	 yOC/ZdcWrqC0xNGDHAskckZp/E+zzw5NhMHZky+y0TnKgjd3L0zVcoLAJIDT1guy8Nb1o
+	 xs07cTLKz24znl0WgVosBVmb+5a8/j4HFBKeqbYn0aydcaINuM9z4/jQ6DQmCxSxRKZYJ
+	 /qWibq+dvWsinvbHzgR1OqOtHdRsbQAKLrSj1UTNSedpuOQdMdoHsHGjFHDkwdxY/cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798455424;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=fotkqgzen3BQjfJBtL0oFGVAltuFDogY/vVx0NEtMXM=;
-	b=fO5mzx1+B4ymX6QFtGtAkTtoKr9nZNUaUNXMSoCVWxnCmb0V9z1mn39omflLViEPIbLB
-	 0haQn+EzQsxILdmKNNPOcWp7GiihJUkx2fy/cxIei5yCTogciBtTDtpUwKIxNpdVj6CCL
-	 OQh3ZSW9pBiL+2O2UpFI89J3L6enDMQo4FWnJHGkpPHXa+dk8Bj6zWhgErqiexiqONOXB
-	 TR/LXZmIzrLcHzEy2tI7t0fLXdGb+XdqxZQtYVKm3+UHnZkI5TY4LBM1GCZmaBsji92Kp
-	 4L6Wi4izJwJJ5dRRdbSsgY/2Z7QlNe8cXe2r1juiPovdIyPzEi4nN53Dmm7s5KaTCoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798455650;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=2ZZfs+bv69GIVUWDpOQbMrEMkjBbTxjFGnJdgpZsfjI=;
+	b=n85buunQ1AIS5E2uB0hs7HhlxuVzm2nGPshdBxmQKGZ/TAEj2JnMUlxT2n5KWDJRdMW7
+	 l6foMnWI6fmXy08Ag9AnUJKpEp9kyao0oxRuubCZ8yY/gRo8LIirQt9rqe+TPTx7MS882
+	 GRj7eBLOThXU/2nqkCIl/ZZUY7HN4xTv7dSMkU3HccqPFhLVIx3eZkbb7m/gzxZypgnLX
+	 YClV1/s2BXYf5SO464z/FveFHhAgkZb/2HvqZ1jR7vFG6sCiuqEbGragVcQvDQ5lQW0rz
+	 DrnNbEplbpjbVsQmVT3mb+vvVxJwgYI0BU9hdxJDVJbgwB/Rwiicy2MwS4FGGE/rF+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qm0ckT1c;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MMzzxFsC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0971660A260F
-	for <linux-gpio@vger.kernel.org>; Mon, 28 Dec 2026 10:57:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0971660A260F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAF34606A684
+	for <linux-gpio@vger.kernel.org>; Mon, 28 Dec 2026 11:00:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qm0ckT1c
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4eff3b8cf92so2916451f8f.0
-        for <linux-gpio@vger.kernel.org>; Mon, 28 Dec 2026 02:57:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798455422; x=1799060222; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fotkqgzen3BQjfJBtL0oFGVAltuFDogY/vVx0NEtMXM=;
-        b=qm0ckT1cHFZ6NdNwHcd8TNGlqNXrVL6twUST0PzRDpFstzc84wkVezgdHjTZtcotD/
-         hYt7smJN8jbysH/qfYy3hRR8Nm7ASHsmIe1bplcYzF5p4FATw8kbqatnPdBBUF628Act
-         jonHLy7LpOMEt/YFp6oQRQHfLXewZ0XM/mI3gPPHctKAPNAo9T0C9cloUl02P297dZ9T
-         m8zDNCoFRCEdigJKq50L7MsrY+s2lNanXJ2zvZBk5rP897Y1MXkkRYglLLoNifn2EjTi
-         bWELqH0b+QEadT/PgNgWQI9Yf+jh6OhS61sn3eczpDY3+AfmeP/Uinb0M/tMFSEBMU3o
-         5dmA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798455422; x=1799060222;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=fotkqgzen3BQjfJBtL0oFGVAltuFDogY/vVx0NEtMXM=;
-        b=FFBRTIX7YS7YKQbR4LYQpJjEvaHqjG/Wl1z1F4PKmpyFRUuhdbJzDECIffSCSY0+lk
-         AMJ3GtNc1OXyoUzxmyvjT6voX/x1NN4nMneuKf4+ApeDWThtr2olw2GZfoPrIfAHlvxL
-         YyYRyfe5DLKIdfjS/I+EUTB/31BcSmCGl5tj7CFGCW5ejMzjYzfkAyCq6tkeXFRq3/yE
-         rryLItgLJ/DCH4rpI/cjJx5oTst7TXX50m+4/WTJOiz6ijGWjh0pTHx23pmg7BU7EItn
-         EA4QTXaDS8fBL7mpjzueGrV3KfKi60p3NdPPcTXbblNyu9S6U8EejDcpYQ5D91Dro+JY
-         D9cQ==
-X-Forwarded-Encrypted: i=1; AL+hErF/fx0Zzp7dl+kMab4GPS72p2pwrcqQP7G2Y8njNwAJ9+WySpJCK63no4P1JZ0NaMmrC7OZlsvqcIID@vger.kernel.org
-X-Gm-Message-State: AB4q+uHMt9VeOEKz5jRBhNyC6iBOLXkZRrr19Xfc56Knr1mNDI6ylBwm
-	Jm6uVlT7qYTHAaJgpfklxy1uGig/VrQ6s6f3FB/FEocl9EFwkbtGS5FbKB+/wCNcHbo=
-X-Gm-Gg: AZFdTZenbSfoERikavis8KmzzMZydRZ5AaORGpKDsSeW2J0JmCu3HstizM71Vhzeg47
-	GVjF4ygXWABXoy+YVoeUd7SGfL9nOqa6iRASzDfiNauj1UaDWT8fjwBqbeRZguITMM9Ml5Fn+IP
-	RXNLd5OeO9tsgDxcCdkk1s0a8A8RYFvSHlGI7/LapOFMwAM3iZSowDkp03jJccqkI6iQbDcaPNc
-	Nl67BARACMDg1tsQc8y1W4hWHumYoyz1Zvo+rnnUgf2NeiVWoOfKz1HTfNsUcDdEO5ajhBIhYse
-	Tq5dHxfC0XHn2SLo7ExRfe4Si22b71vSdKkVVchLBOjsUP3y9YaDlpf5HPiFB0k2l+IgNMDHBAv
-	XoaMv7XXcT6iGIaAZd+wfvwLUgznJNJwD3OKCjt+rWm/klSV21Dq/MluAPmLARtLtD6IBhvPegv
-	1PwL2LktHF0Sk54yjWA4G6KAR0ffN5MHHnpQc8UHNrlqrO3MHkxsTARlRr+sTZ6HXfXI3yvSfw1
-	xcCJxYaiGuAgFytytNwUoJoS02gN1NvfEj67a4hyqqMCch/ZZmiXdjyzDtRrGDHITVWTweYytio
-	l4vo618JcKiCjOz+fODdg3AvzQLLOJpZzMECWkZy/x8GHRj4lQvc9UPT4sM=
-X-Received: by 2002:a05:600c:4ed3:b0:4bd:b775:74eb with SMTP id 5b1f17b1804b1-4bdcf8b89fdmr323122885e9.29.1798455422321;
-        Mon, 28 Dec 2026 02:57:02 -0800 (PST)
-Received: from linaro.org ([2a02:2454:ff25:4f10:b72d:660:bf6:9ca6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4aee05fsm492887875e9.4.2026.12.28.02.57.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 02:57:01 -0800 (PST)
-Date: Mon, 28 Dec 2026 11:57:00 +0100
-From: Stephan Gerhold <stephan.gerhold@linaro.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org,
-	devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-Subject: Re: [PATCH 9/9] pinctrl: qcom: spmi-mpp: Don't add the GPIO pin
- range twice
-Message-ID: <azJAfGCg-X44qDF0@linaro.org>
-References: <20261228-spmi-mpp-fixes-v1-0-6892b3a73c69@linaro.org>
- <20261228-spmi-mpp-fixes-v1-9-6892b3a73c69@linaro.org>
- <sashiko-outbox-290220@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MMzzxFsC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E1491F000E8;
+	Mon, 28 Dec 2026 11:00:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798455650;
+	bh=2ZZfs+bv69GIVUWDpOQbMrEMkjBbTxjFGnJdgpZsfjI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=MMzzxFsC+y7uaSyL56MhsVxbuNgZFZWqxHPJbIV7vpKI+D8YCf4Walv1xT5n/QXAh
+	 4oBExp9Qqzh+Q49ishojBHQeSNvPVjEyrTzacsmnxWRncayMmdS38AWTvW18jk8v+t
+	 M0reOW9SVagK1BriaPesZu8ksEoELlQ0iMuhUddfQB/XaqqjNHJxUwUt40KaVRnFpU
+	 DZOsBP0fIr6uyRVxX+n/zNeJfi+e4S+opmPrMaqKNPdL7/PgqxAY5A28NXftllGMho
+	 hbdrk0vR/eGvNKzTF/Yigr8S3T20mctVqilJm5zvMdhNV+NyXW7j6Ziycq+cTqLDjM
+	 O7BoAZ92K8e9w==
+Message-ID: <sashiko-outbox-290253@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RESEND] selftests/gpio: skip when gpio-mockup is not
+ available
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Eva Kurchatova" <eva.kurchatova@virtuozzo.com>
+Cc: linux-gpio@vger.kernel.org
+In-Reply-To: <20261228105409.3799780-1-eva.kurchatova@virtuozzo.com>
+References: <20261228105409.3799780-1-eva.kurchatova@virtuozzo.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -100,45 +60,82 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-290220@kernel.org>
+Date: Mon, 28 Dec 2026 11:00:49 +0000
 
-On Mon, Dec 28, 2026 at 10:28:05AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] pinctrl: qcom: missing Fixes trailer in pmic_mpp_probe() bug fix
-> --
-> 
-> commit 8feb255c4b7792fbce91ebdbddafe480aecf631c
-> Author: Stephan Gerhold <stephan.gerhold@linaro.org>
-> 
-> > pinctrl: qcom: spmi-mpp: Don't add the GPIO pin range twice
-> >
-> > For device trees with "gpio-ranges" (required by the binding nowadays), the
-> > gpio core already adds the pin range while registering the GPIO chip. The
-> > driver adds the same range again, so it shows up twice.
-> >
-> > Only call gpiochip_add_pin_range() if the property is missing, to stay
-> > compatible with older device trees. The SPMI GPIO driver does the same
-> > since commit 149a96047237 ("pinctrl: qcom: spmi-gpio: fix gpio-hog
-> > related boot issues").
-> >
-> > Signed-off-by: Stephan Gerhold <stephan.gerhold@linaro.org>
-> 
-> [Severity: Low]
-> This fixes the duplicate pin range registration from the unconditional
-> gpiochip_add_pin_range() call in pmic_mpp_probe().  Should this include:
-> 
-> Fixes: cfb24f6ebd38 ("pinctrl: Qualcomm SPMI PMIC MPP pin controller driver")
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261228-spmi-mpp-fixes-v1-0-6892b3a73c69@linaro.org?part=9
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] selftests/gpio: prerequisite() fails to skip built-in
+  CONFIG_GPIO_MOCKUP=3Dy
+- [Low] selftests/gpio: prerequisite() checks hyphenated
+  /sys/module/gpio-mockup
+- [Low] selftests/gpio: commit message quotes impossible ls error and
+  wrong sysfs path
+--
 
-Maybe, but the change is mostly cosmetic AFAICT. Also, the original
-driver was fine, it started duplicaing the pin ranges later when
-"gpio-ranges" was added to the DTs. I think this is good as-is.
+commit 428ab435217561f07b6d5809d1b3d363d2666793
+Author: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
 
-Thanks,
-Stephan
+selftests/gpio: skip when gpio-mockup is not available
+
+This patch adds a check in prerequisite() to skip gpio-mockup.sh when
+the gpio-mockup driver is not found via modinfo or /sys/module/.
+
+>   # ls: cannot access '/sys/kernel/debug/gpio-mockup': No such file
+>   # GPIO gpio-mockup test FAIL
+>
+> Skip unless the driver is a module modinfo can find, or is loaded or
+> built in as /sys/module/gpio-mockup reports.
+
+[Severity: Low]
+Is this commit message accurate about the failure mode and sysfs path?
+
+Neither gpio-mockup.sh nor gpio-mockup-sysfs.sh runs ls; insmod_test()
+uses find on debugfs, and when the module is absent the script fails
+earlier in remove_module() before touching debugfs.
+
+The second paragraph also names /sys/module/gpio-mockup instead of the
+kernel's underscored /sys/module/gpio_mockup, and states that a built-in
+driver is supported even though gpio-mockup.sh requires a loadable
+module.
+
+> diff --git a/tools/testing/selftests/gpio/gpio-mockup.sh b/tools/testing/=
+selftests/gpio/gpio-mockup.sh
+> index fc2dd4c24d069..b13ccecd4a716 100755
+> --- a/tools/testing/selftests/gpio/gpio-mockup.sh
+> +++ b/tools/testing/selftests/gpio/gpio-mockup.sh
+> @@ -51,6 +51,9 @@ prerequisite()
+>  	DEBUGFS=3D$(grep -w debugfs /proc/mounts | cut -f2 -d' ')
+>  	[ -d "$DEBUGFS" ] || skip "debugfs is not mounted"
+> =20
+> +	modinfo $module >/dev/null 2>&1 || [ -d /sys/module/$module ] ||
+> +		skip "$module module is not available"
+> +
+>  	GPIO_DEBUGFS=3D$DEBUGFS/$module
+>  }
+
+[Severity: Low]
+Can [ -d /sys/module/$module ] ever succeed when module is "gpio-mockup"?
+
+Kbuild and modpost normalize hyphens to underscores, so the kernel
+creates /sys/module/gpio_mockup rather than /sys/module/gpio-mockup.
+The fallback check always fails, causing spurious skips when modinfo
+cannot resolve a module loaded via insmod.
+
+[Severity: Medium]
+Should prerequisite() skip when CONFIG_GPIO_MOCKUP=3Dy is built in?
+
+gpio_mockup_ranges is a read-only (0400) module parameter evaluated only
+at init, so gpio-mockup.sh has to unload and reload the module in
+remove_module() and insmod_test().
+
+On a CONFIG_GPIO_MOCKUP=3Dy kernel, modinfo exits 0 via modules.builtin
+(and /sys/module/gpio_mockup also exists), so prerequisite() passes and
+the script fails in remove_module() instead of skipping.
+
+Checking that modinfo does not report a builtin module, as
+check_netconsole_module() does in lib_netcons.sh, would skip cleanly on
+built-in kernels.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228105409.3799=
+780-1-eva.kurchatova@virtuozzo.com?part=3D1
