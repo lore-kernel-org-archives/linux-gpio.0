@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798453686;
-	b=sa8yt0rZMbhwEPqXAIre1xaR4fEnj1mpWpuvIkr7ID/DPrVszy6Fj3WYA1s7ErqFN2K6
-	 utmEWWosR54O3bUq7xGvR5kbBMR3J/PrYKRTu7pmcDI+xCl8vL13Vt47fR3Hw8jJ2l0UE
-	 rMaIiM+re2T0QXFELOKNsY2tCngeqxmEJfoBrNGb401dJQm16UVxDFcdCZSWGNY5c9PHy
-	 Jee7gyqdByZHSOdkUb/JNl99MBGUR/F/jOt+Jg6ssMaZdhhnkCq8QekvJgHOm5HBvukv0
-	 jc59yN7xFsGvCGw5AxhGTglOFciE/zWHYCXog/zMkBR1PH97Og0IZP0ibb0ZD6Y+TrQ==
+	t=1798453751;
+	b=vpaG2bEFhvOOHmpzNdTfvKOThtGbb4ROUuaz67vWiA5rdsGY5IUYKmxSh905OpTlX15O
+	 tLjBDJkR/+IobBBdRf91T8/mcy8LRqTPtU2ZzvBWQ4ohiqLrRNuk0UZUsk3kB58fg2TCS
+	 prOrMWARjZ748IaG0ILJWq5JqmZW73H+dEccraN+oCTkbsy2kc3WQ3iaVlhGRFMCw+gTM
+	 SVqtVL3AUxug0BLcIDbU6uYIU15YSaVPqh/vMbevBKmK0npAgPODk2nLA9hwvOaqkwmRz
+	 5p3AHZD7AFox0UtS1nQD30Xu+4JOhqp8PSEmQok4qD9onn4vthuAHI4C9IkUnLRYlpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798453686;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798453751;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=rX/n5XneRYZDApKomBHoOYYhoap8OUwZeJFMlcKgAWc=;
-	b=qhXIkm1HO+FvF1+aMPoG2hfQc4WvQ5seRtg7qIOi1eHJirlpMLZ9MYZ27qTmP3d+gMth
-	 WAIqG6Sm1gSoU4whs++sNhyuxGOdWyNiwXGkq3PPhVdW+uS212vgGJJ1eRtNAZHpFvPa5
-	 fcwG1s3vCjTwKuu+O9N0TSfpSNfSL3KVNxcLyQiTHsMgJvq/o8OdQkbWdT4wmZ6XWmJzR
-	 atsHyPqj6Zh9QLtNz7+Fi5M5pxjkRsGVvM2Vrj6LOSgTszfmArvT1HPqLLAx6RIvBx81z
-	 xlBiPin2g2Y72IVXLSJJkhczQa8R3tkX/jtyeBFoWHplOcxYl7fZPJnsLtZUyIGAcXA==
+	bh=3EDZd707Hwg9bUYpY8cWxoCHJRGcdz0V6h0a+ZNP68Y=;
+	b=lAZ5l6b40JRVGWYtCopjV/mHJZYM61LtfnESkMtZpx4a9XmTMCb68GpwiiBmy+103c+k
+	 kUv6UI8/hzqZeq2ibP+cOcQwvqxwF4LyNPYRMXgQoSl332/Qd1hcMpLsI7BlscGk3OVDZ
+	 MenrdXCWhzqeEkAEa+llMUZthMUWE+PgdyKjL+Yu1BCvN6RC2hxuLPC3tBtq6ZEni3heW
+	 xnX23U0wRtabKILoGhwCNwSO0/sFOtKVp9ATaVsuniPnVCesMVstZWUDIbtL0qgrGEv14
+	 eJIs1BeqGXhHpu+t6+vefMsRyXfxg7zLNHwnNDND4SGDnSu2xVGgAs0VaE6isIIxfIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FFtw6A7T;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UyDu/q1o";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA06B606A31F;
-	Mon, 28 Dec 2026 10:28:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BDB3606A31F;
+	Mon, 28 Dec 2026 10:29:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FFtw6A7T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 155961F000DA;
-	Mon, 28 Dec 2026 10:28:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UyDu/q1o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3E4C1F000D9;
+	Mon, 28 Dec 2026 10:29:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798453686;
-	bh=rX/n5XneRYZDApKomBHoOYYhoap8OUwZeJFMlcKgAWc=;
+	s=k20260515; t=1798453751;
+	bh=3EDZd707Hwg9bUYpY8cWxoCHJRGcdz0V6h0a+ZNP68Y=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FFtw6A7T0hX4bDt6A6JNN1Y2H74qCYLULKrjXcBuN6EFCezGpN0DLdJ3AGGNHxAko
-	 HqtRa9xLW4GagH1FK5iuCg6vggdjen4BaXIYqeL6eGcKLsL8HW4MKFlfn8OgjXOiQ9
-	 dVnOXMrsEpw3PkQgkBZYSylBhgaBwZ++9KdxtKdCn7PupOjeqtAeFsnAbTQgivnjw8
-	 hxo67xfc25azC+/nS36rKf3QkkHyLojUls9b5KsmdOjA/ljx31Y860D6+eF/5WnugU
-	 klhZHcCrPeY0baZnnmDpWHk8RmW9EGjIFXWXug2RWUTWmoBXgm5GgWLhcmoHWH4QfT
-	 d9DsQX4i3S11Q==
-Message-ID: <sashiko-outbox-290220@kernel.org>
+	b=UyDu/q1oWqAKaFeAwsxP7htqf87AGIDvu/vUTH1MU3H/QxusXQanv1EiiijoPmrJU
+	 uneptWm8L4wiEWpFjJP9YNvFdzNoGiO69i+PXZQu4ybmggD5u7Jct85coeeLmM+GBV
+	 pTnt4p99pu2bQlIfctDm4/nVMdvnrTCrQgxtWWy4CGrAjCR9qABeVn/Cf9vuALNznM
+	 R5R3Ix0IWUPV2l9VIBMCIFQgZhblX5pIrLoRbNv0SqxyW33Iit/prxKz08OXs0iS7h
+	 KMCdENaiGv4dBdFixNLiKg/LFVF3sHFUkxkGJWNM3/m+BCvv2RV47Zjp13QutF7yL7
+	 kpSIjNxNwJy9w==
+Message-ID: <sashiko-outbox-290224@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 9/9] pinctrl: qcom: spmi-mpp: Don't add the GPIO pin
- range twice
+Subject: Re: [PATCH 4/9] pinctrl: qcom: spmi-mpp: Don't cache new config
+ until it is applied
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Stephan Gerhold" <stephan.gerhold@linaro.org>
 Cc: linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261228-spmi-mpp-fixes-v1-9-6892b3a73c69@linaro.org>
+In-Reply-To: <20261228-spmi-mpp-fixes-v1-4-6892b3a73c69@linaro.org>
 References: <20261228-spmi-mpp-fixes-v1-0-6892b3a73c69@linaro.org>
- <20261228-spmi-mpp-fixes-v1-9-6892b3a73c69@linaro.org>
+ <20261228-spmi-mpp-fixes-v1-4-6892b3a73c69@linaro.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
@@ -61,37 +61,98 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 10:28:05 +0000
+Date: Mon, 28 Dec 2026 10:29:10 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] pinctrl: qcom: missing Fixes trailer in pmic_mpp_probe() bug fix
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] pinctrl: qcom: spmi-mpp: unlocked whole-pad RMW races in
+  pmic_mpp_config_set()
+- [Low] pinctrl: qcom: spmi-mpp: mid-sequence write failure desyncs pad
+  cache
 --
 
-commit 8feb255c4b7792fbce91ebdbddafe480aecf631c
+commit 3427966c725a2db281d9ed06f89cba8e03f09821
 Author: Stephan Gerhold <stephan.gerhold@linaro.org>
 
-> pinctrl: qcom: spmi-mpp: Don't add the GPIO pin range twice
->
-> For device trees with "gpio-ranges" (required by the binding nowadays), t=
-he
-> gpio core already adds the pin range while registering the GPIO chip. The
-> driver adds the same range again, so it shows up twice.
->
-> Only call gpiochip_add_pin_range() if the property is missing, to stay
-> compatible with older device trees. The SPMI GPIO driver does the same
-> since commit 149a96047237 ("pinctrl: qcom: spmi-gpio: fix gpio-hog
-> related boot issues").
->
-> Signed-off-by: Stephan Gerhold <stephan.gerhold@linaro.org>
+pinctrl: qcom: spmi-mpp: Don't cache new config until it is applied
+
+This commit changes pmic_mpp_config_set() to modify a local copy of
+struct pmic_mpp_pad and write it back to the cached pad only after all
+register writes succeed.
+
+> diff --git a/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c b/drivers/pinctrl/qc=
+om/pinctrl-spmi-mpp.c
+> index 98bc53f472c4d..bf13689ce77f5 100644
+> --- a/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
+> +++ b/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
+> @@ -406,12 +406,14 @@ static int pmic_mpp_config_set(struct pinctrl_dev *=
+pctldev, unsigned int pin,
+>  			       unsigned long *configs, unsigned nconfs)
+>  {
+>  	struct pmic_mpp_state *state =3D pinctrl_dev_get_drvdata(pctldev);
+> -	struct pmic_mpp_pad *pad;
+> +	struct pmic_mpp_pad *old, *pad, cpy;
+>  	unsigned param, arg;
+>  	unsigned int val;
+>  	int i, ret;
+> =20
+> -	pad =3D pctldev->desc->pins[pin].drv_data;
+> +	old =3D pctldev->desc->pins[pin].drv_data;
+> +	cpy =3D *old;
+> +	pad =3D &cpy;
+> =20
+>  	/* Make it possible to enable the pin, by not setting high impedance */
+>  	pad->is_enabled =3D true;
+> @@ -514,7 +516,12 @@ static int pmic_mpp_config_set(struct pinctrl_dev *p=
+ctldev, unsigned int pin,
+> =20
+>  	val =3D pad->is_enabled << PMIC_MPP_REG_MASTER_EN_SHIFT;
+> =20
+> -	return pmic_mpp_write(state, pad, PMIC_MPP_REG_EN_CTL, val);
+> +	ret =3D pmic_mpp_write(state, pad, PMIC_MPP_REG_EN_CTL, val);
+> +	if (ret < 0)
+> +		return ret;
 
 [Severity: Low]
-This fixes the duplicate pin range registration from the unconditional
-gpiochip_add_pin_range() call in pmic_mpp_probe().  Should this include:
+Can a mid-sequence register write failure leave *old out of sync with
+hardware?
 
-Fixes: cfb24f6ebd38 ("pinctrl: Qualcomm SPMI PMIC MPP pin controller driver=
-")
+By the time pmic_mpp_config_set() writes PMIC_MPP_REG_EN_CTL, up to six
+earlier register writes (including PMIC_MPP_REG_MODE_CTL) have already
+taken effect.  Returning early leaves *old stale, so pmic_mpp_get() and
+pmic_mpp_set_mux() act on outdated fields until another call succeeds.
+
+Updating the corresponding fields in *old right after each register write
+succeeds, once parameter validation on cpy finishes, would keep the cache
+consistent on partial write failures too.
+
+> +
+> +	*old =3D cpy;
+> +	return 0;
+>  }
+
+[Severity: Medium]
+Can this unlocked copy-and-writeback clobber concurrent updates to other
+fields of *old?
+
+struct pmic_mpp_pad has no lock, and pinctrl_commit_state() invokes
+pmic_mpp_config_set() and pmic_mpp_set_mux() without holding
+pctldev->mutex:
+
+CPU0                                CPU1
+pmic_mpp_config_set()
+  cpy =3D *old (PMIC_MPP_DIGITAL)
+  pmic_mpp_write(...)
+                                    pmic_mpp_set_mux()
+                                      old->function =3D PMIC_MPP_ANALOG
+                                      pmic_mpp_write_mode_ctl(...)
+  *old =3D cpy  <-- clobbers old->function
+
+Previously pmic_mpp_config_set() never wrote old->function, so this
+whole-struct overwrite is a regression.  An IRQ-context pmic_mpp_set()
+(allowed since chip.can_sleep is false) can also lose out_value updates,
+and *old =3D cpy creates a multi-word data race with pmic_mpp_get().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-spmi-mpp-f=
-ixes-v1-0-6892b3a73c69@linaro.org?part=3D9
+ixes-v1-0-6892b3a73c69@linaro.org?part=3D4
