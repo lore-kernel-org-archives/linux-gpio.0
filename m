@@ -1,86 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798461350;
-	b=DR4uB8Okv6JYhANlh3ifVeQubU+A5tFrZRGzErBAiq9uoDdsM3l30s7o+JIKWWC5PjVK
-	 O62998lSzSlsAJvG6wP5mS+cfmsHnU99+q8c2mX6cW6jZFyX5a7Uk7daPkk+8eby9U+er
-	 TZaQbx94IdbWT3dJXvrmhua7oIyU6JO4+16tUC4NTPQk2W3soz/pFX67qs3huEyHga9Oe
-	 xTUzJNjnh7gA92cwhF+cHUZjcRKc+9Oyxz8E/XqPFDNJtDxfNHj//PPVbCe9rSZBc3xZl
-	 hHNqpvZn4TevXAjvwmnCAwR1kQ7sg8osipZD/ubue6OHMhF/JGotDzE+sIVwRw5+LvA==
+	t=1798469474;
+	b=xVW31LdQbkezuSooPts8YtFViWWehw10R43CoCCbDVqccw0x8SHGv3Eu9LbIQaaQTy02
+	 8u7jBo5a6wkZJITVZnxdbPq08bjThGuiGA0c0mlliwoYuJiboV6JMv69BIoZdMCPACp+5
+	 VX9Twsr2dwi7oAMBfsQbQr7lB57ooiJxEfhhL+S3ntK05Tlybidol7sR2tNpQWjmGNCbP
+	 cIkrCZfnkZgfpsTGODkOZqOtWAdGYxfN93ukWiKwBpWQU2B5S/yJS6U7XAcyA/o04OfNi
+	 P7xHR+EylRN9t7ZymfwlgakLTRLh8XZ05YTZxdi1cmfA2MMLeRxpvAGuEYgcoXsOiiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798461350;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798469474;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=usWppesPUHSZxu6z1OTVfIjIhwaej7ic8+tU09LaJ9I=;
-	b=gTOTKEAr+JFFCOdNY9jwEHI9rjzWcjycait5D73fejZqsHDxVzdAoTtRR+EbdWhD4K8l
-	 Spgmo+lDitZ+MGCTBCY6tHV16JeMcnQ21Pc4oZIZ4kY3IVKDGVCRoWdMXti/8fEFqGCHS
-	 2AB7OiTZvENT334mcP2111mANozWvauroxF8OAyj8ghgu0/IyafHjNAw5M+rZfGFbJTJv
-	 ZDdXy2yobC/gmZGV7k2Mr5osdsVuj8wMSszFLVNWDfENshotFriD/WxgOrFsfmQpN7HeK
-	 n6RLts7faUCtdNIDsbkDN3IOJ6yCGeLd2QY9e98M11x2p0fNlOKxTCaeCQSwaw+Wuww==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=FDHW3gcBwWByTTVrfyCgIWWPxH3c+c+CI4EFac4jUeI=;
+	b=dcbh1U+/c6g+eq228IJIAookYRc7muGHD8/KBpZu12kEMCuIihILKZkA2zux/V90H8pX
+	 i+SaYgPE4gjeYXe5gsYJnFPONOz1hg02EmYEA3uBnptNiEgFQK7l/Ur/MsD9zV8VIZVew
+	 VKHRgJcyLOTNgJ+Al3CtHnoVqGmE241iORoTULci4epEw+8VvtIGZR9dBG2R4IWOfF9lx
+	 I/j39kfxdTeWvmR2X7rycISrE3JUymD40vZL8HHI0FhmwRN90U0EqojgtoVeX82T4rKxY
+	 fr88NRGex30OkkW+4pr7SyWu1/B4qsNZ2Z5/6IQ1M7ccqGlZR3dd2IYXig3GODrxtYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMpIObUB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EQq0Ds8g;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 183E2606A31F;
-	Mon, 28 Dec 2026 12:35:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56B51606A31F;
+	Mon, 28 Dec 2026 14:51:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMpIObUB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C1E71F000D9;
-	Mon, 28 Dec 2026 12:35:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EQq0Ds8g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA8221F000D9;
+	Mon, 28 Dec 2026 14:51:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798461349;
-	bh=usWppesPUHSZxu6z1OTVfIjIhwaej7ic8+tU09LaJ9I=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=VMpIObUB+OhoupofUd3i9PcxSzjiSwBKBg3eZT5+kb86pWBFJUEcG9DxF1jdhzVa1
-	 bRcjTzsBAvKtt1siOmw6TkdYb2yc0jFjA4CBxb1WeB6EJQQLVIS+TYYh8DfQ1Kc2AI
-	 tSMmVvMmJ/CsWL4M6DdScIYUVjvLR2kX15DVQDosAtQ912+Ev5Ss15lfaeni0Lfhnc
-	 y0lpjn2RE+J32qMR51HL3cXjy4qxH86DCmXuCanFd/n8QoZY9vovH3HK+lZ7stgyGi
-	 HIcgBhTwuxR7tBjKBMxAC1xlEyM0fMlBmtBHp6K6lo6ZXA/nG7M1LeDJqqQOMljLC8
-	 Dvpx+1L0zwybw==
-Date: Mon, 28 Dec 2026 12:35:25 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Dmitry Baryshkov via B4 Relay
- <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Cc: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, Abel
- Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee
- Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
- Kroah-Hartman <griffin@kroah.com>, Bjorn Andersson <andersson@kernel.org>,
- Dmitry Baryshkov <lumag@kernel.org>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
- Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski
- <m.szyprowski@samsung.com>, Konrad Dybcio <konradybcio@kernel.org>,
- Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
- Thara Gopinath <thara.gopinath@gmail.com>, Daniel Lezcano
- <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
- <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij
- <linusw@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>, Sebastian Reichel
- <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Wim Van
- Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Nam
- Tran <trannamatk@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark
- Brown <broonie@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, Jaroslav Kysela
- <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
- linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
- linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
- linux-sound@vger.kernel.org
-Subject: Re: [PATCH RFC 32/48] mfd: qcom-spmi-pmic: Describe PM8150B
- functions
-Message-ID: <20261228123525.546826e9@jic23-hlaptop>
-In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-32-b3488aad9392@oss.qualcomm.com>
-References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
-	<20261227-b4-spmi-pmic-flat-v1-32-b3488aad9392@oss.qualcomm.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1798469474;
+	bh=FDHW3gcBwWByTTVrfyCgIWWPxH3c+c+CI4EFac4jUeI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=EQq0Ds8gn/bwmC6KsO7GzkvCGjZ9x5+C2hHG46OZq0lEGJ7rKw0H/QXkVgxl2FWWn
+	 TVsxuj4ilI/3VU48h+MgN7N0g/loD8TFg+foMfNEZ8aOrRiZuqlWtCd+4xbZX6iVSB
+	 wAEAqcX51qH+IiKWVslxUqKnh69Fmb9KdVNwEGD3eDCIA3LmFyrIbusobFZSwqc69+
+	 YF3EefvNBlmpem/beMHKOz6m7b7jkinJOOj0EsYmlMl1IDVrimaAGHPt39hV/9qmhr
+	 CspGUOVl9oBJsMPrbB2EbhvhI1aMqy3YxaqiOS9mULUmr1aV/o8n2b0sckdY5MehkX
+	 Ffw/PDm2Aqklg==
+Date: Mon, 28 Dec 2026 08:51:12 -0600
+From: Rob Herring <robh@kernel.org>
+To: Biju Das <biju.das.au@gmail.com>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org,
+	linux-gpio@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>
+Subject: Re: [PATCH 1/6] dt-bindings: memory: renesas,rzg3e-xspi: Document
+ RZ/G3L support
+Message-ID: <20261228145112.GA4148257-robh@kernel.org>
+References: <20261222-xspi_rzg3l-v1-0-0dce0df2eb7d@bp.renesas.com>
+ <20261222-xspi_rzg3l-v1-1-0dce0df2eb7d@bp.renesas.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -90,118 +68,67 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222-xspi_rzg3l-v1-1-0dce0df2eb7d@bp.renesas.com>
 
-On Sun, 27 Dec 2026 05:55:36 +0200
-Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org> wrote:
-
-> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+On Tue, Dec 22, 2026 at 11:28:51AM +0000, Biju Das wrote:
+> From: Biju Das <biju.das.jz@bp.renesas.com>
 > 
-> The driver can only handle PM8150B if all its functions are described in
-> the device tree. List them in the driver to support the bindings which
-> use a single device node for the PMIC.
-
-Hard to find a way to order these to keep the shared stuff together, but
-maybe it is worth adding a breadcrumb or two to say that you did things like
-PMIC_IRQS_TYPEC_PORT because they are needed in a later patch?  Perhaps
-even name that device.
-
+> Document the xSPI controller found on the Renesas RZ/G3L SoC. It is
+> identical to the one on the RZ/G3E SoC, except that its interrupts are
+> level-triggered rather than pulse (edge) signals. The trigger type is
+> described by the interrupt specifier, so keep the existing
+> interrupt-names and use RZ/G3E as the fallback compatible.
 > 
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> Drop "pulse" from the interrupt descriptions, as it does not apply to
+> all supported SoCs.
+> 
+> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
 > ---
->  drivers/mfd/qcom-spmi-pmic.c | 58 +++++++++++++++++++++++++++++++++++++++++++-
->  1 file changed, 57 insertions(+), 1 deletion(-)
+>  .../memory-controllers/renesas,rzg3e-xspi.yaml     | 87 +++++++++++++---------
+>  1 file changed, 53 insertions(+), 34 deletions(-)
 > 
-> diff --git a/drivers/mfd/qcom-spmi-pmic.c b/drivers/mfd/qcom-spmi-pmic.c
-> index 05c2d11645a2..1e3438bc30d2 100644
-> --- a/drivers/mfd/qcom-spmi-pmic.c
-> +++ b/drivers/mfd/qcom-spmi-pmic.c
-> @@ -97,6 +97,9 @@ static DEFINE_MUTEX(pmic_spmi_revid_lock);
->  #define PMIC_IRQ(_periph, _irq, _type)					\
->  	{ .periph = (_periph), .irq = (_irq), .type = (_type) }
+> diff --git a/Documentation/devicetree/bindings/memory-controllers/renesas,rzg3e-xspi.yaml b/Documentation/devicetree/bindings/memory-controllers/renesas,rzg3e-xspi.yaml
+> index cdeca4c795f3..eaf5ee9a0fda 100644
+> --- a/Documentation/devicetree/bindings/memory-controllers/renesas,rzg3e-xspi.yaml
+> +++ b/Documentation/devicetree/bindings/memory-controllers/renesas,rzg3e-xspi.yaml
+> @@ -18,9 +18,6 @@ description: |
+>    subnode:
+>    -  "jedec,spi-nor";
 >  
-> +#define PMIC_IRQ_NAMED(_name, _periph, _irq, _type)			\
-> +	{ .name = (_name), .periph = (_periph), .irq = (_irq), .type = (_type) }
-> +
->  #define PMIC_CELL_GPIO(_name)						\
->  	{								\
->  		.name = (_name),					\
-> @@ -160,6 +163,48 @@ static DEFINE_MUTEX(pmic_spmi_revid_lock);
->  		PMIC_IRQS(PMIC_IRQ(0x61, 1, (_type))),			\
->  	}
+> -allOf:
+> -  - $ref: /schemas/spi/spi-controller.yaml#
+> -
+>  properties:
+>    compatible:
+>      oneOf:
+> @@ -28,6 +25,7 @@ properties:
 >  
-> +#define PMIC_CELL_LPG(_name)						\
-> +	{								\
-> +		.name = (_name),					\
-> +		.node = "pwm",						\
-> +		.usid = 1,						\
-> +	}
-> +
-> +#define PMIC_CELL_VBUS_PM8150B						\
-> +	{								\
-> +		.name = "pm8150b-vbus-reg",				\
-> +		.node = "regulator-usb-vbus",				\
-> +		.reg = { 0x1100 },					\
-> +	}
-> +
-> +#define PMIC_IRQS_TYPEC_PORT						\
-> +	PMIC_IRQ_NAMED("or-rid-detect-change", 0x15, 0, IRQ_TYPE_EDGE_RISING), \
-> +	PMIC_IRQ_NAMED("vpd-detect", 0x15, 1, IRQ_TYPE_EDGE_BOTH), \
-> +	PMIC_IRQ_NAMED("cc-state-change", 0x15, 2, IRQ_TYPE_EDGE_RISING), \
-> +	PMIC_IRQ_NAMED("vconn-oc", 0x15, 3, IRQ_TYPE_EDGE_BOTH), \
-> +	PMIC_IRQ_NAMED("vbus-change", 0x15, 4, IRQ_TYPE_EDGE_RISING), \
-> +	PMIC_IRQ_NAMED("attach-detach", 0x15, 5, IRQ_TYPE_EDGE_RISING), \
-> +	PMIC_IRQ_NAMED("legacy-cable-detect", 0x15, 6, IRQ_TYPE_EDGE_BOTH), \
-> +	PMIC_IRQ_NAMED("try-snk-src-detect", 0x15, 7, IRQ_TYPE_EDGE_RISING)
-> +
-> +#define PMIC_CELL_TYPEC_PM8150B						\
-> +	{								\
-> +		.name = "pm8150b-typec",				\
-> +		.node = "typec",					\
-> +		.reg = { 0x1500, 0x1700 },				\
-> +		PMIC_IRQS(						\
-> +			PMIC_IRQS_TYPEC_PORT,				\
-> +			PMIC_IRQ_NAMED("sig-tx", 0x17, 0, IRQ_TYPE_EDGE_RISING), \
-> +			PMIC_IRQ_NAMED("sig-rx", 0x17, 1, IRQ_TYPE_EDGE_RISING), \
-> +			PMIC_IRQ_NAMED("msg-tx", 0x17, 2, IRQ_TYPE_EDGE_RISING), \
-> +			PMIC_IRQ_NAMED("msg-rx", 0x17, 3, IRQ_TYPE_EDGE_RISING), \
-> +			PMIC_IRQ_NAMED("msg-tx-failed", 0x17, 4, IRQ_TYPE_EDGE_RISING), \
-> +			PMIC_IRQ_NAMED("msg-tx-discarded", 0x17, 5, IRQ_TYPE_EDGE_RISING), \
-> +			PMIC_IRQ_NAMED("msg-rx-discarded", 0x17, 6, IRQ_TYPE_EDGE_RISING), \
-> +			PMIC_IRQ_NAMED("fr-swap", 0x17, 7, IRQ_TYPE_EDGE_RISING), \
-> +		),							\
-> +	}
-> +
->  #define PMIC_CELL_SDAM(_name, _base)					\
->  	{								\
->  		.name = (_name),					\
-> @@ -179,6 +224,17 @@ static const struct pmic_spmi_cell pm8150_cells[] = {
->  	PMIC_CELL_RTC(IRQ_TYPE_NONE),
->  };
+>        - items:
+>            - enum:
+> +              - renesas,r9a08g046-xspi  # RZ/G3L
+>                - renesas,r9a09g056-xspi  # RZ/V2N
+>                - renesas,r9a09g057-xspi  # RZ/V2H(P)
+>                - renesas,r9a09g077-xspi  # RZ/T2H
+> @@ -46,13 +44,13 @@ properties:
 >  
-> +static const struct pmic_spmi_cell pm8150b_cells[] = {
-> +	PMIC_CELL_GPIO("pm8150b-gpio"),
-> +	PMIC_CELL_ADC5,
-> +	PMIC_CELL_TEMP_ALARM,
-> +	PMIC_CELL_ADC_TM5,
-> +	PMIC_CELL_SDAM("pm8150b-sdam", 0xb000),
-> +	PMIC_CELL_VBUS_PM8150B,
-> +	PMIC_CELL_TYPEC_PM8150B,
-> +	PMIC_CELL_LPG("pm8150b-lpg"),
-> +};
-> +
->  #define N_USIDS(n)							\
->  	(&(const struct pmic_spmi_data) { .num_usids = (n) })
+>    interrupts:
+>      items:
+> -      - description: Interrupt pulse signal by factors excluding errors
+> -      - description: Interrupt pulse signal by error factors
+> +      - description: Interrupt signal by factors excluding errors
+> +      - description: Interrupt signal by error factors
 >  
-> @@ -198,7 +254,7 @@ static const struct of_device_id pmic_spmi_id_table[] = {
->  	{ .compatible = "qcom,pm8028", .data = N_USIDS(2) },
->  	{ .compatible = "qcom,pm8110", .data = N_USIDS(2) },
->  	{ .compatible = "qcom,pm8150", .data = PMIC_CELLS(2, pm8150_cells) },
-> -	{ .compatible = "qcom,pm8150b", .data = N_USIDS(2) },
-> +	{ .compatible = "qcom,pm8150b", .data = PMIC_CELLS(2, pm8150b_cells) },
->  	{ .compatible = "qcom,pm8150c", .data = N_USIDS(2) },
->  	{ .compatible = "qcom,pm8150l", .data = N_USIDS(2) },
->  	{ .compatible = "qcom,pm8226", .data = N_USIDS(2) },
-> 
+>    interrupt-names:
+>      items:
+> -      - const: pulse
+> -      - const: err_pulse
+> +      - enum: [pulse, level]
+> +      - enum: [err_pulse, err_level]
+
+Let's not extend this bad pattern of encoding the trigger type in 
+interrupt names.
+
+Rob
 
