@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798561174;
-	b=iObUvYU9Vl7xVRYdXZk5gAijap1i7T6Cc93mWYNr4t1uybl5k5vIf+p2SBZo9BztQ9LD
-	 8nJBnIE7tBUuj2+pEwJYRtpgdsnwKfqUqz1R+omjxHOTbOcE2THPP4WDJ80cHtaEs4rju
-	 DAJWetBxNNVp1O7VUSnL83ZEvyMMITSToAK+3yseuQmIs1H2vej1T9jhgLlTGezGaEd81
-	 rjoDo8JgGs6W93MUvRvw1eJOLKY8HsUiUbLkl72ActB6IKa9oOkoY4A5Q4UgFKv3oXphQ
-	 ONacBYaEwT5fRoIwUWqP7KjK0GRY97VmAfLIUzndt1xX/J/9mwtDmdBCIgZFUMQe8IA==
+	t=1798561170;
+	b=Icdm7mrEmBRU5EfVTE9qPASjnqmVxhp5Tlg3vqiWZhrhGOI1PMNPcqq3W1lCD0FYKXJa
+	 rEkUw2oUjKfZRVQOYkovAX5vgpiBYna5n+VaQS9iqv1au0DsjTzuwk6/FmU/ggcbHQyLs
+	 Pbktwksg9f0T0OjavrEBOA6OtAlf8YZOKO4moI7Df8z7f+fwedU+POnItKIechNLMZ8zr
+	 DaubhZbleIF50RGb7cAY7oUinN7S14EO+LXE8z1tQ1J+I87+AGjJMClbi7Yg+k7E+LRx5
+	 ttSr68KXSbC39ULxki1y7hLaVjRgeM+Ie6SMs7nU937AkMTrbKg441AH8BzjVq9RdTg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561174;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798561170;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=so6hLkpKbax/oVVIyVHFyGwoJQ9rScXTtTJjb7zhe+4=;
-	b=RKoCj+SPPNF/z3pgOh4iD4hdsnp5qG5rgJAEvVAowvmLDV1pSCx3GaEfPEIgkPWcG/PL
-	 CZ3aBHQUoF65Hslob7lsXYZxRQGgNSkJpYchDTVsTx1A9hMNi3g3IuiJwTWp172kld5jh
-	 zJs3Ys1Hx20+wZ6pml94+MB6Bwj67M8iNBrlt1+8w28Zyz8SgMsgIHhV729j9qf8p1sip
-	 cP1/j0cqZxV/K9rc0wyAYAaN/G8HRoniBbOCwUu43SreqnrARAooENa9MB8HM3SH7Vy/S
-	 4ZDy9kE0bHTreWnXIOSex5N9guycdJOygFuf5OCzZ6EsklSWpY0frS7kyUMxVScAYzg==
+	bh=8QWufRMkmrYz7FE6yRISM7gblhfMxkGri4zrzDQXksc=;
+	b=49pzd119Ixwmap2VugvP0iODh5AJl4eKmUlp4vnESWrbNq65Wq7YwSvx6sZrblHD/G4O
+	 IopIxUQgRe1Z1+EthlUghqDz+qLxUyTWNEnh59ZYxPRSsoneQG5lF0DCYWMqeLLMvqf3W
+	 pq4gR93Azk58carUSL+3etKa2/WYivLBYafC9L+UynbfPm9O1Wmjsmt7NdpHb5CiIPnk2
+	 aS+ehmr3FgNqiwcrdAHE4P19t6FQyle4JaHESL7oD3g/fw4U7ArhgOsx19auPCQYX2vE6
+	 bIdeoYZNjsGYJsnw8LTnJN9opf0XKRKVWGuq95WGyx8UwhoSm29+LmUivgwCH61opgQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nRx1BOQo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSRWr2tz;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE91260A5BCC;
-	Tue, 29 Dec 2026 16:19:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0584360707ED;
+	Tue, 29 Dec 2026 16:19:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nRx1BOQo
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSRWr2tz
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798561174;
-	b=M7aassfjqoRUNxwkz0lqnm64p3jAhMCZoFCkZMw51W4soFl7X9tCFjVgZbJIfyu9joEl
-	 Rmkhv7RkdMWvl557LpP2GkzC1cRsl759xSaCedjXmqZYGk3PHBsc5kilEI8nAlwxW8w1X
-	 Um4uBI+gJ3xT2nXTbCY8FcZRDwHDqleeAnXcRg8gnsn5poP69EVzUFWZ+/tavr3Ib2GLo
-	 TXpliBIzG0rHDuyCc5i+nLD02fEL6c85FSwI+smYCFmHJzU3gR7Qxj56HUXLNoYna/K5O
-	 POBTEFPfRh8O4RdUwKI7GkZlEsbs2c6eDV5v3lsy39Q3E51CU2B4HcOr/VA6p2XGrIg==
+	t=1798561169;
+	b=iu9WqudTDE/nzl8MtMsJ8MeWGgrMANp1cwhGEuZofH3vH/UTCOWDwc/Fj2r59J/qcjvg
+	 OBsKP59z7B4VvhHP66ttk66/E+rCWPGw1eQnkrcM3G+RIaNOZS1eflGpRfdtK9OrbYnBb
+	 X+McOXw4y4q7S7+Le3y6SR0pmwsHHy4CQgQm+E8AelUgn+rIBNWv7U6JoteeVUbB7RfCs
+	 7h6YzeClVdfgNbkvF9r/QLsNSAR9/nve3kPJxFoYjMhKiBPt/X6e89Pe/VpGM8CUD3TIH
+	 4VT5ahwdwleFSxRQiVAlpoYQOLf2sEOptNfaP3lgkTSfENsHtO3OlOSM9TEHfYJULrQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798561174;
+	c=relaxed/relaxed; t=1798561169;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=so6hLkpKbax/oVVIyVHFyGwoJQ9rScXTtTJjb7zhe+4=;
-	b=cW2VssKMstsWEckLtekjKuTx9707hVWsqQ1KwJBy+m/NVHWSst07ZUreNQ8utCtaKYU/
-	 /6auMMSOgdCdAl2CY7F4zKc8sCpunxtEEOyraR2X9uTC1t415PTPfC/GdYpzcscYJXHGz
-	 nYOI6f89YQMYcAZ3nSssydbTN9Szje11Y3/v+ACiXb4bxiq0PfiBEMvLfHU5/LwwrO8ry
-	 RsKUbT5wASzE/wP+hySsw0B0CwmHgja0jUiW6zC/5YQcKoyK+L24YqsQKJJz/feaQENyI
-	 eMYMk6i6JtrO85mlvQuogwfcoBf5hBJ5YjMJAsiUF2DvEbEiT5r16EvuqisoTQeu84Q==
+	bh=8QWufRMkmrYz7FE6yRISM7gblhfMxkGri4zrzDQXksc=;
+	b=EfGhwj53HdwjBnOeUpB4AyVF45LExtJOHkqz6/3JR/nFv+DaEOCIvJ7BUmoAsj/SQXD1
+	 sv/ylq6+C90KD5Ne5TtqM9etIh76ViL1P+JdCUcOxrOdB3wzEs7xpi2nMAub6IFefqbTr
+	 Wbj4f+jnjvc+1TWXUw3pU5uYcMAX32+cSvA9T95i4/toGoeDZYIk0fJof3tSxpghKqb8t
+	 C5QKcxzY5k8BoOYAYN2WZUp/9t736JeNpqp0jPKeAGm0xDM49DGNDYSqLdrMR8ojd8n4Q
+	 3lmitjN1yMtqMfOVGxyCCGuYMCJQ4BHI89LpXTn95kOltMNae/qUzkn2B+FuGOJSL4A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5108E1F02837;
-	Tue, 29 Dec 2026 16:19:28 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id DCF9C1F01552;
+	Tue, 29 Dec 2026 16:19:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798561174;
-	bh=so6hLkpKbax/oVVIyVHFyGwoJQ9rScXTtTJjb7zhe+4=;
+	s=k20260515; t=1798561169;
+	bh=8QWufRMkmrYz7FE6yRISM7gblhfMxkGri4zrzDQXksc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=nRx1BOQoJfJL4hOIGFr1XyfaedZjnTyAIo7O4a1KNznvfOUqstE8/Ce+dzRvfoVkP
-	 QRn900qqOJ0n3+caNpntm95kVRHLEX3YD26Euuq8RdijHl/CvGZlmA6/7YetcmXwLl
-	 Kz8VOwTQvDjPFKiIxJMS+SiZjR631lYHTXEEmipF5i841afjBoAFFe7jx7UJ6ywxE+
-	 D58gwbDr3ugLLDXR1Ux9e2jYQihz3lD8ZIvYDULuWuSoNlRCfMv2ZTEK+zAE6d6Vyt
-	 ZAURmt+o2CuuZyJ7/IMSMdPCmt92VaP0rJk/27StrJKQqHfwWgMF331YpDTpaB8Zit
-	 jkEzloTM3PPFg==
+	b=bSRWr2tzCMb9RqJoq/wWiz5nIwJfZRqf/cZIZX6qAGsfBAKie8U1arYTXr1PrlzMl
+	 ZethF2oJQNSfmPTMzLldND7a3kQcr6aWVR6JItB9ZJvB8F9METOa1SgUbHShOeePSo
+	 qkbaiMTmtlXn5UMHGmTlCmRSshB77fa9G4lm1I0UQl4rDsxw+XfI/ZGL6RfHzv748c
+	 BQUXChbvcogF4A/4QH5f1FqUZ9zT9dyv5GFraxVUwiXyMMEK8YxVSCUJwKvgbANPMS
+	 kITPP4O/7p+z758ybM03DVjZT+pvI02kNbu21Tvi/AwBaUQC9MZUWvi/iLRNZT4RQU
+	 R8CBfjKKTNNDQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id F1AB65879F;
-	Tue, 29 Dec 2026 16:19:17 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 4FFFA58788;
+	Tue, 29 Dec 2026 16:19:16 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Tue, 29 Dec 2026 18:17:16 +0200
-Subject: [PATCH RFC v2 20/55] iio: inkern: Add a way to get a channel from
- its specifier
+Date: Tue, 29 Dec 2026 18:17:10 +0200
+Subject: [PATCH RFC v2 14/55] nvmem: core: Add a way to get the device and
+ the offset of a cell
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-b4-spmi-pmic-flat-v2-20-93df25316059@oss.qualcomm.com>
+Message-Id: <20261229-b4-spmi-pmic-flat-v2-14-93df25316059@oss.qualcomm.com>
 References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
 In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
 To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
@@ -122,16 +122,16 @@ Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
  linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
  linux-sound@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6394;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3447;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=B8vVd76CxF/4fP+CgO8B4ZmUX4hJ7Ty78FFsiG7WCJQ=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM906f5YYuyay4qam2hZz1VbdN59JsQ8syFbqi
- HaDXb0dy7mJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPdOgAKCRCLPIo+Aiko
- 1SGPB/0a/MSVx/6fPxGo/WRUQQbz3QRQezX6rJcNlRboEgpQhSmXh1lgVtjJarqfoPqkm8Za3XJ
- 3AkBBHBu4MRqOnqtdVAmHN9pxdk/HWZ3Q1pyhUGxHykZtkxDPFD76yt5wO7vQB2XmBX0fbk5wX0
- 7hxEP8ASGFZOlghkgbQPR0QAGyIuwz6seZ/y/Z9be14rXkasJ6RQMi81/AoCcPpfk2FibhF1GE5
- utR40dM6tILTKEfVJGsv6kJ93HE9GkBI5n3ThUiZ0UpwC4Sn0kNqdq1qHHIuPecuAnsKECfLQmB
- eoSgwQ4/Sh5XgecOUM7shDqYlBN1XwwTAn8wjXucjEA+LlA/
+ bh=ZmZGeY6y23ffNbvFvPC5HiHk4U8NqDlnETGom1qoB8k=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM90yZePxwVCSweHtBG8aI1m0/EOJdkSKfsBVB
+ rv2jNm3pO+JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPdMgAKCRCLPIo+Aiko
+ 1QXmB/oDmrzLYAuhdOAI8L4RAMrEWUyBqof8DI1cgW3r0Xosz/7al9B6nr020uzuPfs8bHUCuwB
+ SegVeVfUuQWMK6X5nz34tsg1TT93EeiPhZ+yrEnSfdMhV88Gb3dVHA2O9nGMWAAiPQazKnw5+R8
+ PG+t07aumzencnOLwGcwB3XTRI7Ju47onVlhZbb7eZm+LSyPNOcrRFYeKckCZQAH4mSfc3GJWoH
+ 12AGTAP3rP1RhgG5lkl2g+gCMsKpsJlJDXvaoKAWnJEpvAXz4iOB9Ue49l6sd3s08y6lsLbMY5G
+ FabbqZ2lgqUJlqimdLoDCaWJ+LAaNKbjTsS74Trt6LvPQcn4
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -142,189 +142,94 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-Consumers can get a channel only from their io-channels property. Some of
-them refer to the channels in another way: a thermal monitor of a PMIC
-ADC can be described by the node of the ADC, with each monitored channel
-being one of its channel subnodes. Such a consumer has the node of the
-provider and the channel number, but no io-channels property to look
-them up in.
+A cell can only be written as a whole. This doesn't work for the cells
+which are shared with the hardware or the firmware: updating a single byte
+requires rewriting all other bytes, overwriting the changes made by the
+other side in the meantime. For example, the Qualcomm LPG driver uses a
+block of the PMIC memory, which also contains the counters updated by the
+PMIC.
 
-Split the lookup of the provider and the translation of the specifier out
-of __fwnode_iio_channel_get() and export it, along with a resource managed
-variant, to get the channel described by a specifier.
+The functions reading and writing a part of the NVMEM device already exist,
+but the consumer of a cell has no way to use them, since it knows neither
+the device nor the location of the cell.
+
+Add a function returning both of them.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/iio/inkern.c         | 78 ++++++++++++++++++++++++++++++++++----------
- include/linux/iio/consumer.h | 30 +++++++++++++++++
- 2 files changed, 91 insertions(+), 17 deletions(-)
+ drivers/nvmem/core.c           | 31 +++++++++++++++++++++++++++++++
+ include/linux/nvmem-consumer.h |  9 +++++++++
+ 2 files changed, 40 insertions(+)
 
-diff --git a/drivers/iio/inkern.c b/drivers/iio/inkern.c
-index 565beff763a8..5f584b4e7065 100644
---- a/drivers/iio/inkern.c
-+++ b/drivers/iio/inkern.c
-@@ -141,26 +141,17 @@ static int __fwnode_iio_simple_xlate(struct iio_dev *indio_dev,
- 	return iiospec->args[0];
+diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
+index 0da4c509ad40..373fbb0078b9 100644
+--- a/drivers/nvmem/core.c
++++ b/drivers/nvmem/core.c
+@@ -2283,6 +2283,37 @@ size_t nvmem_dev_size(struct nvmem_device *nvmem)
  }
- 
--static int __fwnode_iio_channel_get(struct iio_channel *channel,
--				    struct fwnode_handle *fwnode, int index)
-+static int __fwnode_iio_channel_get_by_args(struct iio_channel *channel,
-+					    const struct fwnode_reference_args *iiospec)
- {
- 	struct iio_dev_opaque *iio_dev_opaque;
--	struct fwnode_reference_args iiospec;
- 	struct device *idev;
- 	struct iio_dev *indio_dev;
--	int err;
--
--	err = fwnode_property_get_reference_args(fwnode, "io-channels",
--						 "#io-channel-cells", 0,
--						 index, &iiospec);
--	if (err)
--		return err;
-+	int index;
- 
--	idev = bus_find_device_by_fwnode(&iio_bus_type, iiospec.fwnode);
--	if (!idev) {
--		fwnode_handle_put(iiospec.fwnode);
-+	idev = bus_find_device_by_fwnode(&iio_bus_type, iiospec->fwnode);
-+	if (!idev)
- 		return -EPROBE_DEFER;
--	}
- 
- 	indio_dev = dev_to_iio_dev(idev);
- 	channel->indio_dev = indio_dev;
-@@ -169,11 +160,10 @@ static int __fwnode_iio_channel_get(struct iio_channel *channel,
- 		if (!indio_dev->info)
- 			index = -EPROBE_DEFER;
- 		else if (indio_dev->info->fwnode_xlate)
--			index = indio_dev->info->fwnode_xlate(indio_dev, &iiospec);
-+			index = indio_dev->info->fwnode_xlate(indio_dev, iiospec);
- 		else
--			index = __fwnode_iio_simple_xlate(indio_dev, &iiospec);
-+			index = __fwnode_iio_simple_xlate(indio_dev, iiospec);
- 	}
--	fwnode_handle_put(iiospec.fwnode);
- 	if (index < 0)
- 		goto err_put;
- 	channel->channel = &indio_dev->channels[index];
-@@ -185,6 +175,41 @@ static int __fwnode_iio_channel_get(struct iio_channel *channel,
- 	return index;
- }
- 
-+static int __fwnode_iio_channel_get(struct iio_channel *channel,
-+				    struct fwnode_handle *fwnode, int index)
-+{
-+	struct fwnode_reference_args iiospec;
-+	int err;
-+
-+	err = fwnode_property_get_reference_args(fwnode, "io-channels",
-+						 "#io-channel-cells", 0,
-+						 index, &iiospec);
-+	if (err)
-+		return err;
-+
-+	err = __fwnode_iio_channel_get_by_args(channel, &iiospec);
-+	fwnode_handle_put(iiospec.fwnode);
-+
-+	return err;
-+}
-+
-+struct iio_channel *fwnode_iio_channel_get_by_args(const struct fwnode_reference_args *iiospec)
-+{
-+	int err;
-+
-+	struct iio_channel *channel __free(kfree) =
-+		kzalloc_obj(*channel);
-+	if (!channel)
-+		return ERR_PTR(-ENOMEM);
-+
-+	err = __fwnode_iio_channel_get_by_args(channel, iiospec);
-+	if (err)
-+		return ERR_PTR(err);
-+
-+	return_ptr(channel);
-+}
-+EXPORT_SYMBOL_NS_GPL(fwnode_iio_channel_get_by_args, "IIO_CONSUMER");
-+
- static struct iio_channel *fwnode_iio_channel_get(struct fwnode_handle *fwnode,
- 						  int index)
- {
-@@ -445,6 +470,25 @@ struct iio_channel *devm_fwnode_iio_channel_get_by_name(struct device *dev,
- }
- EXPORT_SYMBOL_NS_GPL(devm_fwnode_iio_channel_get_by_name, "IIO_CONSUMER");
- 
-+struct iio_channel *
-+devm_fwnode_iio_channel_get_by_args(struct device *dev,
-+				    const struct fwnode_reference_args *iiospec)
-+{
-+	struct iio_channel *channel;
-+	int ret;
-+
-+	channel = fwnode_iio_channel_get_by_args(iiospec);
-+	if (IS_ERR(channel))
-+		return channel;
-+
-+	ret = devm_add_action_or_reset(dev, devm_iio_channel_free, channel);
-+	if (ret)
-+		return ERR_PTR(ret);
-+
-+	return channel;
-+}
-+EXPORT_SYMBOL_NS_GPL(devm_fwnode_iio_channel_get_by_args, "IIO_CONSUMER");
-+
- struct iio_channel *iio_channel_get_all(struct device *dev)
- {
- 	const char *name;
-diff --git a/include/linux/iio/consumer.h b/include/linux/iio/consumer.h
-index b9593d24950c..cfb1e34261b4 100644
---- a/include/linux/iio/consumer.h
-+++ b/include/linux/iio/consumer.h
-@@ -14,6 +14,7 @@ struct iio_dev;
- struct iio_chan_spec;
- struct device;
- struct fwnode_handle;
-+struct fwnode_reference_args;
- 
- /**
-  * struct iio_channel - everything needed for a consumer to use a channel
-@@ -127,6 +128,35 @@ struct iio_channel *devm_fwnode_iio_channel_get_by_name(struct device *dev,
- 							struct fwnode_handle *fwnode,
- 							const char *consumer_channel);
+ EXPORT_SYMBOL_GPL(nvmem_dev_size);
  
 +/**
-+ * fwnode_iio_channel_get_by_args() - get the channel of a provider
-+ * @iiospec:		Provider firmware node and channel specifier
++ * nvmem_cell_device() - Get the nvmem device and the location of a given cell.
 + *
-+ * Gets the channel described by @iiospec, for consumers which identify the
-+ * channel otherwise than by an io-channels property. The caller keeps its
-+ * reference to the firmware node of the provider.
++ * @cell: nvmem cell.
++ * @offset: returned offset of the cell in the nvmem device.
++ * @bytes: returned size of the cell.
 + *
-+ * Returns a pointer to negative errno if it is not able to get the iio channel
-+ * otherwise returns valid pointer for iio channel.
++ * The device can be used with nvmem_device_read() and nvmem_device_write() to
++ * access a part of the cell. The caller has to keep these accesses within the
++ * cell. The device is valid until the cell is put.
++ *
++ * Only cells consisting of whole bytes and not processed by the provider can
++ * be accessed in this way.
++ *
++ * Return: nvmem device containing the cell or an ERR_PTR() on error.
 + */
-+struct iio_channel *fwnode_iio_channel_get_by_args(const struct fwnode_reference_args *iiospec);
++struct nvmem_device *nvmem_cell_device(struct nvmem_cell *cell, unsigned int *offset,
++				       size_t *bytes)
++{
++	struct nvmem_cell_entry *entry = cell->entry;
 +
-+/**
-+ * devm_fwnode_iio_channel_get_by_args() - Resource managed version of
-+ *					   fwnode_iio_channel_get_by_args().
-+ * @dev:		Pointer to consumer device.
-+ * @iiospec:		Provider firmware node and channel specifier
-+ *
-+ * Returns a pointer to negative errno if it is not able to get the iio channel
-+ * otherwise returns valid pointer for iio channel.
-+ *
-+ * The allocated iio channel is automatically released when the device is
-+ * unbound.
-+ */
-+struct iio_channel *
-+devm_fwnode_iio_channel_get_by_args(struct device *dev,
-+				    const struct fwnode_reference_args *iiospec);
++	if (entry->bit_offset || entry->nbits || entry->read_post_process)
++		return ERR_PTR(-EINVAL);
 +
- struct iio_cb_buffer;
- /**
-  * iio_channel_get_all_cb() - register callback for triggered capture
++	*offset = entry->offset;
++	*bytes = entry->bytes;
++
++	return entry->nvmem;
++}
++EXPORT_SYMBOL_GPL(nvmem_cell_device);
++
+ static int __init nvmem_init(void)
+ {
+ 	int ret;
+diff --git a/include/linux/nvmem-consumer.h b/include/linux/nvmem-consumer.h
+index 5315bd862f5f..1bfbe602e33f 100644
+--- a/include/linux/nvmem-consumer.h
++++ b/include/linux/nvmem-consumer.h
+@@ -57,6 +57,8 @@ void nvmem_cell_put(struct nvmem_cell *cell);
+ void devm_nvmem_cell_put(struct device *dev, struct nvmem_cell *cell);
+ void *nvmem_cell_read(struct nvmem_cell *cell, size_t *len);
+ int nvmem_cell_write(struct nvmem_cell *cell, void *buf, size_t len);
++struct nvmem_device *nvmem_cell_device(struct nvmem_cell *cell, unsigned int *offset,
++				       size_t *bytes);
+ int nvmem_cell_read_u8(struct device *dev, const char *cell_id, u8 *val);
+ int nvmem_cell_read_u16(struct device *dev, const char *cell_id, u16 *val);
+ int nvmem_cell_read_u32(struct device *dev, const char *cell_id, u32 *val);
+@@ -129,6 +131,13 @@ static inline int nvmem_cell_write(struct nvmem_cell *cell,
+ 	return -EOPNOTSUPP;
+ }
+ 
++static inline struct nvmem_device *nvmem_cell_device(struct nvmem_cell *cell,
++						     unsigned int *offset,
++						     size_t *bytes)
++{
++	return ERR_PTR(-EOPNOTSUPP);
++}
++
+ static inline int nvmem_cell_read_u8(struct device *dev,
+ 				     const char *cell_id, u8 *val)
+ {
 
 -- 
 2.47.3
