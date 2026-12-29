@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798530654;
-	b=fqKOaIGm6XwYn0NPNtEZ+YlTztKxcC0+Ht19B5FJ5Obt3H3X6pjw8Y6n/+NCjs1t9/Vr
-	 d5eEUBEkxqLA72gVyl76Z0C/M25mdiBAoYWg8Xktkmsa+7xWzs30bD+7nHCKr0aMfmVKd
-	 90NKwicgQn49zzAOYwBwjAZBlUt33Bcpmn3riE5f8klI9gGB392IypxM+5rovK2phT8gd
-	 iXBzmhxzVALtSh39oephkKjUOe34VmCJY1qik1f1dTV3onl2noxe0rOEkM0RbPwg5DHou
-	 2zeG2Iy3cpwuleQLaXX6fAa4u/FLDSELobPJ40FYLnegqyl1fQ9XBxeXdJLx4QzlfoQ==
+	t=1798532962;
+	b=YcVM6ggYLduyPQx/VjN2QIqdB1JUmm+BN6mzlA8iaRadngoUi1wQD10yjJSx2TT6rg6G
+	 Msrni2GYl8g3IJjil5ZRQC7xWsYH7xJ7Iu9kke6xfjqGtn0po5HBTlEueHwt6b3MIwXU3
+	 AeiUMZ/Ueu14WqGRTH3EXdGt4FS2gLMePua81GsP+Ezzof7ZwpMk53mKlxGhr1ynR0plI
+	 geWF33WfrgR4BpPx/1SebLWA1gtnM19fH+FiRCSFmy6xCCJzpH10LoQ+jZqXStkPSeKLW
+	 XnVYwHzJXkjvsteSxco8X9HO2Q7iRsXzyU5X+i0XFrVnbyRNzIctLYiXRw5LWXmELwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798530654;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798532962;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=8C6J8lVb4tqMedKggMWUrqXeIu42xRNXFn1fw8ksf+E=;
-	b=GQwDUIwBun8q4dkXv4Yu1QNe/PVFFVSaJhNKwdUsAzJ2Xx5E/oahrFyIXndyDUfOK2t2
-	 ez0SrcxKRaON1NGfAvwum889b5lmYvSfZoq87hIxf290R3S8/1pyVUUOhBEuu/KOm4MuZ
-	 Z5IX0PFUqkOC4c8atdTslQpRL855ukfZBIWtzZD9idSh7Aei6xI3Y9PB54u4nnX3MqqY0
-	 n0H/cPAVAPlK8DXR2pdDshaGhH1mqmzxeF5AyW1DJY6G8uuVLIzFG/K6x1Vy698lCKqV1
-	 HnaUyTG9DnbsEAT1A1Pymvs4rNen7ORhr9J3wKAvV0xq+CyLsu8cjfEHE61ENoKaY5g==
+	bh=tiOVs9fVtxPW9QBaHAxS1t9GrO7p8INTnqYyK0r6VVw=;
+	b=Ec2eGluIz3UlgT6MiKH+gnA5igMnNmMxWhPmcVafyxGq2iPz1S4FTR5Vsi+nvPfdGVyl
+	 zp68Us121CUslJZ6LVBtdV7ys6HAlAWrjRMa06LGQOjDMJuIdpxKcRdvXx5594YgUC+HS
+	 9mOvOYDFnjpF6b84I6A4WBBCqviLj76p9cZPI34n8/xexUdTWp53xYUYKl7nxoIysqaJL
+	 ksSfzDHAE4Z+apEppFnhwYEmV8sLlrTbjY6vyJGzGRETgZNmqk1M6CGSWH/d0uD5BiwOt
+	 EWNzsgX+v4gf3svUQ3q/MPAXrUPl7BcpiDSI/XLAttai8pd7uk6yn2x4ldjRHncgdAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="k2/wywSa";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d2rejNiP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE6B1606A31F;
-	Tue, 29 Dec 2026 07:50:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86DF0606A31F;
+	Tue, 29 Dec 2026 08:29:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2/wywSa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8FC41F000D9;
-	Tue, 29 Dec 2026 07:50:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d2rejNiP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02BCF1F000D9;
+	Tue, 29 Dec 2026 08:29:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798530654;
-	bh=8C6J8lVb4tqMedKggMWUrqXeIu42xRNXFn1fw8ksf+E=;
+	s=k20260515; t=1798532962;
+	bh=tiOVs9fVtxPW9QBaHAxS1t9GrO7p8INTnqYyK0r6VVw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=k2/wywSaQXfU/bgpz3ENFdOcjfhDilarruPx3LnsszWg3fcqoaYNJevfyPxC05d5l
-	 iXUbMcGb82ltfGTpphWCBV+SD4EMwm3qoaN/pI/bB0kgzm3oiGbncs/mYtGQ89kfwi
-	 DaavY7Hp/MKq2H8d8TIpckOiSEH1SQ2Sk5iX1XBX5M9ew45qW3YjRbXzBNJcRHulkQ
-	 5e3vkybtzemgiwHHF+YRs86pfJVntk8qEBCgXJUvRBBaOwIPyTHBwN1xvXnbAyPU93
-	 zzSEoMeZkJDzhFR24acmiqwDecbK+CvubIO0PRFbGUmEL/MDhRNyxBaIley+7j19ax
-	 FO60P3yBEjxtA==
-Date: Tue, 29 Dec 2026 09:50:49 +0200
-From: Mika Westerberg <westeri@kernel.org>
-To: Lenart Kos <koslenart@gmail.com>
-Cc: Mika Westerberg <mika.westerberg@linux.intel.com>, shorezero@proton.me,
-	Mingyou Chen <qby140326@gmail.com>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Bartosz Golaszewski <brgl@kernel.org>, linux-gpio@vger.kernel.org,
-	linux-acpi@vger.kernel.org
-Subject: Re: [PATCH] gpiolib: acpi: Add ignore_wake quirk for Lenovo Legion
- Pro 5 16ADR10
-Message-ID: <20261229075049.GA2848@qnap.lan>
-References: <20261126104936.GO191152@black.igk.intel.com>
- <20261228234641.6575-1-koslenart@gmail.com>
+	b=d2rejNiPTbfk+CBZcXpvj8kp1QU6z43ol67NLAGGkRsI3Y7+yM8h7aB8kyvSiXkq1
+	 TpgwaXbgRF9uBo95pizLya4YP0Qoa2Tpysz0LSjo7zU238DGOdZOI6v2NuE+Wg+JyW
+	 L7oAhmKCYm8KPLr+JrkGfRY4ivvDu8fDhoC0ifQhgNdtiVjS79mGLUKf8cZQIjdYnA
+	 bn16nElAWyG4WKdyZRILDtSCGRpY3zj/Ff2ttvDWwTmz1fFVVHrOWlXzCAZwupXvvK
+	 yVy0ih+abHjYoA1qT6eG7kZcsC266fZNJu6+dDCsYsfWO8lrDyMv2wB3Oa408xw5fT
+	 6CIexbsvn6DMA==
+Date: Tue, 29 Dec 2026 09:29:17 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Trijal Saha <trijalsaha2012@gmail.com>
+Cc: Sylwester Nawrocki <s.nawrocki@samsung.com>, 
+	Peter Griffin <peter.griffin@linaro.org>, Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Alim Akhtar <alim.akhtar@samsung.com>, 
+	=?utf-8?B?QW5kcsOp?= Draszik <andre.draszik@linaro.org>, Tudor Ambarus <tudor.ambarus@linaro.org>, 
+	Marcus Ramberg <marcus@means.no>, Luka Gejak <luka.gejak@linux.dev>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, linux-gpio@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/5] dt-bindings: pinctrl: samsung: Add zuma and zumapro
+ pinctrl compatibles
+Message-ID: <20261229-healthy-courageous-uakari-6a3bbc@quoll>
+References: <20261226165841.95848-1-trijalsaha2012@gmail.com>
+ <20261226165841.95848-2-trijalsaha2012@gmail.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -67,40 +65,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261228234641.6575-1-koslenart@gmail.com>
+In-Reply-To: <20261226165841.95848-2-trijalsaha2012@gmail.com>
 
-Hi,
+On Sat, Dec 26, 2026 at 11:58:37AM -0500, Trijal Saha wrote:
+> Add the "google,zumapro-pinctrl" compatible to the dt-schema bindings
+> documentation. Like on gs101, the registers are only accessible while the
+> bus clock runs, so the clock is required.
+> 
+> The pin controllers of zuma (Google Tensor G3) have the same banks, so add
+> "google,zuma-pinctrl" with the one of zumapro as the fallback.
 
-On Tue, Dec 29, 2026 at 12:46:41AM +0100, Lenart Kos wrote:
-> On Thu, Nov 26, 2026 at 11:49:36AM +0100, Mika Westerberg wrote:
-> > Then when the system enters s2idle and
-> > the pin 4 triggers this only sees the controller wake and brings the system
-> > back without even running the second level handler.
-> 
-> Hi,
-> 
-> I have the same pin 4 problem on a Lenovo Legion Pro 5 16ARX8 (82WM,
-> BIOS LPCN62WW), but with S3. The 16ADR10 and the Lecoo N176 reports are
-> about S3 too, and as far as I can tell the draft only covers s2idle.
+Naming feels odd - I see no "zuma" on Wikipedia as model name, so
+probably you wanted gsx01.
 
-Yes, this is s2idle only. S3 is done by the firmware completely and
-kernel does not have control over it.
+Anyway, please provide in a reply the link to the SoC patchset because I
+cannot find it in my mailbox.
 
-> I traced the pin 4 register over one S3 cycle on 7.3.10, with an external
-> display connected and without ignore_wake:
-> 
->   acpi_suspend_enter() entry:   0x00057c00  (nothing pending)
->   acpi_suspend_enter() return:  0x30057c00  (interrupt and wake status set)
-> 
-> So the pin fires after the kernel has entered S3, and there is no event to
-> handle before that. In June I also saw the wakeup with the nvidia and
-> nouveau modules blocked.
-> 
-> With gpiolib_acpi.ignore_wake=AMDI0030:00@2,AMDI0030:00@4 the laptop stays
-> asleep.
-> 
-> Would DMI quirks be acceptable for the machines that use S3? If so, I can
-> send one for the 16ARX8.
+Best regards,
+Krzysztof
 
-If it fixes the issue I don't see why not. Although always better if
-there is a way to avoid the quirk completely.
