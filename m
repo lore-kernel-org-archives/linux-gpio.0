@@ -1,57 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.243.27.206
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798576827;
-	b=an9ilGz/eHmczGgXyE7MDHN3Zxp92JTssiXEnV0dEwuAWuDVV1i2DvsfxLhnYMaDLJl2
-	 jCX0jUthFJoIf1snv5IfsSNjeBw7T/rZUOVDg8Odzn3XAVqG42e5vqfrw0G8nujysP5NZ
-	 Blnkyw2AOCXZ6MGKtR9ltusZVYaCzb30zz1By4lIHLhImOA94mxzIT4ICnPdXyR6y/HG9
-	 ThK6wEVcln+oLfg9VWxU7ne9I3ws2dUFrY7Cmdmw0E8oaZJkCkREq3XSs9satqIerY7+B
-	 RCLgrahjhQZAzrwf+cHFWLCLmkVtPlhzZiF3gLvaLgctUOJfJERs6R9yd8/xwOc7lJA==
+	t=1798577862;
+	b=KpE+OihxzEDrdRoOubmgJLczxLm10pwNbG8RVYp9Z9aGlhw1ZMoslVS1Wu2i1KkMJK7N
+	 FmCy3DfqD/xuTJZ3JXJdLGZiPyT3An3Hl5mGMKNajeEbulrdduRUAY69+ByLdKDL8yer2
+	 3k5k5tjrL0uEhLfrjAgxlAQ66wHxlPRpsxTVyWuqYjxtxayv0Sr0Q5aWlsqjM/u8MPL4G
+	 mjb/kfLYSFD5tQEG4iLbvoJQT2ZkYpty4rVqaTbVeIpPetaxBtDuLl+RhwUSsrkyExkS1
+	 DgaRH475B2iIexS2szC/La9Jrm0HmXm4h7kCS95bVYV1oYKnBdX7MO7qWQQHtqOK8Dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798576827;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=8jlHWezPSZ/xUKY7K4n6f/CVwSZjRO2ktMwscjY6jO8=;
-	b=rY9DExb9omva0oPSI/D5o7djURAHoIl/F4JmeuYonWEMlrb3jlTUW4D7i2XcRuFYX7nq
-	 chmkUvITf4+2hz2/qLRAnGIuoIHwdrFnpfGr+q9Ae71EoOvNTBnSPx+k32RnGhfm9du2O
-	 NPz4HlRrcXwRu0oIEkMKm10fixG54/+tnjHljsxtRRzDc8Lr3SLuYuioB4+NyWZ/wrC02
-	 Bxz1QjM6mohiq2E8AjZ3xAISuMMzlxTd6jJSDrF6Y7SO9sS4CAwAO0s7G9GOYRgLrQ2eq
-	 iNgvVL96KerHX9UgPVCi9DL/iold7ZOk9QfL2czgLOnodO+a2OCAniKPVKp7qpSmmyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798577862;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=+KqdKx/MQcBJN878hIIlBMBXz+xIaDCNoMtGOQl0b58=;
+	b=uLlzhkVAP2KPDWC8sDJ5g77QDMm9kVfSPutKjNqlXO8EcuZcleG5VK1kSrh2gsIqoJNH
+	 bH4Sgx5KrmJrOK5guPZxdxd7KOIO04w0pmBUM34c6eFi2s2tkNn+nM/8C3TlLnYAPBIyF
+	 boiiLGZTViCL5fCZ5izUw0rCv8g5iukNN1TqJZrnq6xOrHRkR/zjhC7vOt0mBmJqBmyZB
+	 IEtTSMGgA7drKvt7gT6JURPbyxxYyylzoKnTaZWHw4vcOK3OMUAJfLz3msxdo86vxVpVi
+	 VfKvipTZS+5W5szfv5NQe+CoJeV8UJrZngb1APXGaR/yQ5EQMpkapKr5XsukoxJAZ5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fvbjhGBw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mess.org;
+	spf=pass smtp.mailfrom=mess.org;
+	dkim=pass header.d=mess.org header.i=@mess.org header.a=rsa-sha256 header.s=2020 header.b=HIHnxAPi;
+	arc=none smtp.remote-ip=92.243.27.206
+Received: from extorris.mess.org (extorris.mess.org [92.243.27.206])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87E7E606A31F;
-	Tue, 29 Dec 2026 20:40:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4DC7606A31F;
+	Tue, 29 Dec 2026 20:57:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4DC7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mess.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mess.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fvbjhGBw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7FD61F000D9;
-	Tue, 29 Dec 2026 20:40:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798576827;
-	bh=8jlHWezPSZ/xUKY7K4n6f/CVwSZjRO2ktMwscjY6jO8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fvbjhGBw8JhS5rzgLxcbU+BlfI/W9mX2HOlEPY99dHegyX+f4avImPZi9qnWlRWqt
-	 RTFxUq4y/StTsbRT+r5LzLVl1fVL7GeJ9/QXXR1+ppdOk+7ptI2SSeGzHk9/MZJtv9
-	 wuIfqUrXvEsLaia5QeXExpouQG8wFC39xmIFnwpRc53IXQyUDZtsK/SoP5G/AzaR+p
-	 Serj6BbFnN+/VP/QtNQVR6ju2yq9DCGNXb98ceis2qr9uVawn5QymzuEZqMknk8mHz
-	 Ec0yD4C1zq5+qGYPNS6tW5gzbk0j3+kTLjT4TUnmFoF+2Q6fvJq3XWOYb8L5xnM7WL
-	 sypWp83S4sBkw==
-Message-ID: <sashiko-outbox-292073@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 6/6] pinctrl: samsung: Add gs301 and gs401 SoC
- pinctrl configuration
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Trijal Saha" <trijalsaha2012@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-gpio@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261229202627.735341-7-trijalsaha2012@gmail.com>
-References: <20261229202627.735341-1-trijalsaha2012@gmail.com>
- <20261229202627.735341-7-trijalsaha2012@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=mess.org header.i=@mess.org header.a=rsa-sha256 header.s=2020 header.b=HIHnxAPi
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mess.org; s=2020;
+	t=1798577853; bh=DYi45hYVpb6ogvC/SaZZpnCQWyyfqGLDhXwDMPGfAEY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=HIHnxAPidiGqukKlh1BGGXC+cIUQ8G6QN3OeO5+tOZVzM/qR8ZQy1GEQqAsjbWhMJ
+	 kqiU3qXmb8K1OAcIqVUStAe7qzhAP3958l40MSE5WhOOu//Bs80Aw+JEFNKQKsS4D+
+	 f/LGXnyu/lFspUTAUAdZ99HbxsGynlLwKs4sBG9zSGM9+iy9KjBtAMP5H1nJKGMU4f
+	 E825VXjwddHjuljqGBI/OnAtlCuCe7a+28KcXgG2aXmVyVM5SW5/9zqnhzall4oEJu
+	 OONTTTdrATrPOu6qSWe9oIVBM3y6iIKcPueyCDiuLT2E0HSs2GF56qg1vHOWxea9f/
+	 KOFcOMIqOxI0A==
+Received: by extorris.mess.org (Postfix, from userid 1001)
+	id E898340B2C; Tue, 29 Dec 2026 20:57:33 +0000 (GMT)
+Date: Tue, 29 Dec 2026 20:57:33 +0000
+From: Sean Young <sean@mess.org>
+To: Sasha Levin <sashal@kernel.org>
+Cc: Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>,
+	linux-pwm@vger.kernel.org, linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Vincent Whitchurch <vincent.whitchurch@axis.com>,
+	Stefan Wahren <wahrenst@gmx.net>, Andy Shevchenko <andy@kernel.org>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] pwm: gpio: Don't mark the chip as atomic
+Message-ID: <azQevfW7S56jJ7cP@extorris.mess.org>
+References: <20261228181942.662708-1-sashal@kernel.org>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -61,53 +66,83 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 20:40:26 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261228181942.662708-1-sashal@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] pinctrl: samsung: gs301_pin_* arrays omit __initconst
---
+On Mon, Dec 28, 2026 at 01:19:42PM -0500, Sasha Levin wrote:
+> pwm_gpio_apply() calls gpiod_direction_output() to start the PWM, and
+> that can sleep. gpiolib also sets the drive mode of the pin, which takes
+> mutexes in the pin control core if the GPIO chip uses
+> gpiochip_generic_config(). gpiod_cansleep(), which the probe function
+> checks, only covers getting and setting the value.
+> 
+> As the chip is marked as atomic, the PWM core calls .apply() with a
+> spinlock held. Enabling the PWM through sysfs on pinctrl-bcm2835 (QEMU's
+> Raspberry Pi 3) gives
+> 
+>   BUG: sleeping function called from invalid context at kernel/locking/mutex.c:623
+>   Call trace:
+>    __mutex_lock
+>    pinctrl_get_device_gpio_range
+>    pinctrl_gpio_set_config
+>    gpiochip_generic_config
+>    gpio_do_set_config
+>    gpiod_direction_output_nonotify
+>    gpiod_direction_output
+>    pwm_gpio_apply
+>    __pwm_apply
+>    pwm_apply_might_sleep
+>    enable_store
+> 
+> If the mutex is contended, the task schedules with the spinlock held,
+> which can end in a crash.
 
-commit fac7cf28f2a9aa53a47319df280a19a1c866b674
-Author: Trijal Saha <trijalsaha2012@gmail.com>
+Nice find, that's obviously a problem that needs fixing.
 
-pinctrl: samsung: Add gs301 and gs401 SoC pinctrl configuration
+> Don't mark the chip as atomic. pwm-ir-tx and clk-pwm then use their
+> sleeping variants, which is less accurate for pwm-ir-tx. No board in the
+> tree uses either of them with pwm-gpio.
 
-This commit adds pinctrl bank definitions, wakeup interrupt chip
-configuration, and OF match entries for the Google Tensor G3 (gs301) and
-Tensor G4 (gs401) SoCs.
+That's really disastrous for pwm-ir-tx; the signal it generates is unreliable,
+specially under load. 
 
-> diff --git a/drivers/pinctrl/samsung/pinctrl-exynos-arm64.c b/drivers/pin=
-ctrl/samsung/pinctrl-exynos-arm64.c
-> index 73d935bd900ca..343e9ce7bc802 100644
-> --- a/drivers/pinctrl/samsung/pinctrl-exynos-arm64.c
-> +++ b/drivers/pinctrl/samsung/pinctrl-exynos-arm64.c
-> @@ -2351,6 +2351,203 @@ const struct samsung_pinctrl_of_match_data gs101_=
-of_data __initconst =3D {
->  	.num_ctrl	=3D ARRAY_SIZE(gs101_pin_ctrl),
->  };
-> =20
-> +/* pin banks of gs301 pin-controller (ALIVE) */
-> +static const struct samsung_pin_bank_data gs301_pin_alive[] =3D {
-> +	GS101_PIN_BANK_EINTW_NUM(4, 0x0, "gpa0", 0x00, 0x00, 0),
+pwm-gpio.c does check gpiod_cansleep() and gives a probe error if the gpio
+is one that absolutely needs to sleep.
 
-[ ... ]
+How about moving the gpiod_direction_output() out of pwm_gpio_apply() to the
+pwm_gpio_probe() function?
 
-> +static const struct samsung_pin_ctrl gs301_pin_ctrl[] __initconst =3D {
-> +	{
-> +		/* pin banks of gs301 pin-controller (ALIVE) */
-> +		.pin_banks	=3D gs301_pin_alive,
+> Found while analysing a report from slockdep, a static lock-order checker.
 
-[Severity: Low]
-Should the 13 newly added gs301_pin_* arrays also be marked __initconst?
+Good find but I don't think the solution is workable.
 
-Their only referrer is gs301_pin_ctrl[], which is __initconst, and
-samsung_pinctrl_get_soc_data() copies the bank fields rather than keeping a
-pointer to the static arrays.  Once free_initmem() discards gs301_pin_ctrl[=
-],
-all 56 struct samsung_pin_bank_data entries remain permanently in .rodata
-while unreachable.
+Thanks,
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229202627.7353=
-41-1-trijalsaha2012@gmail.com?part=3D6
+Sean
+
+> 
+> Fixes: 7f61257cd6e1 ("pwm: Add GPIO PWM driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
+> ---
+>  drivers/pwm/pwm-gpio.c | 1 -
+>  1 file changed, 1 deletion(-)
+> 
+> diff --git a/drivers/pwm/pwm-gpio.c b/drivers/pwm/pwm-gpio.c
+> index cffdbcdd6bcc9..5977cbfbf0e7e 100644
+> --- a/drivers/pwm/pwm-gpio.c
+> +++ b/drivers/pwm/pwm-gpio.c
+> @@ -204,7 +204,6 @@ static int pwm_gpio_probe(struct platform_device *pdev)
+>  				     dev_fwnode(dev));
+>  
+>  	chip->ops = &pwm_gpio_ops;
+> -	chip->atomic = true;
+>  
+>  	hrtimer_setup(&gpwm->gpio_timer, pwm_gpio_timer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+>  
+> 
+> base-commit: 9fc2e359e62c7ec5712215a280cf4e01eeee3d9c
+> -- 
+> 2.53.0
+> 
