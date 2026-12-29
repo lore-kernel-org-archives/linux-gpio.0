@@ -1,47 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798534755;
-	b=agl/UOZCdHUjO+KKM1tFa0dbk55vmVPAvpSHLp/xcIz5iu4lEhk5j9OeSQUk20rma+x3
-	 7GiqqZnDSZUQkmpMUWqCj+pr58PZaVi+c+cKwrQtFK6K0zuiHDL+KpYxu6NW7p6T7ipGA
-	 K6c0kPdLDKso1Dp0puBdhZ15sS1KT0MJWSe3cTeXkjJWo11nOlolC//100hfH4IEhqbhD
-	 /0h6UUMUAm4CozHf04mjRg8I8zHXuA6NiOtZzVxHP+p48TUyHwfMb47lMv1yOSYAbC7zU
-	 kdVj+STTlVoMWZThbA3Oav76LRiZMIHj6kIT+MwVX1TQUU74mvgPidnD98eJxz2DMsA==
+	t=1798535342;
+	b=MSMqHW4HWe8lXXar7vpWW0iQUAWEuiYM28o015yPCwMbXupdqpc0sxr8weCR+GFyqwFo
+	 y6yOIBd9CsSImNVLVWlDjZVMM22yfrflJZBsdUY94f58usNcsPRo+yB3a4VP8Vidf78a8
+	 Qc2lE2t/C/J1nkVDvrs7UetYzi7npzI3uCx5MeGH7/ubzZO3N8h1oOsTXCxYW4KqFp8J2
+	 2oNod2ZodctnrEpsFP4wTLO1UF8aHFah3zR7sKlHum8Ane0yrHjaQsEa0pWQy2wIFIzhs
+	 cyQuuD59TRHH3SCb5Sl9+zGiwv62ApX0tlN662V65GhynIi+XgkVBWnwRWX/HlOTkwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798534755;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=tsSL5VVqZsjiq6/hVKK1MtAT7mKRRwBvsUJaUE2DwII=;
-	b=oMsft3Lc9kNp5VnfLe9SMz1S7sXcYaRBDlIu3k6boGablCfZMJViwDWYTdsJxwz5gejI
-	 rlF3FZyUqbtm18Yo70aY19usPenFvVrCVEQkU7QXdnpl/uv6D8UxnQidQdI2Nj9u1yy2P
-	 fQshH9wYkuDXt+KkcKaj/9CZ32Z+f7JuND7VXWG9U/gDXbifbIkFaUyNM0C2JMvoktA+j
-	 8IM2fh7FlAAiop9lVdGG/vgUvu+DJIeckxmekw0c0mqg0Vo351ur2aGb8EV9144WZU+JN
-	 9EqaMf9j8ra2/Sgn0Gw/t90IFX5RoDEiyIn2cOFUHxR+oPQgbgnzTMc2cAxhoSWun7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798535342;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=4IDWVJ5nwZ+SzVW/O2szwBZvneuaM7YXh2YDZd+W8Is=;
+	b=hYbpW+tkqcArHJH3a1O/P1GDJmT904jf3jcWeq3J40hQmKne6fZuEw7WwM6b3UDcrRPv
+	 +tMUIxImZVykaXB8/Hb4kGlFMHJSK9LhOQ0hTPWD+i0L1HRXd3e2L6eKs2iTdZiwaoaTJ
+	 ghEXtIQbzQRTLiDQ0fZfaM7Yx4R61wrrCZaiHYwnrQqP4G2tVMiZw7XhfgdAFz6+gekLV
+	 jR9TyufCR1DoGcuwZCeAeHUBmns00imCey9LXg2NrjdsX+tIAzdmCDQpxYKF6CeueNCYX
+	 fPkjrX4FJYec+xJJgDYfaEts++j6MazmhF9ZptFzNgkoeHTWhEOaFLS8DjAxdWupq6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gUaoyHLZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=B4whC6xk;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B03D606A31F;
-	Tue, 29 Dec 2026 08:59:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0BFB606A31F;
+	Tue, 29 Dec 2026 09:09:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0BFB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gUaoyHLZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D36E1F000D9;
-	Tue, 29 Dec 2026 08:59:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798534755;
-	bh=tsSL5VVqZsjiq6/hVKK1MtAT7mKRRwBvsUJaUE2DwII=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=gUaoyHLZCDpnpo+GZt/AnJm7my9XmK4dB/Wegfxa4qgJ93vpQLMelZAgDvtM0AvJ/
-	 JoxG5Fbo6gqcxu6fPe7LPhsYAmCUZTjcwAPHgDb2dhDF/p51FAJzqhBDkjM1d7TbgO
-	 AU/Azk/p3ZDELSalrJCP6hH8aSyLbt3QtGJyTR43kFh+ovGyXxuT6s6/W1/fJEZmV5
-	 q4QH3YdfMFCtpGzgdNUZNg5hzVFT2o7rDvKi805Q+gI9FJH+eldRYghuG1RnGnEbKo
-	 Mp+hGgCyNCiFX7MCROA1hlZcWfAOrx87jGsoyR+iESHs+m4A+MejpUdbAQWz7G3jyO
-	 TLDv2oPf+itow==
-Message-ID: <9491bbdf-4022-409e-90b4-4bfa57f3f033@kernel.org>
-Date: Tue, 29 Dec 2026 09:59:05 +0100
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=B4whC6xk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798535343; x=1830071343;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=4IDWVJ5nwZ+SzVW/O2szwBZvneuaM7YXh2YDZd+W8Is=;
+  b=B4whC6xklEGz1y/pCKS0Q/KCSTRdPXqou4S3GECpza7KIe15xahJULUI
+   c5CHSWR2jGPuAeOHYAqXnvhwMFFq4sxMt/kWkn3ydcoAINnQi6U2YlaH5
+   NW+2jtJDVm4lzFK8NasMGUuc1z1jP2OlGBYhpgSTuXHBzSU654hPxDHPJ
+   u5jGS7fMB97Y41/x7tAp4a7vcAlRByejrX0O74GKHqhyhG+AMxmkfymvo
+   E2GVOvZqiZsKzdWdfjIDlqK5Cv+IEi+60fifPqqMkjnF+xUUkuQxs+yYI
+   1ZZlB3JTUHlHkqXG67j/PUlJI/GBV/PgjRC7iR7q2Hhg55VdD6Y7umU9Q
+   g==;
+X-CSE-ConnectionGUID: bFKRgFsRQ96jZjanticemA==
+X-CSE-MsgGUID: bIhhmFNlQNyXAsrvZQU7Qg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7467359"
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="7467359"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 01:09:02 -0800
+X-CSE-ConnectionGUID: 973byx0pSXe3cb1KH7J64Q==
+X-CSE-MsgGUID: r8QqbzMTQeu2b0DwKljFbw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="17077565"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.230])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 01:08:59 -0800
+Date: Tue, 29 Dec 2026 11:08:57 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Sasha Levin <sashal@kernel.org>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>, linux-gpio@vger.kernel.org,
+	Kent Gibson <warthog618@gmail.com>, stable@vger.kernel.org
+Subject: Re: [PATCH] gpiolib: set desc->gdev before the device is added to
+ gpio_devices
+Message-ID: <azN4qaUddhx-5WD0@ashevche-desk.local>
+References: <20261228165332.448997-1-sashal@kernel.org>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -51,114 +80,44 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/5] dt-bindings: pinctrl: samsung: Add zuma and zumapro
- pinctrl compatibles
-To: Luka Gejak <luka.gejak@linux.dev>, Trijal Saha <trijalsaha2012@gmail.com>
-Cc: Sylwester Nawrocki <s.nawrocki@samsung.com>,
- Peter Griffin <peter.griffin@linaro.org>, Linus Walleij <linusw@kernel.org>,
- Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Alim Akhtar <alim.akhtar@samsung.com>,
- =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
- Tudor Ambarus <tudor.ambarus@linaro.org>, Marcus Ramberg <marcus@means.no>,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-samsung-soc@vger.kernel.org, linux-gpio@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261226165841.95848-1-trijalsaha2012@gmail.com>
- <20261226165841.95848-2-trijalsaha2012@gmail.com>
- <20261229-healthy-courageous-uakari-6a3bbc@quoll>
- <5B003C25-B525-4B15-ADDD-F5970A3671F3@linux.dev>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <5B003C25-B525-4B15-ADDD-F5970A3671F3@linux.dev>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261228165332.448997-1-sashal@kernel.org>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On 29/12/2026 09:56, Luka Gejak wrote:
-> Hi Krzysztof,
+On Mon, Dec 28, 2026 at 11:53:32AM -0500, Sasha Levin wrote:
+> Reading /sys/kernel/debug/gpio while a GPIO chip is being registered can
+> crash with a NULL pointer dereference:
 > 
-> On December 29, 2026 9:29:17 AM GMT+01:00, Krzysztof Kozlowski
-> <krzk@kernel.org> wrote:
->> On Sat, Dec 26, 2026 at 11:58:37AM -0500, Trijal Saha wrote:
->>> Add the "google,zumapro-pinctrl" compatible to the dt-schema bindings
->>> documentation. Like on gs101, the registers are only accessible while
->> the
->>> bus clock runs, so the clock is required.
->>>
->>> The pin controllers of zuma (Google Tensor G3) have the same banks, so
->> add
->>> "google,zuma-pinctrl" with the one of zumapro as the fallback.
->>
->> Naming feels odd - I see no "zuma" on Wikipedia as model name, so
->> probably you wanted gsx01.
->>
+>   KASAN: null-ptr-deref in range [0x0000000000000558-0x000000000000055f]
+>   RIP: 0010:__srcu_check_read_flavor+0x61/0x2e0
+>   Call Trace:
+>    gpiolib_seq_show+0x56e/0x890
+>    seq_read_iter+0x45d/0xb10
+>    seq_read+0x1ff/0x2e0
+>    full_proxy_read+0x103/0x1a0
+>    vfs_read+0x18c/0x900
 > 
-> We used the names from Google's device trees. In zuma.dtsi the root
-> compatible for Tensor G3 is "google,zuma" and in zumapro.dtsi it's
-> "google,zumapro" for Tensor G4. I couldn't find a gsx01 model number for
-> either SoC there.
+> gpiochip_add_data_with_key() adds the new device to gpio_devices first
+> and sets desc->gdev later, in the loop that initializes the line
+> directions. The list is walked under SRCU only, so a reader can find the
+> device in between and gpiolib_dbg_show() dereferences the NULL
+> desc->gdev. The reader dies inside the SRCU read section, so the next
+> gpiochip_remove() hangs. A write to /sys/class/gpio/export can crash too.
 > 
-> https://android.googlesource.com/kernel/devices/google/zuma/+/eb90f286/dts/
-> https://android.googlesource.com/kernel/devices/google/zumapro/+/23fcad2b/dts/
+> Set desc->gdev right after the descriptors are allocated.
+> 
+> Found while analysing a report from slockdep, a static lock-order checker.
 
-Trivial search or Wiki gives you model, no? We don't take downstream
-namings which are completely different than upstream. You must align
-your work from downstream to upstream, so to GS101.
+> Fixes: e348544f7994 ("gpio: protect the list of GPIO devices with SRCU")
 
-> 
->> Anyway, please provide in a reply the link to the SoC patchset because I
->> cannot find it in my mailbox.
->>
-> 
-> As far as I know we haven't posted the SoC patches yet. Trijal has the
-> initial Tensor G4 and Pixel 9 support here, including the pin controller
-> nodes in zumapro.dtsi.
+> Fixes: fa17f749ee5b ("gpiolib: unify two loops initializing GPIO descriptors")
 
-No problem, this patchset will wait then. pinctrl is unusable alone and
-there is no benefit in maintaining drivers which are unusable.
+It seems to me that the code is plain revert of the above. Can we make it clear?
 
-Best regards,
-Krzysztof
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
