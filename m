@@ -1,62 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.243.27.206
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798577862;
-	b=KpE+OihxzEDrdRoOubmgJLczxLm10pwNbG8RVYp9Z9aGlhw1ZMoslVS1Wu2i1KkMJK7N
-	 FmCy3DfqD/xuTJZ3JXJdLGZiPyT3An3Hl5mGMKNajeEbulrdduRUAY69+ByLdKDL8yer2
-	 3k5k5tjrL0uEhLfrjAgxlAQ66wHxlPRpsxTVyWuqYjxtxayv0Sr0Q5aWlsqjM/u8MPL4G
-	 mjb/kfLYSFD5tQEG4iLbvoJQT2ZkYpty4rVqaTbVeIpPetaxBtDuLl+RhwUSsrkyExkS1
-	 DgaRH475B2iIexS2szC/La9Jrm0HmXm4h7kCS95bVYV1oYKnBdX7MO7qWQQHtqOK8Dw==
+	t=1798584336;
+	b=ELX0KPhYliGNoEhuGHpM3cHQZuPybp37an7C0o1tx5R7Zq/ZTR13SnmP0mzeIMrgK8ky
+	 6nQ3XOoxLWeVVzcMWH3NxIAGrAhTv0xvsj5bY51iHNW0Xvau2GEbMB6ZnQ8Mw49TGQa8I
+	 gubQusxZmk9OkiRYBY/xs2P7DpdNzvcdG1zWgcRqI8hMgV9vf0XYfGmjyuiu2wDN3s/ft
+	 h8kZTsW6orfVeySYTT370H44gZsyRVfqHrwmKynr/JzvrR4E3uuSdjPuriD+J5slxtxeL
+	 7Wgi79ArPRitmDjiH4G5qWynuph+LadWyssClH+13WZc/RlbvmE3CQEwvFoUmTfs01w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798577862;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=+KqdKx/MQcBJN878hIIlBMBXz+xIaDCNoMtGOQl0b58=;
-	b=uLlzhkVAP2KPDWC8sDJ5g77QDMm9kVfSPutKjNqlXO8EcuZcleG5VK1kSrh2gsIqoJNH
-	 bH4Sgx5KrmJrOK5guPZxdxd7KOIO04w0pmBUM34c6eFi2s2tkNn+nM/8C3TlLnYAPBIyF
-	 boiiLGZTViCL5fCZ5izUw0rCv8g5iukNN1TqJZrnq6xOrHRkR/zjhC7vOt0mBmJqBmyZB
-	 IEtTSMGgA7drKvt7gT6JURPbyxxYyylzoKnTaZWHw4vcOK3OMUAJfLz3msxdo86vxVpVi
-	 VfKvipTZS+5W5szfv5NQe+CoJeV8UJrZngb1APXGaR/yQ5EQMpkapKr5XsukoxJAZ5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798584336;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
+	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=isR67VJRHPeO+FoE8Fv4Kv2lCZ+iCKe35I4eHbR1Ll8=;
+	b=GyMkMjVShaENojFMfP2Z/AErC9vmbiLpS5Ub+0/PMrPQsPOZ69+3Q+GvurogoUm/3cin
+	 LN3imDEcgQKNAGcMQ2SrGM1KFS5bKdm5ki/KlZwRT01L5+z6uz9pzMLaSlA+4LSrjwOlE
+	 ehCUuuTsmPXFoKd3UDSTo1t3PRt7Mv+AbTWRTIYj5Jc+PEpyZxwclR+8b4h6xuKn7IqTP
+	 qPrt9kssit9t0QAjAAaxkYPypTa5OQnbwkcC0b6P4mE8LPlUHWoaDChz5/qPSn+/tgRRT
+	 xojBI/qEtqcHbjZXD3+WFlLVVdSFVrfuGxsorDTiaAFTZPKMq0HPlasgrw3Rglqx7sQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mess.org;
-	spf=pass smtp.mailfrom=mess.org;
-	dkim=pass header.d=mess.org header.i=@mess.org header.a=rsa-sha256 header.s=2020 header.b=HIHnxAPi;
-	arc=none smtp.remote-ip=92.243.27.206
-Received: from extorris.mess.org (extorris.mess.org [92.243.27.206])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C28sXkYH;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4DC7606A31F;
-	Tue, 29 Dec 2026 20:57:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4DC7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mess.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mess.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C8DE606A686
+	for <linux-gpio@vger.kernel.org>; Tue, 29 Dec 2026 22:45:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C8DE606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mess.org header.i=@mess.org header.a=rsa-sha256 header.s=2020 header.b=HIHnxAPi
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mess.org; s=2020;
-	t=1798577853; bh=DYi45hYVpb6ogvC/SaZZpnCQWyyfqGLDhXwDMPGfAEY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=HIHnxAPidiGqukKlh1BGGXC+cIUQ8G6QN3OeO5+tOZVzM/qR8ZQy1GEQqAsjbWhMJ
-	 kqiU3qXmb8K1OAcIqVUStAe7qzhAP3958l40MSE5WhOOu//Bs80Aw+JEFNKQKsS4D+
-	 f/LGXnyu/lFspUTAUAdZ99HbxsGynlLwKs4sBG9zSGM9+iy9KjBtAMP5H1nJKGMU4f
-	 E825VXjwddHjuljqGBI/OnAtlCuCe7a+28KcXgG2aXmVyVM5SW5/9zqnhzall4oEJu
-	 OONTTTdrATrPOu6qSWe9oIVBM3y6iIKcPueyCDiuLT2E0HSs2GF56qg1vHOWxea9f/
-	 KOFcOMIqOxI0A==
-Received: by extorris.mess.org (Postfix, from userid 1001)
-	id E898340B2C; Tue, 29 Dec 2026 20:57:33 +0000 (GMT)
-Date: Tue, 29 Dec 2026 20:57:33 +0000
-From: Sean Young <sean@mess.org>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>,
-	linux-pwm@vger.kernel.org, linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Vincent Whitchurch <vincent.whitchurch@axis.com>,
-	Stefan Wahren <wahrenst@gmx.net>, Andy Shevchenko <andy@kernel.org>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] pwm: gpio: Don't mark the chip as atomic
-Message-ID: <azQevfW7S56jJ7cP@extorris.mess.org>
-References: <20261228181942.662708-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C28sXkYH
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso6511846c88.1
+        for <linux-gpio@vger.kernel.org>; Tue, 29 Dec 2026 14:45:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798584335; x=1799189135; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=isR67VJRHPeO+FoE8Fv4Kv2lCZ+iCKe35I4eHbR1Ll8=;
+        b=C28sXkYHCeteMjnSrnkdMuEioC4+oQ6GoTo5rJU2WqrvAlVo0B6m9hy9s3OfhJZp5O
+         dHWiVLujyjkMSkIX/J/Dk/5oRuWAs6WkL8mnzigGNnSPT2fRubdFulCpLBczE0nxurHU
+         pviAjsZl4jU0hIlBFOZLXraaZai/FcVSMiYAa1M7sBioT/5zVu8lhuvgPEZOHTE3Jsk5
+         maS8f4Inkx73ZRyMEd848BVXxwM7ZwtvSVP3/azgq3IrytdMWIMLxHQQcMg9z0lkpsbl
+         Q0vEVl9PXnoipfn0KXJHq2/79FcD1T9CHytNscvwAqEGFRPPft09pyPS9WQjyWsZALNC
+         uvVA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798584335; x=1799189135;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=isR67VJRHPeO+FoE8Fv4Kv2lCZ+iCKe35I4eHbR1Ll8=;
+        b=MxccVauASPVdCMlxk6h2DFgh6CeJN348mJAxPJ3QivRjduY9k9pgvx2jtuOmms+dvk
+         laGmmr9VAmwCL8qC7g0Fw6GA7lCF6LKFxrH/QKkY0xryHwvK8FNndmmmUUvh8kvsGFbt
+         HgqXY2VUIaMVrGaJabTC9uv6f2eI2tJMYjwm/ANmnVyTCWYUuVATIyh2rQQU/IBbHeIl
+         3akDRd2hhCWPkEQYqShAzin42HZ3N0WbjQfdK82POsFJaRKD82lALqTsMuRScrzyvYsd
+         VvRUKz8ottbFsoB2kX9PaGwv7bGdIMsGeGGmJ5516b2NdugVoJgaG77DV3Gug+1GqheF
+         Vygw==
+X-Gm-Message-State: AB4q+uFlGMGB1al1YKkvMJdI/w/ksUccmBtgKa/0kHtATxoj9WEGYP/u
+	XYFs7Z8eCYdDS2JKeQJwWnk8nLg5HkJVKo2mOfmPm5rv64hRzfg+dzl+gJE3GUsGwV4=
+X-Gm-Gg: AZFdTZdER5W0vxqWR1qDstXatSfrO51hCU2YfYe+Su72frvu+eQzFQD0ijB7JhTJWTQ
+	bl6r3jzVWkSCittv7An370ddrAV/jzuqVYpUX/4BqBMG9RPKshVhdw6TSdVFy0DqsrEZd70XTwA
+	Rs2de/rcYJ63k8bCaD/r+u4JID+x+bzcU7Qo9OYUnhs6TBU7QbCL07/7bYv/pNqC6uuZQnw+7yC
+	HubPd7W8ZpztmACGk6CZgZCDx1L9Xp9Ks2V3GYRX8qgre+ckHnPH5GvH6djsjGxfPV79S9r4wAu
+	B44zT/UccMM1EZMG0fJ9jQEfaMeI0Qxr/r1fH2UrK3JU82uU7eb2yeWmsGoXnrFLls8qkIhl5yX
+	1Ktc1J9lhG7W0cyiJm2USCI3TFs5gU0+jKvQUYw47LLcClaojducWYflCZtXW0t1kco2HLG3vVx
+	Mu/RBo0xpFq471pTbLs5yZUWNsJ5cZLtuOrilGRwhArr2nvprRolWp8cjiqqIfbsCYX3UwfHTTn
+	UVyALeX0oHT5Kx9N0WI8z0h86bcD5d87tVze9tsl7hgGVt03iNT9pP4iQghKqS8yYn3ksvHXOlf
+	px9g7GWwL6i0Cx4cluftoy0yym4R+3qicxS3N+2tdwxb9FrVhBg4+zI1BzfX5ytVEf0UdbdLrI7
+	NHERsobP09kTgfId93FNUbNVBVixkrvE/oYRAieCguQtI1bFcMIiPsoL61TJvFcjANH/viwk1EE
+	bh4pgta+o6VNHGDr7RY2qkrAbNhAGZn+vfrws6RdM5QDoN8GuLVmfUaOwGaG9jpkPVGG7oy1rU4
+	cpoXRx8wJyyxEwmTki64kuTrDkc3uF0oi954aLYGDnq03QLQQOE5HbVOsIJgLnfsHBB2lDuw8vs
+	MVNhZemyli3Df63zOA==
+X-Received: by 2002:a05:701a:695c:10b0:1ba:bafc:89a2 with SMTP id a92af1059eb24-1c9b28bb8b7mr25571255c88.3.1798584333632;
+        Tue, 29 Dec 2026 14:45:33 -0800 (PST)
+Received: from apollo.localdomain ([147.160.63.35])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm93492381c88.7.2026.12.29.14.45.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 14:45:33 -0800 (PST)
+From: Khem Raj <raj.khem@gmail.com>
+X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
+To: linux-gpio@vger.kernel.org
+Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: [libgpiod][PATCH 0/4] tests: edge-event: fix more races on loaded machines
+Date: Tue, 29 Dec 2026 14:45:27 -0800
+Message-ID: <20261229224531.3780706-1-khem.raj@oss.qualcomm.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -66,83 +97,33 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261228181942.662708-1-sashal@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 28, 2026 at 01:19:42PM -0500, Sasha Levin wrote:
-> pwm_gpio_apply() calls gpiod_direction_output() to start the PWM, and
-> that can sleep. gpiolib also sets the drive mode of the pin, which takes
-> mutexes in the pin control core if the GPIO chip uses
-> gpiochip_generic_config(). gpiod_cansleep(), which the probe function
-> checks, only covers getting and setting the value.
-> 
-> As the chip is marked as atomic, the PWM core calls .apply() with a
-> spinlock held. Enabling the PWM through sysfs on pinctrl-bcm2835 (QEMU's
-> Raspberry Pi 3) gives
-> 
->   BUG: sleeping function called from invalid context at kernel/locking/mutex.c:623
->   Call trace:
->    __mutex_lock
->    pinctrl_get_device_gpio_range
->    pinctrl_gpio_set_config
->    gpiochip_generic_config
->    gpio_do_set_config
->    gpiod_direction_output_nonotify
->    gpiod_direction_output
->    pwm_gpio_apply
->    __pwm_apply
->    pwm_apply_might_sleep
->    enable_store
-> 
-> If the mutex is contended, the task schedules with the spinlock held,
-> which can end in a crash.
+The edge event tests make assumptions about timing that do not hold on a
+loaded machine. We see them fail now and then when running the test suites
+of the core library and of the GLib and C++ bindings in QEMU:
 
-Nice find, that's obviously a problem that needs fixing.
+- Two edges on the same line can be merged into one interrupt by gpio-sim.
+- Events are queued asynchronously, so a read may return only some of them.
+- Events of different lines can be queued in another order than their
+  sequence numbers.
+- With both edges enabled, a rising edge is reported as a falling one if
+  the line is low again when the interrupt thread reads it.
 
-> Don't mark the chip as atomic. pwm-ir-tx and clk-pwm then use their
-> sleeping variants, which is less accurate for pwm-ir-tx. No board in the
-> tree uses either of them with pwm-gpio.
+Change the tests to not depend on these. There is no change to the library.
 
-That's really disastrous for pwm-ir-tx; the signal it generates is unreliable,
-specially under load. 
+The patches are independent of "tests: edge-event: fix races when reading
+more events than queued", of which v2 is on the list since December 19.
+They apply with or without it.
 
-pwm-gpio.c does check gpiod_cansleep() and gives a probe error if the gpio
-is one that absolutely needs to sleep.
+Khem Raj (4):
+  tests: edge-event: don't depend on event order in the seqno tests
+  tests: edge-event: wait for all events in the index out of bounds test
+  tests: edge-event: wait for the rising event before the falling edge
+  bindings: cxx: tests: don't expect all edge events in one read
 
-How about moving the gpiod_direction_output() out of pwm_gpio_apply() to the
-pwm_gpio_probe() function?
+ bindings/cxx/tests/tests-edge-event.cpp |  81 ++++++++----
+ bindings/glib/tests/tests-edge-event.c  | 100 ++++++++-------
+ tests/tests-edge-event.c                | 157 +++++++++++++++---------
+ 3 files changed, 205 insertions(+), 133 deletions(-)
 
-> Found while analysing a report from slockdep, a static lock-order checker.
-
-Good find but I don't think the solution is workable.
-
-Thanks,
-
-Sean
-
-> 
-> Fixes: 7f61257cd6e1 ("pwm: Add GPIO PWM driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
-> ---
->  drivers/pwm/pwm-gpio.c | 1 -
->  1 file changed, 1 deletion(-)
-> 
-> diff --git a/drivers/pwm/pwm-gpio.c b/drivers/pwm/pwm-gpio.c
-> index cffdbcdd6bcc9..5977cbfbf0e7e 100644
-> --- a/drivers/pwm/pwm-gpio.c
-> +++ b/drivers/pwm/pwm-gpio.c
-> @@ -204,7 +204,6 @@ static int pwm_gpio_probe(struct platform_device *pdev)
->  				     dev_fwnode(dev));
->  
->  	chip->ops = &pwm_gpio_ops;
-> -	chip->atomic = true;
->  
->  	hrtimer_setup(&gpwm->gpio_timer, pwm_gpio_timer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
->  
-> 
-> base-commit: 9fc2e359e62c7ec5712215a280cf4e01eeee3d9c
-> -- 
-> 2.53.0
-> 
