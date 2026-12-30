@@ -1,42 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.239.133.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=49.128.194.67
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798627644;
-	b=AdSBFCGbzKy6mjJmxupZ893QggsoYna0SF+vbTfi3rO1AI3Xy954rxO2+wnj/64kqJ67
-	 jzq1FCntK5SJRjjnljapVpfcfmba9+qhe42LR01bAejuEMj3szYZNBN+YJs8dDdi9uwGF
-	 yUGvJFBbQ0AH/esvlYix0mdjrbx9c3zWdsXs6dkOAmoXLHk2Qlj8OpIETv1cW9ozBqVjS
-	 F8SVYsepILa9GQDsWpRDTydzJMouFvaIx5SFtuqjGx38WWYHBhgZ4NEWcbMe1O2skCwrW
-	 nL6vcnx0SlrX/HPt7Aif1G7OpGnafqxWVW2h/cg1eXFvO87692PTTYkJFx55EScmzOA==
+	t=1798633230;
+	b=4nfDS4Vr3P4y12U0hqsCzgwi1iVsJXHd5d0azT30/TYEkOMvC0s89YpOk+Y7mY1HrR/Z
+	 P39iJyQtPGRgI99BDTJ5SV1q4nBc37Zno24hNLwCDOacK+42hcM99mGG8ZF5lwq7B8w7W
+	 4zXM4iF4pdRpb92pLnDPZhVYoRsMw6LnY0kFQg9aJd/oskooGbL4jtMLv7+mSWxe8ZGg+
+	 GU8J4NLSrrdH5D1gqhoGkLBS1sGoEr5vMKi6gtm1nF6YcoRBR4hh3SljEc8MyMrPS6YAu
+	 p5yugvKNXhrqGweFOMoRqAieCTNXdP7RurUf5Atli8n2Ii2i0m7E4ZrR5lSmHGLcqqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798627644;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Authenticated-Id;
-	bh=hqrDdNOg2tQYOyiCnQkMufNuDrwCTp++3PIDLBfJnA4=;
-	b=G7Mx8Vijpxm0gIntD4Ny5f7vsRC8TmHGqicBFdxXyTh9Dqx0IeXMpXfZTDEPH/m3wLJi
-	 wibtIb7OjR4WdeeG3s2KPJnCEk6YipFNr+ErN4u3gtbRcVjvJkxxmOmKkjkKvbB+9JXal
-	 kyw6MD8fEwBIW1UodDrwjojvkSw0r7ZRCUfamMZf3pfxvqMa206l/Wcum31oe1xeIEWbM
-	 CXLcXaoX8JMrJIhn3LLDsyaL1qROPnzJ1buKjFqXXFpRl64kIYH8sQtyMv0yTrxIAbVIu
-	 i5ywk9Q5bBB4bx3hrCmOghZRM5jA7X64YMRADqYY4YmawFCmWM7vWO6U+0qJon4r4NQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798633230;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=lCkEfaebvHPJ68j5YzCmls4rL25HA3QZNBvzXTVsGHI=;
+	b=MYzivNe+YlSI2vHMvf1YaRIi/POixtMw5alo7FwPT/eWfEHEH9R28ml9ox0ygW3DkRRX
+	 bXCOvZ7SyNppla0vqaLuOscQCM34TGhowVuGp1tzviJT9LJG9C1Gp4G17nvV3X/SGkUXr
+	 KCyq/ItHoQRkXJFgxqqZc6o5lGW6a8CMArBnBgytEDAQrBCyzvXcAm0pDGBoWg08q+J1l
+	 SILzHsatefOWGkQRu+0Oqyo1v9/EsZz3zMcQjQO6yHIiZYfCmDXtf43QEVVU0UPCGJeoN
+	 yVIfhddipFxuPbpuLODLC7O78+TIy1czunJ+ib9mOp2OpeoLN4xpLg3f5i7Rv2OYQ/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kubik.pl;
-	spf=pass smtp.mailfrom=kubik.pl;
-	arc=none smtp.remote-ip=213.239.133.37
-Received: from mail-e842.seohost-mail.eu (mail-e842.seohost-mail.eu [213.239.133.37])
+	dmarc=pass header.from=ucgroup.io;
+	spf=pass smtp.mailfrom=ucgroup.io;
+	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=ed25519-sha256 header.s=v1-ed25519-20260727 header.b=s3lyHfAh;
+	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=rsa-sha256 header.s=v1-rsa-20260727 header.b=MBAEZntF;
+	arc=none smtp.remote-ip=49.128.194.67
+Received: from starwalt.ucgroup.io (starwalt.ucgroup.io [49.128.194.67])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2E6E606A31F;
-	Wed, 30 Dec 2026 10:47:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2E6E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kubik.pl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kubik.pl
-Received: from static-46-238-236-132.awacom.net ([46.238.236.132] helo=[10.86.52.3])
-	by h84.seohost.pl with esmtpa (Exim 4.99.5)
-	(envelope-from <piotr@kubik.pl>)
-	id 1xirD8-00000001h8j-1ulI;
-	Wed, 30 Dec 2026 11:47:14 +0100
-Message-ID: <b3b03e82-8081-4925-b645-7cf67bb26d4b@kubik.pl>
-Date: Wed, 30 Dec 2026 11:46:44 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1117606A31F;
+	Wed, 30 Dec 2026 12:20:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1117606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ucgroup.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ucgroup.io
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=ed25519-sha256 header.s=v1-ed25519-20260727 header.b=s3lyHfAh;
+	dkim=pass (2048-bit key, unprotected) header.d=ucgroup.io header.i=@ucgroup.io header.a=rsa-sha256 header.s=v1-rsa-20260727 header.b=MBAEZntF
+DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20260727; d=ucgroup.io; c=relaxed/relaxed; r=y;
+	h=Message-ID:Date:Subject:To:From; t=1798633208; bh=lCkEfaebvHPJ68j5YzCmls4
+	rL25HA3QZNBvzXTVsGHI=; b=s3lyHfAh7Dd8N40VjMVnGo26qQzIvmO+7DjYzckRzMybEHn2iO
+	7if9xjM9IJUld0EgUDZQMOoqZ2jMYPmOdMDw==;
+DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20260727; d=ucgroup.io; c=relaxed/relaxed; r=y;
+	h=Message-ID:Date:Subject:To:From; t=1798633208; bh=lCkEfaebvHPJ68j5YzCmls4
+	rL25HA3QZNBvzXTVsGHI=; b=MBAEZntF+Tst8BV1ZJWp0D3+YsNrpkaatkvn0mwAcajNHI0B4D
+	+mG0xR0cL/59UlAER5q+a8+5r2cHzSlfj0APsZt2md6IoDWi4+BzRe37goSY8kkGU6lsL/EjOiY
+	0csrwnLojIx9ir4DUX0PWAa+ieKYeFzbhs5llIBAi04+Na+keBxxG/2mZl2of8NuqyGwZO467Jp
+	clVNcEgvH1/TP9NX4nbzEgY9JQRBfT8zvvixTPsFyisjZrpH6d9hD3YAf2yprrLacOz/Ar3Hc9a
+	/wS8GodwT/cra/qmUnC82wYAE+Anm+7RqkFHhCFmZYX73jkDHbBSYhCXmuAv6WuVmeg==;
+From: Bongjin Jeong <raum.jeong@ucgroup.io>
+To: Alexis Czezar Torreno <alexisczezar.torreno@analog.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Matti Vaittinen <mazziesaccount@gmail.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>
+Cc: linux-kernel@vger.kernel.org,
+	linux-gpio@vger.kernel.org
+Subject: [PATCH 0/6] regulator: Fix double put of enable GPIOs, and two adp5055 fixes
+Date: Wed, 30 Dec 2026 21:19:48 +0900
+Message-ID: <20261230121954.968-1-raum.jeong@ucgroup.io>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -46,65 +67,38 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] leds: trigger: gpio: gpiod_put() on a borrowed
- (NONEXCLUSIVE) descriptor frees another driver's line
-To: Junzhe Yu <junzheyu1@gmail.com>, Lee Jones <lee@kernel.org>
-Cc: linux-leds@vger.kernel.org, linux-gpio@vger.kernel.org,
- linux-kernel@vger.kernel.org, Pavel Machek <pavel@kernel.org>,
- Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
- Kees Cook <kees@kernel.org>
-References: <20261229110708.623785608-1-junzheyu1@gmail.com>
-Content-Language: en-US
-From: Piotr Kubik <piotr@kubik.pl>
-In-Reply-To: <20261229110708.623785608-1-junzheyu1@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Authenticated-Id: piotr@kubik.pl
+Content-Transfer-Encoding: 8bit
 
-On Tue, 29 Dec 2026 03:07:09 +0000, Junzhe Yu wrote:
-> gpio_trig_deactivate() and the request_threaded_irq() error path of
-> gpio_trig_activate() still call gpiod_put() on that descriptor
-> unconditionally.
+Four drivers get an enable GPIO with a devm_ function and hand it to the
+regulator core in config.ena_gpiod. The core takes over the descriptor
+and puts it when the regulator is unregistered, and devres then puts it
+a second time. This is the problem fixed for max20086 in commit
+a88cef7e29dc ("regulator: max20086: Fix double put of the enable GPIO")
+in regulator/for-7.5.
 
-Confirmed, my commit is wrong and should be reverted.
+Patches 1, 4, 5 and 6 fix it in adp5055, tps65185, bd9576 and bd71815.
+Each was reproduced on User Mode Linux with KASAN and an emulated
+device on a fake I2C adapter: use-after-free reports after a few
+unbind/bind cycles before the patch, none after it. None was tested on
+hardware.
 
-I reproduced it in QEMU on 7.4-rc3 with KASAN, gpio-sim
-and a small module that owns the line. 
-With two LEDs on the line, KASAN reports a use-after-free of the gpio_device, 
-freed from gpio_trig_deactivate(). 
-It also happens when the two LEDs are the only users of the line.
-With the flag removed, the same runs are clean and the owner keeps its line.
+Patches 2 and 3 are two more small adp5055 fixes found while reading the
+driver.
 
-The revert does not lose the SFP case from my commit message, because
-that does not work in mainline. sfp_probe() requests the GPIO interrupts
-without IRQF_SHARED, so when sfp owns the line, request_threaded_irq()
-in the trigger fails with -EBUSY, and the error path frees the line that
-sfp still uses. When the trigger comes first, sfp fails to probe with
--EBUSY.  I didn't notice because the tree I used had a local sfp patch
-that also requests these GPIOs with GPIOD_FLAGS_BIT_NONEXCLUSIVE.
-Mainline does not have that patch.
+Bongjin Jeong (6):
+  regulator: adp5055: Fix double put of the enable GPIOs
+  regulator: adp5055: Read adi,tset-us before the outputs are registered
+  regulator: adp5055: Return -EINVAL for a bad dvs-limit-lower value
+  regulator: tps65185: Fix double put of the vcom-ctrl GPIO
+  regulator: bd9576: Fix double put of the VOUT1 enable GPIO
+  regulator: bd71815: Fix double put of the LDO4 enable GPIO
 
-> if the SFP
-> sharing is still wanted, the gpio-shared-proxy mechanism (CONFIG_GPIO_SHARED
-> + CONFIG_GPIO_SHARED_PROXY) is the replacement gpiolib itself points to on
-> the borrowed path.
+ drivers/regulator/adp5055-regulator.c | 34 ++++++++++++++++-----------
+ drivers/regulator/bd71815-regulator.c | 11 +++++++--
+ drivers/regulator/bd9576-regulator.c  |  6 +++++
+ drivers/regulator/tps65185.c          |  5 ++++
+ 4 files changed, 40 insertions(+), 16 deletions(-)
 
-That needs more work first. gpio_shared_of_traverse() only looks at
-"gpio(s)" and "*-gpio(s)" properties, so it skips "trigger-sources" and
-creates no proxy for the line. When I forced a proxy with a
-"trigger-sources-gpios" property, the interrupt was still a problem: the
-proxy returns the interrupt of the real line, so the trigger fails with
--EBUSY when sfp comes first, and sfp falls back to polling when the
-trigger comes first. With IRQF_SHARED added to sfp, both work. None of
-that should delay the revert.
+-- 
+2.43.0
 
-> Commit 26e15f2558f6 ("leds: trigger: gpio: Use
-> GPIOD_FLAGS_BIT_NONEXCLUSIVE", in v7.4)
-
-It has been in mainline since v7.2-rc1, and 6.12.y and 6.18.y got it
-through AUTOSEL in September, so the revert should have a Cc: stable.
-Could you send it as a formal patch with your Signed-off-by? 
-For the revert:
-
-Acked-by: Piotr Kubik <piotr@kubik.pl>
