@@ -1,56 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798635245;
-	b=A630e3xijg8J2X0p6aMWPslickKShGTCu61CjY62MFR7TTtT0V1YIA03sSlCnIOVKHZe
-	 5oC++BGARBByKP382ht+I/ya/PQyGfhBI4MIaniQNV5LlHFJe+4ZUBn5rnjMXHaWhT3sc
-	 lo+tSKrDW7KRp43U66plrqYjwP28SQInuxY+9EDZqquk8+p3CgHMcW6O0E8uFzyg8yfZx
-	 8VqxLCJuZboL+KgDfL+/Yd5QIO8spwjAj4rjNDbk4OeGu9OH2JwAHbne6UNCEbZKh49hp
-	 GPe3TZbsXgwZ+8uF6jbjdDr7/SwDkj7eeY4vTfHdG/zNCZlDVCGuCwp0hMq5E56B5DQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798635245;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=1L3ORi0MxywE5b4Pqb3QzSN5FrepptAQtgdTmwSN6Ms=;
-	b=FKoQh5HR/pgt+kdNgXbMZ2Q+YZnOdmknAXtuM9gRsKEBhrWkD61jFn9cYhrg/Yx+q+jL
-	 fp16YeAmhGXtBwCVSxtyP0XfLwuzQsi+iFs52KvWi6/BhJQaId0SFpbMUKgvyaiPm2fdx
-	 e3sxoZDmUxfJsAWjM58DSACvgCARQDD77xTODOY9/BG3yP6daq5udBNXJGyK0LABrX74S
-	 gIOa2u5Ny2fHzCBySIBHq6I/BSMZGRZnrgLsFam1mag004y8SqUGBH4Eqcqzl62yjVX2X
-	 IqWLzaK/BlQE8FvbWYEarcOucgvFRa03CVDLIukTGlRJMJrsCHULlXwh6xtioFCbEcw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X+XHqbPc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.221.178
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1798635949;
+	b=KB7CKGe62t9XYgt34ow2+RwU9RtueJyxANRGwWuYBqc6jQRR//kcXBubRGVuppJQqss2
+	 e21D/yIgl8RX60Dr32CsRzhbmRW2UD9R6xERLnrKJySbjNYHDWzP74hH/RpydiDkBFHGl
+	 +HWIowBzZOeq+j254bNwQnmXyqrPHXJ+Z1w4K8m7R8Yx3/yQLKc7lzaVZA2tdUm/WYSPV
+	 ksMKBp0gBYnICKXFMM1NWSeUo+1lVrjR7zG/CElFXANZ0H8F/luzLuRybL+mCeYqySMJg
+	 HWOnjM0o876vnfo4zEy7IYQoGV6VY+yJ5GoVyx2nI6KUpIy4Zv/yq8FK2iTMwiCt00A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798635949;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=PxmR/nXuYPHzuvED6tVWaInHu3jfZH7CsN7aY4/Oww0=;
+	b=Up6/MVnRVqPNcJxyfuIqNTwtlAWGNvpu0MvorPPeTVsC03NjmlkctWe3it8YFrtiXyLY
+	 6WqeUtL/zYStFXIbtgn3ZzhIA7f/oBAXeexz72IL5/foJ3yzBEe1Sg1t/ABgmiBhzcKrQ
+	 NfPN0SZfzBr21Kmtc4IKwijMrMb8bn2Q1LLLMTkhEdnlF/9E+KrA8cmfNz0DV7twl97De
+	 tYwmDb1V/zlvxqpHftbLHGixC16Lk9J5cifKNaiF/BS5kaddXLNMbkwWdxIJgFTX3k44e
+	 O2YTiBi+owgSaoPWRipWk6WWe+f9+ZNHw8H2wWGhv9GfVcCeHRIlFYqOK5xa921l9Xg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="dI1vyz/l";
+	arc=fail smtp.remote-ip=209.85.221.178
+Received: from mail-vk1-f178.google.com (mail-vk1-f178.google.com [209.85.221.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56BB5606A31F
-	for <linux-gpio@vger.kernel.org>; Wed, 30 Dec 2026 12:54:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74CB7606A31F
+	for <linux-gpio@vger.kernel.org>; Wed, 30 Dec 2026 13:05:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74CB7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X+XHqbPc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C984A1F000D9;
-	Wed, 30 Dec 2026 12:54:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798635244;
-	bh=1L3ORi0MxywE5b4Pqb3QzSN5FrepptAQtgdTmwSN6Ms=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=X+XHqbPciMC1yYwlgO2l6CSbSjgvBTghjwoDAQ2krrKPI4G6WzdD+ImvS8ku8KGjT
-	 nbxCvEvxDIjBE68GNl1FRQxey6krtYDmpVFNghCAyQNP/tJIhF69yWLxCgm6BWbY4X
-	 Z/Xo2GWmmbER7VytdC4bZcpcvpc0KrkZRayVd12RhDBqMl/Ov9rAIKWTISqL4bOvIk
-	 aOo0a7hRioJZMxtQq75XpmCMWnmbWXlmaDWw8WT8EdloAY8SjrWJDKvEddT9IRYYCz
-	 iBQqaO2bRfTELsKi9IWu2kpatq9VlMl290mM8JojyoNH1kw2La7R4wrtGaUCSqtAdx
-	 KQ0anc9TqV6mg==
-Message-ID: <sashiko-outbox-292819@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] gpio: loongson-64bit: Normalize labels in
- loongson_gpio_chip_data
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Huacai Chen" <chenhuacai@loongson.cn>
-Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261230124346.3230485-1-chenhuacai@loongson.cn>
-References: <20261230124346.3230485-1-chenhuacai@loongson.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dI1vyz/l
+Received: by mail-vk1-f178.google.com with SMTP id 71dfb90a1353d-5f031bfe1c6so4348223e0c.1
+        for <linux-gpio@vger.kernel.org>; Wed, 30 Dec 2026 05:05:49 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798635948; cv=none;
+        d=google.com; s=arc-20260327;
+        b=IvS+OJE9Ljn83leaFIu87P4YtRJSxW3bKiDPxu6F7FuoGA4LPHYj5FS2Rqd6NiZyaH
+         JDcRDQpGS4Of+YEIMU+aKMifVT5tfCZmTOaiv8xyN+r7fKTnGMLD3zCIA/TmgyQvMpKA
+         Xz6wsA2EUWC4pAg55ycUfGLwffQCt6FnJpaIlog2Ap4TP8+36t2gokJw/v7fVjWbaF02
+         EpimLWj2UHMIw3buq/cfWIlXqlW13VP3sNHXE4ApvSgCTkVBD0OTlWrnkdH6CsT7s5xp
+         h4Nu43pyvzrxxd/M3LyhdlJ77fZmKL4gK2vxg0tgAr30pPYHN+Ho11lybRah56Ub13Xs
+         i5FA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=PxmR/nXuYPHzuvED6tVWaInHu3jfZH7CsN7aY4/Oww0=;
+        fh=TOmiNSZPlU0rNZVuNyUXSDRUtfrjY2YNStm61vIJKbM=;
+        b=aeuNasWfcbQtd/zuXaH8kiwCfSdbKpre5+FECq5i1h+Qq1b+NJTc/FWkviYotg4twP
+         o6RRvlin9sb7EU175w6QbF7SoR0eRHNT1FNEVAOpx1eXYaszOK1mVSfaJ69ZM37enrC7
+         3qlLD237Iq5p1VLKetsW12cqjNg1ZVUhzkoIXIYD7nzAYn25Dwy9cr91/1ac4iAH2T9z
+         Gf/FxyoCi6JOJLjL/9Ob7QfmYYN13UKjD6BwCThXPikbEKItOYJCInMvsX9GZXZR2O3R
+         JljMhMZTzGyeVpdBMfAV1ARtTffhtGBVe20qEsxVFXg3KEzAGratRGQ75M0Mq4uMXl8g
+         +xOw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798635948; x=1799240748; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PxmR/nXuYPHzuvED6tVWaInHu3jfZH7CsN7aY4/Oww0=;
+        b=dI1vyz/lPO1wwXjed6GMx4oVg7zY4ehyeGx8ilbyIPU7R4BgpOy8Pua/HPECJrrZlA
+         RrljluKOSaq2C2x4uThgenyMD9TY9maPJq3h5tMXQql3El62FMwOan1/Eyq51BucA4HC
+         ZWKVlWggu1iSawHM3RMGkO/Fx0x7Ab8SQZtQ2qF7PyU0tReX2E0inDNd4SE17zO8f0KX
+         Bk8DNwIob/9YsS0yE/a4aksGNyW5bYlryHaW0WzSMNzRX3tyZaR0J5B5Ae/WwP1Qov02
+         r7yXGKWUWm+AGQB6p9ZZ89aRMUss5EuWuV1fwM+mRbJexFsS4byKIouraa5t+NTar8Es
+         /BHQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798635948; x=1799240748;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=PxmR/nXuYPHzuvED6tVWaInHu3jfZH7CsN7aY4/Oww0=;
+        b=veVjLFsrkNZPgrqhR0XUn8rwkjKwkpuvkehOGSLWnvyeUqqGFzqpMDpIhfRJWtLhVs
+         pyamQVS28fTLiymgYEd3FOsO2J+LJK0qtCMNV3QvpxxdNc4+AJtG2YyqON7HEeWnclNw
+         RQwZEYyHbuuaENuhor5uSOzAz0y0jZtHWWcsS1O1D1vzOuivr4qGuR9WWpU1y5MC15yo
+         hHhdCCdRFqGCDvurq7eF6NorebSDdRZGi4cJYuvPZmznXLQZCvxhDaeC93EM7PXGOwxq
+         XBa4TI9zWRKuVKpkkaYtLqa3PZqnZJNC6ClzJIGwbzSTeYy04C+6Ug9tn0oME43H9Tcg
+         c04Q==
+X-Forwarded-Encrypted: i=1; AL+hErHhkP1eVhIgaUV/uHs2iDIbtfgHEZCSdveD9znkz3UVRswudPbI+kRGJZQPHBhK/M5rlIjtkZoG9H45@vger.kernel.org
+X-Gm-Message-State: AB4q+uFu0v2s3DxwtLPz+VAVyDrcpcepNBbWvAEhHzcoDDnoighRrGf5
+	zvLpKyZjFVTE0QwZHZ6TbhihgIlfL57/8lR352AOfYSTRMOluk6LN5qRVNwr+rhOhY/ikEXJRal
+	RqPjXq1UeD9lHsvBtcJvkCo7dM3PstTk=
+X-Gm-Gg: AZFdTZcezGsA8Ajr8DYZQ+mOWw5XLA89BqoxZ7kFHAzb6F3hqplokjRitG0/hljbSIo
+	KneAhmFtMKocC75FrSwjopaHLBmNTw3pkXQNuuukspMxMRPBYUsS/gV35CinAnGXYoSLSYmuNbP
+	zc3Mm8SF3qyMWG0lukdF72VDpB/HfdNi15viNjIKjdqBb6yAeI0Gy6SPUKNZyAg279rG2YMwBSy
+	BFjj/2iImt3QDfRrISjAe2J+uJI3qanTV9CdX/5W0f4deY+coc0oDYR6Qg+U8zOBL4/ocO/hCmS
+	KjBg6lAn1JshXwWJljGkdmgC2k7OCnxeLmHWI3XASo3h6Z4fSjUxrtZGvDrzDPe5pgs/Qa4A8x0
+	pb97TW/qtlpmIZj4insfjmxaPLYwsxRJBFlPbUe3S8m0w7ETgp0qd6sMD06tLBb8bFKd7ciYEwf
+	blXnABZGERdhvgn6Xkl2K+Qd73+AsmS7NpN3DxIfV23q+XTz+NGJJm6yIM02t6F44N/5qLJ+O9u
+	Wqi4uL9Ah/0ar2IOldS/M0=
+X-Received: by 2002:a05:6122:e149:b0:5f1:c955:e7f3 with SMTP id
+ 71dfb90a1353d-5f1f4c04066mr7808735e0c.15.1798635948204; Wed, 30 Dec 2026
+ 05:05:48 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -60,121 +103,68 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 12:54:04 +0000
+From: Maurizio Casciano <mauriziocasciano7@gmail.com>
+Date: Wed, 30 Dec 2026 14:05:35 +0100
+X-Gm-Features: Aa3M54rnDX8OHQDeKlp3YV96C73VjxueROwZ-0_yifxENN7TK6h5r3UoEguPX14
+Message-ID: <CAO7O_xhP4dOAH3YQRCEXrz6wYRbgpXQe1HUuw1XHnwmC8R0g9Q@mail.gmail.com>
+Subject: [RFC] software node: stale gpiochip link after parent node removal
+To: Bartosz Golaszewski <brgl@kernel.org>, Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Cc: Linus Walleij <linusw@kernel.org>, Johan Hovold <johan@kernel.org>, 
+	Hans de Goede <hansg@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	linux-gpio@vger.kernel.org, linux-acpi@vger.kernel.org, 
+	platform-driver-x86@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] gpio: loongson-64bit: renaming chip labels breaks userspace ABI
-  and stable rules
-- [Medium] gpio: loongson-64bit: undisclosed LS7A2000 rename and
-  off-by-one numbering
-- [Low] gpio: loongson-64bit: missing Fixes trailers for duplicate label
-  fixes
---
+Hi all,
 
-commit 13e211a40387535bb4c353f4bb0182ac975b6371
-Author: Huacai Chen <chenhuacai@kernel.org>
+Is it valid to call device_remove_software_node() on a GPIO controller
+while a gpiochip sharing its primary fwnode is still registered?
 
-> gpio: loongson-64bit: Normalize labels in loongson_gpio_chip_data
->
-> LS2K0500 has two groups of GPIOs and LS2K2000 has three groups of GPIOs.
-> However, all groups of the same SOCs have the same labels, which may
-> confuse gpio_device_find_by_label(). So use different labels for them.
-> Until now there is no consumers use gpio_device_find_by_label() on top
-> of this driver, so we have the chance to change labels.
->
-> BTW, change "ls2k_gpio/ls7a_gpio" to "ls2k1000_gpio/ls7a1000_gpio" for
-> consistency.
->
-> Cc: <stable@vger.kernel.org>
-> Signed-off-by: Huacai Chen <chenhuacai@loongson.cn>
+While testing Yoga Book X91 haptics [1] in KVM, I found that if a GPIO
+controller driver rebinds while x86-android-tablets is loaded, unloading
+the tablet module leaves the controller's software node registered.
+On the next module load, registering that node fails with -EEXIST and
+one actuator is missing.
 
-[Severity: Low]
-If the duplicate-label changes are kept as a bug fix, should this include
-Fixes tags for the commits that introduced the duplicate labels?
+I reduced this to a one-line mock gpiochip on an ACPI platform device,
+without the tablet or actuator drivers. The test module stays loaded
+and keeps both descriptors alive. The parent starts with no secondary
+node. With gc.parent set to the parent and gc.fwnode unset, the
+sequence is:
 
-  Fixes: 3feb70a61740 ("gpio: loongson: add more gpio chip support")
-  Fixes: 44fe79020b91 ("gpio: loongson-64bit: Add more gpio chip support")
+    device_add_software_node(parent, &node);
+    gpiochip_add_data(&gc, NULL);
+    device_remove_software_node(parent);
+    gpiochip_remove(&gc);
 
-> diff --git a/drivers/gpio/gpio-loongson-64bit.c b/drivers/gpio/gpio-loong=
-son-64bit.c
-> index 197f821d52779..d2d0b2415477c 100644
-> --- a/drivers/gpio/gpio-loongson-64bit.c
-> +++ b/drivers/gpio/gpio-loongson-64bit.c
+After the third call, the parent's software_node link is gone, but
+/sys/kernel/software_nodes/yb-order-test/gpiochip0 still resolves.
+After the fourth call, that symlink is dangling and
+software_node_fwnode(&node) still returns non-NULL. This happened in
+all three runs. Swapping the last two calls cleaned up the node in
+all three controls.
 
-[ ... ]
+My reading of 47c288728a64 is that gpiochip_choose_fwnode() returns
+the parent's fwnode and software_node_notify() takes a reference for
+the child. Once the parent clears the shared secondary pointer,
+dev_to_swnode() can no longer find that node when the child reaches
+software_node_notify_remove(). I haven't traced the refcounts directly.
 
-> @@ -397,8 +388,17 @@ static const struct loongson_gpio_chip_data loongson=
-_gpio_ls2k0500_data1 =3D {
->  	.inten_offset =3D 0x98,
->  };
-> =20
-> +static const struct loongson_gpio_chip_data loongson_gpio_ls2k1000_data =
-=3D {
-> +	.label =3D "ls2k1000_gpio",
-> +	.mode =3D BIT_CTRL_MODE,
-> +	.conf_offset =3D 0x0,
-> +	.in_offset =3D 0x20,
-> +	.out_offset =3D 0x10,
-> +	.inten_offset =3D 0x30,
-> +};
+In separate X91 guest tests, all eight cases with the child still
+present at board unload retained the node. Removing the child first
+allowed all 80 control reloads to succeed. I haven't reproduced this
+on physical hardware.
 
-[Severity: High]
-Does renaming these chip labels break userspace ABI?
+If this ordering is supported, should the software node core retain
+the association it needs for the matching remove notification? Or
+should a gpiochip inheriting its parent's fwnode avoid acquiring a
+separate notification reference in the first place?
 
-loongson_gpio_init() assigns chip_data->label to gpio_chip.label, which
-gpiolib exposes to userspace through GPIO_GET_CHIPINFO_IOCTL (used by
-libgpiod tools) and /sys/class/gpio/gpiochipN/label.  Checking only for
-in-kernel gpio_device_find_by_label() callers misses userspace consumers
-that match chips by label.
+If the caller must guarantee child-first teardown, how should a board
+driver that adds the secondary node but doesn't own the gpiochip
+meet that requirement?
 
-In particular, ls2k_gpio and ls7a_gpio have been exposed since commit
-7944d3b7fe86 ("gpio: loongson: add gpio driver support") with no
-duplicates, so renaming them breaks ABI for no functional benefit.
-Renaming the multi-group labels also alters names in released kernels.
+[1] https://lore.kernel.org/r/20261229231729.1593026-5-mauriziocasciano7@gmail.com/
 
-Since no consumer currently hits the duplicate-label issue and the patch
-includes cosmetic renames, Cc: <stable@vger.kernel.org> also does not
-meet the stable kernel rules and would break userspace labels across
-stable updates.
-
-[ ... ]
-
->  /* LS7A2000 chipset GPIO */
->  static const struct loongson_gpio_chip_data loongson_gpio_ls7a2000_data0=
- =3D {
-> -	.label =3D "ls7a2000_gpio",
-> +	.label =3D "ls7a2000_gpio0",
->  	.mode =3D BYTE_CTRL_MODE,
->  	.conf_offset =3D 0x800,
->  	.in_offset =3D 0xa00,
->  	.out_offset =3D 0x900,
->  	.inten_offset =3D 0xb00,
->  };
-> =20
->  /* LS7A2000 ACPI GPIO */
->  static const struct loongson_gpio_chip_data loongson_gpio_ls7a2000_data1=
- =3D {
-> -	.label =3D "ls7a2000_gpio",
-> +	.label =3D "ls7a2000_gpio1",
->  	.mode =3D BIT_CTRL_MODE,
->  	.conf_offset =3D 0x4,
->  	.in_offset =3D 0x8,
->  	.out_offset =3D 0x0,
->  };
-
-[Severity: Medium]
-Should the LS7A2000 labels match the 1-based DT compatible numbering
-instead of using 0-based suffixes?
-
-In loongson_gpio_of_match[], loongson,ls7a2000-gpio1 maps to
-loongson_gpio_ls7a2000_data0 and loongson,ls7a2000-gpio2 maps to
-loongson_gpio_ls7a2000_data1.  Using ls7a2000_gpio0 and ls7a2000_gpio1
-makes ls7a2000_gpio1 refer to loongson,ls7a2000-gpio2 (ACPI GPIO).
-
-Also, the commit message mentions renaming LS2K0500 and LS2K2000 labels,
-but omits this LS7A2000 label change.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230124346.3230=
-485-1-chenhuacai@loongson.cn?part=3D1
+With Best Regards,
+Maurizio Casciano
