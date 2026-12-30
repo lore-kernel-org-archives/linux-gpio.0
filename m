@@ -1,99 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.221.178
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1798635949;
-	b=KB7CKGe62t9XYgt34ow2+RwU9RtueJyxANRGwWuYBqc6jQRR//kcXBubRGVuppJQqss2
-	 e21D/yIgl8RX60Dr32CsRzhbmRW2UD9R6xERLnrKJySbjNYHDWzP74hH/RpydiDkBFHGl
-	 +HWIowBzZOeq+j254bNwQnmXyqrPHXJ+Z1w4K8m7R8Yx3/yQLKc7lzaVZA2tdUm/WYSPV
-	 ksMKBp0gBYnICKXFMM1NWSeUo+1lVrjR7zG/CElFXANZ0H8F/luzLuRybL+mCeYqySMJg
-	 HWOnjM0o876vnfo4zEy7IYQoGV6VY+yJ5GoVyx2nI6KUpIy4Zv/yq8FK2iTMwiCt00A==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.73.4
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798637168;
+	b=mAaVk5SkeF0jU+3vxR8jkxN4Z2aKDGUPd441mokAoZ9SfNy2FIiIqKhlHbnE+GxNl5jP
+	 XfMrxX+wGtRi2uf4WKs8npu1UHKXgKp1dVEtkGAATk0D6djkRLGdQyj1enmtjySYJnF+W
+	 H25vM2tVAh+2wpwq4Zisxhp/D2z1JaLiqB9k8+v9mS9Wi0VeuRXCb/kvtCLiPnmoVoVP+
+	 eymdcQWjrnJpDzBEb1CHzIVgvwCPLWBaU+6mfqUwqC6cmFXDoDImOZZc+O1gr+hUCGXDt
+	 xt2fPWQqk40DMtuzupExYqijCHAHlYG6+Bx0Doj2v3tlw0cDJ1MABphsy7ak/IhnQ7A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798635949;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=PxmR/nXuYPHzuvED6tVWaInHu3jfZH7CsN7aY4/Oww0=;
-	b=Up6/MVnRVqPNcJxyfuIqNTwtlAWGNvpu0MvorPPeTVsC03NjmlkctWe3it8YFrtiXyLY
-	 6WqeUtL/zYStFXIbtgn3ZzhIA7f/oBAXeexz72IL5/foJ3yzBEe1Sg1t/ABgmiBhzcKrQ
-	 NfPN0SZfzBr21Kmtc4IKwijMrMb8bn2Q1LLLMTkhEdnlF/9E+KrA8cmfNz0DV7twl97De
-	 tYwmDb1V/zlvxqpHftbLHGixC16Lk9J5cifKNaiF/BS5kaddXLNMbkwWdxIJgFTX3k44e
-	 O2YTiBi+owgSaoPWRipWk6WWe+f9+ZNHw8H2wWGhv9GfVcCeHRIlFYqOK5xa921l9Xg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798637168;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Type:X-Change-ID:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:
+	 X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Nnp2Ntf39tUvDWLjYDmtv6co6KltHQdXnqyGh+RutiQ=;
+	b=zDc0QVmca9uLqpHcphrXXJKbMV0FYQiiA0wtU46j5/M3xjfwwSAfP2+BydCT1pWN+oHz
+	 7P85iLxFKSVIw1Z30piYGSoESonzhT61uXKWNqpzCi7cmTDnbalplnCcxBQG1BtddKDM3
+	 Gm/bk58b2tq7qCEBr81MlfVMmomdZKJAk4pSeSzc8j1ynevyjuNHrVEzgfSEmfkitxERg
+	 9OaFf7XXMbdZvRbJfLIQX7oLci3ClgHcuCh/FUK5kjO7aL/SPeU4sKMZXvJeOlvUgNghu
+	 Fe7ISgtVZ0i+9dIdvsYePuFaKKJjGK9zgSbmfbnZ4Mlai4kooV7pd069bjwBPfaAeTA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="dI1vyz/l";
-	arc=fail smtp.remote-ip=209.85.221.178
-Received: from mail-vk1-f178.google.com (mail-vk1-f178.google.com [209.85.221.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=eWMBRZGU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.73.4
+Received: from MEUPR01CU001.outbound.protection.outlook.com (mail-australiasoutheastazolkn19010004.outbound.protection.outlook.com [52.103.73.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74CB7606A31F
-	for <linux-gpio@vger.kernel.org>; Wed, 30 Dec 2026 13:05:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74CB7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC8DD606A31F;
+	Wed, 30 Dec 2026 13:26:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC8DD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dI1vyz/l
-Received: by mail-vk1-f178.google.com with SMTP id 71dfb90a1353d-5f031bfe1c6so4348223e0c.1
-        for <linux-gpio@vger.kernel.org>; Wed, 30 Dec 2026 05:05:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798635948; cv=none;
-        d=google.com; s=arc-20260327;
-        b=IvS+OJE9Ljn83leaFIu87P4YtRJSxW3bKiDPxu6F7FuoGA4LPHYj5FS2Rqd6NiZyaH
-         JDcRDQpGS4Of+YEIMU+aKMifVT5tfCZmTOaiv8xyN+r7fKTnGMLD3zCIA/TmgyQvMpKA
-         Xz6wsA2EUWC4pAg55ycUfGLwffQCt6FnJpaIlog2Ap4TP8+36t2gokJw/v7fVjWbaF02
-         EpimLWj2UHMIw3buq/cfWIlXqlW13VP3sNHXE4ApvSgCTkVBD0OTlWrnkdH6CsT7s5xp
-         h4Nu43pyvzrxxd/M3LyhdlJ77fZmKL4gK2vxg0tgAr30pPYHN+Ho11lybRah56Ub13Xs
-         i5FA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=PxmR/nXuYPHzuvED6tVWaInHu3jfZH7CsN7aY4/Oww0=;
-        fh=TOmiNSZPlU0rNZVuNyUXSDRUtfrjY2YNStm61vIJKbM=;
-        b=aeuNasWfcbQtd/zuXaH8kiwCfSdbKpre5+FECq5i1h+Qq1b+NJTc/FWkviYotg4twP
-         o6RRvlin9sb7EU175w6QbF7SoR0eRHNT1FNEVAOpx1eXYaszOK1mVSfaJ69ZM37enrC7
-         3qlLD237Iq5p1VLKetsW12cqjNg1ZVUhzkoIXIYD7nzAYn25Dwy9cr91/1ac4iAH2T9z
-         Gf/FxyoCi6JOJLjL/9Ob7QfmYYN13UKjD6BwCThXPikbEKItOYJCInMvsX9GZXZR2O3R
-         JljMhMZTzGyeVpdBMfAV1ARtTffhtGBVe20qEsxVFXg3KEzAGratRGQ75M0Mq4uMXl8g
-         +xOw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798635948; x=1799240748; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PxmR/nXuYPHzuvED6tVWaInHu3jfZH7CsN7aY4/Oww0=;
-        b=dI1vyz/lPO1wwXjed6GMx4oVg7zY4ehyeGx8ilbyIPU7R4BgpOy8Pua/HPECJrrZlA
-         RrljluKOSaq2C2x4uThgenyMD9TY9maPJq3h5tMXQql3El62FMwOan1/Eyq51BucA4HC
-         ZWKVlWggu1iSawHM3RMGkO/Fx0x7Ab8SQZtQ2qF7PyU0tReX2E0inDNd4SE17zO8f0KX
-         Bk8DNwIob/9YsS0yE/a4aksGNyW5bYlryHaW0WzSMNzRX3tyZaR0J5B5Ae/WwP1Qov02
-         r7yXGKWUWm+AGQB6p9ZZ89aRMUss5EuWuV1fwM+mRbJexFsS4byKIouraa5t+NTar8Es
-         /BHQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798635948; x=1799240748;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=PxmR/nXuYPHzuvED6tVWaInHu3jfZH7CsN7aY4/Oww0=;
-        b=veVjLFsrkNZPgrqhR0XUn8rwkjKwkpuvkehOGSLWnvyeUqqGFzqpMDpIhfRJWtLhVs
-         pyamQVS28fTLiymgYEd3FOsO2J+LJK0qtCMNV3QvpxxdNc4+AJtG2YyqON7HEeWnclNw
-         RQwZEYyHbuuaENuhor5uSOzAz0y0jZtHWWcsS1O1D1vzOuivr4qGuR9WWpU1y5MC15yo
-         hHhdCCdRFqGCDvurq7eF6NorebSDdRZGi4cJYuvPZmznXLQZCvxhDaeC93EM7PXGOwxq
-         XBa4TI9zWRKuVKpkkaYtLqa3PZqnZJNC6ClzJIGwbzSTeYy04C+6Ug9tn0oME43H9Tcg
-         c04Q==
-X-Forwarded-Encrypted: i=1; AL+hErHhkP1eVhIgaUV/uHs2iDIbtfgHEZCSdveD9znkz3UVRswudPbI+kRGJZQPHBhK/M5rlIjtkZoG9H45@vger.kernel.org
-X-Gm-Message-State: AB4q+uFu0v2s3DxwtLPz+VAVyDrcpcepNBbWvAEhHzcoDDnoighRrGf5
-	zvLpKyZjFVTE0QwZHZ6TbhihgIlfL57/8lR352AOfYSTRMOluk6LN5qRVNwr+rhOhY/ikEXJRal
-	RqPjXq1UeD9lHsvBtcJvkCo7dM3PstTk=
-X-Gm-Gg: AZFdTZcezGsA8Ajr8DYZQ+mOWw5XLA89BqoxZ7kFHAzb6F3hqplokjRitG0/hljbSIo
-	KneAhmFtMKocC75FrSwjopaHLBmNTw3pkXQNuuukspMxMRPBYUsS/gV35CinAnGXYoSLSYmuNbP
-	zc3Mm8SF3qyMWG0lukdF72VDpB/HfdNi15viNjIKjdqBb6yAeI0Gy6SPUKNZyAg279rG2YMwBSy
-	BFjj/2iImt3QDfRrISjAe2J+uJI3qanTV9CdX/5W0f4deY+coc0oDYR6Qg+U8zOBL4/ocO/hCmS
-	KjBg6lAn1JshXwWJljGkdmgC2k7OCnxeLmHWI3XASo3h6Z4fSjUxrtZGvDrzDPe5pgs/Qa4A8x0
-	pb97TW/qtlpmIZj4insfjmxaPLYwsxRJBFlPbUe3S8m0w7ETgp0qd6sMD06tLBb8bFKd7ciYEwf
-	blXnABZGERdhvgn6Xkl2K+Qd73+AsmS7NpN3DxIfV23q+XTz+NGJJm6yIM02t6F44N/5qLJ+O9u
-	Wqi4uL9Ah/0ar2IOldS/M0=
-X-Received: by 2002:a05:6122:e149:b0:5f1:c955:e7f3 with SMTP id
- 71dfb90a1353d-5f1f4c04066mr7808735e0c.15.1798635948204; Wed, 30 Dec 2026
- 05:05:48 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=eWMBRZGU
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=LjUyoQpygmOLhG+EwCFOqn0U/9ePLB5MdEjfj+3M4oUdmkBNjF7426XEH+ZJ2vAjLSJaAOghf7nioLoFC4X39goMwh4pxLhXmU+4iPCRa5V1MAm4EF7B0y/4rgTwVt6C+VgAwGoSgZE3xH4AAdTduhCTPzY4KyBkMtpcHOeyVD/ffsAPQy59TuIuQrV9iMvsZsN7JALp5NxCUixVZ76d7qg4W7DEiijTk6GK0o1oLoOzvmEdN0HAu3KM3Xm+RZhF6mypqcqpZaKBpzKI19bZMn7Xh0G7d+mwfiGBoytji431OO4cYDWFIZngr99F4heKEmtgwYPNCAdOaWAtJnurbQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Nnp2Ntf39tUvDWLjYDmtv6co6KltHQdXnqyGh+RutiQ=;
+ b=cSeCLVBcrvT/VqGc9NGJPzfRrMqOg1qs6zcDpYHlp/ttJIwUi7TkbHCZW1ZrdxEkyEkBG7nPVXQeo16e4g/M7Ds8Ktkv64tnk2F5N7pQEV29OZf7iPdtiQXLsYKOKnECK4t2srO1MhYImorOD/A89BhhsPqoA9aqXQ4+1De/bG4XrbxtYRCYmVP4WRBhd6JWs5M8XtEP8gsbfMiC1toOI1LNIoVDxRggkHH++xkBCvhAzeD1KGSBeE6wPgpP4JhvgU75uoWzBplYWEFkICIgGTqlje28r22tPBik4liIgTnuu6yQWWltIEdZbComjKOSvzwasXCukx4/ikENaidOAw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Nnp2Ntf39tUvDWLjYDmtv6co6KltHQdXnqyGh+RutiQ=;
+ b=eWMBRZGU8kDyKEvt2ghTylpV7xXgr9XulZv2aXlyj9ejVr8kptUFi6fIAwMuS6jnUhIt2b3fOymNvWZ5pWG63IUa0gmjEFfpH3XNkhCR6zbRILX60Ou2U6gXxTi8znQr4BxYmTIx0ZZMvum0V7hjQPaK/PZ/5D8woQg97dHzheNTDbXI3oJbp5Pjg3K9OjnS3AyvCIcDGhlhPSHBUXSMDEIi49mfWrIWtbcihLPgWi0sVg4Y6Kdr1vbI+RiOQUrmy4OakO4XUXXTmi6y16NeHvP9xGbsRE0m5dwbJNvJY1JtGrBXbZ/BPyEwMiG0qmIQMZTt2YVgzYvElIqLllfC/A==
+Received: from SY8P300MB0041.AUSP300.PROD.OUTLOOK.COM (2603:10c6:10:261::8) by
+ SY2PPFA2618C867.AUSP300.PROD.OUTLOOK.COM (2603:10c6:18::3a9) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.779.9; Wed, 30 Dec 2026 13:26:01 +0000
+Received: from SY8P300MB0041.AUSP300.PROD.OUTLOOK.COM
+ ([fe80::338a:60df:663b:c222]) by SY8P300MB0041.AUSP300.PROD.OUTLOOK.COM
+ ([fe80::338a:60df:663b:c222%3]) with mapi id 15.21.0779.007; Wed, 30 Dec 2026
+ 13:26:01 +0000
+From: Fengwei Tan <tfx2001@outlook.com>
+To: Tony Lindgren <tony@atomide.com>,
+	Haojian Zhuang <haojian.zhuang@linaro.org>,
+	Alexander Sverdlin <alex@sverdlin.org>,
+	Linus Walleij <linusw@kernel.org>
+Cc: Fengwei Tan <tfx2001@outlook.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-omap@vger.kernel.org,
+	linux-gpio@vger.kernel.org
+Subject: [PATCH] pinctrl: single: use devm_platform_get_and_ioremap_resource()
+Date: Wed, 30 Dec 2026 21:23:32 +0800
+Message-ID:
+ <SY8P300MB00411A22B47376E5DE56CC98B520A@SY8P300MB0041.AUSP300.PROD.OUTLOOK.COM>
+X-Mailer: git-send-email 2.98.0
+Content-Type: text/plain; charset="utf-8"
+X-Change-ID: 20261230-pinctrl-single-cleanup-b82b3a87a8d9
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: TPYP295CA0046.TWNP295.PROD.OUTLOOK.COM
+ (2603:1096:7d0:8::17) To SY8P300MB0041.AUSP300.PROD.OUTLOOK.COM
+ (2603:10c6:10:261::8)
+X-Microsoft-Original-Message-ID:
+ <20261230-pinctrl-single-cleanup-v1-1-a09fc872971e@outlook.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -103,68 +99,139 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Maurizio Casciano <mauriziocasciano7@gmail.com>
-Date: Wed, 30 Dec 2026 14:05:35 +0100
-X-Gm-Features: Aa3M54rnDX8OHQDeKlp3YV96C73VjxueROwZ-0_yifxENN7TK6h5r3UoEguPX14
-Message-ID: <CAO7O_xhP4dOAH3YQRCEXrz6wYRbgpXQe1HUuw1XHnwmC8R0g9Q@mail.gmail.com>
-Subject: [RFC] software node: stale gpiochip link after parent node removal
-To: Bartosz Golaszewski <brgl@kernel.org>, Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Cc: Linus Walleij <linusw@kernel.org>, Johan Hovold <johan@kernel.org>, 
-	Hans de Goede <hansg@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
-	linux-gpio@vger.kernel.org, linux-acpi@vger.kernel.org, 
-	platform-driver-x86@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SY8P300MB0041:EE_|SY2PPFA2618C867:EE_
+X-MS-Office365-Filtering-Correlation-Id: 47453007-530b-430b-9f1e-08df6678725a
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|23021999003|24021099003|15080799012|22091999003|24121999003|6090799003|25010399006|22141099003|4140399003|260925184616899003|41001999006|5072599009|8060799015|19110799012|5062599005|261223233016899003|39105399006|40105399003|26121999007|3412199025|440099028|26104999009|1710799026;
+X-Microsoft-Antispam-Message-Info:
+	=?utf-8?B?cklqdFNVQW52clRmdm5BMjA3RTdnWk5lYzkyMzhxQmw4aUpiakp1SkdBOCtt?=
+ =?utf-8?B?cTV5U2pYeTJNeGYyeFRyZDZqZzBvSTUvT0dGM01NOGZRUzk4MVZ6dFVmNHUr?=
+ =?utf-8?B?cHhGbzdKOUpQN2M2NEFCMlRsbGsxdW5pK2xrT2NhaCtuMUU1TkVWcmd3cE5q?=
+ =?utf-8?B?TzIyM2lrU3hSTlEvdm9kR3JnWXRyaE1WTjZsc3JCRVFEYkx3KzhaUE56bmg1?=
+ =?utf-8?B?ZVhsVms4MFM5cEZOTVNLbXZZTnBzOWdQVHZkZFAwM0pYVUNZbTgxOTY3eDhl?=
+ =?utf-8?B?SXNPUHc1cDl6QjFTcG5NYWMyRmIrdHV6aW9ZSmR0MEpKV1hpZWZaNVhNQ0Jj?=
+ =?utf-8?B?ZGFWRXJqRzdiUVBZVHZoUXN4ejR3OTMrTThUWmpkcVpiY05xd3hKR1NoUk1t?=
+ =?utf-8?B?UXdtc3lpeDJqdjdIbTRFQ0NVTm96MEk0d3VielRtcVBJRmFpL1h3ZWVRbU4x?=
+ =?utf-8?B?bEQwb1ZaWmEvWkFlNitiV3dSRUt0azUwdWtyTE13ODdncWdZc3Z2bVBUNHRy?=
+ =?utf-8?B?ZCszV1piWmtwVkgrRWVyTk5MWGluVHZtbmR5TTEzSGNRd2gwK2wvVFdGNlBZ?=
+ =?utf-8?B?bHQ0cnFPcFcxU0NiTHBFUGZsTWF2ZSswUS9iWm1DRmNGWXpITmpsZVFhTGNv?=
+ =?utf-8?B?WVFIa1lpUjdwUWVxVDNrTk5ETkFUR3FNSkdOZVZxNWx5TnFQQUZ6b0NNc0Ez?=
+ =?utf-8?B?Rm9BbytPM04vRHRabEtiQnFua1BjT09mN0JDOW9uaDFFZExEVmJZWUloRkhy?=
+ =?utf-8?B?YXdjZytVSU5YdHQ1Ri9PNDR3THA5UlVXRGpoRnc1Um1FV3M1VDRTY1RaWmox?=
+ =?utf-8?B?VmZGWG1MYitqZm5ER0R3QjBkb1Zpd3h5YmdLNzZZQ21VNTlSbm9aMzh0UzhO?=
+ =?utf-8?B?NmhpSG4vcE1xS2kvQzdUSjRDeVlTUm9kQVNHRWZUaFFyb0ZobmZUd0syMHRD?=
+ =?utf-8?B?Wkx4ZjhmREl6cHVlWUtzemZxd241MVFSMEJUQnVzclBaUVJka2RURVJITEZH?=
+ =?utf-8?B?Smp4aXRSYmpoR3RDMWptdGZ2ZmsrV0VYVk5CZklSVlpaV1poQ21LUkR5ZFBR?=
+ =?utf-8?B?SWVkK2UvZDZDL0ZpQVpjR1k0U1JTcmRzbkxMd1RRYitKSDNNb21xcytjNkJh?=
+ =?utf-8?B?MXV2dUVpZC9OQVI1YlVVODZFc1ZkT1JTb3NsMWY4bDhYZlNtamhBL0pYaW9W?=
+ =?utf-8?B?THB6aTZmcnlvSFcraW9DYlBDYjcyYS90MXFERi9DeDR2cU1sb0MvcFRxWlBC?=
+ =?utf-8?B?UU1BSElxYmRHclFjcjcxSmdPZkI5WVVKejZ2R0hkWWlnQmpnQkdQd3JMM1VI?=
+ =?utf-8?B?c0ZHWmJmU1RvYXdxSXdaREtteWVMU1VWbDJPZHV0VUJYMC9IakFuS0ZGWlNy?=
+ =?utf-8?B?SERmQTRQd2tWNUo4cm9aOHRXemxiV3Z6V2RQTFRzRGM3cHRPd0RLaUdHU09s?=
+ =?utf-8?B?aElQZ0Z1b3lvRVlxT25HY1VzR3JCaUF2TjVmQ1FvU3I5YjVyQU15TTh5ZlBC?=
+ =?utf-8?B?bjdQWmxxL1ZRRm5WM21HQWl5cFY1bTQvOENRSkZTdC8xTitERjBPRzAyLzlq?=
+ =?utf-8?Q?o8ZSB112uLMZuki52tt+EAn6PeSrERXPp6R8gQSmQIYc0M?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?K0IvVURoRFhFcmJ5Z2llRjdBUUprTVVXUi8zT2x1T015MEhTdEtyNzE4V0po?=
+ =?utf-8?B?SnNoV2RjSTJnMUU5RDdhdW9jSzd0TGRTcFFOZVB5MkcxU09kUU5TSURzVG5B?=
+ =?utf-8?B?UW8zWnM4Z2FHMXhmckp0MlI2dmdmK3pXcGhGQUF2Q2tDaHpsVWZET0NoNlpN?=
+ =?utf-8?B?Slk3YjNsa004aTU0aFRIOTQxTlZqR3VCMGI1QnpQeDhnQ0p3QnF0bE9GTEN2?=
+ =?utf-8?B?UU5IT0QvWWRZeU92T3JSZ1FLOTlsdDcyU3AvdTF2a1QvVzQzeWpVWkJobEpH?=
+ =?utf-8?B?bm9xWHZtVkRaejZVS2ZkU1RTOG5RQmZ2VjdOUWEwOVlrSEpUVWJWKys1RGFS?=
+ =?utf-8?B?ZjMraGRkODZiTURBREdUUWhNRTJHam90dWJ0WGNpc0VqK0pGZzVVL3h3ZmVB?=
+ =?utf-8?B?bDFuSnBGYnc3bnJUVXJQbERJdzdKMXJtTEVmOThqang1RHE3NUI1b3Myamo0?=
+ =?utf-8?B?RXZRZExPTG44NDRJbmRCMlNDR0YxTEUrWVZUQ1dRejFPVUZ0dWhlaEtsM3lF?=
+ =?utf-8?B?djZKa2Rnd0ptd2p0bUlneUdmN1dsdVRhY00xMHM5aExRVHVseFlBVDhXdC9G?=
+ =?utf-8?B?NFVYZHJaVUlTb0txbGs0Q2E4eGNmcEcvSmJTVDY2enJsakpnaHh5eUU5N3R4?=
+ =?utf-8?B?eVR2Ty9HYk03eWZnL0loaS80Q1hJZjdyaGJVcW9Mc0Q5VkxULzA0RkVhT0ZP?=
+ =?utf-8?B?blg0UTRUK0hHQXFnTEFNMnU1NXpvZnJ5bG5heXJ5UnRyRXVYdWxqOGFQK3dD?=
+ =?utf-8?B?eDVpTDdZK3JzYzloOHM1SkhkclhMN2RENDRRNVR5ZU5VRnVNYjQvbzlOZTFK?=
+ =?utf-8?B?WlZaU3JURFVSUDVaaThxSk9QZ0xjZTduYVgzUDlKWWZmcnEvMThQaVFleWFt?=
+ =?utf-8?B?M1ZKUzFRa2JtQTBMQW1Xc0NnSG84TGZhdTQ4M1N2dFV2cTlwQXhvU3orTE9y?=
+ =?utf-8?B?N21YZWtGclg5My9JUW1vZE5DOGJzaHBQZHZ0eFh2SjBwNUExd2J2KzFWQ0RY?=
+ =?utf-8?B?TElUTlMya2lBREhsQURlclhaVDNZMlJ2YzdRL09YRDhFbmEyME5CaTZ2b05a?=
+ =?utf-8?B?ei9sejZxN1M3VzIzQ1FLSGZCTjBhOFFZbUZPRmx4UVJkNTZmVXJyK1hBVmY3?=
+ =?utf-8?B?RW9QQmlOSm54eGw3WmpPZzIwMTdhblVXbDdhc1U0a3gwbjlOQURnYjRjelJz?=
+ =?utf-8?B?K3FlSGdJVnBWZ0VvSG1XaldJRG5BWmRYYnNWOGhaazl1VzdKNnVhQnlyaWhy?=
+ =?utf-8?B?VUhnYXdwMTlMd2FjS2M3bDRUeUN1aUxyZ0hNZlIwNm8va3NxYXk0Ui8wbUJI?=
+ =?utf-8?B?TUdyaXJVZjIzQzJuelZRenUzRVBqcXdtditWbWtwWGVZR3kyaklYWSt1dm9Q?=
+ =?utf-8?B?bVdhWi9zV1FDazdENTIyTFJleFgyM1N1UEJkWE9XNEZPbFhjSTVoS21FeUVv?=
+ =?utf-8?B?cUdLTVAvbU9maE84TWt4UXRYZGZqWlIvaStJUVM4WUVDdGpBVnlHell5aE9W?=
+ =?utf-8?B?YkpldUpDM0hMTmxoRFQ2TDNGTW4wRUdid2xlV0pKN3g4dGt2WkNFSFhCc1ZT?=
+ =?utf-8?B?VVdSMFlPSVBmZklKZjVtak9PdHM3THcrOUphSUtmekJ6QmIyQmppUG5CUVZj?=
+ =?utf-8?B?UEZteWpaNUpad1J5b1M4MUhuNC8vSDZwQXR2aHd3VmJnUlpXcDZlZjhobFV2?=
+ =?utf-8?B?YVk2S3RGUkNLc2ZvUTdpS0hHdEdvNDcxSlk0RUFMRERHUGxoWmIzc2FVWnQ4?=
+ =?utf-8?B?SEIvQ1o4Ly8rR2JETmF4UitVRWt4bjY5TjVHOWFiaE1HdDg0UEpiWWRkc0dM?=
+ =?utf-8?Q?StRkitcxbOt8oh3rs1d2axX3tRqxkH7VJxvzQ=3D?=
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 47453007-530b-430b-9f1e-08df6678725a
+X-MS-Exchange-CrossTenant-AuthSource: SY8P300MB0041.AUSP300.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 13:26:01.4125
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SY2PPFA2618C867
 
-Hi all,
+Replace platform_get_resource(), devm_request_mem_region() and
+devm_ioremap() with devm_platform_get_and_ioremap_resource().
 
-Is it valid to call device_remove_software_node() on a GPIO controller
-while a gpiochip sharing its primary fwnode is still registered?
+Signed-off-by: Fengwei Tan <tfx2001@outlook.com>
+---
+ drivers/pinctrl/pinctrl-single.c | 21 +++------------------
+ 1 file changed, 3 insertions(+), 18 deletions(-)
 
-While testing Yoga Book X91 haptics [1] in KVM, I found that if a GPIO
-controller driver rebinds while x86-android-tablets is loaded, unloading
-the tablet module leaves the controller's software node registered.
-On the next module load, registering that node fails with -EEXIST and
-one actuator is missing.
+diff --git a/drivers/pinctrl/pinctrl-single.c b/drivers/pinctrl/pinctrl-single.c
+index 457fa90fbc50..752081acecbe 100644
+--- a/drivers/pinctrl/pinctrl-single.c
++++ b/drivers/pinctrl/pinctrl-single.c
+@@ -1800,7 +1800,6 @@ static int pcs_probe(struct platform_device *pdev)
+ {
+ 	struct device_node *np = pdev->dev.of_node;
+ 	struct pcs_pdata *pdata;
+-	struct resource *res;
+ 	struct pcs_device *pcs;
+ 	const struct pcs_soc_data *soc;
+ 	int ret;
+@@ -1875,25 +1874,11 @@ static int pcs_probe(struct platform_device *pdev)
+ 		return ret;
+ 	}
+ 
+-	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+-	if (!res) {
+-		dev_err(pcs->dev, "could not get resource\n");
+-		return -ENODEV;
+-	}
+-
+-	pcs->res = devm_request_mem_region(pcs->dev, res->start,
+-			resource_size(res), DRIVER_NAME);
+-	if (!pcs->res) {
+-		dev_err(pcs->dev, "could not get mem_region\n");
+-		return -EBUSY;
+-	}
++	pcs->base = devm_platform_get_and_ioremap_resource(pdev, 0, &pcs->res);
++	if (IS_ERR(pcs->base))
++		return PTR_ERR(pcs->base);
+ 
+ 	pcs->size = resource_size(pcs->res);
+-	pcs->base = devm_ioremap(pcs->dev, pcs->res->start, pcs->size);
+-	if (!pcs->base) {
+-		dev_err(pcs->dev, "could not ioremap\n");
+-		return -ENODEV;
+-	}
+ 
+ 	platform_set_drvdata(pdev, pcs);
+ 
 
-I reduced this to a one-line mock gpiochip on an ACPI platform device,
-without the tablet or actuator drivers. The test module stays loaded
-and keeps both descriptors alive. The parent starts with no secondary
-node. With gc.parent set to the parent and gc.fwnode unset, the
-sequence is:
+---
+base-commit: 0ddc3f619a634427415a247b89ad6cb54e05e2a1
+change-id: 20261230-pinctrl-single-cleanup-b82b3a87a8d9
 
-    device_add_software_node(parent, &node);
-    gpiochip_add_data(&gc, NULL);
-    device_remove_software_node(parent);
-    gpiochip_remove(&gc);
-
-After the third call, the parent's software_node link is gone, but
-/sys/kernel/software_nodes/yb-order-test/gpiochip0 still resolves.
-After the fourth call, that symlink is dangling and
-software_node_fwnode(&node) still returns non-NULL. This happened in
-all three runs. Swapping the last two calls cleaned up the node in
-all three controls.
-
-My reading of 47c288728a64 is that gpiochip_choose_fwnode() returns
-the parent's fwnode and software_node_notify() takes a reference for
-the child. Once the parent clears the shared secondary pointer,
-dev_to_swnode() can no longer find that node when the child reaches
-software_node_notify_remove(). I haven't traced the refcounts directly.
-
-In separate X91 guest tests, all eight cases with the child still
-present at board unload retained the node. Removing the child first
-allowed all 80 control reloads to succeed. I haven't reproduced this
-on physical hardware.
-
-If this ordering is supported, should the software node core retain
-the association it needs for the matching remove notification? Or
-should a gpiochip inheriting its parent's fwnode avoid acquiring a
-separate notification reference in the first place?
-
-If the caller must guarantee child-first teardown, how should a board
-driver that adds the secondary node but doesn't own the gpiochip
-meet that requirement?
-
-[1] https://lore.kernel.org/r/20261229231729.1593026-5-mauriziocasciano7@gmail.com/
-
-With Best Regards,
-Maurizio Casciano
+Best regards,
+--  
+Fengwei Tan <tfx2001@outlook.com>
