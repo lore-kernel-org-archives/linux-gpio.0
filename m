@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=49.128.194.67
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798645136;
-	b=cuvOgLNUo2LWspuI72EoyWXT7gwwTMz9jR7feKzmNstt6u2/Eh5k7FaAIzj7J3bvkH5L
-	 iteXs6Hpjufe2XvoAdJanGWdiCXpEnPc9amwdMV6AFYR8eIKr/kkPtwTPGhFy57MHj7eA
-	 yA6JQwyTna5X3nc2yY2ktX7328woTDxBUqBzD0SI1fVX9E5pH7OjbrcsqyynnzNyApR+O
-	 LlMrFb2VGKpTRtP4TA8v9u7gwQiPtZeB9T237rP5jmDS1BZJz6sDc7BxAVwYhJ/10Etmm
-	 HJoMuyN82oALC+HuRTA6n1M8ZkHpCnoe7jrtvtj5W01g5hwTLaDBoDmgdwNTz2/XVLQ==
+	t=1798645138;
+	b=Z3XVdL8V/vLgOFOawQhX0GbJfgCt0Xg3XQFxnAO43Z0brxwIn/HfHMXE8yrzQDmk9xf8
+	 qrFxxWC8+R1sgnxHo0pWVIZnY7OrR414d9KGuJoe63DGtCqgsJ0/7EN4NUcSEpSbJt3Fv
+	 yFSdL+LwG3NHxB65sBn5HnPGQqeSuoz+EGob/PlDpm8WZwg0Issg2I15dXNJvWHHIqowW
+	 5qGxMQYAIEHGhzx2bTc9HDMgkouElkUCWcAIFmTC4GrTsemvLnMo+txu8bkWjLkz4XHah
+	 btxEnRK+cMHnPfI81+LW5LNV42K3DJeh1ocQ39M3ooYTAR8DdjxHBm98FT2AcfBvV2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798645136;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798645138;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=kTm/QVeFPjsYOxUF9EZmoF2MY4vK6O64xBQg1J7Fxj4=;
-	b=IBNMN9WDWOnQPcu09eQVL9DKr+C8DeK10iysXj8kerzR1cNdeB9u3qGf3f9mdELFOh98
-	 4rweNvfMTgJFbqCGaCFafsCoUlIn0UNdolNY6UrOld5za/Z4/VYGdY68mH/497gSY3UZR
-	 J7aXgCr8SbcYgzCETLwIc2Y/5XQXDIG6WIYzdZff64AK5aX2zbYU23z3mR08h9yDE0QDU
-	 4QqC98q4PkgVMxl23V3FtQo7NCG3QRrWD/gSvMDsmTp/rB7CEUdudsRmVhWXFsYghNcxd
-	 9fFsXk58emEWicTsWQksBFSLpoToeJ1X1cw4ByPG+2rz8N216EKBTX1ehWhZhqFRwCw==
+	bh=DS2eq8wOVjBzRv3OnkLBc12txsv/iVf14u8T9K9XDVU=;
+	b=ZDh0Jkihr8uIINeqpdpEmOkVL2x0eUE/0jF5YLMhQGmoFUws1F4h2ROPoiRrUyUM1G55
+	 tdgUpsugoIRyXbJ1vBZUooQ30mraQd511u5d9OkI5NukIa+/ZRUDg7cA9koLs6EdlHrgC
+	 LSfCit9x3QgTRGHxbtjo/+cdI2wHSsaq/8O885uOvsDRAMKduPdETDv0QraNrT0bc+nWV
+	 20kCamlR6e/ww4yTzxk7HNlApjlZuWRyAxC88TmGcZULERod7O9HfHY1sGmbbC8/6eb7X
+	 5Jha8+GqA/Y4jg2sL6Czfd8aSYM4ahYFUc61U3b39xppivFazeZxZiqcHwT9QXS+n1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ucgroup.io;
 	spf=pass smtp.mailfrom=ucgroup.io;
-	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=ed25519-sha256 header.s=v1-ed25519-20260727 header.b=2trLSF4X;
-	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=rsa-sha256 header.s=v1-rsa-20260727 header.b=AlG+itom;
+	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=ed25519-sha256 header.s=v1-ed25519-20260727 header.b=G87EcHdq;
+	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=rsa-sha256 header.s=v1-rsa-20260727 header.b="sEYa/4F1";
 	arc=none smtp.remote-ip=49.128.194.67
 Received: from starwalt.ucgroup.io (starwalt.ucgroup.io [49.128.194.67])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B554606A68A;
-	Wed, 30 Dec 2026 15:38:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B554606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DF31606A6A2;
+	Wed, 30 Dec 2026 15:38:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DF31606A6A2
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ucgroup.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ucgroup.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=ed25519-sha256 header.s=v1-ed25519-20260727 header.b=2trLSF4X;
-	dkim=pass (2048-bit key) header.d=ucgroup.io header.i=@ucgroup.io header.a=rsa-sha256 header.s=v1-rsa-20260727 header.b=AlG+itom
+	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=ed25519-sha256 header.s=v1-ed25519-20260727 header.b=G87EcHdq;
+	dkim=pass (2048-bit key) header.d=ucgroup.io header.i=@ucgroup.io header.a=rsa-sha256 header.s=v1-rsa-20260727 header.b=sEYa/4F1
 DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20260727; d=ucgroup.io; c=relaxed/relaxed; r=y;
-	h=Message-ID:Date:Subject:To:From; t=1798645128; bh=kTm/QVeFPjsYOxUF9EZmoF2
-	MY4vK6O64xBQg1J7Fxj4=; b=2trLSF4X88SHQk/AAUcpJalrSbj+yzLtLOgj/MH5ibXmizjoB0
-	LvvETTm2cMZK8vs/t7bshsWQmunwvDQpRBBg==;
+	h=Message-ID:Date:Subject:To:From; t=1798645130; bh=DS2eq8wOVjBzRv3OnkLBc12
+	txsv/iVf14u8T9K9XDVU=; b=G87EcHdqW3DtlXq6id2lnIZjj7KzUSwxd9MXLcwr2Oo26r7xAV
+	KUy0uk8wr1ddYZ+Ndh0QaotEwv1S1UrQfvCw==;
 DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20260727; d=ucgroup.io; c=relaxed/relaxed; r=y;
-	h=Message-ID:Date:Subject:To:From; t=1798645128; bh=kTm/QVeFPjsYOxUF9EZmoF2
-	MY4vK6O64xBQg1J7Fxj4=; b=AlG+itomv6G157JLOXVaKf9udBRdVfCrDtiX/lO4rs2lmEjeZa
-	7e/Pe4wmrtkMeEquIGlh27CzhyHCCObmTVbKt+EoyYIUriKv9Jq5jyEQ5epQlpq7iD/cKDODBZj
-	cw2UKHCgdTOlwl7H+KSrZ4GRbNcV93+hyk7W9F9q3XrBOrgPZ8F7b+8PC5uvCkwZ+ho1Gbi463L
-	5m8oP2v9UWj87Dwtv2cI/oy+wJvwV7lpUqi4131rzGJ3Tc1c7INRHY2ukHzGhbxH5ZAe72umojH
-	YaksFlg6+Z0p3wCZ/OAcFVcpNjZrQpCSbWlsqTso7NFarBdc2G8kgG7g7mzVGDr/vyg==;
+	h=Message-ID:Date:Subject:To:From; t=1798645130; bh=DS2eq8wOVjBzRv3OnkLBc12
+	txsv/iVf14u8T9K9XDVU=; b=sEYa/4F1Eap97BZhYS2o/43ErEj6JhYjW8RjpgSO/GAaEvm/oJ
+	6u/5q3wZ4PAI/LJFv0LMd/VKpEk47IMFKfj7PjCrx1JBUbM1VfySxrJVW3iPxQ1V+FXnEDiFGoG
+	v6i5tMyT87JuVN6qsEVh1fCKs4EFoyEFKoymcGKLNMmRW38ZXoqyc5JOlEbB7WrtUpbLbxtALMd
+	Kk/878BKzQfqUNy8gWd7d8Rd9HCtyHcT1T8QN3qbPq7XKhpRJTcd0c0WfU1Ls5+BHgGsSuAGk55
+	MrJEqxcm3etILVAL+9EPlmn8YGnxCxbxOgGNiNdeJhMDNHc7GjQsqXqGQ8SFMrqP/1g==;
 From: Bongjin Jeong <raum.jeong@ucgroup.io>
 To: Alexis Czezar Torreno <alexisczezar.torreno@analog.com>,
 	Liam Girdwood <lgirdwood@gmail.com>,
@@ -55,9 +55,9 @@ To: Alexis Czezar Torreno <alexisczezar.torreno@analog.com>,
 	Bartosz Golaszewski <brgl@kernel.org>
 Cc: linux-kernel@vger.kernel.org,
 	linux-gpio@vger.kernel.org
-Subject: [PATCH 3/6] regulator: adp5055: Return -EINVAL for a bad dvs-limit-lower value
-Date: Thu, 31 Dec 2026 00:38:15 +0900
-Message-ID: <20261230153818.1779-4-raum.jeong@ucgroup.io>
+Subject: [PATCH 5/6] regulator: bd9576: Fix double put of the VOUT1 enable GPIO
+Date: Thu, 31 Dec 2026 00:38:17 +0900
+Message-ID: <20261230153818.1779-6-raum.jeong@ucgroup.io>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261230153818.1779-1-raum.jeong@ucgroup.io>
 References: <20261230153818.1779-1-raum.jeong@ucgroup.io>
@@ -72,30 +72,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When adi,dvs-limit-lower-microvolt is out of range,
-adp5055_of_parse_cb() passes the value of the property to
-dev_err_probe() as the error code and returns it. Return -EINVAL, as
-the check of the upper limit does.
+The driver gets the VOUT1 enable GPIO with devm_fwnode_gpiod_get() and
+hands it to the regulator core in config.ena_gpiod. The core takes over
+the descriptor and puts it when the regulator is unregistered, and
+devres then puts it a second time. Each unbind drops one reference too
+many on the GPIO device.
 
-Fixes: 147b2a96f24e ("regulator: adp5055: Add driver for adp5055")
+With the GPIO on a gpio-sim chip, KASAN reports the freed device after
+a few unbind/bind cycles:
+
+  BUG: KASAN: slab-use-after-free in __device_links_no_driver+0x182/0x279
+
+Take the descriptor out of devres before it is handed over.
+
+Reproduced and tested on User Mode Linux with an emulated BD9576, not on
+hardware.
+
+Fixes: b014e9fae7e7 ("regulator: Support ROHM BD9576MUF and BD9573MUF")
 Signed-off-by: Bongjin Jeong <raum.jeong@ucgroup.io>
 ---
- drivers/regulator/adp5055-regulator.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/regulator/bd9576-regulator.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/regulator/adp5055-regulator.c b/drivers/regulator/adp5055-regulator.c
-index d73f534d9..7a51306fd 100644
---- a/drivers/regulator/adp5055-regulator.c
-+++ b/drivers/regulator/adp5055-regulator.c
-@@ -229,7 +229,7 @@ static int adp5055_of_parse_cb(struct device_node *np,
- 		adp5055->dvs_limit_lower[id] = pval;
+diff --git a/drivers/regulator/bd9576-regulator.c b/drivers/regulator/bd9576-regulator.c
+index fcdaaa56e..b92987d5a 100644
+--- a/drivers/regulator/bd9576-regulator.c
++++ b/drivers/regulator/bd9576-regulator.c
+@@ -1028,6 +1028,12 @@ static int bd957x_probe(struct platform_device *pdev)
+ 	config.regmap = regmap;
+ 	config.driver_data = ic_data;
  
- 	if (adp5055->dvs_limit_lower[id] > -10500 || adp5055->dvs_limit_lower[id] < -190500)
--		return dev_err_probe(config->dev, adp5055->dvs_limit_lower[id],
-+		return dev_err_probe(config->dev, -EINVAL,
- 			"Out of range - dvs-limit-lower-microvolt value.");
++	/*
++	 * The regulator core takes over the lifecycle management of the
++	 * GPIO descriptor, so take it out of devres.
++	 */
++	devm_gpiod_unhinge(&pdev->dev, config.ena_gpiod);
++
+ 	for (i = 0; i < num_reg_data; i++) {
  
- 	for (i = 0; i < 4; i++) {
+ 		struct bd957x_regulator_data *r = &ic_data->regulator_data[i];
 -- 
 2.43.0
 
