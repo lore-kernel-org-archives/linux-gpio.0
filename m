@@ -1,56 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.151.28.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798655192;
-	b=QWLIttq7pM/HzHQEd/1/WTY+hm9Nnjlw9eigZLDr9UiiwwduiZyDohyqgYPVbsHHY2/g
-	 POkmPOsTxCkyPUx3vDLi+4k274ZeaAoQjazPjhfuSvC8cM4NsLc9dCfMK3ETdhz4G+0I0
-	 Oby3RSS9kxhYUaMP381gpAjV1KzPCzaqz4H3i/WXidIRa4bg6WOONtch4zvEBBKqk8vuK
-	 /Ao9VHv8nRftEswu5Y1nIfBZjH00RBzLuXZPZBypVcfQ1XmBvtgVctKPf6AMwXEoiDhOa
-	 tXtkLEvRKTAo8rptpC1i6Gg9hmc1ELMmbJVWE5UWY69LDABo0SaqdX9hI7WAP1Y5ayg==
+	t=1798655367;
+	b=ZrUk6Ms2VybvnzhcLWYWMP50lnJDxkyBroBdAZ0Evmqyn2ca8jQJ/S5dk1hhDFW1Dpb2
+	 G5BzDnmGk46sYv9J8PsZGg5MAGEk+QYCokUYF6nuhBfophfAxpWGJMNvlcBMalj0vUCyY
+	 relpnieNKM5T1pVTaEwv+pkz7L6j1QSNCsmgSaN7TGXpcEXsP3laRmnYPKZzy2I04G0h9
+	 yy11YJT5hLIGXCS+uR6mUiOOnBuKZgAoCl4v3J8kUSnhCdrw4+s0GIxixaGCdcVIglAF2
+	 wYFM3sJhPu/jPypnpEKFQpfKkm9moJRxwxkd1h4fstloSuTLm9g/by6j2RU7jWUVGLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798655192;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=i2nkHdLL8YUW/B74BAitq1kEo65MiIaHZSVzyEdti2E=;
-	b=5GcNZ3Frr9cmI0/XokX3plC25tWkQh0dJ4SKR4rduK/idUMP02DADO6sEcr05GmmP2Mn
-	 ss4HqxFm8Y63lXYHcBFJqUlkEY8qeyF1X7fSkc6b0TZUOXpjtjJ3aYL1GFtUi2GnrTeMy
-	 ynBE0jUDhJ4pcTBSej3xT7f53dS6ZIg8x0aBFg3jtY2WLObknhLx+i/9fWaStbiZMEabd
-	 46vss7feB6vzOgzxe6kb4sxjE6V6iC2HXKkjzUpAA+5IGKbzkfotCija2MQqTR8p7yfX0
-	 kIpFT8r/MMzb4x8/HtWI0cX80yN7IIdKTkS6u16ZF5Xs3QNqeNtTVsUWoHZf0I5GRYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798655367;
+	h=DMARC-Filter:Received:Received:From:To:Subject:List-Unsubscribe:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:Message-Id:Date:
+	 X-Authenticated-Sender:X-Scan-Signature;
+	bh=J3xa6Ktc6Wr4kvgiGIm68EtcBUhqmjXaLA0GkXmI+lg=;
+	b=yZqAy0leKGzc0lyP7BaBMtAyozHwl8tVIN7kbmKH31gmElfR4NVZs9Q7Z/wKHdBm2RzI
+	 AIYH6QyrTj8BfTj3h7uCtzmZR6WXhcuqPuBdzq3IuAE7BYBQ/Q2oaxUpvrVnJ7KlGjeSj
+	 JQIaBy1b6X47eHeOcntQ/bijXKIZL78E2dSrXVkVBIhgIFlihWVRgIkm3bdS3kDka5BBb
+	 s/4AkOMqYHcv+N4K8822+gLR0lnaTWF/eae5caaEuiYef0uJ9jtu8jDys0wVopTeCqtsP
+	 8qHgTAGisB+QhnaQxQaa9nYO0PvYRgvWqQKITw54Bs/fThAhmZ3rcCS3XWxPMVUZLvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kdhnvind;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=rapidregistry.live;
+	spf=pass smtp.mailfrom=rapidregistry.live;
+	arc=none smtp.remote-ip=185.151.28.66
+Received: from relay2.stackmail.com (relay2.stackmail.com [185.151.28.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B08C4606A31F
-	for <linux-gpio@vger.kernel.org>; Wed, 30 Dec 2026 18:26:32 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kdhnvind
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79C731F000CE;
-	Wed, 30 Dec 2026 18:26:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798655192;
-	bh=i2nkHdLL8YUW/B74BAitq1kEo65MiIaHZSVzyEdti2E=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Kdhnvind42UYaTtGL3MWy3IG0dnh2ptY6H7jRYbX4HPeX+gRKFMIfb4eZAIS2J5bW
-	 jYQ2om9bHs1F5L4qOA0m0AZEpZA4jBz2EQx8AvnuZiILSnteYRdP4GVjVhfnwT8ORO
-	 H7fjtszhohUlP/Fxun6hd/nlBYH7AC6yy7qasp8dBUNmdCQvFDgwEFkydfvsHf7woA
-	 QD1ybEZ0fJsUgNVtQl7GHZN+AYGNdc9k2rRfemeZi4XdvY6u2jsoQlLdEL4RJHs4f+
-	 SlGqJeBaHcI9DTnnIlroZQt3HG8h7AE8EUnHPf5EAZ+o5c2c5oiliEvmp7EK4E17/c
-	 cY08MlS0T/fUg==
-Message-ID: <sashiko-outbox-293190@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/7] regulator: adp5055: Fix double put of the enable
- GPIOs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Bongjin Jeong" <raum.jeong@ucgroup.io>
-Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261230181612.669-2-raum.jeong@ucgroup.io>
-References: <20261230181612.669-1-raum.jeong@ucgroup.io>
- <20261230181612.669-2-raum.jeong@ucgroup.io>
-Content-Type: text/plain; charset=utf-8
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEF4F606A686
+	for <linux-gpio@vger.kernel.org>; Wed, 30 Dec 2026 18:29:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEF4F606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=rapidregistry.live
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rapidregistry.live
+Received: from smtp1.mail.stackcp.net ([10.4.12.32] helo=smtp1.lhr.stackcp.net)
+	by relay2.stackmail.com with esmtps  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.4)
+	(envelope-from <todd@rapidregistry.live>)
+	id 1xiyQJ-00000002NYC-2f9c
+	for linux-gpio@vger.kernel.org;
+	Wed, 30 Dec 2026 18:29:19 +0000
+Received: from [49.207.147.66] (helo=[192.168.68.101])
+	by smtp1.lhr.stackcp.net with esmtpa (Exim 4.100.4)
+	(envelope-from <todd@rapidregistry.live>)
+	id 1xiyQJ-0000000B4h1-1URW
+	for linux-gpio@vger.kernel.org;
+	Wed, 30 Dec 2026 18:29:19 +0000
+From: Todd <todd@rapidregistry.live>
+To: linux-gpio@vger.kernel.org
+Subject: Attendees Details Available - Ebace
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
@@ -61,65 +57,30 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 18:26:32 +0000
+Message-Id: <E1xiyQJ-0000000B4h1-1URW@smtp1.lhr.stackcp.net>
+Date: Wed, 30 Dec 2026 18:29:19 +0000
+X-Authenticated-Sender: todd@rapidregistry.live
+X-Scan-Signature: 69ed9143937b730ea081f496f1212133
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] regulator: adp5055: fwnode_gpiod_get_index() breaks
-  CONFIG_GPIO_SHARED
---
+Hi Vger Team,
 
-commit 47887039c3303ff9f6974274b1189e8249640fe1
-Author: Bongjin Jeong <raum.jeong@ucgroup.io>
+I hope you're doing well.
 
-regulator: adp5055: Fix double put of the enable GPIOs
+We have the complete attendee list from EBACE ready. It includes company name=
+s, contact names, job titles, email addresses, phone numbers, company address=
+es, websites and industry segments.
 
-This commit switches adp5055_of_parse_cb() from devm_fwnode_gpiod_get() to
-fwnode_gpiod_get_index() so the enable GPIO descriptor is owned solely by
-the regulator core rather than also being released by devres.
+Companies Included: Business Aviation, Private Jets, Aircraft Charter, Aircra=
+ft Management, Aviation Services, Aircraft Maintenance
+Job Titles Included: Business Aviation CEOs, Aircraft Owners, Charter Company=
+ Directors, Fleet Managers, Aviation Procurement Heads
 
-> diff --git a/drivers/regulator/adp5055-regulator.c b/drivers/regulator/ad=
-p5055-regulator.c
-> index cb7314d57cc52..2f30362550abf 100644
-> --- a/drivers/regulator/adp5055-regulator.c
-> +++ b/drivers/regulator/adp5055-regulator.c
-> @@ -205,9 +205,14 @@ static int adp5055_of_parse_cb(struct device_node *n=
-p,
->  	id =3D desc->id;
-> =20
->  	if (of_property_read_bool(np, "enable-gpios")) {
-> -		adp5055->en_gpiod[id] =3D devm_fwnode_gpiod_get(config->dev,
-> -						of_fwnode_handle(np), "enable",
-> -						GPIOD_OUT_LOW, "enable");
-> +		/*
-> +		 * Do not use devm_* here: the regulator core takes over the
-> +		 * lifecycle management of the GPIO descriptor.
-> +		 */
-> +		adp5055->en_gpiod[id] =3D fwnode_gpiod_get_index(of_fwnode_handle(np),
-> +							       "enable", 0,
-> +							       GPIOD_OUT_LOW,
-> +							       "enable");
->  		if (IS_ERR(adp5055->en_gpiod[id]))
->  			return dev_err_probe(config->dev, PTR_ERR(adp5055->en_gpiod[id]),
->  					"Failed to get enable GPIO\n");
+If you're looking to reach decision-makers from this event, I'd be happy to s=
+hare a short sample so you can check the fit first.
 
-[Severity: Medium]
-Can switching to fwnode_gpiod_get_index() regress shared enable GPIOs on
-this tree when CONFIG_GPIO_SHARED is enabled?
+Would you like me to send it over?
 
-Unlike devm_fwnode_gpiod_get(config->dev, ...), fwnode_gpiod_get_index()
-passes a NULL consumer to gpiod_find_and_request().  In this tree,
-gpio_shared_add_proxy_lookup() rejects a NULL consumer with -EOPNOTSUPP.
+Regards
+Todd
 
-Commit 23cfadf96e14 ("gpio: shared: convert to using software nodes for
-GPIO shared proxy lookup") mentioned in the v2 notes is not present in
-this tree.
-
-When adp5055_of_parse_cb() returns -EOPNOTSUPP,
-regulator_of_get_init_data() swallows the error and returns NULL, so
-regulator_register() registers the output without config->ena_gpiod or the
-remaining parsed DT properties.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230181612.669-=
-1-raum.jeong@ucgroup.io?part=3D1
+To stop receiving these messages, reply with =E2=80=9Cunsubscribe=E2=80=9D.
