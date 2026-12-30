@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=49.128.194.67
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798654619;
-	b=4RmKGbml3CgLKqnakzKpeRhk4dAiOtnOSbgF1V97ze08/E00MN3Akm/2yDjBxobyqySV
-	 WWCIwSDhMyfOCBc2BRryp2lXEfa2ParLwqSKLvL51TL/du0J1VqScHMFs9iEiHud+FcrY
-	 n2txsccLoJb9bN/OCe/3pAZ4VSHNwYWJOWfPyC9x5Hy3B0tAaCRfjt6Z5UkpQwPNPs1WN
-	 kucSkEl7Yhi7CePDfGr8lEnaAk48DbQEEW/mr8gdUXfH/1LFBY7kstVDczEOnCrpWvjK/
-	 ghCTc6H+qqwRG3EssKF0eXVkRLoWY8EhUbcPTwdpNoSsXDSwntq5s4Oxc/njUYfMOJA==
+	t=1798654622;
+	b=fJyCfBwdONAMy9t/IYCHybvpIF3wLWxE3IrMAXdaQ6g740wwuXl8dr2+EWgziEhhA9S0
+	 6NlJlGRc/9l83RT8RUbxLOFemWzejyrO1OBmOc0PC8/NQJd5YSOZI2W2/tBWWtE72IoeL
+	 zzK05MnSeH/3mEBYtBqjkt5jnRIIJGOxtl+WCBlvrJis2Qsr/iXuNpi7OQ2R1HMJADkJJ
+	 XgVHvO/vnM4CpZ75CT9IvV5P3H3D8GGhJmgte9K6kE1rnwmn1mRE8XZI8P6WFmFrkfG+p
+	 ooLmrBBpAxkRG0k4yp3SU6T4BQ8pTqxGlYW9/27Kbgd3z8vDe9aL6gEmdS9l8AM7UFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798654619;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798654622;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ydw5WAopqjEdwyiYKg8wj/4rkZmzhOTqWarnpwsDbWM=;
-	b=1MKZmQ24kDrXuo8W7NAHpUGRghpJAiQy/EIMJSusoFAG/k/TM3mTVfW48nco4Dff85LN
-	 s7ae/wrVEN8c2nx6SCBVpdwQPxxFbLvYBI9oWUhnP5KIofxfFjpqcED3bErQvoXgiIAlH
-	 qjedLXrRVWqeKTtZSQS6fHHpKpGXbKMl9hRy7JIW/S2eSlP3QHxrMd2jxTIFztt4xuX5P
-	 2Q20NEYFW1nqP+PF9PSvitFj5R5ahFZShO3NleQfHFwgtJQpYK/X/6/SqOOwnDfhplgFa
-	 IUDMUYabKHebHuyAKIHJqTOh+caCGnXdS5ZS1GL94mkwf5XCPtIDbaxaP7yrhcf+Hsg==
+	bh=giloIw2tHAfMx1BtpMTwN7bHh5Q48QnB7Bt9vz1rUOQ=;
+	b=rL+GBYeigQ+p80687ExUGj2Sf6sD+hG/IqXxZk48YhJ+PAWNsdXzaN6TbmnkYWowWTli
+	 8tv8s02FVRxjwt3ghaSLV4JSkEuZhZ9DIVOK9rBkFZx3jn7adBIdwPavyEVNqDJfTtjNN
+	 UMYST4F6UZB1CoZyR0Zl4/r5bzUp/87nEKpBk7HuCHU3Dqd0uVVK39CISgVARPM7H6t4S
+	 5mIjk81RLfLtT1/FdN4O5c3REw/VpMLUQjo+hQs86Ef1txVQudZD67TWwo0DIADJC1WIl
+	 OyWy2j+d4GoCCw+CRduWkPUDOR3yQz2LdjBqEEQ1dt5sV9w8U5b/YVC7Mc7ONqwEwXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ucgroup.io;
 	spf=pass smtp.mailfrom=ucgroup.io;
-	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=ed25519-sha256 header.s=v1-ed25519-20260727 header.b=akWxy4Jp;
-	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=rsa-sha256 header.s=v1-rsa-20260727 header.b=EtNubzX6;
+	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=ed25519-sha256 header.s=v1-ed25519-20260727 header.b=wJtnnAdV;
+	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=rsa-sha256 header.s=v1-rsa-20260727 header.b=T7hI++tD;
 	arc=none smtp.remote-ip=49.128.194.67
 Received: from starwalt.ucgroup.io (starwalt.ucgroup.io [49.128.194.67])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41F7F606A31F;
-	Wed, 30 Dec 2026 18:16:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41F7F606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03F11606A31F;
+	Wed, 30 Dec 2026 18:17:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03F11606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ucgroup.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ucgroup.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=ed25519-sha256 header.s=v1-ed25519-20260727 header.b=akWxy4Jp;
-	dkim=pass (2048-bit key) header.d=ucgroup.io header.i=@ucgroup.io header.a=rsa-sha256 header.s=v1-rsa-20260727 header.b=EtNubzX6
+	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=ed25519-sha256 header.s=v1-ed25519-20260727 header.b=wJtnnAdV;
+	dkim=pass (2048-bit key) header.d=ucgroup.io header.i=@ucgroup.io header.a=rsa-sha256 header.s=v1-rsa-20260727 header.b=T7hI++tD
 DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20260727; d=ucgroup.io; c=relaxed/relaxed; r=y;
-	h=Message-ID:Date:Subject:To:From; t=1798654610; bh=ydw5WAopqjEdwyiYKg8wj/4
-	rkZmzhOTqWarnpwsDbWM=; b=akWxy4Jp7VQECZjJ49PC1a9aXQiA/V8pnQT/wsp7qnQMZkqn8W
-	lPDQ2zdP6ePpipI6hFUkUX/FCpZiqlv26zBA==;
+	h=Message-ID:Date:Subject:To:From; t=1798654612; bh=giloIw2tHAfMx1BtpMTwN7b
+	Hh5Q48QnB7Bt9vz1rUOQ=; b=wJtnnAdVTTVOsDukTIbG8+xPD4rWmZwugw2LAFmycbpVkw5alh
+	ax2BK8IvcHpEJZwqJxYHvn87gDgsJY4bDdCQ==;
 DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20260727; d=ucgroup.io; c=relaxed/relaxed; r=y;
-	h=Message-ID:Date:Subject:To:From; t=1798654610; bh=ydw5WAopqjEdwyiYKg8wj/4
-	rkZmzhOTqWarnpwsDbWM=; b=EtNubzX61+ns1NATkRNNVPxAiuLBKX8R3HgRAIgrzIRwLZ3Bup
-	o18atCv+tkrbKL72uf8U+WrWbB4V69MVFCWkVnvSEbXRzFN7rQd8pAodgUF/BQr0/dzQmUw5Vlq
-	ChS0U9fLMii5B4tenJU7gp4zrUGOZ2Y0JAoylb1JuuEc3CSL2fI0/KzptVnrXOdgdY4+Kt34xRF
-	UzGANLcaelG/4CLEq1oBsfr6ATRFTzIjVH3ntBo0Er7clUwFb7HHwORsh0NpXxRBqVL/90pWOi9
-	9nFaPY4QIY8liOguzD4/wTSZdJhgjTAWaWQ/rEPNDXZGMGNM6XmOc9gBoYO06T8MtBQ==;
+	h=Message-ID:Date:Subject:To:From; t=1798654612; bh=giloIw2tHAfMx1BtpMTwN7b
+	Hh5Q48QnB7Bt9vz1rUOQ=; b=T7hI++tDACLkpMQ4rjpAecT7pl7kXch0+ZDeGBNdfA/gPcmm5I
+	UlOw6uZtsNbswrLfVQwerwMDjhPUVsVQmI+yaMls1Y1s8Vgp4TEk/ZFuHI16wRpVdbb628Kc2cV
+	Et96n+R9Rl8mYxbHzQPowbnpai6tKIeLpakH6pbahFtmu26K/GzzvkMZPV8Fhkm55J+HaaPeooW
+	4UHz05kvVu8XPuLMd9UG/kOcdUvKZkRJbi29BjB9AtMcSUUFXRsHhYASaa5oBpFbDNWDYYNGMLt
+	WKBAyrOomszH8jDpwGNT1Y3areZdhR/J2eFkDjxiW3eLp2YhjWaHBcl3PPr/gmSQIZQ==;
 From: Bongjin Jeong <raum.jeong@ucgroup.io>
 To: Alexis Czezar Torreno <alexisczezar.torreno@analog.com>,
 	Liam Girdwood <lgirdwood@gmail.com>,
@@ -55,9 +55,9 @@ To: Alexis Czezar Torreno <alexisczezar.torreno@analog.com>,
 	Bartosz Golaszewski <brgl@kernel.org>
 Cc: linux-kernel@vger.kernel.org,
 	linux-gpio@vger.kernel.org
-Subject: [PATCH v2 6/7] regulator: bd9576: Fix double put of the VOUT1 enable GPIO
-Date: Thu, 31 Dec 2026 03:16:10 +0900
-Message-ID: <20261230181612.669-7-raum.jeong@ucgroup.io>
+Subject: [PATCH v2 7/7] regulator: bd71815: Fix double put of the LDO4 enable GPIO
+Date: Thu, 31 Dec 2026 03:16:11 +0900
+Message-ID: <20261230181612.669-8-raum.jeong@ucgroup.io>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261230181612.669-1-raum.jeong@ucgroup.io>
 References: <20261230181612.669-1-raum.jeong@ucgroup.io>
@@ -72,27 +72,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The driver gets the VOUT1 enable GPIO with devm_fwnode_gpiod_get() and
-hands it to the regulator core in config.ena_gpiod. The core takes over
-the descriptor and puts it when the regulator is unregistered, and
-devres then puts it a second time. Each unbind drops one reference too
-many on the GPIO device.
+The driver gets the LDO4 enable GPIO with
+devm_fwnode_gpiod_get_optional() and hands it to the regulator core in
+config.ena_gpiod. The core takes over the descriptor and puts it when
+the regulator is unregistered, and devres then puts it a second time.
+Each unbind drops one reference too many on the GPIO device.
 
 With the GPIO on a gpio-sim chip, KASAN reports the freed device after
 a few unbind/bind cycles:
 
-  BUG: KASAN: slab-use-after-free in __device_links_no_driver+0x182/0x279
+  BUG: KASAN: slab-use-after-free in gpio_device_get_desc+0x4a/0xb5
 
-Get the GPIO without devm instead. If probe fails before the regulators
-are registered, the descriptor is put when probe returns. From the call
-of devm_regulator_register() for VOUT1 on, the regulator core puts it,
-also when the registration fails. The GPIO is requested at the same
-point of probe as before.
+Get the GPIO without devm instead. If probe fails before LDO4 is
+registered, the descriptor is put when probe returns. From the call of
+devm_regulator_register() for LDO4 on, the regulator core puts it, also
+when the registration fails. The GPIO is requested at the same point of
+probe as before.
 
-Reproduced and tested on User Mode Linux with an emulated BD9576, not on
-hardware.
+Reproduced and tested on User Mode Linux with an emulated BD71815, not
+on hardware.
 
-Fixes: b014e9fae7e7 ("regulator: Support ROHM BD9576MUF and BD9573MUF")
+Fixes: 1aad39001e85 ("regulator: Support ROHM BD71815 regulators")
 Signed-off-by: Bongjin Jeong <raum.jeong@ucgroup.io>
 ---
 
@@ -101,79 +101,77 @@ Notes:
     - Do not add a caller of devm_gpiod_unhinge(), which is deprecated. Get
       the GPIO without devm and hold it with __free(gpiod_put) until it is
       handed to the regulator core.
-    - Also tested: registration of VOUT1 failing. The error returns between
-      getting the GPIO and registering VOUT1 cannot be reached from a
-      devicetree and were not run.
+    - Also tested: probe failing before LDO4 is registered, registration of
+      LDO4 failing, and no rohm,vsel-gpios.
 
- drivers/regulator/bd9576-regulator.c | 24 ++++++++++++++----------
- 1 file changed, 14 insertions(+), 10 deletions(-)
+ drivers/regulator/bd71815-regulator.c | 32 ++++++++++++++++++---------
+ 1 file changed, 22 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/regulator/bd9576-regulator.c b/drivers/regulator/bd9576-regulator.c
-index fcdaaa56e..3e39706d3 100644
---- a/drivers/regulator/bd9576-regulator.c
-+++ b/drivers/regulator/bd9576-regulator.c
-@@ -2,6 +2,7 @@
- // Copyright (C) 2020 ROHM Semiconductors
- // ROHM BD9576MUF/BD9573MUF regulator driver
+diff --git a/drivers/regulator/bd71815-regulator.c b/drivers/regulator/bd71815-regulator.c
+index 4c2b20d1b..24f10123c 100644
+--- a/drivers/regulator/bd71815-regulator.c
++++ b/drivers/regulator/bd71815-regulator.c
+@@ -8,6 +8,7 @@
+ // Partially rewritten at 2021 by
+ // Matti Vaittinen <matti.vaitinen@fi.rohmeurope.com>
  
 +#include <linux/cleanup.h>
- #include <linux/err.h>
- #include <linux/gpio/consumer.h>
- #include <linux/interrupt.h>
-@@ -902,6 +903,7 @@ static int bd957x_probe(struct platform_device *pdev)
+ #include <linux/kernel.h>
+ #include <linux/module.h>
+ #include <linux/init.h>
+@@ -562,7 +563,6 @@ static int bd7181x_probe(struct platform_device *pdev)
+ {
+ 	struct regulator_config config = {};
+ 	int i, ret;
+-	struct gpio_desc *ldo4_en;
  	struct regmap *regmap;
- 	struct bd957x_data *ic_data;
- 	struct regulator_config config = { 0 };
-+	struct gpio_desc *en __free(gpiod_put) = NULL;
- 	/* All regulators are related to UVD and thermal IRQs... */
- 	struct regulator_dev *rdevs[BD9576_NUM_REGULATORS];
- 	/* ...But VoutS1 is not flagged by OVD IRQ */
-@@ -943,16 +945,17 @@ static int bd957x_probe(struct platform_device *pdev)
- 	vout_mode = device_property_read_bool(pdev->dev.parent,
- 					      "rohm,vout1-en-low");
- 	if (vout_mode) {
--		struct gpio_desc *en;
--
- 		dev_dbg(&pdev->dev, "GPIO controlled mode\n");
  
- 		/* VOUT1 enable state judged by VOUT1_EN pin */
--		/* See if we have GPIO defined */
--		en = devm_fwnode_gpiod_get(&pdev->dev,
--					   dev_fwnode(pdev->dev.parent),
--					   "rohm,vout1-en", GPIOD_OUT_LOW,
--					   "vout1-en");
-+		/*
-+		 * See if we have GPIO defined. Not devm: the regulator core
-+		 * takes over the descriptor when VOUT1 is registered. Until
-+		 * then it is put when probe returns.
-+		 */
-+		en = fwnode_gpiod_get_index(dev_fwnode(pdev->dev.parent),
-+					    "rohm,vout1-en", 0, GPIOD_OUT_LOW,
-+					    "vout1-en");
- 
- 		/* VOUT1_OPS gpio ctrl */
- 		/*
-@@ -970,9 +973,7 @@ static int bd957x_probe(struct platform_device *pdev)
- 		 * vout1-en-gpios is not is likely to be a misconfiguration.
- 		 * So let's just err out for now.
- 		 */
--		if (!IS_ERR(en))
--			config.ena_gpiod = en;
--		else
-+		if (IS_ERR(en))
- 			return dev_err_probe(&pdev->dev, PTR_ERR(en),
- 					"Failed to get VOUT1 control GPIO\n");
+ 	regmap = dev_get_regmap(pdev->dev.parent, NULL);
+@@ -571,12 +571,19 @@ static int bd7181x_probe(struct platform_device *pdev)
+ 		return -ENODEV;
  	}
-@@ -1028,6 +1029,9 @@ static int bd957x_probe(struct platform_device *pdev)
- 	config.regmap = regmap;
- 	config.driver_data = ic_data;
  
-+	/* From here the regulator core puts the GPIO, also on failure. */
-+	config.ena_gpiod = no_free_ptr(en);
-+
- 	for (i = 0; i < num_reg_data; i++) {
+-	ldo4_en = devm_fwnode_gpiod_get_optional(&pdev->dev,
+-						 dev_fwnode(pdev->dev.parent),
+-						 "rohm,vsel", GPIOD_ASIS,
+-						 "ldo4-en");
+-	if (IS_ERR(ldo4_en))
+-		return PTR_ERR(ldo4_en);
++	/*
++	 * Not devm: the regulator core takes over the descriptor when LDO4
++	 * is registered. Until then it is put when probe returns.
++	 */
++	struct gpio_desc *ldo4_en __free(gpiod_put) =
++		fwnode_gpiod_get_index(dev_fwnode(pdev->dev.parent),
++				       "rohm,vsel", 0, GPIOD_ASIS, "ldo4-en");
++	if (IS_ERR(ldo4_en)) {
++		if (PTR_ERR(ldo4_en) != -ENOENT)
++			return PTR_ERR(ldo4_en);
++		/* The GPIO is optional. */
++		ldo4_en = NULL;
++	}
  
- 		struct bd957x_regulator_data *r = &ic_data->regulator_data[i];
+ 	/* Disable to go to ship-mode */
+ 	ret = regmap_update_bits(regmap, BD71815_REG_PWRCTRL, RESTARTEN, 0);
+@@ -592,10 +599,15 @@ static int bd7181x_probe(struct platform_device *pdev)
+ 
+ 		desc = &bd71815_regulators[i].desc;
+ 
+-		if (i == BD71815_LDO4)
+-			config.ena_gpiod = ldo4_en;
+-		else
++		if (i == BD71815_LDO4) {
++			/*
++			 * From here the regulator core puts the GPIO, also
++			 * on failure.
++			 */
++			config.ena_gpiod = no_free_ptr(ldo4_en);
++		} else {
+ 			config.ena_gpiod = NULL;
++		}
+ 
+ 		rdev = devm_regulator_register(&pdev->dev, desc, &config);
+ 		if (IS_ERR(rdev))
 -- 
 2.43.0
 
