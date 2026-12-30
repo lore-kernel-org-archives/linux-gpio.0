@@ -1,78 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798658810;
-	b=3KKJaVfE1+J+MCpJeR46jMD5OkN1i5e1BfApTGBc4IhIKcARRAzcK0SzVBD7ZSoydPp6
-	 UqAqTE1AT8QECH2E32PCxuHluAGWC2k3jvgpeFkljOMQ4japD11hmrcJJ7y7gVx31aypx
-	 EWmLzjOLGnkViogHTYonOuT8L8hoWjMbtUtXyYzuPL339CAwPCZ0b2TZFTArDmoZUfY9F
-	 c48R57wwDa2nRzdr5/SQGs5dHlG0GK42to7+4QfFtwQPXrKFVkrUBc5FDjl3v8e8dRC8G
-	 mtLoMMGlIDRASze6Q1MTkV9FabLupZkAVW7xtVLtspUAHNhdYD7ibJZPxiGengAR2Ig==
+	t=1798659674;
+	b=hbzWa9BD2VMPRnheym7GUa8AdWLMZ10ifVtK8vRhGEaWlVVF2vr6QkVYXAEeaW6swekh
+	 r8H00v34ED7wOlTn9y4vtAO6yfCGvtSTjJBDaVfV+m76sGlQzvhVVSFeot9TQxb52zUb2
+	 g9XjjovJf141yXgexNMDBbydtL+YzMd6z8nMvypHis3CYyB/VdovO4nfwUww1NfX2o0Ca
+	 lP/6GyHrUmfnM15Ee3bfiQeGLfzBLirKhyP1oo9mM5AiX28JalI4FKKlRaqqk0qDSaDAS
+	 T2/ZU2gMn/pmhgPr7F0j4rAlAa8z/IP0l1QIVAMNjIM8f4wF5hEnEtLfRRFCg1E8HKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798658810;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=He978OKnvVjBn+s/i+E3C+d7iSHfUMYWbGLDBc3QTqA=;
-	b=hANbzJy2VYZM1e3X++Yq+xIo1fiPme8gmLlEBjtZEqNjsYeoAYohPqWtvip1Ta1E9WX9
-	 B5KaPLWDxxDJkEF+OiAKG0hH46fEXnSPoGdSv08ftsxPGhM1ZDRM5RJa7afDhoANoK4BG
-	 BwDVJOYLtKwjBQJsKF0cbCkepK5eht3tMk7uUYl1dB9DTD9+8ETQkwOQ8cRyoalsQXgo9
-	 tpljt7B4Oco0Kvh8E1tkcl/9gTZWbDN5l3OrrKNMkKp3SfKW0h5Hp65okVxAFJvkCC+cU
-	 jBJRSgteZxpgwsS6DQcLD0yKtUh9UFniFUXUuEk6cwZvAbrMQczevvmiOo0MuA3R2fA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798659674;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=rJr2YaztvUWnvMHTyl/mTx3035oOCWTz0NyqzLPwO6o=;
+	b=hRnN37qCogOERIhNvrHQy2CllPMXjLOBXm8/pkhCY7icdlH4r9LE3CGgpiC5K7c1dMMo
+	 mciv4hjWsOQv3Xf1Vo7tQdNkLbhoHpZyBv43nGVBnjf+z1SXb6cDFvJhJHURh1eQH9rz7
+	 Klwju5Z2fUy7HyoW34E5drqxnqjwJydRKTvoPv+2k3zP9QGQBD3p7IcGoxcuVTMhFTyB6
+	 VFXDTz7j2aqNuzm8k5BXtc36+pJtBfNIncRwf/3mVX7iogzjsaT2WXg/iqxn32hhELaor
+	 sphE3FJLxcbFlJ/x7PyXY8ZTTiXxLHP9Z1R/y3Bh3agJAfFVT6n5GvjFzeZILl1KR9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jf5LlYdN;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a3mdifAj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B125A606A683;
-	Wed, 30 Dec 2026 19:26:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B125A606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AEA4606A31F;
+	Wed, 30 Dec 2026 19:41:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jf5LlYdN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798658810; x=1830194810;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=He978OKnvVjBn+s/i+E3C+d7iSHfUMYWbGLDBc3QTqA=;
-  b=Jf5LlYdNtq/N4A+55V4zpLEIJCghfvVcMk/gAZOQQWbP5N/J2TWpkzJn
-   2nWofH0YluqxlcsLVzd4WWxyv46TpyNP+FbbQ1WctdkYO9uKkcuwwmIy3
-   lGnZyGZcVqt5RPwBFGMtg3BXksGkgXTkQSyRRC3zI/inj4bXN84P6qX5L
-   vpQOaIDcfTwQWjMxUba1N7Yn2Xz1Q/l5TY7x93uCKhOpA8HZsMfLFIhaj
-   zqOU8YMOewaidaoGUvBlmMJ1wFXiULb5hKG3mozr99yS57FHk4VRWsMdx
-   +p8Y0xvR2zVYlihJBLEpdpQid9uV1plxZNg/ukn68qKHk9OvJmTnT0mLe
-   A==;
-X-CSE-ConnectionGUID: MoXXkp9SQUmOe7SpI7DClA==
-X-CSE-MsgGUID: JmKerrIpRxaKa8iOj0bdnw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7723721"
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7723721"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 11:26:49 -0800
-X-CSE-ConnectionGUID: oG1qt6wbTDCd/GjN7vk4Bw==
-X-CSE-MsgGUID: yl0O9ngNRaSyz6dxE6/X1A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="20719839"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.244.114])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 11:26:47 -0800
-Date: Wed, 30 Dec 2026 21:26:44 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>, linux-gpio@vger.kernel.org,
-	Kent Gibson <warthog618@gmail.com>, stable@vger.kernel.org
-Subject: Re: [PATCH] gpiolib: set desc->gdev before the device is added to
- gpio_devices
-Message-ID: <azVa9J9Dq1hKBND1@ashevche-desk.local>
-References: <20261228165332.448997-1-sashal@kernel.org>
- <azN4qaUddhx-5WD0@ashevche-desk.local>
- <20261230001116.1580350-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a3mdifAj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 433DA1F000DB;
+	Wed, 30 Dec 2026 19:41:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798659674;
+	bh=rJr2YaztvUWnvMHTyl/mTx3035oOCWTz0NyqzLPwO6o=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=a3mdifAj9Q/EmJM03EEB6seEkIZzi/R8WcsKmiR1Kl0vdEQULQi13yOK7wLpweP3B
+	 iTKLk/j+eRkWezLsl8L9xf0DeVw4u95J/fW9NGDQhV3420eeMacSK5PyFsQR8dPaH6
+	 /AuAqBetXF6MwwYMDLUnxvNdr3dUD3Gzz5NJM63qZQSXoWoPizofVXT6p1evYFBpv/
+	 CzgjZDSi6Wyv0iOgLGqBMwfOe0FIKSRoSpPgpDMwoC/MImHY/3AsY/Hxr05u+I14j1
+	 +xCRn2jv+wbXSwJrqs48NRKIepf9bAk2MA0ZeCaHA+art/MJiynSqq88Yhg8QmyqBk
+	 586a/QZHpJ/RA==
+Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
+	by mailfauth.ams.internal (Postfix) with ESMTP id BDCBC198003A;
+	Wed, 30 Dec 2026 14:41:10 -0500 (EST)
+Received: from ams-frontend-01 ([10.64.2.36])
+  by ams-compute-01.internal (MEProxy); Wed, 30 Dec 2026 14:41:10 -0500
+X-ME-Sender: <xms:Vl41axWFSdXLr8FQuW-HZM0LJS2W2PRG0KSJ0UO3qonTY8bPBCeqNg>
+    <xme:Vl41a9IxctEKNqzmkaWPU6ufH2yIHdfCIw7uKtKQP02BXt5xaAlLlZcl7p_hAeify
+    DztniNLUjnZJj_VoJUohr_8m-E-a_Bmlxxpql-V733q6EwVh_ucGfVp>
+X-ME-Received: <xmr:Vl41a0osyQQtHRFEfDpSuVFY78dgiGcqXcyWJBci2RuqEIDTanXcmk6dO4ICackG0uw>
+X-ME-Proxy-Cause: dmFkZTEo+FDubNu8a9+HvIERA1wLU0ZMqpO/pV4xpvcLqNAj7r4fHpRCuJmkIzrGKvIpMK
+    HEl9FicqrpgtT5bot8bQDslVxiy9bYiSnwf9fA+3G81ImT5sS0aZqcwCTrkguJ0Pjwyx+3
+    Kr2DqTmUkKVYlUmDaSqrrGi0T/q7bQ33GW5wNcBfb4s1wyd/Ww3vFTSVw8g5FHW/e6iUek
+    uLeiRWhpiUEquCJAMJJd/oWKPr9YhlF72MunLwNbTlEuc6TCPXVxOy5c7N+7scWlGORNzM
+    NF2HIpnzet4isQIy9MHfjyd54ScVryr6iVOOtZ97vlomuqEHPUf5RemPaQqqJAm7K4axRb
+    Zs9tD6sQ03sJPAZ967E8BgLyST0QNeNoiQo5OSfB6987/K9rthDn83qb8FlkYU7D5Z6PUU
+    U+01RVjfxn5vNvlXorxxWwdmy1vUx1QcCcFui3a+3yU7//DsRT0r8EDNqlWfLOSCQUxT+J
+    AyJS74MU06NLR8MuSOXjEd/mx9njyGfvDURt3R4Tma2zzfi3t5NJYUdJEq+bH9tq1sN8T0
+    ysKWm2rjVxUFF1RwDmSfGfeTx7GO5JFCj5gMuVHyhf60aT1MfsEtBbuE+hKb+6Rr8cCLsN
+    S4ynWwOcEZfW4j1y2nn0mV4Sumymbz6Vbxd6Y6pmgyHgmy+1BGzGfU1OSNoA
+X-ME-Proxy: <xmx:Vl41a8uafheKiZC8zS4YmUNvQOh92xzlifbPzoOIgsBw1lHkYVi3qA>
+    <xmx:Vl41a3VQ8_UtDN2FCbg5PuxfjziBA2gWFuk4-4aL3VTp9Mw3MLtqow>
+    <xmx:Vl41aw3Uk6AbR69X6YDohBJO9_DFzexjJ7SEPg2BRuFAJ-mgw_ZxgA>
+    <xmx:Vl41awdVg4zO8iZeecM1R-Qo2QECnx9sQvneE_IZVuHF9U3UHVQKvA>
+    <xmx:Vl41a1WA5xmbqVwyDtLhEto_LJ9ZYO71EPG22iMVcu7ZXGstx_Njr6dK>
+Feedback-ID: i78584a88:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 30 Dec 2026 14:41:04 -0500 (EST)
+Message-ID: <859eeef0-7818-4ff2-aa54-27940858897a@kernel.org>
+Date: Wed, 30 Dec 2026 20:41:03 +0100
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -82,32 +79,43 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261230001116.1580350-1-sashal@kernel.org>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 00/10] driver core: Follow-up fixes for driver_override
+To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+Cc: gregkh@linuxfoundation.org, rafael@kernel.org, johan@kernel.org,
+ corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+ broonie@kernel.org, geert+renesas@glider.be, linusw@kernel.org,
+ brgl@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com,
+ alison.schofield@intel.com, iweiny@kernel.org, mst@redhat.com,
+ jasowangio@gmail.com, eperezma@redhat.com, xuanzhuo@linux.alibaba.com,
+ jgross@suse.com, sstabellini@kernel.org, oleksandr_tyshchenko@epam.com,
+ baohua@kernel.org, xiaqinxin@huawei.com, m.szyprowski@samsung.com,
+ robin.murphy@arm.com, driver-core@lists.linux.dev,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-spi@vger.kernel.org, linux-gpio@vger.kernel.org,
+ nvdimm@lists.linux.dev, kvm@vger.kernel.org, virtualization@lists.linux.dev,
+ netdev@vger.kernel.org, xen-devel@lists.xenproject.org, iommu@lists.linux.dev
+References: <20261220231616.2142382-1-dakr@kernel.org>
+ <DNVV9X7WZIU1.4SYI66MRLLBG@kernel.org> <azGentFhSLAJfC2u@monoceros>
+From: Danilo Krummrich <dakr@kernel.org>
+Content-Language: en-US
+In-Reply-To: <azGentFhSLAJfC2u@monoceros>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 29, 2026 at 07:11:16PM -0500, Sasha Levin wrote:
-> On Tue, Dec 29, 2026 at 11:08:57AM +0200, Andy Shevchenko wrote:
-> >On Mon, Dec 28, 2026 at 11:53:32AM -0500, Sasha Levin wrote:
-> >> Fixes: fa17f749ee5b ("gpiolib: unify two loops initializing GPIO descriptors")
-> >
-> >It seems to me that the code is plain revert of the above. Can we make it clear?
-> 
-> It's not quite a revert. The loop which that commit removed ran right after the
-> device was added to gpio_devices, so putting it back there would still leave a
-> small window where desc->gdev is NULL. The new loop runs before the device is
-> added.
-> 
-> The window came with e348544f7994 ("gpio: protect the list of GPIO devices with
-> SRCU"), and fa17f749ee5b ("gpiolib: unify two loops initializing GPIO
-> descriptors") made it longer. I can spell that out in the commit message.
+On 12/28/26 12:28 AM, Uwe Kleine-König wrote:
+> I didn't review the individual drivers in detail, but on a quick glance
+> they all seem reasonable. I wonder how you found those.
 
-Ah, okay, please add a couple of words, indeed.
+Thanks for taking a look!
 
--- 
-With Best Regards,
-Andy Shevchenko
+I found the SPI one while preparing the PR summary. When I wrote "preserve
+overrides for spidev", I remembered SPI's new_device() sysfs interface, got
+curious, looked it up and found the issue.
 
+For the others, I mostly dug through the git history and documentation (e.g.
+Documentation/ABI/testing/sysfs-bus-vdpa is very explicit about how
+driver_override is used for this bus) and then asked my clanker to look for
+similar cases.
 
+> Acked-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
