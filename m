@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=49.128.194.67
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798645136;
-	b=oggFgiwded3ea9SCLmbpa/8XXswx2ctOk/SfCWZ+Yc0d1R2NlRV+hPoqQ6gfqu5C8dhc
-	 6dW1G8oTd1RaSjo+5n/umUU0JGyPbO17Ru3KQTqxJTQXxLph380U5iBIxHXUSsCyx4iFV
-	 dqaQD3fpx9KsjIYtbkktjI2Ihv3CHP8s4GWcpavIgT2qPXE9ZAwtTleIqJulfk7ImaJBF
-	 Yg+S1FP6pJ6NbKOdRRVZCBK7EWBMjsPxWbyScHUI/sT6bQGYex0MG1N5AZCTDoNBIyfoH
-	 LSpUarGvBhybktMack2yPN+KczkHCA3kxVuvYDtgotNRg6fRH1EAuPgzq6nsLYsD+YA==
+	t=1798645137;
+	b=T5OfV6qawY/YjwIMWsXWvPgVqU8VYDISud6wQWogT2o+OwNjEqkenQoaJ7d5h9gHo/N/
+	 ry8SDGKrOVyotOveGNASgfF96lsLj0JqMkmwcryICNthIQr9fgPir2Gr7AtGZWOsbVOiq
+	 +EOXyg+dDonyP7KTnJ9+9mcIEIsDATZel9zgpxA1gmHOPL2xI8xPPII6l1yBsHtYFwcmh
+	 JQeVxzlZTG6RL4hfpXFAMeChSA0NjqrFEkYwNTBnzHfj3WG2IyDvTd/RwZglHP//haGu1
+	 ZVLQYza5KcI/dDgJ1/sjYZOT9mBsGgPw0Fu92y42a05cGUNkTktZX2vLqupzfUbVB+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798645136;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798645137;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=uUZjuu+44Yo0uR/aqcITWwLxOBTRI2WmaOK8C35hX/g=;
-	b=3aTkPtYWVBAdSmJKWZqxAAHc43krwoTDIVCNva2ZbuJNRewyVMiV+c0ORynMoAqPQ8sM
-	 l8UK3fHpBYAArilfK1AnZNe+wAlcxrvREmRUmb9InGxuegb5Dq1izMGNAAezRLPHdFYEu
-	 VsDsy3If2zBZKtw7V+5/aqtvS5tEeJf3C8s0moGUCUUKt3wrxpgyBpoR8LKLUDB7dpX2M
-	 cy8K74GN1z3X+wyXbWbuR8drCaMO40/UKCpER1bkz4IDO4qzqPiktRTDMkzEO4lY1pUB4
-	 mNMrhncSBYFSSE/JvNFkvmlx10f3G4qNFOoJEoilsFG4VjHO/7tNyWruqzjGQQf7JwA==
+	bh=hrDMevwoBr/kV0nhPaa+4s3FB2DpPjyBNrzPuVjdMnE=;
+	b=hPXyJCvvegPklAT73ewCPWIn7SyIUCIgpBeA0TMlflQ2mbNDZvFfHYApJpI36gYC4+wN
+	 bc38p9GlYkuo3xbuX9A5vuCfmVyRUOKAhq4f8jagi13OaH6/RALbKQH9JgtFK7OF5nQ4X
+	 7e7506JAK65sZtSWtWHLzkG3qa/qzNeQ3E9tnQDw5TcYenlM/9i2kPDFA5ReVo6k5y1cR
+	 eyUB6Y3mnJTZDVCFIRCf2l1lRL6n/M1hZNoJLe5oxO/Dnib4lHz1xYCHVQw7J9DgUEbIR
+	 SydUwOU/XXWFDhx0aDOVM5socQF61EJmdpz2MnR+2550FJKRj2QptVuA4MfDA40NaEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ucgroup.io;
 	spf=pass smtp.mailfrom=ucgroup.io;
-	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=ed25519-sha256 header.s=v1-ed25519-20260727 header.b=TIWibJJT;
-	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=rsa-sha256 header.s=v1-rsa-20260727 header.b=Ybjkdxut;
+	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=ed25519-sha256 header.s=v1-ed25519-20260727 header.b=dPxWXE0l;
+	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=rsa-sha256 header.s=v1-rsa-20260727 header.b=DzGf4LbG;
 	arc=none smtp.remote-ip=49.128.194.67
 Received: from starwalt.ucgroup.io (starwalt.ucgroup.io [49.128.194.67])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD62C606A688;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B582606A698;
 	Wed, 30 Dec 2026 15:38:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD62C606A688
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B582606A698
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ucgroup.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ucgroup.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=ed25519-sha256 header.s=v1-ed25519-20260727 header.b=TIWibJJT;
-	dkim=pass (2048-bit key) header.d=ucgroup.io header.i=@ucgroup.io header.a=rsa-sha256 header.s=v1-rsa-20260727 header.b=Ybjkdxut
+	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=ed25519-sha256 header.s=v1-ed25519-20260727 header.b=dPxWXE0l;
+	dkim=pass (2048-bit key) header.d=ucgroup.io header.i=@ucgroup.io header.a=rsa-sha256 header.s=v1-rsa-20260727 header.b=DzGf4LbG
 DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20260727; d=ucgroup.io; c=relaxed/relaxed; r=y;
-	h=Message-ID:Date:Subject:To:From; t=1798645125; bh=uUZjuu+44Yo0uR/aqcITWwL
-	xOBTRI2WmaOK8C35hX/g=; b=TIWibJJTQ2uRpCQuUzhSR/LUcCXM8ixwbBZXVHe68xtMk9omEb
-	dGj8zPAfhuohuiCtu+/9zZpNWt9qBgNxScBQ==;
+	h=Message-ID:Date:Subject:To:From; t=1798645129; bh=hrDMevwoBr/kV0nhPaa+4s3
+	FB2DpPjyBNrzPuVjdMnE=; b=dPxWXE0lyUekwQG57L1x0t3W8V/+y1/eP1yRAbDtcn1BmGiVfQ
+	v0PQKr3ATdabmiQNtMrCzpzUjkxp65u6JOAg==;
 DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20260727; d=ucgroup.io; c=relaxed/relaxed; r=y;
-	h=Message-ID:Date:Subject:To:From; t=1798645125; bh=uUZjuu+44Yo0uR/aqcITWwL
-	xOBTRI2WmaOK8C35hX/g=; b=YbjkdxutdO03kbvBKQzCITWMDzCFAFlHPOluz599n9BUzKViVu
-	oibeqco/0Hr8IRvA+dyG+kjDcZ2fyTGlB4ped2FWww1cTJWQb19W6ROieaFiX2BSJPOtTZbtw05
-	XdaruIA3UnP4oubeG3vyLSmb3MPm5JY9TPbmg/aUTG0YsKgA2ikResuolaiZDtP4SbMnIK4ZwaU
-	K0guz57S+J7MDA4y3HPjRnTxcVOjGBS60nG96qkBEeFTDMUtaBUA2pKZIBgh/0d55w6jHwG/GNY
-	CqOUYvBz3ol7LtHzHG4FgHGlyaoV+NiLShl7bifrJ4yCPlGWTtDC55DwoAi4Nok74Xw==;
+	h=Message-ID:Date:Subject:To:From; t=1798645129; bh=hrDMevwoBr/kV0nhPaa+4s3
+	FB2DpPjyBNrzPuVjdMnE=; b=DzGf4LbGj+pKfjFV1fte3V2CmDy73Sy9N8JL7z7Tq0O3LeEe2D
+	V374zRTOkXXnCI2QckFiwgHK9wtmTeX+EF8TzjHy1ZDgl0F2s2Y2JAE5HWGAnuduoWjtgp8AAFq
+	z0Ak6mhYRLXf6v/ceRQzHcsdB6z+cGWMQ/lSb4TdIoCQL+ZNQGstYKPPdNlzhX9ZU5rNbD5UxIc
+	hoJuye67ZIGNfHk54QGhx5eVzdM6aaKdmWw5S68sOrMAJR6y3fYlt5oAdjMzswQhxto+2BevCRa
+	I1D9pKBzxTk6nTojLQtlXAzYQdfp5y1ZWqfrxVDgsIwicwrY7fKdpF1WSzUxRKGzTOw==;
 From: Bongjin Jeong <raum.jeong@ucgroup.io>
 To: Alexis Czezar Torreno <alexisczezar.torreno@analog.com>,
 	Liam Girdwood <lgirdwood@gmail.com>,
@@ -55,9 +55,9 @@ To: Alexis Czezar Torreno <alexisczezar.torreno@analog.com>,
 	Bartosz Golaszewski <brgl@kernel.org>
 Cc: linux-kernel@vger.kernel.org,
 	linux-gpio@vger.kernel.org
-Subject: [PATCH 1/6] regulator: adp5055: Fix double put of the enable GPIOs
-Date: Thu, 31 Dec 2026 00:38:13 +0900
-Message-ID: <20261230153818.1779-2-raum.jeong@ucgroup.io>
+Subject: [PATCH 4/6] regulator: tps65185: Fix double put of the vcom-ctrl GPIO
+Date: Thu, 31 Dec 2026 00:38:16 +0900
+Message-ID: <20261230153818.1779-5-raum.jeong@ucgroup.io>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261230153818.1779-1-raum.jeong@ucgroup.io>
 References: <20261230153818.1779-1-raum.jeong@ucgroup.io>
@@ -72,53 +72,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-adp5055_of_parse_cb() gets the enable GPIO of an output with
-devm_fwnode_gpiod_get() and hands it to the regulator core in
-config->ena_gpiod. The core takes over the descriptor and puts it when
-the output is unregistered, and devres then puts it a second time. Each
-unbind drops one reference too many on the GPIO device for every output
-that has enable-gpios.
+The driver gets the vcom-ctrl GPIO with devm_gpiod_get_optional() and
+hands it to the regulator core in config.ena_gpiod. The core takes over
+the descriptor and puts it when the regulator is unregistered, and
+devres then puts it a second time. Each unbind drops one reference too
+many on the GPIO device.
 
-With the GPIOs on a gpio-sim chip, KASAN reports the freed device after
+With the GPIO on a gpio-sim chip, KASAN reports the freed device after
 a few unbind/bind cycles:
 
-  BUG: KASAN: slab-use-after-free in gpiod_free_commit+0xa6/0x2c0
-  refcount_t: underflow; use-after-free.
+  BUG: KASAN: slab-use-after-free in __device_links_no_driver+0x182/0x279
 
-Get the GPIO without devm, as the other drivers that set ena_gpiod from
-their of_parse_cb do.
+Take the descriptor out of devres before it is handed over.
 
-Reproduced and tested on User Mode Linux with an emulated ADP5055, not
+Reproduced and tested on User Mode Linux with an emulated TPS65185, not
 on hardware.
 
-Fixes: 147b2a96f24e ("regulator: adp5055: Add driver for adp5055")
+Fixes: b0fc1e770194 ("regulator: Add TPS65185 driver")
 Signed-off-by: Bongjin Jeong <raum.jeong@ucgroup.io>
 ---
- drivers/regulator/adp5055-regulator.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ drivers/regulator/tps65185.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/regulator/adp5055-regulator.c b/drivers/regulator/adp5055-regulator.c
-index cb7314d57..2f3036255 100644
---- a/drivers/regulator/adp5055-regulator.c
-+++ b/drivers/regulator/adp5055-regulator.c
-@@ -205,9 +205,14 @@ static int adp5055_of_parse_cb(struct device_node *np,
- 	id = desc->id;
+diff --git a/drivers/regulator/tps65185.c b/drivers/regulator/tps65185.c
+index 33728e764..af0bfe8a8 100644
+--- a/drivers/regulator/tps65185.c
++++ b/drivers/regulator/tps65185.c
+@@ -421,6 +421,11 @@ static int tps65185_probe(struct i2c_client *client)
+ 					     regulators[i].name);
+ 	}
  
- 	if (of_property_read_bool(np, "enable-gpios")) {
--		adp5055->en_gpiod[id] = devm_fwnode_gpiod_get(config->dev,
--						of_fwnode_handle(np), "enable",
--						GPIOD_OUT_LOW, "enable");
-+		/*
-+		 * Do not use devm_* here: the regulator core takes over the
-+		 * lifecycle management of the GPIO descriptor.
-+		 */
-+		adp5055->en_gpiod[id] = fwnode_gpiod_get_index(of_fwnode_handle(np),
-+							       "enable", 0,
-+							       GPIOD_OUT_LOW,
-+							       "enable");
- 		if (IS_ERR(adp5055->en_gpiod[id]))
- 			return dev_err_probe(config->dev, PTR_ERR(adp5055->en_gpiod[id]),
- 					"Failed to get enable GPIO\n");
++	/*
++	 * The regulator core takes over the lifecycle management of the
++	 * GPIO descriptor, so take it out of devres.
++	 */
++	devm_gpiod_unhinge(&client->dev, data->vcom_ctrl_gpio);
+ 	config.ena_gpiod = data->vcom_ctrl_gpio;
+ 	rdev = devm_regulator_register(&client->dev, &vcom_regulator_desc, &config);
+ 	if (IS_ERR(rdev))
 -- 
 2.43.0
 
