@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798655654;
-	b=vm46BCY3Yv+dWJQe/kNEBBx5GoeM+0FQKdZ5c8muPdvuBJqhLeAlCmmp4MmM4X7CdzVy
-	 Q7mpuYmcMYSvFQuYHnp3ZC12XnfQGUPAsUR1wVmSzRHU4gWQR71IIlhlrkNHI5/zh/6s7
-	 Pn3nrRXt7jYUc4U6/Ka/myUPVmht3mIzpd5ybmU8XVml9soN12pxFzZqbUWYwyplQpA3U
-	 mFN+av34qOkZuV1tJR7LV2VJfitwjTJIB/qqprav33DB5bG5S44m761llT0TZEVQjbcJX
-	 3h77TImLV4l8RXN26/86asp8hyBkkWbhG/LeSguCs4q+aas0y7WMKHBHlQaCYTebZVw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798655654;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=0ihrA5ed7Q/+m8O4SagWAI1NAmO8cnfTZEP5jcYR7xg=;
-	b=hAH9FQgC/7YLQCvsIKB5Ei/Vi/tHWQRIpjSGX3z2wmfhLlHOUvez18+IExtrM7mxZwUl
-	 UXk7XVfl1pkaxjvPIQpW8Zb49qf1xZdLyLmudfQIUAwZsrSEHjiIkNARSYvH95FlIv+W7
-	 FNKe2sNDwGLBCpB+8Pt8CEW83KMh5Uy48zqMb/W4Iygkge/FZWX1E8n9vMCrKLo23mBND
-	 kXBp49yC8jmIGoyTdWWBofQ02h9VhjKaS+/MXbipyOJGyKPt0Sm88bVSH/DIz6gEf4fwu
-	 ltr0+rlkkOeZgnz1PZDSvggk/dK7xGoITqnUJ8uXD457N6cSkWHMAFULd4lvprZLUcA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V5yYPYUg;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798658035;
+	b=LXSNhpwGweSx3FzATLU5IbW6W9+Bc8eSQjrIkj8DxgTDS7uwKcgQDIsmUOYEj2MIyHjL
+	 6n7J2Id/vi3PDIdB1Y5Rlgjq/qB91tvdTgKhKZXrV/QcbC/6y1OrcxhaZL9X6iR/isylc
+	 gRAeGLXM+Vebi+24jxGLEMTpnIiS7xL8QoIpn4xhkZgC+HD+6NG5BsuUs3gOevVco/Mn5
+	 C8BBHHjI8fWVVH9iQEfu8BDwBVRY8oIC5cWoFwoJIr2pRLAjVIFx2vpr161BApznql+iP
+	 HIaFme09d9ipa+Zvgqu26ZgwiOEM64pAS7XGQdVplShgM5nguyHY9Lv04yF9A5FWt+A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798658035;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=lhaJ/h3jrAmO8XnHYdfMPbmIFqyR8B3fKP9f/mkYiY4=;
+	b=e4W4rAQ+WdRKtU3eSr7dwnrVya1kbr2BmejLj1xj+tPaUDrKW6b2ocbhwFpnumjzyG2Z
+	 tsnCUW93qsdOpprt1dZv/FlF4xRg52xgu4BUZfF1bbfbTdzMVydqRBlDe0o+GX2FjCYlj
+	 miNOmFG3aetEsPXWBYMt4VOvYVsbi+Yk4gf5YWyWcsg5m6M9ElixyOFnh9mVB0FJGbr4c
+	 zAg7Itnq40oSaz45V4lmPsJUXliIYhKKr00rPBapkRzydMwu00iREot+ouYEOpaTO8V8o
+	 Hja8AZwR2NYu6Sv1+7fuq90WBHdqDz0cumQbM+zGkZzXzVMpgBgNWD5xMY9zaZXmhSQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Npv7ivcE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 162E3606A31F
-	for <linux-gpio@vger.kernel.org>; Wed, 30 Dec 2026 18:34:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF7E9606A31F;
+	Wed, 30 Dec 2026 19:13:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V5yYPYUg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 931921F00935;
-	Wed, 30 Dec 2026 18:34:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Npv7ivcE
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798658035;
+	b=MH/TrbDCFAVB+k6av7k24pthIdrknZ497hiRm7R5m+G7KTYM4Fp4h/jeCMjVoOtk3w/s
+	 BbxlzuQerdudRbTWoibDx2Mtl+h1mf5weCxM6euWJKAIpiMipHKUHnZl9H/BadAeQSo2i
+	 jYeQLDj3P+zPdM9BeGGuwHmHSMO9DC+D9ZC5AIPrJaxJxS5bjX3giW+FAUH02RWvk0eoR
+	 oUq2aDprp9nc1I7nF0+CRlU2ZatfzPs6YJpzWdhOofz4rPwz2jsYmclCAOgXSnpw2GNb7
+	 nbp7hj1BjyRa4vkGUzzIEMTQS7+pn/478PVoNfDntu/rBZmqQwakVWnIZo9UvQLGFkw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798658035;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=lhaJ/h3jrAmO8XnHYdfMPbmIFqyR8B3fKP9f/mkYiY4=;
+	b=zx3bcCrHBTz7L5ImPRUbGvGvxwQVQzkvUt9WflTLlyusSZTcKt2GmkQrQUI9JFC9V0HX
+	 joYcSc7YJWrYyKlORsRb+Yhd23t+4trzWW2W9WzDLqkwJ59XCtuY+m/Ejs5H3cM35GarX
+	 3eL8X/bmc9ezMS1rHcJZBMtbhL//84KgBDf4NSCCwYpqAzX33vbnXAkhCcD5OmrTGtS9u
+	 I4O5tNUYQzK6zHWAsnAJLprr5BQ9PxCJFui1E/SUVdXL12uJWKncp7DsGXDHY+4NTb4Gh
+	 519y8KzY/JVTJLhj2oHyIslgdHtLuUnwyFFBaYafcOmvyR0fdQrml170kbLIIcFVpyA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1EF0B1F000DA;
+	Wed, 30 Dec 2026 19:13:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798655653;
-	bh=0ihrA5ed7Q/+m8O4SagWAI1NAmO8cnfTZEP5jcYR7xg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=V5yYPYUgddAb8NU5/6YZmB3ZVMYBytPqGCEwA8cJpRoYLZAz6Rj4/Lh90fmyNNHA/
-	 2y4Ytvb536YcpZuQhkQ61uYfCUbisdvAnn9J8apQja7bT1vpqjALutcTOhf4u60fB9
-	 YrrFeiHOEK8Kxt0LK7AsO+Y+26N+ayVz3IycSpbi/rJoS/bWaX+gJZLNUJ1SKZqoFO
-	 8dDjNQOC7t/FdN2gM1vZ6DrygACKeThxbYTLxU//6pEuvcaARQJ2DDcxPbHVvVhG9g
-	 V1m7wcdqLpPxNO78FGBTCXcv7Q/kaAvgIXXoAP434AdGgeELXKF+mY5xxqRat19epx
-	 E/NY7htnQBGbg==
-Message-ID: <sashiko-outbox-293191@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 7/7] regulator: bd71815: Fix double put of the LDO4
- enable GPIO
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Bongjin Jeong" <raum.jeong@ucgroup.io>
-Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261230181612.669-8-raum.jeong@ucgroup.io>
-References: <20261230181612.669-1-raum.jeong@ucgroup.io>
- <20261230181612.669-8-raum.jeong@ucgroup.io>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798658035;
+	bh=lhaJ/h3jrAmO8XnHYdfMPbmIFqyR8B3fKP9f/mkYiY4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Npv7ivcE7NMhuIusbJTWSCjk0WiFTDYBalUlURBehxxhFZ0ZT2hsbX73ERU/3Shri
+	 3n5P3dor8SGTlOQy+YIILvUM7nakX9JzVY61fdxSD01RcfKwg7Oqv7IbSmWSRVLqb8
+	 O4TS99VJYK8FWRp1Us39nOS3ZmGVR3ymJWfM4sr+iaZIs3J0lhqkx6FLgsqq6BHG9u
+	 wnH5HfZ1TVWkEwzqZmNf9SmV9R8A95y71gKQGDWps/oriJDHPF5ECzGmYk1kf/ZBiC
+	 aWXPuI+IW6cWdUcma2q7w4VVt+Cy5odX8TOFuheOayVBDIVjy6ntlXfldlg1juJgu6
+	 HGw1geUdql0qQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7248058C29;
+	Wed, 30 Dec 2026 19:13:54 +0000 (UTC)
+From: Anatoliy Oleinikov via B4 Relay <devnull+admin.wizle.tech@kernel.org>
+Subject: [PATCH v3 0/2] i2c: i2c-gpio: Support buses with shared SDA
+Date: Wed, 30 Dec 2026 18:43:34 +0000
+Message-Id: <20261230-i2c-gpio-shared-sda-v3-0-daf6f996f2c5@wizle.tech>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -61,84 +83,64 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 18:34:13 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIANZQNWsC/42Ouw7CMAxFf6XKjIGEQgsT/4EYnMRtjSBFSSmPq
+ v9OUiYWxGLp+HF8BxHIMwWxywbhqefArYuwmmXCNOhqAraRhVqqjYwFWBmor9xCaNCThWARsNJ
+ WFgq3pshFvLx6qvgxWQ/HD4ebPpHpkiptaAwE2qMzTWq1nmt2iwuyS9OGQ9f65xSql8ny+38vQ
+ UKpcyltvi2tzPd3fp1p3lHUpwC9+kOiYAmF3mCFuEat8EsyjuMb1WVeqywBAAA=
+X-Change-ID: 20261202-i2c-gpio-shared-sda-afbd172a9c74
+To: Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+ Andi Shyti <andi.shyti@kernel.org>, 
+ Markus Stockhausen <markus.stockhausen@gmx.de>, 
+ Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
+ Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>
+Cc: linux-i2c@vger.kernel.org, linux-gpio@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Anatoliy Oleinikov <admin@wizle.tech>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798658032; l=1395;
+ i=admin@wizle.tech; s=20261202; h=from:subject:message-id;
+ bh=PGkNfLgApsxEC8eQZ/bMSwSjw5ENfqMrUSyQpqzxuQw=;
+ b=PN3U4KZuxbx3TLQ8zwt+5KzYlNnch5oASwOtF4ocjn5xGZSja+IopIYQA1iBm5QOTMY9bGpNQ
+ so8JCjh4EGHCSIynA6RQNta6nalVsbBIBLmOTfmJJegXaLnmf3QOthY
+X-Developer-Key: i=admin@wizle.tech; a=ed25519;
+ pk=hbyYTn3b70/Mc+SQK74Eisxf7NdLpEDQYKQqi8345mA=
+X-Endpoint-Received: by B4 Relay for admin@wizle.tech/20261202 with
+ auth_id=1720
+X-Original-From: Anatoliy Oleinikov <admin@wizle.tech>
+Reply-To: admin@wizle.tech
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] regulator: bd7181x_probe() fails to build due to undefined
-  __free(gpiod_put)
-- [Medium] regulator: bd7181x_probe() breaks shared GPIO lookup with
-  NULL consumer
---
+Some Realtek based switches share the data line instead of the clock
+line among the I2C buses of their SFP cages: the Acorid GLS7700-24F8G-4X
+has an SCL per cage and an SDA per four cages. The second patch extends
+the shared SCL support of i2c-gpio to SDA. The first one fixes a race in
+the release of a shared SCL that the second would make more likely.
 
-commit 5a49d7472fa11742faafcd12974f9c07f4f1b81f
-Author: Bongjin Jeong <raum.jeong@ucgroup.io>
+Changes in v3:
+- Friendly resend with no code changes since v2.
+- Collect Bartosz Golaszewski's Reviewed-by on both patches.
+- Rebased and re-verified on current kernel tree.
+- Link to v2: https://patch.msgid.link/20261202-i2c-gpio-shared-sda-v2-0-7b6afaa5ab2a@wizle.tech
 
-regulator: bd71815: Fix double put of the LDO4 enable GPIO
+Changes in v2:
+- New patch 1: Release a shared SCL before it can be requested again,
+  found by the Sashiko review of v1.
+- Patch 2: release a shared line the same way.
+- Link to v1: https://patch.msgid.link/20261202-i2c-gpio-shared-sda-v1-1-8b411d498d14@wizle.tech
 
-This commit switches bd7181x_probe() from devm_fwnode_gpiod_get_optional()
-to a non-devm fwnode_gpiod_get_index() lookup with __free(gpiod_put) and
-no_free_ptr() so the regulator core owns the LDO4 enable GPIO without a
-second devres put.
+---
+Anatoliy Oleinikov (2):
+      i2c: i2c-gpio: Release a shared SCL before it can be requested again
+      i2c: i2c-gpio: Enhance driver for buses with shared SDA
 
-> diff --git a/drivers/regulator/bd71815-regulator.c b/drivers/regulator/bd=
-71815-regulator.c
-> index 4c2b20d1b2846..24f10123c2d18 100644
-> --- a/drivers/regulator/bd71815-regulator.c
-> +++ b/drivers/regulator/bd71815-regulator.c
+ drivers/i2c/busses/i2c-gpio.c | 190 +++++++++++++++++++++++++-----------------
+ 1 file changed, 113 insertions(+), 77 deletions(-)
+---
+base-commit: 52ea7895c537e60cb3b6e15831ab729d3f9fac2e
+change-id: 20261202-i2c-gpio-shared-sda-afbd172a9c74
 
-[ ... ]
+Best regards,
+--  
+Anatoliy Oleinikov <admin@wizle.tech>
 
-> @@ -571,12 +571,19 @@ static int bd7181x_probe(struct platform_device *pd=
-ev)
->  		return -ENODEV;
->  	}
-> =20
-> -	ldo4_en =3D devm_fwnode_gpiod_get_optional(&pdev->dev,
-> -						 dev_fwnode(pdev->dev.parent),
-> -						 "rohm,vsel", GPIOD_ASIS,
-> -						 "ldo4-en");
-> -	if (IS_ERR(ldo4_en))
-> -		return PTR_ERR(ldo4_en);
-> +	/*
-> +	 * Not devm: the regulator core takes over the descriptor when LDO4
-> +	 * is registered. Until then it is put when probe returns.
-> +	 */
-> +	struct gpio_desc *ldo4_en __free(gpiod_put) =3D
-> +		fwnode_gpiod_get_index(dev_fwnode(pdev->dev.parent),
-> +				       "rohm,vsel", 0, GPIOD_ASIS, "ldo4-en");
-> +	if (IS_ERR(ldo4_en)) {
-> +		if (PTR_ERR(ldo4_en) !=3D -ENOENT)
-> +			return PTR_ERR(ldo4_en);
-> +		/* The GPIO is optional. */
-> +		ldo4_en =3D NULL;
-> +	}
 
-[Severity: High]
-Does __free(gpiod_put) compile?  __free() expands to __free_gpiod_put, but
-there is no DEFINE_FREE(gpiod_put, ...) in include/linux/gpio/consumer.h or
-elsewhere in the tree, so building drivers/regulator/bd71815-regulator.c
-fails unconditionally.
-
-Also, returning PTR_ERR(ldo4_en) leaves an ERR_PTR in ldo4_en on exit, so
-any DEFINE_FREE(gpiod_put, ...) helper would need to guard with
-!IS_ERR_OR_NULL(_T) to avoid passing an ERR_PTR to gpiod_put().
-
-[Severity: Medium]
-Can switching to fwnode_gpiod_get_index() break probing when rohm,vsel-gpios
-is shared?
-
-Previously devm_fwnode_gpiod_get_optional() passed &pdev->dev as the consum=
-er
-to gpiod_find_and_request(), whereas fwnode_gpiod_get_index() passes NULL.
-With CONFIG_GPIO_SHARED enabled, gpiod_find_and_request() calls
-gpio_shared_add_proxy_lookup(), which returns -EOPNOTSUPP for a NULL consum=
-er.
-
-Using gpiod_get_optional(pdev->dev.parent, "rohm,vsel", GPIOD_ASIS) avoids
-devm ownership while keeping a non-NULL consumer device and dropping the
-open-coded -ENOENT check.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230181612.669-=
-1-raum.jeong@ucgroup.io?part=3D7
