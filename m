@@ -1,52 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798634732;
-	b=JESxsxghV1CEDEQrtfOa/cqKPqoVG8k/QvS7TJq6dpqlbbxhQW0zILPrwaUv9FThZR3L
-	 byD/c75fO8opO8KZR9XC+Jz90v84mxNtD4FjybXi0rL7GtWDQFHMhDogtYP2h7+cPp/tQ
-	 At/M+BHc6SahZCvInBmn3nAXpe43gyk7z9ABXCQ8b3Z/nN3WTybFMtK7ufeimaO/wmOmP
-	 1pr5mrDjXzBcKtuTH0PUTd/isRKL3SbTp9aF984V6o0EFwiS/x4izxEu28eNEQXZ6APKd
-	 zIkiPgRkXdHO24D9gEPCOBszhmneOH+9vReuhs84FZcnSn54YsbVYEbLzT8dl1cVhvA==
+	t=1798635245;
+	b=A630e3xijg8J2X0p6aMWPslickKShGTCu61CjY62MFR7TTtT0V1YIA03sSlCnIOVKHZe
+	 5oC++BGARBByKP382ht+I/ya/PQyGfhBI4MIaniQNV5LlHFJe+4ZUBn5rnjMXHaWhT3sc
+	 lo+tSKrDW7KRp43U66plrqYjwP28SQInuxY+9EDZqquk8+p3CgHMcW6O0E8uFzyg8yfZx
+	 8VqxLCJuZboL+KgDfL+/Yd5QIO8spwjAj4rjNDbk4OeGu9OH2JwAHbne6UNCEbZKh49hp
+	 GPe3TZbsXgwZ+8uF6jbjdDr7/SwDkj7eeY4vTfHdG/zNCZlDVCGuCwp0hMq5E56B5DQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798634732;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=AGv/W1MzXddaAxe/eUEKabU03rwUurue0axkWefdy3E=;
-	b=KS1Dqw6C2kfZQ8Yvsvp1L2eZ3871mrz06D5g8NgoJlzw2reZ1sgi7CQS+4p75J9b/ASH
-	 bF864c2hJvDUhvnRj33gljfogHlfxrFib/0fbKT/n7KZnUzfA68nRjFnk8uh254+lB/bu
-	 qWCnuB1lCsuJzBRv54PZATWO59LIqrFnsgtB8XDBYLD9Lr9DT08Aftuoyu1gxhXwgRuUG
-	 7Gf6pbNg6WWqj3Iw3O/Pp6kNODntHmu3rLDyV/1pKP/4YaLrmlJGqmxWYy9P56BVPaV7A
-	 i6ySDSY+7dHSpKTYqmlSioLMu4odqSVNN5yAE/jOZbOeSF6rM1OjadO2xs9vffjolwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798635245;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=1L3ORi0MxywE5b4Pqb3QzSN5FrepptAQtgdTmwSN6Ms=;
+	b=FKoQh5HR/pgt+kdNgXbMZ2Q+YZnOdmknAXtuM9gRsKEBhrWkD61jFn9cYhrg/Yx+q+jL
+	 fp16YeAmhGXtBwCVSxtyP0XfLwuzQsi+iFs52KvWi6/BhJQaId0SFpbMUKgvyaiPm2fdx
+	 e3sxoZDmUxfJsAWjM58DSACvgCARQDD77xTODOY9/BG3yP6daq5udBNXJGyK0LABrX74S
+	 gIOa2u5Ny2fHzCBySIBHq6I/BSMZGRZnrgLsFam1mag004y8SqUGBH4Eqcqzl62yjVX2X
+	 IqWLzaK/BlQE8FvbWYEarcOucgvFRa03CVDLIukTGlRJMJrsCHULlXwh6xtioFCbEcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 87E33606A335;
-	Wed, 30 Dec 2026 12:45:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87E33606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [223.64.68.129])
-	by gateway (Coremail) with SMTP id _____8AxdvDi_DRrk5EtAA--.55501S3;
-	Wed, 30 Dec 2026 20:45:22 +0800 (CST)
-Received: from kernelserver (unknown [223.64.68.129])
-	by front1 (Coremail) with SMTP id qMiowJAxILPR_DRrRdEAAA--.4372S2;
-	Wed, 30 Dec 2026 20:45:21 +0800 (CST)
-From: Huacai Chen <chenhuacai@loongson.cn>
-To: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Yinbo Zhu <zhuyinbo@loongson.cn>,
-	Huacai Chen <chenhuacai@kernel.org>
-Cc: Binbin Zhou <zhoubinbin@loongson.cn>,
-	loongarch@lists.linux.dev,
-	linux-gpio@vger.kernel.org,
-	Huacai Chen <chenhuacai@loongson.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH] gpio: loongson-64bit: Normalize labels in loongson_gpio_chip_data
-Date: Wed, 30 Dec 2026 20:43:46 +0800
-Message-ID: <20261230124346.3230485-1-chenhuacai@loongson.cn>
-X-Mailer: git-send-email 2.52.0
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X+XHqbPc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56BB5606A31F
+	for <linux-gpio@vger.kernel.org>; Wed, 30 Dec 2026 12:54:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X+XHqbPc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C984A1F000D9;
+	Wed, 30 Dec 2026 12:54:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798635244;
+	bh=1L3ORi0MxywE5b4Pqb3QzSN5FrepptAQtgdTmwSN6Ms=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=X+XHqbPciMC1yYwlgO2l6CSbSjgvBTghjwoDAQ2krrKPI4G6WzdD+ImvS8ku8KGjT
+	 nbxCvEvxDIjBE68GNl1FRQxey6krtYDmpVFNghCAyQNP/tJIhF69yWLxCgm6BWbY4X
+	 Z/Xo2GWmmbER7VytdC4bZcpcvpc0KrkZRayVd12RhDBqMl/Ov9rAIKWTISqL4bOvIk
+	 aOo0a7hRioJZMxtQq75XpmCMWnmbWXlmaDWw8WT8EdloAY8SjrWJDKvEddT9IRYYCz
+	 iBQqaO2bRfTELsKi9IWu2kpatq9VlMl290mM8JojyoNH1kw2La7R4wrtGaUCSqtAdx
+	 KQ0anc9TqV6mg==
+Message-ID: <sashiko-outbox-292819@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] gpio: loongson-64bit: Normalize labels in
+ loongson_gpio_chip_data
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Huacai Chen" <chenhuacai@loongson.cn>
+Cc: linux-gpio@vger.kernel.org
+In-Reply-To: <20261230124346.3230485-1-chenhuacai@loongson.cn>
+References: <20261230124346.3230485-1-chenhuacai@loongson.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -56,222 +60,121 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJAxILPR_DRrRdEAAA--.4372S2
-X-CM-SenderInfo: hfkh0x5xdftxo6or00hjvr0hdfq/
-X-Coremail-Antispam: 1Uk129KBj93XoWxKFW3Xr1rCw43WF4kuF1xJFc_yoWxAFy8pF
-	ZFvw15Kr1fXF4Y9FyDX34DAFWxC3sayrnFya12k3s3Gryqgw1UXFWxtF1FganIyrWUAr13
-	XrWSgFW7X3WDCwcCm3ZEXasCq-sJn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUUkFb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
-	xVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx
-	1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv
-	67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l42xK82IYc2
-	Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
-	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0x
-	vE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE
-	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6x
-	kF7I0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07jUsqXUUUUU=
+Date: Wed, 30 Dec 2026 12:54:04 +0000
 
-LS2K0500 has two groups of GPIOs and LS2K2000 has three groups of GPIOs.
-However, all groups of the same SOCs have the same labels, which may
-confuse gpio_device_find_by_label(). So use different labels for them.
-Until now there is no consumers use gpio_device_find_by_label() on top
-of this driver, so we have the chance to change labels.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] gpio: loongson-64bit: renaming chip labels breaks userspace ABI
+  and stable rules
+- [Medium] gpio: loongson-64bit: undisclosed LS7A2000 rename and
+  off-by-one numbering
+- [Low] gpio: loongson-64bit: missing Fixes trailers for duplicate label
+  fixes
+--
 
-BTW, change "ls2k_gpio/ls7a_gpio" to "ls2k1000_gpio/ls7a1000_gpio" for
-consistency.
+commit 13e211a40387535bb4c353f4bb0182ac975b6371
+Author: Huacai Chen <chenhuacai@kernel.org>
 
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Huacai Chen <chenhuacai@loongson.cn>
----
- drivers/gpio/gpio-loongson-64bit.c | 76 +++++++++++++++---------------
- 1 file changed, 38 insertions(+), 38 deletions(-)
+> gpio: loongson-64bit: Normalize labels in loongson_gpio_chip_data
+>
+> LS2K0500 has two groups of GPIOs and LS2K2000 has three groups of GPIOs.
+> However, all groups of the same SOCs have the same labels, which may
+> confuse gpio_device_find_by_label(). So use different labels for them.
+> Until now there is no consumers use gpio_device_find_by_label() on top
+> of this driver, so we have the chance to change labels.
+>
+> BTW, change "ls2k_gpio/ls7a_gpio" to "ls2k1000_gpio/ls7a1000_gpio" for
+> consistency.
+>
+> Cc: <stable@vger.kernel.org>
+> Signed-off-by: Huacai Chen <chenhuacai@loongson.cn>
 
-diff --git a/drivers/gpio/gpio-loongson-64bit.c b/drivers/gpio/gpio-loongson-64bit.c
-index 197f821d5277..d2d0b2415477 100644
---- a/drivers/gpio/gpio-loongson-64bit.c
-+++ b/drivers/gpio/gpio-loongson-64bit.c
-@@ -353,15 +353,6 @@ static int loongson_gpio_probe(struct platform_device *pdev)
- 	return loongson_gpio_init(pdev, lgpio, reg_base);
- }
- 
--static const struct loongson_gpio_chip_data loongson_gpio_ls2k_data = {
--	.label = "ls2k_gpio",
--	.mode = BIT_CTRL_MODE,
--	.conf_offset = 0x0,
--	.in_offset = 0x20,
--	.out_offset = 0x10,
--	.inten_offset = 0x30,
--};
--
- static const struct loongson_gpio_chip_data loongson_gpio_ls2k0300_data = {
- 	.label = "ls2k0300_gpio",
- 	.mode = BYTE_CTRL_MODE,
-@@ -380,7 +371,7 @@ static const struct loongson_gpio_chip_data loongson_gpio_ls2k0300_data = {
- };
- 
- static const struct loongson_gpio_chip_data loongson_gpio_ls2k0500_data0 = {
--	.label = "ls2k0500_gpio",
-+	.label = "ls2k0500_gpio0",
- 	.mode = BIT_CTRL_MODE,
- 	.conf_offset = 0x0,
- 	.in_offset = 0x8,
-@@ -389,7 +380,7 @@ static const struct loongson_gpio_chip_data loongson_gpio_ls2k0500_data0 = {
- };
- 
- static const struct loongson_gpio_chip_data loongson_gpio_ls2k0500_data1 = {
--	.label = "ls2k0500_gpio",
-+	.label = "ls2k0500_gpio1",
- 	.mode = BIT_CTRL_MODE,
- 	.conf_offset = 0x0,
- 	.in_offset = 0x8,
-@@ -397,8 +388,17 @@ static const struct loongson_gpio_chip_data loongson_gpio_ls2k0500_data1 = {
- 	.inten_offset = 0x98,
- };
- 
-+static const struct loongson_gpio_chip_data loongson_gpio_ls2k1000_data = {
-+	.label = "ls2k1000_gpio",
-+	.mode = BIT_CTRL_MODE,
-+	.conf_offset = 0x0,
-+	.in_offset = 0x20,
-+	.out_offset = 0x10,
-+	.inten_offset = 0x30,
-+};
-+
- static const struct loongson_gpio_chip_data loongson_gpio_ls2k2000_data0 = {
--	.label = "ls2k2000_gpio",
-+	.label = "ls2k2000_gpio0",
- 	.mode = BIT_CTRL_MODE,
- 	.conf_offset = 0x0,
- 	.in_offset = 0xc,
-@@ -407,7 +407,7 @@ static const struct loongson_gpio_chip_data loongson_gpio_ls2k2000_data0 = {
- };
- 
- static const struct loongson_gpio_chip_data loongson_gpio_ls2k2000_data1 = {
--	.label = "ls2k2000_gpio",
-+	.label = "ls2k2000_gpio1",
- 	.mode = BYTE_CTRL_MODE,
- 	.conf_offset = 0x800,
- 	.in_offset = 0xa00,
-@@ -416,7 +416,7 @@ static const struct loongson_gpio_chip_data loongson_gpio_ls2k2000_data1 = {
- };
- 
- static const struct loongson_gpio_chip_data loongson_gpio_ls2k2000_data2 = {
--	.label = "ls2k2000_gpio",
-+	.label = "ls2k2000_gpio2",
- 	.mode = BIT_CTRL_MODE,
- 	.conf_offset = 0x4,
- 	.in_offset = 0x8,
-@@ -432,8 +432,18 @@ static const struct loongson_gpio_chip_data loongson_gpio_ls3a5000_data = {
- 	.inten_offset = 0x14,
- };
- 
--static const struct loongson_gpio_chip_data loongson_gpio_ls7a_data = {
--	.label = "ls7a_gpio",
-+/* Loongson-3A6000 node GPIO */
-+static const struct loongson_gpio_chip_data loongson_gpio_ls3a6000_data = {
-+	.label = "ls3a6000_gpio",
-+	.mode = BIT_CTRL_MODE,
-+	.conf_offset = 0x0,
-+	.in_offset = 0xc,
-+	.out_offset = 0x8,
-+	.inten_offset = 0x14,
-+};
-+
-+static const struct loongson_gpio_chip_data loongson_gpio_ls7a1000_data = {
-+	.label = "ls7a1000_gpio",
- 	.mode = BYTE_CTRL_MODE,
- 	.conf_offset = 0x800,
- 	.in_offset = 0xa00,
-@@ -443,7 +453,7 @@ static const struct loongson_gpio_chip_data loongson_gpio_ls7a_data = {
- 
- /* LS7A2000 chipset GPIO */
- static const struct loongson_gpio_chip_data loongson_gpio_ls7a2000_data0 = {
--	.label = "ls7a2000_gpio",
-+	.label = "ls7a2000_gpio0",
- 	.mode = BYTE_CTRL_MODE,
- 	.conf_offset = 0x800,
- 	.in_offset = 0xa00,
-@@ -453,28 +463,14 @@ static const struct loongson_gpio_chip_data loongson_gpio_ls7a2000_data0 = {
- 
- /* LS7A2000 ACPI GPIO */
- static const struct loongson_gpio_chip_data loongson_gpio_ls7a2000_data1 = {
--	.label = "ls7a2000_gpio",
-+	.label = "ls7a2000_gpio1",
- 	.mode = BIT_CTRL_MODE,
- 	.conf_offset = 0x4,
- 	.in_offset = 0x8,
- 	.out_offset = 0x0,
- };
- 
--/* Loongson-3A6000 node GPIO */
--static const struct loongson_gpio_chip_data loongson_gpio_ls3a6000_data = {
--	.label = "ls3a6000_gpio",
--	.mode = BIT_CTRL_MODE,
--	.conf_offset = 0x0,
--	.in_offset = 0xc,
--	.out_offset = 0x8,
--	.inten_offset = 0x14,
--};
--
- static const struct of_device_id loongson_gpio_of_match[] = {
--	{
--		.compatible = "loongson,ls2k-gpio",
--		.data = &loongson_gpio_ls2k_data,
--	},
- 	{
- 		.compatible = "loongson,ls2k0300-gpio",
- 		.data = &loongson_gpio_ls2k0300_data,
-@@ -487,6 +483,10 @@ static const struct of_device_id loongson_gpio_of_match[] = {
- 		.compatible = "loongson,ls2k0500-gpio1",
- 		.data = &loongson_gpio_ls2k0500_data1,
- 	},
-+	{
-+		.compatible = "loongson,ls2k-gpio",
-+		.data = &loongson_gpio_ls2k1000_data,
-+	},
- 	{
- 		.compatible = "loongson,ls2k2000-gpio0",
- 		.data = &loongson_gpio_ls2k2000_data0,
-@@ -503,9 +503,13 @@ static const struct of_device_id loongson_gpio_of_match[] = {
- 		.compatible = "loongson,ls3a5000-gpio",
- 		.data = &loongson_gpio_ls3a5000_data,
- 	},
-+	{
-+		.compatible = "loongson,ls3a6000-gpio",
-+		.data = &loongson_gpio_ls3a6000_data,
-+	},
- 	{
- 		.compatible = "loongson,ls7a-gpio",
--		.data = &loongson_gpio_ls7a_data,
-+		.data = &loongson_gpio_ls7a1000_data,
- 	},
- 	{
- 		.compatible = "loongson,ls7a2000-gpio1",
-@@ -515,10 +519,6 @@ static const struct of_device_id loongson_gpio_of_match[] = {
- 		.compatible = "loongson,ls7a2000-gpio2",
- 		.data = &loongson_gpio_ls7a2000_data1,
- 	},
--	{
--		.compatible = "loongson,ls3a6000-gpio",
--		.data = &loongson_gpio_ls3a6000_data,
--	},
- 	{ }
- };
- MODULE_DEVICE_TABLE(of, loongson_gpio_of_match);
-@@ -526,7 +526,7 @@ MODULE_DEVICE_TABLE(of, loongson_gpio_of_match);
- static const struct acpi_device_id loongson_gpio_acpi_match[] = {
- 	{
- 		.id = "LOON0002",
--		.driver_data = (kernel_ulong_t)&loongson_gpio_ls7a_data,
-+		.driver_data = (kernel_ulong_t)&loongson_gpio_ls7a1000_data,
- 	},
- 	{
- 		.id = "LOON0007",
--- 
-2.52.0
+[Severity: Low]
+If the duplicate-label changes are kept as a bug fix, should this include
+Fixes tags for the commits that introduced the duplicate labels?
 
+  Fixes: 3feb70a61740 ("gpio: loongson: add more gpio chip support")
+  Fixes: 44fe79020b91 ("gpio: loongson-64bit: Add more gpio chip support")
+
+> diff --git a/drivers/gpio/gpio-loongson-64bit.c b/drivers/gpio/gpio-loong=
+son-64bit.c
+> index 197f821d52779..d2d0b2415477c 100644
+> --- a/drivers/gpio/gpio-loongson-64bit.c
+> +++ b/drivers/gpio/gpio-loongson-64bit.c
+
+[ ... ]
+
+> @@ -397,8 +388,17 @@ static const struct loongson_gpio_chip_data loongson=
+_gpio_ls2k0500_data1 =3D {
+>  	.inten_offset =3D 0x98,
+>  };
+> =20
+> +static const struct loongson_gpio_chip_data loongson_gpio_ls2k1000_data =
+=3D {
+> +	.label =3D "ls2k1000_gpio",
+> +	.mode =3D BIT_CTRL_MODE,
+> +	.conf_offset =3D 0x0,
+> +	.in_offset =3D 0x20,
+> +	.out_offset =3D 0x10,
+> +	.inten_offset =3D 0x30,
+> +};
+
+[Severity: High]
+Does renaming these chip labels break userspace ABI?
+
+loongson_gpio_init() assigns chip_data->label to gpio_chip.label, which
+gpiolib exposes to userspace through GPIO_GET_CHIPINFO_IOCTL (used by
+libgpiod tools) and /sys/class/gpio/gpiochipN/label.  Checking only for
+in-kernel gpio_device_find_by_label() callers misses userspace consumers
+that match chips by label.
+
+In particular, ls2k_gpio and ls7a_gpio have been exposed since commit
+7944d3b7fe86 ("gpio: loongson: add gpio driver support") with no
+duplicates, so renaming them breaks ABI for no functional benefit.
+Renaming the multi-group labels also alters names in released kernels.
+
+Since no consumer currently hits the duplicate-label issue and the patch
+includes cosmetic renames, Cc: <stable@vger.kernel.org> also does not
+meet the stable kernel rules and would break userspace labels across
+stable updates.
+
+[ ... ]
+
+>  /* LS7A2000 chipset GPIO */
+>  static const struct loongson_gpio_chip_data loongson_gpio_ls7a2000_data0=
+ =3D {
+> -	.label =3D "ls7a2000_gpio",
+> +	.label =3D "ls7a2000_gpio0",
+>  	.mode =3D BYTE_CTRL_MODE,
+>  	.conf_offset =3D 0x800,
+>  	.in_offset =3D 0xa00,
+>  	.out_offset =3D 0x900,
+>  	.inten_offset =3D 0xb00,
+>  };
+> =20
+>  /* LS7A2000 ACPI GPIO */
+>  static const struct loongson_gpio_chip_data loongson_gpio_ls7a2000_data1=
+ =3D {
+> -	.label =3D "ls7a2000_gpio",
+> +	.label =3D "ls7a2000_gpio1",
+>  	.mode =3D BIT_CTRL_MODE,
+>  	.conf_offset =3D 0x4,
+>  	.in_offset =3D 0x8,
+>  	.out_offset =3D 0x0,
+>  };
+
+[Severity: Medium]
+Should the LS7A2000 labels match the 1-based DT compatible numbering
+instead of using 0-based suffixes?
+
+In loongson_gpio_of_match[], loongson,ls7a2000-gpio1 maps to
+loongson_gpio_ls7a2000_data0 and loongson,ls7a2000-gpio2 maps to
+loongson_gpio_ls7a2000_data1.  Using ls7a2000_gpio0 and ls7a2000_gpio1
+makes ls7a2000_gpio1 refer to loongson,ls7a2000-gpio2 (ACPI GPIO).
+
+Also, the commit message mentions renaming LS2K0500 and LS2K2000 labels,
+but omits this LS7A2000 label change.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230124346.3230=
+485-1-chenhuacai@loongson.cn?part=3D1
