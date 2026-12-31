@@ -1,91 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.119.170.32
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798740459;
-	b=L8My9WHgnx7od3S8a1yKYTY59obxpaGA3mQJR07CgdlEZ5VTvVzvpEWBY3c4asOQEEvM
-	 f72jFSces1oW1tStJVqDQQfZQ2rrZ/juG4jpED9tFg8iJiggsdnLat14P+ocZAksLvGkk
-	 jvikkjzT674fzYsh13NdUuxvU3fMsfjsCrA9WXyp8NXJfri0beOd5r5BJulW+9hzIJHUZ
-	 gGpxiRsgZ5A3XBwy6mOPMn5IAJ1LtxeZmhl9InDJgSv8gExN5mrB9ey8waBlpMryK8lOJ
-	 9TFeYm/vRa+MNBPbIaUxa/+nlUmLSslheKevDFLZ25zraN1YTgW23bcuQLRmAOpXI5g==
+	t=1798754595;
+	b=ebtTxGst6JGbtwCwb51bnHijNn8UnDmicb7EBLahvwmcwdT81FNIByQ26xfDvk7PCVL2
+	 8/qXsGgoKUnzffBDrvcMfCGsFmhXjIpd1jKZTJG+TH6oZbrSpx0PHPtIxRWjhEycC0QEr
+	 jsMhWFIXIim2wC8a46PHqSqm0X+U2HrnU1Xpuy/syg+UgTIB31lwbhyZDByyadCX+0bYL
+	 M8VpYt9cIbNZzu3Zf8qanuVUqTeeltPqXxmciwpZonOW9Dyzsv+a0tbQXL3692Et9Vnzd
+	 OKUTTkNnBZMqFsL5Ov2KhZQBogow0gBDD/RnuGjGm8z/z4FKEknlwZaHbLneTIqLl0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798740459;
-	h=DMARC-Filter:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=rJBvtKPfNliqbrQdjY0hoh+aGR/vn5rTBZZx1sZutos=;
-	b=yNPHPB4sxViVXluI35G4eYaLUFNuAls/x2SgH8dTrJ54zMrMN0RU1gpbNY5Nkf5GDAZJ
-	 Nn0SS1TI4KHKY4huC5zwOJ2XTh9354eKYScTnbbRzrBMvZuqrIO6xlDbOG3S0wnpy5aa3
-	 scPI677eQX4elvUWwOzxniVhV1DKmLj4wwVDp831IyzAaZsL9wpACdLMrxLaBahMOo7vl
-	 XHqzRHahbC2AhC4GUwzQj+rOkJobAeKwr2KI6EOQj3lIPOZ3XQmpHRbaXV2WyEZiqVFk5
-	 UZFyoAZD0CB7jwBaRflpbtyBEwWH/0KRz/GFqv3+Cr/KoHfAVcv2UVPDEJ4F3niD87w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798754595;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=OUQvv56zAixDX3FDyg0WUmCnRMnl0ELy9yNzS94C4JI=;
+	b=0oWeiqXdXjVDUmx84Lt/AwlpVlAz06TeXK4gu4K8fUS1yil8Ue4CcLn9rDE3rURMyuG6
+	 lO6U8mfX+CuK8wFwhfTSUnVZUHOAWJ7vOLaWhdtODYVECHKa6DdpaXedv0agwims556yb
+	 QOAWt3r0JiRIvO5KSCRmLR2+dDjCzyfimoBke6fll62bY6FpF1hM/Fw5eUG0ODWVnSosP
+	 mSH//p2FloXlDg0hT6fq0Atcxk+esPSHa9UudQUfjds8Nwef8BUbqJOolnJER67hLt9Qh
+	 UVtanG7v6u4/3QBTVk0ZwXfFaqnj+MfD//wEJ34sOY7slhJhovGZRxLmygbqUP9pW6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=crapouillou.net;
-	spf=pass smtp.mailfrom=crapouillou.net;
-	dkim=pass header.d=crapouillou.net header.i=@crapouillou.net header.a=rsa-sha256 header.s=mail header.b=xxuFU27u;
-	arc=none smtp.remote-ip=185.119.170.32
-Received: from aposti.net (aposti.net [185.119.170.32])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TkI+KTMw;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1F37606A683;
-	Thu, 31 Dec 2026 18:07:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1F37606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=crapouillou.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=crapouillou.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C930B606A31F;
+	Thu, 31 Dec 2026 22:03:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C930B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=crapouillou.net header.i=@crapouillou.net header.a=rsa-sha256 header.s=mail header.b=xxuFU27u
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=crapouillou.net;
-	s=mail; t=1798740447;
-	bh=rJBvtKPfNliqbrQdjY0hoh+aGR/vn5rTBZZx1sZutos=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
-	b=xxuFU27ugeKHEgNI3PesTVH5ZucyQPaobHZqpxluEs4MmT4Y+BTP/Ra59X1TrkGQN
-	 HhM0ltCzQ6m6759DuCdGOwIIPP0Xwb37pr7PLMJFtZyRYpHmiAKqDfsKeZ1hFrdtmt
-	 +er5xwnkMJn/wpVQy9AjMTE1tjjOZkdJKRbKvxY8=
-Message-ID: <5ee553db5681163417aeaa7b93f5c0131a76f1e1.camel@crapouillou.net>
-Subject: Re: [PATCH v2 13/33] pinctrl: ingenic: Use a raw spinlock for GPIO
- interrupt registers
-From: Paul Cercueil <paul@crapouillou.net>
-To: =?ISO-8859-1?Q?Th=E9o?= Lebrun <theo.lebrun@bootlin.com>, Thomas
- Bogendoerfer <tsbogend@alpha.franken.de>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams	 <clrkwllms@kernel.org>, Steven
- Rostedt <rostedt@goodmis.org>, Peter Zijlstra	 <peterz@infradead.org>, Ingo
- Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland	 <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,  Jiri Olsa
- <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, Adrian Hunter
- <adrian.hunter@intel.com>,  James Clark <james.clark@linaro.org>, Florian
- Fainelli <florian.fainelli@broadcom.com>, Broadcom internal kernel review
- list <bcm-kernel-feedback-list@broadcom.com>, John Crispin
- <john@phrozen.org>, Jiaxun Yang <jiaxun.yang@flygoat.com>,  Huacai Chen
- <chenhuacai@kernel.org>, Paolo Bonzini <pbonzini@redhat.com>, Thomas
- Gleixner <tglx@kernel.org>,  Radu Rendec <radu@rendec.net>, Linus Walleij
- <linusw@kernel.org>
-Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org, 
-	linux-gpio@vger.kernel.org, kvm@vger.kernel.org, Vladimir Kondratiev	
- <vladimir.kondratiev@mobileye.com>, Gregory CLEMENT	
- <gregory.clement@bootlin.com>, =?ISO-8859-1?Q?Beno=EEt?= Monin	
- <benoit.monin@bootlin.com>, Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, Florian Fainelli
- <f.fainelli@gmail.com>
-Date: Thu, 31 Dec 2026 19:07:20 +0100
-In-Reply-To: <20261224-rt-mips-preempt-rt-v2-13-be8ce9341ef3@bootlin.com>
-References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
-	 <20261224-rt-mips-preempt-rt-v2-13-be8ce9341ef3@bootlin.com>
-Autocrypt: addr=paul@crapouillou.net; prefer-encrypt=mutual;
- keydata=mQENBF0KhcEBCADkfmrzdTOp/gFOMQX0QwKE2WgeCJiHPWkpEuPH81/HB2dpjPZNW03ZM
- LQfECbbaEkdbN4YnPfXgcc1uBe5mwOAPV1MBlaZcEt4M67iYQwSNrP7maPS3IaQJ18ES8JJ5Uf5Uz
- FZaUawgH+oipYGW+v31cX6L3k+dGsPRM0Pyo0sQt52fsopNPZ9iag0iY7dGNuKenaEqkYNjwEgTtN
- z8dt6s3hMpHIKZFL3OhAGi88wF/21isv0zkF4J0wlf9gYUTEEY3Eulx80PTVqGIcHZzfavlWIdzhe
- +rxHTDGVwseR2Y1WjgFGQ2F+vXetAB8NEeygXee+i9nY5qt9c07m8mzjABEBAAG0JFBhdWwgQ2VyY
- 3VlaWwgPHBhdWxAY3JhcG91aWxsb3UubmV0PokBTgQTAQoAOBYhBNdHYd8OeCBwpMuVxnPua9InSr
- 1BBQJdCoXBAhsDBQsJCAcCBhUKCQgLAgQWAgMBAh4BAheAAAoJEHPua9InSr1BgvIH/0kLyrI3V0f
- 33a6D3BJwc1grbygPVYGuC5l5eMnAI+rDmLR19E2yvibRpgUc87NmPEQPpbbtAZt8On/2WZoE5OIP
- dlId/AHNpdgAtGXo0ZX4LGeVPjxjdkbrKVHxbcdcnY+zzaFglpbVSvp76pxqgVg8PgxkAAeeJV+ET
- 4t0823Gz2HzCL/6JZhvKAEtHVulOWoBh368SYdolp1TSfORWmHzvQiCCCA+j0cMkYVGzIQzEQhX7U
- rf9N/nhU5/SGLFEi9DcBfXoGzhyQyLXflhJtKm3XGB1K/pPulbKaPcKAl6rIDWPuFpHkSbmZ9r4KF
- lBwgAhlGy6nqP7O3u7q23hRU=
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TkI+KTMw
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798754594; x=1830290594;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=OUQvv56zAixDX3FDyg0WUmCnRMnl0ELy9yNzS94C4JI=;
+  b=TkI+KTMwsC25O76/1866jQ1Zxh44in5+RuHMuw+lHrUHnh7TgJfXgMfy
+   8yhz/ZHC3G983CCyEIcWdH6N2KCGEqr/RlddflcS1eWDZDl5XS2kdYL07
+   TcCWG35obWvGT8lwY9uZMZ7CdMCTEOaRAU8aUZ/Vus7VjzuVcSnMmrQ24
+   3yqDXQGMC1c7wmcgr9pSOtgVfLklncqKTF2Aza5YhA/qgnsN+qN9k5DZV
+   X5B6d0wpoIoXQ+ov3xvNFIQ1TopAccMtLOP6p2ZtyDDI7joph4sBZ966Z
+   tVDceI7E/73D+LfVC6f+CJx24P5+ClppoxKUUBe2Hy3dGXe9wEOO7iYL2
+   w==;
+X-CSE-ConnectionGUID: xWi3BCBETBS7DU8hnj6/NQ==
+X-CSE-MsgGUID: x3YNgS1LQyWAiMp5cMr+QA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7695280"
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="7695280"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 14:03:13 -0800
+X-CSE-ConnectionGUID: BGq9n7RkRnyVnU8W251qTg==
+X-CSE-MsgGUID: /GyhaX+UQ/q7NyaCQIg3Qg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="17756690"
+Received: from lkp-server01.sh.intel.com (HELO 037ba506300c) ([10.239.97.150])
+  by fmviesa003.fm.intel.com with ESMTP; 31 Dec 2026 14:03:10 -0800
+Received: from kbuild by 037ba506300c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjOEl-000000002Wd-2UuD;
+	Thu, 31 Dec 2026 22:03:07 +0000
+Date: Fri, 1 Jan 2027 06:02:37 +0800
+From: kernel test robot <lkp@intel.com>
+To: Karthik S <karthik.s@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] pinctrl: qcom: add QCS615 LPASS LPI pin
+ controller driver
+Message-ID: <20270101055206.2g7J5yJl-lkp@intel.com>
+References: <20261230064720.2583405-3-karthik.s@oss.qualcomm.com>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -95,50 +89,53 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261230064720.2583405-3-karthik.s@oss.qualcomm.com>
 
-Hi Th=C3=A9o,
+Hi Karthik,
 
-Le jeudi 24 d=C3=A9cembre 2026 =C3=A0 19:45 +0100, Th=C3=A9o Lebrun a =C3=
-=A9crit=C2=A0:
-> From: Florian Fainelli <f.fainelli@gmail.com>
->=20
-> With PREEMPT_RT and lockdep on the CI20, setting the GPIO interrupt
-> type reports an invalid wait context. __setup_irq() holds the raw
-> IRQ descriptor lock when ingenic_gpio_irq_set_type() reads the pin
-> state. The MMIO regmap then tries to acquire a sleeping spinlock.
->=20
-> The GPIO mask, acknowledge and interrupt dispatch paths also access
-> the register map in atomic context. Use a raw spinlock so these
-> operations remain safe with forced interrupt threading.
->=20
-> OpenAI Codex identified the lock nesting from the CI20 boot trace,
-> prepared the fix and tested it on the board.
->=20
-> Fixes: e72394e2ea19 ("pinctrl: ingenic: Merge GPIO functionality")
-> Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
-> Signed-off-by: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
+kernel test robot noticed the following build errors:
 
-Reviewed-by: Paul Cercueil <paul@crapouillou.net>
+[auto build test ERROR on next-20261229]
+[also build test ERROR on linus/master]
+[cannot apply to brgl/gpio/for-next v7.4 v7.4-rc7 v7.4-rc6 v7.4]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-Cheers,
--Paul
+url:    https://github.com/intel-lab-lkp/linux/commits/Karthik-S/dt-bindings-pinctrl-qcom-add-QCS615-LPASS-LPI-pin-controller/20261230-121719
+base:   next-20261229
+patch link:    https://lore.kernel.org/r/20261230064720.2583405-3-karthik.s%40oss.qualcomm.com
+patch subject: [PATCH v3 2/2] pinctrl: qcom: add QCS615 LPASS LPI pin controller driver
+config: loongarch-allmodconfig (https://download.01.org/0day-ci/archive/20270101/20270101055206.2g7J5yJl-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project d741ce75768c1989872c791779fc91ab8fbb500a)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270101/20270101055206.2g7J5yJl-lkp@intel.com/reproduce)
 
-> ---
-> =C2=A0drivers/pinctrl/pinctrl-ingenic.c | 1 +
-> =C2=A01 file changed, 1 insertion(+)
->=20
-> diff --git a/drivers/pinctrl/pinctrl-ingenic.c
-> b/drivers/pinctrl/pinctrl-ingenic.c
-> index e2c3ac8c1242..fbb9975db400 100644
-> --- a/drivers/pinctrl/pinctrl-ingenic.c
-> +++ b/drivers/pinctrl/pinctrl-ingenic.c
-> @@ -4389,6 +4389,7 @@ static const struct regmap_config
-> ingenic_pinctrl_regmap_config =3D {
-> =C2=A0=09.reg_bits =3D 32,
-> =C2=A0=09.val_bits =3D 32,
-> =C2=A0=09.reg_stride =3D 4,
-> +=09.use_raw_spinlock =3D true,
-> =C2=A0};
-> =C2=A0
-> =C2=A0static const struct of_device_id ingenic_gpio_of_matches[]
-> __initconst =3D {
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101055206.2g7J5yJl-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:178:32: error: static declaration of 'lpi_pinctrl_pm_ops' follows non-static declaration; behavior is undefined
+     178 | static const struct dev_pm_ops lpi_pinctrl_pm_ops = {
+         |                                ^
+   drivers/pinctrl/qcom/pinctrl-lpass-lpi.h:149:32: note: previous declaration is here
+     149 | extern const struct dev_pm_ops lpi_pinctrl_pm_ops;
+         |                                ^
+   1 error generated.
+
+
+vim +/lpi_pinctrl_pm_ops +178 drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c
+
+   177	
+ > 178	static const struct dev_pm_ops lpi_pinctrl_pm_ops = {
+   179		RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
+   180	};
+   181	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
