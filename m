@@ -1,58 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.119.170.32
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798739344;
-	b=g2fFgr/sFvijNv0qT+/kYsmYthNrwdB+GLkuypumX63ORcqKcW8S2vUWMGgL9cr61OtN
-	 aL9jcyEFJ6MQfj7w55pB29Twfo20pTcBvK/cR1s5iZyvqoLsQEd+UxOHBu/6PmA5+wpGw
-	 5ZTp48OCm7PH49rPgUbpu0yMN6cqgJ1aVfCvtA3UgzkRDgRnCmDQrpejFptIjPnZegpt0
-	 YZObMLN+jAe8sBaSrOd56rtT27cffC2jdS3J8UALwNNAMX3wlW5zOeDIlT5ZEvdEbIncp
-	 y4GjQ+vMroOuWFlNNa/dAKllf00breWGcjhJjQzP/g3QAKYhisv/bkgrb8DJaV4Rhfw==
+	t=1798740459;
+	b=L8My9WHgnx7od3S8a1yKYTY59obxpaGA3mQJR07CgdlEZ5VTvVzvpEWBY3c4asOQEEvM
+	 f72jFSces1oW1tStJVqDQQfZQ2rrZ/juG4jpED9tFg8iJiggsdnLat14P+ocZAksLvGkk
+	 jvikkjzT674fzYsh13NdUuxvU3fMsfjsCrA9WXyp8NXJfri0beOd5r5BJulW+9hzIJHUZ
+	 gGpxiRsgZ5A3XBwy6mOPMn5IAJ1LtxeZmhl9InDJgSv8gExN5mrB9ey8waBlpMryK8lOJ
+	 9TFeYm/vRa+MNBPbIaUxa/+nlUmLSslheKevDFLZ25zraN1YTgW23bcuQLRmAOpXI5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798739344;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=tNjGcH/nZSElRpeDp+bZhDc5C9kpufXIXa5XCRmR9tI=;
-	b=AD61m0kNZ/E4XgAjslqN/sTQDCwfd5TNtbdosuWtDN8dZTiupv7tbe5Mq4K/71KhZH6f
-	 KKFWnyqzd9cHCPtZyIj4BSrqTZvs+VVlM3qkG0TQyJx2kc7nkmB2QrNiTadydqSoGIXOm
-	 2G8+ndQ1y6dv66dFP8VA+FwCauL1DwAhcPvG4AGpL+IJFXX26u3ksQzckX52J9XrBbWvR
-	 lx5m2+Nd9+dKMNc4pRYeVMUIPIXxA76fpNJc5jPf7mMXExwOmzOMp0JSq7MgyKnJMQJyV
-	 ieBQRYsH3SEMGQ2u7Qv6cyKCBUsnnC9NHorLvnl7nfBhqMs8YasbIMoIS8Oc6n5Je4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798740459;
+	h=DMARC-Filter:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=rJBvtKPfNliqbrQdjY0hoh+aGR/vn5rTBZZx1sZutos=;
+	b=yNPHPB4sxViVXluI35G4eYaLUFNuAls/x2SgH8dTrJ54zMrMN0RU1gpbNY5Nkf5GDAZJ
+	 Nn0SS1TI4KHKY4huC5zwOJ2XTh9354eKYScTnbbRzrBMvZuqrIO6xlDbOG3S0wnpy5aa3
+	 scPI677eQX4elvUWwOzxniVhV1DKmLj4wwVDp831IyzAaZsL9wpACdLMrxLaBahMOo7vl
+	 XHqzRHahbC2AhC4GUwzQj+rOkJobAeKwr2KI6EOQj3lIPOZ3XQmpHRbaXV2WyEZiqVFk5
+	 UZFyoAZD0CB7jwBaRflpbtyBEwWH/0KRz/GFqv3+Cr/KoHfAVcv2UVPDEJ4F3niD87w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O08lFNoP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=crapouillou.net;
+	spf=pass smtp.mailfrom=crapouillou.net;
+	dkim=pass header.d=crapouillou.net header.i=@crapouillou.net header.a=rsa-sha256 header.s=mail header.b=xxuFU27u;
+	arc=none smtp.remote-ip=185.119.170.32
+Received: from aposti.net (aposti.net [185.119.170.32])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 196E3606A686;
-	Thu, 31 Dec 2026 17:49:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1F37606A683;
+	Thu, 31 Dec 2026 18:07:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1F37606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=crapouillou.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=crapouillou.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O08lFNoP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09C4C1F000D1;
-	Thu, 31 Dec 2026 17:49:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798739344;
-	bh=tNjGcH/nZSElRpeDp+bZhDc5C9kpufXIXa5XCRmR9tI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=O08lFNoPWwvz2GBhfjWukzVE5SIw76QwUzRMyjuOVEEqBx0/mI7SSlJru5MEe6UpX
-	 Yo9F6nVWwqfUFuqWJ2/SFwDk2f5NHt2a7ynFw8XVfkt3fmmTWIDKQCCN+98NK1sC8A
-	 8GSPTK+egIyBzGzBWjrQPqGaUymgVPWvzg6geYilooJ0cC8d03b9SIAEfL18jBszEQ
-	 G5fG/IyIqkgoJhV6hUxSreIkJJmagsgLK1A+rErTO2rj6bDJLyOo1DF88OzAyPyT+9
-	 vCevuPWMhFb1LtXSr3wvmBmI00ofRBauYyVJfnNEmnwljinLyTKcEITXehpH0feNpu
-	 htRhndE14+rQQ==
-Date: Thu, 31 Dec 2026 11:48:59 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Florian Lohoff <f@zz.de>
-Cc: linux-gpio@vger.kernel.org, Bartosz Golaszewski <brgl@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Linus Walleij <linusw@kernel.org>, linux-mips@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/3] dt-bindings: gpio: cavium,octeon-3860: add
- cavium,octeon-7890-gpio
-Message-ID: <179873933882.546729.1295003716512692602.robh@kernel.org>
-References: <20261231155618.2201289-1-f@zz.de>
- <20261231155618.2201289-2-f@zz.de>
+	dkim=pass (1024-bit key, unprotected) header.d=crapouillou.net header.i=@crapouillou.net header.a=rsa-sha256 header.s=mail header.b=xxuFU27u
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=crapouillou.net;
+	s=mail; t=1798740447;
+	bh=rJBvtKPfNliqbrQdjY0hoh+aGR/vn5rTBZZx1sZutos=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
+	b=xxuFU27ugeKHEgNI3PesTVH5ZucyQPaobHZqpxluEs4MmT4Y+BTP/Ra59X1TrkGQN
+	 HhM0ltCzQ6m6759DuCdGOwIIPP0Xwb37pr7PLMJFtZyRYpHmiAKqDfsKeZ1hFrdtmt
+	 +er5xwnkMJn/wpVQy9AjMTE1tjjOZkdJKRbKvxY8=
+Message-ID: <5ee553db5681163417aeaa7b93f5c0131a76f1e1.camel@crapouillou.net>
+Subject: Re: [PATCH v2 13/33] pinctrl: ingenic: Use a raw spinlock for GPIO
+ interrupt registers
+From: Paul Cercueil <paul@crapouillou.net>
+To: =?ISO-8859-1?Q?Th=E9o?= Lebrun <theo.lebrun@bootlin.com>, Thomas
+ Bogendoerfer <tsbogend@alpha.franken.de>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams	 <clrkwllms@kernel.org>, Steven
+ Rostedt <rostedt@goodmis.org>, Peter Zijlstra	 <peterz@infradead.org>, Ingo
+ Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland	 <mark.rutland@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,  Jiri Olsa
+ <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, Adrian Hunter
+ <adrian.hunter@intel.com>,  James Clark <james.clark@linaro.org>, Florian
+ Fainelli <florian.fainelli@broadcom.com>, Broadcom internal kernel review
+ list <bcm-kernel-feedback-list@broadcom.com>, John Crispin
+ <john@phrozen.org>, Jiaxun Yang <jiaxun.yang@flygoat.com>,  Huacai Chen
+ <chenhuacai@kernel.org>, Paolo Bonzini <pbonzini@redhat.com>, Thomas
+ Gleixner <tglx@kernel.org>,  Radu Rendec <radu@rendec.net>, Linus Walleij
+ <linusw@kernel.org>
+Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org, 
+	linux-gpio@vger.kernel.org, kvm@vger.kernel.org, Vladimir Kondratiev	
+ <vladimir.kondratiev@mobileye.com>, Gregory CLEMENT	
+ <gregory.clement@bootlin.com>, =?ISO-8859-1?Q?Beno=EEt?= Monin	
+ <benoit.monin@bootlin.com>, Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, Florian Fainelli
+ <f.fainelli@gmail.com>
+Date: Thu, 31 Dec 2026 19:07:20 +0100
+In-Reply-To: <20261224-rt-mips-preempt-rt-v2-13-be8ce9341ef3@bootlin.com>
+References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
+	 <20261224-rt-mips-preempt-rt-v2-13-be8ce9341ef3@bootlin.com>
+Autocrypt: addr=paul@crapouillou.net; prefer-encrypt=mutual;
+ keydata=mQENBF0KhcEBCADkfmrzdTOp/gFOMQX0QwKE2WgeCJiHPWkpEuPH81/HB2dpjPZNW03ZM
+ LQfECbbaEkdbN4YnPfXgcc1uBe5mwOAPV1MBlaZcEt4M67iYQwSNrP7maPS3IaQJ18ES8JJ5Uf5Uz
+ FZaUawgH+oipYGW+v31cX6L3k+dGsPRM0Pyo0sQt52fsopNPZ9iag0iY7dGNuKenaEqkYNjwEgTtN
+ z8dt6s3hMpHIKZFL3OhAGi88wF/21isv0zkF4J0wlf9gYUTEEY3Eulx80PTVqGIcHZzfavlWIdzhe
+ +rxHTDGVwseR2Y1WjgFGQ2F+vXetAB8NEeygXee+i9nY5qt9c07m8mzjABEBAAG0JFBhdWwgQ2VyY
+ 3VlaWwgPHBhdWxAY3JhcG91aWxsb3UubmV0PokBTgQTAQoAOBYhBNdHYd8OeCBwpMuVxnPua9InSr
+ 1BBQJdCoXBAhsDBQsJCAcCBhUKCQgLAgQWAgMBAh4BAheAAAoJEHPua9InSr1BgvIH/0kLyrI3V0f
+ 33a6D3BJwc1grbygPVYGuC5l5eMnAI+rDmLR19E2yvibRpgUc87NmPEQPpbbtAZt8On/2WZoE5OIP
+ dlId/AHNpdgAtGXo0ZX4LGeVPjxjdkbrKVHxbcdcnY+zzaFglpbVSvp76pxqgVg8PgxkAAeeJV+ET
+ 4t0823Gz2HzCL/6JZhvKAEtHVulOWoBh368SYdolp1TSfORWmHzvQiCCCA+j0cMkYVGzIQzEQhX7U
+ rf9N/nhU5/SGLFEi9DcBfXoGzhyQyLXflhJtKm3XGB1K/pPulbKaPcKAl6rIDWPuFpHkSbmZ9r4KF
+ lBwgAhlGy6nqP7O3u7q23hRU=
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -62,22 +95,50 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261231155618.2201289-2-f@zz.de>
 
+Hi Th=C3=A9o,
 
-On Thu, 31 Dec 2026 16:56:15 +0100, Florian Lohoff wrote:
-> CN73xx, CN78xx and CNF75xx boot firmware describes the GPIO controller
-> as cavium,octeon-7890-gpio. The configuration registers are laid out
-> differently than on cavium,octeon-3860-gpio, so it needs its own
-> compatible string. The properties are the same.
-> 
-> Signed-off-by: Florian Lohoff <f@zz.de>
+Le jeudi 24 d=C3=A9cembre 2026 =C3=A0 19:45 +0100, Th=C3=A9o Lebrun a =C3=
+=A9crit=C2=A0:
+> From: Florian Fainelli <f.fainelli@gmail.com>
+>=20
+> With PREEMPT_RT and lockdep on the CI20, setting the GPIO interrupt
+> type reports an invalid wait context. __setup_irq() holds the raw
+> IRQ descriptor lock when ingenic_gpio_irq_set_type() reads the pin
+> state. The MMIO regmap then tries to acquire a sleeping spinlock.
+>=20
+> The GPIO mask, acknowledge and interrupt dispatch paths also access
+> the register map in atomic context. Use a raw spinlock so these
+> operations remain safe with forced interrupt threading.
+>=20
+> OpenAI Codex identified the lock nesting from the CI20 boot trace,
+> prepared the fix and tested it on the board.
+>=20
+> Fixes: e72394e2ea19 ("pinctrl: ingenic: Merge GPIO functionality")
+> Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
+> Signed-off-by: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
+
+Reviewed-by: Paul Cercueil <paul@crapouillou.net>
+
+Cheers,
+-Paul
+
 > ---
->  .../devicetree/bindings/gpio/cavium,octeon-3860-gpio.yaml     | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
-> 
-
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
-
+> =C2=A0drivers/pinctrl/pinctrl-ingenic.c | 1 +
+> =C2=A01 file changed, 1 insertion(+)
+>=20
+> diff --git a/drivers/pinctrl/pinctrl-ingenic.c
+> b/drivers/pinctrl/pinctrl-ingenic.c
+> index e2c3ac8c1242..fbb9975db400 100644
+> --- a/drivers/pinctrl/pinctrl-ingenic.c
+> +++ b/drivers/pinctrl/pinctrl-ingenic.c
+> @@ -4389,6 +4389,7 @@ static const struct regmap_config
+> ingenic_pinctrl_regmap_config =3D {
+> =C2=A0=09.reg_bits =3D 32,
+> =C2=A0=09.val_bits =3D 32,
+> =C2=A0=09.reg_stride =3D 4,
+> +=09.use_raw_spinlock =3D true,
+> =C2=A0};
+> =C2=A0
+> =C2=A0static const struct of_device_id ingenic_gpio_of_matches[]
+> __initconst =3D {
