@@ -1,69 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=94.130.10.27
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798732590;
-	b=rrl6Vt67uhadXoRA+FcPguBXMFUIS0w5rxp6Wp/6bqjCRTIy8TDdlfw+mJHuYLky+/6x
-	 aFTJgk3L/7SzkRKOIngWnlOqaxsqyzkqwpokWXO75ralrwtp3SZtXsDbX51eDRxLUvFjO
-	 UopOjpfeqVao4n0iZChP3sxBOlDbL5PGG+dTfjG6OR1gRthIMZtYXBbCewIFY3aqQ6gX9
-	 jqVkjgYmisM59Hw/4ExhfUfyHC89pzSIqKd944FpGRl/bTJF64605mDInWKl3qQ2AxmA5
-	 OmJvjQ0qxx4sEh4zCRhlLD+NcdfKQQN8u9pjmsHnacTNO/vdHExT45ajQrBKkTW6Z5w==
+	t=1798733300;
+	b=OWuXpN9bwknSuzAq8E8UltdfWnc4c9FOsFRJYQ+fRNJ2GKnplPm/tYgMB/VWm6wFsP14
+	 l/M7HyxR1ShyEnsAjn3YumRpsXiaKbbGJnCFmB/ZCVATeGvwzCSNd66NmqhKnvHUTe+4r
+	 fBQbnrII2mIYlNDYY9lpXmMBN7WfaycaFgcXGFm+FWlP9VF3kzZ+fph9KmiHDkPtFGhDa
+	 acBr+K4AO4KqdWQ69caUQRMsK8Umh8Ieck6ACNgwMC3Nei259JdNOGRV3FUAhhclsSDe2
+	 qPq0+D0olxuMz0LIEkr7dv/I/oc2qYMry6Y96mFaHS3DwOTCpJ9ulTkjq80v34qfc7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798732590;
-	h=DMARC-Filter:DKIM-Signature:X-Virus-Scanned:Received:Received:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=AM7CkgF4trLpg2DSYxUzwV5xbto5zvOq57RDCM1siDE=;
-	b=CwoB+kL5HlZTFc/1GFO4rioEi5ugNPZBIH2OEAkOfjxlFN53oGqx4ik2mzmrVTIJdJE6
-	 VAnGDt1U7n4gPZpTrgmK6o+BijLyZGWK/18JbAs/UOXkkaZOUDYcibYIRdxyxPSs4sjQX
-	 w9KITZmBeSvICn00RPUB8HT4MdP9kA5jgm1NPAN0Rd7+YtMZETaxRyYFP6mFwj2EYKQjs
-	 wlvU5bBWYc2lCEhe/apVotVYiEadUuGZZ5WOkEZxMHraajNG4psJWTaavLfCRTHzDfyhG
-	 IH20BhGQVvC+qpJ+59PpblWzoGmN0Uhh/6U5HPLtRHzBC3M6th9Cco6ZrBWUsvoT4xg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798733300;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=GzLM24YAv88zvW9+9IM8fathb2wb5lVIlJaQ0u0XGGE=;
+	b=k4J0VOtwG5uG+0Nd1BATHWnrlxFFRG5HdMKV8QMYd7ovzBmDCfLb2PTwyCcP4/ev4wcN
+	 GbiJO7GP/tQOeJvIkARU2AMCh0jBur6CilQBp35IPCmu9kYxHNeKANXaPsF4vGw5NDk3U
+	 2tq26hcsel435ClUzAxUCLbKrHWAG4uqey9jV785eqwEhgJROnZBI3Dm7kreqSZ2Ny9ps
+	 Gqwu7D0B5uoY0njhhD/LPtOQswEOCnInh3Vvn5Dy5MEhKCU9goBLE0yR9SPnLcDgKxvg0
+	 eggQgkk045wOanL2m7CVSAzK/XdLr36m/BsN51cYuUk0QtumE55kUh9Sj18iTlBzRxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zz.de;
-	spf=pass smtp.mailfrom=p5.zz.de;
-	dkim=pass header.d=zz.de header.i=@zz.de header.a=rsa-sha256 header.s=mail header.b=aau9qmBB;
-	arc=none smtp.remote-ip=94.130.10.27
-Received: from pax.zz.de (pax.zz.de [94.130.10.27])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GpJokjH4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5932E606A683;
-	Thu, 31 Dec 2026 15:56:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5932E606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=zz.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=p5.zz.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04932606A31F;
+	Thu, 31 Dec 2026 16:08:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=zz.de header.i=@zz.de header.a=rsa-sha256 header.s=mail header.b=aau9qmBB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zz.de; s=mail;
-	t=1798732580; bh=t5cBws4StbVQQ8ey/opPpxFi+R0QtqL7CVRXYfYiQ3E=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=aau9qmBBDKoVjEGofi9nsp+M7V9XKLp0yJ/mw0mzaANxUi5jQwD+menXi+ddlbXe2
-	 dGTmMh/9jOGD6gh7VXp76auRek9WwD9F9A0v2o26buZc5/5cDKkeNMWGgJg31WGPR7
-	 e1z59dtgbz0MuCiUBp9kwL+J/FZoZ25ij4m0m2l8VoTK+LXM3BC5NIfoxc1C2S598d
-	 6XikOZXAysVvQfXaBKjgDQ8KeJjNu0LOcFhHLqrMc2NLggRDzPolHSi8HKxdCy2FTE
-	 2bjmVzQ6cNYuoq5896FucKz+m/vg6h7ycHlbXWjFSUUdbtGaGlaNnfwV+z1Sp/HcVB
-	 U8LQIuOyNn5lA==
-X-Virus-Scanned: Debian amavis at pax.zz.de
-Received: by pax.zz.de (Postfix, from userid 10)
-	id CC7AB1201AA; Thu, 31 Dec 2026 16:56:20 +0100 (CET)
-Received: by p5.zz.de (Postfix, from userid 1181)
-	id 1AE2F500217; Thu, 31 Dec 2026 16:56:18 +0100 (CET)
-From: Florian Lohoff <f@zz.de>
-To: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	linux-gpio@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-mips@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/3] gpio: octeon: add CN73xx, CN78xx and CNF75xx support
-Date: Thu, 31 Dec 2026 16:56:16 +0100
-Message-ID: <20261231155618.2201289-3-f@zz.de>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261231155618.2201289-1-f@zz.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GpJokjH4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A387F1F000C4;
+	Thu, 31 Dec 2026 16:08:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798733299;
+	bh=GzLM24YAv88zvW9+9IM8fathb2wb5lVIlJaQ0u0XGGE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=GpJokjH4BqK+34sRdNbXX/Q5ld6Cv0uXG0t9M2b1vmjpITTRwWn/XCa4L2euTXHtt
+	 GCTVG9Fre4cphIyeu8vrmt7VVG5CdelqQZs/E6uwCaeUyy8wJZ8sZsI0Cgd2x7j/9X
+	 FezfDMXuDn7VRzOnWojkebboMmYHnWtwzmHTazO823Hioysf454ThfAzvs/H7D16hw
+	 j8PJfZ9SqNPJc7UWjUgeWjd/hDuSkpCgOI0JbEqZ345s0903Y+HFZ6SlN1XtzZMABU
+	 BHdrK55WsKUit4DfbXXI7GMC00HAPBbm7PZm0P/3ZbYGCbg8A4gLe/N5uJNaEpyqDP
+	 OrLlHr+7lADCw==
+Message-ID: <sashiko-outbox-294088@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/3] MIPS: octeon: enable the temperature sensor on
+ NIC225E
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Florian Lohoff" <f@zz.de>
+Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261231155618.2201289-4-f@zz.de>
 References: <20261231155618.2201289-1-f@zz.de>
+ <20261231155618.2201289-4-f@zz.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -73,123 +61,104 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 31 Dec 2026 16:08:19 +0000
 
-The controller of these chips is described as cavium,octeon-7890-gpio,
-which no driver matches. Devices which depend on a GPIO never probe,
-for example the eMMC of a LiquidIO II NIC225E:
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] mips: octeon: unconditional GPIO 9 switch breaks host SMBus
+  access
+- [Low] mips: octeon: unconditional DT IRQ stripping in
+  octeon_nic225e_init()
+- [Low] mips: octeon: raw GPIO 9 CSR write bypasses gpio-octeon and
+  gpiolib
+--
 
-  octeon_mmc 1180000002000.mmc: Invalid power GPIO
+commit 98aae5f6c4c206f7a2daac92b6a4dfdceb94469a
+Author: Florian Lohoff <f@zz.de>
 
-The configuration registers are one contiguous block at offset 0x100,
-instead of being split after the 16th line. CN73xx and CNF75xx have 32
-lines, CN78xx has 20.
+MIPS: octeon: enable the temperature sensor on NIC225E
 
-GPIO interrupts are not supported.
+This commit adds an arch_initcall for cavium,nic225e boards that drives GPI=
+O 9
+high to switch the SA56004 temperature sensor to the local TWSI bus and str=
+ips
+the sensor's interrupt properties from the device tree.
 
-Tested on CN73xx only, where the eMMC now probes.
+> diff --git a/arch/mips/cavium-octeon/setup.c b/arch/mips/cavium-octeon/se=
+tup.c
+> index d6f571e9143c8..425e459169d52 100644
+> --- a/arch/mips/cavium-octeon/setup.c
+> +++ b/arch/mips/cavium-octeon/setup.c
+> @@ -1216,6 +1216,38 @@ void __init device_tree_init(void)
+>  	init_octeon_system_type();
+>  }
+> =20
+> +/* GPIO 9 switches the sensor between host SMBus (0) and local TWSI (1) =
+*/
+> +#define NIC225E_TEMP_SWITCH_GPIO 9
+> +#define NIC225E_TEMP_SWITCH_CFG CVMX_ADD_IO_SEG(0x0001070000000948ull)
 
-Signed-off-by: Florian Lohoff <f@zz.de>
----
- drivers/gpio/gpio-octeon.c | 34 ++++++++++++++++++++++++++--------
- 1 file changed, 26 insertions(+), 8 deletions(-)
+[Severity: Low]
+Should GPIO 9 be claimed through gpiolib instead of hardcoding its raw
+CSR address here?
 
-diff --git a/drivers/gpio/gpio-octeon.c b/drivers/gpio/gpio-octeon.c
-index f8fede47d943..04e656bc2139 100644
---- a/drivers/gpio/gpio-octeon.c
-+++ b/drivers/gpio/gpio-octeon.c
-@@ -7,6 +7,7 @@
-  */
- 
- #include <linux/platform_device.h>
-+#include <linux/property.h>
- #include <linux/kernel.h>
- #include <linux/module.h>
- #include <linux/gpio/driver.h>
-@@ -18,12 +19,25 @@
- #define RX_DAT 0x80
- #define TX_SET 0x88
- #define TX_CLEAR 0x90
-+/* CN73xx, CN78xx and CNF75xx: one contiguous block */
-+#define CN7XXX_BIT_CFG 0x100
-+
-+struct octeon_gpio {
-+	struct gpio_chip chip;
-+	u64 register_base;
-+	bool contiguous;
-+};
-+
- /*
-  * The address offset of the GPIO configuration register for a given
-  * line.
-  */
--static unsigned int bit_cfg_reg(unsigned int offset)
-+static unsigned int bit_cfg_reg(const struct octeon_gpio *gpio,
-+				unsigned int offset)
- {
-+	if (gpio->contiguous)
-+		return CN7XXX_BIT_CFG + 8 * offset;
-+
- 	/*
- 	 * The register stride is 8, with a discontinuity after the
- 	 * first 16.
-@@ -34,16 +48,11 @@ static unsigned int bit_cfg_reg(unsigned int offset)
- 		return 8 * (offset - 16) + 0x100;
- }
- 
--struct octeon_gpio {
--	struct gpio_chip chip;
--	u64 register_base;
--};
--
- static int octeon_gpio_dir_in(struct gpio_chip *chip, unsigned offset)
- {
- 	struct octeon_gpio *gpio = gpiochip_get_data(chip);
- 
--	cvmx_write_csr(gpio->register_base + bit_cfg_reg(offset), 0);
-+	cvmx_write_csr(gpio->register_base + bit_cfg_reg(gpio, offset), 0);
- 	return 0;
- }
- 
-@@ -69,7 +78,8 @@ static int octeon_gpio_dir_out(struct gpio_chip *chip, unsigned offset,
- 	cfgx.u64 = 0;
- 	cfgx.s.tx_oe = 1;
- 
--	cvmx_write_csr(gpio->register_base + bit_cfg_reg(offset), cfgx.u64);
-+	cvmx_write_csr(gpio->register_base + bit_cfg_reg(gpio, offset),
-+		       cfgx.u64);
- 	return 0;
- }
- 
-@@ -98,6 +108,8 @@ static int octeon_gpio_probe(struct platform_device *pdev)
- 		return PTR_ERR(reg_base);
- 
- 	gpio->register_base = (u64)reg_base;
-+	gpio->contiguous = device_is_compatible(&pdev->dev,
-+						"cavium,octeon-7890-gpio");
- 	pdev->dev.platform_data = chip;
- 	chip->label = "octeon-gpio";
- 	chip->parent = &pdev->dev;
-@@ -107,6 +119,9 @@ static int octeon_gpio_probe(struct platform_device *pdev)
- 	if (OCTEON_IS_MODEL(OCTEON_CN30XX) || OCTEON_IS_MODEL(OCTEON_CN31XX) ||
- 	    OCTEON_IS_MODEL(OCTEON_CN50XX))
- 		chip->ngpio = 24;
-+	else if (OCTEON_IS_MODEL(OCTEON_CN73XX) ||
-+		 OCTEON_IS_MODEL(OCTEON_CNF75XX))
-+		chip->ngpio = 32;
- 	else
- 		chip->ngpio = 20;
- 	chip->direction_input = octeon_gpio_dir_in;
-@@ -125,6 +140,9 @@ static const struct of_device_id octeon_gpio_match[] = {
- 	{
- 		.compatible = "cavium,octeon-3860-gpio",
- 	},
-+	{
-+		.compatible = "cavium,octeon-7890-gpio",
-+	},
- 	{ }
- };
- MODULE_DEVICE_TABLE(of, octeon_gpio_match);
--- 
-2.47.3
+With commit "gpio: octeon: add CN73xx, CN78xx and CNF75xx support",
+gpio-octeon owns this register block and exposes all 32 lines, leaving
+line 9 unclaimed.  Userspace via /dev/gpiochip* or another driver can
+clear GPIO 9 without -EBUSY and disconnect the sensor while lm90 is bound.
 
+> +
+> +static int __init octeon_nic225e_init(void)
+> +{
+> +	static const char * const props[] =3D { "interrupts", "interrupt-parent=
+" };
+> +	union cvmx_gpio_bit_cfgx cfg =3D { .s.tx_oe =3D 1 };
+> +	struct device_node *np;
+> +	int i;
+> +
+> +	if (!of_machine_is_compatible("cavium,nic225e"))
+> +		return 0;
+> +
+> +	cvmx_write_csr(CVMX_GPIO_TX_SET, 1ull << NIC225E_TEMP_SWITCH_GPIO);
+> +	cvmx_write_csr(NIC225E_TEMP_SWITCH_CFG, cfg.u64);
+
+[Severity: Medium]
+Can switching GPIO 9 unconditionally at boot break host-side thermal
+monitoring and VPD access on existing cavium,nic225e deployments?
+
+U-Boot leaves GPIO 9 low so the PCIe host and chassis BMC can read the
+SA56004 sensor and VPD EEPROM over SMBus.  Taking exclusive ownership of
+the mux in arch_initcall() cuts off host and BMC access on every boot,
+even when CONFIG_SENSORS_LM90 or CONFIG_I2C_OCTEON is disabled.
+
+Should this be gated behind an opt-in mechanism such as a boot parameter?
+
+> +
+> +	/* No GPIO irqchip on CN73xx, so the sensor would defer forever */
+> +	np =3D of_find_compatible_node(NULL, NULL, "nxp,sa56004");
+> +	if (!np)
+> +		return 0;
+> +	for (i =3D 0; i < ARRAY_SIZE(props); i++) {
+> +		struct property *prop =3D of_find_property(np, props[i], NULL);
+> +
+> +		if (prop)
+> +			of_remove_property(np, prop);
+> +	}
+
+[Severity: Low]
+Will unconditionally removing interrupts and interrupt-parent from the
+first nxp,sa56004 node silently mask valid sensor interrupts in the
+future?
+
+If cavium,octeon-7890-gpio irqchip support is later added in
+octeon-irq.c, or if a firmware DT routes the sensor to a supported
+interrupt controller, this quirk will still strip the properties.  It
+also misses interrupts-extended and any additional matching nodes.
+
+Checking whether interrupt-parent is cavium,octeon-7890-gpio (or whether
+irq_find_host() returns NULL) before removing the properties would avoid
+breaking future irqchip support.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231155618.2201=
+289-1-f@zz.de?part=3D3
