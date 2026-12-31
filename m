@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798738525;
-	b=LR9rjJn+d5Fo860D0+QNlYHunfhjGg7uXQQ6ajCz06KxRDYP7YZAKw4gboqHabcEWU90
-	 FYWhv9Cz8Q2+UumaFWNX9yyFk2uugIBCr/n/ZwbeLwp+nKNlt+2h7QDJpGsfkTwtzJZ9b
-	 mhYXVP+/vedAhY4+qXf2ljeaEh7tX2kfbguESxqwTCJhXi02QWfh4OiSGPzhBYd68qGXl
-	 WIfvBLyI8Exz2ni1zk2Va+QCf64jEoXu0xj5xLR9oix4kXN/UiaACPpEHeWBsCOB3WLPb
-	 Pw3pDJbQUdIPT+xCnGOrL2fzhxZ0vvbOCmBMCKK9NZzP5//1UeRp8+hQ7VKrfOiJzbg==
+	t=1798739344;
+	b=g2fFgr/sFvijNv0qT+/kYsmYthNrwdB+GLkuypumX63ORcqKcW8S2vUWMGgL9cr61OtN
+	 aL9jcyEFJ6MQfj7w55pB29Twfo20pTcBvK/cR1s5iZyvqoLsQEd+UxOHBu/6PmA5+wpGw
+	 5ZTp48OCm7PH49rPgUbpu0yMN6cqgJ1aVfCvtA3UgzkRDgRnCmDQrpejFptIjPnZegpt0
+	 YZObMLN+jAe8sBaSrOd56rtT27cffC2jdS3J8UALwNNAMX3wlW5zOeDIlT5ZEvdEbIncp
+	 y4GjQ+vMroOuWFlNNa/dAKllf00breWGcjhJjQzP/g3QAKYhisv/bkgrb8DJaV4Rhfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798738525;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798739344;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=01mW6J8d2MxoYrvNN3PN+VAkqd5/O9eoo4lEblpmuHc=;
-	b=ZQqPU2RKbNIxZl8VqjF0Zc8do3gJ5HJbiQrORZVvVnQvtIkuZDESSCcwZr/sOGLq74xy
-	 bqOfJbDT0vijiI0TBCJxuiMkBhBziEOhI7sdLPptlDDrtelz/AAdIFfAAuwpfi3nDNRNG
-	 pfsjQZMD3i4gFvcOuHzZkGhgQ5IE6yXN6NzIdl1i8SiinHfbx5Py7Dp0NJHfHXDdF8ZRN
-	 fIyuUc7ospKCWcOVcycvsWVz8BwkDHCAHX6m8hSEKa6KmKoLK/G+XRI3h8WpsELKgmuRn
-	 0OroVoK907C5q7Q8oxdYmw6pxXYIm7lDCDDdJHEjVZgCV8rLARbSBDImSOkAyvHyBpw==
+	bh=tNjGcH/nZSElRpeDp+bZhDc5C9kpufXIXa5XCRmR9tI=;
+	b=AD61m0kNZ/E4XgAjslqN/sTQDCwfd5TNtbdosuWtDN8dZTiupv7tbe5Mq4K/71KhZH6f
+	 KKFWnyqzd9cHCPtZyIj4BSrqTZvs+VVlM3qkG0TQyJx2kc7nkmB2QrNiTadydqSoGIXOm
+	 2G8+ndQ1y6dv66dFP8VA+FwCauL1DwAhcPvG4AGpL+IJFXX26u3ksQzckX52J9XrBbWvR
+	 lx5m2+Nd9+dKMNc4pRYeVMUIPIXxA76fpNJc5jPf7mMXExwOmzOMp0JSq7MgyKnJMQJyV
+	 ieBQRYsH3SEMGQ2u7Qv6cyKCBUsnnC9NHorLvnl7nfBhqMs8YasbIMoIS8Oc6n5Je4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jgNFEn/a";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O08lFNoP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E121C606A31F;
-	Thu, 31 Dec 2026 17:35:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 196E3606A686;
+	Thu, 31 Dec 2026 17:49:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jgNFEn/a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 926BA1F000C4;
-	Thu, 31 Dec 2026 17:35:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O08lFNoP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09C4C1F000D1;
+	Thu, 31 Dec 2026 17:49:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798738524;
-	bh=01mW6J8d2MxoYrvNN3PN+VAkqd5/O9eoo4lEblpmuHc=;
+	s=k20260515; t=1798739344;
+	bh=tNjGcH/nZSElRpeDp+bZhDc5C9kpufXIXa5XCRmR9tI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jgNFEn/ageHe5v+qyGJ81hpEmbaI+Js6YHVagBfcfiz9OUZ4/cHHhVNIX+g/WP392
-	 loiV7F8rNCQsA53tQe7jdt52FegNGsaLYj8tH/fbbij4RXrL5PuqzLhZk8n8934EvG
-	 snWUGGvow2L3g+jdKgQY/92m+iWq1h4a5qzxo2mBs5Wxkgp2dkmoTQMoXaPL3L1Zk3
-	 5sB19tLFRiI4mu0B1RTpZfDyxs3sBJfra82LNP5VaxHuwSQK2Yg+0pt7WS3RcFI7fB
-	 3q8DWsHz6qdJ/M70yhuqBCLa7gt/2k33jxLDMV5j+Br3eOUVTV6jPzczIxTGl/dWvR
-	 z9CP1BgtzcSZA==
-Date: Thu, 31 Dec 2026 11:35:17 -0600
+	b=O08lFNoPWwvz2GBhfjWukzVE5SIw76QwUzRMyjuOVEEqBx0/mI7SSlJru5MEe6UpX
+	 Yo9F6nVWwqfUFuqWJ2/SFwDk2f5NHt2a7ynFw8XVfkt3fmmTWIDKQCCN+98NK1sC8A
+	 8GSPTK+egIyBzGzBWjrQPqGaUymgVPWvzg6geYilooJ0cC8d03b9SIAEfL18jBszEQ
+	 G5fG/IyIqkgoJhV6hUxSreIkJJmagsgLK1A+rErTO2rj6bDJLyOo1DF88OzAyPyT+9
+	 vCevuPWMhFb1LtXSr3wvmBmI00ofRBauYyVJfnNEmnwljinLyTKcEITXehpH0feNpu
+	 htRhndE14+rQQ==
+Date: Thu, 31 Dec 2026 11:48:59 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Pankaj Patil <pankaj.patil@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>,
-	linux-arm-msm@vger.kernel.org, Linus Walleij <linusw@kernel.org>,
-	linux-gpio@vger.kernel.org, Bjorn Andersson <andersson@kernel.org>,
+To: Florian Lohoff <f@zz.de>
+Cc: linux-gpio@vger.kernel.org, Bartosz Golaszewski <brgl@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Yadu M G <yadu.mg@oss.qualcomm.com>
-Subject: Re: [PATCH 1/2] dt-bindings: pinctrl: qcom: seca: add gp_mn function
-Message-ID: <179873851695.523938.5238102101582811948.robh@kernel.org>
-References: <20261231-seca_gp_mn-v1-0-f180b71d9bf8@oss.qualcomm.com>
- <20261231-seca_gp_mn-v1-1-f180b71d9bf8@oss.qualcomm.com>
+	Linus Walleij <linusw@kernel.org>, linux-mips@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/3] dt-bindings: gpio: cavium,octeon-3860: add
+ cavium,octeon-7890-gpio
+Message-ID: <179873933882.546729.1295003716512692602.robh@kernel.org>
+References: <20261231155618.2201289-1-f@zz.de>
+ <20261231155618.2201289-2-f@zz.de>
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -63,17 +64,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261231-seca_gp_mn-v1-1-f180b71d9bf8@oss.qualcomm.com>
+In-Reply-To: <20261231155618.2201289-2-f@zz.de>
 
 
-On Thu, 31 Dec 2026 15:39:13 +0530, Pankaj Patil wrote:
-> Add the gp_mn pin mux function to the Seca TLMM function enum. This
-> exposes the GP M/N divider clock output and is used on gpio35.
+On Thu, 31 Dec 2026 16:56:15 +0100, Florian Lohoff wrote:
+> CN73xx, CN78xx and CNF75xx boot firmware describes the GPIO controller
+> as cavium,octeon-7890-gpio. The configuration registers are laid out
+> differently than on cavium,octeon-3860-gpio, so it needs its own
+> compatible string. The properties are the same.
 > 
-> Signed-off-by: Pankaj Patil <pankaj.patil@oss.qualcomm.com>
+> Signed-off-by: Florian Lohoff <f@zz.de>
 > ---
->  Documentation/devicetree/bindings/pinctrl/qcom,seca-tlmm.yaml | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+>  .../devicetree/bindings/gpio/cavium,octeon-3860-gpio.yaml     | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
 > 
 
 Acked-by: Rob Herring (Arm) <robh@kernel.org>
