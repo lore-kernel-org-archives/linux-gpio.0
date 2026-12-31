@@ -1,57 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798705262;
-	b=gNa3Z1KOpfdDlZTb1ZXXPSmXZlf5AddP7z2HC0BvsBv1R5laDKdCTrk/ub8cxWdl/YgJ
-	 6lChNU8Jtonw0RIDXdDfIgTZc/+8XLUF4EdlLoy73IXDy2nAxUPME7CoXHGujxRRLa+WL
-	 4QVyySdCo8dTmgHMoJqXD3CeDI+CycIkm0CBHPlqVec0hH2HZTE0yTUZ0rCUTPZ3YNA+8
-	 WndNoTSvG4k9Wxg7DDb8yiY/ROGw+WLHS0c0qF0yvy0Ld028hCi8jxR4c/rEfixRjmz6c
-	 1VKekBltnTe+u/6yBgn5rfVDhKdFBjl1gEFVwJeUGbultg5NFAxDpncWVrd81EWkpVg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798705262;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=MhP5HjBQx+VYtMTB+XGVlKtpmVw5aS1MM3+eal69dJo=;
-	b=Az7Dlz2kpQlaqbi6W598sATk36z5RgYtohWwGxOmjQJWIKBtVUWNRmKDDGNtVwZVGOX/
-	 zckrTEBx3w4A3WbVH8s8UDi9IU3zGgaaXDrPp0Lkau9MmZj8vpXmbmyke9RjsCoBj0/Zv
-	 H0DRRoZmSgDRHRemjxvEI3sbTvo4ZEsiA5E+im7772qRij0hzD0xqG+DhYRfZnxBYckYp
-	 5XkeCorimoD6dYSclSCW1PIVfh8B23tgDTgkH+4PJ6/+U/AV6A05zqlaJzWwRFz4rT9I4
-	 FkLZXP8fk6LyttRiA4DjdO4Nle6ba1ewEWe68BCaJDijbuE+s6Zqi2a54lqjakuSr0w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NFpSdFoh;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798706920;
+	b=WBbgtMFKLzDmhsfZdHOqVBLny7rHdz64vM1mIVgyNjTEwdwfKJCss0bQhOBx/m+ApvVi
+	 32Af3iqcrOwalClpm+2UALAx1qAIoj9gtteiLXwyH+f66VUbM/xV/0piy3cAMSaRU8Wc5
+	 hxVZxzToLe+kx+V0DOhnGjKZdYyNrxTC4zA1Fcj2dx9hyI2rjJPevmg2BJqM/KDeQkEaP
+	 LRFGRcIHDACOTeUstXe+4MhfQlPQEkAlUVj+Hero6f78ksUnQpRIREZXtaKcHtg3tOTf/
+	 knPqknsq/h8jUrJ9K95FyRr5NMRXuXvAyrzEoT5kYLCiuEh6cna1zDuDdevfXNyYFYw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798706920;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=faqSJHmib2Q/GzNTndIz54aQylUQDAU7ZDyOVUkf3IY=;
+	b=pyhuaGje8hTsh0YiHCRDS9Ae+FusyLwbBtZQQd3wrokjiq9vd4MzsGyC7Vb20RW5rrl8
+	 6C1JBjxWhronnrqz/OseOnqmimjUWnINZyA68uhcdXsylAGJtDAnabzRieDTiXjr1Fym0
+	 OPrrzMh2GtpZ9zPosTi6lkZML0YrfVa6Cc2ul9PXpBkeK2xLQ546UG6t1+fjWwrOsev4g
+	 SvNr7P3ysly9YeOaqF6ikaiPU8YrlI2qpsAzMhdoteLCr5OTpY2cFpkqmAkgzCAPQnUKv
+	 4cOU+GD8ujvb9Nq/p4BU4+MjXuzeuqsDDwMSgXhDuvAwYLLaEIlPeX8L+unOK+UWMLA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hz7SO45R;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B373C606A69C;
-	Thu, 31 Dec 2026 08:21:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F2EE606A693;
+	Thu, 31 Dec 2026 08:48:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NFpSdFoh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 530FE1F02821;
-	Thu, 31 Dec 2026 08:21:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hz7SO45R
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798706919;
+	b=pfERVo8pqqBiHhBcdSB+CJ//1MzO6lTTnN3XWwFFpTRdxpVIbWz3V209D8p0b5sV76tR
+	 RB9R9z4Y3GpWpgtho35ZBtxGNUslSV1Z9hFAbnnjP6sVs+d5i8dMobR7w9BgBG/wRNEfm
+	 2uuavp942HCky8MXYDrm2gn+3RtLL5y0PkS0PU41Dso4U/fjR+3v7qkKsiM9YBtDaWtai
+	 1YAPtTUGCLpTDabl2oRxcBBK96wnnKQwdezXHHWd8p989Q3NBpWRgSzCTUoP+GrXQmyiX
+	 SgJobCg6VBLyxP8816sAJ2e3wImK8vGcHqDT3hVhf77ad2zUJ8d8lA2Iq9dmtj69pZg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798706919;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=faqSJHmib2Q/GzNTndIz54aQylUQDAU7ZDyOVUkf3IY=;
+	b=NnD/DfBOfR4O+OweZ2u8ZlDlE8TOpVf9L7C8hoFFq79tn8cAtD9LlRmhwqU2oM1JxteF
+	 s8opdttqM9Myyrbujk8iWbO3z24eo4S8a7FeX8ej8sfea6ouA/i8vFTQIhHvsYQQbomI5
+	 2ySYHzha8evwbx7WD6FVSDZuRpwYKxMbh71YGv1ex4qgxwStN8brUaopovcH65jJGmaem
+	 5hfG+0+YteW0XEZ2V1vfDvCMF8phs6Iemlz3CNQXe/QsnP3hdYzc65rEr+82I4CQb1wq6
+	 4P4wksqoSP4V2AMmqAwUPwzLfEeZlUekiws/c+IhL1GuxSWLhKmAqqh/qRzKUMCLIJg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 662511F008B3;
+	Thu, 31 Dec 2026 08:48:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798705262;
-	bh=MhP5HjBQx+VYtMTB+XGVlKtpmVw5aS1MM3+eal69dJo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NFpSdFohyTJryutLEm7Prq7zug9jJMlbdXbmQ62C3gJrs+FbJH/YOYgyNJ3HZIukN
-	 i0MOQ2vJhKpxzqN57O2sIxsSDimLNdS6hmDdnQ22JY30klWj5NPNWoeaStpVDafY26
-	 ApFBl8s9Gl1ZnuFK4rZA3nsEcCYQalLUlbAKI6zb3BvwF0HwnUEBbBGj98jeeIM9PZ
-	 DmFue2j24CIhUU5BaTOLAuplyPFeWZNmxA2ha+R9W58T57ykVt2KSlvn2hya2TOwsP
-	 COnbAPNh5qo8SRAeZUfyv14vjMaiyHTkZkmboLAkdec89uugThD3CNKtcD2eFw1w2m
-	 72iQv3+9hgVOg==
-Message-ID: <sashiko-outbox-293715@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/3] pinctrl: qcom: lpass-lpi: Restore pin
- configuration after LPASS power collapse
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shawn Guo" <shengchao.guo@oss.qualcomm.com>
-Cc: linux-gpio@vger.kernel.org, linux-arm-msm@vger.kernel.org
-In-Reply-To: <20261231080520.2256719-4-shengchao.guo@oss.qualcomm.com>
-References: <20261231080520.2256719-1-shengchao.guo@oss.qualcomm.com>
- <20261231080520.2256719-4-shengchao.guo@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798706919;
+	bh=faqSJHmib2Q/GzNTndIz54aQylUQDAU7ZDyOVUkf3IY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=hz7SO45RTiVC4OEOYKdII252CTpJGEP4k6sGIWLBh0uLNKFwSNlcVd+gTFVyg8lOj
+	 HWRpQiLPFb2FtPaFZBGRNfuzv3EwDVgiGQ9Q/EopXrSY2CKSJKBEvLJKFYhFaUWVtr
+	 svo/UsSdB7gWXzmnHi8CNvi2/PZzYUqUENnZmq/7uxhDrLCQDYoLPAmQlU/MWnRXEd
+	 QiBANhm0eHywoplyL0bFErQdzh6Pni7Q/ug2e8TdnyA8lQE82+jrWF9Lb/QA8rAYeN
+	 IcQl7f1rN4n5QUqgSxdhnmckR7GfLaYSkTnDHTM/hLA4JZah+Yk1ZBLoFWTTqTFr71
+	 Z4GxEhhM5g6cg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E694A58DFC;
+	Thu, 31 Dec 2026 08:48:38 +0000 (UTC)
+From: Long Zhao via B4 Relay <devnull+longzhao.ambarella.com@kernel.org>
+Date: Thu, 31 Dec 2026 16:48:30 +0800
+Subject: [PATCH 3/3] arm64: dts: ambarella: cv75: add the SDIO IOMUX window
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -61,287 +82,58 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 08:21:01 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261231-b4-cv75-mmc-pinctrl-v1-3-0584847679f4@ambarella.com>
+References: <20261231-b4-cv75-mmc-pinctrl-v1-0-0584847679f4@ambarella.com>
+In-Reply-To: <20261231-b4-cv75-mmc-pinctrl-v1-0-0584847679f4@ambarella.com>
+To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, soc@lists.linux.dev, 
+ Long Zhao <longzhao@ambarella.com>, Long Zhao <zl020895@163.com>, 
+ linux-kernel@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798706916; l=929;
+ i=longzhao@ambarella.com; s=20260730; h=from:subject:message-id;
+ bh=8oKu6DbDfvR5KOTs0vlc/mGL8d4fp0Jd0wbQ6tOmME0=;
+ b=fzbtbfgZLB3yj0TxfvdDd6VU0iJyQZCWY5bBB+x8RqkoE2Ro1sAFlcQd5sxytJ8cYGm3q1wyf
+ kVyya3+sMnjAqcgicDBF4QPKcYRpYvKxBw8mMN7BDqvGCY8G6LmCYMa
+X-Developer-Key: i=longzhao@ambarella.com; a=ed25519;
+ pk=/xGhPTOX0/eYsyTWzyjjgAIW1Z/YD+IlnOnvcdRozow=
+X-Endpoint-Received: by B4 Relay for longzhao@ambarella.com/20260730 with
+ auth_id=903
+X-Original-From: Long Zhao <longzhao@ambarella.com>
+Reply-To: longzhao@ambarella.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] pinctrl: qcom: lpass-lpi: lost output values missed and
-  glitched in set_mux()
-- [Medium] pinctrl: qcom: lpass-lpi: lpi_gpio_set_mux() clobbers
-  existing value_shadow
-- [Medium] pinctrl: qcom: lpass-lpi: SSR restore races other listeners
-  and GLINK start
-- [Medium] pinctrl: qcom: lpass-lpi: AB-BA lock order holding lock in
-  runtime_suspend()
-- [Low] pinctrl: qcom: lpass-lpi: slew shadow state not rolled back on
-  config error
---
+From: Long Zhao <longzhao@ambarella.com>
 
-commit 6ea84b86c0675f70864712418e00a77f080c1767
-Author: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+The pin controller also owns the SDIO IOMUX block at 0xe4011000.
+Describe it as the second register window so the SD pin groups are
+programmed in the right block.
 
-pinctrl: qcom: lpass-lpi: Restore pin configuration after LPASS power colla=
-pse
+Signed-off-by: Long Zhao <longzhao@ambarella.com>
+---
+ arch/arm64/boot/dts/ambarella/cv75.dtsi | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-This commit caches programmed LPASS LPI pin configuration, output value, and
-slew rate registers and restores them on runtime resume or LPASS SSR
-notifications after power collapse.
+diff --git a/arch/arm64/boot/dts/ambarella/cv75.dtsi b/arch/arm64/boot/dts/ambarella/cv75.dtsi
+index c36b6af48237..0222d2e031f5 100644
+--- a/arch/arm64/boot/dts/ambarella/cv75.dtsi
++++ b/arch/arm64/boot/dts/ambarella/cv75.dtsi
+@@ -87,7 +87,8 @@ uart0: serial@e4000000 {
+ 
+ 			pinctrl: pinctrl@e4010000 {
+ 				compatible = "ambarella,cv75-pinctrl";
+-				reg = <0xe4010000 0x1000>;
++				reg = <0xe4010000 0x1000>, <0xe4011000 0x1000>;
++				reg-names = "iomux", "sdio-iomux";
+ 				ambarella,drive-strength-syscon = <&rct>;
+ 				ambarella,pull-syscon = <&s_scratchpad_syscon>;
+ 
 
-> diff --git a/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c b/drivers/pinctrl/q=
-com/pinctrl-lpass-lpi.c
-> index f4237cc357a57..746fc02e1f197 100644
-> --- a/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
-> +++ b/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
+-- 
+2.34.1
 
-[ ... ]
 
-> @@ -188,7 +233,7 @@ static int lpi_gpio_set_mux(struct pinctrl_dev *pctld=
-ev, unsigned int function,
->  		return ret;
-> =20
->  	guard(mutex)(&pctrl->lock);
-> -	lpi_gpio_read_reg(pctrl, pin, LPI_GPIO_CFG_REG, &val);
-> +	val =3D lpi_gpio_get_cfg(pctrl, pin);
-> =20
->  	/*
->  	 * If this is the first time muxing to GPIO and the direction is
-> @@ -200,16 +245,18 @@ static int lpi_gpio_set_mux(struct pinctrl_dev *pct=
-ldev, unsigned int function,
->  	    !test_and_set_bit(group, pctrl->ever_gpio)) {
->  		lpi_gpio_read_reg(pctrl, pin, LPI_GPIO_VALUE_REG, &io_val);
-> =20
-> -		if (io_val & LPI_GPIO_VALUE_IN_MASK) {
-> -			if (!(io_val & LPI_GPIO_VALUE_OUT_MASK))
-> -				lpi_gpio_write_reg(pctrl, pin,
-> -						   LPI_GPIO_VALUE_REG,
-> -						   io_val | LPI_GPIO_VALUE_OUT_MASK);
-> +		if (io_val & LPI_GPIO_VALUE_IN_MASK)
-> +			out_val =3D io_val | LPI_GPIO_VALUE_OUT_MASK;
-> +		else
-> +			out_val =3D io_val & ~LPI_GPIO_VALUE_OUT_MASK;
-> +
-> +		if (out_val !=3D io_val) {
-> +			lpi_gpio_write_reg(pctrl, pin, LPI_GPIO_VALUE_REG,
-> +					   out_val);
->  		} else {
-> -			if (io_val & LPI_GPIO_VALUE_OUT_MASK)
-> -				lpi_gpio_write_reg(pctrl, pin,
-> -						   LPI_GPIO_VALUE_REG,
-> -						   io_val & ~LPI_GPIO_VALUE_OUT_MASK);
-> +			/* Not written, but needed to restore the pin */
-> +			pctrl->value_shadow[pin] =3D out_val;
-> +			__set_bit(pin, pctrl->value_valid);
->  		}
->  	}
-
-[Severity: Medium]
-Can this overwrite an already valid value_shadow[pin] with 0 after an LPASS
-power collapse?
-
-Because lpi_gpio_pinmux_ops does not implement gpio_request_enable, gpiolib
-output setup (gpiod_direction_output() -> lpi_config_set()) sets cfg_shadow,
-value_shadow, cfg_valid, and value_valid without setting ever_gpio.  If LPA=
-SS
-power collapses and resets LPI_GPIO_VALUE_REG to 0, a first lpi_gpio_set_mu=
-x()
-to GPIO before restore reads val from cfg_shadow with LPI_GPIO_OE_MASK set,
-reads 0 from hardware LPI_GPIO_VALUE_REG, and overwrites value_shadow[pin]
-with 0.
-
-Even when lpi_pinctrl_restore() runs later, the pin is then restored low
-instead of high.  Checking !test_bit(pin, pctrl->value_valid) before sampli=
-ng
-hardware LPI_GPIO_VALUE_REG would avoid clobbering the saved output value.
-
-[ ... ]
-
-> @@ -320,12 +367,38 @@ static int lpi_config_set_slew_rate(struct lpi_pinc=
-trl *pctrl,
->  	if (ret < 0)
->  		return ret;
-> =20
-> +	field =3D LPI_SLEW_RATE_MASK << slew_offset;
-> +
->  	mutex_lock(&pctrl->lock);
-> =20
-> -	sval =3D ioread32(reg);
-> -	sval &=3D ~(LPI_SLEW_RATE_MASK << slew_offset);
-> -	sval |=3D slew << slew_offset;
-> -	iowrite32(sval, reg);
-> +	if (pctrl->data->flags & LPI_FLAG_SLEW_RATE_SAME_REG) {
-> +		if (reg =3D=3D lpi_gpio_reg(pctrl, group, LPI_GPIO_CFG_REG)) {
-> +			sval =3D lpi_gpio_get_cfg(pctrl, group);
-> +			sval =3D (sval & ~field) | (slew << slew_offset);
-> +			iowrite32(sval, reg);
-> +			pctrl->cfg_shadow[group] =3D sval;
-> +			__set_bit(group, pctrl->cfg_valid);
-> +		} else {
-> +			sval =3D ioread32(reg);
-> +			sval =3D (sval & ~field) | (slew << slew_offset);
-> +			iowrite32(sval, reg);
-> +		}
-> +	} else {
-> +		u32 *shadow =3D g->slew_base_spare_1 ? &pctrl->spare_1_shadow :
-> +						     &pctrl->slew_shadow;
-> +		u32 *mask =3D g->slew_base_spare_1 ? &pctrl->spare_1_mask :
-> +						   &pctrl->slew_mask;
-> +
-> +		/* Keep the fields set here even if the register was reset */
-> +		sval =3D ioread32(reg);
-> +		sval =3D (sval & ~*mask) | (*shadow & *mask);
-> +		sval =3D (sval & ~field) | (slew << slew_offset);
-> +		iowrite32(sval, reg);
-> +
-> +		/* Only this pin's field, the others may not be set here */
-> +		*shadow =3D (*shadow & ~field) | (slew << slew_offset);
-> +		*mask |=3D field;
-> +	}
-> =20
->  	mutex_unlock(&pctrl->lock);
-
-[Severity: Low]
-Should these shadow updates wait until lpi_config_set() finishes validating
-configs[] and acquires the runtime PM reference?
-
-lpi_config_set() calls lpi_config_set_slew_rate() inside its parsing loop, =
-so
-if a later entry in configs[] returns -EINVAL or pm_runtime_resume_and_get()
-fails, the mutated cfg_shadow/cfg_valid or slew_shadow/slew_mask state is
-left behind and re-applied on future resumes and ADSP restarts.  Deferring
-the slew-rate update until after validation and runtime PM resume avoids
-partial shadow updates.
-
-[ ... ]
-
-> @@ -698,31 +782,31 @@ int lpi_pinctrl_probe(struct platform_device *pdev)
-
-[ ... ]
-
-> +	pctrl->ssr_nb.notifier_call =3D lpi_pinctrl_ssr_notify;
-> +	pctrl->ssr_cookie =3D qcom_register_ssr_notifier("lpass", &pctrl->ssr_n=
-b);
-> +	if (IS_ERR(pctrl->ssr_cookie)) {
-> +		dev_warn(dev, "failed to register for audio DSP restarts: %ld\n",
-> +			 PTR_ERR(pctrl->ssr_cookie));
-> +		pctrl->ssr_cookie =3D NULL;
-> +	}
-
-[Severity: Medium]
-Can other LPASS SSR listeners and GLINK consumers run before
-lpi_pinctrl_ssr_notify() restores the pins?
-
-pctrl->ssr_nb.priority is left at 0.  When lpass_tlmm defers probe for
-q6prmcc or q6afecc clocks, earlier-probed priority-0 listeners such as
-drivers/slimbus/qcom-ngd-ctrl.c:qcom_slim_ngd_ctrl_probe() run before
-lpi_pinctrl_ssr_notify() on QCOM_SSR_AFTER_POWERUP.  Setting a higher
-priority such as INT_MAX on pctrl->ssr_nb would order it ahead of other
-listeners.
-
-In addition, drivers/remoteproc/qcom_q6v5_pas.c:qcom_pas_probe() registers
-glink_subdev before ssr_subdev, so rproc_start_subdevices() brings up GLINK
-before QCOM_SSR_AFTER_POWERUP fires:
-
-CPU0                              CPU1
-rproc_start_subdevices()
-  glink_subdev->start()
-                                  audio consumer wakes via GLINK
-                                    accesses LPI peripheral  <-- reset pins
-  ssr_subdev->start()
-    lpi_pinctrl_ssr_notify()
-      lpi_pinctrl_check_restore()
-
-Because lpi_pinctrl_hold() keeps the pin controller runtime active, consumer
-device links do not trigger lpi_pinctrl_runtime_resume(), so consumers can
-access peripherals while the pins are still in their reset state.
-
-[ ... ]
-
-> @@ -731,16 +815,167 @@ void lpi_pinctrl_remove(struct platform_device *pd=
-ev)
-
-[ ... ]
-
-> +static bool lpi_pinctrl_lost_context(struct lpi_pinctrl *pctrl)
-> +{
-> +	unsigned int pin;
-> +	u32 val;
-> +
-> +	for_each_set_bit(pin, pctrl->cfg_valid, pctrl->data->npins) {
-> +		lpi_gpio_read_reg(pctrl, pin, LPI_GPIO_CFG_REG, &val);
-> +		if ((val ^ pctrl->cfg_shadow[pin]) & lpi_gpio_cfg_mask(pctrl, pin))
-> +			return true;
-> +	}
-> +
-> +	return lpi_slew_lost(pctrl, LPI_SLEW_RATE_CTL_REG, pctrl->slew_shadow,
-> +			     pctrl->slew_mask) ||
-> +	       lpi_slew_lost(pctrl, LPI_SPARE_1_REG, pctrl->spare_1_shadow,
-> +			     pctrl->spare_1_mask);
-> +}
-
-[Severity: Medium]
-Can lpi_pinctrl_lost_context() miss a reset LPI_GPIO_VALUE_REG after a mux
-update on an output-high pin?
-
-After LPASS power collapse resets both LPI_GPIO_CFG_REG and LPI_GPIO_VALUE_=
-REG
-to 0, an lpi_gpio_set_mux() call on a runtime-active output-high pin (with
-ever_gpio already set) fetches cfg_shadow[pin] with LPI_GPIO_OE_MASK enabled
-and writes it to LPI_GPIO_CFG_REG without restoring LPI_GPIO_VALUE_REG firs=
-t.
-That immediately drives a low glitch on the pin (such as an active-low
-amplifier reset line).
-
-Because LPI_GPIO_CFG_REG now matches cfg_shadow[pin] and
-lpi_pinctrl_lost_context() never compares value_valid pins against
-LPI_GPIO_VALUE_REG, a subsequent lpi_pinctrl_check_restore() skips
-lpi_pinctrl_restore() and leaves the output stuck low.
-
-[ ... ]
-
-> +static int lpi_pinctrl_runtime_suspend(struct device *dev)
-> +{
-> +	struct lpi_pinctrl *pctrl =3D dev_get_drvdata(dev);
-> +	int ret;
-> +
-> +	/* Not while lpi_pinctrl_ssr_notify() accesses the registers */
-> +	guard(mutex)(&pctrl->lock);
-> +
-> +	ret =3D pm_clk_suspend(dev);
-> +	if (!ret)
-> +		pctrl->clocks_on =3D false;
-> +
-> +	return ret;
-> +}
-
-[Severity: Medium]
-Can holding pctrl->lock across pm_clk_suspend() cause an ABBA deadlock with
-the clock framework's prepare_lock?
-
-LPASS LPI vote clocks (clk_vote_q6dsp_ops) only implement prepare and
-unprepare, so pm_clk_suspend() -> __pm_clk_disable() calls
-clk_disable_unprepare() and takes prepare_lock while holding pctrl->lock.
-Because this driver registers a sleeping gpio_chip, any sleeping GPIO clock
-provider (drivers/clk/clk-gpio.c:clk_sleeping_gpio_gate_prepare()) wired to
-an LPASS LPI GPIO acquires these locks in the reverse order:
-
-CPU0                              CPU1
-----                              ----
-lock(&pctrl->lock)
-                                  lock(&prepare_lock)
-lock(&prepare_lock)
-                                  lock(&pctrl->lock)
-
- *** DEADLOCK ***
-
-CPU0: lpi_pinctrl_runtime_suspend() -> pm_clk_suspend() ->
-      clk_disable_unprepare()
-CPU1: clk_prepare() -> clk_sleeping_gpio_gate_prepare() ->
-      gpiod_set_value_cansleep() -> lpi_config_set()
-
-Matching lpi_pinctrl_runtime_resume(), clearing pctrl->clocks_on =3D false
-under scoped_guard(mutex, &pctrl->lock) before calling pm_clk_suspend() (and
-restoring it on error) avoids holding pctrl->lock across clock operations.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231080520.2256=
-719-1-shengchao.guo@oss.qualcomm.com?part=3D3
