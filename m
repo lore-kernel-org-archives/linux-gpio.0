@@ -1,91 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798676383;
-	b=OkWugOBbEaGReG0HGJ7OA9FS2PAplDAEvh1P5mPE7CAKrdjDqKG2NmDOkbEnOhxyspDh
-	 +FiHvoLO6fl5EZRv8cDdBh9jNgdsHQmGMyglR7Q4G7Ge+Xa3a36UhO2YzbaeLjWj5tf1P
-	 TbIZXERP91xs2/+3HUi+tS1oe5yBphF6jjS+y8jGqJj2eQ59Xr1GpjhqT+mDO0x1By5xf
-	 Ez3UKIvVPXVBIHsuP6QUR9mJoNVKso+owZcpTqqC6CWewwiXb17roai7CHvHnE4Hg0QGz
-	 qUPGDstzxLFv28Bs9k8QwQ1U/J4DUNuAcbwQp2xswyJUR169+2aFVRuLoDSSmzzFr8g==
+	t=1798682505;
+	b=4Tpi37bnfRHLhElZHwK4TzoeVqlRgJ4jT6COoNLXSQnRcYTpwdYoBw0UD+x/yMeHVrCA
+	 TwSTLRH930ZH+X4vvtZzpRfNaDPWs1P8L2jD7n7+/xuqqjaM7DFUDV6adRwMhqIhXt0ld
+	 msj+cKmBJYuvnLaQ+2HEowo1dmpgxeYzPtWPjlrUZf2m8UhF0SpRFnkLhNj7ITMRroFT0
+	 D9hJVBwvWfNsCXeOLmp82vXBEPt/DLS78NMcOt2luE/3YUrteh6kFV2NOQ45OCMMw95yw
+	 Or+RTrcs/u/PHDnzD3CsHJhiZCL6oGgfVKS/De1jfGSj2QZxMkYPIq/8VevRukNIpqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798676383;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798682505;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:X-Patch-Reply:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=uaLE+EFdNvR1qlnJI7zamIbhRHg5QQjUVgaBBOBrROY=;
-	b=V+EgMwRFXiVM0vgnX95zLJ5laBe2QGw3pVkVxDpssI38A94ZOgS/nPxYPhaiWLWntlHW
-	 BJKYGnzjkRL59U6TARPu63LXsvTVLyjDntaPz3UBCCUFNMZ4dVIL735dq1hlOpS9XC6kv
-	 xjY9P2OV2fyvP7szWv/ngnw4VyPkV22SLyh5GAapTDGwfAgjWr0qsWX9+oGcIpKWs2X6W
-	 tZ0Z/a6Nhm8mL/w6+7cOADzRaZp716YrndGZDJD9LcbSDG8OnDwyKLZN3l76Hpzd6QpOK
-	 D6YS/He76KSWXkCGXFplIUnMnpfRZ1gd44wde40PWw0ch/pje6aqhHnjhG9fxToV5+Q==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=6b6xHLp1Rl1GJPejFOyRiUyvbsMAKGp8pHqEYjRnLOM=;
+	b=ZiAjQBOQFPj1zmHc03/48C1GBtlCGUFxzPa71+fsBQjCmtOIX54cZ1WUcWKtGhcNGglB
+	 vGKq3RPFL9nkIsLcJ1mZzlbsOZsCXqBE5Zuzr1rG7uDlg/DZ5isZd9YB5o372lTfcf6Xi
+	 DHkhOnmKDXdwlsNwKH/Zfdan21hWnH9ooZmJgja+nrgjFYzUUetyifvzzKJ7r/sszJrH8
+	 SQXtwnkrS347Nssk8i+Wnt8AwQl585y2+skZnLz0B3cWDBBFxRYvNN4TB0gkPQWalVzST
+	 28kxZK/n4ovQ21GcwQB/S9EWYnRgdsQFs5UlPyA5t6+vmqUppv1Wf6qSp0P5khjxHBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lxo/ljdS";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RUzE6rBi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC74E606A31F;
-	Thu, 31 Dec 2026 00:19:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD37D606A31F;
+	Thu, 31 Dec 2026 02:01:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxo/ljdS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C01971F000DC;
-	Thu, 31 Dec 2026 00:19:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RUzE6rBi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE22E1F000DA;
+	Thu, 31 Dec 2026 02:01:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798676382;
-	bh=uaLE+EFdNvR1qlnJI7zamIbhRHg5QQjUVgaBBOBrROY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lxo/ljdScbKdfFrluvehzn+U9sEPrUl1tnWKm6yFM3dMThcleMHwiPIxwYSHtzPnz
-	 PqD0iqeIKUgRrrSVTl7NmSe8JJeePC13c1qoVRnG2V/Bs9hk1R0PgidEMmqRgptCFw
-	 od8+DNsocjHP19Pp3QZwzGFfe6SLiNfEQ/VIWIyAtzcdGd12nMWH6Ws5Cu0pT+ChYY
-	 BWGVvjgofADcECSY3gPrUiCE1flZneENK9kBN229NXagGFi6HEwxoKv/eERCfAfSQR
-	 s9uAcb25cZe8fGV9QX5Oyg5Rn9Ih1VQpWJJ5EmIy0TD5Vne62TMwURNzPyyDu+Xfk/
-	 hPB1DCqqkEyUw==
-From: Danilo Krummrich <dakr@kernel.org>
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: gregkh@linuxfoundation.org,
-	rafael@kernel.org,
-	johan@kernel.org,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	broonie@kernel.org,
-	geert+renesas@glider.be,
-	linusw@kernel.org,
-	brgl@kernel.org,
-	vishal.l.verma@intel.com,
-	dave.jiang@intel.com,
-	alison.schofield@intel.com,
-	iweiny@kernel.org,
-	mst@redhat.com,
-	jasowangio@gmail.com,
-	eperezma@redhat.com,
-	xuanzhuo@linux.alibaba.com,
-	jgross@suse.com,
-	sstabellini@kernel.org,
-	oleksandr_tyshchenko@epam.com,
-	baohua@kernel.org,
-	xiaqinxin@huawei.com,
-	m.szyprowski@samsung.com,
-	robin.murphy@arm.com,
-	u.kleine-koenig@baylibre.com,
-	driver-core@lists.linux.dev,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-spi@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	nvdimm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	netdev@vger.kernel.org,
-	xen-devel@lists.xenproject.org,
-	iommu@lists.linux.dev
-Subject: Re: [PATCH 00/10] driver core: Follow-up fixes for driver_override
-Date: Thu, 31 Dec 2026 01:19:32 +0100
-Message-ID: <20261231001932.2318970-1-dakr@kernel.org>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261220231616.2142382-1-dakr@kernel.org>
-References: <20261220231616.2142382-1-dakr@kernel.org>
-X-Patch-Reply: applied
+	s=k20260515; t=1798682505;
+	bh=6b6xHLp1Rl1GJPejFOyRiUyvbsMAKGp8pHqEYjRnLOM=;
+	h=From:To:Cc:Subject:Date;
+	b=RUzE6rBifvQFSuL7j5nJo4/gzJKo5Xi/SQ8erIt9fyT8MUrWQUIYVt2dGIcIfcE02
+	 YE+r05WreV1otnf7T8kwkrEYYVXRpG/drtK3EU7M8Um3cxwWHjDz8JarCKveguU/GU
+	 0VipTuAApgPOvZe12KWCqviepg2y0QxFmycggBwHRfb5Z0/K1CeUeuk6ET3tcsrOcl
+	 h/A0CrniFkk8VEiBPOrv6xvicZ8haqMZ6p+AAzSjWlDScZ9MkK3/Z41rhKnR+z3nZb
+	 bSJve87y/46k8B3CHvxyaer7YOjgEU8Alepgr1fVlLkNPDBxM8tWhr57KHrUb1xihJ
+	 Y723NNsCJw4Gg==
+From: Sasha Levin <sashal@kernel.org>
+To: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>
+Cc: linux-gpio@vger.kernel.org,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Kent Gibson <warthog618@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] gpiolib: set desc->gdev before the device is added to gpio_devices
+Date: Wed, 30 Dec 2026 21:01:43 -0500
+Message-ID: <20261231020143.320491-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -95,40 +59,80 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Mon, 21 Dec 2026 00:15:44 +0100, Danilo Krummrich wrote:
-> [PATCH 00/10] driver core: Follow-up fixes for driver_override
+Reading /sys/kernel/debug/gpio while a GPIO chip is being registered can
+crash with a NULL pointer dereference:
 
-Applied, thanks!
+  KASAN: null-ptr-deref in range [0x0000000000000558-0x000000000000055f]
+  RIP: 0010:__srcu_check_read_flavor+0x61/0x2e0
+  Call Trace:
+   gpiolib_seq_show+0x56e/0x890
+   seq_read_iter+0x45d/0xb10
+   seq_read+0x1ff/0x2e0
+   full_proxy_read+0x103/0x1a0
+   vfs_read+0x18c/0x900
 
-  Branch: driver-core-linus
-  Tree:   git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git
+gpiochip_add_data_with_key() adds the new device to gpio_devices first
+and sets desc->gdev later, in the loop that initializes the line
+directions. The list is walked under SRCU only, so a reader can find the
+device in between and gpiolib_dbg_show() dereferences the NULL
+desc->gdev. The reader dies inside the SRCU read section, so the next
+gpiochip_remove() hangs. A write to /sys/class/gpio/export can crash too.
 
-[1/10] driver core: fix allow_driver_override in the workaround comment
-      commit: 3a9abc0857d2
-[2/10] docs: driver-model: document driver_override restrictions
-      commit: dc7080be850d
-[3/10] nvdimm: ramdax: Allow untainted use of driver_override
-      commit: 7b99e1a53afb
-[4/10] gpio: aggregator: Allow untainted use of driver_override
-      commit: 6126861e7144
-[5/10] bus: simple-pm-bus: Allow untainted use of driver_override
-      commit: 66348918af27
-[6/10] vdpa: Allow untainted use of driver_override
-      commit: 7d765b8c520a
-[7/10] xen/pciback: Allow untainted use of driver_override
-      commit: 6231549185b5
-[8/10] dma-mapping: benchmark: Allow untainted use of driver_override
-      commit: b8abacb23b6a
-[9/10] driver core: Add device_driver_override_excludes()
-      commit: 45be613bdec4
-[10/10] spi: Fix driver matching for devices created via new_device
-      commit: c773cf0e4928
+The window came with commit e348544f7994 ("gpio: protect the list of GPIO
+devices with SRCU"), which dropped the lock held across both steps. Commit
+fa17f749ee5b ("gpiolib: unify two loops initializing GPIO descriptors")
+made it longer.
 
-The patches will appear in the next linux-next integration (typically within 24
-hours on weekdays).
+Set desc->gdev right after the descriptors are allocated. This is not a
+plain revert of fa17f749ee5b: the loop removed there ran after the device
+was added to the list.
 
-The patches are queued up for Linus's tree and should land in the next -rc
-release.
+Found while analysing a report from slockdep, a static lock-order checker.
+
+Fixes: e348544f7994 ("gpio: protect the list of GPIO devices with SRCU")
+Fixes: fa17f749ee5b ("gpiolib: unify two loops initializing GPIO descriptors")
+Cc: stable@vger.kernel.org
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+v2: Commit message only: name the two commits that opened and widened the
+    window, and say why this is not a plain revert (Andy Shevchenko). No
+    code change.
+v1: https://lore.kernel.org/r/20261228165332.448997-1-sashal@kernel.org
+
+ drivers/gpio/gpiolib.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
+index cf21816121917..a32f39f2decff 100644
+--- a/drivers/gpio/gpiolib.c
++++ b/drivers/gpio/gpiolib.c
+@@ -1271,6 +1271,13 @@ int gpiochip_add_data_with_key(struct gpio_chip *gc, void *data,
+ 		goto err_put_device;
+ 	}
+ 
++	/*
++	 * Walkers of the gpio_devices list dereference desc->gdev, so it must
++	 * be set before the device is added to the list.
++	 */
++	for (desc_index = 0; desc_index < gc->ngpio; desc_index++)
++		gdev->descs[desc_index].gdev = gdev;
++
+ 	gdev->label = kstrdup_const(gc->label ?: "unknown", GFP_KERNEL);
+ 	if (!gdev->label) {
+ 		ret = -ENOMEM;
+@@ -1344,8 +1351,6 @@ int gpiochip_add_data_with_key(struct gpio_chip *gc, void *data,
+ 	for (desc_index = 0; desc_index < gc->ngpio; desc_index++) {
+ 		struct gpio_desc *desc = &gdev->descs[desc_index];
+ 
+-		desc->gdev = gdev;
+-
+ 		/*
+ 		 * We would typically want to use gpiochip_get_direction() here
+ 		 * but we must not check the return value and bail-out as pin
+
+base-commit: 27791b886049fc664dc2cb1cd517807f0895450b
+-- 
+2.53.0
+
