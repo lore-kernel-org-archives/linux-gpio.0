@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798682505;
-	b=4Tpi37bnfRHLhElZHwK4TzoeVqlRgJ4jT6COoNLXSQnRcYTpwdYoBw0UD+x/yMeHVrCA
-	 TwSTLRH930ZH+X4vvtZzpRfNaDPWs1P8L2jD7n7+/xuqqjaM7DFUDV6adRwMhqIhXt0ld
-	 msj+cKmBJYuvnLaQ+2HEowo1dmpgxeYzPtWPjlrUZf2m8UhF0SpRFnkLhNj7ITMRroFT0
-	 D9hJVBwvWfNsCXeOLmp82vXBEPt/DLS78NMcOt2luE/3YUrteh6kFV2NOQ45OCMMw95yw
-	 Or+RTrcs/u/PHDnzD3CsHJhiZCL6oGgfVKS/De1jfGSj2QZxMkYPIq/8VevRukNIpqg==
+	t=1798683169;
+	b=v7CvMXVJ18KiGzMSKnRufXID0ww7tL/Ti4mQjcBU83XLW9ZedP0H+xsifh5atF+4HwAt
+	 N0I+uw5MT0rFqpHo2o+wtLpmeN27JEUNVd+2jhvL1nL+eBQGqp0gG32woFHlhmHkGRe06
+	 X4/86/nQeYrEtD0HdR7puvVK8S1eMdtMnXa41fh437/4MXfRe5kmtkbbxqseOFyd8bUkw
+	 rnK+v71vzK/AC9Hdo7GRlOw83xSBZDJFYmz2D96YOnytM4+mg9hDkRIGIiXENUYtX5FsJ
+	 BMYaWIt9MV2LiZMW7wMmOvT0oyAxl9KM2rKjZir8rHKZIal2As/wbfWIpVm2k0aqHHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798682505;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=6b6xHLp1Rl1GJPejFOyRiUyvbsMAKGp8pHqEYjRnLOM=;
-	b=ZiAjQBOQFPj1zmHc03/48C1GBtlCGUFxzPa71+fsBQjCmtOIX54cZ1WUcWKtGhcNGglB
-	 vGKq3RPFL9nkIsLcJ1mZzlbsOZsCXqBE5Zuzr1rG7uDlg/DZ5isZd9YB5o372lTfcf6Xi
-	 DHkhOnmKDXdwlsNwKH/Zfdan21hWnH9ooZmJgja+nrgjFYzUUetyifvzzKJ7r/sszJrH8
-	 SQXtwnkrS347Nssk8i+Wnt8AwQl585y2+skZnLz0B3cWDBBFxRYvNN4TB0gkPQWalVzST
-	 28kxZK/n4ovQ21GcwQB/S9EWYnRgdsQFs5UlPyA5t6+vmqUppv1Wf6qSp0P5khjxHBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798683169;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=sFurfijap2r72vh+xtGlTeHoQo/tuv4JQXzpxETjXf8=;
+	b=KF9FoD5APmsSOlz5ozdsz8aGNQQR+tsiVip2oMLEOZS3g3M3JSaSq1cdtbuqNYwf/VnS
+	 Q/B3DTojxaMVpAE7W+upUeCo+lZYXJDTPQsmRTjcbXfZn3IAgPd+KuyqZJHJjLkjGpQnc
+	 +kGd8rbgz6Lfjng+CIRqCEH4+WDlC7nPpcXei/tKMRTROXF9jIpMOpHQVBIDGeao1jtwh
+	 hIDQGCYRkzUxPdemwkfJlEoGXaSouWRlKtax7iSj++22U7qymJEL4/ZB4xgf2/NtBFTGR
+	 9xLn+y/i12NDEU4vLJLstLjSROqpSqIGMdnpP9VTOmE+nBob83gZhslrlqt4k7gWRFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RUzE6rBi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1LzhD76;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD37D606A31F;
-	Thu, 31 Dec 2026 02:01:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F7E0606A697
+	for <linux-gpio@vger.kernel.org>; Thu, 31 Dec 2026 02:12:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RUzE6rBi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE22E1F000DA;
-	Thu, 31 Dec 2026 02:01:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1LzhD76
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3DD91F000DA;
+	Thu, 31 Dec 2026 02:12:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798682505;
-	bh=6b6xHLp1Rl1GJPejFOyRiUyvbsMAKGp8pHqEYjRnLOM=;
-	h=From:To:Cc:Subject:Date;
-	b=RUzE6rBifvQFSuL7j5nJo4/gzJKo5Xi/SQ8erIt9fyT8MUrWQUIYVt2dGIcIfcE02
-	 YE+r05WreV1otnf7T8kwkrEYYVXRpG/drtK3EU7M8Um3cxwWHjDz8JarCKveguU/GU
-	 0VipTuAApgPOvZe12KWCqviepg2y0QxFmycggBwHRfb5Z0/K1CeUeuk6ET3tcsrOcl
-	 h/A0CrniFkk8VEiBPOrv6xvicZ8haqMZ6p+AAzSjWlDScZ9MkK3/Z41rhKnR+z3nZb
-	 bSJve87y/46k8B3CHvxyaer7YOjgEU8Alepgr1fVlLkNPDBxM8tWhr57KHrUb1xihJ
-	 Y723NNsCJw4Gg==
-From: Sasha Levin <sashal@kernel.org>
-To: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>
-Cc: linux-gpio@vger.kernel.org,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Kent Gibson <warthog618@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] gpiolib: set desc->gdev before the device is added to gpio_devices
-Date: Wed, 30 Dec 2026 21:01:43 -0500
-Message-ID: <20261231020143.320491-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	s=k20260515; t=1798683169;
+	bh=sFurfijap2r72vh+xtGlTeHoQo/tuv4JQXzpxETjXf8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=S1LzhD76adCsjgo0hNuI9nS0P6G+hsEY2IkORiE9dahjkfHg5Ox8JpX/YGrydvwyn
+	 RHLukW1x75VdZn1jNLrGp6acgO9LxmO/FFh6Y/E2sJzU5awbEzpKgwO6+ngmUucNxr
+	 q8ls1jZk/JhM4hakExx2sOAaHLjDdsX+wpEabcdB4TMs/hytHCggYNuEtsDwGqQSNR
+	 umqK2N5dt1RwwIPGjjUgZY9G1xm9RMUSMauA+IcI2Lj1FEXPMfjOujnD0wgsE6LJL4
+	 UGiuyjet8G5YpX7pFEA0ptTgCxFI4pkfFOVbn3fa7Ry1rzOuO16MV9pwqweQydWN+U
+	 s/FGJ+MI3oVfw==
+Message-ID: <sashiko-outbox-293485@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] gpiolib: set desc->gdev before the device is added
+ to gpio_devices
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Sasha Levin" <sashal@kernel.org>
+Cc: linux-gpio@vger.kernel.org
+In-Reply-To: <20261231020143.320491-1-sashal@kernel.org>
+References: <20261231020143.320491-1-sashal@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -59,80 +60,71 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 31 Dec 2026 02:12:48 +0000
 
-Reading /sys/kernel/debug/gpio while a GPIO chip is being registered can
-crash with a NULL pointer dereference:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] gpiolib: early desc->gdev init lets gpio_to_desc() bypass
+  valid_mask
+--
 
-  KASAN: null-ptr-deref in range [0x0000000000000558-0x000000000000055f]
-  RIP: 0010:__srcu_check_read_flavor+0x61/0x2e0
-  Call Trace:
-   gpiolib_seq_show+0x56e/0x890
-   seq_read_iter+0x45d/0xb10
-   seq_read+0x1ff/0x2e0
-   full_proxy_read+0x103/0x1a0
-   vfs_read+0x18c/0x900
+commit 81aec5ebe51187c5f87f21454ca837be58190fa9
+Author: Sasha Levin <sashal@kernel.org>
 
-gpiochip_add_data_with_key() adds the new device to gpio_devices first
-and sets desc->gdev later, in the loop that initializes the line
-directions. The list is walked under SRCU only, so a reader can find the
-device in between and gpiolib_dbg_show() dereferences the NULL
-desc->gdev. The reader dies inside the SRCU read section, so the next
-gpiochip_remove() hangs. A write to /sys/class/gpio/export can crash too.
+gpiolib: set desc->gdev before the device is added to gpio_devices
 
-The window came with commit e348544f7994 ("gpio: protect the list of GPIO
-devices with SRCU"), which dropped the lock held across both steps. Commit
-fa17f749ee5b ("gpiolib: unify two loops initializing GPIO descriptors")
-made it longer.
+This commit moves the initialization of each descriptor's gdev pointer in
+gpiochip_add_data_with_key() to right after gdev->descs is allocated,
+before the device is added to the gpio_devices list.
 
-Set desc->gdev right after the descriptors are allocated. This is not a
-plain revert of fa17f749ee5b: the loop removed there ran after the device
-was added to the list.
+> diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
+> index cf21816121917..a32f39f2decff 100644
+> --- a/drivers/gpio/gpiolib.c
+> +++ b/drivers/gpio/gpiolib.c
+> @@ -1271,6 +1271,13 @@ int gpiochip_add_data_with_key(struct gpio_chip *g=
+c, void *data,
+>  		goto err_put_device;
+>  	}
+> =20
+> +	/*
+> +	 * Walkers of the gpio_devices list dereference desc->gdev, so it must
+> +	 * be set before the device is added to the list.
+> +	 */
+> +	for (desc_index =3D 0; desc_index < gc->ngpio; desc_index++)
+> +		gdev->descs[desc_index].gdev =3D gdev;
+> +
+>  	gdev->label =3D kstrdup_const(gc->label ?: "unknown", GFP_KERNEL);
+>  	if (!gdev->label) {
+>  		ret =3D -ENOMEM;
 
-Found while analysing a report from slockdep, a static lock-order checker.
+[Severity: Medium]
+Can setting desc->gdev before gpiodev_add_to_list_unlocked() let a
+concurrent caller bypass valid_mask?
 
-Fixes: e348544f7994 ("gpio: protect the list of GPIO devices with SRCU")
-Fixes: fa17f749ee5b ("gpiolib: unify two loops initializing GPIO descriptors")
-Cc: stable@vger.kernel.org
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
-v2: Commit message only: name the two commits that opened and widened the
-    window, and say why this is not a plain revert (Andy Shevchenko). No
-    code change.
-v1: https://lore.kernel.org/r/20261228165332.448997-1-sashal@kernel.org
+gpiochip_init_valid_mask() still runs after the device is added to
+gpio_devices.  Until it finishes applying reserved ranges and
+gc->init_valid_mask(), gdev->valid_mask is NULL or all ones, so
+gpiochip_line_is_valid() returns true for every line.
 
- drivers/gpio/gpiolib.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+CPU0                              CPU1
+gpiochip_add_data_with_key()
+  descs[i].gdev =3D gdev
+  gpiodev_add_to_list_unlocked()
+                                  export_store()
+                                    gpio_to_desc()
+                                    export_gpio_desc()
+                                      gpiochip_line_is_valid() -> true
+                                      gpiod_request_user() <-- reserved line
+  gpiochip_init_valid_mask()
 
-diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
-index cf21816121917..a32f39f2decff 100644
---- a/drivers/gpio/gpiolib.c
-+++ b/drivers/gpio/gpiolib.c
-@@ -1271,6 +1271,13 @@ int gpiochip_add_data_with_key(struct gpio_chip *gc, void *data,
- 		goto err_put_device;
- 	}
- 
-+	/*
-+	 * Walkers of the gpio_devices list dereference desc->gdev, so it must
-+	 * be set before the device is added to the list.
-+	 */
-+	for (desc_index = 0; desc_index < gc->ngpio; desc_index++)
-+		gdev->descs[desc_index].gdev = gdev;
-+
- 	gdev->label = kstrdup_const(gc->label ?: "unknown", GFP_KERNEL);
- 	if (!gdev->label) {
- 		ret = -ENOMEM;
-@@ -1344,8 +1351,6 @@ int gpiochip_add_data_with_key(struct gpio_chip *gc, void *data,
- 	for (desc_index = 0; desc_index < gc->ngpio; desc_index++) {
- 		struct gpio_desc *desc = &gdev->descs[desc_index];
- 
--		desc->gdev = gdev;
--
- 		/*
- 		 * We would typically want to use gpiochip_get_direction() here
- 		 * but we must not check the return value and bail-out as pin
+This lets /sys/class/gpio/export call gc->request() and
+gc->get_direction() on firmware- or TrustZone-reserved pins before
+valid_mask and pin ranges are initialized, and export a reserved line to
+userspace once gpiochip_setup_dev() finishes.
 
-base-commit: 27791b886049fc664dc2cb1cd517807f0895450b
--- 
-2.53.0
+Can gdev be added to gpio_devices after gpiochip_init_valid_mask() and
+the remaining descriptor initialization complete?
 
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231020143.3204=
+91-1-sashal@kernel.org?part=3D1
