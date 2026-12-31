@@ -1,85 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798754595;
-	b=ebtTxGst6JGbtwCwb51bnHijNn8UnDmicb7EBLahvwmcwdT81FNIByQ26xfDvk7PCVL2
-	 8/qXsGgoKUnzffBDrvcMfCGsFmhXjIpd1jKZTJG+TH6oZbrSpx0PHPtIxRWjhEycC0QEr
-	 jsMhWFIXIim2wC8a46PHqSqm0X+U2HrnU1Xpuy/syg+UgTIB31lwbhyZDByyadCX+0bYL
-	 M8VpYt9cIbNZzu3Zf8qanuVUqTeeltPqXxmciwpZonOW9Dyzsv+a0tbQXL3692Et9Vnzd
-	 OKUTTkNnBZMqFsL5Ov2KhZQBogow0gBDD/RnuGjGm8z/z4FKEknlwZaHbLneTIqLl0g==
+	t=1798759880;
+	b=bgpbwr8TzT0Caqbu/7G9HZRZdv0JqqHKF5fGXCjGAPEuP1ZtnInW0fM1YBtSqhVN5JWD
+	 Ndqo8FGc+7t9XINGZ0lo7STvRp+6TX/gNIwxSaOzScUMGq3lZmPizO2nTzkR8fY62KhM7
+	 DhcuvQvHPgz2AkyeAo6PfeA1ZTvKKGhRjgkfkX/u67FoxBA4cfSEVpMIsU12JRPyGmuYn
+	 fu2AbJ6uEKduJxiqW9DK4pmQQYxIrPppxtfsGtECnLGIyozJZppGL56Vqnzhhhv/9JChQ
+	 xT7iuacsNqf8ly7xB8QFTUYZPl350h8FOem7rtpWKI+Crtez2NMX4IVNEyN42vvSAVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798754595;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=OUQvv56zAixDX3FDyg0WUmCnRMnl0ELy9yNzS94C4JI=;
-	b=0oWeiqXdXjVDUmx84Lt/AwlpVlAz06TeXK4gu4K8fUS1yil8Ue4CcLn9rDE3rURMyuG6
-	 lO6U8mfX+CuK8wFwhfTSUnVZUHOAWJ7vOLaWhdtODYVECHKa6DdpaXedv0agwims556yb
-	 QOAWt3r0JiRIvO5KSCRmLR2+dDjCzyfimoBke6fll62bY6FpF1hM/Fw5eUG0ODWVnSosP
-	 mSH//p2FloXlDg0hT6fq0Atcxk+esPSHa9UudQUfjds8Nwef8BUbqJOolnJER67hLt9Qh
-	 UVtanG7v6u4/3QBTVk0ZwXfFaqnj+MfD//wEJ34sOY7slhJhovGZRxLmygbqUP9pW6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798759880;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=6G+lXB7WGs6GipjXanDEoFKF3NBZi5C+RnWbCkpu5Oc=;
+	b=Qarv7cHxvwNEOBtZxz7br2G8iKihir0J8XaHilVInjmC853bCpSD3QsWIGTYf+iE9DzZ
+	 JPqbtUP/br3reHo9/vH9JdJU5jhcyuqdQl9BdrdYJjxwE2e1zkuxO4ruNpJ8LsmgjuBQB
+	 mlLaUq5KHekXo3klz7mzVbIWlrzvCSz0veX1rqJIxgytrc+tsHwGLk4r4rqp7IaxmRfm3
+	 aeF3D5NFunZXEo7FGO8ArFg6zwzmb6IaG5ZAMJmupa0SbltDgZDPEIQ+3og+oRjcwDjfG
+	 RdT+9p6OsbpAOMtxt4lTCcR2ObEuvYOUc0gQmg2ZWT1CWSirUtkUMU+h+d5WXsaqPMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TkI+KTMw;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="W2x/1HZa";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C930B606A31F;
-	Thu, 31 Dec 2026 22:03:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C930B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A099606A689;
+	Thu, 31 Dec 2026 23:31:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TkI+KTMw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798754594; x=1830290594;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=OUQvv56zAixDX3FDyg0WUmCnRMnl0ELy9yNzS94C4JI=;
-  b=TkI+KTMwsC25O76/1866jQ1Zxh44in5+RuHMuw+lHrUHnh7TgJfXgMfy
-   8yhz/ZHC3G983CCyEIcWdH6N2KCGEqr/RlddflcS1eWDZDl5XS2kdYL07
-   TcCWG35obWvGT8lwY9uZMZ7CdMCTEOaRAU8aUZ/Vus7VjzuVcSnMmrQ24
-   3yqDXQGMC1c7wmcgr9pSOtgVfLklncqKTF2Aza5YhA/qgnsN+qN9k5DZV
-   X5B6d0wpoIoXQ+ov3xvNFIQ1TopAccMtLOP6p2ZtyDDI7joph4sBZ966Z
-   tVDceI7E/73D+LfVC6f+CJx24P5+ClppoxKUUBe2Hy3dGXe9wEOO7iYL2
-   w==;
-X-CSE-ConnectionGUID: xWi3BCBETBS7DU8hnj6/NQ==
-X-CSE-MsgGUID: x3YNgS1LQyWAiMp5cMr+QA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7695280"
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="7695280"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 14:03:13 -0800
-X-CSE-ConnectionGUID: BGq9n7RkRnyVnU8W251qTg==
-X-CSE-MsgGUID: /GyhaX+UQ/q7NyaCQIg3Qg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="17756690"
-Received: from lkp-server01.sh.intel.com (HELO 037ba506300c) ([10.239.97.150])
-  by fmviesa003.fm.intel.com with ESMTP; 31 Dec 2026 14:03:10 -0800
-Received: from kbuild by 037ba506300c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjOEl-000000002Wd-2UuD;
-	Thu, 31 Dec 2026 22:03:07 +0000
-Date: Fri, 1 Jan 2027 06:02:37 +0800
-From: kernel test robot <lkp@intel.com>
-To: Karthik S <karthik.s@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] pinctrl: qcom: add QCS615 LPASS LPI pin
- controller driver
-Message-ID: <20270101055206.2g7J5yJl-lkp@intel.com>
-References: <20261230064720.2583405-3-karthik.s@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W2x/1HZa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E0681F000D1;
+	Thu, 31 Dec 2026 23:31:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798759880;
+	bh=6G+lXB7WGs6GipjXanDEoFKF3NBZi5C+RnWbCkpu5Oc=;
+	h=From:To:Cc:Subject:Date;
+	b=W2x/1HZaX4IloJjCLnv91jXfwrsvB325hUDnjqxMa4Xh8BxZGoIBhTBhOq37BB0Zx
+	 PjE3qrby1dOkDxlfieQA3MEsOi7J8CrZjDSQYRJjsrJ7aA9wxMqiOfaAWqOttJFPhT
+	 4KX5nT+PNlqv3SycazJ0cWKuJ4KzUt8szCcqVqSMFiefcUumCjvm+Hc+smPc+sijj2
+	 sln8DdacSUy/hs76IKKmpvndFnCo1sTM4fJJvxrgFTvbW7Ne70EopGB+1/KPvYjWIT
+	 q08TU4HclpvfQum3b+dkivhpgXBmOWNjVbzLBS+B54CpMmgFjrQ0m+ReunpOUGq1f3
+	 ZtyV1o/UD5Skw==
+From: Sasha Levin <sashal@kernel.org>
+To: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>
+Cc: linux-gpio@vger.kernel.org,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Kent Gibson <warthog618@gmail.com>,
+	Sasha Levin <sashal@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] gpiolib: set desc->gdev before the device is added to gpio_devices
+Date: Thu, 31 Dec 2026 18:31:18 -0500
+Message-ID: <20261231233118.996082-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -89,53 +60,76 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261230064720.2583405-3-karthik.s@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Karthik,
+Reading /sys/kernel/debug/gpio while a GPIO chip is being registered can
+crash with a NULL pointer dereference:
 
-kernel test robot noticed the following build errors:
+  KASAN: null-ptr-deref in range [0x0000000000000558-0x000000000000055f]
+  RIP: 0010:__srcu_check_read_flavor+0x61/0x2e0
+  Call Trace:
+   gpiolib_seq_show+0x56e/0x890
+   seq_read_iter+0x45d/0xb10
+   seq_read+0x1ff/0x2e0
+   full_proxy_read+0x103/0x1a0
+   vfs_read+0x18c/0x900
 
-[auto build test ERROR on next-20261229]
-[also build test ERROR on linus/master]
-[cannot apply to brgl/gpio/for-next v7.4 v7.4-rc7 v7.4-rc6 v7.4]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+gpiochip_add_data_with_key() adds the new device to gpio_devices first
+and sets desc->gdev later, in the loop that initializes the line
+directions. The list is walked under SRCU only, so a reader can find the
+device in between and gpiolib_dbg_show() dereferences the NULL
+desc->gdev. The reader dies inside the SRCU read section, so the next
+gpiochip_remove() hangs. A write to /sys/class/gpio/export can crash too.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Karthik-S/dt-bindings-pinctrl-qcom-add-QCS615-LPASS-LPI-pin-controller/20261230-121719
-base:   next-20261229
-patch link:    https://lore.kernel.org/r/20261230064720.2583405-3-karthik.s%40oss.qualcomm.com
-patch subject: [PATCH v3 2/2] pinctrl: qcom: add QCS615 LPASS LPI pin controller driver
-config: loongarch-allmodconfig (https://download.01.org/0day-ci/archive/20270101/20270101055206.2g7J5yJl-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project d741ce75768c1989872c791779fc91ab8fbb500a)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270101/20270101055206.2g7J5yJl-lkp@intel.com/reproduce)
+Set desc->gdev right after the descriptors are allocated. This is not a
+plain revert of commit fa17f749ee5b ("gpiolib: unify two loops
+initializing GPIO descriptors"): the loop which that commit removed ran
+right after the device was added to gpio_devices, so with it there would
+still be a small window.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270101055206.2g7J5yJl-lkp@intel.com/
+Found while analysing a report from slockdep, a static lock-order checker.
 
-All errors (new ones prefixed by >>):
+Fixes: e348544f7994 ("gpio: protect the list of GPIO devices with SRCU")
+Fixes: fa17f749ee5b ("gpiolib: unify two loops initializing GPIO descriptors")
+Cc: stable@vger.kernel.org
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+Changes in v2:
+- Say in the commit message why this is not a revert (Andy). No code change.
+- v1: https://lore.kernel.org/linux-gpio/20261228165332.448997-1-sashal@kernel.org/
 
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:178:32: error: static declaration of 'lpi_pinctrl_pm_ops' follows non-static declaration; behavior is undefined
-     178 | static const struct dev_pm_ops lpi_pinctrl_pm_ops = {
-         |                                ^
-   drivers/pinctrl/qcom/pinctrl-lpass-lpi.h:149:32: note: previous declaration is here
-     149 | extern const struct dev_pm_ops lpi_pinctrl_pm_ops;
-         |                                ^
-   1 error generated.
+ drivers/gpio/gpiolib.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
+diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
+index cf21816121917..a32f39f2decff 100644
+--- a/drivers/gpio/gpiolib.c
++++ b/drivers/gpio/gpiolib.c
+@@ -1271,6 +1271,13 @@ int gpiochip_add_data_with_key(struct gpio_chip *gc, void *data,
+ 		goto err_put_device;
+ 	}
+ 
++	/*
++	 * Walkers of the gpio_devices list dereference desc->gdev, so it must
++	 * be set before the device is added to the list.
++	 */
++	for (desc_index = 0; desc_index < gc->ngpio; desc_index++)
++		gdev->descs[desc_index].gdev = gdev;
++
+ 	gdev->label = kstrdup_const(gc->label ?: "unknown", GFP_KERNEL);
+ 	if (!gdev->label) {
+ 		ret = -ENOMEM;
+@@ -1344,8 +1351,6 @@ int gpiochip_add_data_with_key(struct gpio_chip *gc, void *data,
+ 	for (desc_index = 0; desc_index < gc->ngpio; desc_index++) {
+ 		struct gpio_desc *desc = &gdev->descs[desc_index];
+ 
+-		desc->gdev = gdev;
+-
+ 		/*
+ 		 * We would typically want to use gpiochip_get_direction() here
+ 		 * but we must not check the return value and bail-out as pin
 
-vim +/lpi_pinctrl_pm_ops +178 drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c
-
-   177	
- > 178	static const struct dev_pm_ops lpi_pinctrl_pm_ops = {
-   179		RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
-   180	};
-   181	
-
+base-commit: 27791b886049fc664dc2cb1cd517807f0895450b
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.53.0
+
