@@ -1,65 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.243.27.206
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798820741;
-	b=FeugbISAkCYZCAlHLe5hkaNxID//7fDV5+G8B8jVoQESOMcgqxii0BFTID9gtiNMyfan
-	 cxPPdw3NlU3WyZICm2plBMm4FBuRLs0tONXKoK0WweNxED1plqGOdEbC0MgCPyqPLoOCB
-	 JQax9b6o8QylrFb+Z5quNVPk1oW70neb/3asg+gr50i428vzdFtvN/YCAk6u7ZQUJb1TO
-	 qR9cO6/KLfYs9Qbld26RBbQNdT2H+Q2+t7Biu4vt5HpY+IptS1+wwkY8hm0Yz3BgkjhQO
-	 EYeVJVEbv/hEF1+pDfBE1iU6i+5X2MYI7LE3m2Zo016bxUR/CNOHdbElGERtf7srjhw==
+	t=1798835509;
+	b=jvteHGiRJWXYkH+dcN0QQ4kyV3cqjs16S0RdxkpnyBMmNwmPUEfS3HnDkjcHSupkVjug
+	 kVPPQmn7iAanSks8H4t4OfzKAgeIz2kIIIHfYoUXK9RPjLO+hB8m+AqnDZ2Iq4v8cFr6D
+	 AJjljlotjVAO01SwwNzXCV7G6OyDI4dO83DfOoUI2T/3ZL/jgtSIUeL+PfAqQrqfSc4Gx
+	 aYk70bKimaiuoraynWoptqvg2ZS+jVQZymUu4il2AQJRjZ/nRD2YBDzzqH/Wq9/LdW4cj
+	 4qRtyvsCt8VzM5kOaXU1HN37h0lsG7n6JDsKqiFjJyjI9s8WoRjXk0yYu55uAy9XgLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798820741;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=XEdqDuNSbt4fkNKYLZYsVR6cQulyph1b3rbL2KUrCck=;
-	b=c1LoxIy06aNYrBEsJckGhUkIhQq+++WOrLIbcsmc/yjv7vZ3Hk7TSSDnsw5oGlyQrLTF
-	 0Ja5Dhh0BnUFKp2GwSrLr9LSo22fBgJqYCyAS91/Hjnk+IKljqxg8EIzGrrIeOmsZWnoL
-	 O2clg5BTJQjX7uAesiZf9OxTmt1CB2uqbLAN/iOq8KAv6UBKophKPA2MSXHuHAOhH1B7S
-	 /rOyyUMrcBkpoPX+OVuc7ELyfy+OGZTg+XnZ1apWhiueCBuskNZfRB+6/qwnPrTbsxl15
-	 DAqRjX+0/F0TFyPsD4wSLsDwhupnI2ha2Z7h0agPHnLiJ7jJ6iDbzMmIyNgRuUUHcAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798835509;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=2qmttxsaLX96mIUcEBMRNBldT56nAjxOHwsovfZVdsI=;
+	b=iWSZ1UlwC8poJ/n7eiFRiy8hJF/OFbEYVE1A1NcuNRE37Kg6VnbfAOdyxioO6pUV1P62
+	 XJn5lkd2rJcYgQOf+IW6LdsCUEshst/LxRx6IfB51AReKLl2wffm7MG5glKVBu6MzXwas
+	 fcROJb9Krssn9gczUjUHE8TYj/w4u6CIzrwFFSHWIPTMXPDTxa3TCqXBnAIb2PQLxhPnQ
+	 SZ+onEirSNMvkqVWMcsAPJqQu38gWeD8ZTzorZPcTsnPHpiRxJjhIgZswCC4UUCCY6IPZ
+	 fVgVua8uNkb+WQwtgPlBI8fWHuobP2l2EhjojwSTIbSAfiNp+V80ZesPabgDqCYqltg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mess.org;
-	spf=pass smtp.mailfrom=mess.org;
-	dkim=pass header.d=mess.org header.i=@mess.org header.a=rsa-sha256 header.s=2020 header.b=d9tLioCI;
-	arc=none smtp.remote-ip=92.243.27.206
-Received: from extorris.mess.org (extorris.mess.org [92.243.27.206])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RBGopaM7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07DB5606A31F;
-	Fri,  1 Jan 2027 16:25:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07DB5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mess.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mess.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66220606A31F
+	for <linux-gpio@vger.kernel.org>; Fri,  1 Jan 2027 20:31:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mess.org header.i=@mess.org header.a=rsa-sha256 header.s=2020 header.b=d9tLioCI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mess.org; s=2020;
-	t=1798820733; bh=d3/mYOyPJ/xDQp8WQiF3Sr3PG6tVTURvmW0xtFCAQbU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=d9tLioCIbOktyU3R7Ve2ep5Bc2H3IIA+5XfaFla72AgDhbFOI135QdWjh+uF8wadw
-	 +Y/PCO6xcdEcPAooUCOQwd+WVdv0Fklgwi2YthP+QnH/rsImo6hi3uV8v9zJC4yY/T
-	 Wi4mw4t8KJSfGXOHC7C+5RHFSUtrzG34nvfhJ9V7wzBTeV1vtp1bKfiEq5VSgxDI+H
-	 KBCLumtIDXytbt8JYrXxz/FcgXDa8KtOcWUisSrTwnsUMRlJHbqJeAF3XwGs43ajLT
-	 x6hPu/wlh23ymwi5/Sd7YPoXXFybZfegyDIHHneQtmKgfqNGv82URNCyh9bd10a+U3
-	 zvgUcmTuAju6A==
-Received: by extorris.mess.org (Postfix, from userid 1001)
-	id 81F8C409E1; Fri, 01 Jan 2027 16:25:33 +0000 (GMT)
-Date: Fri, 1 Jan 2027 16:25:33 +0000
-From: Sean Young <sean@mess.org>
-To: Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>
-Cc: Sasha Levin <sashal@kernel.org>, linux-pwm@vger.kernel.org,
-	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Vincent Whitchurch <vincent.whitchurch@axis.com>,
-	Stefan Wahren <wahrenst@gmx.net>, Andy Shevchenko <andy@kernel.org>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] pwm: gpio: Don't mark the chip as atomic
-Message-ID: <azfTfUxWHXP3vnFH@extorris.mess.org>
-References: <20261228181942.662708-1-sashal@kernel.org>
- <azQevfW7S56jJ7cP@extorris.mess.org>
- <20261230001118.1580405-1-sashal@kernel.org>
- <azfGx-9WRGuboKa8@monoceros>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RBGopaM7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D5CC1F000D8
+	for <linux-gpio@vger.kernel.org>; Fri,  1 Jan 2027 20:31:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798835509;
+	bh=2qmttxsaLX96mIUcEBMRNBldT56nAjxOHwsovfZVdsI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=RBGopaM79P40mn36tWHbeJYEfEgJW3Px/o3hDX8MYjpY9P0DXRaWWLXiQ2LSrIUJx
+	 ZGpf66D+pzN/SxktYukQaFX4bNG6o37/gT50aX/Ij05f0wAajP+QThueBEeHmMDbwG
+	 1BqJT6zQBvtujXdk3ZxoMJvknJKi2lM/ITjCUDModA69v7PwRtafxapyQCGH7xrtWo
+	 Ywb1aItOrwW61u5kxMifnCY9Qp/fAIBvDWLiwUqJMv39oUwhbAUHf6QsTtYED8bVsB
+	 01DE4Z/LpMpGYhuGcShpC8iwAnQpSl+1BsPddtQNozAcD54SauZu78we0Gyd/ZvShL
+	 gaEeOk9+607nA==
+Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c5c022939aso6209367e87.3
+        for <linux-gpio@vger.kernel.org>; Fri, 01 Jan 2027 12:31:48 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEKo58FeIEG628OWAK69DBrcWh4mnh2opCSfw0kVfx04LiXFKgg9Be+q/Yy7F06JxhDWnJSZJt+lSzW@vger.kernel.org
+X-Gm-Message-State: AB4q+uEGZ7K/s8sQuWArCRzbzPJjVTrN9jeCuJfpxtOpaiYwdknRIU5a
+	sUkQU3aEPDalwavlgqk6rwMU+DKdBbPvrxXwu6eZFt5NKPkQCkTt6VzOX8mw2f8njPhkgnfLSpf
+	8cApSTMTD/Cp7vH8kGzVN4lKCqAOQgOU=
+X-Received: by 2002:a05:6512:1310:b0:5c7:51e4:3be3 with SMTP id
+ 2adb3069b0e04-5c751e43d72mr2476092e87.44.1798835507776; Fri, 01 Jan 2027
+ 12:31:47 -0800 (PST)
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -69,66 +59,34 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <azfGx-9WRGuboKa8@monoceros>
+References: <20261229-gpio-f7188x-better-helper-v1-1-d200639c4dab@bootlin.com>
+In-Reply-To: <20261229-gpio-f7188x-better-helper-v1-1-d200639c4dab@bootlin.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Fri, 1 Jan 2027 21:31:35 +0100
+X-Gmail-Original-Message-ID: <CAD++jLmn9ioH34KWW7C26r3cbqjwt_w+-Zvg3UYwwaL93vcbbw@mail.gmail.com>
+X-Gm-Features: Aa3M54qk65LCSRSN4R9w3e5OFAZIm8rUN9o-0-OUCgHAlun-hBlq8JOgAJaJuxw
+Message-ID: <CAD++jLmn9ioH34KWW7C26r3cbqjwt_w+-Zvg3UYwwaL93vcbbw@mail.gmail.com>
+Subject: Re: [PATCH] gpio: f7188x: simplify platform device registration
+To: Paul Louvel <paul.louvel@bootlin.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>, linux-gpio@vger.kernel.org, 
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Jan 01, 2027 at 04:32:12PM +0100, Uwe Kleine-König wrote:
-> On Tue, Dec 29, 2026 at 07:11:18PM -0500, Sasha Levin wrote:
-> > On Tue, Dec 29, 2026 at 08:57:33PM +0000, Sean Young wrote:
-> > >On Mon, Dec 28, 2026 at 01:19:42PM -0500, Sasha Levin wrote:
-> > >> Don't mark the chip as atomic. pwm-ir-tx and clk-pwm then use their
-> > >> sleeping variants, which is less accurate for pwm-ir-tx. No board in the
-> > >> tree uses either of them with pwm-gpio.
-> > >
-> > >That's really disastrous for pwm-ir-tx; the signal it generates is unreliable,
-> > >specially under load.
-> > 
-> > The flag was wrong from the start though. 7f61257cd6e1 ("pwm: Add GPIO PWM
-> > driver") set chip->atomic and called gpiod_direction_output() from .apply() in
-> > the same commit, and that call could already sleep back then. So .apply() was
-> > never really atomic.
-> > 
-> > >How about moving the gpiod_direction_output() out of pwm_gpio_apply() to the
-> > >pwm_gpio_probe() function?
-> > 
-> > My first version was close to that, but did it in .request(), so the pin is
-> > left alone until somebody uses the PWM:
-> > 
-> > +static int pwm_gpio_request(struct pwm_chip *chip, struct pwm_device *pwm)
-> > +{
-> > +	struct pwm_gpio *gpwm = pwmchip_get_drvdata(chip);
-> > +	int level, ret;
-> > +
-> > +	/* The PWM may still be running if it is requested again. */
-> > +	if (gpwm->is_output)
-> > +		return 0;
-> > +
-> > +	/* Keep the current level, some chips can't read it back. */
-> > +	level = gpiod_get_value(gpwm->gpio);
-> > +	if (level < 0)
-> > +		level = 0;
-> > +
-> > +	ret = gpiod_direction_output(gpwm->gpio, level);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	gpwm->is_output = true;
-> > +
-> > +	return 0;
-> > +}
-> > 
-> > .apply() then only sets the value, and the chip can stay atomic. Would you
-> > prefer that?
-> 
-> In the absense of a reply by Sean: Yes please.
+On Tue, Dec 29, 2026 at 5:03=E2=80=AFPM Paul Louvel <paul.louvel@bootlin.co=
+m> wrote:
 
-Yes please. 
+> The driver performs manual platform device allocation, platform data
+> copying, and registration in a private helper, duplicating what
+> platform_device_register_data() already does.
+>
+> Use platform_device_register_data() and keep registration error handling
+> in f7188x_gpio_init().
+>
+> Signed-off-by: Paul Louvel <paul.louvel@bootlin.com>
 
-fwiw https://lore.kernel.org/all/azUgxyCFRcu7k53T@extorris.mess.org/
+Looks right to me:
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
-Thanks
-
-Sean
-
+Yours,
+Linus Walleij
