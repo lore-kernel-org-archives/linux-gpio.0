@@ -1,47 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=49.128.194.67
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798878777;
-	b=4IB1Y+CRU2//lgx/OOphlyYVeGi0aimBMn6nlqTQ8qnKD7kd8EeZsJaFh80//fIf+BID
-	 i348gyNiyz3OwgAxVT6D1hQDHiZrH4I/1Xrr6Qh98uohFogSoow5YqlLgtDClcHQCMhut
-	 u+57ZUB+UZbs7HPumsy5QPOeMMv72fSFQnVF2dWb81DLh/Dhoxl1rg0zH1NUL/R1hdRec
-	 gg1VlHohS/RzcvNLsclwhksM1nAo6q7w+T/VURY5iyDS/t52l7q+8exmbWwAQ9F/BYgTu
-	 P0glPvxXXgbpzsZ1DGd1CecuGV8+Zr1qHaIZUogj+Gm2I4zLE6mSA62eruv+D8gFRYQ==
+	t=1798897301;
+	b=BaHThFSFu+ysWj5vuCk/0iQJqpnU1irsEZXNERURoHQXzBIjjzKZku2u37BVl+ZEbt97
+	 v6Kbq2LeKahFBxosdZh+oOk9fU7Rx4o1CcnnQKq/G/xa33YidJtgjuXRdmeLHtc1Rh7j9
+	 eSDfWdyIm1GlF9DgBoVLK+Nk4Gy6ZowP+CrLZOdKQtE8fHEdfj12dei5JkhBHTnfWXS3Q
+	 tKGtHA1rDhPTo0OPdNU7OQLEbuulnZT39ZpEkIvTM4YsGyTh3MuhwL7PgO64yOTKzHXBP
+	 qPaiKlNF2aM06vOZT/AJbpFgkU4G1lIP0iKRBwq57Hl1iwPelhM5xtmTDo4SQ3e13WQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798878777;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=3NDlr145B0wGop2+FGGo05EN7TU7ZrepMTktqreETq4=;
-	b=3zEgtBa7Gznf488pMLJQmHRKUTer+ZQAxjyQRRAAoBdGLgN7Np9KeNdX1xuuKtizhhtW
-	 S3OeONu8+N9MpmswfMFpxV6WcZb8jWPP7WZCeHS0owMBWYMsu+UpiGtY/LWGZdehp7JLn
-	 no4JbBc8inlrsCechBixoaQmOnktWlciG+Y6Ymnba57vUPoXR0MIONKlTCn3uPSerxiLQ
-	 YPXGNSCq7UXSq3FwYzwojouaxgqQvdve1fqgd2EYYBfKFc4aWrv9hQgu5gH5ombj45rDv
-	 i4R4CGdSqWhOZuu9K37xiJ2UtZP6hRuAVvSTQLRrbN5zzYgAYp4OY8B81KImsXQfqLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798897301;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=NR5dhkYBPllht9c0s95DdBy8LwoJ5mgbFdXi3VvIgn8=;
+	b=B1gI2c4D/XhvFrg7crXtRJgqNEKdpkeNh85MgZfAywvRZGO9LvLxrhyz18y9IloLVTzv
+	 ZVV+PCb+F9uoDZeeu61PZWe7lW/PZFkPmuEXtwGxtwcySdajuTTKVVvTeV6769c0ORhL2
+	 WO+Z2Ug5r7Lvqs+r9PzZrKDO8pAFgkDISK0D62vGWi3iyAZF7RoL+jJkU4RSaRVG6xYtj
+	 rawpdhs/22dt+pJa9OqLs2Ov8J+2fUlv04kYt0GZoCSSBy0ObaDxuuvXQ3BsUJd4XLZ/A
+	 4j/l1Ou4V1n6VybRaWgFA5xpRdFhZjFAUGVjpqwamKgpLkQYH5jLVZg7yq5VPTWSIiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LOJbzyxw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ucgroup.io;
+	spf=pass smtp.mailfrom=ucgroup.io;
+	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=ed25519-sha256 header.s=v1-ed25519-20260727 header.b="Ss+7h/zU";
+	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=rsa-sha256 header.s=v1-rsa-20260727 header.b=DPRQkBai;
+	arc=none smtp.remote-ip=49.128.194.67
+Received: from starwalt.ucgroup.io (starwalt.ucgroup.io [49.128.194.67])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D21B5606A684;
-	Sat,  2 Jan 2027 08:32:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A662606A31F;
+	Sat,  2 Jan 2027 13:41:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A662606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ucgroup.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ucgroup.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LOJbzyxw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B20281F000C4;
-	Sat,  2 Jan 2027 08:32:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798878777;
-	bh=3NDlr145B0wGop2+FGGo05EN7TU7ZrepMTktqreETq4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=LOJbzyxwzLJJ6NECbhTxfauadj6AJ+nxwn45/kEi0tBbLa0516q6xoh0WPXJlHwJZ
-	 kY+qF9NCM/Nmr+Be/nWUmXfPOYY6jHq8168EgpPfoHrSa1uuzd6vm+7/I+H4ZYV+jY
-	 OjhJFfyNbBVIUIUSZ1NdqEwv53OAgI04sMQxCzyObIDs77JwKtMzqOEUbbvm/rK3wF
-	 9jduLFXJt+xl6ao3U7mYpZ0dH+NvH0tAJXUg0pVJbcy1OVwYkMfyibgnPNs7TS0VAC
-	 K0y/EUHdxecQ9Olzw/hLCLV+KukKICXftxxhVZ3vSO9jNtDVS6iEh38Z8pidzS94Zv
-	 9UaNW2v7omAAA==
-Message-ID: <59188484-81c8-41ac-a2ba-a6967d93a11a@kernel.org>
-Date: Sat, 2 Jan 2027 09:32:49 +0100
+	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=ed25519-sha256 header.s=v1-ed25519-20260727 header.b=Ss+7h/zU;
+	dkim=pass (2048-bit key) header.d=ucgroup.io header.i=@ucgroup.io header.a=rsa-sha256 header.s=v1-rsa-20260727 header.b=DPRQkBai
+DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20260727; d=ucgroup.io; c=relaxed/relaxed; r=y;
+	h=Message-ID:Date:Subject:To:From; t=1798897288; bh=NR5dhkYBPllht9c0s95DdBy
+	8LwoJ5mgbFdXi3VvIgn8=; b=Ss+7h/zUkldNmuCTHzsdxSm3QJ4/xdkmZW51/DXkV3TT4G3L4c
+	BtneUA4NIBP39ZyA3cwTCVSkB0gOLRp7BgBg==;
+DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20260727; d=ucgroup.io; c=relaxed/relaxed; r=y;
+	h=Message-ID:Date:Subject:To:From; t=1798897288; bh=NR5dhkYBPllht9c0s95DdBy
+	8LwoJ5mgbFdXi3VvIgn8=; b=DPRQkBaiTM8w8yal6AwsBeJIkK7HdNFmbWi5UyeYFultmD0f5J
+	LUlZUPp/q6CAX621PRYIiJ8mUf0flVmqstvdkBLo/WvEm3pDyOoJkcvsb5TJkQTzYiiV2rIqdOm
+	1mM2YfBsTMi9Hx+6LabGlwVqnr8NwoP9hbWYBRJKYcrxPt/qazokjaMG6dXe5OHV2mtWkPwEcVb
+	fqZQ9OJNCxurDkEzAH2vC3ObEWmyYKuUoJjTs87u9BaLirS2J9CPmN/KD9Ku5fRsHsTBvgHgwjS
+	i7kIC79i+St01/oVDOjFUOkq3vBXoO0B4nifccsaMZJqN4a6RCcYDYUMxXPONazpY8w==;
+From: Bongjin Jeong <raum.jeong@ucgroup.io>
+To: Mark Brown <broonie@kernel.org>
+Cc: Alexis Czezar Torreno <alexisczezar.torreno@analog.com>,
+ Liam Girdwood <lgirdwood@gmail.com>,
+ Matti Vaittinen <mazziesaccount@gmail.com>, Linus Walleij <linusw@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, linux-kernel@vger.kernel.org,
+ linux-gpio@vger.kernel.org
+Subject: Re: [PATCH 0/6] regulator: Fix double put of enable GPIOs, and two
+ adp5055 fixes
+Date: Sat, 02 Jan 2027 22:41:22 +0900
+Message-ID: <179889728280.536713.16927087219302624465@ucgroup.io>
+In-Reply-To: <cf215c29-88f7-429f-a451-fe8b9e2e403d@sirena.org.uk>
+References: <20261230121954.968-1-raum.jeong@ucgroup.io>
+ <cf215c29-88f7-429f-a451-fe8b9e2e403d@sirena.org.uk>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-gpio@vger.kernel.org
 List-Id: <linux-gpio.vger.kernel.org>
 List-Post: <mailto:linux-gpio@vger.kernel.org>
@@ -51,103 +71,26 @@ List-Unsubscribe: <mailto:linux-gpio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-gpio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] gpio: octeon: add CN73xx, CN78xx and CNF75xx support
-To: Florian Lohoff <f@zz.de>, Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, linux-gpio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-mips@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261231155618.2201289-1-f@zz.de>
- <20261231155618.2201289-3-f@zz.de>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261231155618.2201289-3-f@zz.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-On 31/12/2026 16:56, Florian Lohoff wrote:
-> @@ -98,6 +108,8 @@ static int octeon_gpio_probe(struct platform_device *pdev)
->  		return PTR_ERR(reg_base);
->  
->  	gpio->register_base = (u64)reg_base;
-> +	gpio->contiguous = device_is_compatible(&pdev->dev,
-> +						"cavium,octeon-7890-gpio");
+[Resent as plain text, the lists rejected the HTML version.]
 
-Use match data, instead of placing compatibles in multiple places.
+On Wed, Dec 30, 2026 at 11:01:14PM +0000, Mark Brown wrote:
+> Only patch 1 appears to be visible here, some sending problem?
 
->  	pdev->dev.platform_data = chip;
->  	chip->label = "octeon-gpio";
->  	chip->parent = &pdev->dev;
-> @@ -107,6 +119,9 @@ static int octeon_gpio_probe(struct platform_device *pdev)
->  	if (OCTEON_IS_MODEL(OCTEON_CN30XX) || OCTEON_IS_MODEL(OCTEON_CN31XX) ||
->  	    OCTEON_IS_MODEL(OCTEON_CN50XX))
->  		chip->ngpio = 24;
-> +	else if (OCTEON_IS_MODEL(OCTEON_CN73XX) ||
-> +		 OCTEON_IS_MODEL(OCTEON_CNF75XX))
+Yes, on my side, sorry. The first attempt at v1 stopped after patch 1,
+and I sent the complete set again about three hours later. v2, with
+seven patches, replaces both.
 
-And you have model here as well, so does it imply continuous mode?
+One note on v2: patches 5 to 7 use __free(gpiod_put), which came with
+commit fea70edc18a1 ("gpiolib: add support for scope-based management of
+GPIO descriptors") in the current merge window. They do not build on
+regulator/for-next as it is today, they need v7.5-rc1. Patches 1 to 4
+build without it. For a shared enable GPIO, patches 1, 6 and 7 also need
+commit 23cfadf96e14 ("gpio: shared: convert to using software nodes for
+GPIO shared proxy lookup") from the same merge window.
 
-> +		chip->ngpio = 32;
->  	else
->  		chip->ngpio = 20;
->  	chip->direction_input = octeon_gpio_dir_in;
-> @@ -125,6 +140,9 @@ static const struct of_device_id octeon_gpio_match[] = {
->  	{
->  		.compatible = "cavium,octeon-3860-gpio",
->  	},
-> +	{
-> +		.compatible = "cavium,octeon-7890-gpio",
-> +	},
->  	{ }
->  };
->  MODULE_DEVICE_TABLE(of, octeon_gpio_match);
+If you prefer to take the set before that, I can send a v3 that does not
+use __free().
 
-
-Best regards,
-Krzysztof
+Thanks,
+Bongjin
